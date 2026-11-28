@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap">
-<link rel="preload" as="image" href="img/hero-sum.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LandscapingBusiness","name":"Expert Lawns","telephone":"+1-563-580-1130","address":{"@type":"PostalAddress","streetAddress":"1564 Central Ave, Suite B","addressLocality":"Dubuque","addressRegion":"IA","postalCode":"52001","addressCountry":"US"},"areaServed":"Dubuque, Iowa"}</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -36,8 +35,10 @@
 <section class="stage" id="top" aria-label="Expert Lawns, year-round property care">
   <div class="pin">
     <div class="scene" id="scene">
-      <img class="poster" id="poster" src="img/hero-sum.webp" alt="A commercial property with a striped lawn, glass-front building and a lawn crew mowing" width="1600" height="900" fetchpriority="high">
+      <img class="poster" id="poster" src="img/photo/hero-sum.webp" alt="A modern commercial office building with a freshly mowed, striped lawn and a lime-green commercial mower at work" width="2040" height="1152" fetchpriority="high">
       <canvas id="gl" aria-hidden="true"></canvas>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <div class="light" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
       <div class="shade" aria-hidden="true"></div>
     </div>
 
@@ -96,16 +97,16 @@
 <!-- ============ BEFORE / AFTER ============ -->
 <section class="sec transform" id="transform">
   <div class="wrap">
-    <header class="head light"><p class="eyebrow">03 / The difference</p><h2>Same view. Professionally maintained.</h2><p class="sub">Drag the handle. These are illustrative renderings of the kind of result property care delivers, not completed Expert Lawns projects.</p></header>
+    <header class="head light"><p class="eyebrow">03 / Through the year</p><h2>One property. Every season, handled.</h2><p class="sub">Drag the handle to compare the same view across the year. These are illustrative photographs of a sample property, not Expert Lawns projects.</p></header>
     <div class="ba-tabs" id="baTabs" role="tablist" aria-label="Comparison"></div>
     <div class="ba" id="ba" aria-live="polite">
       <img id="baAfter" alt="" width="1600" height="1000">
       <div class="ba-before"><img id="baBefore" alt="" width="1600" height="1000"></div>
-      <span class="tag l">Before</span><span class="tag r">After</span>
+      <span class="tag l" id="tagL">Winter</span><span class="tag r" id="tagR">Summer</span>
       <div class="ba-handle" id="baHandle"><span></span></div>
       <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Before and after comparison">
     </div>
-    <p class="fine light center">Illustrative rendering. Not a photo of a completed Expert Lawns project.</p>
+    <p class="fine light center">Illustrative AI-generated photographs of a sample property. Not photos of Expert Lawns projects.</p>
   </div>
 </section>
 
@@ -157,7 +158,7 @@
         <li>Landscaping, mulching and planting, or fertilizing, weed control and snow only</li>
         <li>Tree work details, and insurance for it</li>
         <li>Seasonal contract offerings, and whether pricing is shown</li>
-        <li>Real photos of their work and equipment, to replace the illustrative renderings</li>
+        <li>Real photos of their work and equipment, to replace the illustrative AI-generated photographs</li>
       </ul>
     </details>
   </div>

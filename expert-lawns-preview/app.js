@@ -1,4 +1,4 @@
-/* Expert Lawns preview: page logic. The 3D scene (scene.js) loads lazily; everything here works without it. */
+/* Expert Lawns preview: page logic. The photographic hero (hero.js) loads lazily; everything here works without it. */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const k in (attrs || {})) { if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else if (attrs[k] != null && attrs[k] !== false) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]); } kids.flat().forEach(c => c != null && e.append(c.nodeType ? c : document.createTextNode(c))); return e; };
@@ -17,47 +17,58 @@ const SAY = {
   sum: 'Mowing, weed control and tree work keep the property looking sharp.',
   fal: 'Fertilizing and pruning get lawns and trees ready, with snow season close behind.',
 };
-const POSTER = { win: 'img/hero-win.webp', spr: 'img/hero-spr.webp', sum: 'img/hero-sum.webp', fal: 'img/hero-fal.webp' };
+const POSTER = { win: 'img/photo/hero-win', spr: 'img/photo/hero-spr', sum: 'img/photo/hero-sum', fal: 'img/photo/hero-fal' };
+/* month -> position in the year of photos: win 0, spr 1, sum 2, fal 3 (halves mean a dissolve between two photos) */
+const PHASE = [0, 0, .55, 1, 1.5, 2, 2, 2, 2.45, 3, 3.3, 4];
 
 /* ---------- services (same set as the original demo) ---------- */
 const ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const SV = [
-  { id: 'fert', cls: 's-fert', t: 'Fertilizing', d: 'Feeding the lawn so it grows thick and green.', m: [3, 4, 8, 9], s: 'Spring and fall', img: 'img/svc-fert.webp' },
-  { id: 'weed', cls: 's-weed', t: 'Weed control', d: 'Treatments that keep weeds from taking over the turf.', m: [3, 4, 5, 6, 7, 8, 9], s: 'Spring to fall', img: 'img/svc-weed.webp' },
-  { id: 'mow', cls: 's-mow', t: 'Mowing', d: 'Regular mowing keeps the property clean, sharp and professionally striped.', m: [3, 4, 5, 6, 7, 8, 9], s: 'Spring to fall', img: 'img/svc-mow.webp' },
-  { id: 'prune', cls: 's-prune', t: 'Tree pruning', d: 'Trimming for trees that are healthy, safe and good looking.', m: [1, 2, 9, 10], s: 'Late fall to early spring', img: 'img/svc-prune.webp' },
-  { id: 'tree', cls: 's-tree', t: 'Tree care and removal', d: 'Advice on caring for your trees, and removal when one has to go.', m: ALL, s: 'When needed', img: 'img/svc-tree.webp' },
-  { id: 'snow', cls: 's-snow', t: 'Snow removal', d: 'Parking lots and sidewalks cleared with the company’s own equipment.', m: [10, 11, 0, 1, 2], s: 'Winter', img: 'img/svc-snow.webp' },
-  { id: 'ice', cls: 's-ice', t: 'Ice management', d: 'Keeping lots and walkways safe when the temperature drops, so customers and staff can get in and out.', m: [10, 11, 0, 1, 2], s: 'Winter', img: 'img/svc-ice.webp' },
+  { id: 'fert', cls: 's-fert', t: 'Fertilizing', d: 'Feeding the lawn so it grows thick and green.', m: [3, 4, 8, 9], s: 'Spring and fall', img: 'img/photo/svc-fert.webp' },
+  { id: 'weed', cls: 's-weed', t: 'Weed control', d: 'Treatments that keep weeds from taking over the turf.', m: [3, 4, 5, 6, 7, 8, 9], s: 'Spring to fall', img: 'img/photo/svc-weed.webp' },
+  { id: 'mow', cls: 's-mow', t: 'Mowing', d: 'Regular mowing keeps the property clean, sharp and professionally striped.', m: [3, 4, 5, 6, 7, 8, 9], s: 'Spring to fall', img: 'img/photo/svc-mow.webp' },
+  { id: 'prune', cls: 's-prune', t: 'Tree pruning', d: 'Trimming for trees that are healthy, safe and good looking.', m: [1, 2, 9, 10], s: 'Late fall to early spring', img: 'img/photo/svc-prune.webp' },
+  { id: 'tree', cls: 's-tree', t: 'Tree care and removal', d: 'Advice on caring for your trees, and removal when one has to go.', m: ALL, s: 'When needed', img: 'img/photo/svc-tree.webp' },
+  { id: 'snow', cls: 's-snow', t: 'Snow removal', d: 'Parking lots and sidewalks cleared with the company’s own equipment.', m: [10, 11, 0, 1, 2], s: 'Winter', img: 'img/photo/svc-snow.webp' },
+  { id: 'ice', cls: 's-ice', t: 'Ice management', d: 'Keeping lots and walkways safe when the temperature drops, so customers and staff can get in and out.', m: [10, 11, 0, 1, 2], s: 'Winter', img: 'img/photo/svc-ice.webp' },
 ];
 const svById = Object.fromEntries(SV.map(v => [v.id, v]));
 
 /* ---------- state ---------- */
 const now = new Date();
-let month = now.getMonth(), playing = false, timer = 0, scene = null;
+let month = now.getMonth(), playing = false, timer = 0, hero3 = null, parts = null;
 const state = { prop: '', svc: new Set(), term: '', size: '', note: '' };
 
-/* ---------- 3D scene loader ---------- */
-const stage = $('#top'), pin = $('.pin'), gl = $('#gl'), poster = $('#poster');
-async function loadScene() {
-  if (scene || loadScene.tried) return; loadScene.tried = true;
+/* ---------- photographic hero loader ---------- */
+const stage = $('#top'), pin = $('.pin'), gl = $('#gl'), pcv = $('#fx'), poster = $('#poster');
+const small = () => innerWidth <= 900;
+const posterSrc = s => POSTER[s] + (small() ? '-m' : '') + '.webp';
+poster.setAttribute('src', posterSrc(seasonOf(month)));
+async function loadHero() {
+  if (loadHero.tried) return; loadHero.tried = true;
+  parts = (await import('./hero.js')).createParticles(pcv); parts.resize();
   try {
-    if (!('WebGLRenderingContext' in window)) throw new Error('no webgl');
-    const mod = await import('./scene.js');
-    scene = await mod.createScene(gl, { month: month + (now.getDate() - 1) / 31, onFirstFrame: () => requestAnimationFrame(() => gl.classList.add('on')) });
-    scene.setMonth(month, true);
-    onScroll(); watchVisibility(); scene.start();
-  } catch (e) { scene = null; console.info('3D scene unavailable, showing poster images instead.', e && e.message); }
+    if (!window.WebGLRenderingContext) throw new Error('no webgl');
+    const mod = await import('./hero.js');
+    hero3 = mod.createHero(gl, { phase: PHASE[month], onFirstFrame: () => requestAnimationFrame(() => gl.classList.add('on')), onFrame: (dt, st) => { parts.setPhase(st.phase); parts.step(dt, st.ptr, st.time); } });
+    await hero3.init(); hero3.resize(); hero3.setPhase(PHASE[month], true); onScroll(); watchVisibility(); hero3.start();
+  } catch (e) { hero3 = null; console.info('WebGL hero unavailable, showing the photo with simple parallax instead.', e && e.message); fallbackLoop(); }
 }
+/* no-WebGL path: the same photo, a little CSS parallax, and the weather particles still run */
+let fbRaf = 0;
+function fallbackLoop() { parts.setPhase(PHASE[month]); let last = performance.now(), t = 0; const ptr = [0, 0], tgt = fb.tgt;
+  const f = now => { fbRaf = requestAnimationFrame(f); const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; ptr[0] += (tgt[0] - ptr[0]) * .06; ptr[1] += (tgt[1] - ptr[1]) * .06;
+    poster.style.transform = 'scale(1.07) translate(' + (-ptr[0] * 7).toFixed(2) + 'px,' + (-ptr[1] * 4).toFixed(2) + 'px)'; parts.step(dt, ptr, t); }; fbRaf = requestAnimationFrame(f); }
+const fb = { tgt: [0, 0] };
 function watchVisibility() {
-  const io = new IntersectionObserver(es => { es.forEach(en => { if (!scene) return; en.isIntersecting && !document.hidden ? scene.start() : scene.stop(); }); }, { rootMargin: '120px' });
+  const io = new IntersectionObserver(es => { es.forEach(en => { if (!hero3) return; en.isIntersecting && !document.hidden ? hero3.start() : hero3.stop(); }); }, { rootMargin: '120px' });
   io.observe(stage);
-  document.addEventListener('visibilitychange', () => { if (!scene) return; document.hidden ? scene.stop() : scene.start(); });
-  addEventListener('resize', () => scene && scene.resize());
+  document.addEventListener('visibilitychange', () => { if (!hero3) return; document.hidden ? hero3.stop() : hero3.start(); });
 }
-/* start the 3D scene after the headline has animated in, so first paint and text are never blocked */
-const idle = f => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : f()), 1100);
-if (document.readyState === 'complete') idle(loadScene); else addEventListener('load', () => idle(loadScene));
+addEventListener('resize', () => { hero3 && hero3.resize(); parts && parts.resize(); });
+/* start after the headline has animated in, so first paint and text are never blocked */
+const idle = f => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : f()), 700);
+if (document.readyState === 'complete') idle(loadHero); else addEventListener('load', () => idle(loadHero));
 
 /* ---------- scroll choreography ---------- */
 const hero = $('#hero'), explore = $('#explore');
@@ -67,11 +78,11 @@ function onScroll() {
   const ho = 1 - clamp((p - .08) / .22), eo = clamp((p - .38) / .2) * (1 - clamp((p - .92) / .08));
   pin.style.setProperty('--ho', ho.toFixed(3)); pin.style.setProperty('--eo', eo.toFixed(3));
   hero.setAttribute('aria-hidden', ho < .3 ? 'true' : 'false'); explore.classList.toggle('on', eo > .5);
-  if (scene) scene.setScroll(p);
+  if (hero3) hero3.setScroll(p);
 }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
-if (!coarse) stage.addEventListener('pointermove', e => { if (!scene) return; const r = stage.getBoundingClientRect(); scene.setPointer(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / innerHeight) * 2 - 1); });
+if (!coarse) stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * 2 - 1, y = ((e.clientY - r.top) / innerHeight) * 2 - 1; if (hero3) hero3.setPointer(x, y); else { fb.tgt[0] = x; fb.tgt[1] = y; } });
 
 /* ---------- season dock ---------- */
 const range = $('#mRange'), mName = $('#mName'), seasonBtns = $$('#seasonBtns button'), exTitle = $('#exTitle'), exSay = $('#exSay'), exList = $('#exList');
@@ -82,7 +93,7 @@ function setMonth(m, opts = {}) {
   seasonBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.s === s)));
   exTitle.textContent = 'In ' + MN[month] + ': ' + SN[s]; exSay.textContent = SAY[s];
   exList.replaceChildren(...SV.filter(v => v.m.includes(month)).map(v => h('li', null, v.t)));
-  if (scene) scene.setMonth(month); else if (poster.getAttribute('src') !== POSTER[s]) poster.setAttribute('src', POSTER[s]);
+  if (hero3) hero3.setPhase(PHASE[month]); else { if (parts) parts.setPhase(PHASE[month]); poster.setAttribute('src', posterSrc(s)); }
   $$('.svc').forEach((el, i) => el.classList.toggle('live', svById[el.dataset.id].m.includes(month) && el.dataset.id !== 'tree'));
   if (!opts.keepPlay && !opts.fromPlay) stopPlay();
 }
@@ -174,12 +185,12 @@ SV.forEach((v, i) => {
 
 /* ---------- before / after ---------- */
 const BA = [
-  { id: 'lawn', label: 'Overgrown to maintained', a: 'img/ba-lawn-a.webp', b: 'img/ba-lawn-b.webp', alt: 'A tall, overgrown lawn compared with the same lawn mowed and striped' },
-  { id: 'weed', label: 'Weedy to healthy turf', a: 'img/ba-weed-a.webp', b: 'img/ba-weed-b.webp', alt: 'Weedy, patchy turf compared with thick healthy grass' },
-  { id: 'snow', label: 'Snowed in to cleared', a: 'img/ba-snow-a.webp', b: 'img/ba-snow-b.webp', alt: 'A snow-covered parking lot compared with the same lot plowed and cleared' },
+  { label: 'Winter to summer', a: 'img/photo/cmp-win.webp', b: 'img/photo/cmp-sum.webp', ta: 'Winter', tb: 'Summer', alt: 'the same property in deep winter and in summer' },
+  { label: 'Spring to fall', a: 'img/photo/cmp-spr.webp', b: 'img/photo/cmp-fal.webp', ta: 'Spring', tb: 'Fall', alt: 'the same property in spring and in fall' },
+  { label: 'Fall to winter', a: 'img/photo/cmp-fal.webp', b: 'img/photo/cmp-win.webp', ta: 'Fall', tb: 'Winter', alt: 'the same property in fall and in winter' },
 ];
 const ba = $('#ba'), baR = $('#baRange'), tabs = $('#baTabs');
-function setBA(i) { const x = BA[i]; $('#baBefore').src = x.a; $('#baAfter').src = x.b; $('#baBefore').alt = 'Before: ' + x.alt; $('#baAfter').alt = 'After: ' + x.alt; $$('button', tabs).forEach((b, k) => b.setAttribute('aria-selected', String(k === i))); setP(50); baR.value = 50; }
+function setBA(i) { const x = BA[i]; $('#baBefore').src = x.a; $('#baAfter').src = x.b; $('#baBefore').alt = x.ta + ': ' + x.alt; $('#baAfter').alt = x.tb + ': ' + x.alt; $('#tagL').textContent = x.ta; $('#tagR').textContent = x.tb; $$('button', tabs).forEach((b, k) => b.setAttribute('aria-selected', String(k === i))); setP(50); baR.value = 50; }
 function setP(v) { ba.style.setProperty('--p', v + '%'); }
 BA.forEach((x, i) => tabs.append(h('button', { type: 'button', role: 'tab', onclick: () => setBA(i) }, x.label)));
 baR.addEventListener('input', () => setP(baR.value));
