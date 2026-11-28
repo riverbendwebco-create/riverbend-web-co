@@ -113,7 +113,7 @@ function build(d){
   if(/^(the\s+)?cleaning\s+mom+a\b/i.test(C.name)||C.variant==='homy'){ document.body.className='t-hc'; const pg=homy(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mutual'){ document.body.className='t-mw'; const pg=mutual(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='kcwash'){ document.body.className='t-kc'; const pg=kcWash(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
-  if(C.variant==='elawn'){ document.body.className='t-el'; const pg=elawn(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='elawn'){ const eq=new URLSearchParams(location.search); if(window.top===window&&eq.get('old')!=='1'&&!eq.get('view')){ location.replace('/expert-lawns-preview/'); return; } document.body.className='t-el'; const pg=elawn(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='bloom'){ document.body.className='t-bl'; const pg=bloomTattoo(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='becwar'){ document.body.className='t-bw'; const pg=becwar(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='zephyr'){ document.body.className='t-zp'; const pg=zephyr(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); zpNav(); return; }
