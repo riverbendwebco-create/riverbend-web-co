@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.weather.gov; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<title>Expert Lawns | Lawn Care, Tree Services and Snow Management in Dubuque, Iowa</title>
+<meta name="description" content="Expert Lawns is an owner-operated lawn care, tree service and snow removal company in Dubuque, Iowa. Fertilizing, weed control, mowing, tree pruning, snow removal and ice management. Call (563) 580-1130.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#092D20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap">
+<link rel="preload" as="image" href="img/hero-sum.webp" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LandscapingBusiness","name":"Expert Lawns","telephone":"+1-563-580-1130","address":{"@type":"PostalAddress","streetAddress":"1564 Central Ave, Suite B","addressLocality":"Dubuque","addressRegion":"IA","postalCode":"52001","addressCountry":"US"},"areaServed":"Dubuque, Iowa"}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Expert Lawns, back to top">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#B6E84B"/><path d="M8 23C8 13 13 8 24 7c0 10-5 16-16 16z" fill="#092D20"/><path d="M9 22L19 13" stroke="#B6E84B" stroke-width="2" stroke-linecap="round"/></svg>
+      <b>Expert Lawns</b>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#seasons">Seasons</a><a href="#services">Services</a><a href="#transform">Results</a><a href="#bid">Request a Bid</a><a href="#why">Why Expert Lawns</a>
+    </nav>
+    <a class="call" href="tel:+15635801130" data-mag><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>(563) 580-1130</span></a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ STAGE: hero + season explorer on one pinned 3D scene ============ -->
+<section class="stage" id="top" aria-label="Expert Lawns, year-round property care">
+  <div class="pin">
+    <div class="scene" id="scene">
+      <img class="poster" id="poster" src="img/hero-sum.webp" alt="A commercial property with a striped lawn, glass-front building and a lawn crew mowing" width="1600" height="900" fetchpriority="high">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero" id="hero">
+      <div class="hero-in">
+        <p class="eyebrow">Dubuque's year-round property care</p>
+        <h1><span>Exceptional properties.</span><span class="lime">Every season.</span></h1>
+        <p class="lede">Professional lawn care, tree services, and snow management. One local team, all year long.</p>
+        <div class="cta">
+          <a class="btn primary" href="#bid" data-mag>Request a Bid</a>
+          <a class="btn glass" href="#services" data-mag>Explore Services</a>
+        </div>
+        <a class="herocall" href="tel:+15635801130"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Call or text <b>(563) 580-1130</b></a>
+      </div>
+      <aside class="wx glass-card" id="wxHero" aria-label="Dubuque weather"></aside>
+    </div>
+
+    <div class="explore" id="explore" aria-live="polite">
+      <div class="explore-in glass-card">
+        <p class="eyebrow">01 / The same property, all year</p>
+        <h2 id="exTitle">Summer</h2>
+        <p id="exSay"></p>
+        <ul class="inseason" id="exList" aria-label="Services active this month"></ul>
+        <p class="fine">Typical Iowa timing. The crew sets the real schedule with you.</p>
+      </div>
+    </div>
+
+    <div class="dock glass-card" id="dock" role="group" aria-label="Season and month">
+      <div class="seasons" id="seasonBtns" role="tablist" aria-label="Seasons">
+        <button type="button" role="tab" data-s="spr">Spring</button>
+        <button type="button" role="tab" data-s="sum">Summer</button>
+        <button type="button" role="tab" data-s="fal">Fall</button>
+        <button type="button" role="tab" data-s="win">Winter</button>
+      </div>
+      <div class="month">
+        <label for="mRange"><span class="sr">Month of the year:</span> <b id="mName">July</b></label>
+        <input id="mRange" type="range" min="0" max="11" step="1" value="6" aria-valuetext="July">
+        <div class="mticks" aria-hidden="true"><i>J</i><i>F</i><i>M</i><i>A</i><i>M</i><i>J</i><i>J</i><i>A</i><i>S</i><i>O</i><i>N</i><i>D</i></div>
+      </div>
+      <button type="button" class="play" id="play" aria-pressed="false">Play the year</button>
+    </div>
+    <div class="scrollcue" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<section class="wxsec" aria-label="Dubuque weather"><aside class="wx glass-card dark" id="wxSec"></aside></section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <header class="head"><p class="eyebrow dk">02 / Services</p><h2>Everything the property needs, all year.</h2><p class="sub">Services glow when they are in season for the month you picked above. Tap any card to start a bid.</p></header>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section class="sec transform" id="transform">
+  <div class="wrap">
+    <header class="head light"><p class="eyebrow">03 / The difference</p><h2>Same view. Professionally maintained.</h2><p class="sub">Drag the handle. These are illustrative renderings of the kind of result property care delivers, not completed Expert Lawns projects.</p></header>
+    <div class="ba-tabs" id="baTabs" role="tablist" aria-label="Comparison"></div>
+    <div class="ba" id="ba" aria-live="polite">
+      <img id="baAfter" alt="" width="1600" height="1000">
+      <div class="ba-before"><img id="baBefore" alt="" width="1600" height="1000"></div>
+      <span class="tag l">Before</span><span class="tag r">After</span>
+      <div class="ba-handle" id="baHandle"><span></span></div>
+      <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Before and after comparison">
+    </div>
+    <p class="fine light center">Illustrative rendering. Not a photo of a completed Expert Lawns project.</p>
+  </div>
+</section>
+
+<!-- ============ BID BUILDER ============ -->
+<section class="sec bid" id="bid">
+  <div class="wrap">
+    <header class="head"><p class="eyebrow dk">04 / Request a bid</p><h2>Tell us about the property.</h2><p class="sub">Pick what fits. Your request builds on the right. Nothing is sent until you tap the button, and it opens in your own messaging app.</p></header>
+    <div class="cfg">
+      <div class="cfg-main">
+        <fieldset class="step"><legend><span>1</span> What kind of property?</legend><div class="choice" id="cProp"></div></fieldset>
+        <fieldset class="step"><legend><span>2</span> What do you need?</legend><div class="choice multi" id="cSvc"></div></fieldset>
+        <fieldset class="step"><legend><span>3</span> Contract or one-time?</legend><div class="choice two" id="cTerm"></div></fieldset>
+        <fieldset class="step"><legend><span>4</span> About how big?</legend><div class="choice four" id="cSize"></div></fieldset>
+        <fieldset class="step"><legend><span>5</span> Anything else?</legend><label class="sr" for="cNote">Address or notes</label><input id="cNote" type="text" maxlength="120" placeholder="Address or anything else we should know (optional)" autocomplete="off"></fieldset>
+      </div>
+      <aside class="cfg-side">
+        <div class="summary glass-card dark" id="summary">
+          <p class="eyebrow">Your request</p>
+          <ul id="sumList"></ul>
+          <div class="phone" aria-label="Text message preview"><div class="ph-h"><b>Expert Lawns</b><span>(563) 580-1130</span></div><p class="bubble" id="sms"></p></div>
+          <a class="btn primary wide" id="smsBtn" href="#" data-mag>Text my request</a>
+          <a class="btn glass wide" href="tel:+15635801130">Or call (563) 580-1130</a>
+          <p class="fine light">Opens your messaging app with this text. You choose whether to send it.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="sec why" id="why">
+  <div class="wrap">
+    <header class="head light"><p class="eyebrow">05 / Why Expert Lawns</p><h2>One local company, spring through snow.</h2></header>
+    <div class="why-grid">
+      <article><b>Owner-operated</b><p>A local company run by its owner, based in Dubuque.</p></article>
+      <article><b>Turf specialists</b><p>Experienced lawn specialists handle the fertilizing and weed control.</p></article>
+      <article><b>Its own snow equipment</b><p>Snow and ice management is done with the company's own fleet.</p></article>
+      <article><b>Built for commercial</b><p>Businesses and HOAs are the focus, with residential properties served too.</p></article>
+    </div>
+    <details class="verify glass-card dark">
+      <summary>Owner checklist: details to confirm before launch</summary>
+      <p>This page is a design demonstration. These items come from public listings and need the owner's confirmation before they appear as fact:</p>
+      <ul>
+        <li>Whether goexpertlawn.com is their current site and whether they want a new one</li>
+        <li>Years in business, owner name and how to credit it</li>
+        <li>Hours, email, logo and social pages</li>
+        <li>Service area (towns or counties)</li>
+        <li>Homeowner service for lawns and snow, or commercial only</li>
+        <li>Landscaping, mulching and planting, or fertilizing, weed control and snow only</li>
+        <li>Tree work details, and insurance for it</li>
+        <li>Seasonal contract offerings, and whether pricing is shown</li>
+        <li>Real photos of their work and equipment, to replace the illustrative renderings</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow dk">06 / Contact</p>
+      <h2>Let's keep your property in shape.</h2>
+      <p class="sub">Based in Dubuque, Iowa. Service area to be confirmed with the owner.</p>
+      <div class="cta"><a class="btn primary dark" href="tel:+15635801130" data-mag>Call (563) 580-1130</a><a class="btn outline" href="#bid">Request a Bid</a></div>
+    </div>
+    <address class="addr">
+      <b>Expert Lawns</b>
+      <span>1564 Central Ave, Suite B<br>Dubuque, IA 52001</span>
+      <a href="tel:+15635801130">(563) 580-1130</a>
+      <small>Hours are not published yet. Call to confirm.</small>
+    </address>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><b>Expert Lawns</b><span>1564 Central Ave, Suite B, Dubuque, IA 52001</span><a href="tel:+15635801130">(563) 580-1130</a><em>Demonstration website by Riverbend Web Co.</em></div></footer>
+
+<div class="rbbar"><div><b>Website preview for Expert Lawns</b><span class="tag-demo">Demo · sample content</span><p>Designed by Riverbend Web Co., Dubuque. $0 down, you own your domain.</p></div><a href="https://riverbendwebco.com/#contact" target="_blank" rel="noopener">Make it yours</a></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>elp shot</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+/* Renders one still from the Expert Lawns scene.  /tools/elp_shot.html?shot=hero-win&w=1600&h=1000
+   Used to make the images in /expert-lawns-preview/img. Not part of the public site. */
+import { createScene } from '/expert-lawns-preview/scene.js';
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1600, H = +q.get('h') || 1000;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H; cv.style.width = '100vw'; cv.style.height = 'auto';
+const SHOTS = {
+  'hero-win':  { month: 0,  cam: { p: [9, 5.4, 46], t: [-14, 4.6, -6], fov: 36 }, look: { plow: 30, truck: { x: 9, z: 3.4, ry: .05 } } },
+  'hero-spr':  { month: 4,  cam: { p: [9, 5.4, 46], t: [-14, 4.6, -6], fov: 36 } },
+  'hero-sum':  { month: 6,  cam: { p: [9, 5.4, 46], t: [-14, 4.6, -6], fov: 36 } },
+  'hero-fal':  { month: 9,  cam: { p: [9, 5.4, 46], t: [-14, 4.6, -6], fov: 36 } },
+  'svc-fert':  { month: 3,  cam: { p: [10, 2.4, 29], t: [2, .5, 18], fov: 38 }, grass: [4, 22, 9] },
+  'svc-weed':  { month: 5,  cam: { p: [-2, 1.5, 24], t: [-1, .25, 16], fov: 38 }, look: { weed: .95 }, grass: [-1, 19, 8] },
+  'svc-mow':   { month: 6,  cam: { p: [22, 2.6, 30], t: [4, .9, 20], fov: 36 }, look: { mower: { x: 8, z: 21, ry: .25 } }, grass: [8, 22, 9] },
+  'svc-prune': { month: 2,  cam: { p: [-12, 3.4, 27], t: [-26, 5.2, 15], fov: 40 } },
+  'svc-tree':  { month: 7,  cam: { p: [38, 2.6, 24], t: [28, 4.5, 12], fov: 40 } },
+  'svc-snow':  { month: 0,  cam: { p: [9, 2.4, 11.5], t: [-4, 1.1, 3], fov: 40 }, look: { plow: 2, truck: { x: -3, z: 3.1, ry: .35 } } },
+  'svc-ice':   { month: 11, cam: { p: [15, 1.4, 2.4], t: [-12, .25, 1.6], fov: 46 }, look: { plow: 30, truck: false } },
+  'ba-lawn-a': { month: 6,  cam: { p: [6, 2.8, 30], t: [0, .6, 15], fov: 42 }, look: { overgrown: 1, weed: .6 }, grass: [0, 20, 11] },
+  'ba-lawn-b': { month: 6,  cam: { p: [6, 2.8, 30], t: [0, .6, 15], fov: 42 }, look: { overgrown: 0, weed: 0 }, grass: [0, 20, 11] },
+  'ba-weed-a': { month: 5,  cam: { p: [0, 1.2, 22], t: [0, .1, 14], fov: 40 }, look: { weed: 1 }, grass: [0, 17, 7] },
+  'ba-weed-b': { month: 5,  cam: { p: [0, 1.2, 22], t: [0, .1, 14], fov: 40 }, look: { weed: 0 }, grass: [0, 17, 7] },
+  'ba-snow-a': { month: 0,  cam: { p: [-24, 5.5, 18], t: [-2, 1, 1], fov: 40 }, look: { plow: -40, mower: false, truck: false } },
+  'ba-snow-b': { month: 0,  cam: { p: [-24, 5.5, 18], t: [-2, 1, 1], fov: 40 }, look: { plow: 30, mower: false, truck: { x: -4, z: 3.6, ry: .08 } } },
+};
+const S = SHOTS[q.get('shot')] || SHOTS['hero-sum'];
+if (q.get('month')) S.month = +q.get('month');
+try {
+  const sc = await createScene(cv, { still: true, month: S.month, noParticles: false });
+  sc.setLook({ wind: 0, freeze: true, ...(S.look || {}) });
+  if (S.grass) sc.focusGrass(...[S.grass[0], S.grass[1], S.grass[2]]);
+  sc.setCamera(S.cam); sc.setMonth(S.month, true); sc.setTime(4);
+  sc.renderOnce(W, H, 4);
+  document.title = 'ready';
+  window.__sc = sc;
+} catch (e) { document.title = 'error ' + e.message; console.error(e); }
+</script>
