@@ -1,10 +1,11 @@
-# Auto-merges Owen's demo pull requests so they go live without waiting on Kruz.
+# Auto-merges demo and website-preview pull requests so they go live without waiting on Kruz.
 #
-# A pull request from oseffrood9681-web is approved and merged automatically when
-# EVERY changed file is demo work:
+# A pull request from oseffrood9681-web (Owen) or realkite11 (Claude) is approved and merged
+# automatically when EVERY changed file is demo or preview work:
 #   demo/**                 (generated demo page and demo data)
 #   tools/demo_template.js  (demo layouts)
 #   tools/build_demo.py     (demo builder)
+#   <name>-preview/**       (standalone, noindex website previews, e.g. expert-lawns-preview/)
 # Anything else (index.html, studio/, apps-script/, this workflow) still needs
 # Kruz's approval, because apps-script/backend.js runs as Kruz's Google account.
 #
@@ -35,7 +36,7 @@ concurrency:
 jobs:
   auto-merge:
     if: >-
-      github.event.pull_request.user.login == 'oseffrood9681-web' &&
+      contains(fromJSON('["oseffrood9681-web","realkite11"]'), github.event.pull_request.user.login) &&
       github.event.pull_request.draft == false &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.base.ref == 'main'
@@ -52,7 +53,7 @@ jobs:
           files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename')
           echo "Changed files:"
           echo "$files"
-          other=$(printf '%s\n' "$files" | grep -Ev '^(demo/.+|tools/demo_template\.js|tools/build_demo\.py)$' || true)
+          other=$(printf '%s\n' "$files" | grep -Ev '^(demo/.+|tools/demo_template\.js|tools/build_demo\.py|[a-z0-9-]+-preview/.+)$' || true)
           if [ -n "$other" ]; then
             echo "Not auto-merging. These need Kruz's approval:"
             echo "$other"
