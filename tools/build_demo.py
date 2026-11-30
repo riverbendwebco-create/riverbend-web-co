@@ -782,8 +782,7 @@ body.t-bl{background:#0a0a0a}
 .kc-line::after{content:"";position:absolute;left:0;right:0;top:100%;height:44px;background:radial-gradient(circle,rgba(255,255,255,.95) 1.6px,transparent 2.4px) 0 0/26px 20px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent);opacity:.8}
 .kc-fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9}
 .kc-wsh.washing .kc-line{opacity:1}.kc-wsh.washed .kc-film,.kc-wsh.washed .kc-line{display:none}
-.kc-film.intro{clip-path:inset(0 0 0 0);animation:kcwipe 1.5s cubic-bezier(.45,0,.2,1) .25s forwards}.kc-line.intro{top:0;opacity:1;animation:kcline 1.5s cubic-bezier(.45,0,.2,1) .25s forwards}
-@keyframes kcwipe{to{clip-path:inset(100% 0 0 0)}}@keyframes kcline{70%{opacity:1}to{top:100%;opacity:0}}
+.kc-film.intro{clip-path:inset(0 0 0 0)}.kc-line.intro{display:none}
 /* hero */
 .kc-hero{background:linear-gradient(180deg,var(--ice2),#fff);overflow:hidden}.kc-hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
 .kc-badge{display:inline-block;background:var(--ice);color:var(--blue);font:700 .82rem var(--bf);letter-spacing:.04em;padding:7px 12px;border-radius:8px;margin-bottom:18px}
