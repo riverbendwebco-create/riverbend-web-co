@@ -780,6 +780,7 @@ body.t-bl{background:#0a0a0a}
 .kc-film{position:absolute;inset:0;z-index:6;pointer-events:none;background:rgba(150,165,175,.10);-webkit-backdrop-filter:grayscale(.8) contrast(.86) brightness(.97) blur(1.6px);backdrop-filter:grayscale(.8) contrast(.86) brightness(.97) blur(1.6px);clip-path:inset(var(--e,0px) 0 0 0)}
 .kc-line{position:absolute;left:0;right:0;top:var(--e,0px);height:26px;margin-top:-13px;z-index:7;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.92) 42%,rgba(110,200,244,.95) 52%,rgba(255,255,255,.55) 62%,rgba(255,255,255,0));transition:opacity .2s}
 .kc-line::after{content:"";position:absolute;left:0;right:0;top:100%;height:44px;background:radial-gradient(circle,rgba(255,255,255,.95) 1.6px,transparent 2.4px) 0 0/26px 20px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent);opacity:.8}
+.kc-fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9}
 .kc-wsh.washing .kc-line{opacity:1}.kc-wsh.washed .kc-film,.kc-wsh.washed .kc-line{display:none}
 .kc-film.intro{clip-path:inset(0 0 0 0);animation:kcwipe 1.5s cubic-bezier(.45,0,.2,1) .25s forwards}.kc-line.intro{top:0;opacity:1;animation:kcline 1.5s cubic-bezier(.45,0,.2,1) .25s forwards}
 @keyframes kcwipe{to{clip-path:inset(100% 0 0 0)}}@keyframes kcline{70%{opacity:1}to{top:100%;opacity:0}}
