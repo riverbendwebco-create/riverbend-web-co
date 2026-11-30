@@ -1,5 +1,5 @@
 name: Hero assets
-# Runs only on the hero-assets branch: downloads source media for the hero and extracts preview frames.
+# Runs only on the hero-assets branch: downloads candidate photos and builds a labelled contact sheet.
 on:
   push:
     branches: [hero-assets]
@@ -11,20 +11,59 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q pillow
       - run: |
-          mkdir -p assets-src/vid assets-src/sheets
-          # Pixabay Content License (free for commercial use)
-          curl -fsSL "https://cdn.pixabay.com/video/2020/06/06/41281-428319228_large.mp4" -o assets-src/vid/eagle-41281.mp4 || echo "41281 failed"
-          curl -fsSL "https://cdn.pixabay.com/video/2023/05/25/164520-830737681_large.mp4" -o assets-src/vid/eagle-164520.mp4 || echo "164520 failed"
-          ls -la assets-src/vid
-          for f in assets-src/vid/*.mp4; do
-            n=$(basename "$f" .mp4)
-            ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration -of csv=p=0 "$f" > "assets-src/sheets/$n.txt" || true
-            # contact sheet: one frame every 0.5 s
-            ffmpeg -v error -i "$f" -vf "fps=2,scale=320:-1,tile=6x10" -frames:v 1 "assets-src/sheets/$n-overview.jpg"
-          done
+          mkdir -p assets-src/food
+          cat > ids.txt <<'IDS'
+          1551183053-bf91a1d81141
+          1414235077428-338989a2e8c0
+          1595295333158-4742f28fbd85
+          1555396273-367ea4eb4db5
+          1574071318508-1cdbab80d002
+          1621996346565-e3dbc646d9a9
+          1510812431401-41d2bd2722f3
+          1559339352-11d035aa65de
+          1600891964092-4316c288032e
+          1473093295043-cdd812d0e601
+          1517248135467-4c7edcad34c4
+          1645112411341-6c4fd023714a
+          1571877227200-a0d98ea607e9
+          1574894709920-11b28e7367e3
+          1515516969-d4008cc6241a
+          1628840042765-356cda07504e
+          1550304943-4f24f54ddde9
+          1572695157366-5e585ab2b69f
+          1599487488170-d11ec9c172f0
+          1573140401552-3fab0b24306f
+          1607920591413-4ec007e70023
+          1619740455993-9e612b1af08a
+          1556679343-c7306c1976bc
+          1761712826051-b873907fb5d3
+          1608897013039-887f21d8c804
+          1626844131082-256783844137
+          1611270629569-8b357cb88da9
+          1534422298391-e4f8c172dddb
+          1513104890138-7c749659a591
+          1565299624946-b28f40a0ae38
+          IDS
+          while read id; do id=$(echo $id|xargs); [ -z "$id" ] && continue
+            curl -fsSL "https://images.unsplash.com/photo-$id?auto=format&fit=crop&w=360&h=260&q=60&fm=jpg" -o "assets-src/food/$id.jpg" || echo "MISSING $id"
+          done < ids.txt
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw
+          import os
+          ids=[l.strip() for l in open('ids.txt') if l.strip()]
+          W,H=360,290; cols=6; rows=(len(ids)+cols-1)//cols
+          S=Image.new('RGB',(W*cols,H*rows),'white'); d=ImageDraw.Draw(S)
+          for i,idd in enumerate(ids):
+              x,y=(i%cols)*W,(i//cols)*H
+              p='assets-src/food/'+idd+'.jpg'
+              if os.path.exists(p): S.paste(Image.open(p).convert('RGB').resize((360,260)),(x,y))
+              else: d.rectangle([x,y,x+359,y+259],fill='red')
+              d.text((x+4,y+264),str(i+1)+' '+idd,fill='black')
+          S.save('assets-src/food-sheet.jpg',quality=80)
+          PY
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add assets-src && git commit -m "Fetch hero source media [skip ci]" && git push
+          git add assets-src && git commit -m "Food photo candidates [skip ci]" && git push
