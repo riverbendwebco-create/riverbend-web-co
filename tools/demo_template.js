@@ -5591,15 +5591,16 @@ function rollinCatering(C){
   return h('div',{class:'ri ri-catpage'},nav,h('main',null,hero,body),foot);
 }
 /* ===================== TABLE ORDER (restaurant ordering demo) =====================
-   Online ordering on the restaurant's own site: pickup or delivery, a live delivery quote,
-   tip, Square checkout, order tracking, a phone-number rewards portal with a text code,
-   and a restaurant view showing how the ticket reaches Square POS and where the money goes.
-   Everything here is simulated in the browser (localStorage); nothing is charged or sent. */
+   Online ordering on the restaurant's own site: pickup or delivery (customer picks DoorDash or
+   Uber Eats, each with its own quote), Square checkout, live order tracking, a phone-number rewards
+   portal with a text code, and a "behind the scenes" view showing the Square POS ticket and where
+   the money goes. Everything is simulated in the browser (localStorage); nothing is charged or sent. */
+const TRP=id=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=600&h=600&q=70';
 const TR_MENU=[
   ['Starters','Garlic Bread',7,'Toasted Italian loaf, garlic butter, parsley, marinara for dipping','1573140401552-3fab0b24306f'],
   ['Starters','Bruschetta',10,'Grilled bread, tomato, basil, olive oil','1572695157366-5e585ab2b69f'],
   ['Starters','Caesar Salad',9,'Romaine, parmesan, house croutons, Caesar dressing','1550304943-4f24f54ddde9'],
-  ['Starters','Fried Calamari',13,'Lemon, marinara',''],
+  ['Starters','Fried Calamari',13,'Lightly breaded, lemon, marinara',''],
   ['Pasta','Spaghetti & Meatballs',17,'House meatballs, marinara, parmesan','1515516969-d4008cc6241a'],
   ['Pasta','Fettuccine Alfredo',16,'Cream, butter, parmesan','1645112411341-6c4fd023714a'],
   ['Pasta','Lasagna',18,'Layers of beef ragu, ricotta and mozzarella','1574894709920-11b28e7367e3'],
@@ -5617,165 +5618,187 @@ const TR_MENU=[
   ['Drinks','Soft Drink',3,'Coke, Diet Coke, Sprite or root beer',''],
   ['Drinks','Iced Tea',3,'Fresh brewed, unsweetened','1556679343-c7306c1976bc'],
   ['Drinks','Italian Soda',4,'Raspberry, peach or vanilla','']
-].map(([group,name,price,desc,ph],i)=>({id:'m'+i,group,name,price,desc,photo:ph?'https://images.unsplash.com/photo-'+ph+'?auto=format&fit=crop&w=720&h=520&q=70':''}));
+].map(([group,name,price,desc,ph],i)=>({id:'m'+i,group,name,price,desc,photo:ph?TRP(ph):''}));
 const TR_REWARDS=[
   {id:'drink',pts:40,label:'Free soft drink',hint:'Adds a soft drink to your order',match:/^(soft drink|iced tea|italian soda)$/i,add:'Soft Drink'},
   {id:'dessert',pts:80,label:'Free tiramisu',hint:'Adds a tiramisu to your order',match:/^tiramisu$/i,add:'Tiramisu'},
   {id:'sub',pts:120,label:'Free sub',hint:'Any sub in your order is on us',group:'Subs'},
   {id:'pasta',pts:180,label:'Free pasta dinner',hint:'Any pasta in your order is on us',group:'Pasta'}
 ];
+const TR_PROV={doordash:{name:'DoorDash',api:'DoorDash Drive',color:'#EB1700',courier:'Dasher'},uber:{name:'Uber Eats',api:'Uber Direct',color:'#06C167',courier:'Uber Eats courier'}};
 const TR_TAX=0.07, TR_START_PTS=120;
 const trMoney=n=>'$'+(Math.round(n*100)/100).toFixed(2);
 function trPrice(p){ if(typeof p==='number') return p; const m=String(p||'').match(/(\d+(?:\.\d{1,2})?)/); return m?parseFloat(m[1]):0; }
 function trHash(s){ let x=2166136261; for(const c of String(s)){ x^=c.charCodeAt(0); x=Math.imul(x,16777619); } return (x>>>0); }
 
 function tableOrder(C){
-  const brand=String(C.x.brand||C.name.replace(/\s*demo\s*$/i,'')||'Restaurant');
-  const city=C.city||'Dubuque, IA';
-  const KEY='trDemo:'+(C.name||'x');
+  const isTest=/^test restaurant demo$/i.test(C.name.trim());
+  const brand=String(C.x.brand||(isTest?'Cortelli’s':C.name)||'Restaurant');
+  const city=C.city||'Dubuque, IA', town=city.split(',')[0];
+  const KEY='trDemo2:'+(C.name||'x');
   const menu=(C.items.length?C.items.map((i,ix)=>({id:'c'+ix,group:i.group||'Menu',name:i.name,price:trPrice(i.price),desc:i.desc||'',photo:i.photo||''})):TR_MENU).filter(i=>i.price>0);
   const byName=n=>menu.find(i=>i.name.toLowerCase()===String(n).toLowerCase());
-  /* ---------- state (browser only) ---------- */
+  /* ---------- state (this browser only) ---------- */
   let S={cart:[],mode:'delivery',addr:'',provider:'doordash',tip:0.18,accounts:{},session:'',reward:'',orders:[]};
   try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object') S=Object.assign(S,s); }catch(e){}
+  if(!TR_PROV[S.provider]) S.provider='doordash';
   const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
   const acct=()=>S.session&&S.accounts[S.session]?S.accounts[S.session]:null;
-  const provName=()=>S.provider==='uber'?'Uber Direct':'DoorDash Drive';
-  const provShort=()=>S.provider==='uber'?'Uber':'DoorDash';
+  const P=()=>TR_PROV[S.provider];
+  const put=(el,...k)=>el.replaceChildren(...k.flat(9).filter(x=>x!=null&&x!==false));
 
-  /* ---------- money ---------- */
-  function quote(){
-    if(S.mode!=='delivery'||!/\d+\s+\S+/.test(S.addr)) return null;
-    const miles=1.2+(trHash(S.addr.toLowerCase().replace(/\s+/g,' ').trim())%470)/100;   // 1.2 to 5.9 miles
-    let fee=Math.min(10.99,6.99+Math.max(0,miles-1.5)*0.9); if(S.provider==='uber') fee=Math.max(6.49,fee-0.35);
-    fee=Math.floor(fee)+0.99; if(fee>10.99) fee=10.99;
-    return {miles:Math.round(miles*10)/10,fee,eta:22+Math.round(miles*3.2)};
+  /* ---------- quotes and totals ---------- */
+  function quotes(){
+    if(!/\d+\s+\S+/.test(S.addr)) return null;
+    const miles=1.2+(trHash(S.addr.toLowerCase().replace(/\s+/g,' ').trim())%470)/100;
+    const base=Math.min(10.99,6.99+Math.max(0,miles-1.5)*0.9);
+    const r=f=>{ f=Math.floor(f)+0.99; return Math.min(10.99,Math.max(6.49,f)); };
+    const dd=r(base), ub=dd<=6.99?7.49:Math.round((dd-0.5)*100)/100;
+    return {miles:Math.round(miles*10)/10,doordash:{fee:dd,eta:22+Math.round(miles*3.2)},uber:{fee:ub,eta:24+Math.round(miles*3.4)}};
   }
   function rewardLine(){
     const r=TR_REWARDS.find(x=>x.id===S.reward), a=acct(); if(!r||!a) return null;
-    const lines=S.cart.map(l=>({l,it:menu.find(m=>m.id===l.id)})).filter(o=>o.it&&(r.group?o.it.group===r.group:r.match.test(o.it.name)));
-    if(!lines.length) return {r,amt:0};
-    return {r,amt:Math.max(...lines.map(o=>o.it.price))};
+    const ls=S.cart.map(l=>menu.find(m=>m.id===l.id)).filter(it=>it&&(r.group?it.group===r.group:r.match.test(it.name)));
+    return {r,amt:ls.length?Math.max(...ls.map(i=>i.price)):0};
   }
   function totals(){
     const sub=S.cart.reduce((t,l)=>{ const it=menu.find(m=>m.id===l.id); return t+(it?it.price*l.qty:0); },0);
-    const rw=rewardLine(), disc=rw?rw.amt:0, q=quote();
+    const rw=rewardLine(), disc=rw?rw.amt:0, Q=quotes(), q=Q?Q[S.provider]:null;
     const food=Math.max(0,sub-disc), tax=Math.round(food*TR_TAX*100)/100;
     const del=S.mode==='delivery'&&q?q.fee:0, tip=Math.round(food*S.tip*100)/100;
-    return {sub,disc,rw,food,tax,del,tip,total:Math.round((food+tax+del+tip)*100)/100,q,count:S.cart.reduce((t,l)=>t+l.qty,0)};
+    return {sub,disc,rw,food,tax,del,tip,total:Math.round((food+tax+del+tip)*100)/100,Q,q,count:S.cart.reduce((t,l)=>t+l.qty,0)};
   }
 
-  /* ---------- small UI helpers ---------- */
+  /* ---------- small helpers ---------- */
   const toastBox=h('div',{class:'tr-toasts','aria-live':'polite'});
   function toast(title,msg,ms){ const t=h('div',{class:'tr-toast'},h('b',null,title),msg?h('span',null,msg):null); toastBox.append(t); requestAnimationFrame(()=>t.classList.add('on')); setTimeout(()=>{ t.classList.remove('on'); setTimeout(()=>t.remove(),300); },ms||4200); }
   const icon=(d,s)=>{ const sv=document.createElementNS('http://www.w3.org/2000/svg','svg'); sv.setAttribute('viewBox','0 0 24 24'); sv.setAttribute('width',s||18); sv.setAttribute('height',s||18); sv.setAttribute('aria-hidden','true'); sv.setAttribute('fill','none'); sv.setAttribute('stroke','currentColor'); sv.setAttribute('stroke-width','1.9'); sv.setAttribute('stroke-linecap','round'); sv.setAttribute('stroke-linejoin','round'); sv.innerHTML=d; return sv; };
-  const I={bag:'<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/>',car:'<path d="M3 13l2-5h14l2 5v5h-3m-12 0H3v-5"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 13h18"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.1 9.5l6.1-.9L12 3z"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/><path d="M5 12v8h14v-8"/>',printer:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>'};
+  const I={bag:'<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/>',car:'<path d="M3 13l2-5h14l2 5v5h-3m-12 0H3v-5"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 13h18"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.1 9.5l6.1-.9L12 3z"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/><path d="M5 12v8h14v-8"/>',printer:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',pot:'<path d="M4 10h16v3a7 7 0 01-7 7h-2a7 7 0 01-7-7v-3z"/><path d="M8 6c0-1 1-2 2-2M12 6c0-1 1-2 2-2"/>',call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',down:'<path d="M6 9l6 6 6-6"/>'};
 
-  /* ---------- hero, bar ---------- */
+  /* ---------- hero + bar ---------- */
   const heroPic=C.hero&&!/1551632436/.test(C.hero)?C.hero:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2200&q=72';
   const go=id=>scrollTo(id);
-  const hero=h('section',{class:'o2-hero tr-hero'},bg(h('div',{class:'o2-hero-bg'}),heroPic),h('div',{class:'o2-hero-shade'}),
-    h('div',{class:'o2-hero-c'},h('h1',{class:'o2-mark'},brand),h('p',{class:'o2-sub'},[C.cat||'Italian Kitchen',city.split(',')[0]].join(' · ')),
-      h('div',{class:'tr-hero-cta'},h('button',{type:'button',class:'tr-btn gold',onclick:()=>go('tr-order')},'Order online'),h('button',{type:'button',class:'tr-btn ghost',onclick:()=>go('tr-rewards')},'Rewards')),
-      h('p',{class:'tr-hero-note'},'Pickup or delivery · Same menu prices · Earn points on every order')));
+  const startOrder=m=>{ S.mode=m; save(); refresh(); go('tr-order'); };
+  const hero=h('section',{class:'o2-hero tr-hero'},bg(h('div',{class:'o2-hero-bg'}),heroPic),h('div',{class:'o2-hero-shade tr-shade'}),
+    h('div',{class:'o2-hero-c tr-hero-c'},h('p',{class:'tr-eyebrow'},(C.cat||'Italian Kitchen')+' · '+town),h('h1',{class:'o2-mark'},brand),
+      h('p',{class:'tr-hero-tag'},C.tag||'Handmade pasta, stone-baked pizza and Sunday-sauce subs. Order ahead for pickup or have it delivered.'),
+      h('div',{class:'tr-hero-cta'},h('button',{type:'button',class:'tr-btn gold',onclick:()=>startOrder('delivery')},icon(I.car,18),'Order delivery'),h('button',{type:'button',class:'tr-btn ghost',onclick:()=>startOrder('pickup')},icon(I.store,18),'Order pickup')),
+      C.today?h('p',{class:'tr-hero-open'},h('i'),'Open today · '+C.today):null),
+    h('button',{type:'button',class:'tr-hero-down','aria-label':'Scroll to the menu',onclick:()=>go('tr-order')},icon(I.down,22)));
   const cartCount=h('span',{class:'tr-count'},'0');
   const cartBtn=h('button',{type:'button',class:'tr-cartbtn',onclick:()=>openCart()},icon(I.bag,19),h('span',{class:'tr-cart-l'},'Cart'),cartCount);
-  const trackLink=h('button',{type:'button',class:'tr-tracklink',hidden:true,onclick:()=>openTrack()},'Track order');
+  const trackLink=h('button',{type:'button',class:'tr-tracklink',hidden:true,onclick:()=>openTrack()},icon(I.clock,16),h('span',{class:'tr-track-l'},'Track order'));
   const bar=h('header',{class:'o2-bar on tr-bar'},h('div',{class:'o2-bar-in'},h('button',{type:'button',class:'o2-bar-mark',onclick:()=>window.scrollTo({top:0,behavior:'smooth'})},brand),
-    h('nav',{class:'o2-bar-nav'},jump('tr-order','Order'),jump('tr-rewards','Rewards'),jump('tr-visit','Visit')),
+    h('nav',{class:'o2-bar-nav'},jump('tr-order','Menu'),jump('tr-rewards','Rewards'),jump('tr-story','Our Story'),jump('tr-visit','Visit')),
     h('div',{class:'tr-bar-r'},trackLink,cartBtn)));
 
-  /* ---------- why order direct ---------- */
-  const why=h('section',{class:'tr-why'},h('div',{class:'o2-w tr-why-in'},
-    [[I.car,'Delivered by '+provShort(),'Tracked live right here on our site.'],[I.store,'Same menu prices','No app markups. Pickup is ready when we say it is.'],[I.star,'Earn points','1 point per dollar. Use them online or in the restaurant.']].map(([ic,t,s])=>h('div',{class:'tr-why-c rv'},h('i',null,icon(ic,22)),h('b',null,t),h('span',null,s)))));
-
-  /* ---------- order section ---------- */
+  /* ---------- order setup: pickup/delivery, address, courier choice ---------- */
   const modeBtns={};
-  const addrIn=h('input',{type:'text',class:'tr-addr',placeholder:'Delivery address, e.g. 123 Main St',value:S.addr,autocomplete:'street-address','aria-label':'Delivery address'});
-  const quoteTxt=h('p',{class:'tr-quote'});
-  const addrRow=h('div',{class:'tr-addr-row'},icon(I.pin,18),addrIn);
   const modeRow=h('div',{class:'tr-mode',role:'group','aria-label':'Pickup or delivery'},
     ['delivery','pickup'].map(m=>{ const b=h('button',{type:'button'},icon(m==='delivery'?I.car:I.store,18),m==='delivery'?'Delivery':'Pickup'); b.addEventListener('click',()=>{ S.mode=m; save(); refresh(); }); modeBtns[m]=b; return b; }));
+  const addrIn=h('input',{type:'text',class:'tr-addr',placeholder:'Enter your street address',value:S.addr,autocomplete:'street-address','aria-label':'Delivery address'});
   addrIn.addEventListener('input',()=>{ S.addr=addrIn.value.slice(0,120); save(); refresh(); });
+  const addrRow=h('label',{class:'tr-addr-row'},icon(I.pin,18),addrIn);
+  const provBox=h('div',{class:'tr-provs',role:'radiogroup','aria-label':'Choose your delivery service'});
+  const pickupBox=h('div',{class:'tr-pickinfo'});
+  function drawProviders(){
+    const Q=quotes();
+    put(provBox,h('p',{class:'tr-provs-h'},'Choose who delivers'),
+      Object.keys(TR_PROV).map(k=>{ const pv=TR_PROV[k], q=Q&&Q[k], on=S.provider===k;
+        const b=h('button',{type:'button',role:'radio','aria-checked':on?'true':'false',class:'tr-prov'+(on?' on':''),style:'--pc:'+pv.color},
+          h('span',{class:'tr-prov-dot'}),h('span',{class:'tr-prov-n'},h('b',null,pv.name),h('small',null,q?(q.eta+'–'+(q.eta+8)+' min'):'Enter your address for a quote')),
+          h('span',{class:'tr-prov-p'},q?trMoney(q.fee):''),h('span',{class:'tr-prov-ck'},on?icon(I.check,14):null));
+        b.addEventListener('click',()=>{ S.provider=k; save(); refresh(); }); return b; }));
+    put(pickupBox,icon(I.clock,18),h('span',null,h('b',null,'Ready in about 20 minutes'),' at '+brand+', '+town+'. We’ll text you when it’s ready.'));
+  }
+  const setup=h('div',{class:'tr-setup rv'},h('div',{class:'tr-setup-top'},modeRow,addrRow),provBox,pickupBox);
+
+  /* ---------- menu (rows with thumbnails, like a real ordering site) ---------- */
   const groupsList=[...new Set(menu.map(i=>i.group))];
-  const chips=h('div',{class:'tr-chips'},groupsList.map(g=>h('button',{type:'button',onclick:()=>{ const t=document.getElementById('tr-g-'+groupsList.indexOf(g)); if(t){ const y=t.getBoundingClientRect().top+scrollY-130; window.scrollTo({top:y,behavior:'smooth'}); } }},g)));
+  const chipBtns=[];
+  const chips=h('div',{class:'tr-chips'},groupsList.map((g,gi)=>{ const b=h('button',{type:'button',onclick:()=>{ const t=document.getElementById('tr-g-'+gi); if(t) window.scrollTo({top:t.getBoundingClientRect().top+scrollY-128,behavior:'smooth'}); }},g); chipBtns.push(b); return b; }));
   const qtyEls={};
-  function stepper(it){
-    const box=h('div',{class:'tr-step'});
+  function addBtn(it){
+    const box=h('div',{class:'tr-ab'});
     const draw=()=>{ const l=S.cart.find(x=>x.id===it.id);
-      if(!l){ box.replaceChildren(h('button',{type:'button',class:'tr-add','aria-label':'Add '+it.name,onclick:()=>addItem(it.id)},icon(I.plus,16),'Add')); return; }
-      box.replaceChildren(h('button',{type:'button','aria-label':'Remove one '+it.name,onclick:()=>setQty(it.id,l.qty-1)},icon(I.minus,16)),h('span',null,String(l.qty)),h('button',{type:'button','aria-label':'Add one more '+it.name,onclick:()=>setQty(it.id,l.qty+1)},icon(I.plus,16))); };
+      if(!l){ put(box,h('button',{type:'button',class:'tr-plus','aria-label':'Add '+it.name,onclick:e=>{ e.stopPropagation(); addItem(it.id); }},icon(I.plus,18))); return; }
+      put(box,h('div',{class:'tr-step'},h('button',{type:'button','aria-label':'Remove one '+it.name,onclick:e=>{ e.stopPropagation(); setQty(it.id,l.qty-1); }},icon(I.minus,15)),h('span',null,String(l.qty)),h('button',{type:'button','aria-label':'Add one more '+it.name,onclick:e=>{ e.stopPropagation(); setQty(it.id,l.qty+1); }},icon(I.plus,15)))); };
     qtyEls[it.id]=draw; draw(); return box;
   }
-  const menuBox=h('div',{class:'tr-menu'},groupsList.map((g,gi)=>h('div',{class:'tr-group',id:'tr-g-'+gi},h('h3',null,g),
-    h('div',{class:'tr-items'},menu.filter(i=>i.group===g).map(it=>h('article',{class:'tr-item'+(it.photo?'':' np')},
-      it.photo?h('div',{class:'tr-item-pic',role:'img','aria-label':it.name,style:'background-image:'+cssUrl(it.photo)}):null,
-      h('div',{class:'tr-item-b'},h('div',{class:'tr-item-top'},h('b',null,it.name),h('span',null,trMoney(it.price))),it.desc?h('p',null,it.desc):null,stepper(it))))))));
-  const order=h('section',{class:'o2-sec tr-order',id:'tr-order'},
-    h('div',{class:'o2-w o2-two rv'},h('small',{class:'o2-label'},'Order Online'),h('p',{class:'o2-big'},'Order for pickup or delivery straight from our kitchen. Delivery is handled by '+provShort()+' and tracked right here.')),
-    h('div',{class:'o2-w tr-orderbar'},modeRow,addrRow,quoteTxt),
-    h('div',{class:'o2-w tr-chips-w'},chips),
+  const menuBox=h('div',{class:'tr-menu'},groupsList.map((g,gi)=>h('div',{class:'tr-group',id:'tr-g-'+gi,'data-gi':gi},h('h3',null,g),
+    h('div',{class:'tr-rows'},menu.filter(i=>i.group===g).map(it=>h('article',{class:'tr-rowi'+(it.photo?'':' np')},
+      h('div',{class:'tr-rowi-t'},h('b',null,it.name),it.desc?h('p',null,it.desc):null,h('span',{class:'tr-rowi-p'},trMoney(it.price))),
+      h('div',{class:'tr-rowi-r'},it.photo?h('div',{class:'tr-thumb',role:'img','aria-label':it.name,style:'background-image:'+cssUrl(it.photo)}):null,addBtn(it))))))));
+  const order=h('section',{class:'tr-order',id:'tr-order'},
+    h('div',{class:'o2-w tr-order-h rv'},h('div',null,h('small',{class:'o2-label'},'Order online'),h('h2',null,'Our menu')),
+      h('p',null,'Same prices as in the restaurant. Earn 1 point for every dollar.')),
+    h('div',{class:'o2-w'},setup),
+    h('div',{class:'tr-chips-w'},h('div',{class:'o2-w'},chips)),
     h('div',{class:'o2-w'},menuBox));
-
   function addItem(id){ const l=S.cart.find(x=>x.id===id); if(l) l.qty++; else S.cart.push({id,qty:1}); save(); refresh(); const it=menu.find(m=>m.id===id); if(it&&innerWidth>860) toast('Added to your order',it.name,1800); }
   function setQty(id,q){ S.cart=S.cart.map(l=>l.id===id?Object.assign({},l,{qty:Math.max(0,Math.min(20,q))}):l).filter(l=>l.qty>0); save(); refresh(); }
 
   /* ---------- rewards portal ---------- */
   const rewardsBody=h('div',{class:'tr-portal-b'});
-  const put=(el,...k)=>el.replaceChildren(...k.flat(9).filter(x=>x!=null&&x!==false));
-  let pending=null;   // {phone, code, tries, exp}
+  let pending=null;
   const fmtPhone=d=>'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6);
   function drawPortal(){
     const a=acct();
     if(a){
-      const next=TR_REWARDS.find(r=>r.pts>a.pts), prev=[...TR_REWARDS].reverse().find(r=>r.pts<=a.pts);
-      const pct=next?Math.round(a.pts/next.pts*100):100;
+      const next=TR_REWARDS.find(r=>r.pts>a.pts), pct=next?Math.round(a.pts/next.pts*100):100;
       put(rewardsBody,
-        h('div',{class:'tr-pts'},h('small',null,'Signed in as '+fmtPhone(S.session)),h('b',null,String(a.pts)),h('span',null,'points'),
-          h('div',{class:'tr-prog'},h('i',{style:'width:'+pct+'%'})),h('p',null,next?(next.pts-a.pts)+' more points to a '+next.label.toLowerCase().replace(/^free /,'free ')+'.':'You can claim every reward.')),
+        h('div',{class:'tr-pts'},h('small',null,'Signed in · '+fmtPhone(S.session)),h('div',{class:'tr-pts-n'},h('b',null,String(a.pts)),h('span',null,'points')),
+          h('div',{class:'tr-prog'},h('i',{style:'width:'+pct+'%'})),h('p',null,next?(next.pts-a.pts)+' points to your next reward: '+next.label.toLowerCase()+'.':'You can claim any reward.')),
         h('div',{class:'tr-rw-list'},TR_REWARDS.map(r=>{ const can=a.pts>=r.pts, on=S.reward===r.id;
-          return h('div',{class:'tr-rw'+(can?'':' locked')+(on?' on':'')},h('i',null,icon(I.star,18)),h('div',null,h('b',null,r.label),h('span',null,r.pts+' points · '+r.hint)),
-            h('button',{type:'button',class:'tr-btn sm '+(on?'ghost-d':'gold'),disabled:!can&&!on,onclick:()=>{ if(on){ S.reward=''; save(); refresh(); return; } useReward(r); }},on?'Remove':can?'Use on this order':'Locked')); })),
-        a.history&&a.history.length?h('div',{class:'tr-hist'},h('small',{class:'o2-label'},'Recent orders'),a.history.slice(0,4).map(o=>h('div',null,h('span',null,o.when+' · '+o.what),h('b',null,'+'+o.pts+' pts')))):null,
-        h('p',{class:'tr-fine'},'Demo account: new phone numbers start with '+TR_START_PTS+' points so you can try a reward. On the live site, points come from real orders online and in the restaurant (Square Loyalty, same phone number).'),
-        h('button',{type:'button',class:'tr-link',onclick:()=>{ S.session=''; S.reward=''; save(); refresh(); }},'Sign out'));
+          return h('div',{class:'tr-rw'+(can?'':' locked')+(on?' on':'')},h('i',null,icon(I.star,17)),h('div',null,h('b',null,r.label),h('span',null,r.pts+' points')),
+            h('button',{type:'button',class:'tr-btn sm '+(on?'line':'gold'),disabled:!can&&!on,onclick:()=>{ if(on){ S.reward=''; save(); refresh(); return; } useReward(r); }},on?'Remove':can?'Use':'Locked')); })),
+        a.history&&a.history.length?h('div',{class:'tr-hist'},h('small',null,'Recent orders'),a.history.slice(0,3).map(o=>h('div',null,h('span',null,o.when+' · '+o.what),h('b',null,'+'+o.pts)))):null,
+        h('div',{class:'tr-row'},h('button',{type:'button',class:'tr-link',onclick:()=>{ S.session=''; S.reward=''; save(); refresh(); }},'Sign out')),
+        h('p',{class:'tr-fine'},'Demo: new numbers start with '+TR_START_PTS+' points so you can try a reward.'));
       return;
     }
     if(pending){
-      const codeIn=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'6',class:'tr-in tr-code',placeholder:'6-digit code','aria-label':'6-digit code'});
+      const codeIn=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'6',class:'tr-in tr-code',placeholder:'••••••','aria-label':'6-digit code'});
       const err=h('p',{class:'tr-err','aria-live':'polite'});
       const verify=()=>{ if(Date.now()>pending.exp){ err.textContent='That code expired. Send a new one.'; return; }
-        if(codeIn.value.replace(/\D/g,'')!==pending.code){ pending.tries++; err.textContent=pending.tries>=3?'Too many tries. Send a new code.':'That code does not match. Check the text and try again.'; if(pending.tries>=3){ pending=null; setTimeout(drawPortal,1400); } return; }
-        const ph=pending.phone; pending=null; if(!S.accounts[ph]) S.accounts[ph]={pts:TR_START_PTS,history:[]}; S.session=ph; save(); refresh(); toast('Welcome back','You have '+S.accounts[ph].pts+' points.'); };
+        if(codeIn.value.replace(/\D/g,'')!==pending.code){ pending.tries++; err.textContent=pending.tries>=3?'Too many tries. Send a new code.':'That code doesn’t match. Check your texts and try again.'; if(pending.tries>=3){ pending=null; setTimeout(drawPortal,1400); } return; }
+        const ph=pending.phone; pending=null; if(!S.accounts[ph]) S.accounts[ph]={pts:TR_START_PTS,history:[]}; S.session=ph; save(); refresh(); toast('You’re signed in','You have '+S.accounts[ph].pts+' points.'); };
       codeIn.addEventListener('keydown',e=>{ if(e.key==='Enter') verify(); });
-      put(rewardsBody,h('label',{class:'tr-lbl'},'We texted a code to '+fmtPhone(pending.phone)),codeIn,err,
-        h('div',{class:'tr-row'},h('button',{type:'button',class:'tr-btn gold',onclick:verify},'Sign in'),h('button',{type:'button',class:'tr-link',onclick:()=>{ pending=null; drawPortal(); }},'Use a different number')),
-        h('p',{class:'tr-fine'},'The code keeps your points safe: knowing a phone number is not enough to see or spend them.'));
+      put(rewardsBody,h('p',{class:'tr-lbl'},'Enter the 6-digit code we texted to '+fmtPhone(pending.phone)),codeIn,err,
+        h('button',{type:'button',class:'tr-btn gold wide',onclick:verify},'Sign in'),h('button',{type:'button',class:'tr-link',onclick:()=>{ pending=null; drawPortal(); }},'Use a different number'));
       setTimeout(()=>codeIn.focus(),50); return;
     }
     const phIn=h('input',{type:'tel',inputmode:'tel',autocomplete:'tel',class:'tr-in',placeholder:'(563) 555-0100','aria-label':'Mobile phone number'});
     const err=h('p',{class:'tr-err','aria-live':'polite'});
     const send=()=>{ const d=phIn.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''); if(d.length!==10){ err.textContent='Enter a 10-digit mobile number.'; return; }
       pending={phone:d,code:String(100000+Math.floor(Math.random()*900000)),tries:0,exp:Date.now()+5*60*1000}; drawPortal();
-      toast('Text message (demo)','Your '+brand+' code is '+pending.code+'. On the live site this arrives by text, not on screen.',12000); };
+      toast('Text message (demo)','Your '+brand+' code is '+pending.code+'. On the live site this arrives by text.',14000); };
     phIn.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
-    put(rewardsBody,h('label',{class:'tr-lbl'},'Mobile number'),phIn,err,h('button',{type:'button',class:'tr-btn gold',onclick:send},'Text me a code'),
-      h('p',{class:'tr-fine'},'Enter your number to see your points. New here? You are enrolled automatically.'));
+    put(rewardsBody,h('p',{class:'tr-lbl'},'Mobile number'),phIn,err,h('button',{type:'button',class:'tr-btn gold wide',onclick:send},'Text me a code'),
+      h('p',{class:'tr-fine'},'New here? You’re enrolled automatically. A text code keeps your points safe.'));
   }
   function useReward(r){
     const a=acct(); if(!a){ go('tr-rewards'); toast('Sign in first','Enter your phone number to use points.'); return; }
     if(a.pts<r.pts){ toast('Not enough points yet',(r.pts-a.pts)+' more points needed.'); return; }
     S.reward=r.id;
     const has=S.cart.some(l=>{ const it=menu.find(m=>m.id===l.id); return it&&(r.group?it.group===r.group:r.match.test(it.name)); });
-    if(!has&&r.add){ const it=byName(r.add); if(it){ S.cart.push({id:it.id,qty:1}); } }
+    if(!has&&r.add){ const it=byName(r.add); if(it) S.cart.push({id:it.id,qty:1}); }
     save(); refresh();
     toast('Reward added',has||r.add?r.label+' is on this order.':'Add a '+(r.group||'').toLowerCase().replace(/s$/,'')+' from the menu to use it.');
   }
-  const rewards=h('section',{class:'o2-sec tr-rewards',id:'tr-rewards'},h('div',{class:'o2-w tr-rw-in'},
-    h('div',{class:'rv'},h('small',{class:'o2-label'},'Rewards'),h('h2',null,'Points on every order'),
-      h('p',{class:'o2-lead'},'Earn 1 point for every dollar, online or in the restaurant. Check your points with just your phone number, then use a reward at checkout.'),
-      h('div',{class:'tr-tiers'},TR_REWARDS.map(r=>h('div',null,h('b',null,String(r.pts)),h('span',null,r.label))))),
-    h('div',{class:'tr-portal rv'},h('div',{class:'tr-portal-h'},icon(I.phone,20),h('b',null,'Check my points')),rewardsBody)));
+  const rewards=h('section',{class:'tr-rewards',id:'tr-rewards'},h('div',{class:'o2-w tr-rw-in'},
+    h('div',{class:'rv'},h('small',{class:'o2-label'},brand+' Rewards'),h('h2',null,'Eat well. Earn more.'),
+      h('p',{class:'tr-rw-lead'},'Earn 1 point for every dollar, online or in the restaurant. Check your points with just your phone number and use a reward at checkout.'),
+      h('div',{class:'tr-tiers'},TR_REWARDS.map(r=>h('div',null,h('b',null,String(r.pts)),h('small',null,'points'),h('span',null,r.label))))),
+    h('div',{class:'tr-portal rv'},h('div',{class:'tr-portal-h'},icon(I.star,20),h('b',null,'Check my points')),rewardsBody)));
+
+  /* ---------- story + gallery (photos only, no invented claims) ---------- */
+  const pics=['1555396273-367ea4eb4db5','1574071318508-1cdbab80d002','1515516969-d4008cc6241a','1571877227200-a0d98ea607e9'].map(id=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1200&q=70');
+  const story=h('section',{class:'o2-sec tr-story',id:'tr-story'},h('div',{class:'o2-w tr-story-in'},
+    h('div',{class:'tr-story-pics rv'},pics.map((u,i)=>h('div',{class:'tr-sp p'+i,role:'img','aria-label':'Photo from '+brand,style:'background-image:'+cssUrl(u)}))),
+    h('div',{class:'rv'},h('small',{class:'o2-label'},'Our Story'),h('h2',null,'A neighborhood Italian kitchen'),
+      h('p',{class:'o2-lead'},C.about||('At '+brand+' the sauce simmers all afternoon, the dough is stretched to order and the meatballs are rolled by hand. Come in for a long dinner with friends, grab a sub for lunch, or order online and we’ll have it hot and ready.')),
+      h('div',{class:'tr-story-cta'},h('button',{type:'button',class:'tr-btn gold',onclick:()=>go('tr-order')},'Start an order'),C.phoneTxt?h('a',{class:'tr-btn line',href:C.tel||null},icon(I.call,17),C.phoneTxt):null))));
 
   /* ---------- cart drawer ---------- */
   const drawer=h('aside',{class:'tr-drawer',role:'dialog','aria-modal':'true','aria-label':'Your order',hidden:true});
@@ -5785,192 +5808,212 @@ function tableOrder(C){
   function openCart(){ step='cart'; drawCart(); drawer.hidden=false; scrim.hidden=false; requestAnimationFrame(()=>{ drawer.classList.add('on'); scrim.classList.add('on'); }); document.documentElement.classList.add('tr-lock'); }
   function sumRows(T){
     return h('div',{class:'tr-sum'},
-      h('div',null,h('span',null,'Food'),h('span',null,trMoney(T.sub))),
-      T.rw&&T.rw.amt?h('div',{class:'disc'},h('span',null,T.rw.r.label+' ('+T.rw.r.pts+' pts)'),h('span',null,'-'+trMoney(T.rw.amt))):null,
-      h('div',null,h('span',null,'Sales tax (est. 7%)'),h('span',null,trMoney(T.tax))),
-      S.mode==='delivery'?h('div',null,h('span',null,'Delivery by '+provShort()),h('span',null,T.q?trMoney(T.del):'Add address')):null,
-      h('div',null,h('span',null,S.mode==='delivery'?'Driver tip':'Tip for the kitchen'),h('span',null,trMoney(T.tip))),
+      h('div',null,h('span',null,'Subtotal'),h('span',null,trMoney(T.sub))),
+      T.rw&&T.rw.amt?h('div',{class:'disc'},h('span',null,T.rw.r.label),h('span',null,'-'+trMoney(T.rw.amt))):null,
+      h('div',null,h('span',null,'Tax'),h('span',null,trMoney(T.tax))),
+      S.mode==='delivery'?h('div',null,h('span',null,'Delivery fee · '+P().name),h('span',null,T.q?trMoney(T.del):'—')):null,
+      h('div',null,h('span',null,S.mode==='delivery'?'Driver tip':'Tip'),h('span',null,trMoney(T.tip))),
       h('div',{class:'tot'},h('span',null,'Total'),h('span',null,trMoney(T.total))));
   }
   function drawCart(){
     const T=totals();
-    const head=h('div',{class:'tr-dh'},h('b',null,step==='cart'?'Your order':'Checkout'),h('button',{type:'button',class:'tr-x','aria-label':'Close',onclick:closeCart},icon(I.x,20)));
+    const head=h('div',{class:'tr-dh'},h('div',null,h('b',null,step==='cart'?'Your order':'Checkout'),h('small',null,brand+' · '+(S.mode==='delivery'?'Delivery':'Pickup'))),h('button',{type:'button',class:'tr-x','aria-label':'Close',onclick:closeCart},icon(I.x,20)));
     if(!S.cart.length){ put(drawer,head,h('div',{class:'tr-empty'},icon(I.bag,30),h('p',null,'Your order is empty.'),h('button',{type:'button',class:'tr-btn gold',onclick:()=>{ closeCart(); go('tr-order'); }},'Browse the menu'))); return; }
     if(step==='cart'){
       const lines=h('div',{class:'tr-lines'},S.cart.map(l=>{ const it=menu.find(m=>m.id===l.id); if(!it) return null;
-        return h('div',{class:'tr-line'},h('div',null,h('b',null,it.name),h('span',null,trMoney(it.price))),
-          h('div',{class:'tr-step'},h('button',{type:'button','aria-label':'Remove one',onclick:()=>{ setQty(it.id,l.qty-1); drawCart(); }},icon(I.minus,15)),h('span',null,String(l.qty)),h('button',{type:'button','aria-label':'Add one',onclick:()=>{ setQty(it.id,l.qty+1); drawCart(); }},icon(I.plus,15)))); }));
+        return h('div',{class:'tr-line'},it.photo?h('div',{class:'tr-line-pic',style:'background-image:'+cssUrl(it.photo)}):h('div',{class:'tr-line-pic np'},icon(I.pot,18)),h('div',{class:'tr-line-t'},h('b',null,it.name),h('span',null,trMoney(it.price*l.qty))),
+          h('div',{class:'tr-step'},h('button',{type:'button','aria-label':'Remove one',onclick:()=>{ setQty(it.id,l.qty-1); drawCart(); }},icon(I.minus,14)),h('span',null,String(l.qty)),h('button',{type:'button','aria-label':'Add one',onclick:()=>{ setQty(it.id,l.qty+1); drawCart(); }},icon(I.plus,14)))); }));
       const a=acct();
-      const rw=a?h('div',{class:'tr-drw'},h('small',{class:'o2-label'},'Rewards · '+a.pts+' points'),
-        h('div',{class:'tr-drw-l'},TR_REWARDS.filter(r=>a.pts>=r.pts||S.reward===r.id).map(r=>h('button',{type:'button',class:S.reward===r.id?'on':null,onclick:()=>{ if(S.reward===r.id){ S.reward=''; save(); refresh(); } else useReward(r); drawCart(); }},r.label+' · '+r.pts))),
+      const rw=a?h('div',{class:'tr-drw'},h('div',{class:'tr-drw-h'},icon(I.star,16),h('b',null,a.pts+' points'),h('span',null,'Tap a reward to use it')),
+        h('div',{class:'tr-drw-l'},TR_REWARDS.filter(r=>a.pts>=r.pts||S.reward===r.id).map(r=>h('button',{type:'button',class:S.reward===r.id?'on':null,onclick:()=>{ if(S.reward===r.id){ S.reward=''; save(); refresh(); } else useReward(r); drawCart(); }},r.label))),
         T.rw&&!T.rw.amt?h('p',{class:'tr-err'},'Add a '+(T.rw.r.group||'').toLowerCase().replace(/s$/,'')+' to use this reward.'):null)
         :h('button',{type:'button',class:'tr-drw-in',onclick:()=>{ closeCart(); go('tr-rewards'); }},icon(I.star,16),'Sign in with your phone to use points');
-      const mode=h('div',{class:'tr-dmode'},h('div',{class:'tr-mode sm'},['delivery','pickup'].map(m=>h('button',{type:'button',class:S.mode===m?'on':null,onclick:()=>{ S.mode=m; save(); refresh(); drawCart(); }},m==='delivery'?'Delivery':'Pickup'))),
-        S.mode==='delivery'?(()=>{ const i=h('input',{type:'text',class:'tr-in',placeholder:'Delivery address',value:S.addr,'aria-label':'Delivery address'}); i.addEventListener('change',()=>{ S.addr=i.value.slice(0,120); save(); refresh(); drawCart(); }); return i; })():h('p',{class:'tr-quote'},'Pickup at '+brand+' · ready in about 20 minutes'),
-        S.mode==='delivery'&&T.q?h('p',{class:'tr-quote'},provName()+' quote: '+trMoney(T.q.fee)+' · arrives in about '+T.q.eta+' min ('+T.q.miles+' mi)'):null);
-      const tips=h('div',{class:'tr-tips'},h('small',{class:'o2-label'},S.mode==='delivery'?'Tip your driver':'Tip'),h('div',null,[0,0.15,0.18,0.2].map(p=>h('button',{type:'button',class:S.tip===p?'on':null,onclick:()=>{ S.tip=p; save(); drawCart(); }},p?Math.round(p*100)+'%':'None'))));
+      const where=S.mode==='delivery'?h('div',{class:'tr-where'},icon(I.car,18),h('div',null,h('b',null,T.q?'Delivery by '+P().name+' · '+T.q.eta+'–'+(T.q.eta+8)+' min':'Delivery'),h('span',null,S.addr||'No address yet')),h('button',{type:'button',class:'tr-link',onclick:()=>{ closeCart(); go('tr-order'); }},'Change'))
+        :h('div',{class:'tr-where'},icon(I.store,18),h('div',null,h('b',null,'Pickup · about 20 min'),h('span',null,brand+', '+town)),h('button',{type:'button',class:'tr-link',onclick:()=>{ closeCart(); go('tr-order'); }},'Change'));
+      const tips=h('div',{class:'tr-tips'},h('p',{class:'tr-lbl'},S.mode==='delivery'?'Tip your '+P().courier:'Tip the kitchen'),h('div',null,[0,0.15,0.18,0.2].map(p=>h('button',{type:'button',class:S.tip===p?'on':null,onclick:()=>{ S.tip=p; save(); drawCart(); }},p?Math.round(p*100)+'%':'None'))));
       const can=S.mode==='pickup'||!!T.q;
-      put(drawer,head,h('div',{class:'tr-db'},lines,rw,mode,tips,sumRows(T)),
-        h('div',{class:'tr-df'},h('button',{type:'button',class:'tr-btn gold wide',disabled:!can,onclick:()=>{ step='checkout'; drawCart(); }},can?'Checkout · '+trMoney(T.total):'Add a delivery address')));
+      put(drawer,head,h('div',{class:'tr-db'},where,lines,rw,tips,sumRows(T)),
+        h('div',{class:'tr-df'},h('button',{type:'button',class:'tr-btn gold wide',disabled:!can,onclick:()=>{ step='checkout'; drawCart(); }},can?'Go to checkout · '+trMoney(T.total):'Add a delivery address first')));
       return;
     }
     const a=acct();
     const nm=h('input',{type:'text',class:'tr-in',autocomplete:'name',placeholder:'Full name',value:info.name,'aria-label':'Full name'});
     const ph=h('input',{type:'tel',class:'tr-in',autocomplete:'tel',placeholder:'Mobile number',value:info.phone||(S.session?fmtPhone(S.session):''),'aria-label':'Mobile number'});
-    const nt=h('input',{type:'text',class:'tr-in',placeholder:S.mode==='delivery'?'Delivery notes (gate code, door)':'Notes for the kitchen',value:info.notes,'aria-label':'Notes'});
+    const nt=h('input',{type:'text',class:'tr-in',placeholder:S.mode==='delivery'?'Gate code, door, building (optional)':'Notes for the kitchen (optional)',value:info.notes,'aria-label':'Notes'});
     const err=h('p',{class:'tr-err','aria-live':'polite'});
     const pay=h('div',{class:'tr-pay'},h('div',{class:'tr-pay-h'},h('b',null,'Payment'),h('span',null,'Secured by Square')),
-      h('div',{class:'tr-pay-box'},h('p',null,'On the live site, Square’s secure card form appears here, with Apple Pay and Google Pay. Card numbers go straight to Square and never touch the restaurant’s website.'),h('em',null,'Demo: no card needed and nothing is charged.')));
+      h('div',{class:'tr-pay-box'},h('div',{class:'tr-card'},h('span',null,'Card number'),h('span',null,'MM / YY'),h('span',null,'CVV'),h('span',null,'ZIP')),
+        h('p',null,'Demo: no card needed and nothing is charged. On the live site this is Square’s secure card form with Apple Pay and Google Pay.')));
     const place=()=>{ info={name:nm.value.trim().slice(0,60),phone:ph.value.trim().slice(0,20),notes:nt.value.trim().slice(0,140)};
       if(!info.name){ err.textContent='Add your name so we know whose order it is.'; nm.focus(); return; }
       if(info.phone.replace(/\D/g,'').length<10){ err.textContent='Add a mobile number for order updates.'; ph.focus(); return; }
       placeOrder(); };
     put(drawer,head,h('div',{class:'tr-db'},
-      h('div',{class:'tr-co-mode'},icon(S.mode==='delivery'?I.car:I.store,18),S.mode==='delivery'?'Delivery to '+S.addr:'Pickup at '+brand),
-      h('label',{class:'tr-lbl'},'Name'),nm,h('label',{class:'tr-lbl'},'Mobile number'),ph,h('label',{class:'tr-lbl'},'Notes'),nt,pay,
-      a?h('p',{class:'tr-fine'},'You will earn '+Math.floor(T.food)+' points on this order.'):h('p',{class:'tr-fine'},'Earn '+Math.floor(T.food)+' points with this order: we enroll your number automatically.'),
+      h('p',{class:'tr-lbl'},'Your details'),nm,ph,nt,pay,
+      h('p',{class:'tr-fine'},(a?'You’ll earn ':'Earn ')+Math.floor(T.food)+' points with this order'+(a?'.':': we enroll your number automatically.')),
       sumRows(T),err),
       h('div',{class:'tr-df'},h('button',{type:'button',class:'tr-link',onclick:()=>{ step='cart'; drawCart(); }},'Back'),h('button',{type:'button',class:'tr-btn gold',onclick:place},'Place order · '+trMoney(T.total))));
     setTimeout(()=>nm.focus(),60);
   }
 
-  /* ---------- placing and tracking ---------- */
+  /* ---------- placing an order ---------- */
   function placeOrder(){
     const T=totals(), now=Date.now();
     const id=(now.toString(36).slice(-4)+Math.floor(Math.random()*36).toString(36)).toUpperCase();
     const lines=S.cart.map(l=>{ const it=menu.find(m=>m.id===l.id); return it?{name:it.name,qty:l.qty,price:it.price}:null; }).filter(Boolean);
     const phone=info.phone.replace(/\D/g,'').slice(-10);
-    if(!S.accounts[phone]) S.accounts[phone]={pts:S.session===phone?TR_START_PTS:0,history:[]};
+    if(!S.accounts[phone]) S.accounts[phone]={pts:0,history:[]};
     const ac=S.accounts[phone], pts=Math.floor(T.food);
     if(T.rw&&T.rw.amt&&S.session===phone) ac.pts=Math.max(0,ac.pts-T.rw.r.pts);
-    ac.pts+=pts; ac.history.unshift({when:new Date(now).toLocaleDateString([], {month:'short',day:'numeric'}),what:lines.map(l=>l.qty+' '+l.name).join(', ').slice(0,60),pts}); ac.history=ac.history.slice(0,8);
-    const o={id,at:now,mode:S.mode,provider:S.provider,addr:S.addr,name:info.name,notes:info.notes,lines,sub:T.sub,disc:T.disc,reward:T.rw&&T.rw.amt?T.rw.r.label:'',tax:T.tax,del:T.del,tip:T.tip,total:T.total,eta:T.q?T.q.eta:20,miles:T.q?T.q.miles:0,pts,speed:1};
+    ac.pts+=pts; ac.history.unshift({when:new Date(now).toLocaleDateString([], {month:'short',day:'numeric'}),what:lines.map(l=>l.qty+' '+l.name).join(', ').slice(0,48),pts}); ac.history=ac.history.slice(0,8);
+    const o={id,at:now,mode:S.mode,provider:S.provider,addr:S.addr,name:info.name,notes:info.notes,lines,sub:T.sub,disc:T.disc,reward:T.rw&&T.rw.amt?T.rw.r.label:'',tax:T.tax,del:T.del,tip:T.tip,total:T.total,eta:T.q?T.q.eta:20,miles:T.Q?T.Q.miles:0,pts,speed:1};
     S.orders.unshift(o); S.orders=S.orders.slice(0,10); S.cart=[]; S.reward=''; save();
     closeCart(); refresh(); openTrack(o.id);
-    toast('Order placed','Order #'+o.id+' · You earned '+pts+' points.',5000);
+    toast('Order placed','Order #'+o.id+' · you earned '+pts+' points.',5000);
   }
-  /* demo timeline (seconds after ordering); the real one follows Square and courier webhooks */
-  const STEPS_DEL=[[0,'Paid with Square','Your card was charged through Square.'],[3,'Sent to the kitchen','Your ticket printed in the kitchen and shows in Square POS.'],[8,'Courier requested','The restaurant booked a %P courier.'],[16,'Courier heading to the restaurant','Your courier is on the way to pick up your food.'],[34,'Picked up','Your food is with the courier.'],[40,'On the way','Follow your courier on the map.'],[90,'Delivered','Enjoy your meal.']];
-  const STEPS_PU=[[0,'Paid with Square','Your card was charged through Square.'],[3,'Sent to the kitchen','Your ticket printed in the kitchen and shows in Square POS.'],[8,'Being prepared','The kitchen is making your order.'],[45,'Ready for pickup','Head to the pickup shelf by the front door.']];
-  const track=h('section',{class:'tr-track',id:'tr-track',hidden:true,'aria-live':'polite'});
+
+  /* ---------- tracking ----------
+     Demo timeline in seconds. The live site follows Square order updates and the courier's webhooks. */
+  const DEL=[{t:0,s:0,h:'Order confirmed',d:'The restaurant has your order.'},{t:4,s:1,h:'Preparing your food',d:'The kitchen is making your order now.'},
+             {t:16,s:1,h:'%C is heading to '+brand,d:'Your food is almost ready for pickup.'},{t:34,s:2,h:'Out for delivery',d:'%C picked up your order and is on the way.'},{t:90,s:3,h:'Delivered',d:'Enjoy your meal. Thanks for ordering direct.'}];
+  const PU=[{t:0,s:0,h:'Order confirmed',d:'The restaurant has your order.'},{t:4,s:1,h:'Preparing your food',d:'The kitchen is making your order now.'},{t:45,s:2,h:'Ready for pickup',d:'Head to the pickup shelf inside the front door.'}];
+  const track=h('section',{class:'tr-track',id:'tr-track',hidden:true});
   let trackId='', tickT=0;
   function openTrack(id){ trackId=id||(S.orders[0]&&S.orders[0].id)||''; if(!trackId) return; track.hidden=false; drawTrack(); setTimeout(()=>go('tr-track'),60); clearInterval(tickT); tickT=setInterval(drawTrack,1000); }
+  const ROUTE='M120 92 C200 92 230 96 250 140 S300 214 380 214 S470 230 520 262';
   function mapSvg(o,phase,t){
-    const NS='http://www.w3.org/2000/svg', sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 420 240'); sv.setAttribute('class','tr-map'); sv.setAttribute('role','img'); sv.setAttribute('aria-label','Map of your delivery');
-    let s='<rect width="420" height="240" fill="#F3EADB"/>';
-    for(let x=20;x<420;x+=52) s+='<rect x="'+x+'" y="0" width="9" height="240" fill="#FFFDF8"/>';
-    for(let y=14;y<240;y+=44) s+='<rect x="0" y="'+y+'" width="420" height="9" fill="#FFFDF8"/>';
-    s+='<path d="M0 205 C120 175 200 230 420 190" stroke="#BFD6E8" stroke-width="18" fill="none" opacity=".8"/>';
-    const route='M75 62 L180 62 L180 150 L290 150 L290 196 L350 196';
-    s+='<path d="'+route+'" stroke="#8A5536" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10" opacity=".55"/>';
-    s+='<g transform="translate(75 62)"><circle r="15" fill="#21140E"/><path d="M-6 -2h12v8h-12z M-7 -2l2-5h10l2 5" fill="none" stroke="#FBF5EC" stroke-width="1.8"/></g>';
-    s+='<g transform="translate(350 196)"><circle r="15" fill="#8A5536"/><path d="M-6 1l6-6 6 6v6h-12z" fill="#FBF5EC"/></g>';
+    const NS='http://www.w3.org/2000/svg', sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 640 340'); sv.setAttribute('class','tr-map'); sv.setAttribute('role','img'); sv.setAttribute('aria-label','Map of your delivery');
+    const col=TR_PROV[o.provider].color;
+    let s='<defs><filter id="trsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2B1A12" flood-opacity=".25"/></filter></defs>';
+    s+='<rect width="640" height="340" fill="#EFE8DC"/>';
+    s+='<path d="M560 0 C540 80 600 140 580 220 S610 320 640 340 L640 0Z" fill="#CFE0EC"/>';
+    s+='<rect x="18" y="210" width="130" height="100" rx="10" fill="#DDE8D3"/><rect x="300" y="20" width="120" height="70" rx="10" fill="#DDE8D3"/>';
+    [[30,30,70,40],[30,120,70,60],[170,20,100,50],[170,180,60,90],[290,110,70,60],[430,30,90,60],[440,120,70,60],[260,250,90,70],[400,250,90,60]].forEach(b=>{ s+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" rx="6" fill="#E5DCCD"/>'; });
+    ['M0 92 H640','M0 214 H640','M250 0 V340','M380 0 V340','M120 0 V340','M0 290 H560'].forEach(d=>{ s+='<path d="'+d+'" stroke="#FFFFFF" stroke-width="11" fill="none"/>'; });
+    s+='<path class="tr-route-bg" d="'+ROUTE+'" stroke="#C9B69C" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 12"/>';
+    s+='<path class="tr-route" d="'+ROUTE+'" stroke="#2B1A12" stroke-width="6" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>';
+    s+='<g transform="translate(120 92)" filter="url(#trsh)"><circle r="20" fill="#2B1A12"/><path d="M-8 -3h16v10h-16z M-9 -3l2.5-6h13l2.5 6" fill="none" stroke="#FBF5EC" stroke-width="2" stroke-linejoin="round"/></g>';
+    s+='<g transform="translate(520 262)" filter="url(#trsh)"><circle r="20" fill="#8A5536"/><path d="M-8 2l8-8 8 8v8h-16z" fill="#FBF5EC"/></g>';
+    s+='<text x="120" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#2B1A12" font-family="sans-serif">'+brand.replace(/[<&]/g,'')+'</text><text x="520" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#2B1A12" font-family="sans-serif">You</text>';
     sv.innerHTML=s;
-    if(phase!==null){
-      const p=document.createElementNS(NS,'path'); p.setAttribute('d',route); sv.append(p); const L=p.getTotalLength?p.getTotalLength():0; p.remove();
-      let x=75,y=62;
-      if(phase==='to'){ x=20+55*t; y=120-58*t; }
-      else if(L){ const pt=document.createElementNS(NS,'path'); pt.setAttribute('d',route); sv.append(pt); const q=pt.getPointAtLength(L*Math.min(1,t)); pt.remove(); x=q.x; y=q.y; }
-      const g=document.createElementNS(NS,'g'); g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
-      g.innerHTML='<circle r="13" fill="#FFFFFF" stroke="#21140E" stroke-width="2"/><circle r="5.5" fill="'+(o.provider==='uber'?'#111111':'#E8381B')+'"/>';
+    if(phase){
+      const route=sv.querySelector('.tr-route'); const L=route.getTotalLength();
+      let x=120,y=92;
+      if(phase==='to'){ x=40+80*t; y=214-122*t; }
+      else { const q=route.getPointAtLength(L*Math.min(1,t)); x=q.x; y=q.y; route.setAttribute('stroke-dashoffset',String(1-Math.min(1,t))); }
+      const g=document.createElementNS(NS,'g'); g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')'); g.setAttribute('filter','url(#trsh)');
+      g.innerHTML='<circle r="17" fill="#FFFFFF"/><circle r="12" fill="'+col+'"/><path d="M-6 1l2-5h8l2 5v4h-12z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>';
       sv.append(g);
     }
     return sv;
   }
   function drawTrack(){
     const o=S.orders.find(x=>x.id===trackId); if(!o){ track.hidden=true; clearInterval(tickT); return; }
+    const pv=TR_PROV[o.provider]||TR_PROV.doordash;
     const el=(Date.now()-o.at)/1000*(o.speed||1);
-    const steps=(o.mode==='delivery'?STEPS_DEL:STEPS_PU).map(s=>[s[0],s[1],s[2].replace('%P',o.provider==='uber'?'Uber':'DoorDash')]);
-    let cur=0; steps.forEach((s,i)=>{ if(el>=s[0]) cur=i; });
-    const done=cur===steps.length-1;
+    const L=o.mode==='delivery'?DEL:PU, end=L[L.length-1].t;
+    let cur=0; L.forEach((s,i)=>{ if(el>=s.t) cur=i; });
+    const st=L[cur], done=cur===L.length-1;
     if(done) clearInterval(tickT);
-    const left=Math.max(0,Math.ceil((steps[steps.length-1][0]-el)/(steps[steps.length-1][0])*o.eta));
-    let map=null;
-    if(o.mode==='delivery'){ let phase=null,t=0;
-      if(el>=16&&el<34){ phase='to'; t=(el-16)/18; } else if(el>=34){ phase='route'; t=el<40?0:(el-40)/50; }
-      map=mapSvg(o,phase,t); }
-    const lines=o.lines.map(l=>l.qty+' x '+l.name).join(', ');
-    put(track,h('div',{class:'o2-w tr-track-in'},
-      h('div',{class:'tr-track-h'},h('div',null,h('small',{class:'o2-label'},'Order #'+o.id+' · '+(o.mode==='delivery'?'Delivery by '+(o.provider==='uber'?'Uber':'DoorDash'):'Pickup')),
-        h('h2',null,steps[cur][1]),h('p',null,steps[cur][2])),
-        h('div',{class:'tr-eta'},done?icon(I.check,26):h('b',null,String(left)),h('span',null,done?(o.mode==='delivery'?'Delivered':'Ready'):'min left'))),
-      h('div',{class:'tr-track-g'},
-        h('ol',{class:'tr-tl'},steps.map((s,i)=>h('li',{class:i<cur?'done':i===cur?'now':null},h('i',null,i<=cur?icon(I.check,14):null),h('div',null,h('b',null,s[1]),i===cur?h('span',null,s[2]):null)))),
-        h('div',{class:'tr-track-side'},map||h('div',{class:'tr-pu'},icon(I.store,30),h('b',null,'Pickup at '+brand),h('span',null,city)),
-          h('p',{class:'tr-track-sum'},lines),
-          h('div',{class:'tr-track-btns'},!done?h('button',{type:'button',class:'tr-link',onclick:()=>{ o.speed=(o.speed||1)>=6?1:6; save(); }},(o.speed||1)>=6?'Normal speed':'Speed up demo'):null,
-            h('button',{type:'button',class:'tr-link',onclick:()=>{ track.hidden=true; clearInterval(tickT); }},'Hide tracker'))))));
+    const arrive=new Date(o.at+o.eta*60000), fT=d=>d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    const minsLeft=Math.max(1,Math.ceil((end-el)/end*o.eta));
+    const stages=o.mode==='delivery'?['Confirmed','Preparing','On the way','Delivered']:['Confirmed','Preparing','Ready'];
+    const sub=s=>s.replace('%C','Your '+pv.courier).replace(/^Your (\w)/,(m,c)=>'Your '+c);
+    let side;
+    if(o.mode==='delivery'){
+      let phase=null,t=0; if(el>=16&&el<34){ phase='to'; t=(el-16)/18; } else if(el>=34){ phase='route'; t=Math.min(1,(el-34)/(end-34)); }
+      side=h('div',{class:'tr-tmap'},mapSvg(o,phase,t),h('div',{class:'tr-courier'},h('span',{class:'tr-courier-i',style:'background:'+pv.color},icon(I.car,18)),
+        h('div',null,h('b',null,cur>=2?'Your '+pv.courier:'Finding your '+pv.courier),h('span',null,'Delivery by '+pv.name+' · '+o.miles+' mi')),
+        C.tel?h('a',{class:'tr-courier-c',href:C.tel,'aria-label':'Call the restaurant'},icon(I.call,17)):null));
+    } else side=h('div',{class:'tr-tmap tr-tpick'},icon(I.store,34),h('b',null,'Pickup at '+brand),h('span',null,town+' · look for the pickup shelf inside the front door'));
+    put(track,h('div',{class:'o2-w'},h('div',{class:'tr-tcard'},
+      h('div',{class:'tr-thead'},h('div',null,h('small',null,'Order #'+o.id+' · '+(o.mode==='delivery'?'Delivery':'Pickup')),h('h2',null,sub(st.h)),h('p',null,sub(st.d))),
+        h('div',{class:'tr-teta'+(done?' done':'')},done?icon(I.check,28):[h('small',null,o.mode==='delivery'?'Arriving':'Ready'),h('b',null,fT(arrive)),h('span',null,minsLeft+' min')])),
+      h('div',{class:'tr-stages',style:'--n:'+stages.length},h('div',{class:'tr-bar-bg'},h('i',{style:'width:'+(st.s/(stages.length-1)*100)+'%'})),
+        stages.map((n,i)=>h('div',{class:'tr-stg'+(i<st.s?' done':i===st.s?' now':'')},h('i',null,i<=st.s?icon(I.check,13):null),h('span',null,n)))),
+      h('div',{class:'tr-tbody'},side,
+        h('div',{class:'tr-tsum'},h('small',null,'Your order'),o.lines.map(l=>h('div',null,h('span',null,l.qty+'×  '+l.name),h('span',null,trMoney(l.price*l.qty)))),
+          o.reward?h('div',{class:'disc'},h('span',null,o.reward),h('span',null,'-'+trMoney(o.disc))):null,
+          h('div',{class:'tot'},h('span',null,'Total paid'),h('span',null,trMoney(o.total))),
+          h('p',null,'+'+o.pts+' reward points'),
+          o.mode==='delivery'?h('p',null,'Delivering to '+o.addr):null,
+          h('div',{class:'tr-tbtns'},!done?h('button',{type:'button',class:'tr-link',onclick:()=>{ o.speed=(o.speed||1)>=6?1:6; save(); }},(o.speed||1)>=6?'Normal speed':'Speed up demo'):null,
+            h('button',{type:'button',class:'tr-link',onclick:()=>{ track.hidden=true; clearInterval(tickT); }},'Hide')))))));
     trackLink.hidden=!S.orders.length;
   }
 
-  /* ---------- restaurant view: Square ticket + where the money goes ---------- */
-  const owner=h('section',{class:'o2-sec tr-owner',id:'tr-owner'});
+  /* ---------- behind the scenes (for the restaurant) ---------- */
+  const owner=h('section',{class:'tr-owner',id:'tr-owner'});
+  let ownerOpen=false;
   function ticket(o){
-    const t=new Date(o.at), ready=new Date(o.at+(o.mode==='delivery'?16:20)*60000);
+    const t=new Date(o.at), ready=new Date(o.at+(o.mode==='delivery'?16:20)*60000), pv=TR_PROV[o.provider]||TR_PROV.doordash;
     const f=d=>d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
-    return h('div',{class:'tr-ticket'},h('b',null,'ONLINE ORDER  #'+o.id),h('span',null,f(t)+'  ·  '+(o.mode==='delivery'?'DELIVERY ('+(o.provider==='uber'?'UBER':'DOORDASH')+')':'PICKUP')),
-      h('span',null,(o.mode==='delivery'?'Courier pickup ':'Ready for pickup ')+f(ready)),h('hr'),
+    return h('div',{class:'tr-ticket'},h('b',null,'ONLINE ORDER  #'+o.id),h('span',null,f(t)+'  ·  '+(o.mode==='delivery'?'DELIVERY ('+pv.name.toUpperCase()+')':'PICKUP')),
+      h('span',null,(o.mode==='delivery'?'Courier pickup ':'Ready ')+f(ready)),h('hr'),
       o.lines.map(l=>h('div',{class:'tl'},h('span',null,l.qty+'  '+l.name),h('span',null,trMoney(l.price*l.qty)))),
       o.reward?h('div',{class:'tl'},h('span',null,'REWARD: '+o.reward),h('span',null,'-'+trMoney(o.disc))):null,
       o.notes?h('p',null,'NOTE: '+o.notes):null,h('hr'),h('span',null,o.name),h('b',null,'PAID  '+trMoney(o.total)));
   }
   function drawOwner(){
     const o=S.orders[0];
-    const flow=h('div',{class:'tr-flow'},[[I.bag,'Customer orders here','Menu, pickup or delivery, tip, rewards.'],[I.printer,'Square takes the payment and sends the ticket','Shows in Square POS and prints on the kitchen printer, like any online order.'],[I.car,'Courier is booked','DoorDash Drive or Uber Direct sends a driver. The status comes back to this page.'],[I.star,'Points are added','Square Loyalty, the same account the customer uses in the restaurant.']].map(([ic,t,s],i)=>h('div',{class:'tr-flow-c rv'},h('i',null,icon(ic,22)),h('small',null,'Step '+(i+1)),h('b',null,t),h('span',null,s))));
+    const toggle=h('button',{type:'button',class:'tr-own-t','aria-expanded':ownerOpen?'true':'false',onclick:()=>{ ownerOpen=!ownerOpen; drawOwner(); }},
+      h('div',null,h('small',null,'For restaurant owners'),h('b',null,'Behind the scenes: how this connects to Square')),icon(I.down,22));
+    if(!ownerOpen){ put(owner,h('div',{class:'o2-w'},toggle)); return; }
+    const flow=h('div',{class:'tr-flow'},[[I.bag,'Customer orders here','Menu, pickup or delivery, tip, rewards.'],[I.printer,'Square takes the payment and sends the ticket','Shows in Square POS and prints on the kitchen printer, like any online order.'],[I.car,'The courier is booked','DoorDash Drive or Uber Direct (Uber Eats couriers). Status comes back to this page.'],[I.star,'Points are added','Square Loyalty, the same account the customer uses in the restaurant.']].map(([ic,t,s],i)=>h('div',{class:'tr-flow-c'},h('i',null,icon(ic,20)),h('small',null,'Step '+(i+1)),h('b',null,t),h('span',null,s))));
     let money=null;
     if(o){
+      const pv=TR_PROV[o.provider]||TR_PROV.doordash;
       const card=Math.round((o.total*0.029+0.30)*100)/100, keep=Math.round((o.sub-o.disc-card)*100)/100;
       const lo=Math.round((o.sub-o.disc)*0.15*100)/100, hi=Math.round((o.sub-o.disc)*0.30*100)/100;
-      money=h('div',{class:'tr-money rv'},h('small',{class:'o2-label'},'Latest order #'+o.id+': where the money goes'),
-        [['Customer paid',trMoney(o.total),''],['Food (after rewards)',trMoney(o.sub-o.disc),'Restaurant'],['Sales tax',trMoney(o.tax),'Restaurant collects, pays the state'],
-         o.mode==='delivery'?['Delivery fee',trMoney(o.del),'Passed through to '+(o.provider==='uber'?'Uber Direct':'DoorDash Drive')]:null,
-         ['Tip',trMoney(o.tip),o.mode==='delivery'?'Goes to the driver':'Goes to the staff'],
+      money=h('div',{class:'tr-money'},h('small',{class:'o2-label'},'Order #'+o.id+': where the money goes'),
+        [['Customer paid',trMoney(o.total),''],['Food (after rewards)',trMoney(o.sub-o.disc),'Restaurant'],['Sales tax',trMoney(o.tax),'Restaurant collects and pays the state'],
+         o.mode==='delivery'?['Delivery fee',trMoney(o.del),'Paid by the customer, passed to '+pv.api]:null,
+         ['Tip',trMoney(o.tip),o.mode==='delivery'?'Goes to the courier':'Goes to the staff'],
          ['Card processing (est.)','-'+trMoney(card),'Square online rate, 2.9% + 30¢'],
          ['Restaurant keeps from the food',trMoney(keep),'']].filter(Boolean).map(r=>h('div',{class:'tr-mrow'},h('span',null,r[0]),h('em',null,r[2]),h('b',null,r[1]))),
-        h('p',{class:'tr-fine'},'The same food on a delivery app: commission of '+trMoney(lo)+' to '+trMoney(hi)+' (15% to 30%, depending on the plan), and the app keeps the customer’s contact details.'));
+        h('p',{class:'tr-fine'},'The same food through a delivery app: '+trMoney(lo)+' to '+trMoney(hi)+' in commission (15% to 30% depending on the plan), and the app keeps the customer’s contact details.'));
     }
-    const prov=h('div',{class:'tr-mode sm',role:'group','aria-label':'Delivery partner'},[['doordash','DoorDash Drive'],['uber','Uber Direct']].map(([k,l])=>h('button',{type:'button',class:S.provider===k?'on':null,onclick:()=>{ S.provider=k; save(); refresh(); }},l)));
-    put(owner,h('div',{class:'o2-w o2-two rv'},h('small',{class:'o2-label'},'For the restaurant'),h('p',{class:'o2-big'},'Every order lands in your Square POS like an online order, prints in the kitchen, and pays out to your Square account. You keep the full menu price.')),
-      h('div',{class:'o2-w'},flow,
-        h('div',{class:'tr-owner-g'},
-          h('div',{class:'rv'},h('small',{class:'o2-label'},o?'Kitchen ticket (Square POS)':'Kitchen ticket'),o?ticket(o):h('div',{class:'tr-ticket empty'},h('span',null,'Place a test order and the kitchen ticket appears here.')),
-            h('p',{class:'tr-fine'},'Delivery orders go into Square as pickup orders for the courier, which is how Square handles delivery from outside apps.')),
-          h('div',null,money||h('div',{class:'tr-money empty'},h('p',null,'Place a test order to see the full money breakdown.')),
-            h('div',{class:'tr-ctrl'},h('small',{class:'o2-label'},'Demo settings'),h('span',null,'Delivery partner'),prov,
-              h('button',{type:'button',class:'tr-link',onclick:()=>{ if(!confirm('Clear the demo cart, orders and test rewards accounts on this device?')) return; try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }},'Reset demo'))))));
+    put(owner,h('div',{class:'o2-w'},toggle,h('div',{class:'tr-own-b'},
+      h('p',{class:'tr-own-lead'},'Every order lands in Square POS like an online order, prints in the kitchen and pays out to the restaurant’s Square account. The customer pays the delivery fee, so the restaurant keeps the full menu price.'),
+      flow,h('div',{class:'tr-owner-g'},
+        h('div',null,h('small',{class:'o2-label'},'Kitchen ticket (Square POS)'),o?ticket(o):h('div',{class:'tr-ticket empty'},h('span',null,'Place a test order and its kitchen ticket appears here.')),
+          h('p',{class:'tr-fine'},'Delivery orders go into Square as pickup orders for the courier, which is how Square handles delivery booked outside its own apps.')),
+        h('div',null,money||h('div',{class:'tr-money empty'},h('p',null,'Place a test order to see the full money breakdown.')),
+          h('button',{type:'button',class:'tr-link',onclick:()=>{ if(!confirm('Clear the demo cart, orders and rewards accounts on this device?')) return; try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }},'Reset demo'))))));
   }
 
   /* ---------- visit + footer ---------- */
-  const addrTxt=[C.addr,city].filter(Boolean).join(', ');
-  const visit=h('section',{class:'o2-sec',id:'tr-visit'},
-    h('div',{class:'o2-w o2-two rv'},h('small',{class:'o2-label'},'Visit'),h('p',{class:'o2-big'},C.addr?('Find us at '+addrTxt+'.'):'Dine in, pick up, or have it delivered across '+city.split(',')[0]+'.')),
-    h('div',{class:'o2-w o2-visit'},h('div',{class:'o2-info rv'},
-      C.hasHours?h('div',null,h('small',{class:'o2-label'},'Hours'),h('div',{class:'o2-hrs'},osHours(C).map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v))))):null,
-      C.phoneTxt?h('div',null,h('small',{class:'o2-label'},'Call'),h('a',{class:'o2-phone',href:C.tel||null},C.phoneTxt)):null),
-      h('div',{class:'tr-visit-pic rv',role:'img','aria-label':'Dining room',style:'background-image:'+cssUrl('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=70')})));
+  const visit=h('section',{class:'o2-sec tr-visit',id:'tr-visit'},h('div',{class:'o2-w tr-visit-in'},
+    h('div',{class:'rv'},h('small',{class:'o2-label'},'Visit'),h('h2',null,'Dine in, pick up or delivery'),
+      h('p',{class:'o2-lead'},'Find us in '+town+'. Delivery reaches most of the area through DoorDash and Uber Eats.'),
+      C.phoneTxt?h('a',{class:'tr-btn line',href:C.tel||null},icon(I.call,17),'Call '+C.phoneTxt):null),
+    C.hasHours?h('div',{class:'tr-hours rv'},h('small',{class:'o2-label'},'Hours'),osHours(C).map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v)))):null));
   const foot=h('footer',{class:'o2-foot'},h('div',{class:'o2-w o2-foot-in'},h('span',{class:'o2-foot-mark'},brand),
-    h('div',{class:'o2-foot-cols'},h('div',null,h('small',null,'Order'),h('div',{class:'o2-foot-nav'},jump('tr-order','Order online'),jump('tr-rewards','Rewards'),jump('tr-owner','For the restaurant'))),
+    h('div',{class:'o2-foot-cols'},h('div',null,h('small',null,'Order'),h('div',{class:'o2-foot-nav'},jump('tr-order','Menu'),jump('tr-rewards','Rewards'))),
+      h('div',null,h('small',null,'Visit'),h('p',null,town)),
       C.phoneTxt?h('div',null,h('small',null,'Call'),h('p',null,h('a',{href:C.tel||null},C.phoneTxt))):null),
-    h('small',{class:'o2-copy'},'© '+new Date().getFullYear()+' '+brand+' · Sample restaurant for a Riverbend Web Co. ordering demo')));
+    h('small',{class:'o2-copy'},'© '+new Date().getFullYear()+' '+brand)));
 
-  /* ---------- floating cart on phones ---------- */
   const mBar=h('button',{type:'button',class:'tr-mbar',hidden:true,onclick:()=>openCart()});
+
+  /* highlight the menu section in view */
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const gi=+e.target.dataset.gi; chipBtns.forEach((b,i)=>b.classList.toggle('on',i===gi)); } }),{rootMargin:'-45% 0px -50% 0px'}); menuBox.querySelectorAll('.tr-group').forEach(g=>io.observe(g)); }
 
   function refresh(){
     const T=totals();
     cartCount.textContent=String(T.count); cartBtn.classList.toggle('has',T.count>0);
     Object.values(qtyEls).forEach(f=>f());
     Object.entries(modeBtns).forEach(([m,b])=>b.classList.toggle('on',S.mode===m));
-    addrRow.hidden=S.mode!=='delivery';
-    quoteTxt.textContent=S.mode==='pickup'?'Pickup at '+brand+' · usually ready in about 20 minutes.':T.q?provName()+' quote: '+trMoney(T.q.fee)+' delivery · about '+T.q.eta+' minutes · '+T.q.miles+' mi':'Enter your street address to see the delivery fee and time.';
-    mBar.hidden=!T.count; mBar.replaceChildren(h('span',null,T.count+' item'+(T.count===1?'':'s')),h('b',null,'View order · '+trMoney(T.total)));
+    const del=S.mode==='delivery';
+    addrRow.hidden=!del; provBox.hidden=!del; pickupBox.hidden=del;
+    drawProviders();
+    mBar.hidden=!T.count; put(mBar,h('span',null,T.count+' item'+(T.count===1?'':'s')),h('b',null,'View order · '+trMoney(T.total)));
     trackLink.hidden=!S.orders.length;
-    why.querySelector('.tr-why-c b').textContent='Delivered by '+provShort();
     drawPortal(); drawOwner();
     if(!drawer.hidden) drawCart();
   }
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&!drawer.hidden) closeCart(); });
-  const page=h('div',{class:'demo o2 tr'},hero,bar,why,order,track,rewards,owner,visit,foot,drawer,scrim,mBar,toastBox);
+  const page=h('div',{class:'demo o2 tr'},hero,bar,order,track,rewards,story,visit,owner,foot,drawer,scrim,mBar,toastBox);
   refresh();
   if(S.orders[0]&&Date.now()-S.orders[0].at<3*60*1000) setTimeout(()=>openTrack(S.orders[0].id),200);
   return page;
