@@ -3696,7 +3696,7 @@ function outUnsub_(t) {
    Prices, tax, delivery fee and rewards are always computed here, never trusted from the browser.
    Test mode uses Square's sandbox. If the restaurant has not given a sandbox key yet, Riverbend's own
    SANDBOX key is used for testing. The live (production) key is only ever the restaurant's own. */
-var REST_V = '2026-11-30a';
+var REST_V = '2026-11-30b';
 var REST_SITES = {
   'test-restaurant-demo': { name: 'Cortelli’s', town: 'Dubuque', tax: 7, prep: 20, menu: [
     ['Starters', 'Garlic Bread', 700], ['Starters', 'Bruschetta', 1000], ['Starters', 'Caesar Salad', 900], ['Starters', 'Fried Calamari', 1300],
@@ -3768,7 +3768,8 @@ function restMembers_(site, env) {
   }).filter(function (m) { return m && m.site === site && m.env === env; });
 }
 function restFindMember_(site, env, ct) {
-  return restMembers_(site, env).filter(function (m) { return ct.kind === 'phone' ? m.phone === ct.v : m.email === ct.v; })[0] || null;
+  // A record merged into another member is skipped, so lookups always land on the member who holds the points.
+  return restMembers_(site, env).filter(function (m) { return !m.merged && (ct.kind === 'phone' ? m.phone === ct.v : m.email === ct.v); })[0] || null;
 }
 function restSaveMember_(m) {
   var sh = restSheet_('Restaurant Rewards', REST_MEMBER_HEADERS);
@@ -3845,6 +3846,7 @@ function restVerify_(S, c, d) {
   try {
     var m = restFindMember_(S.id, c.env, ct);
     if (!m) m = restSaveMember_(restNewMember_(S.id, c.env, ct));
+    if (m.guest) { m.guest = false; restSaveMember_(m); } // signing in claims the points earned as a guest
     var tok = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48);
     cache.put('rs_' + sha256Hex_('rs:' + tok), S.id + '|' + c.env + '|' + m.id, 21600);
     return { ok: true, mtoken: tok, member: restMemberView_(m) };
@@ -3928,7 +3930,16 @@ function restOrder_(S, c, d) {
     }
     var total = sqTotal + T.tip, pts = Math.floor(T.food / 100);
     // Rewards: the signed-in member, otherwise the checkout phone number (enrolled automatically).
-    var m = member || restFindMember_(S.id, c.env, phone) || (email ? restFindMember_(S.id, c.env, email) : null) || restNewMember_(S.id, c.env, phone);
+    var m = member || restFindMember_(S.id, c.env, phone) || (email ? restFindMember_(S.id, c.env, email) : null);
+    if (!m) { m = restNewMember_(S.id, c.env, phone); m.guest = true; }
+    // Points earned earlier as a guest with this phone or email move onto the signed-in member, so nothing is lost or counted twice.
+    if (member) [phone].concat(email ? [email] : []).forEach(function (ct) {
+      var g = restFindMember_(S.id, c.env, ct);
+      if (!g || g.id === m.id || !g.guest) return;
+      m.pts += g.pts; m.life += g.life;
+      m.hist = (m.hist || []).concat([{ d: restToday_(), t: 'Points from earlier orders on ' + (ct.kind === 'phone' ? 'this phone' : 'this email'), p: g.pts }]);
+      g.pts = 0; g.merged = m.id; restSaveMember_(g);
+    });
     if (!m.phone) m.phone = phone.v;
     if (email && !m.email) m.email = email.v;
     if (T.disc && member) { m.pts = Math.max(0, m.pts - T.rw.pts); }
