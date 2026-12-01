@@ -6159,72 +6159,6 @@ function tableOrder(C){
   return page;
 }
 
-/* ---------- And Shawarma: real 360 photo of a dining room (three.js sphere) ----------
-   Drag (or tilt the phone) to look around; tap a table to see real food from the menu. */
-function as360(stage,opts){
-  const THREE=opts.THREE, RM=opts.RM, mobile=innerWidth<861;
-  const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?2:1.5)); renderer.outputColorSpace=THREE.SRGBColorSpace;
-  stage.prepend(renderer.domElement); renderer.domElement.className='as-gl';
-  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(mobile?90:82,1,0.1,200);
-  const geo=new THREE.SphereGeometry(50,96,64); geo.scale(-1,1,1);
-  const mat=new THREE.MeshBasicMaterial({color:0xffffff}); scene.add(new THREE.Mesh(geo,mat));
-  const TL=new THREE.TextureLoader();
-  const setTex=t=>{ t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); t.generateMipmaps=true; t.minFilter=THREE.LinearMipmapLinearFilter; const old=mat.map; mat.map=t; mat.needsUpdate=true; if(old) old.dispose(); };
-  const big=renderer.capabilities.maxTextureSize>=8192&&!mobile?'pano-6k':'pano-4k';
-  TL.load(opts.img('pano-2k'),t=>{ setTex(t); opts.onReady&&opts.onReady(); TL.load(opts.img(big),setTex); });
-  // view state: u = around (0..1), v = up/down (0 top .. 1 bottom), same as the photo's own coordinates
-  let u=opts.start[0], v=opts.start[1], tu=u, tv=v, fov=cam.fov+8, tfov=cam.fov+8, vu=0, vv=0, idle=0, tour=null;
-  const dirOf=(uu,vv,r)=>new THREE.Vector3(Math.cos(2*Math.PI*uu)*Math.sin(Math.PI*vv),Math.cos(Math.PI*vv),Math.sin(2*Math.PI*uu)*Math.sin(Math.PI*vv)).multiplyScalar(r||1);
-  const clampV=x=>Math.max(0.22,Math.min(0.82,x));
-  /* drag / swipe */
-  const el=renderer.domElement; let drag=null;
-  const span=()=>{ const vf=cam.fov, hf=2*Math.atan(Math.tan(vf*Math.PI/360)*cam.aspect)*180/Math.PI; return [hf/360,vf/180]; };
-  el.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,t:performance.now()}; tour=null; el.setPointerCapture(e.pointerId); stage.classList.add('dragging'); vu=vv=0; });
-  el.addEventListener('pointermove',e=>{ if(!drag) return; const [su,sv]=span(), dx=(e.clientX-drag.x)/el.clientWidth, dy=(e.clientY-drag.y)/el.clientHeight, now=performance.now(), dt=Math.max(8,now-drag.t);
-    tu-=dx*su; tv=clampV(tv-dy*sv); vu=-dx*su/dt*16; vv=-dy*sv/dt*16; drag.x=e.clientX; drag.y=e.clientY; drag.t=now; idle=0; });
-  const end=()=>{ drag=null; stage.classList.remove('dragging'); };
-  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
-  el.addEventListener('wheel',e=>{ if(!e.ctrlKey) return; e.preventDefault(); tfov=Math.max(38,Math.min(90,tfov+e.deltaY*0.05)); },{passive:false});
-  /* tilt the phone to look around (asks permission on iPhone) */
-  let gyro=null;
-  function onOrient(e){ if(e.alpha==null) return; if(!gyro.base) gyro.base={a:e.alpha,b:e.beta,u:tu,v:tv};
-    let da=e.alpha-gyro.base.a; if(da>180) da-=360; if(da<-180) da+=360;
-    tu=gyro.base.u-da/360; tv=clampV(gyro.base.v-(e.beta-gyro.base.b)/180); idle=0; tour=null; }
-  async function enableGyro(){
-    if(gyro){ removeEventListener('deviceorientation',onOrient); gyro=null; return false; }
-    try{ if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){ const r=await DeviceOrientationEvent.requestPermission(); if(r!=='granted') return false; } }catch(e){ return false; }
-    gyro={}; addEventListener('deviceorientation',onOrient); return true; }
-  /* hotspots */
-  const tmp=new THREE.Vector3();
-  const spots=opts.spots.map(s=>Object.assign(s,{p:dirOf(s.u,s.v,45)}));
-  function resize(){ const w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
-  addEventListener('resize',resize); resize();
-  let visible=true, last=performance.now();
-  if('IntersectionObserver' in window) new IntersectionObserver(es=>{ visible=es[0].isIntersecting; },{rootMargin:'80px'}).observe(stage);
-  function frame(now){
-    requestAnimationFrame(frame); if(!visible) { last=now; return; }
-    const dt=Math.min(64,now-last); last=now; idle+=dt;
-    if(tour){ tu+=(tour[0]-tu)*Math.min(1,dt*0.004); tv+=(tour[1]-tv)*Math.min(1,dt*0.004); if(Math.abs(tour[0]-tu)<0.001&&Math.abs(tour[1]-tv)<0.001) tour=null; }
-    else if(!drag&&!gyro){ tu+=vu; tv=clampV(tv+vv); vu*=0.92; vv*=0.92; if(!RM&&idle>3500) tu+=dt*0.0000045; }
-    u+=(tu-u)*Math.min(1,dt*0.012); v+=(tv-v)*Math.min(1,dt*0.012);
-    fov+=(tfov-fov)*Math.min(1,dt*(RM?1:0.0025)); if(Math.abs(cam.fov-fov)>0.01){ cam.fov=fov; cam.updateProjectionMatrix(); }
-    cam.lookAt(dirOf(u,v,10));
-    renderer.render(scene,cam);
-    const W=stage.clientWidth, H=stage.clientHeight;
-    spots.forEach(s=>{ tmp.copy(s.p).project(cam); const on=tmp.z<1&&Math.abs(tmp.x)<0.98&&Math.abs(tmp.y)<0.95; s.el.classList.toggle('on',on);
-      if(on) s.el.style.transform='translate('+((tmp.x*.5+.5)*W).toFixed(1)+'px,'+((-tmp.y*.5+.5)*H).toFixed(1)+'px)'; });
-  }
-  requestAnimationFrame(frame);
-  // "walk in": start a little wide and settle
-  setTimeout(()=>{ tfov=mobile?88:80; },400);
-  return {
-    zoom:d=>{ tfov=Math.max(38,Math.min(90,tfov+d)); },
-    gyro:enableGyro,
-    goTo:(uu,vv)=>{ let d=uu-((tu%1)+1)%1; if(d>0.5) d-=1; if(d<-0.5) d+=1; tour=[tu+d,clampV(vv)]; idle=0; }
-  };
-}
-
 /* ===================== AND SHAWARMA (andshawarma.co) =====================
    Real menu, prices, photos, logo, hours and contact from their own site (Popmenu) and listings.
    Effects in the spirit of 360tableexperience.com: a 360 table you can drag to spin, word-by-word
@@ -6297,49 +6231,60 @@ function andShawarma(C){
     h('nav',{class:'as-links'},links.map(([id,t])=>h('button',{type:'button',onclick:()=>go(id)},t))),
     h('a',{class:'as-btn red sm',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order online'),menuBtn),drawer);
 
-  /* ---------- hero: a real 360 photo of a warm dining room ---------- */
-  const g=n=>AS_MENU.filter(i=>i.g===n);
-  const TABLES=[
-    {u:0.445,v:0.585,t:'The family table',d:'Big table, big appetites. Our chef-created bowls, piled high.',items:g('Chef Created Bowls')},
-    {u:0.083,v:0.605,t:'The wrap table',d:'Warm saj bread, wrapped tight and pressed.',items:g('Chef Created Wraps')},
-    {u:0.183,v:0.51,t:'The counter',d:'Build your own: pick a base, a protein, toppings and sauce.',items:g('Build Your Own').concat(g('Sauces'))},
-    {u:0.636,v:0.585,t:'Sides for sharing',d:'Fries, hummus, falafel and crispy pickles for the middle of the table.',items:g('Sides').filter(i=>i.img)},
-    {u:0.94,v:0.565,t:'Something sweet',d:'Pistachio cake, chocolate cake, baklava and a cold drink.',items:g('Desserts').concat(g('Drinks').filter(i=>i.img).slice(0,6))}];
-  const panel=h('aside',{class:'as-panel',hidden:true,role:'dialog','aria-modal':'false','aria-label':'Table'});
-  function openTable(T){
-    panel.replaceChildren(h('div',{class:'as-panel-h'},h('div',null,h('small',null,'Tap a dish'),h('h3',null,T.t),h('p',null,T.d)),h('button',{type:'button',class:'as-v-x sm','aria-label':'Close',onclick:closePanel},svg(IC.x,20))),
-      h('div',{class:'as-panel-list'},T.items.map(it=>h('button',{type:'button',class:'as-pcard','data-cursor':'View',onclick:()=>openDish(it)},
-        h('span',{class:'as-pcard-pic',style:'background-image:'+cssUrl(it.img)}),h('span',{class:'as-pcard-t'},h('b',null,it.n),h('span',null,money(it.p)))))),
-      h('a',{class:'as-btn red sm',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order online',svg(IC.arrow,16)));
-    panel.hidden=false; requestAnimationFrame(()=>panel.classList.add('on'));
-    if(world) world.goTo(T.u,T.v);
-  }
-  function closePanel(){ panel.classList.remove('on'); setTimeout(()=>{ panel.hidden=true; },300); }
-  TABLES.forEach(T=>{ T.el=h('button',{type:'button',class:'as-pin','aria-label':'See '+T.t,onclick:()=>openTable(T)},h('i'),h('span',null,T.t)); });
-  let world=null, tourIx=0;
-  const loader=h('div',{class:'as-load'},h('img',{src:AS_IMG('logo-light'),alt:'',width:'826',height:'236'}),h('div',{class:'as-load-bar'},h('i')),h('p',null,'Pulling up a chair'));
-  const gyroBtn=h('button',{type:'button',class:'as-ctl gy',hidden:true,onclick:async()=>{ if(!world) return; const on=await world.gyro(); gyroBtn.classList.toggle('on',!!on); gyroBtn.lastChild.textContent=on?'Tilt on':'Tilt to look'; }},svg('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',18),h('span',null,'Tilt to look'));
-  const ctrls=h('div',{class:'as-ctls'},
-    h('button',{type:'button',class:'as-ctl next',onclick:()=>{ const T=TABLES[tourIx%TABLES.length]; tourIx++; openTable(T); }},'Show me the tables',svg(IC.arrow,16)),
-    h('button',{type:'button',class:'as-ctl ic','aria-label':'Zoom in',onclick:()=>world&&world.zoom(-10)},'+'),h('button',{type:'button',class:'as-ctl ic','aria-label':'Zoom out',onclick:()=>world&&world.zoom(10)},'−'),gyroBtn);
-  const hint=h('div',{class:'as-hint'},h('span',null,'Drag to look around'),h('i'));
-  const stage=h('div',{class:'as-pano-stage'},loader,h('div',{class:'as-pano-shade'}),
-    h('div',{class:'as-pano-txt'},h('p',{class:'as-kicker'},h('i'),'Everyone’s welcome · '+town),
-      h('h1',null,words('Pull up a chair.'),h('br'),words('You’re family here.','it')),
-      h('p',{class:'as-lead as-fade'},'Halal Mediterranean, made fresh to order for everyone at the table. Look around and tap a table to see what’s cooking.'),
-      h('div',{class:'as-cta as-fade'},h('a',{class:'as-btn red',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order online',svg(IC.arrow,18)),h('button',{type:'button',class:'as-btn ghost',onclick:()=>go('as-menu')},'See the menu')),
-      h('p',{class:'as-credit'},'360° dining room is a stand-in photo (CC0, Poly Haven). Your own dining room goes here.')),
-    h('div',{class:'as-pins'},TABLES.map(T=>T.el)),ctrls,hint,panel);
-  const xp=h('section',{class:'as-pano',id:'as-top'},stage);
-  const glOK=(()=>{ try{ const c=document.createElement('canvas'); return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl'))); }catch(e){ return false; } })();
-  if(glOK){
-    import('/demo/assets/vendor/three.module.min.js').then(THREE=>{
-      world=as360(stage,{THREE,RM,img:AS_IMG,start:[0.43,0.53],spots:TABLES,onReady:()=>setTimeout(()=>loader.classList.add('done'),250)});
-      if(typeof DeviceOrientationEvent!=='undefined'&&matchMedia('(pointer:coarse)').matches) gyroBtn.hidden=false;
-    }).catch(()=>{ stage.classList.add('flat'); loader.classList.add('done'); });
-  } else { stage.classList.add('flat'); loader.classList.add('done'); }
-  stage.style.setProperty('--pano',cssUrl(AS_IMG('pano-2k')));
-  const onXp=()=>{ hint.classList.toggle('gone',scrollY>innerHeight*0.4); };
+  /* ---------- hero: cinematic kitchen film that plays, then follows your scroll ----------
+     A real clip of shawarma being sliced off the spit, cut into frames and drawn on a canvas.
+     At the top it plays on its own; scrolling scrubs through it like a film. */
+  const mob=innerWidth<861||innerHeight>innerWidth;
+  const F=mob?{n:80,dir:'film/m/',fps:10}:{n:80,dir:'film/t/',fps:10,side:true};
+  const fsrc=i=>'/demo/assets/and-shawarma/'+F.dir+String(i+1).padStart(3,'0')+'.webp';
+  const cv=h('canvas',{class:'as-film-cv','aria-hidden':'true'}), cx=cv.getContext('2d');
+  const frames=new Array(F.n); let loaded=0, shown=-1, cur=0;
+  function loadFrames(){ let next=0; const one=()=>{ if(next>=F.n) return; const i=next++; const im=new Image(); im.decoding='async'; im.onload=()=>{ frames[i]=im; loaded++; if(i===0) draw(0,true); one(); }; im.onerror=one; im.src=fsrc(i); };
+    for(let k=0;k<6;k++) one(); }
+  function fit(){ const r=cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); shown=-1; draw(Math.round(cur),true); }
+  function draw(i,force){ i=Math.max(0,Math.min(F.n-1,i)); let k=i; while(k>0&&!frames[k]) k--; const im=frames[k]; if(!im||(!force&&k===shown)) return; shown=k;
+    const cw=cv.width, ch=cv.height;
+    if(F.side){ // tall shot on the right half, fading into the dark on the left where the text sits
+      const boxW=Math.max(cw*0.56,ch*im.width/im.height), s=Math.max(boxW/im.width,ch/im.height)*zoom, w=im.width*s, hh=im.height*s, x0=cw-boxW;
+      cx.fillStyle='#1c120c'; cx.fillRect(0,0,cw,ch);
+      cx.save(); cx.beginPath(); cx.rect(x0,0,boxW,ch); cx.clip(); cx.drawImage(im,x0+(boxW-w)/2,(ch-hh)/2,w,hh); cx.restore();
+      const g=cx.createLinearGradient(x0,0,x0+boxW*0.45,0); g.addColorStop(0,'rgba(28,18,12,1)'); g.addColorStop(1,'rgba(28,18,12,0)'); cx.fillStyle=g; cx.fillRect(x0,0,boxW*0.45+1,ch); return; }
+    const s=Math.max(cw/im.width,ch/im.height)*zoom, w=im.width*s, hh=im.height*s; cx.drawImage(im,(cw-w)/2,(ch-hh)/2,w,hh); }
+  let zoom=1.04, p=0, auto=0, last=performance.now(), scrolled=false;
+  const beats=[
+    {k:'Everyone’s welcome · '+town,t:['Pull up a chair.','You’re family here.'],d:'Halal Mediterranean, made fresh to order for everyone at the table.',cta:1},
+    {k:'Off the spit',t:['Shawarma,','sliced and stacked.'],d:'Chicken and Angus beef shawarma, wrapped in warm saj bread or piled over basmati rice.'},
+    {k:'Open late',t:['Come hungry.','Stay late.'],d:'Open till 2am all week, 3am Friday and Saturday. Pickup, delivery or a seat at our table.',cta:2}];
+  const beatEls=beats.map((b,i)=>h('div',{class:'as-beat'+(i===0?' on':'')},h('p',{class:'as-kicker'},h('i'),b.k),
+    h(i===0?'h1':'h2',null,b.t[0],h('br'),h('em',null,b.t[1])),h('p',{class:'as-beat-p'},b.d),
+    b.cta?h('div',{class:'as-cta'},h('a',{class:'as-btn red',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order online',svg(IC.arrow,18)),b.cta===1?h('button',{type:'button',class:'as-btn ghost',onclick:()=>go('as-menu')},'See the menu'):h('a',{class:'as-btn ghost',href:C.maps||null,target:'_blank',rel:'noopener'},'Get directions')):null));
+  const fbar=h('i');
+  const xp=h('section',{class:'as-film',id:'as-top'},h('div',{class:'as-film-stage'},cv,h('div',{class:'as-film-grade'}),h('div',{class:'as-beats'},beatEls),
+    h('div',{class:'as-film-prog'},fbar),h('div',{class:'as-film-scroll'},h('span',null,'Scroll'),h('i')),
+    h('p',{class:'as-credit'},'Kitchen footage: Pexels stock clip. Your own kitchen footage goes here.')));
+  let beatOn=0;
+  function onXp(){ const r=xp.getBoundingClientRect(), tot=xp.offsetHeight-innerHeight; p=Math.min(1,Math.max(0,-r.top/Math.max(1,tot))); if(p>0.01) scrolled=true;
+    const k=Math.min(beats.length-1,Math.floor(p*beats.length*0.999)); if(k!==beatOn){ beatOn=k; beatEls.forEach((e,i)=>e.classList.toggle('on',i===k)); }
+    fbar.style.transform='scaleX('+p+')'; xp.classList.toggle('moved',p>0.02); }
+  function filmTick(now){ if(!xp.isConnected) return; requestAnimationFrame(filmTick); const dt=Math.min(100,now-last); last=now;
+    const r=xp.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    let target;
+    if(!scrolled||p<0.01){ auto=(auto+dt*F.fps/1000)%(F.n*0.45); target=auto; }   // plays on its own at the top
+    else target=p*(F.n-1);
+    cur+=(target-cur)*(RM?1:Math.min(1,dt*0.012)); if(Math.abs(target-cur)>F.n*0.3) cur=target;
+    zoom=1.02+(RM?0:p*0.08); draw(Math.round(cur),true); }
+  addEventListener('resize',fit);
+  requestAnimationFrame(()=>{ fit(); loadFrames(); if(!RM) requestAnimationFrame(filmTick); else draw(0,true); });
+
+  /* ---------- real video loop: a wrap being made ---------- */
+  const loopV=h('video',{class:'as-loop-v',muted:'',playsinline:'',loop:'',preload:'none',poster:AS_IMG('film/loop-wrap'),'aria-hidden':'true'},h('source',{src:'/demo/assets/and-shawarma/film/loop-wrap.mp4',type:'video/mp4'}));
+  loopV.muted=true; loopV.setAttribute('muted','');
+  if('IntersectionObserver' in window&&!RM) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ loopV.play().catch(()=>{}); } else loopV.pause(); }),{threshold:.2}).observe(loopV);
+  const loopBand=h('section',{class:'as-loop'},loopV,h('div',{class:'as-loop-shade'}),h('div',{class:'as-w as-loop-in'},h('div',{class:'as-fade'},
+    h('p',{class:'as-kicker'},h('i'),'Made to order'),h('h2',null,'Wrapped warm, ',h('em',null,'your way.')),
+    h('p',null,'Pick your protein, pile on toppings and finish with any of our 11 house sauces. Every wrap and bowl is built the way you order it.'),
+    h('div',{class:'as-cta'},h('button',{type:'button',class:'as-btn red',onclick:()=>go('as-build')},'Build yours',svg(IC.arrow,18)))),
+    h('p',{class:'as-credit'},'Footage: Pexels stock clip.')));
 
   const marquee=h('div',{class:'as-marquee','aria-hidden':'true'},h('div',{class:'as-mq'},[0,1].map(()=>h('span',null,['Chicken Shawarma','Angus Beef','Falafel','Saj Bread','Basmati Rice','Hummus','Garlic Sauce','Za’atar Fries','Baklava','Ayran'].map(t=>[t,h('em',null,'&')])))));
 
@@ -6397,7 +6342,7 @@ function andShawarma(C){
   }
   function closeDish(){ viewer.classList.remove('on'); document.documentElement.classList.remove('as-lock'); setTimeout(()=>{ viewer.hidden=true; },300); }
   viewer.addEventListener('click',e=>{ if(e.target===viewer) closeDish(); });
-  addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(!viewer.hidden) closeDish(); else if(!panel.hidden) closePanel(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!viewer.hidden) closeDish(); });
 
   /* ---------- full menu ---------- */
   const groups=[...new Set(AS_MENU.map(i=>i.g))];
@@ -6464,12 +6409,12 @@ function andShawarma(C){
   if(fine&&!RM){
     cursor=h('div',{class:'as-cur','aria-hidden':'true'},h('span'));
     let tx=0,ty=0,x=0,y=0;
-    addEventListener('pointermove',e=>{ tx=e.clientX; ty=e.clientY; const t=e.target.closest&&e.target.closest('[data-cursor],.as-gl'); const lbl=t?(t.classList.contains('as-gl')?(stage.classList.contains('dragging')?'':'Drag'):t.dataset.cursor):''; cursor.classList.toggle('big',!!lbl); cursor.firstChild.textContent=lbl||''; },{passive:true});
+    addEventListener('pointermove',e=>{ tx=e.clientX; ty=e.clientY; const t=e.target.closest&&e.target.closest('[data-cursor]'); const lbl=t?t.dataset.cursor:''; cursor.classList.toggle('big',!!lbl); cursor.firstChild.textContent=lbl||''; },{passive:true});
     (function mv(){ x+=(tx-x)*0.2; y+=(ty-y)*0.2; cursor.style.transform='translate3d('+x+'px,'+y+'px,0)'; if(document.body.contains(cursor)) requestAnimationFrame(mv); })();
   }
 
   /* ---------- scroll effects ---------- */
-  const page=h('div',{class:'demo as'},nav,xp,marquee,welcome,realTable,build,signature,menu,catering,visit,foot,viewer,cursor);
+  const page=h('div',{class:'demo as'},nav,xp,marquee,welcome,loopBand,realTable,build,signature,menu,catering,visit,foot,viewer,cursor);
   let ticking=false;
   function onScroll(){ ticking=false; nav.classList.toggle('solid',scrollY>40); onXp(); onBuild(); onSig();
     if(!RM) page.querySelectorAll('[data-par]').forEach(e=>{ const r=e.parentElement.getBoundingClientRect(); e.style.transform='translate3d(0,'+(r.top*-(+e.dataset.par)).toFixed(1)+'px,0) scale(1.15)'; }); }
