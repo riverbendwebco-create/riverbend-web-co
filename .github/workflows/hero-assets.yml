@@ -1,5 +1,5 @@
 name: Hero assets
-# Runs only on the hero-assets branch: fetches a prospect's public website (pages, text, images, logo) for building a demo.
+# Runs only on the hero-assets branch: downloads a prospect's public menu photos and logo for building a demo.
 on:
   push:
     branches: [hero-assets]
@@ -11,56 +11,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm i -q playwright@1.48.2 && npx playwright install --with-deps chromium >/dev/null
       - run: |
-          mkdir -p assets-src/andshawarma/img
-          cat > scrape.js <<'JS'
-          const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-          const OUT = 'assets-src/andshawarma'; const START = 'https://www.andshawarma.co/';
-          (async () => {
-            const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' });
-            const pg = await ctx.newPage(); const seen = new Set(), queue = [START], imgs = new Set(), log = [];
-            pg.on('response', r => { const u = r.url(); const ct = (r.headers()['content-type'] || ''); if (/image\//.test(ct) || /\.(png|jpe?g|webp|svg|gif|avif)(\?|$)/i.test(u)) imgs.add(u); });
-            let n = 0;
-            while (queue.length && n < 15) {
-              const url = queue.shift(); if (seen.has(url)) continue; seen.add(url); n++;
-              try {
-                await pg.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
-                for (let y = 0; y < 12; y++) { await pg.mouse.wheel(0, 900); await pg.waitForTimeout(250); }
-                await pg.waitForTimeout(800);
-                const slug = (new URL(url).pathname.replace(/\/+$/, '').replace(/[^a-z0-9]+/gi, '_') || 'home').replace(/^_/, '');
-                fs.writeFileSync(`${OUT}/${slug}.html`, await pg.content());
-                fs.writeFileSync(`${OUT}/${slug}.txt`, await pg.evaluate(() => document.body.innerText));
-                await pg.screenshot({ path: `${OUT}/${slug}.jpg`, fullPage: true, quality: 55, type: 'jpeg' });
-                const info = await pg.evaluate(() => ({
-                  links: [...document.querySelectorAll('a[href]')].map(a => ({ t: a.innerText.trim().slice(0, 60), h: a.href })),
-                  imgs: [...document.querySelectorAll('img')].map(i => ({ src: i.currentSrc || i.src, alt: i.alt, w: i.naturalWidth, h: i.naturalHeight, cls: i.className })),
-                  bgs: [...document.querySelectorAll('*')].map(e => getComputedStyle(e).backgroundImage).filter(x => x && x !== 'none'),
-                  meta: [...document.querySelectorAll('meta,link[rel*=icon]')].map(m => m.outerHTML)
-                }));
-                fs.writeFileSync(`${OUT}/${slug}.json`, JSON.stringify(info, null, 1));
-                info.imgs.forEach(i => i.src && imgs.add(i.src));
-                info.links.forEach(l => { try { const u = new URL(l.h); if (/andshawarma\.co$/.test(u.hostname) && !/\.(pdf|jpg|png)$/i.test(u.pathname)) { u.hash = ''; queue.push(u.href); } } catch (e) {} });
-                log.push('OK ' + url);
-              } catch (e) { log.push('FAIL ' + url + ' ' + e.message); }
-            }
-            let k = 0;
-            for (const u of imgs) {
-              try { const r = await ctx.request.get(u, { timeout: 30000 }); if (!r.ok()) continue; const buf = await r.body(); if (buf.length < 1500) continue;
-                const ext = ((r.headers()['content-type'] || '').split('/')[1] || 'bin').split(/[;+]/)[0].replace('jpeg', 'jpg');
-                const name = String(++k).padStart(3, '0') + '_' + path.basename(new URL(u).pathname).replace(/[^a-z0-9._-]/gi, '_').slice(0, 60);
-                fs.writeFileSync(`${OUT}/img/${name}${name.endsWith('.' + ext) ? '' : '.' + ext}`, buf); log.push('IMG ' + name + ' <- ' + u);
-              } catch (e) {}
-            }
-            fs.writeFileSync(`${OUT}/log.txt`, log.join('\n')); await b.close();
-          })();
-          JS
-          node scrape.js; ls -la assets-src/andshawarma | head -50
-          # also try the 360 Table site for its CSS/JS
-          mkdir -p assets-src/360table && curl -fsSL -A 'Mozilla/5.0 Chrome/130' 'https://360tableexperience.com/' -o assets-src/360table/home.html || true
+          D=assets-src/andshawarma/photos; mkdir -p $D
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/21225cf5-47a2-442b-a9f4-198449955f96.jpg" -o "$D/hero.jpg" || echo "MISSING hero"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/fe716843-38a2-4ce2-8bdb-59dad4e04bc4.jpeg" -o "$D/classic-chicken.jpg" || echo "MISSING classic-chicken"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/184b3e55-8f51-431b-88df-c1cb8d797009.jpg" -o "$D/falafel-wrap.jpg" || echo "MISSING falafel-wrap"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/c2f295d4-ad10-4272-a61f-ba3112f87ade.jpg" -o "$D/supreme-chicken.jpg" || echo "MISSING supreme-chicken"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/2aeb9880-27ed-48cd-a799-c4b29e202ec4.jpg" -o "$D/angus-wrap.jpg" || echo "MISSING angus-wrap"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/50f5a1e5-cde4-4b32-8b42-ebb45935787b.jpg" -o "$D/chicken-bowl.jpg" || echo "MISSING chicken-bowl"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/afdc7eed-6bcb-4af3-95dd-76294a69beb0.jpg" -o "$D/angus-bowl.jpg" || echo "MISSING angus-bowl"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/442a6567-28b1-40d1-9a03-03e38bb5ae4a.jpg" -o "$D/falafel-bowl.jpg" || echo "MISSING falafel-bowl"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/416f7c03-7630-465f-b588-9330017d51d0.jpeg" -o "$D/create-bowl.jpg" || echo "MISSING create-bowl"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/b0072386-4bdb-4e79-afd2-a240f9be40c8.jpg" -o "$D/chicken-fries.jpg" || echo "MISSING chicken-fries"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/f2856514-4a93-4126-b37d-0433ebd9463a.jpg" -o "$D/hummus.jpg" || echo "MISSING hummus"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/3621558d-0b47-412d-99ea-fb765b56f326.jpg" -o "$D/falafels.jpg" || echo "MISSING falafels"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/311b7074-b67e-4de2-af99-0ccfb1aa63c6.png" -o "$D/tenders.jpg" || echo "MISSING tenders"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/3114f845-4551-41d5-9231-539531db9551.png" -o "$D/baba.jpg" || echo "MISSING baba"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/3c2cb899-deda-4652-aeef-8987f3644447.jpeg" -o "$D/pita.jpg" || echo "MISSING pita"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/e0d7981b-0ced-4f70-be3d-97d7f19e71cc.jpg" -o "$D/baba-pita.jpg" || echo "MISSING baba-pita"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/67df70a3-99fd-4c98-96ed-00c3ffadd079.jpg" -o "$D/fries.jpg" || echo "MISSING fries"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/4f180475-549f-4d1d-89b0-1f55db5d15b2.jpg" -o "$D/pickles.jpg" || echo "MISSING pickles"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/dbbaba71-5e32-40e3-a0f9-5507ed8dd4e7.jpg" -o "$D/zaatar.jpg" || echo "MISSING zaatar"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/8f2ca797-36f2-4b9b-ab60-26ff715ead6a.jpg" -o "$D/beef-fries.jpg" || echo "MISSING beef-fries"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/750d010f-130c-4e16-9699-fe366f7100f7.jpg" -o "$D/pistachio-cake.jpg" || echo "MISSING pistachio-cake"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/ceb2ecc7-f73f-4735-9cfd-5c808d2a9036.jpg" -o "$D/baklava.jpg" || echo "MISSING baklava"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/fcc90382-1164-45d4-a572-ee84af13cccf.jpg" -o "$D/choc-cake.jpg" || echo "MISSING choc-cake"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/c9527700-2fca-447c-9d34-6fb160d162d2.png" -o "$D/ayran-mint.jpg" || echo "MISSING ayran-mint"
+          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=1400,height=1400,fit=scale-down,format=jpeg,quality=82/wrdgpexv/ab79140a-98cb-4b01-a020-4b64bde431d9.png" -o "$D/ayran.jpg" || echo "MISSING ayran"
+          for u in favicon.png apple-touch-icon.png favicon.ico; do curl -fsSL -A "$UA" "https://www.andshawarma.co/$u" -o "$D/site-$u" || echo "MISSING $u"; done
+          curl -fsSL -A "$UA" "https://www.andshawarma.co/menu" -o assets-src/andshawarma/menu.html || echo "MISSING menu html"
+          ls -la $D; file $D/site-* || true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add assets-src && git commit -m "And Shawarma site capture [skip ci]" && git push
+          git add assets-src && git commit -m "And Shawarma photos [skip ci]" && git push
