@@ -6031,6 +6031,57 @@ button.as-row:hover .as-row-pic{transform:scale(1.08) rotate(-2deg)}
 @media (max-width:520px){.as-row{grid-template-columns:auto 1fr auto}.as-row-dots{display:none}.as-row-pic{width:64px;height:52px}.as-row-t b{font-size:1.18rem}.as-v-ing ul{grid-template-columns:1fr}.as-values-in{grid-template-columns:1fr}.as-val{border-right:0;border-bottom:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){.as-mq,.as-ring i,.as-scroll i{animation:none}.as-stage-pic{transition:none}.as *{scroll-behavior:auto}}
 
+/* And Shawarma: walk-through 3D restaurant */
+.as-xp{position:relative;height:620vh;background:#0c0908}
+.as-xp-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.as-gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.as-xp-stage.dragging .as-gl{cursor:grabbing}
+.as-xp-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,9,8,.78) 0%,rgba(12,9,8,.35) 38%,rgba(12,9,8,0) 60%),linear-gradient(0deg,rgba(12,9,8,.55),rgba(12,9,8,0) 30%)}
+.as-chs{position:absolute;left:0;top:0;bottom:0;width:min(560px,92vw);pointer-events:none}
+.as-ch{position:absolute;left:max(28px,calc((100vw - 1320px)/2 + 28px));top:50%;transform:translateY(-40%);width:min(520px,calc(100vw - 56px));opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.as-ch.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.as-ch h2{font-size:clamp(3rem,6.2vw,6.4rem);text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.as-ch h2 em{font-size:1.02em}
+.as-ch-p{margin:20px 0 0;font-size:1.15rem;line-height:1.6;color:#E6DACB;max-width:440px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.as-dots{position:absolute;right:26px;top:50%;transform:translateY(-50%);display:grid;gap:14px;z-index:3}
+.as-dots button{position:relative;width:14px;height:14px;border-radius:50%;border:2px solid rgba(246,240,232,.6);background:transparent;cursor:pointer;padding:0}
+.as-dots button.on{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px rgba(196,22,28,.25)}
+.as-dots span{position:absolute;right:24px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);opacity:0;transition:opacity .25s;pointer-events:none}
+.as-dots button:hover span,.as-dots button.on span{opacity:.9}
+.as-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:4px;background:rgba(12,9,8,.6);backdrop-filter:blur(6px);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);transition:opacity .4s;pointer-events:none}
+.as-hint i{width:34px;height:2px;background:var(--red);animation:as-swipe 1.6s ease-in-out infinite}
+@keyframes as-swipe{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.as-hint.gone{opacity:0}
+.as-pins{position:absolute;inset:0;pointer-events:none}
+.as-pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .35s}
+.as-pin.on{opacity:1;pointer-events:auto}
+.as-pin i{position:relative;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,255,255,.85)}
+.as-pin i::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:as-ping 1.8s ease-out infinite}
+@keyframes as-ping{from{transform:scale(.5);opacity:1}to{transform:scale(1.5);opacity:0}}
+.as-pin span{margin-top:-9px;padding:8px 12px;border-radius:4px;background:rgba(12,9,8,.82);backdrop-filter:blur(6px);font-size:.82rem;font-weight:700;white-space:nowrap;display:flex;gap:8px;transform:translateX(-6px);opacity:0;transition:opacity .25s,transform .25s}
+.as-pin span b{color:#FF8A8E}
+.as-pin:hover span,.as-pin:focus-visible span{opacity:1;transform:none}
+@media (hover:none){.as-pin span{opacity:1;transform:none}}
+.as-load{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:22px;background:#0c0908;transition:opacity .8s,visibility .8s}
+.as-load img{width:min(320px,70vw);height:auto}
+.as-load-bar{width:200px;height:2px;background:rgba(246,240,232,.15);overflow:hidden}
+.as-load-bar i{display:block;height:100%;width:40%;background:var(--red);animation:as-loadbar 1.1s ease-in-out infinite}
+@keyframes as-loadbar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.as-load p{margin:0;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.as-load.done{opacity:0;visibility:hidden}
+@media (max-width:860px){
+  .as-xp{height:560vh}
+  .as-xp-shade{background:linear-gradient(0deg,rgba(12,9,8,.88) 0%,rgba(12,9,8,.55) 38%,rgba(12,9,8,0) 62%)}
+  .as-chs{width:100%}
+  .as-ch{top:auto;bottom:96px;transform:translateY(16px);left:22px;width:calc(100vw - 44px)}
+  .as-ch.on{transform:none}
+  .as-ch h2{font-size:clamp(2.4rem,11vw,3.6rem)}
+  .as-ch-p{font-size:1rem;margin-top:12px}
+  .as-dots{right:12px;gap:12px}.as-dots span{display:none!important}
+  .as-hint{bottom:auto;top:84px}
+}
+@media (prefers-reduced-motion:reduce){.as-pin i::after,.as-hint i,.as-load-bar i{animation:none}}
+
 '''
 
 html = f'''<!DOCTYPE html>
