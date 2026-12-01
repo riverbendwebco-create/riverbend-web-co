@@ -12,13 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          D=assets-src/andshawarma/brand; mkdir -p $D
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
-          S=https://molmcuxhcqubtpydpxuo.supabase.co/storage/v1/object/public/restaurants/legacy
-          curl -fsSL -A "$UA" "$S/place/08dd223b-c8ca-415d-83ea-2f0fa000d7c3/icon-cfa9efaa-4c58ea29-ec08-426b-b559-03fd62f57f9f.jpg" -o $D/logo-zabihah.jpg || echo MISSING logo
-          curl -fsSL -A "$UA" "$S/place/08dd223b-c8ca-415d-83ea-2f0fa000d7c3/cover-a1df7a6c-898210a8-e28d-43cc-abf5-ff69b800390b.jpg" -o $D/cover-zabihah.jpg || echo MISSING cover
-          curl -fsSL -A "$UA" "https://mocoshow.com/wp-content/uploads/2024/04/IMG_9054.jpeg" -o $D/mocoshow-courtesy.jpg || echo MISSING moco
-          ls -la $D; file $D/*
+          D=assets-src/vendor; mkdir -p $D
+          curl -fsSL https://registry.npmjs.org/three/-/three-0.160.0.tgz -o three.tgz && tar -xzf three.tgz
+          cp package/build/three.module.min.js $D/three.module.min.js
+          cp package/LICENSE $D/three-LICENSE
+          ls -la $D; head -c 200 $D/three.module.min.js
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
