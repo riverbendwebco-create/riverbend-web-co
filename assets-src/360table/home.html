@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="profile" href="https://gmpg.org/xfn/11">
+
+<link rel="preload" as="image" href="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/wipe-restaurant-empty.webp">
+
+<script>
+(function () {
+  var ancho = !window.matchMedia || window.matchMedia('(min-width: 1000px)').matches;
+  var lista = ancho
+    ? ["https:\/\/360tableexperience.com\/wp-content\/themes\/tte-commercial\/assets\/hero-restaurant-bg-desktop.webp"]    : ["https:\/\/360tableexperience.com\/wp-content\/themes\/tte-commercial\/assets\/hero-restaurant-bg-mobile.webp"];
+  var puesto = false;
+  function intentar(i) {
+    if (puesto || i >= lista.length) return;
+    var img = new Image();
+    img.onload = function () {
+      if (puesto) return;
+      puesto = true;
+      document.documentElement.style.setProperty('--tte-sala', 'url("' + lista[i] + '")');
+      document.documentElement.classList.add('tte-sala-ok');
+    };
+    img.onerror = function () { intentar(i + 1); };
+    img.src = lista[i];
+  }
+  intentar(0);
+})();
+</script>
+
+<meta name="description" content="Premium immersive menu pages for restaurants that help guests explore dishes, understand ingredients, and choose with confidence.">
+
+<script>document.documentElement.classList.add('tte-js');</script>
+
+<title>360tableexperience.com</title>
+<meta name='robots' content='max-image-preview:large' />
+<script>
+/* PS AR PRO — suppress known third-party console noise + WebGL GL_INVALID_VALUE patch */
+(function() {
+
+    /* El silenciador de consola se elimino en 27.4.74 junto con Face AR y el
+       escaner. Filtraba mensajes de MediaPipe, TensorFlow Lite y el aviso
+       "Multiple instances of Three", y los tres salian de mind-ar: MediaPipe y
+       TFJS viajaban dentro de sus bundles, y las dos instancias de three
+       aparecian porque mind-ar traia su propio 0.151.3 junto al 0.170 nuestro.
+
+       Tampoco era gratis: parcheaba console.warn, info, log y error de forma
+       GLOBAL, asi que escondia los avisos de cualquier otro plugin y del tema
+       a quien estuviera depurando. */
+
+
+    /* ── 2. WebGL getProgramParameter patch ─────────────────────────
+       Three.js r170 calls gl.getProgramParameter(program, gl.LINK_STATUS)
+       during shader compilation before the program is fully linked.
+       Chrome's GPU process reports GL_INVALID_VALUE for each such call and
+       writes it directly to DevTools — it CANNOT be caught by console.error.
+
+       Fix: patch both WebGL1 and WebGL2 getProgramParameter to return a
+       safe default (false) when called with a null / non-WebGLProgram arg,
+       preventing the underlying OpenGL call from receiving invalid input.
+    ───────────────────────────────────────────────────────────────── */
+    /* ── 2. WebGL getProgramParameter patch ─────────────────────────
+       [.WebGL-0x...] GL_INVALID_VALUE messages come from Chrome's GPU
+       process when gl.getProgramParameter() is called on a program object
+       that the OpenGL driver considers invalid (null, deleted, or from a
+       different context). These bypass JS console entirely.
+
+       Fix: intercept getProgramParameter at the prototype level.
+       Use gl.isProgram(program) — the authoritative driver-level check —
+       instead of instanceof, which only verifies the JS wrapper, not
+       whether the underlying GL object is still valid.
+
+       Also patch texImage3D to clear FLIP_Y/PREMULTIPLY_ALPHA flags
+       before uploading 3D textures (cube maps), preventing the companion
+       "INVALID_OPERATION: texImage3D: FLIP_Y not allowed" GPU error.
+    ────────────────────────────────────────────────────────────────── */
+    function patchWebGLContext(proto) {
+        if (!proto || proto.__psarPatched) return;
+        proto.__psarPatched = true;
+
+        // getProgramParameter — use gl.isProgram() for authoritative check
+        var _getPP = proto.getProgramParameter;
+        proto.getProgramParameter = function(program, pname) {
+            // gl.isProgram() is the only reliable way to know if the driver
+            // still considers this a valid program object
+            if (!program || !this.isProgram(program)) return false;
+            return _getPP.call(this, program, pname);
+        };
+
+        // getShaderParameter — same pattern, guards shader objects
+        var _getSP = proto.getShaderParameter;
+        if (_getSP) {
+            proto.getShaderParameter = function(shader, pname) {
+                if (!shader || !this.isShader(shader)) return false;
+                return _getSP.call(this, shader, pname);
+            };
+        }
+
+        // texImage3D — clear pixel store flags that are invalid for 3D textures
+        if (proto.texImage3D) {
+            var _tex3D = proto.texImage3D;
+            proto.texImage3D = function() {
+                this.pixelStorei(this.UNPACK_FLIP_Y_WEBGL, false);
+                this.pixelStorei(this.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+                return _tex3D.apply(this, arguments);
+            };
+        }
+    }
+
+    // Patch prototypes immediately — they exist before any canvas is created
+    if (window.WebGL2RenderingContext) patchWebGLContext(WebGL2RenderingContext.prototype);
+    if (window.WebGLRenderingContext)  patchWebGLContext(WebGLRenderingContext.prototype);
+
+    // Intercept getContext to patch context prototypes AND block KHR_parallel_shader_compile
+    var _getCtx = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, attrs) {
+        var ctx = _getCtx.call(this, type, attrs);
+        if (ctx) {
+            if (type === 'webgl2') patchWebGLContext(WebGL2RenderingContext.prototype);
+            if (type === 'webgl')  patchWebGLContext(WebGLRenderingContext.prototype);
+
+            // Block KHR_parallel_shader_compile only for WebGL contexts.
+            // 2D canvas contexts don't have getExtension — guard required.
+            if (!ctx.__psarExtPatched && typeof ctx.getExtension === 'function') {
+                ctx.__psarExtPatched = true;
+                var _getExt = ctx.getExtension.bind(ctx);
+                ctx.getExtension = function(name) {
+                    if (name === 'KHR_parallel_shader_compile') return null;
+                    return _getExt(name);
+                };
+            }
+        }
+        return ctx;
+    };
+
+})();
+</script>
+    <link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel="alternate" type="application/rss+xml" title="360tableexperience.com &raquo; Feed" href="https://360tableexperience.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="360tableexperience.com &raquo; RSS de los comentarios" href="https://360tableexperience.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://360tableexperience.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2F360tableexperience.com%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://360tableexperience.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2F360tableexperience.com%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+ 
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='tte-commercial-css' href='https://360tableexperience.com/wp-content/themes/tte-commercial/tte.min.css?ver=1794812313' media='all' />
+<link rel='stylesheet' id='ps-ar-fx-style-css' href='https://360tableexperience.com/wp-content/plugins/psar240/assets/css/ps-ar-fx-runtime.css?ver=3.2.6' media='all' />
+<script data-wp-strategy="defer" defer id="tte-lenis-js" src="https://360tableexperience.com/wp-content/themes/tte-commercial/vendor/lenis.min.js?ver=1794812313"></script>
+<script data-wp-strategy="defer" defer id="tte-gsap-js" src="https://360tableexperience.com/wp-content/themes/tte-commercial/vendor/gsap.min.js?ver=1794812313"></script>
+<script data-wp-strategy="defer" defer id="tte-scrolltrigger-js" src="https://360tableexperience.com/wp-content/themes/tte-commercial/vendor/ScrollTrigger.min.js?ver=1794812313"></script>
+<script data-wp-strategy="defer" defer id="tte-light-rays-js" src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/js/light-rays.bundle.js?ver=1794812313"></script>
+<script data-wp-strategy="defer" defer id="tte-app-js" src="https://360tableexperience.com/wp-content/themes/tte-commercial/app.min.js?ver=1794812313"></script>
+<script id="tte-demo-leads-js-before">
+window.tteDemoLeadConfig = {"endpoint":"https:\/\/360tableexperience.com\/wp-admin\/admin-ajax.php","nonce":"acbc7b223b"};
+//# sourceURL=tte-demo-leads-js-before
+</script>
+<script data-wp-strategy="defer" defer id="tte-demo-leads-js" src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/js/demo-leads.js?ver=1794812313"></script>
+<link rel="https://api.w.org/" href="https://360tableexperience.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://360tableexperience.com/wp-json/wp/v2/pages/1416" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://360tableexperience.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.1.5" />
+<link rel="canonical" href="https://360tableexperience.com/" />
+<link rel='shortlink' href='https://360tableexperience.com/' />
+<meta name="generator" content="Site Kit by Google 1.191.0" /><link rel="icon" href="https://assets.360tableexperience.com/restaurants/1/media/2026/10/cropped-logo-32x32-vaf715eb372564e76.png" sizes="32x32" />
+<link rel="icon" href="https://assets.360tableexperience.com/restaurants/1/media/2026/10/cropped-logo-192x192-v25da7266a1cf654b.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://assets.360tableexperience.com/restaurants/1/media/2026/10/cropped-logo-180x180-v1644da52cf9b16ca.png" />
+<meta name="msapplication-TileImage" content="https://assets.360tableexperience.com/restaurants/1/media/2026/10/cropped-logo-270x270-v4e7cfae1338e8a22.png" />
+</head>
+
+<body class="home wp-singular page-template-default page page-id-1416 wp-embed-responsive wp-theme-tte-commercial">
+
+<a class="tte-skip" href="#scene-hero">Skip to content</a>
+
+<nav class="tte-nav" aria-label="Primary" id="tte-nav">
+  <a class="tte-brand" href="#scene-hero">
+    <img class="tte-brand__img" src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/logo-360te-nav.webp" width="440" height="94" alt="360 Table Experience" decoding="async">
+  </a>
+  <!-- Below 1000px .tte-nav__links is display:none (the desktop row never
+       collapses into this, it's simply absent) -- with no substitute, a
+       phone visitor had no way to reach Use Cases/Packages/Demo or the
+       Contact CTA except scrolling past everything first. This button
+       only exists below that breakpoint (CSS hides it at 1000px+) and
+       toggles the SAME links list into a full-width dropdown panel. -->
+  <button class="tte-nav__toggle" id="tte-nav-toggle" type="button"
+          aria-expanded="false" aria-controls="tte-nav-links" aria-label="Menu">
+    <span></span><span></span>
+  </button>
+  <div class="tte-nav__links" id="tte-nav-links">
+    <a href="#scene-custom">Platform</a>
+    <a href="#scene-transformation">Experience</a>
+    <a href="#scene-use-cases">Use Cases</a>
+    <!-- "Pricing" y no "Packages": quien compra software busca esa palabra.
+         El id de la seccion NO cambia -- es una URL. -->
+    <a href="#scene-packages">Pricing</a>
+    <!-- "Demo" (exploracion del producto) baja al bloque de la experiencia;
+         "Contact" (conversion) baja al formulario. Dos intenciones, dos
+         destinos. Decia "Live Demo", que prometia una demo publicada. -->
+    <a href="#scene-live">Demo</a>
+    <a class="tte-nav__cta" href="#scene-demo">Contact</a>
+  </div>
+</nav>
+
+<main class="tte-commercial" id="tte-commercial">
+
+  <!-- ══ CAPA 1 DEL HERO: EL RESTAURANTE ══════════════════════════
+       Una fotografia real de comedor: marmol negro, luz calida, velas,
+       copa y bokeh de sala. La mesa esta VACIA a proposito -- el unico
+       plato de este hero es el modelo 3D, y no puede haber comida
+       horneada en el fondo compitiendo con el.
+
+       Es una capa fija de pagina (como `.tte-tabletop` y `.tte-wipe`) y
+       no un fondo de la seccion, por dos razones medidas:
+         1. Fija, la sala se queda anclada mientras el plato y la copia
+            se mueven con el scroll. Es la sensacion de plano de camara
+            que pide el encargo, y se consigue SIN pinear el hero.
+         2. Pinear el hero anadiria un espaciador de ScrollTrigger, que
+            es de donde salio el hueco negro que ya costo arreglar una
+            vez. Cero altura anadida: esta capa no ocupa flujo.
+       app.js la apaga en la salida del hero (ver `tte-hero-fondo`). -->
+  <div class="tte-hero__fondo" id="tte-hero-fondo" aria-hidden="true"></div>
+
+  <!-- ══ LA SALA DEL CIERRE ═══════════════════════════════════════
+       Otro comedor, no el mismo: mesa de piedra negra, botellero,
+       parrilla al fondo y atardecer. El hero es una mesa de madera de
+       noche. La regla es que dos secciones seguidas no repitan ambiente,
+       y aqui ademas hay media pagina entre una y otra.
+
+       Misma arquitectura que la del hero -- capa fija de pagina, z 0,
+       sin altura propia -- por el mismo motivo: no anade un solo pixel de
+       scroll, asi que no puede abrir un hueco entre el cierre y el pie.
+       El pie es opaco (`background: var(--tte-ground)`, z 9), asi que la
+       tapa el solo cuando llega: esta capa no necesita apagarse al final.
+
+       La imagen NO se pide aqui. La pide app.js cuando el visitante se
+       acerca, porque cargarla en el <head> le quitaria ancho de banda al
+       primer viewport, que es el que mide el LCP. -->
+  <!-- Las rutas van en el ATRIBUTO y no dentro de app.js a proposito: en
+       WordPress la portada se sirve desde `/`, asi que una ruta relativa
+       escrita en el JS resolveria contra el dominio y no contra la
+       carpeta del tema. Aqui las escribe la plantilla con
+       `get_theme_file_uri()`, igual que las fuentes de los dos videos. -->
+  <div class="tte-cierre__fondo" id="tte-cierre-fondo" aria-hidden="true"
+       data-sala-pc="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/cta-restaurant-bg-desktop.webp"
+       data-sala-movil="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/cta-restaurant-bg-mobile.webp"></div>
+
+  <!-- One stage, one object. Never duplicated per scene; its position for
+       the whole page is the timeline in app.js.
+       2026-09-08: the flat .webp is no longer the protagonist -- the real
+       model is (assets/dish-3d-centrado-ligero.glb: the optimised watermelon
+       salad, with its geometry shifted so the bounding-box centre sits
+       exactly on the origin. The original had its origin 16.6% of the
+       model's height BELOW that centre -- normal for a model meant to
+       stand on a floor, and wrong here, because `orientation` rotates
+       about the origin: the plate swung in an arc instead of spinning
+       in place, which is the "descentrado" that was reported), so the
+       scroll can turn it on more than one axis instead of only sliding a
+       picture around. The ANIMATED element is still this wrapper div and
+       it still carries `.tte-dish-object`, so the whole motion path in
+       app.js (x/y/scale/rotation/opacity) keeps working untouched; the
+       3D orbit is layered on top of it, inside the box.
+       The .webp stays as a real fallback, not decoration: <model-viewer>
+       ships as an ES module, and ES modules are blocked on file:// -- so
+       double-clicking index.html locally, or any WebGL-less browser, gets
+       a flat dish instead. That fallback is a Blender render of THIS SAME
+       model (same camera as the hero pose, transparent background), not a
+       different dish -- so the two states cannot look like two products.
+       app.js only swaps to 3D once the model has actually loaded. -->
+  <div class="tte-dish-stage" id="tte-dish-stage" aria-hidden="true">
+    <div class="tte-dish-object" id="tte-dish-object">
+      <model-viewer class="tte-dish-3d" id="tte-dish-3d"
+                    src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/dish-3d-centrado-ligero.glb"
+                    camera-orbit="18deg 62deg 122%"
+                    field-of-view="30deg"
+                    environment-image="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/env-studio.jpg"
+                    exposure="1.6"
+                    shadow-intensity="0.85"
+                    shadow-softness="1"
+                    interpolation-decay="0"
+                    interaction-prompt="none"
+                    loading="eager"
+                    reveal="auto"
+                    disable-zoom disable-pan disable-tap></model-viewer>
+      <!-- ══ SIN POSTER PLANO ═══════════════════════════════════════
+           Aqui habia `assets/dish-3d-flat.webp`, un render del mismo GLB
+           sobre blanco, que se mostraba mientras el modelo cargaba.
+           Tecnicamente limpio -- sin bordes duros ni linea oscura -- pero
+           iluminado para estudio: sobre el comedor oscuro del hero, a
+           exposicion 1.15, entraba como un plato blanco y brillante y
+           salia de golpe al cargar el modelo. Un destello que delataba
+           la carga.
+           Ahora no hay poster. El orden es: la sala se pinta primero, el
+           area del visor se queda TRANSPARENTE, un indicador muy discreto
+           dice que algo esta llegando, y el modelo entra con un fundido.
+           Ni caja blanca, ni caja negra, ni marco, ni salto de layout:
+           el visor ya tenia su `aspect-ratio` fijo antes de esto.
+           La precarga que llevaba este fichero pasa al fondo del hero,
+           que es el verdadero elemento LCP de la pagina. -->
+      <p class="tte-dish-cargando" id="tte-dish-cargando" aria-hidden="true"><span></span><span></span><span></span></p>
+    </div>
+  </div>
+
+  <!-- Iris wipe, Hero → Problem: a circle (echoing the plate itself)
+       scales up from a point to fully cover the viewport, scrubbed to
+       the scroll between the two scenes, then fades out once Problem's
+       own copy is in place -- the same cinematic "shape grows to a
+       full-bleed wipe" beat as the GTA VI landing reference, built on
+       a transform (scale) + opacity so it costs nothing extra to run.
+       Fixed, above the dish/cards, below the nav so wayfinding survives
+       the transition. No scroll distance added: it rides the existing
+       Hero/Problem boundary, not a new pinned section. -->
+  <div class="tte-wipe" id="tte-wipe" aria-hidden="true">
+    <div class="tte-wipe__circle"></div>
+  </div>
+
+  <!-- The restaurant table from directly above -- the same table as the
+       Problem scene, the one view of a dish a guest never gets. It is a
+       LAYER rather than a section on purpose: at z 5 it sits under the
+       dish (6) and under every scene's copy (9), so the plate can rest
+       ON it while the Custom section's words stay legible over both.
+       Faded in and out by app.js across that scene, which is also what
+       fills the dead space measured between Custom and Use Cases. -->
+  <div class="tte-tabletop" id="tte-tabletop" aria-hidden="true">
+    <div class="tte-tabletop__vignette"></div>
+  </div>
+
+  <!-- ══ 01 · HERO — 100svh · 44% copy / 56% dish ════════════════ -->
+  <section class="tte-scene tte-scene--hero" data-scene="hero" id="scene-hero">
+    <!-- Warm gold light rays behind the dish -- OGL/WebGL (src/light-rays.js,
+         built by Vite into assets/js/light-rays.bundle.js). Purely additive
+         atmosphere: the hero reads exactly the same with the script absent
+         or WebGL unavailable, since this container has no content of its
+         own besides the canvas it mounts. -->
+    <!-- Parameters match the live reactbits.dev/backgrounds/light-rays demo's
+         own Customize-panel defaults verbatim (Rays Origin: Top, Speed 1,
+         Light Spread 0.5, Ray Length 3, Fade Distance 1, Saturation 1,
+         Mouse Influence 0.1, Noise/Distortion 0) -- only the color changed,
+         from that demo's white to our gold. My own guessed values were
+         both under-length AND fighting a redundant opacity/blend-mode on
+         the container, which is why nothing showed up. -->
+    <div class="tte-hero__rays" id="tte-hero-rays" aria-hidden="true"
+         data-light-rays
+         data-rays-origin="top-center"
+         data-rays-color="#E8C088"
+         data-rays-speed="1"
+         data-light-spread="0.5"
+         data-ray-length="3"
+         data-fade-distance="1"
+         data-saturation="1"
+         data-follow-mouse="true"
+         data-mouse-influence="0.1"
+         data-noise-amount="0"
+         data-distortion="0"></div>
+    <!-- La unica etiqueta del hero, y existe porque el plato SE PUEDE
+         arrastrar mientras nadie ha hecho scroll. Sin ella, la
+         interactividad es invisible. app.js la muestra solo cuando los
+         controles estan puestos y la retira en cuanto el visitante
+         arrastra o empieza a bajar, asi que no sobrevive a su utilidad.
+         Debajo del plato, nunca encima: no tapa la comida. -->
+    <p class="tte-hero__gira" id="tte-hero-gira" aria-hidden="true">360&deg; &middot; Drag to explore</p>
+    <div class="tte-shell tte-hero__grid">
+      <div class="tte-hero__copy">
+        <!-- La categoria, ANTES del titular emocional. El titular esta
+             aprobado y no se toca; lo que faltaba era decir en una linea
+             a que categoria de producto pertenece, porque un visitante
+             que no lo sepa lee "the menu becomes the experience" como el
+             claim de un estudio de diseno. Deliberadamente en el estilo
+             de eyebrow que ya usa el resto de la pagina: secundario al
+             h1, nunca mas alto. -->
+        <!-- El eyebrow es lo unico que se toca del hero. Tiene que decir 3D + AR
+             en los primeros cinco segundos, porque sin eso la pagina se lee
+             como "otra web de menus". Sigue a .66rem en versalitas: se lee
+             DESPUES del H1, no antes, y el H1 no cambia. -->
+        <p class="tte-eyebrow tte-hero__kicker" data-tte-in>Immersive 3D + AR menu platform for restaurants</p>
+        <h1 class="tte-h1" data-tte-in><span>The menu</span> <span>becomes the</span> <em>experience.</em></h1>
+        <p class="tte-lede" data-tte-in>Turn dishes into experiences guests can explore before they order &mdash; visual storytelling, ingredients, allergens and dietary detail, presented in your restaurant&rsquo;s own world.</p>
+        <div class="tte-actions" data-tte-in>
+          <a class="tte-button tte-button--primary" href="#scene-demo">Request a Demo <span aria-hidden="true">&rsaquo;</span></a>
+          <a class="tte-button tte-button--ghost" href="#scene-transformation" data-tte-demo-cta><span data-tte-demo-cta-label>Explore the Experience</span> <span aria-hidden="true">&#9656;</span></a>
+        </div>
+      </div>
+    </div>
+    <p class="tte-scrollcue" aria-hidden="true"><span>Scroll to explore</span><i></i></p>
+  </section>
+
+  <!-- ══ 02 · PROBLEM — 110svh ═══════════════════════════════════ -->
+  <section class="tte-scene tte-scene--problem" data-scene="problem" id="scene-problem">
+    <div class="tte-shell">
+      <p class="tte-eyebrow" data-tte-in data-tte-exit="25%">The problem</p>
+      <h2 class="tte-h2" data-tte-in data-tte-exit="25%">Most menu pages<br><em>let your food down.</em></h2>
+      <p class="tte-body" data-tte-in data-tte-exit="25%">Outdated layouts. Hard to read. Visually weak.<br>Missing key details guests actually care about.</p>
+
+      <ul class="tte-faults" data-tte-exit="30%">
+        <li data-tte-stagger>
+          <span class="tte-faults__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 5l14 14M19 5L5 19"/><circle cx="12" cy="12" r="10.2"/></svg>
+          </span>
+          <span class="tte-faults__t">Cluttered and confusing</span>
+        </li>
+        <li data-tte-stagger>
+          <span class="tte-faults__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10.2"/><path d="M12 7v6M12 16.5v.5"/></svg>
+          </span>
+          <span class="tte-faults__t">Limited or no dish information</span>
+        </li>
+        <li data-tte-stagger>
+          <span class="tte-faults__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10.2"/><path d="M8 15c1.2-1.4 6.8-1.4 8 0M9 10h.01M15 10h.01"/></svg>
+          </span>
+          <span class="tte-faults__t">No visuals, no emotion</span>
+        </li>
+        <li data-tte-stagger>
+          <span class="tte-faults__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 8.5h2"/></svg>
+          </span>
+          <span class="tte-faults__t">PDFs that don't engage or sell</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ 03 · TRANSFORMATION — 180svh · the journey ═══════════════
+       Rebuilt 2026-09-07 to the user's own reference mockup: a
+       cinematic scroll-scrubbed video background (their footage,
+       assets/transformation-journey-scrub.mp4) with a hand-drawn gold path
+       connecting 4 story beats -- sourcing, heritage, craft, table.
+       No dish here on purpose (matches the reference, which shows
+       none) -- app.js zeroes the dish's opacity for this one phase
+       only; it is still present and travelling everywhere else. -->
+  <section class="tte-scene tte-scene--transformation tte-journey" data-scene="transformation" id="scene-transformation">
+    <!-- Sticky, not the scene itself: the scene is tall (180svh) purely
+         as scroll budget for the video/line/beats to play out against,
+         same role the old card-field's sticky wrapper had. This is what
+         actually holds one viewport in place while that scroll runs. -->
+    <div class="tte-journey__stage">
+      <!-- `poster` NO es decorativo aqui. Un <video> sin poster no pinta nada
+       hasta que llega suficiente dato, y estos dos films pesan 8.6 y 5.6 MB
+       porque son all-intra (hace falta para poder recorrerlos fotograma a
+       fotograma con el scroll). En local eso no se nota; en un servidor
+       real la escena se ve NEGRA mientras carga, que es justo lo que se
+       reporto como "las imagenes de los videos no cargan".
+       El poster es el primer fotograma del propio film en webp, 29-74 KB:
+       aparece de inmediato y el video lo sustituye sin salto cuando esta
+       listo. -->
+    <video class="tte-journey__video" id="tte-journey-video" muted playsinline preload="auto"
+             aria-hidden="true"></video>
+      <script>
+        /* MONTAJE DE MOVIL EN RETRATO PROPIO, igual que el film de
+           ambientes: 720x1280, los mismos 361 fotogramas del original
+           reencuadrados en vertical. Recortar el horizontal a retrato
+           habria tirado la mitad del ancho de cada plano, y estos son
+           planos cerrados -- la cesta, el mapa, las manos emplatando.
+           Peso: 16fps y CRF 32 dan 2.71MB para un film un 50% mas largo
+           que el anterior, y a tamano de pantalla no se distingue del
+           original (comprobado a 375px sobre el plano emplatado).
+           La eleccion se hace aqui y no con `<source media>` ni desde
+           app.js, por orden de carga: el navegador empieza a precargar en
+           cuanto parsea el <video>, asi que un script `defer` llegaria
+           tarde. `media` en <source> tampoco sirve: los navegadores que no
+           lo soportan tratan la fuente como si siempre coincidiera. */
+        (function () {
+          var v = document.getElementById('tte-journey-video');
+          var f = document.createElement('source');
+          f.type = 'video/mp4';
+          var retrato = window.innerWidth < 1000;
+          f.src = retrato
+            ? 'https://360tableexperience.com/wp-content/themes/tte-commercial/assets/transformation-journey-scrub-movil.mp4'
+            : 'https://360tableexperience.com/wp-content/themes/tte-commercial/assets/transformation-journey-scrub.mp4';
+          /* El poster se pone AQUI y no en el atributo, y cada montaje
+             lleva el suyo: puesto en el HTML, el navegador se descarga el
+             del montaje equivocado antes de que este script pueda
+             cambiarlo, y ademas el horizontal estirado a retrato se ve
+             deformado justo antes de que el film lo sustituya. */
+          v.poster = retrato
+            ? 'https://360tableexperience.com/wp-content/themes/tte-commercial/assets/poster-transformation-journey-portrait.webp'
+            : 'https://360tableexperience.com/wp-content/themes/tte-commercial/assets/poster-transformation-journey-scrub.webp';
+          v.appendChild(f);
+          /* `preload="auto"` Y NO DIFERIDO. Se probo retrasarlo hasta
+             `load` para liberar la ventana critica -- con `auto` los dos
+             films arrancan en el milisegundo 381, antes de que la pagina
+             termine el primer viewport, y retienen dos de las seis
+             conexiones. La medida era buena y el resultado, malo: se
+             reporto "los videos no corren".
+             Dos motivos, y el segundo es el grave:
+               1. `load` espera a TODO -- el .glb de 1.8MB incluido -- asi
+                  que en una conexion real los films empiezan a bajarse
+                  varios segundos tarde, y estos pesan 5.9 y 8.6MB porque
+                  son all-intra. Quien baja rapido llega a la escena antes
+                  que los datos.
+               2. `v.load()` REINICIA el elemento: descarta lo bufeado,
+                  deshace el cebado del decodificador que hace `cebar()` y
+                  pone `currentTime` a 0. Si eso cae mientras el visitante
+                  ya esta mirando el film, el film se resetea y vuelve a
+                  bufear delante de sus ojos.
+             La ventana critica se libera por otras vias que no tocan el
+             video: `fetchpriority` en el elemento LCP y `rel=preload` en
+             el fondo del primer viewport. */
+        })();
+      </script>
+
+      <!-- El video conserva su pulso de zoom, sin logo superpuesto. -->
+      <div class="tte-journey__scrim" aria-hidden="true"></div>
+
+      <nav class="tte-journey__nav" aria-hidden="true">
+        <span>People</span><span>Places</span><span>Traditions</span><span>Flavors</span>
+      </nav>
+
+      <div class="tte-shell tte-journey__head">
+        <h2 class="tte-h2" data-tte-split>Every dish tells<br>a <em>richer</em> story.</h2>
+      </div>
+
+      <!-- Purely decorative flourish -- the real narrative is in the 4
+           beats below, which read fine with JS/CSS off. Drawn on scroll
+           via stroke-dashoffset in app.js, same technique already used
+           for the connector hairlines elsewhere in this file. -->
+      <svg class="tte-journey__path" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true">
+        <path id="tte-journey-line" d="M4,42 C14,58 20,62 26,54 S40,30 50,42 S68,64 76,54 S92,36 97,46"/>
+      </svg>
+
+      <!-- `data-desde`: donde empieza el tramo de PELICULA que cada
+           relato describe, como fraccion del film. En retrato los cuatro
+           ocupan una sola celda y se cruzan de uno en uno contra estos
+           numeros (en escritorio se leen juntos y no se usan).
+           No son cuartos: el montaje no reparte sus planos por igual.
+           Leidos del propio archivo -- mar y pescador 0-0.25, el mapa y
+           el hilo 0.25-0.55, las manos emplatando 0.55-0.80, el plato
+           terminado 0.80-1. Con cuartos exactos, "Crafted With Care"
+           (manos) caia sobre el mapa. Si el video se vuelve a exportar,
+           hay que rehacerlos: son propiedad del archivo, no del diseno. -->
+      <ul class="tte-journey__beats">
+        <li class="tte-journey__beat tte-journey__beat--1 tte-journey__beat--over" data-desde="0">
+          <p class="tte-journey__label">Pristine<br>Waters</p>
+          <p class="tte-journey__note">From the cold, clear seas of Brittany, where purity gives exceptional flavor.</p>
+        </li>
+        <li class="tte-journey__beat tte-journey__beat--2 tte-journey__beat--under" data-desde="0.25">
+          <p class="tte-journey__label">A Rich<br>Heritage</p>
+          <p class="tte-journey__note">Centuries of coastal tradition and craftsmanship shape every scallop.</p>
+        </li>
+        <li class="tte-journey__beat tte-journey__beat--3 tte-journey__beat--under" data-desde="0.55">
+          <p class="tte-journey__label">Crafted<br>With Care</p>
+          <p class="tte-journey__note">Expert hands transform a natural treasure into a culinary experience.</p>
+        </li>
+        <li class="tte-journey__beat tte-journey__beat--4 tte-journey__beat--under" data-desde="0.80">
+          <p class="tte-journey__label">A Story<br>On Your Table</p>
+          <p class="tte-journey__note">More than an ingredient. A journey of people, places and passion.</p>
+        </li>
+      </ul>
+
+      <p class="tte-journey__tagline"><span class="tte-journey__rule"></span><span>Good food goes further</span><span class="tte-journey__rule"></span></p>
+    </div>
+  </section>
+
+  <!-- ══ 04 · BEFORE / AFTER — 120svh ════════════════════════════ -->
+  <section class="tte-scene tte-scene--before-after" data-scene="before-after" id="scene-before-after">
+    <div class="tte-shell">
+      <p class="tte-eyebrow">Before &amp; after</p>
+      <h2 class="tte-h2" data-tte-split>From flat<br>to <em>immersive.</em></h2>
+
+      <div class="tte-compare">
+        <figure class="tte-compare__col" data-tte-in>
+          <figcaption><span>Before</span> Generic PDF menu</figcaption>
+          <!-- Long enough to fill the same box as the product card it is
+               argued against (2026-09-08). A three-line menu made the
+               comparison unfair in the wrong direction: it left a hole
+               under the paper and read as an unfinished card rather than
+               as the wall of text a real PDF menu actually is. -->
+          <div class="tte-before">
+            <p class="tte-before__h">Starters</p>
+            <p class="tte-before__row"><span>Burrata</span><em>$18</em></p>
+            <p class="tte-before__sub">Burrata, tomato, basil</p>
+            <p class="tte-before__row"><span>Tuna Tartare</span><em>$22</em></p>
+            <p class="tte-before__sub">Tuna, avocado, citrus</p>
+            <p class="tte-before__h">Mains</p>
+            <p class="tte-before__row"><span>Seared Scallop</span><em>$34</em></p>
+            <p class="tte-before__sub">Scallop, puree, sauce</p>
+            <p class="tte-before__row"><span>Ribeye</span><em>$42</em></p>
+            <p class="tte-before__sub">Beef, potato, greens</p>
+            <p class="tte-before__row"><span>Salmon</span><em>$28</em></p>
+            <p class="tte-before__sub">Salmon, asparagus, beurre blanc</p>
+            <p class="tte-before__h">Desserts</p>
+            <p class="tte-before__row"><span>Chocolate Cremeux</span><em>$14</em></p>
+            <p class="tte-before__sub">Chocolate, hazelnut, salt</p>
+          </div>
+        </figure>
+
+        <p class="tte-compare__arrow" aria-hidden="true">&rsaquo;</p>
+
+        <figure class="tte-compare__col" data-tte-in>
+          <figcaption><span>After</span> 360 Table Experience&trade; dish page</figcaption>
+          <!-- The real product page, screenshotted from the live app
+               (assets/after-card.webp, supplied 2026-09-08). The claim
+               this scene makes is "your dish page looks like THIS", so
+               the strongest thing to show is the thing itself, not a
+               rebuilt lookalike.
+               Its 3D viewer is deliberately EMPTY in the capture, and
+               that is what makes it better than a flat screenshot: the
+               dish that flew off the right of the screen before the
+               video comes back and lands inside that empty viewer. The
+               box below is positioned over exactly that region of the
+               image; the dish stage docks to it. -->
+          <!-- ASSET A SUSTITUIR cuando la UI del dashboard este cerrada.
+               Auditado 2026-09-14, y se queda porque la escena depende de
+               el -- el visor vacio de la captura es donde aterriza el
+               plato -- pero arrastra tres cosas de la version anterior del
+               producto:
+                 - el badge "PS" de la identidad antigua, arriba al centro;
+                 - el boton "MAKE RESERVATION" en azul generico, que es
+                   justo el azul de SaaS que la direccion de arte prohibe;
+                 - el pie "Premium Immersive Visuals experience for
+                   gastronomy.", que ya no es la linea de la marca;
+                 - y una errata en el nombre del plato: PROSCUITTO.
+               Resolucion: 767x671 nativos pintados a 514x450. No pixela a
+               dpr 1 ni a 1.5; a dpr 2 se queda corta (harian falta 1028px
+               de ancho). La captura nueva debe salir a 2x.
+               NO lleva texto de relleno ni marca de agua: eso era el
+               problema de los `escena-N.webp`, que si se retiraron. -->
+          <div class="tte-after" data-asset="after-card"
+               data-reemplazar="tras cerrar la UI del dashboard; capturar a 2x">
+            <img class="tte-after__ui" src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/after-card.webp" width="767" height="671"
+                 alt="A 360 Table Experience dish page: 3D viewer, dish photos, name, price, description and dietary notes."
+                 loading="lazy" decoding="async">
+            <div class="tte-after__stage" id="tte-after-stage" aria-hidden="true">
+              <img class="tte-after__photo" src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/dish-scene-crop.webp" width="570" height="275" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <p class="tte-caption" data-tte-in>The gap is not styling. It is how much a guest knows before they choose.</p>
+    </div>
+  </section>
+
+  <!-- ══ 04b · HOW IT WORKS ═══════════════════════════════════════
+       Cinco pasos, no cinco parrafos. Va aqui porque llega justo despues
+       de "la diferencia no es el estilo, es cuanto sabe el comensal":
+       primero se acepta el problema, despues se ve que hay un proceso
+       detras y no un encargo de diseno. -->
+  <section class="tte-scene tte-scene--flujo" data-scene="flujo" id="scene-flujo">
+    <div class="tte-shell">
+      <p class="tte-eyebrow" data-tte-in>How it works</p>
+      <h2 class="tte-h2" data-tte-in>From menu item<br>to <em>guest experience.</em></h2>
+      <ol class="tte-flujo">
+        <li class="tte-paso" data-tte-in>
+          <span class="tte-paso__n">01</span>
+          <h3 class="tte-paso__t">Restaurant content</h3>
+          <p class="tte-paso__d">Dishes, sections, pricing and the detail behind each plate.</p>
+        </li>
+        <li class="tte-paso" data-tte-in>
+          <span class="tte-paso__n">02</span>
+          <h3 class="tte-paso__t">Immersive presentation</h3>
+          <p class="tte-paso__d">Visual content and styling built around the restaurant, not a template.</p>
+        </li>
+        <li class="tte-paso" data-tte-in>
+          <span class="tte-paso__n">03</span>
+          <h3 class="tte-paso__t">Publish</h3>
+          <p class="tte-paso__d">The menu experience goes live and reaches guests through a link or a code at the table.</p>
+        </li>
+        <li class="tte-paso" data-tte-in>
+          <span class="tte-paso__n">04</span>
+          <h3 class="tte-paso__t">Guests explore</h3>
+          <p class="tte-paso__d">They browse dishes, read what is in them and see what they are choosing.</p>
+        </li>
+        <li class="tte-paso" data-tte-in>
+          <span class="tte-paso__n">05</span>
+          <h3 class="tte-paso__t">Keep it current</h3>
+          <p class="tte-paso__d">Menus change. Updates reach every guest without reprinting anything.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ 05 · CUSTOM — 115svh ════════════════════════════════════ -->
+  <section class="tte-scene tte-scene--custom" data-scene="custom" id="scene-custom">
+    <div class="tte-shell tte-custom__grid">
+      <div class="tte-custom__copy">
+        <p class="tte-eyebrow">Your brand. Your experience.</p>
+        <h2 class="tte-h2" data-tte-split>Built for your<br>cuisine, your style,<br><em>your guests.</em></h2>
+        <p class="tte-body">Every restaurant gets a fully customized experience that reflects its identity, voice, and culinary vision.</p>
+      </div>
+
+      <ul class="tte-features" data-tte-exit="72%">
+        <li data-tte-stagger>
+          <span class="tte-features__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20l3.5-1 10-10-2.5-2.5-10 10z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/></svg>
+          </span>
+          <h3>Custom Style</h3>
+          <p>Typography, layout, and UI</p>
+        </li>
+        <li data-tte-stagger>
+          <span class="tte-features__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8.5"/><circle cx="9.5" cy="10" r="1.3"/><circle cx="14.5" cy="10" r="1.3"/><circle cx="12" cy="15" r="1.3"/></svg>
+          </span>
+          <h3>Your Palette</h3>
+          <p>Colors that match your brand</p>
+        </li>
+        <li data-tte-stagger>
+          <span class="tte-features__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 3v8a2.5 2.5 0 005 0V3M9.5 3v6M17 3c-1.5 2-2 4-2 6s.5 3 2 3v9M12 12v9"/></svg>
+          </span>
+          <h3>Cuisine Focused</h3>
+          <p>Built for your dishes and storytelling</p>
+        </li>
+        <li data-tte-stagger>
+          <span class="tte-features__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9l3 7h10l3-7-4.5 3L12 5 8.5 12z"/><path d="M4 19h16"/></svg>
+          </span>
+          <h3>Guest Experience</h3>
+          <p>Designed for how your guests choose</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ 05b · THE PLATFORM ═══════════════════════════════════════
+       La seccion que convierte "una pagina bonita" en "un sistema". La
+       navegacion que se lista debajo es SOLO lo que el producto hace hoy;
+       si se anaden modulos, se anaden aqui y no antes.
+
+       La captura real del dashboard demuestra el producto sin crear datos
+       ficticios ni atribuir resultados de venta no medidos. -->
+  <section class="tte-scene tte-scene--plataforma" data-scene="plataforma" id="scene-plataforma">
+    <div class="tte-shell">
+      <p class="tte-eyebrow" data-tte-in>The platform</p>
+      <h2 class="tte-h2" data-tte-in>One platform behind<br><em>every experience.</em></h2>
+      <!-- NO dice "the restaurant manages the experience". Eso afirmaria un
+           panel self-service operativo, y mientras el contenido se administre
+           con nuestra asistencia seria una funcionalidad inventada. La frase
+           de abajo es cierta en los dos escenarios. -->
+      <p class="tte-lede" data-tte-in>Menu content, dishes, locations and guest-facing experiences come together in one platform.</p>
+
+      <!-- ══ EL PANEL ══════════════════════════════════════════════
+           Captura real de Overview proporcionada por el propietario.
+           No contiene metricas de ingresos ni testimonios inventados;
+           la imagen se abre a resolucion completa para poder leerla. -->
+      <div class="tte-plataforma" data-tte-in>
+        <figure class="tte-plataforma__marco">
+          <a class="tte-plataforma__captura" href="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/dashboard-real.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the real 360 Table Experience dashboard screenshot at full size">
+            <img src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/dashboard-real.webp" alt="Actual 360 Table Experience dashboard showing restaurant overview, dishes, categories, scenes, languages and menu management" loading="lazy" decoding="async" width="1900" height="901">
+            <span class="tte-plataforma__captura-hint" aria-hidden="true">Actual platform dashboard &middot; View full size &#8599;</span>
+          </a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 05c · IDIOMAS ═══════════════════════════════════════════
+       Capacidad de plataforma, no titular. La cifra (23) esta confirmada
+       por el propietario; si cambia, cambia AQUI y en la linea de la
+       seccion de plataforma, y en ningun sitio mas.
+
+       El verbo importa: "supports 23 languages", nunca "automatic
+       translation". Lo segundo solo se puede decir si se garantiza que
+       TODO el contenido se traduce solo, y eso no esta confirmado. -->
+  <section class="tte-scene tte-scene--idiomas" data-scene="idiomas" id="scene-idiomas">
+    <div class="tte-shell tte-idiomas">
+      <div class="tte-idiomas__c">
+        <p class="tte-eyebrow" data-tte-in>Languages</p>
+        <h2 class="tte-h2" data-tte-in>Built for guests<br><em>from everywhere.</em></h2>
+        <p class="tte-lede" data-tte-in>Menu experiences support 23 languages, helping international guests explore dishes in their preferred language &mdash; and choose with the same confidence as a regular.</p>
+        <p class="tte-caption" data-tte-in>Particularly relevant for hotels, restaurant groups and venues in destination cities.</p>
+      </div>
+      <p class="tte-idiomas__cifra" data-tte-in aria-hidden="true"><span>23</span> languages</p>
+    </div>
+  </section>
+
+  <!-- ══ 06 · USE CASES — 240svh · the rooms film ════════════════
+       Rebuilt 2026-09-08 on the user's own footage
+       (assets/rooms-scrub.mp4), replacing the six photo cards. Same
+       grammar as the journey scene: a sticky full-bleed film whose
+       playhead is driven by the SCROLL, not by the video's own clock,
+       so the wheel is what walks the viewer from room to room.
+       The six use cases are pinned to the moments of the clip where
+       their room is actually on screen, so each one is read against
+       the place it describes instead of a card that only claims it.
+       Those moments were read off the file itself (contact sheet at
+       4fps: dining room 0-2.4s, bar 2.5-6.0s, pastry counter 6.2-8.9s,
+       set table 9.2-15.1s) and are carried in the markup as PROGRESS
+       fractions of the clip, so they stay in sync whatever scroll
+       length the section ends up with. -->
+  <section class="tte-scene tte-scene--use-cases tte-rooms" data-scene="use-cases" id="scene-use-cases">
+    <div class="tte-rooms__stage">
+      <!-- Fondo independiente de 30–37 KB: los moviles pueden ignorar
+           preload="auto" y mostrar un fotograma negro entre decodificaciones.
+           <picture> resuelve el retrato ANTES del video y no depende de JS. -->
+      <picture class="tte-rooms__poster" aria-hidden="true">
+        <source media="(max-width: 999px)" srcset="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/poster-rooms-scrub-portrait.webp" type="image/webp">
+        <img src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/poster-rooms-scrub.webp" width="1280" height="720" decoding="async" alt="">
+      </picture>
+      <!-- DOS MONTAJES DEL MISMO FILM, uno por marco. El de PC es
+           1280x720; el de retrato (ambientes.mp4, entregado 2026-09-13)
+           es 720x1280 -- los mismos seis ambientes, los mismos 361
+           fotogramas a 24fps y los mismos 15.04s, reencuadrados en
+           vertical con la mesa despejada en la mitad baja. Recortar el
+           horizontal a retrato habria tirado el 68% del ancho del plano
+           y dejado la mesa fuera de cuadro.
+           La eleccion se hace AQUI y no con `<source media>` ni desde
+           app.js, por una razon de orden de carga: el navegador empieza
+           a precargar en cuanto parsea el <video>, asi que un cambio
+           desde un script `defer` llegaria tarde y el telefono se
+           habria bajado ya parte de los 8.6MB equivocados. Un script en
+           linea inmediatamente despues del elemento corre DURANTE el
+           parseo, antes de que haya nada que descargar. `media` en
+           <source> no sirve: los navegadores que no lo soportan tratan
+           la fuente como si siempre coincidiera, y servirian el retrato
+           en escritorio. -->
+      <video class="tte-rooms__video" id="tte-rooms-video" muted playsinline preload="auto"
+             aria-hidden="true"></video>
+      <script>
+        (function () {
+          var v = document.getElementById('tte-rooms-video');
+          var f = document.createElement('source');
+          f.type = 'video/mp4';
+          var retrato = window.innerWidth < 1000;
+          f.src = retrato
+            ? 'https://360tableexperience.com/wp-content/themes/tte-commercial/assets/rooms-scrub-portrait-movil.mp4'
+            : 'https://360tableexperience.com/wp-content/themes/tte-commercial/assets/rooms-scrub.mp4';
+          /* El poster se pone AQUI y no en el atributo: puesto en el HTML,
+             el navegador se descarga el del montaje equivocado antes de que
+             este script pueda cambiarlo -- medido en produccion, 36KB
+             tirados en cada carga movil. */
+          v.poster = retrato
+            ? 'https://360tableexperience.com/wp-content/themes/tte-commercial/assets/poster-rooms-scrub-portrait.webp'
+            : 'https://360tableexperience.com/wp-content/themes/tte-commercial/assets/poster-rooms-scrub.webp';
+          v.appendChild(f);
+          /* La imagen <picture> queda visible mientras se obtiene el
+             primer fotograma real. El video se revela desde el archivo
+             original, sin reencode ni cambiar el tiempo del scrub. */
+          var stage = v.parentElement;
+          var listo = false;
+          function mostrarVideo() {
+            if (listo || v.readyState < 2) return;
+            listo = true;
+            stage.classList.add('is-video-ready');
+          }
+          if (typeof v.requestVideoFrameCallback === 'function') {
+            v.requestVideoFrameCallback(mostrarVideo);
+            /* Red de seguridad para versiones de Safari que disponen de
+               la API pero no entregan callback al primer play/pause. */
+            v.addEventListener('seeked', function () {
+              if (!listo) window.setTimeout(mostrarVideo, 160);
+            });
+            v.addEventListener('canplay', function () {
+              if (!listo) window.setTimeout(mostrarVideo, 1200);
+            });
+          } else {
+            v.addEventListener('loadeddata', mostrarVideo);
+            v.addEventListener('seeked', mostrarVideo);
+            v.addEventListener('canplay', mostrarVideo);
+          }
+          /* `preload="auto"` Y NO DIFERIDO. Se probo retrasarlo hasta
+             `load` para liberar la ventana critica -- con `auto` los dos
+             films arrancan en el milisegundo 381, antes de que la pagina
+             termine el primer viewport, y retienen dos de las seis
+             conexiones. La medida era buena y el resultado, malo: se
+             reporto "los videos no corren".
+             Dos motivos, y el segundo es el grave:
+               1. `load` espera a TODO -- el .glb de 1.8MB incluido -- asi
+                  que en una conexion real los films empiezan a bajarse
+                  varios segundos tarde, y estos pesan 5.9 y 8.6MB porque
+                  son all-intra. Quien baja rapido llega a la escena antes
+                  que los datos.
+               2. `v.load()` REINICIA el elemento: descarta lo bufeado,
+                  deshace el cebado del decodificador que hace `cebar()` y
+                  pone `currentTime` a 0. Si eso cae mientras el visitante
+                  ya esta mirando el film, el film se resetea y vuelve a
+                  bufear delante de sus ojos.
+             La ventana critica se libera por otras vias que no tocan el
+             video: `fetchpriority` en el elemento LCP y `rel=preload` en
+             el fondo del primer viewport. */
+        })();
+      </script>
+      <div class="tte-rooms__scrim" aria-hidden="true"></div>
+
+      <div class="tte-shell tte-rooms__head">
+        <p class="tte-cases__title">Built for every type of experience</p>
+      </div>
+
+      <!-- data-desde is where this room's footage STARTS, as a fraction
+           of the clip. The scroll is divided into six equal stretches,
+           one per room, and each stretch opens on its room's first
+           frame held almost still while the copy is read -- so every
+           ambiente gets the same dwell no matter how many seconds of
+           film it happens to occupy. Below 1000px none of this is
+           cross-faded: the stage is not sticky, the six read as a
+           normal stacked list over the film, and that is also the
+           no-JS state. -->
+      <!-- DOS JUEGOS DE CORTES, uno por montaje. `data-desde` es la
+           fraccion de pelicula en la que empieza cada ambiente, y los
+           dos renders no cambian de plano en el mismo momento: el
+           vertical llega mas tarde a cada sitio. Con los cortes del
+           horizontal aplicados al retrato, el pie decia "Bakeries"
+           sobre un coctel en una terraza y "Hotels" sobre la
+           pasteleria -- un ambiente de desfase a partir del tercero.
+           Verificado fotograma a fotograma sobre el montaje vertical:
+           0.10s sala oscura, 2.41s barra, 6.99s vitrina de pasteleria,
+           11.00s comedor de sillas granate, 12.50s mesa puesta,
+           13.55s sala con skyline. -->
+      <ul class="tte-rooms__list">
+        <li class="tte-rooms__room" data-desde="0" data-desde-retrato="0">
+          <p class="tte-rooms__where">The dining room</p>
+          <h3>Fine Dining</h3>
+          <p class="tte-rooms__note">The tasting menu, explained before the server has to.</p>
+        </li>
+        <li class="tte-rooms__room" data-desde=".168" data-desde-retrato=".160">
+          <p class="tte-rooms__where">The bar</p>
+          <h3>Cocktail Bars</h3>
+          <p class="tte-rooms__note">A drink chosen by how it looks and what is in it.</p>
+        </li>
+        <li class="tte-rooms__room" data-desde=".410" data-desde-retrato=".465">
+          <p class="tte-rooms__where">The counter</p>
+          <h3>Bakeries</h3>
+          <p class="tte-rooms__note">Dietary notes decide the sale, and the queue is moving.</p>
+        </li>
+        <li class="tte-rooms__room" data-desde=".605" data-desde-retrato=".730">
+          <p class="tte-rooms__where">The hotel floor</p>
+          <h3>Hotels</h3>
+          <p class="tte-rooms__note">Room service and three outlets on one system.</p>
+        </li>
+        <li class="tte-rooms__room" data-desde=".770" data-desde-retrato=".830">
+          <p class="tte-rooms__where">The set table</p>
+          <h3>Tasting Menus</h3>
+          <p class="tte-rooms__note">Each course gets its own moment, in order.</p>
+        </li>
+        <li class="tte-rooms__room" data-desde=".890" data-desde-retrato=".900">
+          <p class="tte-rooms__where">Every venue</p>
+          <h3>Restaurant Groups</h3>
+          <p class="tte-rooms__note">Every venue with its own identity, one platform.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ 06b · THE SAME DISH, EVERY ROOM ═════════════════════════
+       Six captures of the SAME dish page (assets/escenas/*.webp,
+       supplied 2026-09-08), cropped to their 3D viewer. The argument
+       this scene makes cannot be made with words: one dish, six
+       rooms, each lit and surfaced like the restaurant it belongs to.
+       It sits immediately before Packages because it is the last
+       thing a restaurant needs to believe before it looks at a price. -->
+  <!-- ══ 07 · YOUR DISH, IN YOUR RESTAURANT ══════════════
+       QUE PREGUNTA CONTESTA ESTA SECCION: "que hace la plataforma con MI
+       plato". No "para que negocios sirve" -- eso lo contesta el film de
+       ambientes de #scene-use-cases, que no se toca.
+
+       La diferencia entre las dos es el SUJETO. Alli el sujeto es la sala
+       y la camara viaja por seis restaurantes. Aqui el sujeto es EL PLATO:
+       camara fija, el mismo plato en el mismo sitio del cuadro, y el mundo
+       cambiando a su alrededor. Esa es la demostracion.
+
+       Hasta la ronda anterior esta seccion eran seis tarjetas etiquetadas
+       con seis ambientes de hosteleria -- Fine Dining, Hotel, Cocktail...
+       -- que es exactamente lo que el film de la seccion anterior ya
+       ensena. Dos secciones seguidas prometiendo lo mismo. Las tarjetas se
+       retiran; lo que queda es el plato.
+
+       FASE A (ahora): el film todavia no existe. `data-listo="0"` y NO se
+       pide ni un byte -- ni video, ni poster, ni source. La seccion se
+       queda en su altura normal con el titular, la copia y los chips: una
+       composicion tipografica terminada, no una caja vacia esperando
+       archivo.
+       FASE B (cuando lleguen los cuatro ficheros): `data-listo="1"`. El
+       script de abajo pone poster y fuente, marca la seccion `is-film`, y
+       con eso la seccion pasa a 440svh con escenario pegajoso y el scrub
+       se engancha. Ver app.js, bloque "EL FILM DEL PLATO". -->
+  <section class="tte-scene tte-scene--escenas tte-sala" data-scene="escenas" id="scene-escenas">
+    <div class="tte-sala__stage">
+
+      <!-- Sin `src` ni `poster` en el HTML: los pone el script solo cuando
+           los ficheros existen. Un <video> sin fuente y un <img> sin src no
+           piden nada y no pintan nada, asi que en FASE A no hay ni una
+           peticion fallida ni un icono de imagen rota.
+           `preload="none"`: incluso en FASE B el film no se pide al cargar
+           la pagina. Lo pide app.js cuando el visitante se acerca. -->
+      <video class="tte-sala__video" id="tte-sala-video" muted playsinline
+             preload="none" aria-hidden="true"
+             data-listo="0"
+             data-pc="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/dish-in-room-scrub.mp4"
+             data-movil="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/dish-in-room-scrub-portrait-movil.mp4"></video>
+
+      <!-- El poster es una capa propia y no el atributo `poster` del video,
+           porque asi decidimos NOSOTROS cuando se retira: se queda puesto
+           hasta que el film tiene buffer suficiente para hacer scrub sin
+           tirones, y si el video falla no se retira nunca. Ese es el
+           fallback: la seccion ensena el plato en una sala, nunca un
+           rectangulo negro. -->
+      <img class="tte-sala__poster" id="tte-sala-poster" alt="" aria-hidden="true"
+           decoding="async" loading="lazy"
+           data-pc="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/poster-dish-in-room-scrub.webp"
+           data-movil="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/poster-dish-in-room-scrub-portrait.webp">
+
+      <div class="tte-sala__vel" aria-hidden="true"></div>
+
+      <div class="tte-shell tte-sala__copia">
+        <p class="tte-eyebrow" data-tte-in>One dish. Every room.</p>
+        <h2 class="tte-h2" data-tte-in>Your dish, <em>in your restaurant.</em></h2>
+        <p class="tte-body" data-tte-in>Each immersive dish experience can be calibrated to the restaurant around it &mdash; its materials, lighting, atmosphere and service setting. No generic stock scene. No one-size-fits-all presentation.</p>
+
+        <!-- Los seis contextos, como indicadores y no como secciones. Se
+             marcan solos segun por donde va el film (ver app.js): el chip
+             dice en que sala esta el plato ahora mismo, que es informacion,
+             no decoracion. Los `data-desde` son sextos iguales de momento;
+             cuando exista el montaje se ajustan a sus cortes reales, igual
+             que los `data-desde` del film de ambientes. -->
+        <ul class="tte-sala__chips" data-tte-in>
+          <li data-desde="0">Fine Dining</li>
+          <li data-desde=".167">Terrace</li>
+          <li data-desde=".333">Hotel</li>
+          <li data-desde=".500">Bar</li>
+          <li data-desde=".667">Chef&rsquo;s Counter</li>
+          <li data-desde=".833">Daylight</li>
+        </ul>
+      </div>
+
+      <script>
+        (function () {
+          var v = document.getElementById('tte-sala-video');
+          var p = document.getElementById('tte-sala-poster');
+          var sec = document.getElementById('scene-escenas');
+          if (!v || !p || !sec) return;
+          /* FASE A: no hay ficheros. Se sale sin tocar nada y la seccion
+             se queda en su version tipografica. */
+          if (v.getAttribute('data-listo') !== '1') return;
+
+          /* El mismo criterio que los otros dos films, y por el mismo
+             motivo: el montaje vertical no es un recorte del horizontal,
+             asi que hay que elegir ANTES de pedir nada. El poster se pone
+             aqui y no en el HTML para no bajarse el del montaje
+             equivocado -- medido en los otros films, 36KB tirados en cada
+             carga movil. */
+          var retrato = window.innerWidth < 1000;
+          p.src = p.getAttribute(retrato ? 'data-movil' : 'data-pc');
+          /* La fuente NO se cuelga todavia: se guarda para que app.js la
+             pida cuando el visitante se acerque. */
+          v.setAttribute('data-src', v.getAttribute(retrato ? 'data-movil' : 'data-pc'));
+          sec.classList.add('is-film');
+        })();
+      </script>
+    </div>
+  </section>
+
+  <!-- ══ 06c · THE MOMENT OF CHOICE ═══════════════════════════════
+       El argumento de negocio. SIN cifras: no hay datos reales todavia y
+       un porcentaje inventado es lo unico que puede hundir la
+       credibilidad de toda la pagina. Cuando haya casos reales, las
+       metricas entran en la seccion de abajo, no aqui. -->
+  <section class="tte-scene tte-scene--valor" data-scene="valor" id="scene-valor">
+    <div class="tte-shell">
+      <p class="tte-eyebrow" data-tte-in>The business case</p>
+      <h2 class="tte-h2" data-tte-in>Built to influence<br>the <em>moment of choice.</em></h2>
+      <p class="tte-lede" data-tte-in>The decision happens in the seconds before a guest orders. That is where the menu either works for you or gets out of the way.</p>
+
+      <ol class="tte-viaje" data-tte-in aria-label="What a guest does">
+        <li>Opens</li><li>Explores</li><li>Understands</li><li>Compares</li><li>Chooses</li>
+      </ol>
+
+      <div class="tte-valor__grid">
+        <article class="tte-valor__c" data-tte-in>
+          <h3>Signature dishes get seen</h3>
+          <p>The plates you want people to order stop competing with a wall of text.</p>
+        </article>
+        <article class="tte-valor__c" data-tte-in>
+          <h3>Fewer questions at the table</h3>
+          <p>Ingredients and dietary detail are there before a guest has to ask.</p>
+        </article>
+        <article class="tte-valor__c" data-tte-in>
+          <h3>The menu matches the room</h3>
+          <p>What guests open on their phone finally looks like the restaurant they are sitting in.</p>
+        </article>
+        <article class="tte-valor__c" data-tte-in>
+          <h3>Pairings make sense</h3>
+          <p>Context and suggestions make the more considered choice the easier one.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 07 · PACKAGES — 120svh ══════════════════════════════════ -->
+  <section class="tte-scene tte-scene--packages" data-scene="packages" id="scene-packages">
+    <div class="tte-shell tte-packages__grid">
+      <div class="tte-packages__copy">
+        <p class="tte-eyebrow">Pricing</p>
+        <h2 class="tte-h2" data-tte-split>Three paths.<br>One premium<br><em>experience.</em></h2>
+      </div>
+
+      <div class="tte-tiers" data-tte-exit="65%">
+        <article class="tte-tier" data-tte-stagger>
+          <span class="tte-tier__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3c3 2.5 4.5 6 4.5 9L12 16l-4.5-4c0-3 1.5-6.5 4.5-9z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 17l-2 4 5-2 5 2-2-4"/></svg>
+          </span>
+          <h3>Launch</h3>
+          <p class="tte-tier__price">$199<span>/mo</span></p>
+          <p class="tte-tier__for">Perfect for getting started</p>
+          <ul>
+            <li>Up to 25 dishes</li>
+            <li>Custom menu design</li>
+            <li>Ingredients, allergens, notes</li>
+            <!-- "preview" se leia como "me entregan el 3D de cada plato".
+                 "support" describe lo que la plataforma hace: soportar y
+                 servir la experiencia. La produccion del asset se aclara
+                 en la seccion de abajo. -->
+            <li>3D / AR experience support</li>
+            <li>Email &amp; chat support</li>
+          </ul>
+          <a class="tte-button tte-button--ghost tte-button--full" href="#scene-demo">Request a Demo</a>
+        </article>
+
+        <article class="tte-tier tte-tier--lead" data-tte-stagger>
+          <p class="tte-tier__badge">Most popular</p>
+          <span class="tte-tier__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20V12M10 20V7M16 20v-6M22 20V4"/></svg>
+          </span>
+          <h3>Growth</h3>
+          <p class="tte-tier__price">$399<span>/mo</span></p>
+          <p class="tte-tier__for">For growing restaurants</p>
+          <ul>
+            <li>Up to 75 dishes</li>
+            <li>Advanced storytelling</li>
+            <li>Pairings &amp; dietary filters</li>
+            <li>Analytics dashboard</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="tte-button tte-button--primary tte-button--full" href="#scene-demo">Request a Demo</a>
+        </article>
+
+        <article class="tte-tier" data-tte-stagger>
+          <span class="tte-tier__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5z"/></svg>
+          </span>
+          <h3>Signature</h3>
+          <p class="tte-tier__price">$699<span>/mo</span></p>
+          <p class="tte-tier__for">For premium experiences</p>
+          <ul>
+            <li>Unlimited dishes</li>
+            <li>Full custom experience</li>
+            <li>Multi-location management</li>
+            <li>Dedicated success manager</li>
+            <li>White-glove onboarding</li>
+          </ul>
+          <a class="tte-button tte-button--ghost tte-button--full" href="#scene-demo">Request a Demo</a>
+        </article>
+      </div>
+
+      <p class="tte-caption tte-packages__note" data-tte-in>All plans include hosting, updates and performance optimization. 3D asset creation and advanced 3D capture are scoped separately &mdash; see below.</p>
+    </div>
+  </section>
+
+  <!-- ══ 07b · QUE CUBRE LA SUSCRIPCION ═══════════════════════════
+       Gestion de expectativas, y va justo debajo del precio a proposito.
+       Sin esto, "199 al mes" se puede leer como fotografia y captura 3D
+       ilimitadas para siempre, y esa conversacion es mucho peor tenerla
+       despues de firmar. El tono es informativo, no defensivo. -->
+  <section class="tte-scene tte-scene--cobertura" data-scene="cobertura" id="scene-cobertura">
+    <div class="tte-shell tte-cobertura">
+      <div class="tte-cobertura__c" data-tte-in>
+        <p class="tte-eyebrow">What a plan covers</p>
+        <h3 class="tte-cobertura__t">Platform subscription</h3>
+        <p class="tte-cobertura__d">Access to the 360 Table Experience&trade; platform and the features listed for your tier: menu management, publishing, updates and the guest-facing experience.</p>
+      </div>
+      <div class="tte-cobertura__c" data-tte-in>
+        <p class="tte-eyebrow">Scoped separately</p>
+        <h3 class="tte-cobertura__t">Content production</h3>
+        <p class="tte-cobertura__d">Your plan supports 3D and AR experiences. <strong>3D asset creation and advanced 3D capture may require a separate production scope</strong> &mdash; as do custom photography and large menu onboarding. All of it is quoted per restaurant, and we tell you what yours needs before you commit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 07c · ONBOARDING ═════════════════════════════════════════
+       Seis pasos, una linea cada uno. Lo que compra un restaurante aqui
+       es tranquilidad: que alguien ya ha hecho esto antes y hay un
+       camino. -->
+  <section class="tte-scene tte-scene--onboarding" data-scene="onboarding" id="scene-onboarding">
+    <div class="tte-shell">
+      <p class="tte-eyebrow" data-tte-in>Onboarding</p>
+      <h2 class="tte-h2" data-tte-in>From restaurant<br>to <em>launch.</em></h2>
+      <ol class="tte-onb" data-tte-in>
+        <li><span>01</span> Discovery &mdash; your menu, your rooms, what matters to you</li>
+        <li><span>02</span> Menu setup &mdash; sections, dishes and the detail behind them</li>
+        <li><span>03</span> Visual integration &mdash; your content, styled to your restaurant</li>
+        <li><span>04</span> Your review &mdash; nothing goes live until you sign it off</li>
+        <li><span>05</span> Publish &mdash; the experience reaches your guests</li>
+        <li><span>06</span> Ongoing updates &mdash; menus change, and so does this</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ 07d · LIVE DEMO ═════════════════════════════════════════
+       El puente entre "esto es bonito" y "esto cuesta X": deja probar el
+       producto sin hablar con nadie. Es la mitad secundaria de la
+       arquitectura de conversion -- la primaria es el formulario.
+
+       LA URL FINAL VA EN UN SOLO SITIO: el `href` de abajo. Hoy apunta a
+       esta misma seccion (no-op seguro) porque la ruta real todavia no
+       sirve nada: /live-demo/ da 404 y /demo/ responde 200 con el cuerpo
+       vacio. Enlazar cualquiera de las dos seria publicar un enlace
+       muerto con otro nombre. Cuando exista el restaurante de muestra,
+       se sustituye el href y se quita `data-tte-pendiente`. -->
+  <section class="tte-scene tte-scene--live" data-scene="live" id="scene-live">
+    <div class="tte-shell tte-live">
+      <p class="tte-eyebrow" data-tte-in>The live experience</p>
+      <h2 class="tte-h2" data-tte-in>Don&rsquo;t imagine it.<br><em>Explore it.</em></h2>
+      <p class="tte-lede" data-tte-in>Move through a dish the way a guest would &mdash; the presentation first, then the ingredients, the allergen and dietary detail, and what it pairs with.</p>
+      <div class="tte-actions" data-tte-in>
+        <a class="tte-button tte-button--primary" href="#scene-transformation" data-tte-demo-cta><span data-tte-demo-cta-label>Explore the Experience</span> <span aria-hidden="true">&#9656;</span></a>
+        <a class="tte-button tte-button--ghost" href="#scene-demo">Request a Demo <span aria-hidden="true">&rsaquo;</span></a>
+      </div>
+      <!-- Captura autentica del menu movil proporcionada por el propietario.
+           No se anuncia enlace a una demo externa sin verificar su URL. -->
+      <figure class="tte-live__marco" data-tte-in>
+        <a class="tte-live__hueco tte-live__captura" href="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/mobile-menu-real.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open a real 360 Table Experience mobile menu screenshot at full size">
+          <img src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/mobile-menu-real.jpg" width="750" height="1505" loading="lazy" decoding="async" alt="Real 360 Table Experience mobile menu showing dish selection, reservation button and a restaurant-themed food presentation">
+          <span class="tte-live__captura-hint" aria-hidden="true">Actual guest menu &middot; View larger &#8599;</span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ══ 07b · REQUEST A DEMO ═════════════════════════════════════
+       Entrega real por AJAX al backend privado de prospectos en WordPress.
+       La respuesta visible solo confirma exito si se guardo en servidor. -->
+  <section class="tte-scene tte-scene--demo" data-scene="demo" id="scene-demo">
+    <div class="tte-shell tte-demo">
+      <div class="tte-demo__copy">
+        <p class="tte-eyebrow" data-tte-in>Request a demo</p>
+        <h2 class="tte-h2" data-tte-in>See it with<br><em>your own menu.</em></h2>
+        <p class="tte-lede" data-tte-in>Tell us about the restaurant and we will walk you through the platform with your dishes, not ours.</p>
+        <ul class="tte-demo__puntos" data-tte-in>
+          <li>A walkthrough of the platform, not a slide deck</li>
+          <li>Your menu structure, your dishes, your setting</li>
+          <li>Straight answers on scope, timing and what each plan covers</li>
+        </ul>
+      </div>
+
+      <form class="tte-demo__form" id="tte-demo-form" novalidate data-tte-in>
+        <div class="tte-campo">
+          <label for="demo-nombre">Name</label>
+          <input id="demo-nombre" name="nombre" type="text" autocomplete="name" required>
+        </div>
+        <div class="tte-campo">
+          <label for="demo-restaurante">Restaurant or company</label>
+          <input id="demo-restaurante" name="restaurante" type="text" autocomplete="organization" required>
+        </div>
+        <div class="tte-campo">
+          <label for="demo-email">Work email</label>
+          <input id="demo-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="tte-campo">
+          <label for="demo-web">Website or Instagram</label>
+          <input id="demo-web" name="web" type="text" inputmode="url" autocomplete="url">
+        </div>
+        <div class="tte-campo tte-campo--mitad">
+          <label for="demo-locales">Locations</label>
+          <select id="demo-locales" name="locales">
+            <option value="1">1</option>
+            <option value="2-5">2&ndash;5</option>
+            <option value="6-20">6&ndash;20</option>
+            <option value="20+">More than 20</option>
+          </select>
+        </div>
+        <div class="tte-campo tte-campo--mitad">
+          <label for="demo-tipo">Restaurant type</label>
+          <select id="demo-tipo" name="tipo">
+            <option value="fine-dining">Fine dining</option>
+            <option value="casual">Casual / upscale</option>
+            <option value="cocktail">Cocktail bar</option>
+            <option value="bakery">Bakery / patisserie</option>
+            <option value="hotel">Hotel</option>
+            <option value="grupo">Restaurant group</option>
+            <option value="otro">Other</option>
+          </select>
+        </div>
+        <div class="tte-campo tte-campo--ancho">
+          <label for="demo-mensaje">Anything we should know <span class="tte-campo__opt">(optional)</span></label>
+          <textarea id="demo-mensaje" name="mensaje" rows="3"></textarea>
+        </div>
+        <div class="tte-campo tte-campo--antispam" aria-hidden="true">
+          <label for="demo-company-fax">Leave this field empty</label>
+          <input id="demo-company-fax" name="company_fax" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="tte-campo tte-campo--ancho tte-campo--consent">
+          <label for="demo-consentimiento">
+            <input id="demo-consentimiento" type="checkbox" name="consentimiento" value="1" required>
+            <span>I agree to be contacted about this demo request and have read the <a href="https://360tableexperience.com/privacy/">Privacy Policy</a>.</span>
+          </label>
+        </div>
+        <div class="tte-demo__accion">
+          <button class="tte-button tte-button--primary tte-button--lg" type="submit">Request My Demo <span aria-hidden="true">&rsaquo;</span></button>
+          <p class="tte-demo__como">We will use these details to respond to your request. Prefer email? <a href="/cdn-cgi/l/email-protection#3c54595050537c0f0a0c485d5e505959444c594e5559525f59125f5351"><span class="__cf_email__" data-cfemail="a5cdc0c9c9cae5969395d1c4c7c9c0c0ddd5c0d7ccc0cbc6c08bc6cac8">[email&#160;protected]</span></a></p>
+        </div>
+        <p class="tte-demo__aviso" id="tte-demo-aviso" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══ 08 · FINAL CTA — 100svh ═════════════════════════════════ -->
+  <section class="tte-scene tte-scene--cta" data-scene="cta" id="scene-cta">
+    <div class="tte-shell">
+      <h2 class="tte-h1 tte-cta__h" data-tte-in>Your menu is not just a list.<br>It is where guests decide<br>what your food is <em>worth.</em></h2>
+      <div class="tte-actions" data-tte-in>
+        <a class="tte-button tte-button--primary tte-button--lg" href="#scene-demo">Request a Demo <span aria-hidden="true">&rsaquo;</span></a>
+      </div>
+      <p class="tte-caption tte-cta__note" data-tte-in>Guests reach the page from a link you send, your own site, or a QR at the table. What they find there is the product.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- The footer is the last thing a restaurant reads, so it repeats the
+     one sentence the whole page argues and gives them a way to act on
+     it. Everything here is navigation or contact: no new claims, and
+     no mention of QR as the product -- the access method belongs in a
+     feature list, not in the closing statement. -->
+<footer class="tte-foot">
+  <div class="tte-shell tte-foot__grid">
+
+    <div class="tte-foot__brand">
+      <a class="tte-brand tte-foot__logo" href="#scene-hero">
+        <img class="tte-brand__img" src="https://360tableexperience.com/wp-content/themes/tte-commercial/assets/logo-360te-nav.webp" width="440" height="94" alt="360 Table Experience" loading="lazy" decoding="async">
+      </a>
+      <p class="tte-foot__line">The immersive menu platform for premium hospitality.</p>
+      <a class="tte-button tte-button--primary tte-foot__cta" href="#scene-demo">Request a Demo <span aria-hidden="true">&rsaquo;</span></a>
+    </div>
+
+    <nav class="tte-foot__nav" aria-label="Footer">
+      <p class="tte-foot__title">Platform</p>
+      <a href="#scene-transformation">The experience</a>
+      <a href="#scene-before-after">Before &amp; after</a>
+      <a href="#scene-custom">Customization</a>
+      <a href="#scene-escenas">Every room</a>
+    </nav>
+
+    <nav class="tte-foot__nav" aria-label="Footer, business">
+      <p class="tte-foot__title">Business</p>
+      <a href="#scene-use-cases">Use cases</a>
+      <a href="#scene-packages">Pricing</a>
+      <a href="#scene-live">Demo</a>
+      <a href="#scene-demo">Request a demo</a>
+    </nav>
+
+    <div class="tte-foot__nav">
+      <p class="tte-foot__title">Contact</p>
+      <a href="/cdn-cgi/l/email-protection#bdd5d8d1d1d2fd8e8b8dc9dcdfd1d8d8c5cdd8cfd4d8d3ded893ded2d0"><span class="__cf_email__" data-cfemail="036b666f6f6c433035337762616f66667b7366716a666d60662d606c6e">[email&#160;protected]</span></a>
+      <p class="tte-foot__nota">Menus are built with each restaurant. Allergen and dietary notes are configured by the restaurant and are not medical advice.</p>
+    </div>
+
+  </div>
+
+  <div class="tte-shell tte-foot__legal">
+    <span>&copy; <span id="tte-year">2026</span> 360 Table Experience&trade;</span>
+        <span class="tte-foot__links">
+              <a href="https://360tableexperience.com/privacy/">Privacy</a>
+                    <a href="https://360tableexperience.com/terms/">Terms</a>
+          </span>
+        <span>A product by Photoshoot.Store</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/tte-commercial/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<nav aria-label="Menu pages" style="text-align:center;padding:1rem"><a href="https://360tableexperience.com/psar-menu/">Browse dishes</a></nav><script data-mv-src="https://360tableexperience.com/wp-content/plugins/psar240/assets/js/model-viewer.min.js?ver=4.4.0-psar181" id="ps-model-viewer-loader-js" src="https://360tableexperience.com/wp-content/plugins/psar240/assets/js/ps-model-viewer-loader.js?ver=3.2.6"></script>
+<script id="ps-ar-mv-premium-js" src="https://360tableexperience.com/wp-content/plugins/psar240/assets/js/model-viewer-premium.js?ver=3.2.6"></script>
+<script id="ps-ar-adv-manager-js" src="https://360tableexperience.com/wp-content/plugins/psar240/assets/js/advanced-effects/ps-ar-advanced-manager.js?ver=3.2.6"></script>
+<script>
+(function() {
+    // Remove unused preload links before the browser warns about them.
+    // Runs at DOMContentLoaded (early) and again at load+1s (safety net).
+    function cleanUnusedPreloads() {
+        var preloads = document.querySelectorAll('link[rel="preload"]');
+        preloads.forEach(function(link) {
+            var entries = window.performance ? performance.getEntriesByName(link.href) : [];
+            var used = entries.some(function(e) {
+                return e.initiatorType && e.initiatorType !== 'link';
+            });
+            // If not used by any non-preload initiator, remove it
+            if (!used) link.remove();
+        });
+    }
+    // Early pass at DOMContentLoaded
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', cleanUnusedPreloads);
+    } else {
+        cleanUnusedPreloads();
+    }
+    // Safety net: also run after load event with short delay
+    window.addEventListener('load', function() {
+        setTimeout(cleanUnusedPreloads, 500);
+    });
+})();
+</script>
+    </body>
+</html>
+
+
+<!-- Page cached by LiteSpeed Cache 7.9.4 on 2026-11-29 08:41:13 -->

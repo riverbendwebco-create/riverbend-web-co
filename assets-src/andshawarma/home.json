@@ -1,0 +1,30 @@
+{
+ "links": [
+  {
+   "t": "Cloudflare",
+   "h": "https://www.cloudflare.com/?utm_source=challenge&utm_campaign=m"
+  },
+  {
+   "t": "Privacy",
+   "h": "https://www.cloudflare.com/privacypolicy/"
+  }
+ ],
+ "imgs": [
+  {
+   "src": "https://www.andshawarma.co/favicon.ico",
+   "alt": "Icon for www.andshawarma.co",
+   "w": 0,
+   "h": 0,
+   "cls": "_2c6f1a5b8aa1174e53244d03 _eb1d23ad4eefb8f5ff78c65b"
+  }
+ ],
+ "bgs": [],
+ "meta": [
+  "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">",
+  "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">",
+  "<meta name=\"robots\" content=\"noindex,nofollow\">",
+  "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+  "<meta http-equiv=\"content-security-policy\" content=\"default-src 'none'; script-src 'nonce-460NlQBxXdqj0g1baRz7WF' 'unsafe-eval' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com blob:; child-src 'self' https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri 'self'\">",
+  "<meta http-equiv=\"refresh\" content=\"360\">"
+ ]
+}
