@@ -24,6 +24,7 @@ function doPost(e) {
     if (data.type && data.event_id && data.merchant_id) return json_(billWebhook_(data)); // Square webhook (nudge only)
     if (data.action && /^pay_/.test(String(data.action))) return json_(pay_(data)); // client payment page (private link)
     if (data.action && /^auth_/.test(String(data.action))) return json_(auth_(data)); // sign-in (individual accounts)
+    if (data.action && /^rest_/.test(String(data.action))) return json_(rest_(data)); // restaurant online ordering (public)
     if (data.action) return json_(studio_(data)); // Demo Studio (password protected)
     if (data._honey) return json_({ ok: true }); // bot trap: pretend success
     if (!throttle_()) return json_({ ok: false, error: 'busy' });
@@ -70,7 +71,7 @@ function doPost(e) {
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.action === 'version') return json_({ ok: true, billing: BILL_VERSION });
+  if (p.action === 'version') return json_({ ok: true, billing: BILL_VERSION, restaurant: REST_V });
   if (p.action === 'unsub') { try { return json_(outUnsub_(String(p.t || ''))); } catch (eu) { console.error(eu); return json_({ ok: false, error: 'server' }); } }
   if (p.action === 'demo') {
     try { applySeeds_(); } catch (e0) { console.error(e0); }
@@ -404,6 +405,7 @@ function studio_(d) {
   else if (!(legacy && authed_(d.token)) && !botAuthed_(d.token, d.action)) return { ok: false, error: 'auth' };
   if (me && me.role === 'sales' && /^leads_/.test(d.action)) return leadsForRep_(d, me);
   if (/^outreach_/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return outreach_(d, me); }
+  if (/^restaurant_/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return restaurant_(d, me); }
   switch (d.action) {
     case 'list': return { ok: true, demos: demoUpdateCounts_(listDemos_()) };
     case 'updates_list': return demoUpdatesList_(String(d.slug || ''));
@@ -3686,4 +3688,373 @@ function outUnsub_(t) {
   var em = String(o.email || '').toLowerCase();
   all.forEach(function (x) { if (x.row === o.row || (em && String(x.email).toLowerCase() === em)) { outSet_(sh, x.row, 'Status', 'Unsubscribed'); outSet_(sh, x.row, 'Next', ''); outSet_(sh, x.row, 'Notes', clip_((String(x.notes || '') + ' unsubscribed ' + Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd HH:mm')).trim(), 500)); } });
   return { ok: true, business: o.business };
+}
+
+/* ===================== RESTAURANT ONLINE ORDERING (restaurant site -> Square POS, sales, rewards) =====================
+   Public actions (rest_*): config, rewards sign-in by phone or email code, place order, order status.
+   Owner actions (restaurant_*, owners only): sales dashboard, Square settings, test status buttons.
+   Prices, tax, delivery fee and rewards are always computed here, never trusted from the browser.
+   Test mode uses Square's sandbox. If the restaurant has not given a sandbox key yet, Riverbend's own
+   SANDBOX key is used for testing. The live (production) key is only ever the restaurant's own. */
+var REST_V = '2026-11-30a';
+var REST_SITES = {
+  'test-restaurant-demo': { name: 'Cortelli’s', town: 'Dubuque', tax: 7, prep: 20, menu: [
+    ['Starters', 'Garlic Bread', 700], ['Starters', 'Bruschetta', 1000], ['Starters', 'Caesar Salad', 900], ['Starters', 'Fried Calamari', 1300],
+    ['Pasta', 'Spaghetti & Meatballs', 1700], ['Pasta', 'Fettuccine Alfredo', 1600], ['Pasta', 'Lasagna', 1800], ['Pasta', 'Penne alla Vodka', 1600],
+    ['Pasta', 'Pappardelle Bolognese', 1900], ['Pasta', 'Linguine with Clams', 2100],
+    ['Pizza', 'Margherita', 1500], ['Pizza', 'Pepperoni', 1600], ['Pizza', 'Supreme', 1800],
+    ['Subs', 'Meatball Sub', 1200], ['Subs', 'Chicken Parm Sub', 1300], ['Subs', 'Italian Sub', 1200],
+    ['Desserts', 'Tiramisu', 800], ['Desserts', 'Cannoli', 600],
+    ['Drinks', 'Soft Drink', 300], ['Drinks', 'Iced Tea', 300], ['Drinks', 'Italian Soda', 400]] }
+};
+var REST_REWARDS = [
+  { id: 'drink', pts: 40, label: 'Free soft drink', names: /^(soft drink|iced tea|italian soda)$/i },
+  { id: 'dessert', pts: 80, label: 'Free tiramisu', names: /^tiramisu$/i },
+  { id: 'sub', pts: 120, label: 'Free sub', group: 'Subs' },
+  { id: 'pasta', pts: 180, label: 'Free pasta dinner', group: 'Pasta' }
+];
+var REST_PROV = { doordash: 'DoorDash', uber: 'Uber Eats' };
+var REST_TIPS = [0, 15, 18, 20];
+
+function restToday_() { return Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd'); }
+function restSite_(s) { s = String(s || ''); return REST_SITES[s] ? { id: s, cfg: REST_SITES[s] } : null; }
+function restEnv_() { return PropertiesService.getScriptProperties().getProperty('REST_ENV') === 'production' ? 'production' : 'sandbox'; }
+function restProp_(k, env) { return PropertiesService.getScriptProperties().getProperty('REST_' + k + '_' + env.toUpperCase()) || ''; }
+/* Square connection for the restaurant. Sandbox falls back to Riverbend's sandbox (test only); production never falls back. */
+function restConn_(env) {
+  env = env || restEnv_();
+  var tok = restProp_('TOKEN', env), app = restProp_('APP', env), loc = restProp_('LOC', env), own = !!tok;
+  if (env === 'sandbox' && !tok) { tok = sqProp_('TOKEN', 'sandbox'); app = app || sqProp_('APP', 'sandbox'); loc = loc || (tok ? sqLocation_('sandbox') : ''); }
+  return { env: env, token: tok, app: app, loc: loc, own: own, ready: !!(tok && app && loc) };
+}
+function restSq_(c, method, path, body) { return sq_(method, path, body, c.env, c.token); }
+function restLimit_(k, max, sec) {
+  var c = CacheService.getScriptCache(), key = 'rl_' + sha256Hex_(k).slice(0, 32), n = Number(c.get(key) || 0);
+  if (n >= max) return false; c.put(key, String(n + 1), sec); return true;
+}
+function restContact_(v) {
+  v = String(v || '').trim().toLowerCase();
+  if (/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(v)) return { kind: 'email', v: v };
+  var d = v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  return d.length === 10 ? { kind: 'phone', v: d } : null;
+}
+function restHash_(s) { var x = 2166136261; Array.from(String(s)).forEach(function (c) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619); }); return x >>> 0; }
+/* Same quote the page shows. Live courier pricing replaces this when DoorDash Drive / Uber Direct keys are added. */
+function restQuote_(addr) {
+  addr = String(addr || '').slice(0, 120);
+  if (!/\d+\s+\S+/.test(addr)) return null;
+  var miles = 1.2 + (restHash_(addr.toLowerCase().replace(/\s+/g, ' ').trim()) % 470) / 100;
+  var base = Math.min(10.99, 6.99 + Math.max(0, miles - 1.5) * 0.9);
+  var r = function (f) { f = Math.floor(f) + 0.99; return Math.min(10.99, Math.max(6.49, f)); };
+  var dd = r(base), ub = dd <= 6.99 ? 7.49 : Math.round((dd - 0.5) * 100) / 100;
+  return { miles: Math.round(miles * 10) / 10, doordash: { fee: Math.round(dd * 100), eta: 22 + Math.round(miles * 3.2) }, uber: { fee: Math.round(ub * 100), eta: 24 + Math.round(miles * 3.4) } };
+}
+
+/* ---------- storage ---------- */
+var REST_ORDER_HEADERS = ['Time', 'Restaurant', 'Order #', 'Type', 'Courier', 'Customer', 'Phone', 'Email', 'Items', 'Food', 'Reward', 'Tax', 'Delivery fee', 'Tip', 'Total', 'Points', 'Square order', 'Square payment', 'Receipt', 'Mode', 'Status key', 'Data'];
+var REST_MEMBER_HEADERS = ['Member', 'Restaurant', 'Phone', 'Email', 'Points', 'Lifetime points', 'Joined', 'Last order', 'Mode', 'Data'];
+function restSheet_(name, headers) {
+  var ss = ss_(), sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.appendRow(headers); sh.setFrozenRows(1); sh.getRange(1, 1, 1, headers.length).setFontWeight('bold').setBackground('#0F172A').setFontColor('#FFFFFF'); }
+  return sh;
+}
+function restSafe_(s) { s = String(s == null ? '' : s); return /^[=+\-@]/.test(s) ? "'" + s : s; }
+function restMembers_(site, env) {
+  var sh = restSheet_('Restaurant Rewards', REST_MEMBER_HEADERS), n = sh.getLastRow();
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, REST_MEMBER_HEADERS.length).getValues().map(function (r, i) {
+    var m; try { m = JSON.parse(r[9]); } catch (e) { return null; }
+    m._row = i + 2; return m;
+  }).filter(function (m) { return m && m.site === site && m.env === env; });
+}
+function restFindMember_(site, env, ct) {
+  return restMembers_(site, env).filter(function (m) { return ct.kind === 'phone' ? m.phone === ct.v : m.email === ct.v; })[0] || null;
+}
+function restSaveMember_(m) {
+  var sh = restSheet_('Restaurant Rewards', REST_MEMBER_HEADERS);
+  var copy = JSON.parse(JSON.stringify(m)); delete copy._row;
+  var row = [m.id, m.site, m.phone ? '(' + m.phone.slice(0, 3) + ') ' + m.phone.slice(3, 6) + '-' + m.phone.slice(6) : '', restSafe_(m.email || ''), m.pts, m.life, m.joined, m.last || '', m.env === 'production' ? 'Live' : 'Test', JSON.stringify(copy)];
+  if (m._row) sh.getRange(m._row, 1, 1, row.length).setValues([row]); else { sh.appendRow(row); m._row = sh.getLastRow(); }
+  return m;
+}
+function restNewMember_(site, env, ct) {
+  var m = { id: 'mem_' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), site: site, env: env, phone: ct.kind === 'phone' ? ct.v : '', email: ct.kind === 'email' ? ct.v : '',
+    pts: env === 'sandbox' ? 120 : 0, life: 0, joined: restToday_(), hist: [] };
+  if (env === 'sandbox') m.hist.push({ d: m.joined, t: 'Test welcome points', p: 120 });
+  return m;
+}
+function restMemberView_(m) {
+  return { pts: m.pts, phone: m.phone ? '(' + m.phone.slice(0, 3) + ') ' + m.phone.slice(3, 6) + '-' + m.phone.slice(6) : '', email: m.email || '',
+    hist: (m.hist || []).slice(-5).reverse(), rewards: REST_REWARDS.map(function (r) { return { id: r.id, pts: r.pts, label: r.label, can: m.pts >= r.pts }; }) };
+}
+function restSessionMember_(site, env, tok) {
+  if (!/^[a-f0-9]{48}$/.test(String(tok || ''))) return null;
+  var id = CacheService.getScriptCache().get('rs_' + sha256Hex_('rs:' + tok));
+  if (!id) return null;
+  var p = id.split('|'); if (p[0] !== site || p[1] !== env) return null;
+  return restMembers_(site, env).filter(function (m) { return m.id === p[2]; })[0] || null;
+}
+
+/* ---------- public actions ---------- */
+function rest_(d) {
+  var S = restSite_(d.site); if (!S) return { ok: false, error: 'site' };
+  var c = restConn_();
+  try {
+    switch (d.action) {
+      case 'rest_config': return restConfig_(S, c);
+      case 'rest_code': return restCode_(S, c, d);
+      case 'rest_verify': return restVerify_(S, c, d);
+      case 'rest_member': { var m = restSessionMember_(S.id, c.env, d.mtoken); return m ? { ok: true, member: restMemberView_(m) } : { ok: false, error: 'signin' }; }
+      case 'rest_order': return restOrder_(S, c, d);
+      case 'rest_status': return restStatus_(S, c, d);
+    }
+  } catch (e) { console.error(e); return { ok: false, error: 'server' }; }
+  return { ok: false, error: 'action' };
+}
+function restConfig_(S, c) {
+  return { ok: true, v: REST_V, live: c.ready, test: c.env === 'sandbox', appId: c.ready ? c.app : '', locationId: c.ready ? c.loc : '',
+    tax: S.cfg.tax, prep: S.cfg.prep, menu: S.cfg.menu.map(function (m, i) { return { id: 'm' + i, name: m[1], price: m[2] / 100 }; }),
+    delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes',
+    sms: c.env === 'sandbox' };
+}
+function restCode_(S, c, d) {
+  var ct = restContact_(d.contact); if (!ct) return { ok: false, error: 'contact' };
+  if (!restLimit_('code:' + S.id + ct.v, 3, 600) || !restLimit_('codeall', 60, 600)) return { ok: false, error: 'busy' };
+  if (ct.kind === 'phone' && c.env !== 'sandbox') return { ok: false, error: 'nosms' }; // texting needs an SMS provider (not connected yet)
+  var code = String(100000 + Math.floor(Math.random() * 900000));
+  CacheService.getScriptCache().put('rc_' + sha256Hex_(S.id + '|' + c.env + '|' + ct.v), JSON.stringify({ h: sha256Hex_('rc:' + code + ct.v), t: 0 }), 600);
+  var out = { ok: true, kind: ct.kind };
+  if (ct.kind === 'email') {
+    MailApp.sendEmail({ to: ct.v, subject: 'Your ' + S.cfg.name + ' rewards code: ' + code, name: S.cfg.name,
+      body: 'Your ' + S.cfg.name + ' rewards code is ' + code + '.\n\nIt works for 10 minutes. If you did not ask for this, you can ignore this email.' + (c.env === 'sandbox' ? '\n\n(Test mode)' : ''),
+      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:16px;color:#2B1A12"><p>Your ' + S.cfg.name + ' rewards code is</p><p style="font-size:30px;font-weight:bold;letter-spacing:6px">' + code + '</p><p style="color:#6B5A4E">It works for 10 minutes. If you did not ask for this, you can ignore this email.</p></div>' });
+  } else out.demoCode = code; // test mode only: shown on screen in place of a text message
+  return out;
+}
+function restVerify_(S, c, d) {
+  var ct = restContact_(d.contact); if (!ct) return { ok: false, error: 'contact' };
+  var cache = CacheService.getScriptCache(), k = 'rc_' + sha256Hex_(S.id + '|' + c.env + '|' + ct.v), raw = cache.get(k);
+  if (!raw) return { ok: false, error: 'expired' };
+  var st = JSON.parse(raw);
+  if (!sameHex_(st.h, sha256Hex_('rc:' + String(d.code || '').replace(/\D/g, '') + ct.v))) {
+    st.t++; if (st.t >= 3) { cache.remove(k); return { ok: false, error: 'tries' }; }
+    cache.put(k, JSON.stringify(st), 600); return { ok: false, error: 'code' };
+  }
+  cache.remove(k);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var m = restFindMember_(S.id, c.env, ct);
+    if (!m) m = restSaveMember_(restNewMember_(S.id, c.env, ct));
+    var tok = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48);
+    cache.put('rs_' + sha256Hex_('rs:' + tok), S.id + '|' + c.env + '|' + m.id, 21600);
+    return { ok: true, mtoken: tok, member: restMemberView_(m) };
+  } finally { lock.releaseLock(); }
+}
+function restTotals_(S, d, member) {
+  var menu = S.cfg.menu, lines = [], sub = 0;
+  var items = Array.isArray(d.items) ? d.items.slice(0, 40) : [];
+  var seen = {};
+  items.forEach(function (it) {
+    var m = /^m(\d{1,2})$/.exec(String(it && it.id || '')), q = Math.floor(Number(it && it.qty));
+    if (!m || !menu[+m[1]] || !(q >= 1 && q <= 20) || seen[m[1]]) return;
+    seen[m[1]] = 1; var row = menu[+m[1]];
+    lines.push({ id: 'm' + m[1], group: row[0], name: row[1], price: row[2], qty: q }); sub += row[2] * q;
+  });
+  if (!lines.length) return { error: 'empty' };
+  var mode = d.mode === 'delivery' ? 'delivery' : 'pickup', prov = REST_PROV[d.provider] ? d.provider : 'doordash';
+  var q = mode === 'delivery' ? restQuote_(d.addr) : null;
+  if (mode === 'delivery' && !q) return { error: 'address' };
+  var disc = 0, rw = null;
+  if (d.reward) {
+    rw = REST_REWARDS.filter(function (r) { return r.id === d.reward; })[0];
+    if (!rw) return { error: 'reward' };
+    if (!member) return { error: 'signin' };
+    if (member.pts < rw.pts) return { error: 'points' };
+    var hits = lines.filter(function (l) { return rw.group ? l.group === rw.group : rw.names.test(l.name); });
+    if (!hits.length) return { error: 'rewarditem' };
+    disc = Math.max.apply(null, hits.map(function (l) { return l.price; }));
+  }
+  var food = Math.max(0, sub - disc), tax = Math.round(food * S.cfg.tax / 100);
+  var tipPct = REST_TIPS.indexOf(Number(d.tip)) >= 0 ? Number(d.tip) : 0;
+  var del = q ? q[prov].fee : 0, tip = Math.round(food * tipPct / 100);
+  return { lines: lines, sub: sub, disc: disc, rw: rw, food: food, tax: tax, del: del, tip: tip, total: food + tax + del + tip, mode: mode, prov: prov, q: q, tipPct: tipPct };
+}
+function restOrder_(S, c, d) {
+  if (!c.ready) return { ok: false, error: 'notready' };
+  if (!/^[A-Za-z0-9\-]{16,64}$/.test(String(d.idem || ''))) return { ok: false, error: 'bad' };
+  if (!/^[A-Za-z0-9:_\-]{8,400}$/.test(String(d.source || ''))) return { ok: false, error: 'card' };
+  var name = String(d.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
+  var phone = restContact_(d.phone), email = d.email ? restContact_(d.email) : null;
+  if (!name) return { ok: false, error: 'name' };
+  if (!phone || phone.kind !== 'phone') return { ok: false, error: 'phone' };
+  if (d.email && (!email || email.kind !== 'email')) return { ok: false, error: 'email' };
+  var notes = String(d.notes || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 140);
+  if (d.mode === 'delivery' && c.env !== 'sandbox' && PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') !== 'yes') return { ok: false, error: 'nodelivery' };
+  var cache = CacheService.getScriptCache(), done = cache.get('ro_' + d.idem);
+  if (done) return JSON.parse(done); // same order sent twice (double tap or retry): same answer, no second charge
+  if (!restLimit_('order:' + phone.v, 6, 600) || !restLimit_('orderall', 120, 600)) return { ok: false, error: 'busy' };
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    done = cache.get('ro_' + d.idem); if (done) return JSON.parse(done);
+    var member = d.mtoken ? restSessionMember_(S.id, c.env, d.mtoken) : null;
+    if (d.mtoken && !member && d.reward) return { ok: false, error: 'signin' };
+    var T = restTotals_(S, d, member);
+    if (T.error) return { ok: false, error: T.error };
+    var no = (Date.now().toString(36).slice(-4) + Math.floor(Math.random() * 36).toString(36)).toUpperCase();
+    var usd = function (a) { return { amount: a, currency: 'USD' }; };
+    var who = T.mode === 'delivery' ? 'DELIVERY via ' + REST_PROV[T.prov] + ' to ' + String(d.addr).slice(0, 120) + '. Courier picks up.' : 'PICKUP';
+    var order = { location_id: c.loc, reference_id: 'WEB-' + no, source: { name: S.cfg.name + ' website' },
+      line_items: T.lines.map(function (l) { return { uid: l.id, name: l.name, quantity: String(l.qty), base_price_money: usd(l.price) }; }),
+      taxes: [{ uid: 'tax', name: 'Sales tax', percentage: String(S.cfg.tax), scope: 'ORDER' }],
+      fulfillments: [{ type: 'PICKUP', state: 'PROPOSED', pickup_details: { recipient: { display_name: name + (T.mode === 'delivery' ? ' (' + REST_PROV[T.prov] + ')' : ''), phone_number: '+1' + phone.v },
+        schedule_type: 'ASAP', prep_time_duration: 'PT' + S.cfg.prep + 'M', note: (who + (notes ? ' | ' + notes : '')).slice(0, 500) } }] };
+    if (email) order.fulfillments[0].pickup_details.recipient.email_address = email.v;
+    if (T.disc) order.discounts = [{ uid: 'reward', name: 'Reward: ' + T.rw.label, amount_money: usd(T.disc), scope: 'ORDER' }];
+    if (T.del) order.service_charges = [{ uid: 'delivery', name: 'Delivery fee (' + REST_PROV[T.prov] + ')', amount_money: usd(T.del), calculation_phase: 'TOTAL_PHASE', taxable: false }];
+    var ro = restSq_(c, 'post', '/v2/orders', { idempotency_key: d.idem + '-o', order: order });
+    if (!ro.ok || !ro.order) return { ok: false, error: 'square', detail: sqErr_(ro) };
+    var sqTotal = Number(ro.order.total_money && ro.order.total_money.amount);
+    var ours = T.food + T.tax + T.del;
+    if (!(Math.abs(sqTotal - ours) <= 2)) return { ok: false, error: 'mismatch', detail: 'Square ' + sqTotal + ' vs ' + ours };
+    var pay = { idempotency_key: d.idem + '-p', source_id: String(d.source), amount_money: usd(sqTotal), order_id: ro.order.id, location_id: c.loc,
+      autocomplete: true, reference_id: 'WEB-' + no, note: S.cfg.name + ' online order #' + no };
+    if (T.tip) pay.tip_money = usd(T.tip);
+    if (email) pay.buyer_email_address = email.v;
+    if (d.verification && /^[A-Za-z0-9:_\-]{8,400}$/.test(String(d.verification))) pay.verification_token = String(d.verification);
+    var rp = restSq_(c, 'post', '/v2/payments', pay);
+    if (!rp.ok || !rp.payment || rp.payment.status !== 'COMPLETED') {
+      if (rp.network) return { ok: false, error: 'network' };
+      return { ok: false, error: 'declined', detail: ((rp.errors && rp.errors[0] && rp.errors[0].code) || 'DECLINED') };
+    }
+    var total = sqTotal + T.tip, pts = Math.floor(T.food / 100);
+    // Rewards: the signed-in member, otherwise the checkout phone number (enrolled automatically).
+    var m = member || restFindMember_(S.id, c.env, phone) || (email ? restFindMember_(S.id, c.env, email) : null) || restNewMember_(S.id, c.env, phone);
+    if (!m.phone) m.phone = phone.v;
+    if (email && !m.email) m.email = email.v;
+    if (T.disc && member) { m.pts = Math.max(0, m.pts - T.rw.pts); }
+    m.pts += pts; m.life += pts; m.last = restToday_();
+    m.hist = (m.hist || []).concat([{ d: m.last, t: 'Order #' + no + (T.disc ? ' (used ' + T.rw.label.toLowerCase() + ')' : ''), p: pts - (T.disc && member ? T.rw.pts : 0) }]).slice(-30);
+    restSaveMember_(m);
+    var key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48);
+    var rec = { no: no, site: S.id, env: c.env, at: new Date().toISOString(), mode: T.mode, prov: T.prov, addr: T.mode === 'delivery' ? String(d.addr).slice(0, 120) : '',
+      lines: T.lines.map(function (l) { return { name: l.name, qty: l.qty, price: l.price }; }), sub: T.sub, disc: T.disc, reward: T.rw && T.disc ? T.rw.label : '',
+      tax: Number(ro.order.total_tax_money && ro.order.total_tax_money.amount) || T.tax, del: T.del, tip: T.tip, total: total, pts: pts,
+      eta: T.q ? T.q[T.prov].eta : S.cfg.prep, miles: T.q ? T.q.miles : 0, order: ro.order.id, payment: rp.payment.id, receipt: rp.payment.receipt_url || '' };
+    var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS);
+    sh.appendRow([new Date(), S.cfg.name, rec.no, T.mode === 'delivery' ? 'Delivery' : 'Pickup', T.mode === 'delivery' ? REST_PROV[T.prov] : '', restSafe_(name), '(' + phone.v.slice(0, 3) + ') ' + phone.v.slice(3, 6) + '-' + phone.v.slice(6), restSafe_(email ? email.v : ''),
+      restSafe_(rec.lines.map(function (l) { return l.qty + ' ' + l.name; }).join(', ')), rec.sub / 100, rec.disc ? -rec.disc / 100 : '', rec.tax / 100, rec.del / 100, rec.tip / 100, rec.total / 100, pts,
+      rec.order, rec.payment, rec.receipt, c.env === 'production' ? 'Live' : 'Test', sha256Hex_('rk:' + key), JSON.stringify(rec)]);
+    var out = { ok: true, order: { no: no, key: key, mode: rec.mode, prov: rec.prov, addr: rec.addr, lines: rec.lines, sub: rec.sub / 100, disc: rec.disc / 100, reward: rec.reward,
+      tax: rec.tax / 100, del: rec.del / 100, tip: rec.tip / 100, total: rec.total / 100, pts: pts, eta: rec.eta, miles: rec.miles, receipt: rec.receipt, at: Date.now() },
+      member: member ? restMemberView_(m) : null, earnedTo: member ? '' : (m.phone ? 'phone' : 'email') };
+    cache.put('ro_' + d.idem, JSON.stringify(out), 21600);
+    return out;
+  } finally { lock.releaseLock(); }
+}
+function restFindOrder_(key) {
+  if (!/^[a-f0-9]{48}$/.test(String(key || ''))) return null;
+  var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS), n = sh.getLastRow(); if (n < 2) return null;
+  var h = sha256Hex_('rk:' + key), from = Math.max(2, n - 500), vals = sh.getRange(from, 21, n - from + 1, 2).getValues();
+  for (var i = vals.length - 1; i >= 0; i--) if (vals[i][0] && sameHex_(String(vals[i][0]), h)) { try { return JSON.parse(vals[i][1]); } catch (e) { return null; } }
+  return null;
+}
+var REST_STAGE = { PROPOSED: 0, RESERVED: 1, PREPARED: 2, COMPLETED: 3, CANCELED: -1 };
+function restStatus_(S, c, d) {
+  var rec = restFindOrder_(d.key); if (!rec || rec.site !== S.id) return { ok: false, error: 'notfound' };
+  var cache = CacheService.getScriptCache(), ck = 'rst_' + rec.order, hit = cache.get(ck);
+  if (hit) return { ok: true, state: hit, stage: REST_STAGE[hit] };
+  var conn = rec.env === c.env ? c : restConn_(rec.env);
+  var r = restSq_(conn, 'get', '/v2/orders/' + encodeURIComponent(rec.order));
+  if (!r.ok || !r.order) return { ok: false, error: 'square' };
+  var f = (r.order.fulfillments || [])[0] || {}, st = r.order.state === 'CANCELED' ? 'CANCELED' : (f.state || 'PROPOSED');
+  cache.put(ck, st, 12);
+  return { ok: true, state: st, stage: REST_STAGE[st] };
+}
+
+/* ---------- owner actions (riverbendwebco.com/restaurant) ---------- */
+function restaurant_(d, me) {
+  var site = restSite_(d.site || 'test-restaurant-demo'); if (!site) return { ok: false, error: 'site' };
+  try {
+    switch (d.action) {
+      case 'restaurant_summary': return restSummary_(site, d);
+      case 'restaurant_settings': return restSettings_(d, me);
+      case 'restaurant_mark': return restMark_(d);
+    }
+  } catch (e) { console.error(e); return { ok: false, error: 'server', detail: String(e).slice(0, 200) }; }
+  return { ok: false, error: 'action' };
+}
+function restSettingsView_() {
+  var out = { env: restEnv_(), courier: PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes' };
+  ['sandbox', 'production'].forEach(function (e) {
+    var c = restConn_(e); out[e] = { connected: c.ready, own: c.own, app: c.app ? c.app.slice(0, 14) + '...' : '', location: c.loc || '' };
+  });
+  return out;
+}
+function restSettings_(d, me) {
+  var p = PropertiesService.getScriptProperties();
+  if (d.save) {
+    var env = d.target === 'production' ? 'production' : 'sandbox', E = env.toUpperCase();
+    if (typeof d.sqToken === 'string' && d.sqToken.trim()) {
+      var t = d.sqToken.trim();
+      if (!/^[A-Za-z0-9_\-]{20,200}$/.test(t)) return { ok: false, error: 'badtoken' };
+      var r = sq_('get', '/v2/locations', null, env, t);
+      if (!r.ok) return { ok: false, error: 'square', detail: sqErr_(r) + (r.status === 401 ? ' (check that this is the ' + (env === 'production' ? 'Production' : 'Sandbox') + ' key)' : '') };
+      var locs = (r.locations || []).filter(function (x) { return x.status === 'ACTIVE'; });
+      var want = String(d.location || '').trim();
+      var l = want ? locs.filter(function (x) { return x.id === want; })[0] : locs[0];
+      if (!l) return { ok: false, error: 'location', detail: 'No active Square location' + (want ? ' with that ID' : '') + '.' };
+      p.setProperty('REST_TOKEN_' + E, t); p.setProperty('REST_LOC_' + E, l.id);
+    }
+    if (typeof d.appId === 'string' && d.appId.trim()) {
+      var app = d.appId.trim();
+      if (!/^(sandbox-)?sq0id[a-z]-[A-Za-z0-9_\-]{10,60}$/.test(app)) return { ok: false, error: 'badapp' };
+      if ((env === 'sandbox') !== /^sandbox-/.test(app)) return { ok: false, error: 'appenv' };
+      p.setProperty('REST_APP_' + E, app);
+    }
+  }
+  if (d.mode === 'production') {
+    if (String(d.confirmText || '') !== 'GO LIVE') return { ok: false, error: 'confirm' };
+    if (!restConn_('production').ready) return { ok: false, error: 'notready' };
+    p.setProperty('REST_ENV', 'production');
+  } else if (d.mode === 'sandbox') p.setProperty('REST_ENV', 'sandbox');
+  if (d.courier === 'yes' || d.courier === 'no') p.setProperty('REST_COURIER_READY', d.courier);
+  return { ok: true, settings: restSettingsView_() };
+}
+function restOrders_(site, env) {
+  var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS), n = sh.getLastRow(); if (n < 2) return [];
+  return sh.getRange(2, 22, n - 1, 1).getValues().map(function (r) { try { return JSON.parse(r[0]); } catch (e) { return null; } })
+    .filter(function (o) { return o && o.site === site && o.env === env; });
+}
+function restSummary_(S, d) {
+  var env = d.env === 'production' || d.env === 'sandbox' ? d.env : restEnv_();
+  var orders = restOrders_(S.id, env), members = restMembers_(S.id, env);
+  var tz = 'America/Chicago', day = function (iso) { return Utilities.formatDate(new Date(iso), tz, 'yyyy-MM-dd'); };
+  var today = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd'), now = Date.now();
+  var bucket = function (f) { var os = orders.filter(f); var food = 0, tot = 0, tip = 0, del = 0, tax = 0;
+    os.forEach(function (o) { food += o.sub - o.disc; tot += o.total; tip += o.tip; del += o.del; tax += o.tax; });
+    return { orders: os.length, food: food / 100, total: tot / 100, tips: tip / 100, delivery: del / 100, tax: tax / 100, avg: os.length ? Math.round(tot / os.length) / 100 : 0 }; };
+  var items = {}; orders.filter(function (o) { return now - new Date(o.at).getTime() < 30 * 864e5; }).forEach(function (o) { o.lines.forEach(function (l) { items[l.name] = (items[l.name] || 0) + l.qty; }); });
+  var daily = []; for (var i = 13; i >= 0; i--) { var dd = Utilities.formatDate(new Date(now - i * 864e5), tz, 'yyyy-MM-dd'); var b = bucket(function (o) { return day(o.at) === dd; }); daily.push({ day: dd, orders: b.orders, food: b.food }); }
+  return { ok: true, env: env, name: S.cfg.name, settings: restSettingsView_(),
+    today: bucket(function (o) { return day(o.at) === today; }), week: bucket(function (o) { return now - new Date(o.at).getTime() < 7 * 864e5; }),
+    month: bucket(function (o) { return now - new Date(o.at).getTime() < 30 * 864e5; }), daily: daily,
+    split: { pickup: orders.filter(function (o) { return o.mode === 'pickup'; }).length, doordash: orders.filter(function (o) { return o.mode === 'delivery' && o.prov === 'doordash'; }).length, uber: orders.filter(function (o) { return o.mode === 'delivery' && o.prov === 'uber'; }).length },
+    top: Object.keys(items).map(function (k) { return { name: k, qty: items[k] }; }).sort(function (a, b) { return b.qty - a.qty; }).slice(0, 8),
+    recent: orders.slice(-40).reverse().map(function (o) { return { no: o.no, at: o.at, mode: o.mode, prov: o.prov, items: o.lines.map(function (l) { return l.qty + ' ' + l.name; }).join(', '), total: o.total / 100, reward: o.reward, order: o.order }; }),
+    members: { count: members.length, points: members.reduce(function (t, m) { return t + m.pts; }, 0),
+      top: members.slice().sort(function (a, b) { return b.life - a.life; }).slice(0, 15).map(function (m) { return { phone: m.phone ? '(' + m.phone.slice(0, 3) + ') ' + m.phone.slice(3, 6) + '-' + m.phone.slice(6) : '', email: m.email, pts: m.pts, life: m.life, last: m.last || '' }; }) } };
+}
+/* Move an order along (Preparing / Ready / Picked up), the same as tapping it in Square POS. Mainly for testing. */
+function restMark_(d) {
+  var to = { preparing: 'RESERVED', ready: 'PREPARED', done: 'COMPLETED' }[d.to]; if (!to) return { ok: false, error: 'bad' };
+  if (!/^[A-Za-z0-9]{4,60}$/.test(String(d.order || ''))) return { ok: false, error: 'bad' };
+  var env = d.env === 'production' ? 'production' : 'sandbox', c = restConn_(env);
+  var r = restSq_(c, 'get', '/v2/orders/' + d.order); if (!r.ok || !r.order) return { ok: false, error: 'square', detail: sqErr_(r) };
+  var f = (r.order.fulfillments || [])[0]; if (!f) return { ok: false, error: 'bad' };
+  var order = { location_id: r.order.location_id, version: r.order.version, fulfillments: [{ uid: f.uid, state: to }] };
+  if (to === 'COMPLETED') order.state = 'COMPLETED';
+  var u = restSq_(c, 'put', '/v2/orders/' + d.order, { idempotency_key: Utilities.getUuid(), order: order });
+  if (!u.ok) return { ok: false, error: 'square', detail: sqErr_(u) };
+  CacheService.getScriptCache().remove('rst_' + d.order);
+  return { ok: true, state: to };
 }

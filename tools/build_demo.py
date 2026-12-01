@@ -5686,7 +5686,8 @@ html.tr-lock{overflow:hidden}
 .tr-dh b{display:block;font-family:var(--serif);font-weight:500;font-size:1.45rem}
 .tr-dh small{color:var(--mut);font-size:.84rem}
 .tr-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
-.tr-db{flex:1;overflow-y:auto;padding:16px 22px;display:grid;gap:12px;align-content:start}
+.tr-db{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.tr-db>*{flex:none}
 .tr-df{padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--card)}
 .tr-empty{display:grid;place-items:center;gap:12px;padding:60px 22px;color:var(--mut);text-align:center}
 .tr-where{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid var(--edge)}
@@ -5726,6 +5727,13 @@ html.tr-lock{overflow:hidden}
 .tr-pay-box p{margin:0;font-size:.84rem;color:var(--mut)}
 .tr-mbar{position:fixed;left:14px;right:14px;bottom:86px;z-index:55;height:56px;border-radius:12px;border:0;background:var(--rust);color:#FBF5EC;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:1rem;box-shadow:0 18px 36px -14px rgba(33,20,14,.7);cursor:pointer}
 @media (min-width:861px){.tr-mbar{display:none!important}}
+/* live mode */
+.tr-testbar{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px;padding:12px 16px;border-radius:10px;background:#FFF4D6;border:1px solid #E9CF8A;color:#5A4410;font-size:.92rem}
+.tr-testbar[hidden]{display:none}
+.tr-testbar b{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+.tr-sqcard{min-height:90px}
+.tr-testcard{margin:0;padding:10px 12px;border-radius:8px;background:#FFF4D6;color:#5A4410!important;font-size:.84rem}
+.tr-livetag{margin:0;padding:10px 30px;background:#FFF4D6;color:#5A4410;font-size:.84rem;font-weight:700;border-bottom:1px solid #E9CF8A}
 /* toasts */
 .tr-toasts{position:fixed;bottom:96px;left:18px;z-index:65;display:grid;gap:10px;width:min(360px,calc(100% - 36px));pointer-events:none}
 .tr-toast{pointer-events:auto;background:#21140E;color:#F3E6D2;border-radius:12px;padding:14px 16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);display:grid;gap:3px;transform:translateY(8px);opacity:0;transition:opacity .25s,transform .25s}
@@ -5774,7 +5782,7 @@ html = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.weather.gov; form-action 'none'; base-uri 'none'; object-src 'none'; media-src https://assets.mixkit.co; frame-src https://www.google.com https://maps.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://web.squarecdn.com https://sandbox.web.squarecdn.com https://*.squarecdn.com https://js.squareup.com https://js.squareupsandbox.com https://*.cardinalcommerce.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.squarecdn.com; font-src https://fonts.gstatic.com https://*.squarecdn.com https://d1g145x70srn7h.cloudfront.net data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.weather.gov https://pci-connect.squareup.com https://pci-connect.squareupsandbox.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com; form-action 'none'; base-uri 'none'; object-src 'none'; media-src https://assets.mixkit.co; frame-src https://www.google.com https://maps.google.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com">
 <title>Website Preview | Riverbend Web Co.</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">

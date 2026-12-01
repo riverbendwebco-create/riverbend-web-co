@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.weather.gov; form-action 'none'; base-uri 'none'; object-src 'none'; media-src https://assets.mixkit.co; frame-src https://www.google.com https://maps.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://web.squarecdn.com https://sandbox.web.squarecdn.com https://*.squarecdn.com https://js.squareup.com https://js.squareupsandbox.com https://*.cardinalcommerce.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.squarecdn.com; font-src https://fonts.gstatic.com https://*.squarecdn.com https://d1g145x70srn7h.cloudfront.net data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.weather.gov https://pci-connect.squareup.com https://pci-connect.squareupsandbox.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com; form-action 'none'; base-uri 'none'; object-src 'none'; media-src https://assets.mixkit.co; frame-src https://www.google.com https://maps.google.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com">
 <title>Website Preview | Riverbend Web Co.</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5933,7 +5933,8 @@ html.tr-lock{overflow:hidden}
 .tr-dh b{display:block;font-family:var(--serif);font-weight:500;font-size:1.45rem}
 .tr-dh small{color:var(--mut);font-size:.84rem}
 .tr-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
-.tr-db{flex:1;overflow-y:auto;padding:16px 22px;display:grid;gap:12px;align-content:start}
+.tr-db{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.tr-db>*{flex:none}
 .tr-df{padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--card)}
 .tr-empty{display:grid;place-items:center;gap:12px;padding:60px 22px;color:var(--mut);text-align:center}
 .tr-where{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid var(--edge)}
@@ -5973,6 +5974,13 @@ html.tr-lock{overflow:hidden}
 .tr-pay-box p{margin:0;font-size:.84rem;color:var(--mut)}
 .tr-mbar{position:fixed;left:14px;right:14px;bottom:86px;z-index:55;height:56px;border-radius:12px;border:0;background:var(--rust);color:#FBF5EC;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:1rem;box-shadow:0 18px 36px -14px rgba(33,20,14,.7);cursor:pointer}
 @media (min-width:861px){.tr-mbar{display:none!important}}
+/* live mode */
+.tr-testbar{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px;padding:12px 16px;border-radius:10px;background:#FFF4D6;border:1px solid #E9CF8A;color:#5A4410;font-size:.92rem}
+.tr-testbar[hidden]{display:none}
+.tr-testbar b{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+.tr-sqcard{min-height:90px}
+.tr-testcard{margin:0;padding:10px 12px;border-radius:8px;background:#FFF4D6;color:#5A4410!important;font-size:.84rem}
+.tr-livetag{margin:0;padding:10px 30px;background:#FFF4D6;color:#5A4410;font-size:.84rem;font-weight:700;border-bottom:1px solid #E9CF8A}
 /* toasts */
 .tr-toasts{position:fixed;bottom:96px;left:18px;z-index:65;display:grid;gap:10px;width:min(360px,calc(100% - 36px));pointer-events:none}
 .tr-toast{pointer-events:auto;background:#21140E;color:#F3E6D2;border-radius:12px;padding:14px 16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);display:grid;gap:3px;transform:translateY(8px);opacity:0;transition:opacity .25s,transform .25s}
@@ -11712,7 +11720,12 @@ function tableOrder(C){
   try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object') S=Object.assign(S,s); }catch(e){}
   if(!TR_PROV[S.provider]) S.provider='doordash';
   const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
-  const acct=()=>S.session&&S.accounts[S.session]?S.accounts[S.session]:null;
+  /* Live mode: when the backend has Square connected for this restaurant, checkout, rewards and status are real
+     (Square test account in test mode). Otherwise everything stays simulated in this browser. */
+  const LIVE={on:false,test:true,appId:'',loc:'',delivery:true,sms:true};
+  const post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({site:slug},b))}).then(r=>r.json()).catch(()=>({ok:false,error:'network'}));
+  const acct=()=>LIVE.on?(S.lm||null):(S.session&&S.accounts[S.session]?S.accounts[S.session]:null);
+  const setMember=m=>{ S.lm=m?{pts:m.pts,label:m.phone||m.email,history:(m.hist||[]).map(x=>({when:x.d,what:x.t,pts:x.p}))}:null; };
   const P=()=>TR_PROV[S.provider];
   const put=(el,...k)=>el.replaceChildren(...k.flat(9).filter(x=>x!=null&&x!==false));
 
@@ -11780,6 +11793,7 @@ function tableOrder(C){
         b.addEventListener('click',()=>{ S.provider=k; save(); refresh(); }); return b; }));
     put(pickupBox,icon(I.clock,18),h('span',null,h('b',null,'Ready in about 20 minutes'),' at '+brand+', '+town+'. We’ll text you when it’s ready.'));
   }
+  const testBar=h('div',{class:'tr-testbar',hidden:true},h('b',null,'Test mode'),h('span',null,'Orders go to a Square test account and appear in the test POS. Pay with card 4111 1111 1111 1111. Nothing is really charged.'));
   const setup=h('div',{class:'tr-setup rv'},h('div',{class:'tr-setup-top'},modeRow,addrRow),provBox,pickupBox);
 
   /* ---------- menu (rows with thumbnails, like a real ordering site) ---------- */
@@ -11801,7 +11815,7 @@ function tableOrder(C){
   const order=h('section',{class:'tr-order',id:'tr-order'},
     h('div',{class:'o2-w tr-order-h rv'},h('div',null,h('small',{class:'o2-label'},'Order online'),h('h2',null,'Our menu')),
       h('p',null,'Same prices as in the restaurant. Earn 1 point for every dollar.')),
-    h('div',{class:'o2-w'},setup),
+    h('div',{class:'o2-w'},testBar,setup),
     h('div',{class:'tr-chips-w'},h('div',{class:'o2-w'},chips)),
     h('div',{class:'o2-w'},menuBox));
   function addItem(id){ const l=S.cart.find(x=>x.id===id); if(l) l.qty++; else S.cart.push({id,qty:1}); save(); refresh(); const it=menu.find(m=>m.id===id); if(it&&innerWidth>860) toast('Added to your order',it.name,1800); }
@@ -11816,34 +11830,44 @@ function tableOrder(C){
     if(a){
       const next=TR_REWARDS.find(r=>r.pts>a.pts), pct=next?Math.round(a.pts/next.pts*100):100;
       put(rewardsBody,
-        h('div',{class:'tr-pts'},h('small',null,'Signed in · '+fmtPhone(S.session)),h('div',{class:'tr-pts-n'},h('b',null,String(a.pts)),h('span',null,'points')),
+        h('div',{class:'tr-pts'},h('small',null,'Signed in · '+(LIVE.on?a.label:fmtPhone(S.session))),h('div',{class:'tr-pts-n'},h('b',null,String(a.pts)),h('span',null,'points')),
           h('div',{class:'tr-prog'},h('i',{style:'width:'+pct+'%'})),h('p',null,next?(next.pts-a.pts)+' points to your next reward: '+next.label.toLowerCase()+'.':'You can claim any reward.')),
         h('div',{class:'tr-rw-list'},TR_REWARDS.map(r=>{ const can=a.pts>=r.pts, on=S.reward===r.id;
           return h('div',{class:'tr-rw'+(can?'':' locked')+(on?' on':'')},h('i',null,icon(I.star,17)),h('div',null,h('b',null,r.label),h('span',null,r.pts+' points')),
             h('button',{type:'button',class:'tr-btn sm '+(on?'line':'gold'),disabled:!can&&!on,onclick:()=>{ if(on){ S.reward=''; save(); refresh(); return; } useReward(r); }},on?'Remove':can?'Use':'Locked')); })),
-        a.history&&a.history.length?h('div',{class:'tr-hist'},h('small',null,'Recent orders'),a.history.slice(0,3).map(o=>h('div',null,h('span',null,o.when+' · '+o.what),h('b',null,'+'+o.pts)))):null,
-        h('div',{class:'tr-row'},h('button',{type:'button',class:'tr-link',onclick:()=>{ S.session=''; S.reward=''; save(); refresh(); }},'Sign out')),
-        h('p',{class:'tr-fine'},'Demo: new numbers start with '+TR_START_PTS+' points so you can try a reward.'));
+        a.history&&a.history.length?h('div',{class:'tr-hist'},h('small',null,'Recent orders'),a.history.slice(0,3).map(o=>h('div',null,h('span',null,o.when+' · '+o.what),h('b',null,(o.pts>=0?'+':'')+o.pts)))):null,
+        h('div',{class:'tr-row'},h('button',{type:'button',class:'tr-link',onclick:()=>{ S.session=''; S.lm=null; S.mtoken=''; S.reward=''; save(); refresh(); }},'Sign out')),
+        (!LIVE.on||LIVE.test)?h('p',{class:'tr-fine'},(LIVE.on?'Test mode: ':'Demo: ')+'new members start with '+TR_START_PTS+' points so you can try a reward.'):null);
       return;
     }
     if(pending){
       const codeIn=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'6',class:'tr-in tr-code',placeholder:'••••••','aria-label':'6-digit code'});
       const err=h('p',{class:'tr-err','aria-live':'polite'});
-      const verify=()=>{ if(Date.now()>pending.exp){ err.textContent='That code expired. Send a new one.'; return; }
+      const verify=async()=>{ if(LIVE.on){ const r=await post({action:'rest_verify',contact:pending.phone,code:codeIn.value});
+          if(!r.ok){ err.textContent={code:'That code doesn’t match. Check it and try again.',tries:'Too many tries. Send a new code.',expired:'That code expired. Send a new one.'}[r.error]||'Something went wrong. Try again.'; if(r.error==='tries'||r.error==='expired'){ pending=null; setTimeout(drawPortal,1400); } return; }
+          pending=null; S.mtoken=r.mtoken; setMember(r.member); save(); refresh(); toast('You’re signed in','You have '+r.member.pts+' points.'); return; }
+        if(Date.now()>pending.exp){ err.textContent='That code expired. Send a new one.'; return; }
         if(codeIn.value.replace(/\D/g,'')!==pending.code){ pending.tries++; err.textContent=pending.tries>=3?'Too many tries. Send a new code.':'That code doesn’t match. Check your texts and try again.'; if(pending.tries>=3){ pending=null; setTimeout(drawPortal,1400); } return; }
         const ph=pending.phone; pending=null; if(!S.accounts[ph]) S.accounts[ph]={pts:TR_START_PTS,history:[]}; S.session=ph; save(); refresh(); toast('You’re signed in','You have '+S.accounts[ph].pts+' points.'); };
       codeIn.addEventListener('keydown',e=>{ if(e.key==='Enter') verify(); });
-      put(rewardsBody,h('p',{class:'tr-lbl'},'Enter the 6-digit code we texted to '+fmtPhone(pending.phone)),codeIn,err,
+      put(rewardsBody,h('p',{class:'tr-lbl'},pending.kind==='email'?'Enter the 6-digit code we emailed to '+pending.phone:'Enter the 6-digit code we texted to '+(LIVE.on?fmtPhone(pending.phone.replace(/\D/g,'').slice(-10)):fmtPhone(pending.phone))),codeIn,err,
         h('button',{type:'button',class:'tr-btn gold wide',onclick:verify},'Sign in'),h('button',{type:'button',class:'tr-link',onclick:()=>{ pending=null; drawPortal(); }},'Use a different number'));
       setTimeout(()=>codeIn.focus(),50); return;
     }
-    const phIn=h('input',{type:'tel',inputmode:'tel',autocomplete:'tel',class:'tr-in',placeholder:'(563) 555-0100','aria-label':'Mobile phone number'});
+    const phIn=LIVE.on?h('input',{type:'text',inputmode:'email',autocomplete:'email',class:'tr-in',placeholder:'Mobile number or email','aria-label':'Mobile number or email'})
+      :h('input',{type:'tel',inputmode:'tel',autocomplete:'tel',class:'tr-in',placeholder:'(563) 555-0100','aria-label':'Mobile phone number'});
     const err=h('p',{class:'tr-err','aria-live':'polite'});
-    const send=()=>{ const d=phIn.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''); if(d.length!==10){ err.textContent='Enter a 10-digit mobile number.'; return; }
+    const send=async()=>{ if(LIVE.on){ const v=phIn.value.trim(); if(!v){ err.textContent='Enter your mobile number or email.'; return; }
+        const r=await post({action:'rest_code',contact:v});
+        if(!r.ok){ err.textContent={contact:'Enter a 10-digit mobile number or an email address.',busy:'Too many codes. Wait a few minutes and try again.',nosms:'Text codes are not set up yet. Use your email instead.'}[r.error]||'Something went wrong. Try again.'; return; }
+        pending={phone:v,kind:r.kind}; drawPortal();
+        if(r.demoCode) toast('Text message (test mode)','Your '+brand+' code is '+r.demoCode+'. Once texting is connected this arrives by text.',14000); else toast('Check your email','We sent a 6-digit code to '+v+'.',6000);
+        return; }
+      const d=phIn.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''); if(d.length!==10){ err.textContent='Enter a 10-digit mobile number.'; return; }
       pending={phone:d,code:String(100000+Math.floor(Math.random()*900000)),tries:0,exp:Date.now()+5*60*1000}; drawPortal();
       toast('Text message (demo)','Your '+brand+' code is '+pending.code+'. On the live site this arrives by text.',14000); };
     phIn.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
-    put(rewardsBody,h('p',{class:'tr-lbl'},'Mobile number'),phIn,err,h('button',{type:'button',class:'tr-btn gold wide',onclick:send},'Text me a code'),
+    put(rewardsBody,h('p',{class:'tr-lbl'},LIVE.on?'Mobile number or email':'Mobile number'),phIn,err,h('button',{type:'button',class:'tr-btn gold wide',onclick:send},LIVE.on?'Send me a code':'Text me a code'),
       h('p',{class:'tr-fine'},'New here? You’re enrolled automatically. A text code keeps your points safe.'));
   }
   function useReward(r){
@@ -11872,7 +11896,7 @@ function tableOrder(C){
   /* ---------- cart drawer ---------- */
   const drawer=h('aside',{class:'tr-drawer',role:'dialog','aria-modal':'true','aria-label':'Your order',hidden:true});
   const scrim=h('div',{class:'tr-scrim',hidden:true,onclick:()=>closeCart()});
-  let step='cart', info={name:'',phone:'',notes:''};
+  let step='cart', info={name:'',phone:'',email:'',notes:''};
   function closeCart(){ drawer.classList.remove('on'); scrim.classList.remove('on'); setTimeout(()=>{ drawer.hidden=true; scrim.hidden=true; },250); document.documentElement.classList.remove('tr-lock'); }
   function openCart(){ step='cart'; drawCart(); drawer.hidden=false; scrim.hidden=false; requestAnimationFrame(()=>{ drawer.classList.add('on'); scrim.classList.add('on'); }); document.documentElement.classList.add('tr-lock'); }
   function sumRows(T){
@@ -11907,22 +11931,62 @@ function tableOrder(C){
     }
     const a=acct();
     const nm=h('input',{type:'text',class:'tr-in',autocomplete:'name',placeholder:'Full name',value:info.name,'aria-label':'Full name'});
-    const ph=h('input',{type:'tel',class:'tr-in',autocomplete:'tel',placeholder:'Mobile number',value:info.phone||(S.session?fmtPhone(S.session):''),'aria-label':'Mobile number'});
+    const ph=h('input',{type:'tel',class:'tr-in',autocomplete:'tel',placeholder:'Mobile number',value:info.phone||(LIVE.on?(S.lm&&/^\(/.test(S.lm.label)?S.lm.label:''):(S.session?fmtPhone(S.session):'')),'aria-label':'Mobile number'});
+    const em=LIVE.on?h('input',{type:'email',class:'tr-in',autocomplete:'email',placeholder:'Email for your receipt (optional)',value:info.email||'','aria-label':'Email'}):null;
     const nt=h('input',{type:'text',class:'tr-in',placeholder:S.mode==='delivery'?'Gate code, door, building (optional)':'Notes for the kitchen (optional)',value:info.notes,'aria-label':'Notes'});
     const err=h('p',{class:'tr-err','aria-live':'polite'});
+    const cardHost=h('div',{class:'tr-sqcard'});
     const pay=h('div',{class:'tr-pay'},h('div',{class:'tr-pay-h'},h('b',null,'Payment'),h('span',null,'Secured by Square')),
-      h('div',{class:'tr-pay-box'},h('div',{class:'tr-card'},h('span',null,'Card number'),h('span',null,'MM / YY'),h('span',null,'CVV'),h('span',null,'ZIP')),
+      LIVE.on?h('div',{class:'tr-pay-box'},cardHost,LIVE.test?h('p',{class:'tr-testcard'},'Test mode: use card 4111 1111 1111 1111, any future date, CVV 111, ZIP 12345. Nothing is really charged.'):null)
+      :h('div',{class:'tr-pay-box'},h('div',{class:'tr-card'},h('span',null,'Card number'),h('span',null,'MM / YY'),h('span',null,'CVV'),h('span',null,'ZIP')),
         h('p',null,'Demo: no card needed and nothing is charged. On the live site this is Square’s secure card form with Apple Pay and Google Pay.')));
-    const place=()=>{ info={name:nm.value.trim().slice(0,60),phone:ph.value.trim().slice(0,20),notes:nt.value.trim().slice(0,140)};
+    if(LIVE.on) mountCard(cardHost);
+    const place=async e=>{ info={name:nm.value.trim().slice(0,60),phone:ph.value.trim().slice(0,20),email:em?em.value.trim().slice(0,120):'',notes:nt.value.trim().slice(0,140)};
       if(!info.name){ err.textContent='Add your name so we know whose order it is.'; nm.focus(); return; }
       if(info.phone.replace(/\D/g,'').length<10){ err.textContent='Add a mobile number for order updates.'; ph.focus(); return; }
-      placeOrder(); };
+      if(!LIVE.on){ placeOrder(); return; }
+      const b=e.currentTarget; if(b.disabled) return; const label=b.textContent; b.disabled=true; b.textContent='Placing order...'; err.textContent='';
+      const msg=await placeLive(); if(msg){ err.textContent=msg; b.disabled=false; b.textContent=label; } };
     put(drawer,head,h('div',{class:'tr-db'},
-      h('p',{class:'tr-lbl'},'Your details'),nm,ph,nt,pay,
+      h('p',{class:'tr-lbl'},'Your details'),nm,ph,em,nt,pay,
       h('p',{class:'tr-fine'},(a?'You’ll earn ':'Earn ')+Math.floor(T.food)+' points with this order'+(a?'.':': we enroll your number automatically.')),
       sumRows(T),err),
       h('div',{class:'tr-df'},h('button',{type:'button',class:'tr-link',onclick:()=>{ step='cart'; drawCart(); }},'Back'),h('button',{type:'button',class:'tr-btn gold',onclick:place},'Place order · '+trMoney(T.total))));
     setTimeout(()=>nm.focus(),60);
+  }
+
+  /* ---------- live checkout (Square Web Payments SDK; card details never touch our server) ---------- */
+  let sqp=null, card=null, liveIdem='';
+  const loadSq=()=>window.Square?Promise.resolve():new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src=LIVE.test?'https://sandbox.web.squarecdn.com/v1/square.js':'https://web.squarecdn.com/v1/square.js'; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); });
+  async function mountCard(host){
+    try{ if(card){ const c0=card; card=null; try{ await c0.destroy(); }catch(e){} }
+      await loadSq(); if(!sqp) sqp=window.Square.payments(LIVE.appId,LIVE.loc);
+      const c=await sqp.card(); if(!host.isConnected){ try{ c.destroy(); }catch(e){} return; }
+      await c.attach(host); card=c;
+    }catch(e){ host.replaceChildren(h('p',{class:'tr-err'},'The secure card form did not load. Refresh the page and try again.')); }
+  }
+  async function placeLive(){
+    if(!card) return 'The card form is still loading. Try again in a moment.';
+    let t=null; try{ t=await card.tokenize(); }catch(e){}
+    if(!t||t.status!=='OK') return (t&&t.errors&&t.errors[0]&&t.errors[0].message)||'Check your card details and try again.';
+    if(!liveIdem) liveIdem=('w'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g,'').slice(0,40);
+    const T=totals();
+    const r=await post({action:'rest_order',idem:liveIdem,source:t.token,name:info.name,phone:info.phone,email:info.email,notes:info.notes,mode:S.mode,provider:S.provider,addr:S.addr,
+      tip:Math.round(S.tip*100),reward:T.rw&&T.rw.amt?S.reward:'',mtoken:S.mtoken||'',items:S.cart.map(l=>({id:l.id,qty:l.qty}))});
+    if(!r.ok){
+      if(r.error!=='network') liveIdem='';
+      if(r.error==='signin'){ S.mtoken=''; S.lm=null; S.reward=''; save(); }
+      return {declined:'Your card was declined. Try another card.',network:'Connection problem. Tap Place order again. You won’t be charged twice.',busy:'Too many orders from this number. Wait a few minutes and try again.',
+        signin:'Sign in to rewards again to use your reward.',points:'Not enough points for that reward.',rewarditem:'Add the reward item to your order first.',address:'Add your delivery address.',
+        nodelivery:'Online delivery isn’t available yet. Choose pickup.',phone:'Add a 10-digit mobile number.',email:'Check your email address.',empty:'Your order is empty.'}[r.error]||'Something went wrong and you were not charged. Try again.';
+    }
+    liveIdem=''; const o=r.order;
+    S.orders.unshift({id:o.no,key:o.key,live:true,stage:0,at:Date.now(),mode:o.mode,provider:o.prov,addr:o.addr,name:info.name,notes:info.notes,
+      lines:o.lines.map(l=>({name:l.name,qty:l.qty,price:l.price/100})),sub:o.sub,disc:o.disc,reward:o.reward,tax:o.tax,del:o.del,tip:o.tip,total:o.total,eta:o.eta,miles:o.miles,pts:o.pts,receipt:o.receipt,speed:1});
+    S.orders=S.orders.slice(0,10); S.cart=[]; S.reward=''; if(r.member) setMember(r.member); save();
+    closeCart(); refresh(); openTrack(o.no);
+    toast('Order placed','Order #'+o.no+' is in the kitchen. You earned '+o.pts+' points'+(r.member?'.':' on '+info.phone+'.'),6000);
+    return '';
   }
 
   /* ---------- placing an order ---------- */
@@ -11978,6 +12042,7 @@ function tableOrder(C){
   }
   function drawTrack(){
     const o=S.orders.find(x=>x.id===trackId); if(!o){ track.hidden=true; clearInterval(tickT); return; }
+    if(o.live) return drawTrackLive(o);
     const pv=TR_PROV[o.provider]||TR_PROV.doordash;
     const el=(Date.now()-o.at)/1000*(o.speed||1);
     const L=o.mode==='delivery'?DEL:PU, end=L[L.length-1].t;
@@ -12007,6 +12072,37 @@ function tableOrder(C){
           h('p',null,'+'+o.pts+' reward points'),
           o.mode==='delivery'?h('p',null,'Delivering to '+o.addr):null,
           h('div',{class:'tr-tbtns'},!done?h('button',{type:'button',class:'tr-link',onclick:()=>{ o.speed=(o.speed||1)>=6?1:6; save(); }},(o.speed||1)>=6?'Normal speed':'Speed up demo'):null,
+            h('button',{type:'button',class:'tr-link',onclick:()=>{ track.hidden=true; clearInterval(tickT); }},'Hide')))))));
+    trackLink.hidden=!S.orders.length;
+  }
+
+  /* Live status comes from the order in Square: the kitchen moves it along in Square POS. */
+  function drawTrackLive(o){
+    const pv=TR_PROV[o.provider]||TR_PROV.doordash, del=o.mode==='delivery';
+    if(!o._p||Date.now()-o._p>8000){ o._p=Date.now(); post({action:'rest_status',key:o.key}).then(r=>{ if(r&&r.ok){ if(r.stage<0) o.canceled=true; else if(r.stage!==o.stage){ o.stage=r.stage; save(); } } }); }
+    const stg=Math.max(0,o.stage||0), done=stg>=3||o.canceled;
+    if(done) clearInterval(tickT);
+    const names=del?['Confirmed','Preparing','Ready','With courier']:['Confirmed','Preparing','Ready','Picked up'];
+    const heads=del?['Order confirmed','Preparing your food','Waiting for your '+pv.courier,'Out for delivery']:['Order confirmed','Preparing your food','Ready for pickup','Picked up'];
+    const descs=del?['The kitchen has your order.','The kitchen is making your order now.','Your food is packed and ready for the courier.','Your '+pv.courier+' has your order and is on the way.']
+      :['The kitchen has your order.','The kitchen is making your order now.','Head to the pickup shelf inside the front door.','Enjoy your meal. Thanks for ordering direct.'];
+    const ready=new Date(o.at+(del?o.eta:20)*60000), fT=d=>d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    const side=del?h('div',{class:'tr-tmap'},mapSvg(o,null,0),h('div',{class:'tr-courier'},h('span',{class:'tr-courier-i',style:'background:'+pv.color},icon(I.car,18)),
+        h('div',null,h('b',null,'Delivery by '+pv.name),h('span',null,'Live courier map turns on when '+pv.api+' is connected.'))))
+      :h('div',{class:'tr-tmap tr-tpick'},icon(I.store,34),h('b',null,'Pickup at '+brand),h('span',null,town+' · look for the pickup shelf inside the front door'));
+    put(track,h('div',{class:'o2-w'},h('div',{class:'tr-tcard'},
+      LIVE.test?h('p',{class:'tr-livetag'},'Test mode · this order is in the restaurant’s Square test account'):null,
+      h('div',{class:'tr-thead'},h('div',null,h('small',null,'Order #'+o.id+' · '+(del?'Delivery':'Pickup')),h('h2',null,o.canceled?'Order canceled':heads[stg]),h('p',null,o.canceled?'Call the restaurant if you have questions.':descs[stg])),
+        h('div',{class:'tr-teta'+(done?' done':'')},done?icon(o.canceled?I.x:I.check,28):[h('small',null,del?'Arriving about':'Ready about'),h('b',null,fT(ready))])),
+      h('div',{class:'tr-stages',style:'--n:4'},h('div',{class:'tr-bar-bg'},h('i',{style:'width:'+(stg/3*100)+'%'})),
+        names.map((n,i)=>h('div',{class:'tr-stg'+(i<stg?' done':i===stg?' now':'')},h('i',null,i<=stg?icon(I.check,13):null),h('span',null,n)))),
+      h('div',{class:'tr-tbody'},side,
+        h('div',{class:'tr-tsum'},h('small',null,'Your order'),o.lines.map(l=>h('div',null,h('span',null,l.qty+'×  '+l.name),h('span',null,trMoney(l.price*l.qty)))),
+          o.reward?h('div',{class:'disc'},h('span',null,o.reward),h('span',null,'-'+trMoney(o.disc))):null,
+          h('div',{class:'tot'},h('span',null,'Total paid'),h('span',null,trMoney(o.total))),
+          h('p',null,'+'+o.pts+' reward points'),
+          del?h('p',null,'Delivering to '+o.addr):null,
+          h('div',{class:'tr-tbtns'},o.receipt?h('a',{class:'tr-link',href:o.receipt,target:'_blank',rel:'noopener'},'Square receipt'):null,
             h('button',{type:'button',class:'tr-link',onclick:()=>{ track.hidden=true; clearInterval(tickT); }},'Hide')))))));
     trackLink.hidden=!S.orders.length;
   }
@@ -12074,6 +12170,7 @@ function tableOrder(C){
     Object.values(qtyEls).forEach(f=>f());
     Object.entries(modeBtns).forEach(([m,b])=>b.classList.toggle('on',S.mode===m));
     const del=S.mode==='delivery';
+    modeBtns.delivery.hidden=LIVE.on&&!LIVE.delivery;
     addrRow.hidden=!del; provBox.hidden=!del; pickupBox.hidden=del;
     drawProviders();
     mBar.hidden=!T.count; put(mBar,h('span',null,T.count+' item'+(T.count===1?'':'s')),h('b',null,'View order · '+trMoney(T.total)));
@@ -12084,7 +12181,17 @@ function tableOrder(C){
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&!drawer.hidden) closeCart(); });
   const page=h('div',{class:'demo o2 tr'},hero,bar,order,track,rewards,story,visit,owner,foot,drawer,scrim,mBar,toastBox);
   refresh();
-  if(S.orders[0]&&Date.now()-S.orders[0].at<3*60*1000) setTimeout(()=>openTrack(S.orders[0].id),200);
+  if(S.orders[0]&&Date.now()-S.orders[0].at<(S.orders[0].live?90:3)*60*1000) setTimeout(()=>openTrack(S.orders[0].id),200);
+  if(!C.items.length) post({action:'rest_config'}).then(r=>{
+    if(!r||!r.ok||!r.live) return;
+    Object.assign(LIVE,{on:true,test:!!r.test,appId:r.appId,loc:r.locationId,delivery:!!r.delivery,sms:!!r.sms});
+    (r.menu||[]).forEach(m=>{ const it=menu.find(x=>x.id===m.id); if(it&&typeof m.price==='number') it.price=m.price; });
+    testBar.hidden=!LIVE.test; S.reward='';
+    if(!LIVE.delivery&&S.mode==='delivery') S.mode='pickup';
+    if(S.mtoken) post({action:'rest_member',mtoken:S.mtoken}).then(x=>{ if(x&&x.ok) setMember(x.member); else if(x&&x.error==='signin'){ S.mtoken=''; S.lm=null; } save(); refresh(); });
+    else S.lm=null;
+    save(); refresh();
+  });
   return page;
 }
 

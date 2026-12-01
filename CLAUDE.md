@@ -68,3 +68,11 @@ Key reminders:
 - First accounts: AUTH_SEED holds SHA-256 of approved emails with name and role; auth_bootstrap({emails}) sends their setup links once. Add more people from /sales (owners).
 - The old shared Studio password and billing password keep working until an owner clicks "Turn off the shared Studio and billing passwords" on /sales (needs both owners set up). After that login_ and billing_login return disabled.
 - Tests: node tools/billing_tests/auth_test.js (accounts, roles, direct-endpoint checks for Owen).
+
+## Restaurant online ordering (/restaurant, Test Restaurant Demo)
+- Ordering page: riverbendwebco.com/demo/?d=test-restaurant-demo (Cortelli's, `tableOrder` in tools/demo_template.js). Owner dashboard: riverbendwebco.com/restaurant (owners only). Backend: the RESTAURANT section at the bottom of apps-script/backend.js (`rest_*` public, `restaurant_*` owners only).
+- When the backend has Square connected, the page is live: Square Web Payments SDK card form, `rest_order` re-prices everything server-side (REST_SITES menu, 7% tax, delivery quote, rewards) and creates a PAID Square order with a PICKUP fulfillment (so it shows in Square POS and prints) then the payment. Delivery orders go in as pickup for the courier with a note; the customer pays the delivery fee (service charge) and tip. Same idempotency key = no double charge.
+- Status on the customer's tracking page comes from the Square order's fulfillment state (kitchen moves it in POS; /restaurant buttons do the same).
+- Rewards: phone or email + 6-digit code. Email codes are sent now; text codes need an SMS provider (not connected), so test mode shows the code on screen and live mode refuses phone codes. Points: 1 per dollar of food; members in the "Restaurant Rewards" sheet tab, orders in "Restaurant Orders".
+- Keys: entered by the owner on /restaurant (REST_TOKEN/APP/LOC_<ENV> Script Properties), never in the repo. Test mode falls back to Riverbend's SANDBOX key only; live never falls back. Going live needs the typed GO LIVE. Live delivery is refused until "Courier service connected" is checked (DoorDash Drive / Uber Direct not integrated yet).
+- Tests: node tools/billing_tests/restaurant_test.js
