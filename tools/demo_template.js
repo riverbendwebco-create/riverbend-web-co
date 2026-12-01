@@ -44,7 +44,7 @@ const todayIx=()=>(new Date().getDay()+6)%7;
 function sentences(t){ return String(t||'').split(/(?<=[.!?])\s+/).filter(Boolean); }
 function short(t,n){ t=String(t||''); if(t.length<=n) return t; const s=sentences(t); let o=''; for(const x of s){ if((o+' '+x).trim().length>n) break; o=(o+' '+x).trim(); } return o||t.slice(0,n).replace(/\s+\S*$/,'')+'…'; }
 function groups(items,fallback){ const g=[],m={}; items.forEach(i=>{ const k=i.group||fallback; if(!m[k]){m[k]=[];g.push(k);} m[k].push(i); }); return {names:g,map:m}; }
-function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.rd-nav,.tr-bar'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
+function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
 const jump=(id,label,cls)=>h('button',{type:'button',class:cls||null,onclick:()=>scrollTo(id)},label);
 
 function fail(t,m){ root.replaceChildren(h('div',{class:'state'},h('div',null,h('h1',{text:t}),h('p',{text:m})))); }
@@ -118,6 +118,8 @@ function build(d){
   if(C.variant==='becwar'){ document.body.className='t-bw'; const pg=becwar(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='zephyr'){ document.body.className='t-zp'; const pg=zephyr(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); zpNav(); return; }
   if(/^test restaurant demo$/i.test(C.name.trim())) C.variant='tableorder';
+  if(/^(&|and)\s*shawarma\b/i.test(C.name.trim())) C.variant='andshawarma';
+  if(C.variant==='andshawarma'){ document.body.className='t-as'; const pg=andShawarma(C); root.replaceChildren(pg,rbBar(C)); return; }
   if(C.variant==='tableorder'){ document.body.className='t-o2 t-tr'; const pg=tableOrder(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='osteria'){ document.body.className='t-o2'; const pg=osteria2(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); o2Bar(pg); osIntro(C); return; }
   const page=style==='pub'?pub(C):style==='lounge'?lounge(C):style==='western'?western(C):trade(C);
@@ -6154,6 +6156,230 @@ function tableOrder(C){
     S.lm=null; mtoken='';
     save(); refresh();
   });
+  return page;
+}
+
+/* ===================== AND SHAWARMA (andshawarma.co) =====================
+   Real menu, prices, photos, logo, hours and contact from their own site (Popmenu) and listings.
+   Effects in the spirit of 360tableexperience.com: a 360 table you can drag to spin, word-by-word
+   headline reveals, a pinned "build your bowl" scroll story, a horizontal chef-created gallery,
+   an immersive dish viewer and a custom cursor. All motion is off for reduced-motion users. */
+const AS_IMG=n=>'/demo/assets/and-shawarma/'+n+'.webp';
+const AS_ORDER='https://www.andshawarma.co/popmenu-order';
+const AS_MENU=[
+  ['Chef Created Wraps','Classic Chicken Shawarma',12.99,'Saj bread, chicken, parsley salad, fries, pickles & regular garlic sauce','classic-chicken'],
+  ['Chef Created Wraps','Supreme Chicken Shawarma',12.99,'Saj bread, chicken, hummus, tomatoes, lettuce, pickled red cabbage, pickles & regular garlic sauce','supreme-chicken'],
+  ['Chef Created Wraps','Angus Beef Shawarma Wrap',15.99,'Saj bread, Angus beef shawarma, hummus, tomatoes, raw onions, pickles & tahini sauce','angus-wrap'],
+  ['Chef Created Wraps','Classic Falafel Wrap',12.99,'Saj bread, 6 falafels, hummus, parsley salad, pickled turnips, cucumbers, tomatoes, pickled red cabbage, chickpeas, regular garlic sauce & tahini sauce','falafel-wrap'],
+  ['Chef Created Bowls','Chicken Shawarma Rice Bowl',12.99,'Basmati rice, chicken shawarma, hummus, pickled turnips, tomatoes, cucumbers, pickled red cabbage, roasted corn & mild garlic sauce','chicken-bowl'],
+  ['Chef Created Bowls','Angus Beef Shawarma Rice Bowl',15.99,'Basmati rice, Angus beef shawarma, tomatoes, cucumbers, raw onions, tzatziki sauce & mild garlic sauce','angus-bowl'],
+  ['Chef Created Bowls','Falafel Rice Bowl',12.99,'Basmati rice, 5 falafels, hummus, pickled turnips, cucumbers, tomatoes, pickled red cabbage, chickpeas, roasted eggplant & mild garlic sauce','falafel-bowl'],
+  ['Build Your Own','Create Your Wrap',12.99,'Saj bread with your choice of protein, toppings and sauces','classic-chicken'],
+  ['Build Your Own','Create Your Bowl',12.99,'Your base, your protein, your toppings, your sauce','create-bowl'],
+  ['Sides','Chicken Shawarma Fries',10.99,'Chicken shawarma piled on crispy fries','chicken-fries'],
+  ['Sides','Beef Shawarma Fries',12.99,'Spiced beef shawarma atop crispy golden fries','beef-fries'],
+  ['Sides','Classic Hummus With Pita',6.99,'','hummus'],
+  ['Sides','Baba Ghanoush With Pita',6.99,'','baba-pita'],
+  ['Sides','Falafels (5 pcs)',5.49,'','falafels'],
+  ['Sides','Fried Dill Pickles (5 pcs)',8.49,'','pickles'],
+  ['Sides','Chicken Tenders & Fries',9.99,'3 fried chicken tenders & fries','tenders'],
+  ["Sides","Za'atar Fries",3.99,'Crispy fries seasoned with za’atar','zaatar'],
+  ['Sides','Plain Fries',3.99,'','fries'],
+  ['Sides','Basmati Rice',2.99,'',''],
+  ['Sides','Pita Bread',1.25,'','pita'],
+  ['Desserts','Pistachio Cake Slice',5.99,'','pistachio-cake'],
+  ['Desserts','Chocolate Cake Slice',5.99,'','choc-cake'],
+  ['Desserts','Fresh Pistachio Baklava (2 pc)',4.99,'','baklava'],
+  ['Drinks','Mint Ayran (Yogurt Drink)',4.00,'','ayran-mint'],
+  ['Drinks','Original Ayran (Yogurt Drink)',4.00,'','ayran'],
+  ['Drinks','Lychee Drink (Murree Brewery)',3.50,'',''],
+  ['Drinks','Pomegranate Malt (Murree Brewery)',3.50,'',''],
+  ['Drinks','Jarritos (Orange or Pineapple)',3.50,'',''],
+  ['Drinks','FREEZ (Blue Hawaii, Pineapple & Coconut)',3.50,'',''],
+  ['Drinks','Pure Leaf Unsweetened Tea',3.50,'',''],
+  ['Drinks','Vimto Fruit Drink',2.99,'',''],
+  ['Drinks','Coke or Coke Zero',2.50,'',''],
+  ['Drinks','Sprite (bottle)',2.99,'',''],
+  ['Drinks','Aquafina Water',1.99,'','']
+].map(([g,n,p,d,img],i)=>({id:'as'+i,g,n,p,d,img:img?AS_IMG(img):''}));
+const AS_SAUCES=['Regular Garlic','Mild Garlic','Spicy Garlic','Vegan Regular Garlic','Vegan Mild Garlic','Tahini','Harissa','Schug (Spicy)','Pomegranate Molasses','Poppy Seed Dressing','Mediterranean Dressing'];
+
+function andShawarma(C){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(pointer:fine)').matches;
+  const money=n=>'$'+n.toFixed(2);
+  if(!document.getElementById('as-fonts')){ const l=document.createElement('link'); l.id='as-fonts'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;500;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap'; document.head.append(l); }
+  const svg=(d,s)=>{ const e=document.createElementNS('http://www.w3.org/2000/svg','svg'); e.setAttribute('viewBox','0 0 24 24'); e.setAttribute('width',s||18); e.setAttribute('height',s||18); e.setAttribute('fill','none'); e.setAttribute('stroke','currentColor'); e.setAttribute('stroke-width','1.8'); e.setAttribute('stroke-linecap','round'); e.setAttribute('stroke-linejoin','round'); e.setAttribute('aria-hidden','true'); e.innerHTML=d; return e; };
+  const IC={arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',leaf:'<path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19z"/><path d="M5 19l7-7"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',flame:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 2-5 5-5 8 0 4 3 7 7 7z"/>',box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+  const igSvg='<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>', fbSvg='<path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a0 0 0 010 0z"/>', ttSvg='<path d="M14 3v11a4 4 0 11-4-4M14 3c0 3 2 5 5 5"/>';
+  const words=(txt,cls)=>h('span',{class:'as-words'+(cls?' '+cls:'')},txt.split(' ').map((w,i)=>[h('span',{class:'as-wd'},h('span',{style:'transition-delay:'+(i*55)+'ms'},w)),' ']));
+  const town='Gaithersburg, MD';
+
+  /* ---------- nav ---------- */
+  const menuBtn=h('button',{type:'button',class:'as-burger','aria-label':'Open menu','aria-expanded':'false'},svg(IC.menu,22));
+  const links=[['as-build','Build yours'],['as-signature','Signatures'],['as-menu','Menu'],['as-catering','Catering'],['as-visit','Visit']];
+  const drawer=h('div',{class:'as-drawer',hidden:true},links.map(([id,t])=>h('button',{type:'button',onclick:()=>{ toggleNav(false); go(id); }},t)),h('a',{class:'as-btn red',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order online'));
+  function toggleNav(on){ drawer.hidden=!on; menuBtn.setAttribute('aria-expanded',on?'true':'false'); }
+  menuBtn.addEventListener('click',()=>toggleNav(drawer.hidden));
+  const go=id=>{ const t=document.getElementById(id); if(t) window.scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:RM?'auto':'smooth'}); };
+  const nav=h('header',{class:'as-nav'},h('div',{class:'as-nav-in'},
+    h('button',{type:'button',class:'as-logo','aria-label':'And Shawarma home',onclick:()=>window.scrollTo({top:0,behavior:RM?'auto':'smooth'})},h('img',{src:AS_IMG('logo-light'),alt:'&Shawarma Mediterranean Crave',width:'826',height:'236'})),
+    h('nav',{class:'as-links'},links.map(([id,t])=>h('button',{type:'button',onclick:()=>go(id)},t))),
+    h('a',{class:'as-btn red sm',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order online'),menuBtn),drawer);
+
+  /* ---------- hero: the 360 table ---------- */
+  const table=h('img',{class:'as-table',src:AS_IMG('table-disc'),alt:'Top-down view of And Shawarma wraps, za’atar fries, bowls and sauces',draggable:'false',width:'1100',height:'1100'});
+  const spin=h('div',{class:'as-spin',role:'img','aria-label':'360 degree view of the And Shawarma table. Drag to spin.'},h('div',{class:'as-glow'}),h('div',{class:'as-ring'},h('i'),h('i'),h('i')),table,
+    h('div',{class:'as-badge'},h('b',null,'360°'),h('span',null,'Drag to spin')));
+  let ang=0, vel=RM?0:0.06, dragging=false, lastX=0, lastT=0;
+  const cx=()=>{ const r=spin.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]; };
+  let lastA=0;
+  const angleAt=e=>{ const [x,y]=cx(); return Math.atan2(e.clientY-y,e.clientX-x)*180/Math.PI; };
+  spin.addEventListener('pointerdown',e=>{ dragging=true; lastA=angleAt(e); lastT=performance.now(); spin.setPointerCapture(e.pointerId); spin.classList.add('drag'); });
+  spin.addEventListener('pointermove',e=>{ if(!dragging) return; const a=angleAt(e), now=performance.now(); let d=a-lastA; if(d>180) d-=360; if(d<-180) d+=360; ang+=d; vel=d/Math.max(8,now-lastT)*16; lastA=a; lastT=now; });
+  const endDrag=()=>{ dragging=false; spin.classList.remove('drag'); };
+  spin.addEventListener('pointerup',endDrag); spin.addEventListener('pointercancel',endDrag);
+  let lastScroll=scrollY;
+  function tick(){
+    if(!dragging){ vel+=((RM?0:0.06)-vel)*0.02; ang+=vel; }
+    const ds=scrollY-lastScroll; lastScroll=scrollY; if(!RM) ang+=ds*0.08;
+    table.style.transform='rotate('+ang.toFixed(2)+'deg)';
+    if(document.body.contains(spin)) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  const hero=h('section',{class:'as-hero'},
+    h('div',{class:'as-hero-txt'},
+      h('p',{class:'as-kicker'},h('i'),'100% Halal · '+town),
+      h('h1',null,words('The Mediterranean crave,'),h('br'),words('built your way.','it')),
+      h('p',{class:'as-lead as-fade'},'Saj-wrapped shawarma, loaded rice bowls and crispy falafel. Pick a chef-created favorite or build your own, made fresh to order.'),
+      h('div',{class:'as-cta as-fade'},h('a',{class:'as-btn red',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order online',svg(IC.arrow,18)),h('button',{type:'button',class:'as-btn ghost',onclick:()=>go('as-menu')},'See the menu')),
+      h('div',{class:'as-hero-meta as-fade'},h('span',null,h('b',null,'$12.99'),'wraps & bowls'),h('span',null,h('b',null,'11'),'sauces'),h('span',null,h('b',null,'Late'),'open till 2am')),
+    ),spin,h('button',{type:'button',class:'as-scroll','aria-label':'Scroll down',onclick:()=>go('as-build')},h('span',null,'Scroll'),h('i')));
+
+  const marquee=h('div',{class:'as-marquee','aria-hidden':'true'},h('div',{class:'as-mq'},[0,1].map(()=>h('span',null,['Chicken Shawarma','Angus Beef','Falafel','Saj Bread','Basmati Rice','Hummus','Garlic Sauce','Za’atar Fries','Baklava','Ayran'].map(t=>[t,h('em',null,'&')])))));
+
+  /* ---------- build your own: pinned scroll story ---------- */
+  const steps=[
+    {n:'01',t:'Pick your base',d:'Basmati rice or greens for a bowl, or warm saj bread for a wrap.',chips:['Basmati rice','Greens','Saj bread wrap'],img:'create-bowl'},
+    {n:'02',t:'Pick your protein',d:'Chicken, Angus beef, falafel, or a mix of chicken and beef.',chips:['Chicken shawarma','Angus beef shawarma','Falafel','Chicken & beef mix'],img:'chicken-bowl'},
+    {n:'03',t:'Pile on toppings',d:'Fresh, pickled and roasted. Take as many as you like.',chips:['Hummus','Pickled turnips','Roasted corn','Pickled red cabbage','Chickpeas','Roasted eggplant','Parsley salad','Tomatoes','Cucumbers','Raw onions','Lettuce','Pickles'],img:'falafel-bowl'},
+    {n:'04',t:'Drizzle the sauce',d:'Eleven house sauces, from mild garlic to spicy schug.',chips:AS_SAUCES,img:'angus-bowl'}];
+  const stagePics=steps.map((s,i)=>h('div',{class:'as-stage-pic'+(i===0?' on':''),style:'background-image:'+cssUrl(AS_IMG(s.img))}));
+  const stepEls=steps.map((s,i)=>h('div',{class:'as-step'+(i===0?' on':''),style:'--pic:'+cssUrl(AS_IMG(s.img))},h('small',null,s.n),h('h3',null,s.t),h('p',null,s.d),h('div',{class:'as-chips'},s.chips.map((c,j)=>h('span',{style:'transition-delay:'+(j*30)+'ms'},c)))));
+  const bar=h('i');
+  const build=h('section',{class:'as-build',id:'as-build'},h('div',{class:'as-build-pin'},
+    h('div',{class:'as-build-head'},h('p',{class:'as-kicker dark'},h('i'),'Create your own'),h('h2',null,'Four steps. ',h('em',null,'Endless'),' cravings.')),
+    h('div',{class:'as-build-grid'},h('div',{class:'as-steps'},stepEls,h('div',{class:'as-prog'},bar)),h('div',{class:'as-stage'},stagePics,h('div',{class:'as-stage-num'},steps.map((s,i)=>h('b',{class:i===0?'on':null},s.n))))),
+    h('div',{class:'as-build-cta'},h('span',null,'Create Your Wrap or Create Your Bowl · ',h('b',null,'$12.99')),h('a',{class:'as-btn red sm',href:AS_ORDER,target:'_blank',rel:'noopener'},'Build yours',svg(IC.arrow,16)))));
+  let stepOn=0;
+  function onBuild(){
+    const r=build.getBoundingClientRect(), total=build.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
+    bar.style.transform='scaleY('+p+')';
+    const k=Math.min(steps.length-1,Math.floor(p*steps.length*0.999));
+    if(k!==stepOn){ stepOn=k; stepEls.forEach((e,i)=>e.classList.toggle('on',i===k)); stagePics.forEach((e,i)=>e.classList.toggle('on',i===k)); build.querySelectorAll('.as-stage-num b').forEach((e,i)=>e.classList.toggle('on',i===k)); }
+    const local=(p*steps.length)%1;
+    if(!RM) stagePics[k].style.transform='scale('+(1.04+local*0.06)+') rotate('+((local-0.5)*4)+'deg)';
+  }
+
+  /* ---------- chef created: horizontal gallery ---------- */
+  const sig=AS_MENU.filter(i=>/^Chef Created/.test(i.g));
+  const track=h('div',{class:'as-track'},sig.map((it,i)=>h('article',{class:'as-card','data-cursor':'View',tabindex:'0',role:'button','aria-label':'View '+it.n,onclick:()=>openDish(it),onkeydown:e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openDish(it); } }},
+    h('div',{class:'as-card-pic'},h('img',{src:it.img,alt:it.n,loading:'lazy',width:'1200',height:'800'})),
+    h('div',{class:'as-card-t'},h('small',null,String(i+1).padStart(2,'0')+' · '+it.g.replace('Chef Created ','').replace(/s$/,'')),h('h3',null,it.n),h('p',null,it.d),h('b',null,money(it.p))))));
+  const signature=h('section',{class:'as-sig',id:'as-signature'},h('div',{class:'as-sig-pin'},
+    h('div',{class:'as-sig-head'},h('p',{class:'as-kicker'},h('i'),'Chef created'),h('h2',null,words('The ones everybody'),' ',words('orders twice.','it')),h('p',{class:'as-sig-hint'},fine?'Keep scrolling. Click any dish for a closer look.':'Swipe across. Tap any dish for a closer look.')),
+    track));
+  function onSig(){
+    if(innerWidth<861||RM){ track.style.transform=''; return; }
+    const r=signature.getBoundingClientRect(), total=signature.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
+    const max=track.scrollWidth-track.parentElement.clientWidth+64; track.style.transform='translate3d('+(-p*Math.max(0,max)).toFixed(1)+'px,0,0)';
+  }
+
+  /* ---------- dish viewer ---------- */
+  const viewer=h('div',{class:'as-viewer',role:'dialog','aria-modal':'true','aria-label':'Dish',hidden:true});
+  function openDish(it){
+    const pic=h('div',{class:'as-v-pic'},h('img',{src:it.img,alt:it.n}));
+    if(fine&&!RM) pic.addEventListener('pointermove',e=>{ const r=pic.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; pic.firstChild.style.transform='scale(1.12) translate('+(-x*30)+'px,'+(-y*30)+'px) rotateX('+(y*-6)+'deg) rotateY('+(x*6)+'deg)'; });
+    pic.addEventListener('pointerleave',()=>{ pic.firstChild.style.transform=''; });
+    const ing=it.d?it.d.replace(/ & /g,', ').split(', ').map(s=>s.trim()).filter(Boolean):[];
+    viewer.replaceChildren(h('div',{class:'as-v-in'},pic,h('div',{class:'as-v-t'},
+      h('small',null,it.g),h('h3',null,it.n),h('b',{class:'as-v-price'},money(it.p)),
+      ing.length?h('div',{class:'as-v-ing'},h('p',null,'What’s inside'),h('ul',null,ing.map(x=>h('li',null,svg(IC.check,15),x[0].toUpperCase()+x.slice(1))))):null,
+      h('div',{class:'as-v-cta'},h('a',{class:'as-btn red',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order this',svg(IC.arrow,18)),h('button',{type:'button',class:'as-btn ghost',onclick:closeDish},'Back to menu'))),
+      h('button',{type:'button',class:'as-v-x','aria-label':'Close',onclick:closeDish},svg(IC.x,22))));
+    viewer.hidden=false; requestAnimationFrame(()=>viewer.classList.add('on')); document.documentElement.classList.add('as-lock'); setTimeout(()=>viewer.querySelector('.as-v-x').focus(),50);
+  }
+  function closeDish(){ viewer.classList.remove('on'); document.documentElement.classList.remove('as-lock'); setTimeout(()=>{ viewer.hidden=true; },300); }
+  viewer.addEventListener('click',e=>{ if(e.target===viewer) closeDish(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!viewer.hidden) closeDish(); });
+
+  /* ---------- full menu ---------- */
+  const groups=[...new Set(AS_MENU.map(i=>i.g))];
+  let tab=groups[0];
+  const tabBtns=groups.map(g=>h('button',{type:'button',role:'tab',onclick:()=>{ tab=g; drawMenu(); }},g));
+  const list=h('div',{class:'as-list',role:'tabpanel'});
+  function drawMenu(){
+    tabBtns.forEach((b,i)=>{ const on=groups[i]===tab; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
+    list.replaceChildren(...AS_MENU.filter(i=>i.g===tab).map(it=>h(it.img?'button':'div',Object.assign({class:'as-row'+(it.img?'':' np')},it.img?{type:'button','data-cursor':'View',onclick:()=>openDish(it)}:{}),
+      it.img?h('span',{class:'as-row-pic',style:'background-image:'+cssUrl(it.img)}):null,
+      h('span',{class:'as-row-t'},h('b',null,it.n),it.d?h('span',null,it.d):null),h('span',{class:'as-row-dots'}),h('span',{class:'as-row-p'},money(it.p)))));
+    if(tab==='Build Your Own') list.append(h('p',{class:'as-note'},'Sauces on the side: '+AS_SAUCES.join(', ')+'. 50¢ each.'));
+    list.classList.remove('in'); void list.offsetWidth; list.classList.add('in');
+  }
+  const menu=h('section',{class:'as-menu',id:'as-menu'},h('div',{class:'as-w'},
+    h('div',{class:'as-menu-head'},h('div',null,h('p',{class:'as-kicker dark'},h('i'),'The full menu'),h('h2',null,'Everything, ',h('em',null,'all halal.'))),
+      h('a',{class:'as-btn dark',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order for pickup or delivery',svg(IC.arrow,18))),
+    h('div',{class:'as-tabs',role:'tablist'},tabBtns),list,
+    h('p',{class:'as-fine'},'Prices from the And Shawarma menu. Availability and prices may change.')));
+
+  /* ---------- values ---------- */
+  const values=h('section',{class:'as-values'},h('div',{class:'as-w as-values-in'},[[IC.check,'100% Halal','Everything on the menu is halal.'],[IC.flame,'Made to order','Every wrap and bowl is built the way you order it.'],[IC.leaf,'Vegan & vegetarian','Falafel, hummus, baba ghanoush and vegan garlic sauces.'],[IC.clock,'Open late','Till 2am all week, 3am Friday and Saturday.']].map(([ic,t,d])=>h('div',{class:'as-val as-fade'},h('i',null,svg(ic,22)),h('b',null,t),h('span',null,d)))));
+
+  /* ---------- catering ---------- */
+  const catering=h('section',{class:'as-cat',id:'as-catering'},h('div',{class:'as-cat-pic','data-par':'0.12',style:'background-image:'+cssUrl(AS_IMG('spread'))}),h('div',{class:'as-w as-cat-in'},h('div',{class:'as-cat-card as-fade'},
+    h('p',{class:'as-kicker'},h('i'),'Catering'),h('h2',null,'Feed the whole ',h('em',null,'office.')),
+    h('p',null,'Chef-crafted Mediterranean catering for corporate lunches and family events. Wraps and rice bowls with chicken, Angus beef or falafel, easy to tailor for dietary needs, allergies and spice levels.'),
+    h('ul',null,[['Individually packaged bowls','Minimum of 10, so everyone gets their own.'],['Group bowls, sides and desserts','Hummus, baba ghanoush, fries and cake.'],['Delivery through ezCater','$100 minimum, changes up to 24 hours before.']].map(([t,d])=>h('li',null,svg(IC.box,18),h('span',null,h('b',null,t),d)))),
+    h('div',{class:'as-cta'},h('a',{class:'as-btn red',href:'mailto:info@andshawarma.co?subject=Catering%20request'},'Request catering',svg(IC.arrow,18)),C.tel?h('a',{class:'as-btn ghost',href:C.tel},'Call '+C.phoneTxt):null))));
+
+  /* ---------- visit ---------- */
+  const rows=osHours(C);
+  const visit=h('section',{class:'as-visit',id:'as-visit'},h('div',{class:'as-w as-visit-in'},
+    h('div',{class:'as-fade'},h('p',{class:'as-kicker dark'},h('i'),'Visit'),h('h2',null,'Shady Grove Center, ',h('em',null,'Gaithersburg.')),
+      h('div',{class:'as-info'},
+        h('a',{href:C.maps||null,target:'_blank',rel:'noopener'},svg(IC.pin,20),h('span',null,h('b',null,C.addr||'15918 Shady Grove Rd'),C.city||town)),
+        C.tel?h('a',{href:C.tel},svg(IC.phone,20),h('span',null,h('b',null,C.phoneTxt),'Call ahead or ask about catering')):null,
+        C.email?h('a',{href:'mailto:'+C.email},svg(IC.mail,20),h('span',null,h('b',null,C.email),'Questions and catering')):null,
+        h('a',{href:'https://squareup.com/gift/MLQBMG9YV4DM7/order',target:'_blank',rel:'noopener'},svg(IC.gift,20),h('span',null,h('b',null,'Gift cards'),'Send a crave to someone'))),
+      h('div',{class:'as-social'},[['https://www.instagram.com/andshawarma/',igSvg,'Instagram'],['https://www.facebook.com/andshawarma',fbSvg,'Facebook'],['https://www.tiktok.com/@andshawarma',ttSvg,'TikTok']].map(([u,d,t])=>h('a',{href:u,target:'_blank',rel:'noopener','aria-label':t},svg(d,20))))),
+    h('div',{class:'as-visit-r as-fade'},C.hasHours?h('div',{class:'as-hours'},h('p',null,svg(IC.clock,18),'Hours'),rows.map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v)))):null,
+      h('iframe',{class:'as-map',title:'Map to And Shawarma',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',src:'https://www.google.com/maps?q='+encodeURIComponent('And Shawarma, 15918 Shady Grove Rd, Gaithersburg, MD 20877')+'&output=embed'}))));
+
+  const foot=h('footer',{class:'as-foot'},h('div',{class:'as-w as-foot-in'},h('img',{src:AS_IMG('logo-light'),alt:'&Shawarma Mediterranean Crave',class:'as-foot-logo',width:'826',height:'236',loading:'lazy'}),
+    h('div',{class:'as-foot-big','aria-hidden':'true'},'Crave it. ',h('em',null,'Build it.')),
+    h('div',{class:'as-foot-row'},h('span',null,'© '+new Date().getFullYear()+' And Shawarma · '+town),h('a',{class:'as-btn red sm',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order online'))));
+
+  /* ---------- cursor ---------- */
+  let cursor=null;
+  if(fine&&!RM){
+    cursor=h('div',{class:'as-cur','aria-hidden':'true'},h('span'));
+    let tx=0,ty=0,x=0,y=0;
+    addEventListener('pointermove',e=>{ tx=e.clientX; ty=e.clientY; const t=e.target.closest&&e.target.closest('[data-cursor],.as-spin'); const lbl=t?(t.classList.contains('as-spin')?(dragging?'':'Drag'):t.dataset.cursor):''; cursor.classList.toggle('big',!!lbl); cursor.firstChild.textContent=lbl||''; },{passive:true});
+    (function mv(){ x+=(tx-x)*0.2; y+=(ty-y)*0.2; cursor.style.transform='translate3d('+x+'px,'+y+'px,0)'; if(document.body.contains(cursor)) requestAnimationFrame(mv); })();
+  }
+
+  /* ---------- scroll effects ---------- */
+  const page=h('div',{class:'demo as'},nav,hero,marquee,build,signature,menu,values,catering,visit,foot,viewer,cursor);
+  let ticking=false;
+  function onScroll(){ ticking=false; nav.classList.toggle('solid',scrollY>40); onBuild(); onSig();
+    if(!RM) page.querySelectorAll('[data-par]').forEach(e=>{ const r=e.parentElement.getBoundingClientRect(); e.style.transform='translate3d(0,'+(r.top*-(+e.dataset.par)).toFixed(1)+'px,0) scale(1.15)'; }); }
+  addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(onScroll); } },{passive:true});
+  addEventListener('resize',onScroll);
+  if('IntersectionObserver' in window&&!RM){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -10% 0px'});
+    requestAnimationFrame(()=>page.querySelectorAll('.as-words,.as-fade').forEach(e=>{ e.classList.add('pre'); io.observe(e); }));
+  }
+  drawMenu(); requestAnimationFrame(onScroll);
   return page;
 }
 
