@@ -3696,7 +3696,7 @@ function outUnsub_(t) {
    Prices, tax, delivery fee and rewards are always computed here, never trusted from the browser.
    Test mode uses Square's sandbox. If the restaurant has not given a sandbox key yet, Riverbend's own
    SANDBOX key is used for testing. The live (production) key is only ever the restaurant's own. */
-var REST_V = '2026-11-30b';
+var REST_V = '2026-11-30c';
 var REST_SITES = {
   'test-restaurant-demo': { name: 'Cortelli’s', town: 'Dubuque', tax: 7, prep: 20, menu: [
     ['Starters', 'Garlic Bread', 700], ['Starters', 'Bruschetta', 1000], ['Starters', 'Caesar Salad', 900], ['Starters', 'Fried Calamari', 1300],
@@ -3715,6 +3715,9 @@ var REST_REWARDS = [
 ];
 var REST_PROV = { doordash: 'DoorDash', uber: 'Uber Eats' };
 var REST_TIPS = [0, 15, 18, 20];
+/* Rewards & Text Terms version shown next to the sign-in box. Any wording change on the page needs a new version here too. */
+var REST_TERMS_V = 'RT-2026-11-30';
+var REST_SESSION_SEC = 1800; // a sign-in lasts one visit (30 min) and ends when an order is placed
 
 function restToday_() { return Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd'); }
 function restSite_(s) { s = String(s || ''); return REST_SITES[s] ? { id: s, cfg: REST_SITES[s] } : null; }
@@ -3815,13 +3818,15 @@ function rest_(d) {
 function restConfig_(S, c) {
   return { ok: true, v: REST_V, live: c.ready, test: c.env === 'sandbox', appId: c.ready ? c.app : '', locationId: c.ready ? c.loc : '',
     tax: S.cfg.tax, prep: S.cfg.prep, menu: S.cfg.menu.map(function (m, i) { return { id: 'm' + i, name: m[1], price: m[2] / 100 }; }),
-    delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes',
+    terms: REST_TERMS_V, delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes',
     sms: c.env === 'sandbox' };
 }
 function restCode_(S, c, d) {
   var ct = restContact_(d.contact); if (!ct) return { ok: false, error: 'contact' };
+  if (d.agree !== true || d.terms !== REST_TERMS_V) return { ok: false, error: 'terms' }; // the box must be checked before any code is sent
   if (!restLimit_('code:' + S.id + ct.v, 3, 600) || !restLimit_('codeall', 60, 600)) return { ok: false, error: 'busy' };
   if (ct.kind === 'phone' && c.env !== 'sandbox') return { ok: false, error: 'nosms' }; // texting needs an SMS provider (not connected yet)
+  restConsentLog_(S, c, ct);
   var code = String(100000 + Math.floor(Math.random() * 900000));
   CacheService.getScriptCache().put('rc_' + sha256Hex_(S.id + '|' + c.env + '|' + ct.v), JSON.stringify({ h: sha256Hex_('rc:' + code + ct.v), t: 0 }), 600);
   var out = { ok: true, kind: ct.kind };
@@ -3831,6 +3836,12 @@ function restCode_(S, c, d) {
       htmlBody: '<div style="font-family:Arial,sans-serif;font-size:16px;color:#2B1A12"><p>Your ' + S.cfg.name + ' rewards code is</p><p style="font-size:30px;font-weight:bold;letter-spacing:6px">' + code + '</p><p style="color:#6B5A4E">It works for 10 minutes. If you did not ask for this, you can ignore this email.</p></div>' });
   } else out.demoCode = code; // test mode only: shown on screen in place of a text message
   return out;
+}
+/* Proof of consent: who agreed, how (text or email), to which terms version, and when. */
+function restConsentLog_(S, c, ct) {
+  var sh = restSheet_('Restaurant Consent', ['Time', 'Restaurant', 'Channel', 'Phone or email', 'Terms version', 'What they agreed to', 'Mode']);
+  sh.appendRow([new Date(), S.cfg.name, ct.kind === 'phone' ? 'Text message' : 'Email', ct.kind === 'phone' ? '(' + ct.v.slice(0, 3) + ') ' + ct.v.slice(3, 6) + '-' + ct.v.slice(6) : restSafe_(ct.v), REST_TERMS_V,
+    ct.kind === 'phone' ? 'One text with a one-time sign-in code for this request; Rewards & Text Terms' : 'One email with a one-time sign-in code for this request; Rewards & Text Terms', c.env === 'production' ? 'Live' : 'Test']);
 }
 function restVerify_(S, c, d) {
   var ct = restContact_(d.contact); if (!ct) return { ok: false, error: 'contact' };
@@ -3848,7 +3859,7 @@ function restVerify_(S, c, d) {
     if (!m) m = restSaveMember_(restNewMember_(S.id, c.env, ct));
     if (m.guest) { m.guest = false; restSaveMember_(m); } // signing in claims the points earned as a guest
     var tok = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48);
-    cache.put('rs_' + sha256Hex_('rs:' + tok), S.id + '|' + c.env + '|' + m.id, 21600);
+    cache.put('rs_' + sha256Hex_('rs:' + tok), S.id + '|' + c.env + '|' + m.id, REST_SESSION_SEC);
     return { ok: true, mtoken: tok, member: restMemberView_(m) };
   } finally { lock.releaseLock(); }
 }
@@ -3898,8 +3909,9 @@ function restOrder_(S, c, d) {
   var lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
     done = cache.get('ro_' + d.idem); if (done) return JSON.parse(done);
-    var member = d.mtoken ? restSessionMember_(S.id, c.env, d.mtoken) : null;
-    if (d.mtoken && !member && d.reward) return { ok: false, error: 'signin' };
+    // Every order needs a fresh phone or email code, so points only ever go to (or come off) the verified person.
+    var member = restSessionMember_(S.id, c.env, d.mtoken);
+    if (!member) return { ok: false, error: 'signin' };
     var T = restTotals_(S, d, member);
     if (T.error) return { ok: false, error: T.error };
     var no = (Date.now().toString(36).slice(-4) + Math.floor(Math.random() * 36).toString(36)).toUpperCase();
@@ -3930,18 +3942,8 @@ function restOrder_(S, c, d) {
     }
     var total = sqTotal + T.tip, pts = Math.floor(T.food / 100);
     // Rewards: the signed-in member, otherwise the checkout phone number (enrolled automatically).
-    var m = member || restFindMember_(S.id, c.env, phone) || (email ? restFindMember_(S.id, c.env, email) : null);
-    if (!m) { m = restNewMember_(S.id, c.env, phone); m.guest = true; }
-    // Points earned earlier as a guest with this phone or email move onto the signed-in member, so nothing is lost or counted twice.
-    if (member) [phone].concat(email ? [email] : []).forEach(function (ct) {
-      var g = restFindMember_(S.id, c.env, ct);
-      if (!g || g.id === m.id || !g.guest) return;
-      m.pts += g.pts; m.life += g.life;
-      m.hist = (m.hist || []).concat([{ d: restToday_(), t: 'Points from earlier orders on ' + (ct.kind === 'phone' ? 'this phone' : 'this email'), p: g.pts }]);
-      g.pts = 0; g.merged = m.id; restSaveMember_(g);
-    });
-    if (!m.phone) m.phone = phone.v;
-    if (email && !m.email) m.email = email.v;
+    var m = member;
+    // A phone or email only joins an account through its own code. Points earned earlier as a guest are claimed by signing in with that phone or email.
     if (T.disc && member) { m.pts = Math.max(0, m.pts - T.rw.pts); }
     m.pts += pts; m.life += pts; m.last = restToday_();
     m.hist = (m.hist || []).concat([{ d: m.last, t: 'Order #' + no + (T.disc ? ' (used ' + T.rw.label.toLowerCase() + ')' : ''), p: pts - (T.disc && member ? T.rw.pts : 0) }]).slice(-30);
@@ -3957,7 +3959,8 @@ function restOrder_(S, c, d) {
       rec.order, rec.payment, rec.receipt, c.env === 'production' ? 'Live' : 'Test', sha256Hex_('rk:' + key), JSON.stringify(rec)]);
     var out = { ok: true, order: { no: no, key: key, mode: rec.mode, prov: rec.prov, addr: rec.addr, lines: rec.lines, sub: rec.sub / 100, disc: rec.disc / 100, reward: rec.reward,
       tax: rec.tax / 100, del: rec.del / 100, tip: rec.tip / 100, total: rec.total / 100, pts: pts, eta: rec.eta, miles: rec.miles, receipt: rec.receipt, at: Date.now() },
-      member: member ? restMemberView_(m) : null, earnedTo: member ? '' : (m.phone ? 'phone' : 'email') };
+      member: restMemberView_(m) };
+    CacheService.getScriptCache().remove('rs_' + sha256Hex_('rs:' + d.mtoken)); // sign-in ends with the order: the next order needs a new code
     cache.put('ro_' + d.idem, JSON.stringify(out), 21600);
     return out;
   } finally { lock.releaseLock(); }

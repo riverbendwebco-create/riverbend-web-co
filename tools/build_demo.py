@@ -5727,6 +5727,24 @@ html.tr-lock{overflow:hidden}
 .tr-pay-box p{margin:0;font-size:.84rem;color:var(--mut)}
 .tr-mbar{position:fixed;left:14px;right:14px;bottom:86px;z-index:55;height:56px;border-radius:12px;border:0;background:var(--rust);color:#FBF5EC;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:1rem;box-shadow:0 18px 36px -14px rgba(33,20,14,.7);cursor:pointer}
 @media (min-width:861px){.tr-mbar{display:none!important}}
+/* sign-in, consent and terms */
+.tr-signin{display:grid;gap:10px}
+.tr-agree{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--ink);cursor:pointer;margin-top:2px}
+.tr-agree-box{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#8A5536}
+.tr-link.in{padding:0;font-size:inherit}
+.tr-disclose{margin:0;font-size:.78rem;line-height:1.5;color:var(--mut)}
+.tr-gate{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:10px;background:#fff;border:1px solid var(--edge);color:var(--rust)}
+.tr-gate svg{flex:none;margin-top:2px}
+.tr-gate b{display:block;color:var(--ink);margin-bottom:2px}
+.tr-gate span{display:block;font-size:.88rem;color:var(--mut);line-height:1.45}
+.tr-hist b.neg{color:#A3341F}
+.tr-terms{position:fixed;inset:0;z-index:95;background:rgba(33,20,14,.55);display:grid;place-items:center;padding:16px}
+.tr-terms[hidden]{display:none}
+.tr-terms-in{width:min(640px,100%);max-height:min(86vh,760px);display:flex;flex-direction:column;background:var(--cream);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.tr-terms-b{overflow-y:auto;padding:6px 22px 18px}
+.tr-terms-b h4{margin:18px 0 6px;font-size:.95rem;color:var(--ink)}
+.tr-terms-b p{margin:0;font-size:.9rem;line-height:1.6;color:var(--mut)}
+.tr-foot-terms{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;opacity:.85}
 /* live mode */
 .tr-testbar{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px;padding:12px 16px;border-radius:10px;background:#FFF4D6;border:1px solid #E9CF8A;color:#5A4410;font-size:.92rem}
 .tr-testbar[hidden]{display:none}

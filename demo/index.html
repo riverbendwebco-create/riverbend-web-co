@@ -5974,6 +5974,24 @@ html.tr-lock{overflow:hidden}
 .tr-pay-box p{margin:0;font-size:.84rem;color:var(--mut)}
 .tr-mbar{position:fixed;left:14px;right:14px;bottom:86px;z-index:55;height:56px;border-radius:12px;border:0;background:var(--rust);color:#FBF5EC;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:1rem;box-shadow:0 18px 36px -14px rgba(33,20,14,.7);cursor:pointer}
 @media (min-width:861px){.tr-mbar{display:none!important}}
+/* sign-in, consent and terms */
+.tr-signin{display:grid;gap:10px}
+.tr-agree{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--ink);cursor:pointer;margin-top:2px}
+.tr-agree-box{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#8A5536}
+.tr-link.in{padding:0;font-size:inherit}
+.tr-disclose{margin:0;font-size:.78rem;line-height:1.5;color:var(--mut)}
+.tr-gate{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:10px;background:#fff;border:1px solid var(--edge);color:var(--rust)}
+.tr-gate svg{flex:none;margin-top:2px}
+.tr-gate b{display:block;color:var(--ink);margin-bottom:2px}
+.tr-gate span{display:block;font-size:.88rem;color:var(--mut);line-height:1.45}
+.tr-hist b.neg{color:#A3341F}
+.tr-terms{position:fixed;inset:0;z-index:95;background:rgba(33,20,14,.55);display:grid;place-items:center;padding:16px}
+.tr-terms[hidden]{display:none}
+.tr-terms-in{width:min(640px,100%);max-height:min(86vh,760px);display:flex;flex-direction:column;background:var(--cream);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.tr-terms-b{overflow-y:auto;padding:6px 22px 18px}
+.tr-terms-b h4{margin:18px 0 6px;font-size:.95rem;color:var(--ink)}
+.tr-terms-b p{margin:0;font-size:.9rem;line-height:1.6;color:var(--mut)}
+.tr-foot-terms{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;opacity:.85}
 /* live mode */
 .tr-testbar{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px;padding:12px 16px;border-radius:10px;background:#FFF4D6;border:1px solid #E9CF8A;color:#5A4410;font-size:.92rem}
 .tr-testbar[hidden]{display:none}
@@ -11821,54 +11839,89 @@ function tableOrder(C){
   function addItem(id){ const l=S.cart.find(x=>x.id===id); if(l) l.qty++; else S.cart.push({id,qty:1}); save(); refresh(); const it=menu.find(m=>m.id===id); if(it&&innerWidth>860) toast('Added to your order',it.name,1800); }
   function setQty(id,q){ S.cart=S.cart.map(l=>l.id===id?Object.assign({},l,{qty:Math.max(0,Math.min(20,q))}):l).filter(l=>l.qty>0); save(); refresh(); }
 
-  /* ---------- rewards portal ---------- */
+  /* ---------- rewards sign-in: phone or email + a one-time code, every visit ----------
+     The sign-in lives only in this page (not saved), and ends when an order is placed,
+     so points always go to, and come off, the person who proved it is their phone or email. */
+  const TERMS_V='RT-2026-11-30';
   const rewardsBody=h('div',{class:'tr-portal-b'});
-  let pending=null;
+  let pending=null, mtoken='';
+  S.session=''; S.lm=null; delete S.mtoken;
   const fmtPhone=d=>'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6);
+  function signOut(){ S.session=''; S.lm=null; mtoken=''; S.reward=''; save(); refresh(); }
+  function signedInToast(pts){ toast('You’re signed in','You have '+pts+' points.'); }
+  function signInForm(){
+    if(pending){
+      const codeIn=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'6',class:'tr-in tr-code',placeholder:'••••••','aria-label':'6-digit code'});
+      const err=h('p',{class:'tr-err','aria-live':'polite'});
+      const verify=async()=>{
+        if(LIVE.on){ const r=await post({action:'rest_verify',contact:pending.contact,code:codeIn.value});
+          if(!r.ok){ err.textContent={code:'That code doesn’t match. Check it and try again.',tries:'Too many tries. Send a new code.',expired:'That code expired. Send a new one.'}[r.error]||'Something went wrong. Try again.'; if(r.error==='tries'||r.error==='expired'){ pending=null; setTimeout(refresh,1400); } return; }
+          pending=null; mtoken=r.mtoken; setMember(r.member); save(); refresh(); signedInToast(r.member.pts); return; }
+        if(Date.now()>pending.exp){ err.textContent='That code expired. Send a new one.'; return; }
+        if(codeIn.value.replace(/\D/g,'')!==pending.code){ pending.tries++; err.textContent=pending.tries>=3?'Too many tries. Send a new code.':'That code doesn’t match. Try again.'; if(pending.tries>=3){ pending=null; setTimeout(refresh,1400); } return; }
+        const k=pending.key; pending=null; if(!S.accounts[k]) S.accounts[k]={pts:TR_START_PTS,history:[]}; S.session=k; save(); refresh(); signedInToast(S.accounts[k].pts); };
+      codeIn.addEventListener('keydown',e=>{ if(e.key==='Enter') verify(); });
+      setTimeout(()=>codeIn.focus(),50);
+      return h('div',{class:'tr-signin'},h('p',{class:'tr-lbl'},'Enter the 6-digit code we '+(pending.kind==='email'?'emailed to ':'texted to ')+pending.show),codeIn,err,
+        h('button',{type:'button',class:'tr-btn gold wide',onclick:verify},'Sign in'),h('button',{type:'button',class:'tr-link',onclick:()=>{ pending=null; refresh(); }},'Use a different number or email'));
+    }
+    const inp=h('input',{type:'text',inputmode:'email',autocomplete:'email',class:'tr-in',placeholder:'Mobile number or email','aria-label':'Mobile number or email'});
+    const agree=h('input',{type:'checkbox',class:'tr-agree-box'});
+    const err=h('p',{class:'tr-err','aria-live':'polite'});
+    const send=async()=>{
+      const v=inp.value.trim(); if(!v){ err.textContent='Enter your mobile number or email.'; return; }
+      if(!agree.checked){ err.textContent='Check the box to agree to the Rewards & Text Terms before we send a code.'; return; }
+      const isEmail=/@/.test(v), digits=v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+      if(LIVE.on){
+        const r=await post({action:'rest_code',contact:v,agree:true,terms:TERMS_V});
+        if(!r.ok){ err.textContent={contact:'Enter a 10-digit mobile number or an email address.',busy:'Too many codes. Wait a few minutes and try again.',nosms:'Text codes are not set up yet. Use your email instead.',terms:'Please refresh the page to see the latest terms.'}[r.error]||'Something went wrong. Try again.'; return; }
+        pending={contact:v,kind:r.kind,show:r.kind==='email'?v.toLowerCase():fmtPhone(digits)}; refresh();
+        if(r.demoCode) toast('Text message (test mode)',brand+': '+r.demoCode+' is your rewards sign-in code. Once texting is connected this arrives by text.',14000); else toast('Check your email','We sent a 6-digit code to '+v+'.',6000);
+        return; }
+      if(!isEmail&&digits.length!==10){ err.textContent='Enter a 10-digit mobile number or an email address.'; return; }
+      if(isEmail&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){ err.textContent='Check your email address.'; return; }
+      pending={key:isEmail?v.toLowerCase():digits,kind:isEmail?'email':'phone',show:isEmail?v.toLowerCase():fmtPhone(digits),code:String(100000+Math.floor(Math.random()*900000)),tries:0,exp:Date.now()+10*60*1000}; refresh();
+      toast(isEmail?'Email (demo)':'Text message (demo)',brand+': '+pending.code+' is your rewards sign-in code. On the live site this arrives by '+(isEmail?'email.':'text.'),14000); };
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
+    return h('div',{class:'tr-signin'},h('p',{class:'tr-lbl'},'Mobile number or email'),inp,
+      h('label',{class:'tr-agree'},agree,h('span',null,'I agree to the ',h('button',{type:'button',class:'tr-link in',onclick:e=>{ e.preventDefault(); openTerms(); }},'Rewards & Text Terms'),'.')),
+      h('p',{class:'tr-disclose'},'By checking the box, you agree that '+brand+' may send you one text message (if you enter a mobile number) or one email with a one-time sign-in code each time you ask for one. No marketing messages. Message and data rates may apply. Reply HELP for help or STOP to stop texts. Agreeing to texts is not a condition of purchase: you can use your email instead.'),
+      err,h('button',{type:'button',class:'tr-btn gold wide',onclick:send},'Send me a code'));
+  }
   function drawPortal(){
     const a=acct();
     if(a){
       const next=TR_REWARDS.find(r=>r.pts>a.pts), pct=next?Math.round(a.pts/next.pts*100):100;
       put(rewardsBody,
-        h('div',{class:'tr-pts'},h('small',null,'Signed in · '+(LIVE.on?a.label:fmtPhone(S.session))),h('div',{class:'tr-pts-n'},h('b',null,String(a.pts)),h('span',null,'points')),
+        h('div',{class:'tr-pts'},h('small',null,'Signed in · '+(LIVE.on?a.label:(/@/.test(S.session)?S.session:fmtPhone(S.session)))),h('div',{class:'tr-pts-n'},h('b',null,String(a.pts)),h('span',null,'points')),
           h('div',{class:'tr-prog'},h('i',{style:'width:'+pct+'%'})),h('p',null,next?(next.pts-a.pts)+' points to your next reward: '+next.label.toLowerCase()+'.':'You can claim any reward.')),
         h('div',{class:'tr-rw-list'},TR_REWARDS.map(r=>{ const can=a.pts>=r.pts, on=S.reward===r.id;
           return h('div',{class:'tr-rw'+(can?'':' locked')+(on?' on':'')},h('i',null,icon(I.star,17)),h('div',null,h('b',null,r.label),h('span',null,r.pts+' points')),
             h('button',{type:'button',class:'tr-btn sm '+(on?'line':'gold'),disabled:!can&&!on,onclick:()=>{ if(on){ S.reward=''; save(); refresh(); return; } useReward(r); }},on?'Remove':can?'Use':'Locked')); })),
-        a.history&&a.history.length?h('div',{class:'tr-hist'},h('small',null,'Recent orders'),a.history.slice(0,3).map(o=>h('div',null,h('span',null,o.when+' · '+o.what),h('b',null,(o.pts>=0?'+':'')+o.pts)))):null,
-        h('div',{class:'tr-row'},h('button',{type:'button',class:'tr-link',onclick:()=>{ S.session=''; S.lm=null; S.mtoken=''; S.reward=''; save(); refresh(); }},'Sign out')),
-        (!LIVE.on||LIVE.test)?h('p',{class:'tr-fine'},(LIVE.on?'Test mode: ':'Demo: ')+'new members start with '+TR_START_PTS+' points so you can try a reward.'):null);
+        a.history&&a.history.length?h('div',{class:'tr-hist'},h('small',null,'Recent activity'),a.history.slice(0,4).map(o=>h('div',null,h('span',null,o.when+' · '+o.what),h('b',{class:o.pts<0?'neg':null},(o.pts>=0?'+':'')+o.pts)))):null,
+        h('div',{class:'tr-row'},h('button',{type:'button',class:'tr-link',onclick:signOut},'Sign out')),
+        h('p',{class:'tr-fine'},'For your security you sign in with a new code every visit and for every order.'+((!LIVE.on||LIVE.test)?' '+(LIVE.on?'Test mode: ':'Demo: ')+'new members start with '+TR_START_PTS+' points so you can try a reward.':'')));
       return;
     }
-    if(pending){
-      const codeIn=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'6',class:'tr-in tr-code',placeholder:'••••••','aria-label':'6-digit code'});
-      const err=h('p',{class:'tr-err','aria-live':'polite'});
-      const verify=async()=>{ if(LIVE.on){ const r=await post({action:'rest_verify',contact:pending.phone,code:codeIn.value});
-          if(!r.ok){ err.textContent={code:'That code doesn’t match. Check it and try again.',tries:'Too many tries. Send a new code.',expired:'That code expired. Send a new one.'}[r.error]||'Something went wrong. Try again.'; if(r.error==='tries'||r.error==='expired'){ pending=null; setTimeout(drawPortal,1400); } return; }
-          pending=null; S.mtoken=r.mtoken; setMember(r.member); save(); refresh(); toast('You’re signed in','You have '+r.member.pts+' points.'); return; }
-        if(Date.now()>pending.exp){ err.textContent='That code expired. Send a new one.'; return; }
-        if(codeIn.value.replace(/\D/g,'')!==pending.code){ pending.tries++; err.textContent=pending.tries>=3?'Too many tries. Send a new code.':'That code doesn’t match. Check your texts and try again.'; if(pending.tries>=3){ pending=null; setTimeout(drawPortal,1400); } return; }
-        const ph=pending.phone; pending=null; if(!S.accounts[ph]) S.accounts[ph]={pts:TR_START_PTS,history:[]}; S.session=ph; save(); refresh(); toast('You’re signed in','You have '+S.accounts[ph].pts+' points.'); };
-      codeIn.addEventListener('keydown',e=>{ if(e.key==='Enter') verify(); });
-      put(rewardsBody,h('p',{class:'tr-lbl'},pending.kind==='email'?'Enter the 6-digit code we emailed to '+pending.phone:'Enter the 6-digit code we texted to '+(LIVE.on?fmtPhone(pending.phone.replace(/\D/g,'').slice(-10)):fmtPhone(pending.phone))),codeIn,err,
-        h('button',{type:'button',class:'tr-btn gold wide',onclick:verify},'Sign in'),h('button',{type:'button',class:'tr-link',onclick:()=>{ pending=null; drawPortal(); }},'Use a different number'));
-      setTimeout(()=>codeIn.focus(),50); return;
-    }
-    const phIn=LIVE.on?h('input',{type:'text',inputmode:'email',autocomplete:'email',class:'tr-in',placeholder:'Mobile number or email','aria-label':'Mobile number or email'})
-      :h('input',{type:'tel',inputmode:'tel',autocomplete:'tel',class:'tr-in',placeholder:'(563) 555-0100','aria-label':'Mobile phone number'});
-    const err=h('p',{class:'tr-err','aria-live':'polite'});
-    const send=async()=>{ if(LIVE.on){ const v=phIn.value.trim(); if(!v){ err.textContent='Enter your mobile number or email.'; return; }
-        const r=await post({action:'rest_code',contact:v});
-        if(!r.ok){ err.textContent={contact:'Enter a 10-digit mobile number or an email address.',busy:'Too many codes. Wait a few minutes and try again.',nosms:'Text codes are not set up yet. Use your email instead.'}[r.error]||'Something went wrong. Try again.'; return; }
-        pending={phone:v,kind:r.kind}; drawPortal();
-        if(r.demoCode) toast('Text message (test mode)','Your '+brand+' code is '+r.demoCode+'. Once texting is connected this arrives by text.',14000); else toast('Check your email','We sent a 6-digit code to '+v+'.',6000);
-        return; }
-      const d=phIn.value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,''); if(d.length!==10){ err.textContent='Enter a 10-digit mobile number.'; return; }
-      pending={phone:d,code:String(100000+Math.floor(Math.random()*900000)),tries:0,exp:Date.now()+5*60*1000}; drawPortal();
-      toast('Text message (demo)','Your '+brand+' code is '+pending.code+'. On the live site this arrives by text.',14000); };
-    phIn.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
-    put(rewardsBody,h('p',{class:'tr-lbl'},LIVE.on?'Mobile number or email':'Mobile number'),phIn,err,h('button',{type:'button',class:'tr-btn gold wide',onclick:send},LIVE.on?'Send me a code':'Text me a code'),
-      h('p',{class:'tr-fine'},'New here? You’re enrolled automatically. A text code keeps your points safe.'));
+    put(rewardsBody,signInForm(),h('p',{class:'tr-fine'},'New here? You’re enrolled the first time you sign in. You sign in with a new code every time, so your points are safe on any phone or computer.'));
+  }
+  /* ---------- Rewards & Text Terms ---------- */
+  const termsBox=h('div',{class:'tr-terms',role:'dialog','aria-modal':'true','aria-label':'Rewards and Text Terms',hidden:true,onclick:e=>{ if(e.target===termsBox) closeTerms(); }});
+  function closeTerms(){ termsBox.hidden=true; }
+  function openTerms(){
+    const contact=C.phoneTxt?' or call '+C.phoneTxt:'';
+    put(termsBox,h('div',{class:'tr-terms-in'},h('div',{class:'tr-dh'},h('div',null,h('b',null,'Rewards & Text Terms'),h('small',null,brand+' · Version '+TERMS_V.replace(/^RT-/,''))),h('button',{type:'button',class:'tr-x','aria-label':'Close',onclick:closeTerms},icon(I.x,20))),
+      h('div',{class:'tr-terms-b'},
+        h('h4',null,'1. Signing in'),h('p',null,'To place an order, earn points or use a reward, you sign in with your mobile number or email address and a one-time 6-digit code. You get a new code every visit and for every order. Codes expire after 10 minutes. Never share your code.'),
+        h('h4',null,'2. Text messages'),h('p',null,'If you enter a mobile number and check the box, you agree that '+brand+' may send one automated text message to that number with a one-time sign-in code each time you ask for one. We send a code only when you ask. We do not send marketing or promotional texts. Message and data rates may apply. Reply HELP for help'+contact+'. Reply STOP to stop texts; you can still sign in with your email. Agreeing to texts is not a condition of any purchase. Carriers are not liable for delayed or undelivered messages.'),
+        h('h4',null,'3. Email'),h('p',null,'If you enter an email address, we send one email with a one-time sign-in code each time you ask for one. We do not send marketing emails from this sign-in.'),
+        h('h4',null,'4. Earning points'),h('p',null,'You earn 1 point for every dollar spent on food and drinks, after any reward and before tax, delivery fees and tips. Points are added to the account you signed in with after your payment goes through.'),
+        h('h4',null,'5. Using rewards'),h('p',null,'Points for a reward come off your balance only when that order is paid. A declined or failed payment does not use points. Points have no cash value, cannot be sold, transferred or exchanged for cash, and are not available through delivery apps.'),
+        h('h4',null,'6. Your information'),h('p',null,'We keep your phone number or email, points and order history to run the rewards program and your orders. We do not sell it. We record when you agreed to these terms.'),
+        h('h4',null,'7. Changes'),h('p',null,brand+' may change or end the rewards program. Changes will be posted here with a new version date.'),
+        LIVE.test||!LIVE.on?h('p',{class:'tr-fine'},'This is a sample restaurant website. Points and orders here are for testing only.'):null),
+      h('div',{class:'tr-df'},h('span'),h('button',{type:'button',class:'tr-btn gold',onclick:closeTerms},'Close'))));
+    termsBox.hidden=false;
   }
   function useReward(r){
     const a=acct(); if(!a){ go('tr-rewards'); toast('Sign in first','Enter your phone number to use points.'); return; }
@@ -11881,7 +11934,7 @@ function tableOrder(C){
   }
   const rewards=h('section',{class:'tr-rewards',id:'tr-rewards'},h('div',{class:'o2-w tr-rw-in'},
     h('div',{class:'rv'},h('small',{class:'o2-label'},brand+' Rewards'),h('h2',null,'Eat well. Earn more.'),
-      h('p',{class:'tr-rw-lead'},'Earn 1 point for every dollar, online or in the restaurant. Check your points with just your phone number and use a reward at checkout.'),
+      h('p',{class:'tr-rw-lead'},'Earn 1 point for every dollar. Sign in with your phone number or email and a one-time code to check your points, earn on every order and use a reward at checkout.'),
       h('div',{class:'tr-tiers'},TR_REWARDS.map(r=>h('div',null,h('b',null,String(r.pts)),h('small',null,'points'),h('span',null,r.label))))),
     h('div',{class:'tr-portal rv'},h('div',{class:'tr-portal-h'},icon(I.star,20),h('b',null,'Check my points')),rewardsBody)));
 
@@ -11920,7 +11973,7 @@ function tableOrder(C){
       const rw=a?h('div',{class:'tr-drw'},h('div',{class:'tr-drw-h'},icon(I.star,16),h('b',null,a.pts+' points'),h('span',null,'Tap a reward to use it')),
         h('div',{class:'tr-drw-l'},TR_REWARDS.filter(r=>a.pts>=r.pts||S.reward===r.id).map(r=>h('button',{type:'button',class:S.reward===r.id?'on':null,onclick:()=>{ if(S.reward===r.id){ S.reward=''; save(); refresh(); } else useReward(r); drawCart(); }},r.label))),
         T.rw&&!T.rw.amt?h('p',{class:'tr-err'},'Add a '+(T.rw.r.group||'').toLowerCase().replace(/s$/,'')+' to use this reward.'):null)
-        :h('button',{type:'button',class:'tr-drw-in',onclick:()=>{ closeCart(); go('tr-rewards'); }},icon(I.star,16),'Sign in with your phone to use points');
+        :h('button',{type:'button',class:'tr-drw-in',onclick:()=>{ closeCart(); go('tr-rewards'); }},icon(I.star,16),'Sign in with your phone or email to use points');
       const where=S.mode==='delivery'?h('div',{class:'tr-where'},icon(I.car,18),h('div',null,h('b',null,T.q?'Delivery by '+P().name+' · '+T.q.eta+'–'+(T.q.eta+8)+' min':'Delivery'),h('span',null,S.addr||'No address yet')),h('button',{type:'button',class:'tr-link',onclick:()=>{ closeCart(); go('tr-order'); }},'Change'))
         :h('div',{class:'tr-where'},icon(I.store,18),h('div',null,h('b',null,'Pickup · about 20 min'),h('span',null,brand+', '+town)),h('button',{type:'button',class:'tr-link',onclick:()=>{ closeCart(); go('tr-order'); }},'Change'));
       const tips=h('div',{class:'tr-tips'},h('p',{class:'tr-lbl'},S.mode==='delivery'?'Tip your '+P().courier:'Tip the kitchen'),h('div',null,[0,0.15,0.18,0.2].map(p=>h('button',{type:'button',class:S.tip===p?'on':null,onclick:()=>{ S.tip=p; save(); drawCart(); }},p?Math.round(p*100)+'%':'None'))));
@@ -11930,8 +11983,15 @@ function tableOrder(C){
       return;
     }
     const a=acct();
+    if(!a){
+      put(drawer,head,h('div',{class:'tr-db'},
+        h('div',{class:'tr-gate'},icon(I.star,20),h('div',null,h('b',null,'Sign in to place your order'),h('span',null,'Enter your mobile number or email and we’ll send a one-time code. Every order is tied to you, so your points always count, on any phone.'))),
+        signInForm(),sumRows(T)),
+        h('div',{class:'tr-df'},h('button',{type:'button',class:'tr-link',onclick:()=>{ step='cart'; drawCart(); }},'Back'),h('button',{type:'button',class:'tr-btn gold',disabled:true},'Place order · '+trMoney(T.total))));
+      return;
+    }
     const nm=h('input',{type:'text',class:'tr-in',autocomplete:'name',placeholder:'Full name',value:info.name,'aria-label':'Full name'});
-    const ph=h('input',{type:'tel',class:'tr-in',autocomplete:'tel',placeholder:'Mobile number',value:info.phone||(LIVE.on?(S.lm&&/^\(/.test(S.lm.label)?S.lm.label:''):(S.session?fmtPhone(S.session):'')),'aria-label':'Mobile number'});
+    const ph=h('input',{type:'tel',class:'tr-in',autocomplete:'tel',placeholder:'Mobile number',value:info.phone||(LIVE.on?(S.lm&&/^\(/.test(S.lm.label)?S.lm.label:''):(/^\d{10}$/.test(S.session)?fmtPhone(S.session):'')),'aria-label':'Mobile number'});
     const em=LIVE.on?h('input',{type:'email',class:'tr-in',autocomplete:'email',placeholder:'Email for your receipt (optional)',value:info.email||'','aria-label':'Email'}):null;
     const nt=h('input',{type:'text',class:'tr-in',placeholder:S.mode==='delivery'?'Gate code, door, building (optional)':'Notes for the kitchen (optional)',value:info.notes,'aria-label':'Notes'});
     const err=h('p',{class:'tr-err','aria-live':'polite'});
@@ -11949,7 +12009,7 @@ function tableOrder(C){
       const msg=await placeLive(); if(msg){ err.textContent=msg; b.disabled=false; b.textContent=label; } };
     put(drawer,head,h('div',{class:'tr-db'},
       h('p',{class:'tr-lbl'},'Your details'),nm,ph,em,nt,pay,
-      h('p',{class:'tr-fine'},(a?'You’ll earn ':'Earn ')+Math.floor(T.food)+' points with this order'+(a?'.':': we enroll your number automatically.')),
+      h('p',{class:'tr-fine'},'Signed in as '+(LIVE.on?a.label:(/@/.test(S.session)?S.session:fmtPhone(S.session)))+'. You’ll earn '+Math.floor(T.food)+' points with this order.'),
       sumRows(T),err),
       h('div',{class:'tr-df'},h('button',{type:'button',class:'tr-link',onclick:()=>{ step='cart'; drawCart(); }},'Back'),h('button',{type:'button',class:'tr-btn gold',onclick:place},'Place order · '+trMoney(T.total))));
     setTimeout(()=>nm.focus(),60);
@@ -11972,20 +12032,20 @@ function tableOrder(C){
     if(!liveIdem) liveIdem=('w'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g,'').slice(0,40);
     const T=totals();
     const r=await post({action:'rest_order',idem:liveIdem,source:t.token,name:info.name,phone:info.phone,email:info.email,notes:info.notes,mode:S.mode,provider:S.provider,addr:S.addr,
-      tip:Math.round(S.tip*100),reward:T.rw&&T.rw.amt?S.reward:'',mtoken:S.mtoken||'',items:S.cart.map(l=>({id:l.id,qty:l.qty}))});
+      tip:Math.round(S.tip*100),reward:T.rw&&T.rw.amt?S.reward:'',mtoken:mtoken,items:S.cart.map(l=>({id:l.id,qty:l.qty}))});
     if(!r.ok){
       if(r.error!=='network') liveIdem='';
-      if(r.error==='signin'){ S.mtoken=''; S.lm=null; S.reward=''; save(); }
+      if(r.error==='signin'){ mtoken=''; S.lm=null; S.reward=''; save(); setTimeout(()=>drawCart(),1500); }
       return {declined:'Your card was declined. Try another card.',network:'Connection problem. Tap Place order again. You won’t be charged twice.',busy:'Too many orders from this number. Wait a few minutes and try again.',
-        signin:'Sign in to rewards again to use your reward.',points:'Not enough points for that reward.',rewarditem:'Add the reward item to your order first.',address:'Add your delivery address.',
+        signin:'Your sign-in ended. Sign in again with a new code to place this order.',points:'Not enough points for that reward.',rewarditem:'Add the reward item to your order first.',address:'Add your delivery address.',
         nodelivery:'Online delivery isn’t available yet. Choose pickup.',phone:'Add a 10-digit mobile number.',email:'Check your email address.',empty:'Your order is empty.'}[r.error]||'Something went wrong and you were not charged. Try again.';
     }
     liveIdem=''; const o=r.order;
     S.orders.unshift({id:o.no,key:o.key,live:true,stage:0,at:Date.now(),mode:o.mode,provider:o.prov,addr:o.addr,name:info.name,notes:info.notes,
       lines:o.lines.map(l=>({name:l.name,qty:l.qty,price:l.price/100})),sub:o.sub,disc:o.disc,reward:o.reward,tax:o.tax,del:o.del,tip:o.tip,total:o.total,eta:o.eta,miles:o.miles,pts:o.pts,receipt:o.receipt,speed:1});
-    S.orders=S.orders.slice(0,10); S.cart=[]; S.reward=''; if(r.member) setMember(r.member); save();
+    S.orders=S.orders.slice(0,10); S.cart=[]; S.reward=''; mtoken=''; S.lm=null; save();
     closeCart(); refresh(); openTrack(o.no);
-    toast('Order placed','Order #'+o.no+' is in the kitchen. You earned '+o.pts+' points'+(r.member?'.':' on '+info.phone+'.'),6000);
+    toast('Order placed','Order #'+o.no+' is in the kitchen. You earned '+o.pts+' points. Your balance is now '+r.member.pts+'.',7000);
     return '';
   }
 
@@ -11994,15 +12054,14 @@ function tableOrder(C){
     const T=totals(), now=Date.now();
     const id=(now.toString(36).slice(-4)+Math.floor(Math.random()*36).toString(36)).toUpperCase();
     const lines=S.cart.map(l=>{ const it=menu.find(m=>m.id===l.id); return it?{name:it.name,qty:l.qty,price:it.price}:null; }).filter(Boolean);
-    const phone=info.phone.replace(/\D/g,'').slice(-10);
-    if(!S.accounts[phone]) S.accounts[phone]={pts:0,history:[]};
-    const ac=S.accounts[phone], pts=Math.floor(T.food);
-    if(T.rw&&T.rw.amt&&S.session===phone) ac.pts=Math.max(0,ac.pts-T.rw.r.pts);
-    ac.pts+=pts; ac.history.unshift({when:new Date(now).toLocaleDateString([], {month:'short',day:'numeric'}),what:lines.map(l=>l.qty+' '+l.name).join(', ').slice(0,48),pts}); ac.history=ac.history.slice(0,8);
+    const ac=S.accounts[S.session]; if(!ac) return;
+    const pts=Math.floor(T.food), used=T.rw&&T.rw.amt?T.rw.r.pts:0;
+    ac.pts=Math.max(0,ac.pts-used)+pts;
+    ac.history.unshift({when:new Date(now).toLocaleDateString([], {month:'short',day:'numeric'}),what:'Order #'+id+(used?' (used '+T.rw.r.label.toLowerCase()+')':''),pts:pts-used}); ac.history=ac.history.slice(0,8);
     const o={id,at:now,mode:S.mode,provider:S.provider,addr:S.addr,name:info.name,notes:info.notes,lines,sub:T.sub,disc:T.disc,reward:T.rw&&T.rw.amt?T.rw.r.label:'',tax:T.tax,del:T.del,tip:T.tip,total:T.total,eta:T.q?T.q.eta:20,miles:T.Q?T.Q.miles:0,pts,speed:1};
-    S.orders.unshift(o); S.orders=S.orders.slice(0,10); S.cart=[]; S.reward=''; save();
+    S.orders.unshift(o); S.orders=S.orders.slice(0,10); S.cart=[]; S.reward=''; S.session=''; save();
     closeCart(); refresh(); openTrack(o.id);
-    toast('Order placed','Order #'+o.id+' · you earned '+pts+' points.',5000);
+    toast('Order placed','Order #'+o.id+' · you earned '+pts+' points. Your balance is now '+ac.pts+'.',6000);
   }
 
   /* ---------- tracking ----------
@@ -12154,7 +12213,7 @@ function tableOrder(C){
       C.phoneTxt?h('a',{class:'tr-btn line',href:C.tel||null},icon(I.call,17),'Call '+C.phoneTxt):null),
     C.hasHours?h('div',{class:'tr-hours rv'},h('small',{class:'o2-label'},'Hours'),osHours(C).map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v)))):null));
   const foot=h('footer',{class:'o2-foot'},h('div',{class:'o2-w o2-foot-in'},h('span',{class:'o2-foot-mark'},brand),
-    h('div',{class:'o2-foot-cols'},h('div',null,h('small',null,'Order'),h('div',{class:'o2-foot-nav'},jump('tr-order','Menu'),jump('tr-rewards','Rewards'))),
+    h('div',{class:'o2-foot-cols'},h('div',null,h('small',null,'Order'),h('div',{class:'o2-foot-nav'},jump('tr-order','Menu'),jump('tr-rewards','Rewards'),h('button',{type:'button',class:'tr-foot-terms',onclick:()=>openTerms()},'Rewards & Text Terms'))),
       h('div',null,h('small',null,'Visit'),h('p',null,town)),
       C.phoneTxt?h('div',null,h('small',null,'Call'),h('p',null,h('a',{href:C.tel||null},C.phoneTxt))):null),
     h('small',{class:'o2-copy'},'© '+new Date().getFullYear()+' '+brand)));
@@ -12178,8 +12237,8 @@ function tableOrder(C){
     drawPortal(); drawOwner();
     if(!drawer.hidden) drawCart();
   }
-  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!drawer.hidden) closeCart(); });
-  const page=h('div',{class:'demo o2 tr'},hero,bar,order,track,rewards,story,visit,owner,foot,drawer,scrim,mBar,toastBox);
+  addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(!termsBox.hidden) closeTerms(); else if(!drawer.hidden) closeCart(); });
+  const page=h('div',{class:'demo o2 tr'},hero,bar,order,track,rewards,story,visit,owner,foot,drawer,scrim,mBar,termsBox,toastBox);
   refresh();
   if(S.orders[0]&&Date.now()-S.orders[0].at<(S.orders[0].live?90:3)*60*1000) setTimeout(()=>openTrack(S.orders[0].id),200);
   if(!C.items.length) post({action:'rest_config'}).then(r=>{
@@ -12188,8 +12247,7 @@ function tableOrder(C){
     (r.menu||[]).forEach(m=>{ const it=menu.find(x=>x.id===m.id); if(it&&typeof m.price==='number') it.price=m.price; });
     testBar.hidden=!LIVE.test; S.reward='';
     if(!LIVE.delivery&&S.mode==='delivery') S.mode='pickup';
-    if(S.mtoken) post({action:'rest_member',mtoken:S.mtoken}).then(x=>{ if(x&&x.ok) setMember(x.member); else if(x&&x.error==='signin'){ S.mtoken=''; S.lm=null; } save(); refresh(); });
-    else S.lm=null;
+    S.lm=null; mtoken='';
     save(); refresh();
   });
   return page;

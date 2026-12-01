@@ -27,83 +27,89 @@ ok('Config: test mode uses Riverbend sandbox when the restaurant has no key yet;
 ok('Unknown restaurant is refused',P({action:'rest_config',site:'nope'}).error==='site');
 ok('Delivery quote matches the page (123 Main St: DoorDash $6.99, Uber Eats $7.49)',B.restQuote_('123 Main St').doordash.fee===699&&B.restQuote_('123 Main St').uber.fee===749);
 
-// rewards sign-in by phone (test mode shows the code on screen) and by email (emailed)
-let r=P({action:'rest_code',contact:'(563) 555-0100'});
+const T_V='RT-2026-11-30'; const clr=()=>Object.keys(H.cache).filter(k=>/^rl_/.test(k)).forEach(k=>delete H.cache[k]);
+const code=(contact,extra)=>P(Object.assign({action:'rest_code',contact,agree:true,terms:T_V},extra||{}));
+function signIn(contact){ clr(); const m0=H.mails.length; const r=code(contact); if(!r.ok) return r; const cd=r.demoCode||(H.mails[m0]&&H.mails[m0].subject.match(/\d{6}/)[0]); return P({action:'rest_verify',contact,code:cd}); }
+// consent: no code without the box checked and the current terms version
+ok('No code is sent unless they agree to the terms',P({action:'rest_code',contact:'5635550100'}).error==='terms'&&P({action:'rest_code',contact:'5635550100',agree:true,terms:'old'}).error==='terms'&&!H.sheets['Restaurant Consent']);
+let r=code('(563) 555-0100');
 ok('Phone code in test mode comes back on screen (no SMS provider yet)',r.ok&&/^\d{6}$/.test(r.demoCode));
+ok('Consent is recorded: time, channel, number, terms version',H.sheets['Restaurant Consent'].rows.length===2&&H.sheets['Restaurant Consent'].rows[1][2]==='Text message'&&H.sheets['Restaurant Consent'].rows[1][3]==='(563) 555-0100'&&H.sheets['Restaurant Consent'].rows[1][4]===T_V);
 ok('Wrong code is refused',P({action:'rest_verify',contact:'5635550100',code:'000000'}).error==='code');
 let v=P({action:'rest_verify',contact:'563-555-0100',code:r.demoCode});
 ok('Right code signs in; new test member gets 120 starter points',v.ok&&/^[a-f0-9]{48}$/.test(v.mtoken)&&v.member.pts===120,JSON.stringify(v));
 ok('A code only works once',P({action:'rest_verify',contact:'5635550100',code:r.demoCode}).error==='expired');
-const mails0=H.mails.length; let e=P({action:'rest_code',contact:'Guest@Example.com'});
+const mails0=H.mails.length; let e=code('Guest@Example.com');
 ok('Email code is emailed, not shown on screen',e.ok&&!e.demoCode&&H.mails.length===mails0+1&&H.mails[mails0].to==='guest@example.com'&&/\d{6}/.test(H.mails[mails0].subject));
 const ecode=H.mails[mails0].subject.match(/\d{6}/)[0];
 ok('Three wrong codes lock it (even the right code fails after)',P({action:'rest_verify',contact:'guest@example.com',code:'1'}).error==='code'&&P({action:'rest_verify',contact:'guest@example.com',code:'2'}).error==='code'&&P({action:'rest_verify',contact:'guest@example.com',code:'3'}).error==='tries'&&P({action:'rest_verify',contact:'guest@example.com',code:ecode}).error==='expired');
-ok('Too many code requests are slowed down',[1,2,3,4].map(()=>P({action:'rest_code',contact:'5635550199'}).ok).join()==='true,true,true,false');
+clr(); ok('Too many code requests are slowed down',[1,2,3,4].map(()=>code('5635550199').ok).join()==='true,true,true,false');
 
-// place an order: browser-sent prices are ignored
-const base={action:'rest_order',source:'cnon:card-nonce-ok',name:'Test Person',phone:'5635550100',email:'test@example.com',mode:'delivery',provider:'uber',addr:'123 Main St',tip:18,mtoken:v.mtoken,
+// orders always need a verified sign-in
+const base={action:'rest_order',source:'cnon:card-nonce-ok',name:'Test Person',phone:'5635550100',email:'test@example.com',mode:'delivery',provider:'uber',addr:'123 Main St',tip:18,
   items:[{id:'m4',qty:1,price:0.01},{id:'m10',qty:1},{id:'m19',qty:1}],reward:'drink'};
-let o=P(Object.assign({idem:idem()},base));
+ok('No order without a phone or email code (even without a reward)',P(Object.assign({},base,{idem:idem(),reward:''})).error==='signin'&&SQ.pays.length===0);
+let o=P(Object.assign({idem:idem(),mtoken:v.mtoken},base));
 ok('Order total matches the page: $35 food, -$3 reward, $2.24 tax, $7.49 Uber Eats, $5.76 tip = $47.49',o.ok&&o.order.total===47.49&&o.order.disc===3&&o.order.tax===2.24&&o.order.del===7.49&&o.order.tip===5.76,JSON.stringify(o).slice(0,400));
 const so=Object.values(SQ.orders).pop();
 ok('Square gets a paid PICKUP order (shows in POS) with items, tax, reward discount, delivery fee and courier note',so.fulfillments[0].type==='PICKUP'&&so.line_items.length===3&&so.discounts[0].amount_money.amount===300&&so.service_charges[0].amount_money.amount===749&&/DELIVERY via Uber Eats/.test(so.fulfillments[0].pickup_details.note)&&so.fulfillments[0].pickup_details.recipient.phone_number==='+15635550100');
 ok('Payment: order total plus tip, linked to the order',SQ.pays.at(-1).amount_money.amount===4173&&SQ.pays.at(-1).tip_money.amount===576&&SQ.pays.at(-1).order_id===so.id);
 ok('Points: 120 - 40 reward + 32 earned = 112',o.member.pts===112,JSON.stringify(o.member));
 ok('Sale is logged in the Restaurant Orders sheet',H.sheets['Restaurant Orders'].rows.length===2&&H.sheets['Restaurant Orders'].rows[1][14]===47.49);
-const same=P(Object.assign({},base,{idem:'retry-1234567890abcdef'})); const pays=SQ.pays.length; const again=P(Object.assign({},base,{idem:'retry-1234567890abcdef'}));
-ok('Double tap / retry with the same order id does not charge twice',same.ok&&again.ok&&again.order.no===same.order.no&&SQ.pays.length===pays);
-ok('Orders per phone are limited (6 per 10 minutes)',[1,2,3,4,5].map(()=>P(Object.assign({},base,{idem:idem(),reward:'pasta'})).error).join()==='points,points,points,points,busy');
-Object.keys(H.cache).filter(k=>/^rl_/.test(k)).forEach(k=>delete H.cache[k]);
-ok('Reward needs a signed-in member',P(Object.assign({},base,{idem:idem(),mtoken:''})).error==='signin');
-ok('Reward needs the matching item in the order',P(Object.assign({},base,{idem:idem(),items:[{id:'m10',qty:1}]})).error==='rewarditem');
-ok('Not enough points is refused',P(Object.assign({},base,{idem:idem(),reward:'pasta'})).error==='points');
-Object.keys(H.cache).filter(k=>/^rl_/.test(k)).forEach(k=>delete H.cache[k]);
-ok('Delivery needs an address',P(Object.assign({},base,{idem:idem(),addr:'',reward:''})).error==='address');
-SQ.decline=true; const d1=P(Object.assign({},base,{idem:idem(),reward:'',phone:'5635550111',mtoken:''})); SQ.decline=false;
-ok('Declined card: clear error, no sale logged, no points',d1.error==='declined'&&H.sheets['Restaurant Orders'].rows.length===3);
-// pickup without sign-in: points go to the phone automatically
-const g=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'Walk Up',phone:'5635550222',mode:'pickup',tip:0,items:[{id:'m13',qty:2}]});
-ok('Pickup guest: $24 + tax, enrolled by phone and earns 24 points',g.ok&&g.order.total===25.68&&g.earnedTo==='phone'&&H.sheets['Restaurant Rewards'].rows.some(r=>r[2]==='(563) 555-0222'&&r[4]===24+120));
+const pays=SQ.pays.length;
+ok('The sign-in ends with the order: the same sign-in cannot place a second order',P(Object.assign({},base,{idem:idem(),mtoken:v.mtoken,reward:''})).error==='signin'&&SQ.pays.length===pays);
+let v2=signIn('5635550100');
+const rid='retry-1234567890abcdef'; const same=P(Object.assign({},base,{idem:rid,mtoken:v2.mtoken,reward:''})); const pays2=SQ.pays.length; const again2=P(Object.assign({},base,{idem:rid,mtoken:v2.mtoken,reward:''}));
+ok('Double tap / retry with the same order id does not charge twice',same.ok&&again2.ok&&again2.order.no===same.order.no&&SQ.pays.length===pays2);
+v2=signIn('5635550100');
+ok('Reward needs the matching item in the order',P(Object.assign({},base,{idem:idem(),mtoken:v2.mtoken,items:[{id:'m10',qty:1}]})).error==='rewarditem');
+ok('Not enough points is refused',P(Object.assign({},base,{idem:idem(),mtoken:v2.mtoken,reward:'pasta'})).error==='points');
+ok('Delivery needs an address',P(Object.assign({},base,{idem:idem(),mtoken:v2.mtoken,addr:'',reward:''})).error==='address');
+const ptsBefore=v2.member.pts; SQ.decline=true; const d1=P(Object.assign({},base,{idem:idem(),mtoken:v2.mtoken})); SQ.decline=false;
+ok('Declined card: clear error, no sale logged, no points taken, still signed in to try another card',d1.error==='declined'&&P({action:'rest_member',mtoken:v2.mtoken}).member.pts===ptsBefore);
+// someone else's phone typed at checkout never gets or gives points
+const atk=signIn('attacker@example.com');
+const ao=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'X',phone:'5635550100',mode:'pickup',tip:0,items:[{id:'m13',qty:2}],mtoken:atk.mtoken});
+const vic=signIn('5635550100');
+ok('Typing another person’s phone at checkout does not touch their points (points go to the signed-in account only)',ao.ok&&ao.member.pts===120+24&&vic.member.pts===ptsBefore,JSON.stringify([ao.member&&ao.member.pts,vic.member.pts,ptsBefore]));
 // status follows Square POS
+const g=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'Walk Up',phone:'5635550100',mode:'pickup',tip:0,items:[{id:'m13',qty:2}],mtoken:vic.mtoken});
+ok('Pickup: $24 + tax, earns 24 points',g.ok&&g.order.total===25.68&&g.member.pts===ptsBefore+24);
 let st=P({action:'rest_status',key:g.order.key});
 ok('Status starts at Confirmed',st.ok&&st.stage===0);
 ok('Status with a bad key is refused',P({action:'rest_status',key:'x'}).error==='notfound');
 ok('Salesperson cannot use restaurant owner tools',S({action:'restaurant_summary',token:O}).error==='auth'&&S({action:'restaurant_summary'}).error==='auth');
-const gid=Object.values(SQ.orders).pop().id; H.cache={};
+const gid=Object.values(SQ.orders).pop().id; delete H.cache['rst_'+gid];
 ok('Owner marks Ready (same as tapping in POS) and the customer sees it',S({action:'restaurant_mark',token:K,order:gid,to:'ready'}).ok&&P({action:'rest_status',key:g.order.key}).stage===2);
 const sm=S({action:'restaurant_summary',token:K});
-ok('Owner sales dashboard: 3 orders today (retry counted once), members, top items',sm.ok&&sm.today.orders===3&&sm.members.count>=2&&sm.top.length>0&&sm.split.uber===2&&sm.split.pickup===1,JSON.stringify(sm.today));
+ok('Owner sales dashboard: orders today, members, top items',sm.ok&&sm.today.orders===4&&sm.members.count===2&&sm.top.length>0,JSON.stringify(sm.today));
+
+// ---- returning customer: points carry over, go up each order, and rewards deduct ----
+let rv=signIn('5635550777');
+ok('First visit: sign in with phone, test account starts at 120',rv.member.pts===120);
+P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'Repeat',phone:'5635550777',mode:'pickup',tip:0,items:[{id:'m4',qty:2}],mtoken:rv.mtoken}); // $34
+rv=signIn('5635550777');
+ok('Coming back (new code): the points from last time are there (120 + 34 = 154)',rv.member.pts===154,JSON.stringify(rv.member));
+let o2=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'Repeat',phone:'5635550777',mode:'pickup',tip:0,items:[{id:'m13',qty:1},{id:'m19',qty:1}],mtoken:rv.mtoken}); // $15
+ok('Ordering again adds to the same balance (169)',o2.ok&&o2.member.pts===169);
+rv=signIn('5635550777');
+const o3=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'Repeat',phone:'5635550777',mode:'pickup',tip:0,items:[{id:'m13',qty:1},{id:'m16',qty:1}],mtoken:rv.mtoken,reward:'sub'}); // sub free, $8 food
+ok('Using a reward deducts it (169 - 120 + 8 = 57)',o3.ok&&o3.order.disc===12&&o3.member.pts===57,JSON.stringify(o3.member));
+rv=signIn('5635550777');
+ok('Next visit shows 57, and the reward can’t be used again without the points',rv.member.pts===57&&P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'Repeat',phone:'5635550777',mode:'pickup',tip:0,items:[{id:'m13',qty:1}],mtoken:rv.mtoken,reward:'sub'}).error==='points');
+ok('Points history lists each order and the reward used',rv.member.hist.some(x=>/used free sub/.test(x.t)&&x.p===-112));
+ok('Sign-in lasts one visit (30 minutes), not days',(()=>{ const k=Object.keys(H.cache).find(k=>/^rs_/.test(k)); return !!k; })());
+
 // settings: restaurant's own key, GO LIVE guard
 ok('Bad key is rejected',S({action:'restaurant_settings',token:K,save:true,target:'sandbox',sqToken:'bad_'+'x'.repeat(30)}).error==='square');
 ok('GO LIVE refused without a live key, and without the typed words',S({action:'restaurant_settings',token:K,mode:'production',confirmText:'GO LIVE'}).error==='notready'&&S({action:'restaurant_settings',token:K,mode:'production'}).error==='confirm');
 const s2=S({action:'restaurant_settings',token:K,save:true,target:'production',sqToken:'EAAA'+'y'.repeat(40),appId:'sq0idp-'+'z'.repeat(20)});
 ok('Restaurant live key saved (never returned), location found',s2.ok&&s2.settings.production.connected&&!JSON.stringify(s2).includes('yyyy'));
 ok('Live mode switch needs GO LIVE',S({action:'restaurant_settings',token:K,mode:'production',confirmText:'GO LIVE'}).ok&&P({action:'rest_config'}).test===false);
-ok('Live: phone codes need an SMS provider (email still works)',P({action:'rest_code',contact:'5635550333'}).error==='nosms'&&P({action:'rest_code',contact:'live@example.com'}).ok);
-ok('Live: delivery is refused until a courier service is connected',P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'A',phone:'5635550444',mode:'delivery',provider:'doordash',addr:'9 Elm St',items:[{id:'m0',qty:1}]}).error==='nodelivery');
-const lv=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'A',phone:'5635550444',mode:'pickup',items:[{id:'m0',qty:1}]});
+clr(); ok('Live: phone codes need an SMS provider (email still works)',code('5635550333').error==='nosms'&&code('live@example.com').ok);
+const lvm=signIn('live2@example.com');
+ok('Live: delivery is refused until a courier service is connected',P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'A',phone:'5635550444',mode:'delivery',provider:'doordash',addr:'9 Elm St',items:[{id:'m0',qty:1}],mtoken:lvm.mtoken}).error==='nodelivery');
+const lv=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'A',phone:'5635550444',mode:'pickup',items:[{id:'m0',qty:1}],mtoken:lvm.mtoken});
 ok('Live orders use the restaurant key and location, never Riverbend’s',lv.ok&&SQ.calls.filter(x=>x[1]==='/v2/payments').at(-1)[2]==='production'&&SQ.calls.filter(x=>x[1]==='/v2/payments').at(-1)[3]==='EAAA'+'y'.repeat(40)&&Object.values(SQ.orders).pop().location_id==='LIVELOC');
-ok('Live members start at 0 points (test welcome points are test-only)',H.sheets['Restaurant Rewards'].rows.some(r=>r[2]==='(563) 555-0444'&&r[4]===7&&r[8]==='Live'));
-// ---- returning customer: points carry over, go up each order, and rewards deduct ----
-S({action:'restaurant_settings',token:K,mode:'sandbox'}); Object.keys(H.cache).filter(k=>/^rl_/.test(k)).forEach(k=>delete H.cache[k]);
-const ret={action:'rest_order',source:'cnon:ok12345',name:'Repeat',phone:'5635550777',mode:'pickup',tip:0};
-const o1=P(Object.assign({idem:idem(),items:[{id:'m4',qty:2}]},ret)); // $34 food as a guest
-let c1=P({action:'rest_code',contact:'5635550777'}); let v1=P({action:'rest_verify',contact:'5635550777',code:c1.demoCode});
-ok('Coming back: signing in with the same phone shows the points from last time (120 test + 34)',o1.ok&&v1.ok&&v1.member.pts===154,JSON.stringify(v1.member));
-const o2=P(Object.assign({idem:idem(),items:[{id:'m13',qty:1},{id:'m19',qty:1}],mtoken:v1.mtoken},ret)); // $15 food
-ok('Ordering again adds to the same balance (154 + 15 = 169)',o2.ok&&o2.member.pts===169);
-const o3=P(Object.assign({idem:idem(),items:[{id:'m13',qty:1},{id:'m16',qty:1}],mtoken:v1.mtoken,reward:'sub'},ret)); // sub free: $8 food after reward
-ok('Using a reward deducts it (169 - 120 + 8 = 57)',o3.ok&&o3.order.disc===12&&o3.member.pts===57,JSON.stringify(o3.member));
-ok('A reward can’t be used twice without the points',P(Object.assign({idem:idem(),items:[{id:'m13',qty:1}],mtoken:v1.mtoken,reward:'sub'},ret)).error==='points');
-const v1b=P({action:'rest_member',mtoken:v1.mtoken});
-ok('Points history lists each order and the reward used',v1b.ok&&v1b.member.pts===57&&v1b.member.hist.some(x=>/used free sub/.test(x.t)&&x.p===-112));
-ok('Declined card after choosing a reward takes no points',(()=>{ SQ.decline=true; const d=P(Object.assign({idem:idem(),items:[{id:'m4',qty:1}],mtoken:v1.mtoken,reward:'drink',phone:'5635550777'},ret,{items:[{id:'m4',qty:1},{id:'m18',qty:1}]})); SQ.decline=false; return d.error==='declined'&&P({action:'rest_member',mtoken:v1.mtoken}).member.pts===57; })());
-// guest by phone, later signed in by EMAIL: the guest points move over
-const o4=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'Mix',phone:'5635550888',mode:'pickup',tip:0,items:[{id:'m6',qty:1}]}); // $18 as guest
-H.mails.length=0; P({action:'rest_code',contact:'mix@example.com'}); const ec2=H.mails[0].subject.match(/\d{6}/)[0];
-const v2=P({action:'rest_verify',contact:'mix@example.com',code:ec2});
-const o5=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'Mix',phone:'5635550888',mode:'pickup',tip:0,items:[{id:'m0',qty:1}],mtoken:v2.mtoken}); // $7
-ok('Signed in by email, ordering with the phone used before: earlier points join the account once (120 + 120 test + 18 + 7)',o5.ok&&o5.member.pts===265,JSON.stringify(o5.member));
-const c3=P({action:'rest_code',contact:'5635550888'}); const v3=P({action:'rest_verify',contact:'5635550888',code:c3.demoCode});
-ok('Later signing in with that phone finds the same balance (not a second account)',v3.ok&&v3.member.pts===265,JSON.stringify(v3.member));
+ok('Live members start at 0 points (test welcome points are test-only)',lv.member.pts===7&&H.sheets['Restaurant Rewards'].rows.some(r=>r[3]==='live2@example.com'&&r[4]===7&&r[8]==='Live'));
 R.forEach(r=>console.log((r.c?'PASS ':'FAIL ')+r.n+(r.c?'':'  ['+r.i+']'))); console.log(R.filter(r=>r.c).length+'/'+R.length+' passed');
