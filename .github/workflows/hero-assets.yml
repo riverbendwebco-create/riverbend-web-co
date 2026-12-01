@@ -12,38 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
-          mkdir -p assets-src/andshawarma/drinks assets-src/pano/thumbs
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/21bc2750-ee31-409f-acd3-428d49c11c17.png" -o "assets-src/andshawarma/drinks/tea-unsweet.png" || echo "MISSING tea-unsweet"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/6ba77860-c99b-496a-99ab-48ff2eeee329.jpeg" -o "assets-src/andshawarma/drinks/freez-blue.png" || echo "MISSING freez-blue"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/59dad245-55fc-4752-8f80-4b47e7cde991.jpeg" -o "assets-src/andshawarma/drinks/coke.png" || echo "MISSING coke"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/10a51aaa-ae14-4e1c-8cdf-68a12d366018.png" -o "assets-src/andshawarma/drinks/coke-zero.png" || echo "MISSING coke-zero"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/b6efe219-24f2-4d2e-b119-f621c119445c.jpeg" -o "assets-src/andshawarma/drinks/lychee.png" || echo "MISSING lychee"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/3eeb1672-4cdf-45ae-bf4b-bdea37957a01.png" -o "assets-src/andshawarma/drinks/pom-malt.png" || echo "MISSING pom-malt"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/96605f1b-f4f6-4366-ab7d-3e02909c3002.png" -o "assets-src/andshawarma/drinks/peach-malt.png" || echo "MISSING peach-malt"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/2e23da4a-eecc-46b8-aff6-e64d2415b254.png" -o "assets-src/andshawarma/drinks/lemon-malt.png" || echo "MISSING lemon-malt"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/c444f02e-d977-4673-b0c4-90dab243b85d.png" -o "assets-src/andshawarma/drinks/water.png" || echo "MISSING water"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/b9077690-fda9-41e4-a5f5-05e262cf4262.png" -o "assets-src/andshawarma/drinks/jarritos-orange.png" || echo "MISSING jarritos-orange"
-          curl -fsSL -A "$UA" "https://popmenucloud.com/cdn-cgi/image/width=800,height=800,fit=scale-down,format=png/wrdgpexv/1e1ef6ad-9b86-4917-b933-a8b4e2ab2db6.png" -o "assets-src/andshawarma/drinks/jarritos-pine.png" || echo "MISSING jarritos-pine"
-          curl -fsSL "https://api.polyhaven.com/assets?t=hdris" -o assets-src/pano/all.json
-          python3 - <<'PY'
-          import json, subprocess
-          d=json.load(open('assets-src/pano/all.json'))
-          keys=['restaurant','cafe','café','bar','pub','kitchen','dining','diner','bistro','cozy','lounge','tavern','coffee','canteen','food','shop','hotel','hall','interior','room','house','living']
-          hits=[]
-          for k,v in d.items():
-            t=' '.join([k,v.get('name','')]+v.get('tags',[])+v.get('categories',[])).lower()
-            if 'indoor' not in v.get('categories',[]): continue
-            score=sum(3 if w in ('restaurant','cafe','café','bar','pub','kitchen','dining','diner','bistro','tavern','coffee','canteen') else 1 for w in keys if w in t)
-            hits.append((score,k,v.get('name',''),v.get('tags',[])))
-          hits.sort(reverse=True)
-          out=open('assets-src/pano/candidates.txt','w')
-          for s,k,n,tg in hits[:60]: out.write(f"{s}\t{k}\t{n}\t{','.join(tg)}\n")
-          out.close()
-          for s,k,n,tg in hits[:40]:
-            subprocess.run(['curl','-fsSL',f'https://cdn.polyhaven.com/asset_img/thumbs/{k}.png?width=480&height=240','-o',f'assets-src/pano/thumbs/{k}.png'])
-          PY
-          ls assets-src/pano/thumbs | wc -l; head -40 assets-src/pano/candidates.txt
+          mkdir -p assets-src/pano/full
+          for k in warm_restaurant bush_restaurant warm_restaurant_night; do curl -fsSL "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/$k.jpg" -o assets-src/pano/full/$k.jpg || echo MISSING $k; done
+          ls -la assets-src/pano/full
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
