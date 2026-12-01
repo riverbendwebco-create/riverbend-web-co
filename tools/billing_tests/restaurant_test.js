@@ -33,15 +33,15 @@ function signIn(contact){ clr(); const m0=H.mails.length; const r=code(contact);
 // consent: no code without the box checked and the current terms version
 ok('No code is sent unless they agree to the terms',P({action:'rest_code',contact:'5635550100'}).error==='terms'&&P({action:'rest_code',contact:'5635550100',agree:true,terms:'old'}).error==='terms'&&!H.sheets['Restaurant Consent']);
 let r=code('(563) 555-0100');
-ok('Phone code in test mode comes back on screen (no SMS provider yet)',r.ok&&/^\d{6}$/.test(r.demoCode));
+ok('Test mode: the code is always 1111, shown on screen',r.ok&&r.demoCode==='1111');
 ok('Consent is recorded: time, channel, number, terms version',H.sheets['Restaurant Consent'].rows.length===2&&H.sheets['Restaurant Consent'].rows[1][2]==='Text message'&&H.sheets['Restaurant Consent'].rows[1][3]==='(563) 555-0100'&&H.sheets['Restaurant Consent'].rows[1][4]===T_V);
 ok('Wrong code is refused',P({action:'rest_verify',contact:'5635550100',code:'000000'}).error==='code');
 let v=P({action:'rest_verify',contact:'563-555-0100',code:r.demoCode});
 ok('Right code signs in; new test member gets 120 starter points',v.ok&&/^[a-f0-9]{48}$/.test(v.mtoken)&&v.member.pts===120,JSON.stringify(v));
 ok('A code only works once',P({action:'rest_verify',contact:'5635550100',code:r.demoCode}).error==='expired');
 const mails0=H.mails.length; let e=code('Guest@Example.com');
-ok('Email code is emailed, not shown on screen',e.ok&&!e.demoCode&&H.mails.length===mails0+1&&H.mails[mails0].to==='guest@example.com'&&/\d{6}/.test(H.mails[mails0].subject));
-const ecode=H.mails[mails0].subject.match(/\d{6}/)[0];
+ok('Test mode email: code 1111, nothing is emailed',e.ok&&e.demoCode==='1111'&&H.mails.length===mails0);
+const ecode='1111';
 ok('Three wrong codes lock it (even the right code fails after)',P({action:'rest_verify',contact:'guest@example.com',code:'1'}).error==='code'&&P({action:'rest_verify',contact:'guest@example.com',code:'2'}).error==='code'&&P({action:'rest_verify',contact:'guest@example.com',code:'3'}).error==='tries'&&P({action:'rest_verify',contact:'guest@example.com',code:ecode}).error==='expired');
 clr(); ok('Too many code requests are slowed down',[1,2,3,4].map(()=>code('5635550199').ok).join()==='true,true,true,false');
 
@@ -106,7 +106,9 @@ ok('GO LIVE refused without a live key, and without the typed words',S({action:'
 const s2=S({action:'restaurant_settings',token:K,save:true,target:'production',sqToken:'EAAA'+'y'.repeat(40),appId:'sq0idp-'+'z'.repeat(20)});
 ok('Restaurant live key saved (never returned), location found',s2.ok&&s2.settings.production.connected&&!JSON.stringify(s2).includes('yyyy'));
 ok('Live mode switch needs GO LIVE',S({action:'restaurant_settings',token:K,mode:'production',confirmText:'GO LIVE'}).ok&&P({action:'rest_config'}).test===false);
-clr(); ok('Live: phone codes need an SMS provider (email still works)',code('5635550333').error==='nosms'&&code('live@example.com').ok);
+clr(); const lm0=H.mails.length; const lc=code('live@example.com');
+ok('Live: phone codes need an SMS provider; email codes are real random 6-digit codes, emailed, never shown',code('5635550333').error==='nosms'&&lc.ok&&!lc.demoCode&&H.mails.length===lm0+1&&/\d{6}/.test(H.mails[lm0].subject)&&H.mails[lm0].subject.match(/\d{6}/)[0]!=='111111');
+ok('Live: 1111 does not work',P({action:'rest_verify',contact:'live@example.com',code:'1111'}).error==='code');
 const lvm=signIn('live2@example.com');
 ok('Live: delivery is refused until a courier service is connected',P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'A',phone:'5635550444',mode:'delivery',provider:'doordash',addr:'9 Elm St',items:[{id:'m0',qty:1}],mtoken:lvm.mtoken}).error==='nodelivery');
 const lv=P({action:'rest_order',idem:idem(),source:'cnon:ok12345',name:'A',phone:'5635550444',mode:'pickup',items:[{id:'m0',qty:1}],mtoken:lvm.mtoken});

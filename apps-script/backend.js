@@ -3696,7 +3696,7 @@ function outUnsub_(t) {
    Prices, tax, delivery fee and rewards are always computed here, never trusted from the browser.
    Test mode uses Square's sandbox. If the restaurant has not given a sandbox key yet, Riverbend's own
    SANDBOX key is used for testing. The live (production) key is only ever the restaurant's own. */
-var REST_V = '2026-11-30c';
+var REST_V = '2026-11-30d';
 var REST_SITES = {
   'test-restaurant-demo': { name: 'Cortelli’s', town: 'Dubuque', tax: 7, prep: 20, menu: [
     ['Starters', 'Garlic Bread', 700], ['Starters', 'Bruschetta', 1000], ['Starters', 'Caesar Salad', 900], ['Starters', 'Fried Calamari', 1300],
@@ -3717,6 +3717,7 @@ var REST_PROV = { doordash: 'DoorDash', uber: 'Uber Eats' };
 var REST_TIPS = [0, 15, 18, 20];
 /* Rewards & Text Terms version shown next to the sign-in box. Any wording change on the page needs a new version here too. */
 var REST_TERMS_V = 'RT-2026-11-30';
+var REST_TEST_CODE = '1111'; // test (sandbox) mode only
 var REST_SESSION_SEC = 1800; // a sign-in lasts one visit (30 min) and ends when an order is placed
 
 function restToday_() { return Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd'); }
@@ -3827,14 +3828,16 @@ function restCode_(S, c, d) {
   if (!restLimit_('code:' + S.id + ct.v, 3, 600) || !restLimit_('codeall', 60, 600)) return { ok: false, error: 'busy' };
   if (ct.kind === 'phone' && c.env !== 'sandbox') return { ok: false, error: 'nosms' }; // texting needs an SMS provider (not connected yet)
   restConsentLog_(S, c, ct);
-  var code = String(100000 + Math.floor(Math.random() * 900000));
+  // Test mode only: the code is always 1111 and nothing is texted or emailed. Live mode uses a random 6-digit code.
+  var code = c.env === 'sandbox' ? REST_TEST_CODE : String(100000 + Math.floor(Math.random() * 900000));
   CacheService.getScriptCache().put('rc_' + sha256Hex_(S.id + '|' + c.env + '|' + ct.v), JSON.stringify({ h: sha256Hex_('rc:' + code + ct.v), t: 0 }), 600);
   var out = { ok: true, kind: ct.kind };
-  if (ct.kind === 'email') {
+  if (c.env === 'sandbox') out.demoCode = code;
+  else if (ct.kind === 'email') {
     MailApp.sendEmail({ to: ct.v, subject: 'Your ' + S.cfg.name + ' rewards code: ' + code, name: S.cfg.name,
       body: 'Your ' + S.cfg.name + ' rewards code is ' + code + '.\n\nIt works for 10 minutes. If you did not ask for this, you can ignore this email.' + (c.env === 'sandbox' ? '\n\n(Test mode)' : ''),
       htmlBody: '<div style="font-family:Arial,sans-serif;font-size:16px;color:#2B1A12"><p>Your ' + S.cfg.name + ' rewards code is</p><p style="font-size:30px;font-weight:bold;letter-spacing:6px">' + code + '</p><p style="color:#6B5A4E">It works for 10 minutes. If you did not ask for this, you can ignore this email.</p></div>' });
-  } else out.demoCode = code; // test mode only: shown on screen in place of a text message
+  }
   return out;
 }
 /* Proof of consent: who agreed, how (text or email), to which terms version, and when. */

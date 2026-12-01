@@ -11851,7 +11851,7 @@ function tableOrder(C){
   function signedInToast(pts){ toast('You’re signed in','You have '+pts+' points.'); }
   function signInForm(){
     if(pending){
-      const codeIn=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'6',class:'tr-in tr-code',placeholder:'••••••','aria-label':'6-digit code'});
+      const codeIn=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'6',class:'tr-in tr-code',placeholder:pending.test?'1111':'••••••','aria-label':'Sign-in code'});
       const err=h('p',{class:'tr-err','aria-live':'polite'});
       const verify=async()=>{
         if(LIVE.on){ const r=await post({action:'rest_verify',contact:pending.contact,code:codeIn.value});
@@ -11862,7 +11862,7 @@ function tableOrder(C){
         const k=pending.key; pending=null; if(!S.accounts[k]) S.accounts[k]={pts:TR_START_PTS,history:[]}; S.session=k; save(); refresh(); signedInToast(S.accounts[k].pts); };
       codeIn.addEventListener('keydown',e=>{ if(e.key==='Enter') verify(); });
       setTimeout(()=>codeIn.focus(),50);
-      return h('div',{class:'tr-signin'},h('p',{class:'tr-lbl'},'Enter the 6-digit code we '+(pending.kind==='email'?'emailed to ':'texted to ')+pending.show),codeIn,err,
+      return h('div',{class:'tr-signin'},h('p',{class:'tr-lbl'},pending.test?'Enter your code for '+pending.show:'Enter the 6-digit code we '+(pending.kind==='email'?'emailed to ':'texted to ')+pending.show),pending.test?h('p',{class:'tr-testcard'},'Test mode: the code is 1111.'):null,codeIn,err,
         h('button',{type:'button',class:'tr-btn gold wide',onclick:verify},'Sign in'),h('button',{type:'button',class:'tr-link',onclick:()=>{ pending=null; refresh(); }},'Use a different number or email'));
     }
     const inp=h('input',{type:'text',inputmode:'email',autocomplete:'email',class:'tr-in',placeholder:'Mobile number or email','aria-label':'Mobile number or email'});
@@ -11875,13 +11875,12 @@ function tableOrder(C){
       if(LIVE.on){
         const r=await post({action:'rest_code',contact:v,agree:true,terms:TERMS_V});
         if(!r.ok){ err.textContent={contact:'Enter a 10-digit mobile number or an email address.',busy:'Too many codes. Wait a few minutes and try again.',nosms:'Text codes are not set up yet. Use your email instead.',terms:'Please refresh the page to see the latest terms.'}[r.error]||'Something went wrong. Try again.'; return; }
-        pending={contact:v,kind:r.kind,show:r.kind==='email'?v.toLowerCase():fmtPhone(digits)}; refresh();
-        if(r.demoCode) toast('Text message (test mode)',brand+': '+r.demoCode+' is your rewards sign-in code. Once texting is connected this arrives by text.',14000); else toast('Check your email','We sent a 6-digit code to '+v+'.',6000);
+        pending={contact:v,kind:r.kind,show:r.kind==='email'?v.toLowerCase():fmtPhone(digits),test:!!r.demoCode}; refresh();
+        if(!r.demoCode) toast('Check your email','We sent a 6-digit code to '+v+'.',6000);
         return; }
       if(!isEmail&&digits.length!==10){ err.textContent='Enter a 10-digit mobile number or an email address.'; return; }
       if(isEmail&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){ err.textContent='Check your email address.'; return; }
-      pending={key:isEmail?v.toLowerCase():digits,kind:isEmail?'email':'phone',show:isEmail?v.toLowerCase():fmtPhone(digits),code:String(100000+Math.floor(Math.random()*900000)),tries:0,exp:Date.now()+10*60*1000}; refresh();
-      toast(isEmail?'Email (demo)':'Text message (demo)',brand+': '+pending.code+' is your rewards sign-in code. On the live site this arrives by '+(isEmail?'email.':'text.'),14000); };
+      pending={key:isEmail?v.toLowerCase():digits,kind:isEmail?'email':'phone',show:isEmail?v.toLowerCase():fmtPhone(digits),code:'1111',test:true,tries:0,exp:Date.now()+10*60*1000}; refresh(); };
     inp.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
     return h('div',{class:'tr-signin'},h('p',{class:'tr-lbl'},'Mobile number or email'),inp,
       h('label',{class:'tr-agree'},agree,h('span',null,'I agree to the ',h('button',{type:'button',class:'tr-link in',onclick:e=>{ e.preventDefault(); openTerms(); }},'Rewards & Text Terms'),'.')),
