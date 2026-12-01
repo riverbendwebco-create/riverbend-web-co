@@ -1,0 +1,60 @@
+10	comfy_cafe	Comfy Café	shop,coffee,cafe,couch,table,store,backplates
+9	glasshouse_interior	Glasshouse Interior	large windows,bed,kitchen,dining table,fireplace,vintage carpet,cozy,panoramic,vista
+9	cowboy_town_saloon	Cowboy Town Saloon	saloon,western decor,wild west,restaurant,table,chair,bar,dining
+7	warm_restaurant_night	Warm Restaurant Night	restaurant,seat,chair,bench,animal skin,dining,rafters,window,table,tiles,cozy,fireplace
+7	warm_restaurant	Warm Restaurant	window,table,restaurant,chair,tiles,bench,animal skin,rafters,dining,cozy,fireplace,seat
+7	warm_bar	Warm Bar	pub,bar,stool,bench,counter,fridge,bottle,rafters,cozy,drinks,tiles,wood
+6	sundowner_deck	Sundowner Deck	patio,restaurant,table,chair,cafe,sea view,ocean,wooden deck,covered terrace
+6	boma	Boma	bench,restaurant,arch,brick,rafters,cafe,seat,flag
+5	kiara_interior	Kiara Interior	tile,table,fridge,window,door,glass,kitchen,lounge
+5	abandoned_workshop_02	Abandoned Workshop 02	abandoned,warehouse,concrete,bare,empty,overgrown,backplates
+5	abandoned_workshop	Abandoned workshop	abandoned,warehouse,rubble,brick,pillar,bare,empty,backplates
+4	studio_country_hall	Studio Country Hall	studio,wood,rustic,kitchen,chair,ladder,carpet,backplates
+4	newman_cafeteria	Newman Cafeteria	lockers,fluorescent,brick,table,school,university,hallway
+4	interior_construction	Interior Construction	bare,construction,brick,wood,chipboard,empty,backplates
+4	empty_workshop	Empty Workshop	bare,empty,clean,spacious,brick,concrete,wood
+4	colorful_studio	Colorful Studio	couch,bar,bottle,incandescent,set,lounge,backplates
+4	abandoned_hall_01	Abandoned Hall 01	hall,window,abandoned,empty,bare
+4	abandoned_factory_canteen_02	Abandoned Factory Canteen 02	hall,abandoned,industrial,boxes,backplates
+4	abandoned_factory_canteen_01	Abandoned Factory Canteen 01	hall,abandoned,fluorescent,industrial,backplates,backplates
+3	zwartkops_pit	Zwartkops Pit	race,track,pit,parking,concrete,covered,barrier,pillar,backplates
+3	warm_reception_dinner	Warm Reception Dinner	lamp,windows,table,chair,chandelier,fireplace,barn door,concrete floor,rustic,wedding,banquet,exposed brick
+3	rostock_arches	Rostock Arches	europe,architecture,germany,street,restaurant,city,square,building,town,arch
+3	machine_shop_03	Machine Shop 03	hall,industrial,machine,warehouse,workshop
+3	machine_shop_02	Machine Shop 02	workshop,hall,warehouse,industrial,machine,metal
+3	machine_shop_01	Machine Shop 01	workshop,hall,warehouse,industrial,machine,metal
+3	industrial_wooden_attic	Industrial Wooden Attic	wooden floor,rafters,machine,rustic,beam ceiling,loft,old factory,barn,whitewashed walls
+3	hayloft	Hayloft	barn,farm,hay,timber,rafters,pallet,rural,rustic
+3	events_hall_interior	Events Hall Interior	warehouse,concrete floor,high ceiling,rustic walls,metal roof,white chairs
+3	christmas_photo_studio_07	Christmas Photo Studio 07	kitchen,chair,umbrella,wood,wooden floor,table,window,plant,christmas,backplates
+3	chapel_day	Chapel Day	chair,bench,cross,altar,barrel,seat,church,pew,stained glass,religion
+3	bush_restaurant	Bush Restaurant	table,chair,restaurant,window,door
+3	brown_photostudio_04	Brown Photostudio 04	studio,couch,bed,window,table,kitchen,plant,curtain,backplates
+3	brown_photostudio_02	Brown Photostudio 02	bed,studio,fluorescent,window,couch,chair,photo,table,kitchen,fridge,backplates
+3	blinds	Blinds	kitchen,window,counter,table
+3	bank_vault	Bank Vault	cage,bars,concrete,fluorescent,bare,empty,industrial
+3	abandoned_bakery	Abandoned Bakery	abandoned,empty,industrial,windows,bare,rubble,brick,concrete,backplates
+2	rostock_laage_airport	Rostock-Laage Airport	airport,hall,warehouse,high ceiling,tiles,europe,building,aviation,museum,modern
+2	relax_inn_seaview_suite	Relax Inn Seaview Suite	hotel,bed,bedroom,window,clock,table,balcony,sliding glass door,wicker ottoman,chaise
+2	newman_locker_room	Newman Locker Room	lockers,fluorescent,brick,school,university,concrete ceiling,hallway
+2	lythwood_lounge	Lythwood Lounge	couch,warm,lounge,lamp,room
+2	industrial_workshop_foundry	Industrial Workshop Foundry	industrial,warehouse,workshop,machine,tools
+2	industrial_pipe_and_valve_02	Industrial Pipe & Valve 02	industrial,lamp,warehouse,workshop
+2	industrial_pipe_and_valve_01	Industrial Pipe & Valve 01	workshop,lamp,industrial,warehouse
+2	hotel_room	Hotel Room	bed,tv,table,chair,mirror,window,curtain,lamp,hotel
+2	hangar_interior	Hangar Interior	hangar,plane,airport,concrete,aviation,warehouse
+2	fireplace	Fireplace	fire,couch,room,lounge
+2	autoshop_01	Autoshop 01	garage,warehouse,industrial,car,workshop
+2	auto_service	Auto Service	workshop,warehouse,industrial,concrete,backplates
+2	anniversary_lounge	Anniversary Lounge	window,room,couch,lamp,carpet,table
+2	aircraft_workshop_01	Aircraft Workshop 01	workshop,industrial,warehouse,scaffold
+1	yoga_room	Yoga Room	mirror,gym,wooden floor,window,high ceiling,backplates
+1	yaris_interior_garage	Yaris Interior Garage	car,driver,seat,garage
+1	wrestling_gym	Wrestling Gym	gym,exercise,mat,windows,empty,hall,fitness,backplates
+1	workshop	Workshop	fluorescent,lamp,table,workshop,machine,tools,concrete,mess
+1	wooden_lounge	Wooden Lounge	couch,wood,lamp,table
+1	witsand_woolshop	Witsand Woolshop	shop,table,wool,wood,yarn,spinning wheel,crochet,fabric,colorful
+1	voortrekker_interior	Voortrekker Interior	arch,architecture,tile,window,door,museum,sculpture
+1	vintage_measuring_lab	Vintage Measuring Lab	machine,industrial,workshop,laboratory
+1	university_workshop	University Workshop	machine,workshop,tools,carpentry,workbench,spacious,industrial,concrete floor,high ceiling
+1	unfinished_office_night	Unfinished Office Night	room,empty,construction,office,door,white
