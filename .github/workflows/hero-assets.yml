@@ -11,10 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
       - run: |
-          mkdir -p assets-src/pano/full
-          for k in warm_restaurant bush_restaurant warm_restaurant_night; do curl -fsSL "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/$k.jpg" -o assets-src/pano/full/$k.jpg || echo MISSING $k; done
-          ls -la assets-src/pano/full
+          mkdir -p assets-src/video/clips assets-src/video/thumbs; cd assets-src/video
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
+          for id in 5528188 5528189 5780019 37047000 36122692 5528328 5528332 5528072 5780182 25823079 34554206 5528080 11899429 5528184 5528174 34679289; do
+            curl -fsSL -A "$UA" -o raw.mp4 "https://www.pexels.com/download/video/$id/" || { echo "FAIL $id"; continue; }
+            ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration -of csv=p=0 raw.mp4 | head -1 | sed "s/^/$id /"
+            ffmpeg -v error -y -i raw.mp4 -t 14 -vf "scale=1280:-2" -an -c:v libx264 -crf 22 -preset veryfast clips/$id.mp4
+            for t in 1 4 8; do ffmpeg -v error -y -ss $t -i clips/$id.mp4 -frames:v 1 -vf scale=480:-2 thumbs/${id}_$t.jpg; done
+            rm -f raw.mp4
+          done
+          ls -la clips
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
