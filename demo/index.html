@@ -6016,6 +6016,91 @@ input,textarea,select{font-size:16px}
  .db-deal-art b{font-size:2rem}.db-rec{padding-left:0}}
 @media (prefers-reduced-motion:reduce){.db-t77,.db-tblue{animation:none}}
 .pt.nx>.pt-tabs{position:fixed;left:0;right:0;bottom:0;z-index:60}
+/* ===== D&D owner portal (ad) ===== */
+.ad .db-shell{min-height:calc(100vh - 36px)}
+.ad-ribbon{display:flex;justify-content:space-between;gap:12px;padding:8px 18px;font-size:.82rem;color:#A8B6CC;background:#02050D;border-bottom:1px solid rgba(77,163,255,.2)}.ad-ribbon a{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.ad-side{top:0}.ad-tag{margin:-14px 0 18px;text-align:center;font-size:.72rem;letter-spacing:.22em;color:#4DA3FF;font-weight:700}
+.ad-side .db-nav button{min-height:54px;font-size:.98rem}
+.ad-swap{margin-top:auto;position:relative;z-index:1;display:flex;align-items:center;gap:10px;justify-content:center;min-height:46px;border-radius:12px;border:1px solid rgba(77,163,255,.35);color:#DCE5F3;text-decoration:none;font-size:.92rem}
+.ad-topm,.ad-tabs{display:none}
+.ad-main{min-width:0;padding:28px 30px 60px}
+.ad-page{display:flex;flex-direction:column;gap:20px;max-width:1240px}
+.ad-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ad-head h1{margin:0;font-family:var(--cd);font-weight:800;font-size:2.3rem;color:#fff;line-height:1.05}.ad-head p{margin:4px 0 0;color:#A8B6CC}
+.ad-acts,.ad-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(77,163,255,.4);background:rgba(12,26,58,.9);color:#fff;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ad-btn svg{color:#4DA3FF}.ad-btn.pri{background:linear-gradient(180deg,#2470ff,#0c3aa6);border-color:rgba(120,185,255,.7)}.ad-btn.pri svg{color:#fff}
+.ad-btn.ghost{background:transparent}.ad-btn.dang{border-color:rgba(255,90,110,.5);color:#FFC2CB}.ad-btn.dang svg{color:#FF5A6E}
+.ad-btn:hover{filter:brightness(1.12)}
+.ad-card{border:1px solid rgba(77,163,255,.32);border-radius:18px;background:linear-gradient(180deg,rgba(12,26,58,.88),rgba(4,10,26,.94));padding:18px 20px;min-width:0}
+.ad-ch{display:flex;align-items:center;gap:12px;margin-bottom:14px}.ad-ch h2{flex:1;margin:0;font-family:var(--cd);font-weight:700;font-size:1.35rem;color:#fff}
+.ad-ci{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(31,107,255,.16);color:#4DA3FF;flex:none}
+.ad-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ad-kpi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border-radius:18px;border:1px solid rgba(77,163,255,.32);background:linear-gradient(180deg,rgba(12,26,58,.88),rgba(4,10,26,.94));color:#fff;font:inherit;text-align:left;cursor:pointer}
+.ad-kpi small{margin-top:10px;color:#A8B6CC;font-size:.9rem}.ad-kpi b{font-family:var(--cd);font-size:2.1rem;line-height:1}.ad-kpi p{margin:4px 0 0;color:#8FA3C7;font-size:.85rem}
+.ad-kpi.hot{border-color:rgba(255,90,110,.55)}.ad-kpi.hot .ad-ci{background:rgba(255,90,110,.15);color:#FF5A6E}.ad-kpi.warn{border-color:rgba(255,196,80,.5)}.ad-kpi.warn .ad-ci{background:rgba(255,196,80,.14);color:#FFC450}
+.ad-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.ad-list{display:flex;flex-direction:column;gap:8px}
+.ad-li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:#fff;font:inherit;text-align:left;cursor:pointer;width:100%}
+.ad-li>div{flex:1;min-width:0}.ad-li b{display:block}.ad-li small{display:block;color:#A8B6CC;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ad-li>svg{color:#8FA3C7;flex:none}
+.ad-li-i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;flex:none;background:rgba(31,107,255,.16);color:#4DA3FF}.ad-li-i.r{background:rgba(255,90,110,.15);color:#FF5A6E}.ad-li-i.y{background:rgba(255,196,80,.14);color:#FFC450}.ad-li-i.m{background:rgba(148,163,189,.14);color:#A8B6CC}
+.ad-b{display:inline-flex;align-items:center;padding:3px 9px;border-radius:7px;font-size:.78rem;font-weight:700;white-space:nowrap}.ad-b.g{background:rgba(61,220,132,.14);color:#3DDC84}.ad-b.r{background:rgba(255,90,110,.15);color:#FF8A9A}.ad-b.y{background:rgba(255,196,80,.14);color:#FFC450}.ad-b.b{background:rgba(31,107,255,.18);color:#8EC2FF}.ad-b.m{background:rgba(148,163,189,.14);color:#A8B6CC}
+.ad-mut{color:#8FA3C7;margin:0}.ad-empty{padding:14px 4px}
+.ad-bars{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}.ad-bars>div{display:grid;grid-template-columns:70px 1fr 30px;align-items:center;gap:10px}.ad-bars i{height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}.ad-bars em{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#1F6BFF,#4DA3FF)}.ad-bars b{text-align:right}
+.ad-kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ad-kv>div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03)}.ad-kv small{display:block;color:#8FA3C7;font-size:.8rem}.ad-kv b{color:#fff;font-size:.98rem}
+.ad-log{display:flex;flex-direction:column;gap:8px}.ad-log p{margin:0;color:#DCE5F3;font-size:.94rem}.ad-log small{color:#8FA3C7;margin-right:4px}.ad-log.tall{max-height:420px;overflow:auto}
+.ad-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.ad-col{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:rgba(4,10,26,.6);border:1px solid rgba(77,163,255,.18);min-width:0}
+.ad-col-h{display:flex;justify-content:space-between;align-items:center;padding:2px 4px}.ad-col-h b{color:#fff}.ad-col-h span{min-width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(31,107,255,.2);color:#8EC2FF;font-weight:700;font-size:.85rem}
+.ad-rq{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:linear-gradient(180deg,rgba(14,30,66,.95),rgba(6,14,34,.95));border:1px solid rgba(77,163,255,.28)}
+.ad-rq.urg{border-color:rgba(255,90,110,.6);box-shadow:0 0 0 1px rgba(255,90,110,.2)}
+.ad-rq-h{display:flex;align-items:center;gap:10px}.ad-rq-h>div{flex:1;min-width:0}.ad-rq-h b{display:block;color:#fff}.ad-rq-h small{color:#8FA3C7;font-size:.8rem}
+.ad-rq p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#fff;font-size:.94rem}.ad-rq p.ad-mut{color:#A8B6CC;font-size:.88rem}
+.ad-drv{color:#8EC2FF!important}.ad-drv svg{color:#4DA3FF}
+.ad-rq-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ad-rq-a .ad-btn{min-height:40px;padding:0 12px;font-size:.88rem}
+.ad-search{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:52px;border-radius:14px;border:1px solid rgba(77,163,255,.35);background:rgba(4,10,26,.8);color:#8FA3C7}.ad-search input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:16px;min-height:50px}
+.ad-chips{display:flex;flex-wrap:wrap;gap:8px}.ad-chips button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(77,163,255,.3);background:transparent;color:#DCE5F3;font:inherit;font-size:.9rem;cursor:pointer}.ad-chips button.on{background:#1F6BFF;border-color:#4DA3FF;color:#fff;font-weight:700}
+.ad-table{display:flex;flex-direction:column}
+.ad-tr{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:12px;padding:12px 8px;border:0;border-bottom:1px solid rgba(255,255,255,.07);background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;width:100%}
+.ad-tr:hover{background:rgba(31,107,255,.07)}.ad-th{cursor:default;color:#8FA3C7;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}.ad-th:hover{background:none}
+.ad-who{display:flex;align-items:center;gap:12px;min-width:0}.ad-who>span{min-width:0}.ad-who b{display:block}.ad-who small{display:block;color:#8FA3C7;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-av{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;flex:none;background:linear-gradient(180deg,#2470ff,#0c3aa6);color:#fff;font-weight:700}.ad-av.sm{width:38px;height:38px;font-size:.85rem}
+.ad-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ad-plan{display:flex;flex-direction:column;gap:12px}.ad-plan-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ad-plan h2{margin:0;font-family:var(--cd);font-size:1.6rem;color:#fff}.ad-plan-h small{color:#8FA3C7}
+.ad-plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.ad-plan li{display:flex;gap:8px;align-items:flex-start;color:#DCE5F3;font-size:.9rem}.ad-plan li svg{color:#3DDC84;flex:none;margin-top:3px}
+.ad-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ad-f{display:flex;flex-direction:column;gap:6px;color:#A8B6CC;font-size:.85rem;font-weight:600;min-width:0}
+.ad-f input,.ad-f select,.ad-note-add textarea{width:100%;min-height:46px;padding:0 12px;border-radius:11px;border:1px solid rgba(77,163,255,.35);background:#050B1A;color:#fff;font:inherit;font-size:16px}
+.ad-money{display:flex;align-items:center;border-radius:11px;border:1px solid rgba(77,163,255,.35);background:#050B1A}.ad-money i{padding-left:12px;color:#8FA3C7;font-style:normal}.ad-money input{border:0;background:none}
+.ad-foot{margin:6px 0 0;color:#8FA3C7;font-size:.82rem}
+.ad-perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.ad-perk{display:flex;flex-direction:column;gap:12px}.ad-perk-h{display:flex;gap:12px;align-items:center}.ad-perk-h b{display:block;color:#fff}.ad-perk-h small{color:#8FA3C7;font-size:.82rem}
+.ad-roles{margin-top:14px;display:flex;flex-direction:column;gap:6px}.ad-roles p{margin:0;color:#A8B6CC;font-size:.88rem}.ad-roles b{color:#fff}
+.ad-sub{margin:18px 0 10px;font-family:var(--cd);font-size:1.15rem;color:#fff}
+.ad-modal{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end;background:rgba(0,3,10,.65)}.ad-modal[hidden]{display:none}
+.ad-sheet{width:min(520px,100%);height:100%;overflow:auto;background:linear-gradient(180deg,#0B1733,#050A18);border-left:1px solid rgba(77,163,255,.35);box-shadow:-20px 0 40px rgba(0,0,0,.5)}
+.ad-sheet-h{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:#0B1733;border-bottom:1px solid rgba(255,255,255,.08)}.ad-sheet-h h2{margin:0;font-family:var(--cd);font-size:1.5rem;color:#fff}
+.ad-sheet-b{padding:18px 20px 40px;display:flex;flex-direction:column;gap:12px}
+.ad-x{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:none;color:#fff;cursor:pointer;flex:none}
+.ad-mtop{display:flex;align-items:center;gap:14px}.ad-mtop>div{flex:1;min-width:0}.ad-mtop p{margin:0;color:#A8B6CC;font-size:.88rem}
+.ad-sample{margin:0;padding:8px 12px;border-radius:10px;background:rgba(255,196,80,.1);color:#FFD98A;font-size:.85rem}
+.ad-chk{display:flex;gap:10px;align-items:center;color:#A8B6CC;font-size:.88rem}.ad-chk input{width:20px;height:20px}
+.ad-count{font-family:var(--cd);font-size:2rem;font-weight:800;color:#fff;min-width:40px}
+.ad-notes{display:flex;flex-direction:column;gap:8px}.ad-notes p{margin:0;color:#DCE5F3;font-size:.92rem}.ad-notes small{color:#8FA3C7}
+.ad-note-add{display:flex;flex-direction:column;gap:8px}.ad-note-add textarea{padding:10px 12px;min-height:70px}.ad-note-add .ad-btn{align-self:flex-start}
+.ad-toast{position:fixed;left:50%;bottom:24px;z-index:120;transform:translate(-50%,30px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:12px;background:#0F2A5E;border:1px solid #4DA3FF;color:#fff;font-weight:600;transition:.25s;max-width:90vw;text-align:center}.ad-toast.on{opacity:1;transform:translate(-50%,0)}
+body.ad-lock{overflow:hidden}
+.pt-rlinks{display:flex;gap:16px;flex:none}
+.ad-who b.ad-av,.ad-li b.ad-av{display:grid}
+.pt.nx>.ad-modal{position:fixed;z-index:100}.pt.nx>.ad-toast{position:fixed;z-index:120}.pt.nx>.ad-topm{position:sticky}
+@media (max-width:1180px){.ad-kpis{grid-template-columns:1fr 1fr}.ad-board{grid-template-columns:1fr 1fr}.ad-plans,.ad-perks{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.ad .db-shell{grid-template-columns:96px minmax(0,1fr)}.ad-tag,.ad-swap span{display:none}}
+@media (max-width:820px){.ad .db-shell{display:block}.ad .db-side{display:none}
+ .ad-topm{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;padding:10px 16px;background:rgba(2,5,13,.96);border-bottom:1px solid rgba(77,163,255,.2)}.ad-topm img{height:38px;width:auto}.ad-topm b{flex:1;color:#fff;font-family:var(--cd);font-size:1.15rem}.ad-topm .ad-btn{min-height:40px;padding:0 12px}
+ .ad .pt-tabs.ad-tabs{display:flex!important}
+ .ad-main{padding:18px 14px calc(100px + env(safe-area-inset-bottom))}.ad-head h1{font-size:1.9rem}.ad-head .ad-acts{width:100%}.ad-head .ad-btn{flex:1}
+ .ad-kpis{gap:10px}.ad-kpi{padding:14px}.ad-kpi b{font-size:1.7rem}.ad-two,.ad-board,.ad-plans,.ad-perks,.ad-grid2{grid-template-columns:1fr}
+ .ad-card{padding:16px 14px}.ad-th{display:none}.ad-tr{grid-template-columns:1fr 1fr;gap:6px 12px;padding:14px 4px}.ad-tr .ad-who{grid-column:1/-1}.ad-tr>span[data-l]::before{content:attr(data-l);display:block;color:#8FA3C7;font-size:.75rem}
+ .ad-sheet{width:100%;border-left:0}.ad-ribbon{font-size:.75rem;padding:6px 12px}.ad-toast{bottom:calc(96px + env(safe-area-inset-bottom))}}
 /* real map (OpenStreetMap tiles) */
 .dd-osm{position:absolute;inset:0;overflow:hidden;background:#dfe3e8}
 .dd-osm-t img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;filter:saturate(.85)}
@@ -7015,6 +7100,7 @@ function build(d){
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='sunshine'){ document.body.className='t-sn'; const pg=sunshine(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='rollin'){ document.body.className='t-ri'; const cat=new URLSearchParams(location.search).get('view')==='catering'; const pg=cat?rollinCatering(C):rollin(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); if(cat){ document.title="Catering | "+(C.name||''); scrollTo(0,0); } else if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView(),60); } return; }
+  if(C.variant==='roadside'&&new URLSearchParams(location.search).get('view')==='admin'){ document.body.className='t-pt'; document.title=(C.name||'')+' | Owner portal concept'; root.replaceChildren(rdAdmin(C)); return; }
   if(C.variant==='roadside'&&new URLSearchParams(location.search).get('view')==='portal'){ document.body.className='t-pt'; document.title=(C.name||'')+' | Member portal concept'; root.replaceChildren(rdPortal(C)); return; }
   if(C.variant==='roadside'){ document.body.className='t-rd'; const pg=roadside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); rdNav(pg); return; }
   if(C.variant==='realty'){ document.body.className='t-rt'; const pg=realty(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -12219,6 +12305,183 @@ function roadside(C){
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
   return h('div',{class:'rd'},nav,h('main',null,hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
 }
+/* ---------- D&D owner portal concept (?view=admin): sample members, edits stay in this browser ---------- */
+Object.assign(RD_I,{
+ users:['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z','M22 21v-2a4 4 0 0 0-3-3.9','M16 3.1a4 4 0 0 1 0 7.8'],
+ grid:['M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z'],
+ dollar:['M12 2v20','M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],
+ gear:['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z','M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'],
+ search:['M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z','m21 21-4.3-4.3'],
+ x:['M18 6 6 18','M6 6l12 12'],
+ pause:['M7 4h3v16H7zM14 4h3v16h-3z'],
+ play:['M6 4l14 8-14 8z'],
+ edit:['M12 20h9','M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'],
+ trash:['M3 6h18','M8 6V4h8v2','M19 6l-1 14H6L5 6'],
+ dl:['M12 3v12','m7 10 5 5 5-5','M5 21h14'],
+ more:['M5 12h.01M12 12h.01M19 12h.01'],
+ refresh:['M21 12a9 9 0 1 1-3-6.7L21 8','M21 3v5h-5']
+});
+function rdAdmin(C){
+  const X=C.x, dq='?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||'');
+  const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
+  const CL=/^img\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
+  const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]);
+  const svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||k;
+  if(!document.getElementById('rdFonts')) document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap'}));
+  const KEY='ddAdmin:'+(new URLSearchParams(location.search).get('d')||''), QKEY='ddQueue:'+(new URLSearchParams(location.search).get('d')||'');
+  const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const day=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const tm=d=>new Date(d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const now=Date.now(), D=864e5;
+  const nextFirst=k=>{ const d=new Date(); d.setHours(9,0,0,0); d.setDate(1); d.setMonth(d.getMonth()+1+(k||0)); return +d; };
+  /* sample data: invented people, clearly labeled in the UI */
+  function seed(){
+    const pl=(X.plans||[]).filter(p=>p&&p.name).map(p=>({name:p.name,sub:p.sub||'',mo:+p.mo||0,yr:+p.yr||0,feat:(p.feat||[]).map(f=>f[0])}));
+    const names=['Alex Sample','Jordan Miller','Taylor Brooks','Casey Hoffman','Morgan Weber','Riley Schmitt','Jamie Kluesner','Drew Freiburger','Avery Lange','Quinn Reuter','Parker Duehr','Hayden Bahl','Logan Tigges','Reese Kremer','Cameron Ludwig','Skyler Jaeger','Rowan Kurt','Emerson Fett'];
+    const cars=['2018 Chevrolet Silverado','2020 Ford F-150','2017 Honda CR-V','2019 Toyota Camry','2021 Jeep Grand Cherokee','2016 Subaru Outback','2022 Chevrolet Equinox','2015 Ford Escape','2020 Ram 1500'];
+    const st=['active','active','active','active','active','past_due','active','active','paused','active','active','canceling','active','active','past_due','active','active','active'];
+    const members=names.map((n,i)=>{ const p=pl[[1,0,2,1,1,0,2,1,0,1,2,0,1,1,0,2,1,0][i]%Math.max(1,pl.length)]||{name:'Plus'}; const yr=i%4===2;
+      return {id:'DDR-P-'+(454143+i*37),name:n,email:n.toLowerCase().replace(/[^a-z]+/g,'.')+'@example.com',phone:'(563) 555-01'+String(10+i).padStart(2,'0'),plan:p.name,bill:yr?'annual':'monthly',status:st[i],joined:now-(40+i*23)*D,next:st[i]==='past_due'?now-(3+i%5)*D:yr?now+(30+i*11)*D:nextFirst(),cars:[cars[i%cars.length]],used:i%3,notes:[],sample:true}; });
+    const reqs=[
+      {id:'R-1042',mem:members[3].id,svc:'tow',loc:'US-20 near Peosta, IA',t:now-12*60e3,status:'new',pri:'Urgent'},
+      {id:'R-1041',mem:members[6].id,svc:'jump',loc:'Kennedy Mall parking lot, Dubuque',t:now-35*60e3,status:'assigned',driver:'',truck:'',eta:'',pri:'Standard'},
+      {id:'R-1039',mem:members[1].id,svc:'tire',loc:'Hwy 61 mile marker 128',t:now-3*36e5,status:'done',pri:'Standard',driver:'',truck:''}];
+    return {plans:pl,members,reqs,perks:(X.perks||[]).filter(p=>Array.isArray(p)&&p[0]).map(p=>({name:p[0],cat:p[1]||'',addr:p[2]||'',phone:p[3]||'',offer:p[4]||''})),team:[{name:'You',email:'',role:'Owner'}],log:[{t:now,txt:'Owner portal opened with sample data'}],v:1};
+  }
+  let S; try{ S=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ S=null; } if(!S||S.v!==1) S=seed();
+  const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+  const log=txt=>{ S.log.unshift({t:Date.now(),txt}); S.log=S.log.slice(0,60); save(); };
+  /* requests sent from the member portal on this device */
+  const queue=()=>{ try{ return JSON.parse(localStorage.getItem(QKEY)||'[]'); }catch(e){ return []; } };
+  const putQueue=q=>{ try{ localStorage.setItem(QKEY,JSON.stringify(q)); }catch(e){} };
+  const allReqs=()=>[...queue().map(r=>Object.assign({live:true},r)),...S.reqs].sort((a,b)=>b.t-a.t);
+  const updReq=(r,ch)=>{ if(r.live){ const q=queue(); const x=q.find(y=>y.id===r.id); if(x){ Object.assign(x,ch); putQueue(q); } } else { const x=S.reqs.find(y=>y.id===r.id); if(x) Object.assign(x,ch); save(); } };
+  const memOf=id=>S.members.find(m=>m.id===id);
+  const planOf=n=>S.plans.find(p=>p.name===n)||{mo:0,yr:0,name:n};
+  const perMonth=m=>m.status==='paused'||m.status==='canceled'?0:m.bill==='annual'?planOf(m.plan).yr/12:planOf(m.plan).mo;
+  const STAT={active:['Active','g'],past_due:['Past due','r'],paused:['Paused','y'],canceling:['Cancels at period end','y'],canceled:['Canceled','m']};
+  const badge=s=>h('span',{class:'ad-b '+(STAT[s]||['','m'])[1]},(STAT[s]||[s])[0]);
+  const RS={new:['New','r'],assigned:['Driver assigned','b'],enroute:['On the way','b'],done:['Completed','g'],canceled:['Canceled','m']};
+  const rbadge=s=>h('span',{class:'ad-b '+(RS[s]||['','m'])[1]},(RS[s]||[s])[0]);
+  const toastEl=h('div',{class:'ad-toast',role:'status','aria-live':'polite'});
+  const toast=t=>{ toastEl.textContent=t; toastEl.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>toastEl.classList.remove('on'),2600); };
+  const modalWrap=h('div',{class:'ad-modal',hidden:true,onclick:e=>{ if(e.target===modalWrap) closeModal(); }});
+  const closeModal=()=>{ modalWrap.hidden=true; modalWrap.replaceChildren(); document.body.classList.remove('ad-lock'); };
+  const modal=(title,...kids)=>{ modalWrap.replaceChildren(h('div',{class:'ad-sheet',role:'dialog','aria-modal':'true','aria-label':title},h('div',{class:'ad-sheet-h'},h('h2',null,title),h('button',{type:'button',class:'ad-x','aria-label':'Close',onclick:closeModal},rdI('x',20))),h('div',{class:'ad-sheet-b'},...kids))); modalWrap.hidden=false; document.body.classList.add('ad-lock'); };
+  const field=(label,inp)=>h('label',{class:'ad-f'},h('span',null,label),inp);
+  const btn=(txt,ic,fn,cls)=>h('button',{type:'button',class:'ad-btn'+(cls?' '+cls:''),onclick:fn},ic?rdI(ic,17):null,h('span',null,txt));
+  const card=(title,ic,right,...kids)=>h('section',{class:'ad-card'},title?h('div',{class:'ad-ch'},ic?h('span',{class:'ad-ci'},rdI(ic,20)):null,h('h2',null,title),right||null):null,...kids);
+  const head=(t,sub,...acts)=>h('div',{class:'ad-head'},h('div',null,h('h1',null,t),sub?h('p',null,sub):null),acts.length?h('div',{class:'ad-acts'},...acts):null);
+  let cur='dash', arg=null; const view=h('div',{class:'ad-view'}); const navBtns={};
+  function go(k,a){ cur=k; arg=a; Object.entries(navBtns).forEach(([n,bs])=>bs.forEach(b=>b.classList.toggle('on',n===k))); view.replaceChildren(PAGES[k](a)); window.scrollTo({top:0}); }
+  const refresh=()=>go(cur,arg);
+
+  /* member detail sheet */
+  function openMember(m){
+    const draw=()=>{ const p=planOf(m.plan);
+      modal(m.name,
+        h('div',{class:'ad-mtop'},h('b',{class:'ad-av'},m.name.split(' ').map(w=>w[0]).join('').slice(0,2)),h('div',null,h('p',null,m.id+' · joined '+day(m.joined)),h('p',null,m.phone+' · '+m.email)),badge(m.status)),
+        m.sample?h('p',{class:'ad-sample'},'Sample member for the demo. Not a real person.'):null,
+        h('div',{class:'ad-kv'},[['Plan',m.plan+' · '+(m.bill==='annual'?money(p.yr)+'/yr':money(p.mo)+'/mo')],['Next charge',m.status==='paused'?'Paused':m.status==='canceled'?'None':m.status==='past_due'?'Overdue since '+day(m.next):day(m.next)],['Vehicles',m.cars.join(', ')||'None'],['Free services used',String(m.used)]].map(([k,v])=>h('div',null,h('small',null,k),h('b',null,v)))),
+        h('h3',{class:'ad-sub'},'Subscription'),
+        h('div',{class:'ad-grid2'},
+          field('Plan',h('select',{onchange:e=>{ const o=m.plan; m.plan=e.target.value; log(m.name+': plan '+o+' → '+m.plan); toast('Plan changed to '+m.plan); draw(); refresh(); }},S.plans.map(pl=>h('option',{value:pl.name,selected:pl.name===m.plan},pl.name+' · '+money(pl.mo)+'/mo')))),
+          field('Billing',h('select',{onchange:e=>{ m.bill=e.target.value; log(m.name+': billing set to '+m.bill); toast('Billing set to '+m.bill); draw(); refresh(); }},[['monthly','Monthly'],['annual','Yearly']].map(([v,t])=>h('option',{value:v,selected:m.bill===v},t))))),
+        h('div',{class:'ad-row'},
+          m.status==='paused'?btn('Resume','play',()=>{ m.status='active'; m.next=nextFirst(); log(m.name+': subscription resumed'); toast('Resumed'); draw(); refresh(); }):m.status!=='canceled'?btn('Pause','pause',()=>{ m.status='paused'; log(m.name+': subscription paused'); toast('Paused. No charges until you resume it.'); draw(); refresh(); }):null,
+          m.status==='canceling'||m.status==='canceled'?btn('Reactivate','refresh',()=>{ m.status='active'; m.next=nextFirst(); log(m.name+': reactivated'); toast('Reactivated'); draw(); refresh(); },'pri'):btn('Cancel at period end','x',()=>{ if(!confirmBox.checked){ toast('Check the box to confirm the cancellation'); return; } m.status='canceling'; log(m.name+': set to cancel at period end'); toast('Will cancel at the end of the paid period'); draw(); refresh(); },'dang'),
+          m.status==='past_due'?btn('Mark paid','check',()=>{ m.status='active'; m.next=nextFirst(); log(m.name+': past-due balance marked paid'); toast('Marked paid'); draw(); refresh(); },'pri'):null),
+        m.status!=='canceling'&&m.status!=='canceled'?h('label',{class:'ad-chk'},confirmBox,'I talked with the member and they want to cancel'):null,
+        h('h3',{class:'ad-sub'},'Free services'),
+        h('div',{class:'ad-row'},h('span',{class:'ad-count'},String(m.used)),btn('Record one used','plus',()=>{ m.used++; log(m.name+': free service recorded'); draw(); }),m.used?btn('Undo','back',()=>{ m.used--; log(m.name+': free service removed'); draw(); }):null),
+        h('h3',{class:'ad-sub'},'Notes'),
+        h('div',{class:'ad-notes'},m.notes.length?m.notes.map(n=>h('p',null,h('small',null,day(n.t)+' · '),n.txt)):h('p',{class:'ad-mut'},'No notes yet.')),
+        (()=>{ const ta=h('textarea',{rows:2,placeholder:'Add a note only your team sees'}); return h('div',{class:'ad-note-add'},ta,btn('Save note','check',()=>{ const v=ta.value.trim(); if(!v) return; m.notes.unshift({t:Date.now(),txt:v}); log(m.name+': note added'); draw(); })); })(),
+        h('p',{class:'ad-foot'},'Demo: changes are saved in this browser only. With Square connected, plan, pause and cancel changes update the member\'s real subscription.')); save(); };
+    const confirmBox=h('input',{type:'checkbox'});
+    draw();
+  }
+  /* assign driver sheet: owner types the real driver, truck and ETA */
+  function openAssign(r){ const d=h('input',{type:'text',value:r.driver||'',placeholder:'Driver name'}), t=h('input',{type:'text',value:r.truck||'',placeholder:'Truck (like Unit 7, blue F-550)'}), e=h('input',{type:'number',min:'1',max:'240',value:r.eta||'',placeholder:'Minutes'});
+    modal('Assign a driver',h('p',{class:'ad-mut'},svcName(r.svc)+' · '+r.loc),field('Driver',d),field('Truck',t),field('Arrival time (minutes)',e),
+      h('div',{class:'ad-row'},btn('Assign and notify member','check',()=>{ if(!d.value.trim()){ toast('Enter the driver\'s name'); return; } updReq(r,{status:'assigned',driver:d.value.trim(),truck:t.value.trim(),eta:e.value?String(Math.round(+e.value)):'',at:Date.now()}); log(r.id+': assigned to '+d.value.trim()); closeModal(); toast('Driver assigned. The member sees it on their request screen.'); refresh(); },'pri')),
+      h('p',{class:'ad-foot'},'Only what you type here is shown to the member. Nothing is guessed.')); }
+
+  const PAGES={
+    dash:()=>{ const act=S.members.filter(m=>m.status==='active'||m.status==='past_due'||m.status==='canceling'), mrr=S.members.reduce((a,m)=>a+perMonth(m),0), rq=allReqs(), open=rq.filter(r=>r.status!=='done'&&r.status!=='canceled'), due=S.members.filter(m=>m.status==='past_due');
+      const mix=S.plans.map(p=>[p.name,S.members.filter(m=>m.plan===p.name&&m.status!=='canceled').length]); const mx=Math.max(1,...mix.map(x=>x[1]));
+      const att=[...rq.filter(r=>r.status==='new').map(r=>h('button',{type:'button',class:'ad-li',onclick:()=>go('reqs')},h('span',{class:'ad-li-i r'},rdI(r.svc,20)),h('div',null,h('b',null,'New request: '+svcName(r.svc)),h('small',null,(r.live?r.name:(memOf(r.mem)||{}).name||'')+' · '+r.loc+' · '+tm(r.t))),rdI('arrow',16))),
+            ...due.map(m=>h('button',{type:'button',class:'ad-li',onclick:()=>openMember(m)},h('span',{class:'ad-li-i y'},rdI('card',20)),h('div',null,h('b',null,'Payment failed: '+m.name),h('small',null,m.plan+' · overdue since '+day(m.next))),rdI('arrow',16))),
+            ...S.members.filter(m=>m.status==='canceling').map(m=>h('button',{type:'button',class:'ad-li',onclick:()=>openMember(m)},h('span',{class:'ad-li-i m'},rdI('x',20)),h('div',null,h('b',null,'Canceling: '+m.name),h('small',null,'Ends '+day(m.next)+'. A call might keep them.')),rdI('arrow',16)))];
+      const week=S.members.filter(m=>(m.status==='active'||m.status==='canceling')&&m.next>now&&m.next<now+31*D);
+      return h('div',{class:'ad-page'},head('Good '+(new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening'),'Here\'s D&D Roadside today.',btn('New request','plus',()=>openNewReq(),'pri')),
+        h('div',{class:'ad-kpis'},[['users','Active members',String(act.length),S.members.filter(m=>m.joined>now-30*D).length+' joined in the last 30 days'],['dollar','Monthly revenue',money(mrr),'From active subscriptions'],['beacon','Open requests',String(open.length),rq.filter(r=>r.status==='new').length+' waiting for a driver'],['alert','Past due',String(due.length),money(due.reduce((a,m)=>a+perMonth(m),0))+' a month at risk']].map(([ic,l,v,s2],i)=>h('button',{type:'button',class:'ad-kpi'+(i===3&&due.length?' warn':i===2&&open.length?' hot':''),onclick:()=>go(i===2?'reqs':i===3?'members':i===1?'subs':'members',i===3?'past_due':null)},h('span',{class:'ad-ci'},rdI(ic,22)),h('small',null,l),h('b',null,v),h('p',null,s2)))),
+        h('div',{class:'ad-two'},
+          card('Needs your attention','bell',null,h('div',{class:'ad-list'},...(att.length?att.slice(0,7):[h('p',{class:'ad-mut ad-empty'},'You\'re all caught up.')]))),
+          card('Plan mix','shield',null,h('div',{class:'ad-bars'},mix.map(([n,c])=>h('div',null,h('span',null,n),h('i',null,h('em',{style:'width:'+Math.round(c/mx*100)+'%'})),h('b',null,String(c))))),
+            h('div',{class:'ad-kv sm'},h('div',null,h('small',null,'Charges in next 30 days'),h('b',null,week.length+' · '+money(week.reduce((a,m)=>a+(m.bill==='annual'?planOf(m.plan).yr:planOf(m.plan).mo),0)))),h('div',null,h('small',null,'Yearly members'),h('b',null,String(S.members.filter(m=>m.bill==='annual'&&m.status!=='canceled').length)))))),
+        card('Recent activity','history',btn('See all','arrow',()=>go('settings','log'),'ghost'),h('div',{class:'ad-log'},S.log.slice(0,6).map(l=>h('p',null,h('small',null,tm(l.t)+' · '+day(l.t)),l.txt))))); },
+    reqs:()=>{ const rq=allReqs(); const cols=[['new','New'],['assigned','Driver assigned'],['enroute','On the way'],['done','Completed']];
+      return h('div',{class:'ad-page'},head('Roadside requests','Assign a driver and members see it on their phone.',btn('New request','plus',()=>openNewReq(),'pri')),
+        h('div',{class:'ad-board'},cols.map(([k,t])=>{ const list=rq.filter(r=>r.status===k); return h('section',{class:'ad-col'},h('div',{class:'ad-col-h'},h('b',null,t),h('span',null,String(list.length))),
+          list.length?list.map(r=>{ const m=r.live?null:memOf(r.mem); const who=r.live?r.name:(m||{}).name||'Member';
+            return h('article',{class:'ad-rq'+(r.pri==='Urgent'&&k!=='done'?' urg':'')},h('div',{class:'ad-rq-h'},h('span',{class:'ad-li-i'},rdI(r.svc,20)),h('div',null,h('b',null,svcName(r.svc)),h('small',null,r.id+' · '+tm(r.t))),r.pri==='Urgent'&&k!=='done'?h('span',{class:'ad-b r'},'Near traffic'):null),
+              h('p',null,h('b',null,who),r.live?h('span',{class:'ad-b b'},'From member portal'):null),h('p',{class:'ad-mut'},r.loc),
+              r.driver?h('p',{class:'ad-drv'},rdI('tow',16),r.driver+(r.truck?' · '+r.truck:'')+(r.eta?' · '+r.eta+' min':'')):null,
+              h('div',{class:'ad-rq-a'},r.lat!=null?h('a',{class:'ad-btn ghost',href:'https://maps.google.com/?q='+r.lat+','+r.lon,target:'_blank',rel:'noopener'},rdI('pin',16),h('span',null,'Map')):null,
+                (r.phone||(m&&m.phone))?h('a',{class:'ad-btn ghost',href:'tel:'+String(r.phone||m.phone).replace(/\D/g,'')},rdI('phone',16),h('span',null,'Call')):null,
+                k==='new'?btn('Assign driver','tow',()=>openAssign(r),'pri'):k==='assigned'?btn('On the way','route',()=>{ updReq(r,{status:'enroute'}); log(r.id+': on the way'); refresh(); },'pri'):k==='enroute'?btn('Mark complete','check',()=>{ updReq(r,{status:'done'}); log(r.id+': completed'); refresh(); },'pri'):null,
+                k==='assigned'?btn('Edit','edit',()=>openAssign(r),'ghost'):null)); }):h('p',{class:'ad-mut ad-empty'},'Nothing here.')); }))); },
+    members:f=>{ let q='', fs=f||'all'; const list=h('div',{class:'ad-table'});
+      const draw=()=>{ const rows=S.members.filter(m=>(fs==='all'||m.status===fs||m.plan===fs)&&(!q||(m.name+' '+m.id+' '+m.phone+' '+m.email+' '+m.cars.join(' ')).toLowerCase().includes(q)));
+        list.replaceChildren(h('div',{class:'ad-tr ad-th'},['Member','Plan','Status','Next charge','Monthly'].map(t=>h('span',null,t))),...rows.map(m=>h('button',{type:'button',class:'ad-tr',onclick:()=>openMember(m)},h('span',{class:'ad-who'},h('b',{class:'ad-av sm'},m.name.split(' ').map(w=>w[0]).join('').slice(0,2)),h('span',null,h('b',null,m.name),h('small',null,m.id+' · '+m.phone))),h('span',{'data-l':'Plan'},m.plan+(m.bill==='annual'?' · yearly':'')),h('span',{'data-l':'Status'},badge(m.status)),h('span',{'data-l':'Next charge'},m.status==='paused'||m.status==='canceled'?'None':day(m.next)),h('span',{'data-l':'Monthly'},money(perMonth(m))))),rows.length?null:h('p',{class:'ad-mut ad-empty'},'No members match.')); };
+      const chips=h('div',{class:'ad-chips'},[['all','All'],['active','Active'],['past_due','Past due'],['paused','Paused'],['canceling','Canceling'],...S.plans.map(p=>[p.name,p.name])].map(([v,t])=>h('button',{type:'button',class:fs===v?'on':'',onclick:e=>{ fs=v; [...chips.children].forEach(c=>c.classList.toggle('on',c===e.currentTarget)); draw(); }},t)));
+      draw();
+      return h('div',{class:'ad-page'},head('Members',S.members.length+' members · tap anyone to manage their subscription',btn('Export CSV','dl',exportCsv,'ghost')),
+        h('div',{class:'ad-search'},rdI('search',18),h('input',{type:'search',placeholder:'Search name, member ID, phone or vehicle',oninput:e=>{ q=e.target.value.trim().toLowerCase(); draw(); }})),chips,card(null,null,null,list)); },
+    subs:()=>{ const due=S.members.filter(m=>m.status==='past_due'), up=S.members.filter(m=>(m.status==='active'||m.status==='canceling')&&m.next>now).sort((a,b)=>a.next-b.next).slice(0,8);
+      return h('div',{class:'ad-page'},head('Plans & billing','Set your prices and see who gets charged next.'),
+        h('div',{class:'ad-plans'},S.plans.map(p=>{ const n=S.members.filter(m=>m.plan===p.name&&m.status!=='canceled').length; const mo=h('input',{type:'number',step:'0.01',min:'0',value:p.mo.toFixed(2)}), yr=h('input',{type:'number',step:'0.01',min:'0',value:p.yr.toFixed(2)});
+          return h('section',{class:'ad-card ad-plan'},h('div',{class:'ad-plan-h'},h('div',null,h('h2',null,p.name),h('small',null,p.sub)),h('span',{class:'ad-b b'},n+' members')),
+            h('ul',null,p.feat.slice(0,4).map(f=>h('li',null,rdI('check',15),f))),
+            h('div',{class:'ad-grid2'},field('Monthly price',h('div',{class:'ad-money'},h('i',null,'$'),mo)),field('Yearly price',h('div',{class:'ad-money'},h('i',null,'$'),yr))),
+            btn('Save prices','check',()=>{ const a=+mo.value, b=+yr.value; if(!(a>0&&b>0)){ toast('Enter both prices'); return; } p.mo=a; p.yr=b; log(p.name+' price set to '+money(a)+'/mo, '+money(b)+'/yr (new signups)'); toast(p.name+' prices saved for new signups'); refresh(); },'pri'),
+            h('p',{class:'ad-foot'},'New prices apply to new signups. Current members keep their price unless you tell them first.')); })),
+        h('div',{class:'ad-two'},
+          card('Past due','alert',null,h('div',{class:'ad-list'},due.length?due.map(m=>h('button',{type:'button',class:'ad-li',onclick:()=>openMember(m)},h('span',{class:'ad-li-i y'},rdI('card',20)),h('div',null,h('b',null,m.name),h('small',null,money(m.bill==='annual'?planOf(m.plan).yr:planOf(m.plan).mo)+' · since '+day(m.next))),rdI('arrow',16))):h('p',{class:'ad-mut ad-empty'},'No failed payments.')),
+            h('p',{class:'ad-foot'},'When a card fails, Square emails the member a link to pay. You never type card numbers here.')),
+          card('Upcoming charges','clock',null,h('div',{class:'ad-list'},up.map(m=>h('button',{type:'button',class:'ad-li',onclick:()=>openMember(m)},h('span',{class:'ad-li-i'},rdI('dollar',20)),h('div',null,h('b',null,m.name),h('small',null,day(m.next)+' · '+m.plan+(m.bill==='annual'?' yearly':''))),h('b',null,money(m.bill==='annual'?planOf(m.plan).yr:planOf(m.plan).mo)))))))); },
+    perks:()=>{ const add=()=>{ const f={name:h('input',{type:'text',placeholder:'Business name'}),cat:h('input',{type:'text',placeholder:'Auto Parts, Repair Shops…'}),addr:h('input',{type:'text',placeholder:'Street, city'}),phone:h('input',{type:'tel',placeholder:'563-555-0100'}),offer:h('input',{type:'text',placeholder:'Like: 10% off labor'})};
+        modal('Add a discount partner',...Object.entries({name:'Business',cat:'Category',addr:'Address',phone:'Phone',offer:'Member deal'}).map(([k,l])=>field(l,f[k])),h('div',{class:'ad-row'},btn('Add partner','plus',()=>{ if(!f.name.value.trim()||!f.offer.value.trim()){ toast('Business and deal are required'); return; } S.perks.unshift({name:f.name.value.trim(),cat:f.cat.value.trim(),addr:f.addr.value.trim(),phone:f.phone.value.trim(),offer:f.offer.value.trim()}); log('Discount partner added: '+f.name.value.trim()); closeModal(); refresh(); },'pri'))); };
+      return h('div',{class:'ad-page'},head('Member discounts',S.perks.length+' partners members see in their app',btn('Add partner','plus',add,'pri')),
+        h('div',{class:'ad-perks'},S.perks.map(p=>{ const o=h('input',{type:'text',value:p.offer,'aria-label':'Deal for '+p.name,onchange:e=>{ p.offer=e.target.value.trim()||p.offer; log(p.name+' deal changed to '+p.offer); toast('Saved'); }});
+          return h('section',{class:'ad-card ad-perk'},h('div',{class:'ad-perk-h'},h('span',{class:'ad-li-i'},rdI('tag',20)),h('div',null,h('b',null,p.name),h('small',null,[p.cat,p.addr].filter(Boolean).join(' · ')))),
+            field('Member deal',o),h('div',{class:'ad-row'},p.phone?h('a',{class:'ad-btn ghost',href:'tel:'+p.phone.replace(/\D/g,'')},rdI('phone',16),h('span',null,p.phone)):null,btn('Remove','trash',()=>{ S.perks=S.perks.filter(x=>x!==p); log('Discount partner removed: '+p.name); toast(p.name+' removed'); refresh(); },'ghost dang'))); }))); },
+    settings:a=>{ const nm=h('input',{type:'text',placeholder:'Full name'}), em=h('input',{type:'email',placeholder:'name@example.com'}), rl=h('select',null,['Dispatcher','Owner','Office'].map(r=>h('option',null,r)));
+      return h('div',{class:'ad-page'},head('Team & settings','Who can use this portal and what they can do.'),
+        h('div',{class:'ad-two'},
+          card('Team','users',null,h('div',{class:'ad-list'},S.team.map(t=>h('div',{class:'ad-li'},h('b',{class:'ad-av sm'},(t.name||'?').slice(0,1)),h('div',null,h('b',null,t.name),h('small',null,t.role+(t.email?' · '+t.email:''))),t.role!=='Owner'||S.team.filter(x=>x.role==='Owner').length>1?h('button',{type:'button',class:'ad-x','aria-label':'Remove '+t.name,onclick:()=>{ S.team=S.team.filter(x=>x!==t); log('Team member removed: '+t.name); refresh(); }},rdI('x',16)):null))),
+            h('h3',{class:'ad-sub'},'Add someone'),field('Name',nm),field('Email',em),field('Role',rl),btn('Send invite','mail',()=>{ if(!nm.value.trim()||!/.+@.+\..+/.test(em.value)){ toast('Enter a name and email'); return; } S.team.push({name:nm.value.trim(),email:em.value.trim(),role:rl.value}); log('Invited '+nm.value.trim()+' as '+rl.value); toast('Added. In the real portal they get a setup link by email.'); refresh(); },'pri'),
+            h('div',{class:'ad-roles'},[['Owner','Everything, including prices, refunds and team'],['Dispatcher','Requests and drivers. Sees member name, phone and plan, never billing'],['Office','Members and billing. No price changes']].map(([r,d])=>h('p',null,h('b',null,r+': '),d)))),
+          card('Activity log','history',null,h('div',{class:'ad-log tall'},S.log.map(l=>h('p',null,h('small',null,tm(l.t)+' · '+day(l.t)),l.txt))))),
+        card('Demo data','refresh',null,h('p',{class:'ad-mut'},'Everything here is sample data saved in this browser. Reset puts it back the way it started.'),h('div',{class:'ad-row'},btn('Export members CSV','dl',exportCsv,'ghost'),btn('Reset demo data','refresh',()=>{ S=seed(); save(); putQueue([]); toast('Demo data reset'); go('dash'); },'ghost dang')))); }
+  };
+  function openNewReq(){ const mem=h('select',null,S.members.filter(m=>m.status!=='canceled').map(m=>h('option',{value:m.id},m.name+' · '+m.plan))), sv=h('select',null,svcs.map(s=>h('option',{value:s[0]},s[1]))), loc=h('input',{type:'text',placeholder:'Where they are'});
+    modal('New request (phone call)',field('Member',mem),field('Service',sv),field('Location',loc),h('div',{class:'ad-row'},btn('Add request','plus',()=>{ if(!loc.value.trim()){ toast('Enter the location'); return; } const id='R-'+(1043+S.reqs.length); S.reqs.unshift({id,mem:mem.value,svc:sv.value,loc:loc.value.trim(),t:Date.now(),status:'new',pri:'Standard'}); log(id+': added from a phone call'); closeModal(); go('reqs'); },'pri'))); }
+  function exportCsv(){ const rows=[['Member ID','Name','Email','Phone','Plan','Billing','Status','Next charge','Monthly value','Vehicles'],...S.members.map(m=>[m.id,m.name,m.email,m.phone,m.plan,m.bill,(STAT[m.status]||[m.status])[0],m.status==='paused'||m.status==='canceled'?'':new Date(m.next).toISOString().slice(0,10),perMonth(m).toFixed(2),m.cars.join('; ')])];
+    const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'); const a=h('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:'dd-members.csv'}); document.body.append(a); a.click(); a.remove(); toast('Members CSV downloaded'); }
+  const items=[['dash','grid','Dashboard'],['reqs','beacon','Requests'],['members','users','Members'],['subs','dollar','Plans & Billing'],['perks','tag','Discounts'],['settings','gear','Team & Settings']];
+  const mk=(cls,list,sz)=>h('nav',{class:cls,'aria-label':'Owner menu'},list.map(([k,ic,t])=>{ const b=h('button',{type:'button','data-k':k,onclick:()=>go(k)},rdI(ic,sz),h('span',null,t)); (navBtns[k]=navBtns[k]||[]).push(b); return b; }));
+  const side=h('aside',{class:'db-side ad-side'},h('button',{type:'button',class:'db-logo',onclick:()=>go('dash'),'aria-label':'Dashboard'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null),h('p',{class:'ad-tag'},'OWNER PORTAL'),mk('db-nav',items,26),
+    h('a',{class:'ad-swap',href:dq+'&view=portal'},rdI('user',18),h('span',null,'See the member app')));
+  const tabs=mk('pt-tabs ad-tabs',[['dash','grid','Home'],['reqs','beacon','Requests'],['members','users','Members'],['subs','dollar','Billing'],['settings','gear','More']],22);
+  const topm=h('header',{class:'ad-topm'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'Owner portal'),h('button',{type:'button',class:'ad-btn ghost',onclick:()=>go('perks')},rdI('tag',16),h('span',null,'Discounts')));
+  const ribbon=h('div',{class:'ad-ribbon'},h('span',null,'Owner portal concept for D&D Wrecker Roadside · sample data, nothing is charged'),h('a',{href:dq},'Back to website'));
+  addEventListener('storage',e=>{ if(e.key===QKEY&&(cur==='reqs'||cur==='dash')&&modalWrap.hidden) refresh(); });
+  const app=h('div',{class:'pt nx ad'},ribbon,topm,h('div',{class:'db-shell'},side,h('main',{class:'ad-main'},view)),tabs,modalWrap,toastEl);
+  go(new URLSearchParams(location.search).get('tab')&&PAGES[new URLSearchParams(location.search).get('tab')]?new URLSearchParams(location.search).get('tab'):'dash');
+  return app;
+}
 /* ---------- D&D member portal concept (?view=portal): sample account, nothing is sent ---------- */
 Object.assign(RD_I,{bell:['M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9','M10.3 21a1.94 1.94 0 0 0 3.4 0'],clock:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M12 7v5l3 2'],car:['M5 17h14v-5l-2-5H7l-2 5z','M5 12h14','M7.5 17v2M16.5 17v2','M8 14.5h.01M16 14.5h.01'],map:['M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z','M9 4v14M15 6v14'],qr:['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z','M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2'],copy:['M9 9h11v11H9z','M5 15H4V4h11v1'],back:['M15 18l-6-6 6-6'],mail:['M3 5h18v14H3z','m3 6 9 7 9-7'],route:['M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z','M6 15V9a4 4 0 0 1 4-4h4M18 9v6a4 4 0 0 1-4 4h-4']});
 
@@ -12238,6 +12501,7 @@ Object.assign(RD_I,{
  history:['M3 12a9 9 0 1 0 2.6-6.4L3 8','M3 3v5h5','M12 7v5l3 2'],
  warn:['M19 18H5a2 2 0 0 1-2-2v-3.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2z','M5 10.5l1.6-3.4A2 2 0 0 1 8.4 6h7.2a2 2 0 0 1 1.8 1.1l1.6 3.4','M7 14.3h.01','M17 14.3h.01','M5 18v2','M19 18v2','M3.5 3.5l1.6 1.6','M12 1.5v2.2','M20.5 3.5l-1.6 1.6']});
 function rdPortal(C){
+  const QK='ddQueue:'+(new URLSearchParams(location.search).get('d')||'');
   const X=C.x, dq='?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||''), join=dq+'&view=portal&screen=join';
   const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]);
@@ -12396,7 +12660,7 @@ function rdPortal(C){
             st.when==='Schedule'?h('label',{class:'pt-lbl'},'Pick a day and time',h('div',{class:'pt-inp'},rdI('clock',18),h('input',{type:'datetime-local'}))):null,nav(true)]; }
         else body=[h('h2',{class:'pt-q'},'All set. Look right?'),h('div',{class:'pt-review'},[['What happened',sv?say(sv)[0]:''],['Where',st.loc],['Notes for your driver',st.det||'None'],['Safe spot?',st.pri==='Urgent'?'No, near traffic':'Yes'],['When',st.when==='ASAP'?'Right now':'Later']].map(r=>h('div',null,h('small',null,r[0]),h('b',null,r[1])))),
           h('div',{class:'pt-cost'},h('span',null,rdI('shield',20)),h('div',null,h('small',null,'COST TO YOU'),h('b',null,costOf(st.svc)[0]),h('p',null,costOf(st.svc)[1]))),
-          h('p',{class:'pt-note'},'Concept demo: no truck is dispatched from this page.'),nav(true,'Send a truck to me',()=>{ M.active=null; tracker(sv,st); go('track'); })];
+          h('p',{class:'pt-note'},'Concept demo: no truck is dispatched from this page.'),nav(true,'Send a truck to me',()=>{ M.active=null; tracker(sv,st); const id='R-'+String(Date.now()).slice(-5); M.active.id=id; try{ const q=JSON.parse(localStorage.getItem(QK)||'[]'); q.unshift({id,svc:st.svc,loc:st.loc,lat:st.lat,lon:st.lon,t:Date.now(),name:MEM.name,phone:'',status:'new',pri:st.pri}); localStorage.setItem(QK,JSON.stringify(q.slice(0,20))); }catch(e){} go('track'); })];
         paint(bar,body); };
       const paint=(bar,body)=>{ const tot=st.svc==='warn'?3:4, cur=st.svc==='warn'&&step===3?3:step+1; wrap.replaceChildren(head('Request Assistance','We\'re here to help. Step '+cur+' of '+tot+', about a minute.'),bar,h('div',{class:'pt-form'},body)); return wrap; };
       draw(); return wrap; },
@@ -12570,21 +12834,25 @@ function rdPortal(C){
     drawMap(false);
     if(A.st.gps&&navigator.geolocation){ if(A.watch!=null) navigator.geolocation.clearWatch(A.watch);
       A.watch=navigator.geolocation.watchPosition(p=>{ if(!mapBox.isConnected||M.active!==A){ navigator.geolocation.clearWatch(A.watch); A.watch=null; return; } const c=p.coords; Object.assign(A.st,{lat:c.latitude,lon:c.longitude,acc:c.accuracy}); drawMap(true); },()=>{},{enableHighAccuracy:true,maximumAge:10000}); }
-    const steps=[['done','Request received',A.t],['on','A dispatcher is reviewing it','D&D will call you to confirm'],['','Driver assigned','Your driver\'s name and truck appear here'],['','On the way','Arrival time appears here'],['','Help arrived','']];
+    const Q=(()=>{ try{ return (JSON.parse(localStorage.getItem(QK)||'[]').find(r=>r.id===A.id))||{}; }catch(e){ return {}; } })(), qs2=Q.status||'new', sig=qs2+'|'+(Q.driver||'')+'|'+(Q.eta||'');
+    const lv=['new','assigned','enroute','done'].indexOf(qs2), etaT=Q.eta&&Q.at?new Date(Q.at+Q.eta*6e4).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'';
+    const steps=[['done','Request received',A.t],[lv>=1?'done':'on',lv>=1?'Confirmed by D&D dispatch':'A dispatcher is reviewing it',lv>=1?'':'D&D will call you to confirm'],[lv>=1?'done':'',lv>=1?'Driver assigned: '+Q.driver:'Driver assigned',lv>=1?(Q.truck||''):'Your driver\'s name and truck appear here'],[lv>=3?'done':lv>=1?'on':'',lv===2?'On the way now':'On the way',lv>=1&&lv<3&&etaT?'Arriving around '+etaT:lv>=3?'':'Arrival time appears here'],[lv>=3?'done':'','Help arrived','']];
+    if(A.poll) clearInterval(A.poll);
+    A.poll=setInterval(()=>{ if(!document.querySelector('.dx-track')||M.active!==A){ clearInterval(A.poll); return; } try{ const r=(JSON.parse(localStorage.getItem(QK)||'[]').find(x=>x.id===A.id))||{}; if((r.status||'new')+'|'+(r.driver||'')+'|'+(r.eta||'')!==sig) go('track'); }catch(e){} },3000);
     return h('div',{class:'pt-page dx-track'},head('Request Status','We\'ve got it, '+MEM.first+'. Track every step here.'),
       h('div',{class:'dx-row dx-two'},
         h('section',{class:'dx-glass'},
           h('div',{class:'dx-reqsum'},h('span',{class:'dx-ico'},rdI(A.sv?A.sv[0]:'tow',22)),h('div',null,h('b',null,nm),h('small',null,A.st.loc||''))),
           h('ol',{class:'dx-steps'},steps.map(s2=>h('li',{class:s2[0]},h('i',null,s2[0]==='done'?rdI('check',13):''),h('div',null,h('b',null,s2[1]),s2[2]?h('small',null,s2[2]):null)))),
           A.st.pri==='Urgent'?h('div',{class:'pt-safe'},rdI('alert',20),h('p',null,h('b',null,'While you wait: '),'hazards on, stay buckled in and away from traffic. If anyone is hurt, call 911.')):null,
-          h('div',{class:'pt-acts'},C.tel?h('a',{class:'pt-act g',href:C.tel},rdI('phone',18),h('span',null,'Call dispatch')):null,sms?h('a',{class:'pt-act',href:sms},rdI('mail',18),h('span',null,'Text dispatch')):null,h('button',{type:'button',class:'pt-act',onclick:()=>{ if(A.watch!=null&&navigator.geolocation) navigator.geolocation.clearWatch(A.watch); M.active=null; go('home'); }},rdI('back',18),h('span',null,'Cancel request'))),
-          h('p',{class:'pt-note'},'Demo: D&D dispatch is not connected yet, so no truck is sent from this page. Driver, truck and arrival time will show here only when a dispatcher assigns them.')),
+          h('div',{class:'pt-acts'},C.tel?h('a',{class:'pt-act g',href:C.tel},rdI('phone',18),h('span',null,'Call dispatch')):null,sms?h('a',{class:'pt-act',href:sms},rdI('mail',18),h('span',null,'Text dispatch')):null,h('button',{type:'button',class:'pt-act',onclick:()=>{ if(A.watch!=null&&navigator.geolocation) navigator.geolocation.clearWatch(A.watch); try{ const q=JSON.parse(localStorage.getItem(QK)||'[]'); const r=q.find(x=>x.id===A.id); if(r){ r.status='canceled'; localStorage.setItem(QK,JSON.stringify(q)); } }catch(e){} M.active=null; go('home'); }},rdI('back',18),h('span',null,'Cancel request'))),
+          h('p',{class:'pt-note'},'Demo: no real truck is sent. In this concept the driver, truck and arrival time show here only after D&D assigns them in the owner portal.')),
         h('section',{class:'dx-glass nx-mapcard'},mapBox,h('div',{class:'dd-note'},rdI('tow',20),h('div',null,h('b',null,'Your driver shows on this map once one is assigned'),h('small',null,'Until then it shows only you. We never guess where the truck is.'))),
           A.st.lat!=null?h('div',{class:'dd-share'},sms?h('a',{class:'nx-btn sm',href:sms+'?&body='+encodeURIComponent('D&D member '+MEM.name+' ('+MEM.id+') needs help here: '+mapsLink(A.st.lat,A.st.lon))},rdI('mail',16),h('span',null,'Text my location to dispatch')):null,
             h('a',{class:'dd-open',href:mapsLink(A.st.lat,A.st.lon),target:'_blank',rel:'noopener'},rdI('route',16),h('span',null,'Open in Maps'))):null,
-          h('div',{class:'nx-driver'},h('span',{class:'nx-tile-i'},rdI('user',22)),h('div',null,h('b',null,'Driver: waiting for dispatch'),h('small',null,'D&D assigns the right truck for your vehicle')),C.tel?h('a',{class:'nx-btn sm',href:C.tel},rdI('phone',16),h('span',null,'Call dispatch')):null))),
+          h('div',{class:'nx-driver'},h('span',{class:'nx-tile-i'},rdI(Q.driver?'tow':'user',22)),h('div',null,h('b',null,Q.driver?'Your driver: '+Q.driver:'Driver: waiting for dispatch'),h('small',null,Q.driver?[Q.truck,etaT?'arriving around '+etaT:''].filter(Boolean).join(' · ')||'Assigned by D&D dispatch':'D&D assigns the right truck for your vehicle')),C.tel?h('a',{class:'nx-btn sm',href:C.tel},rdI('phone',16),h('span',null,'Call dispatch')):null))),
       h('button',{type:'button',class:'dx-ghost',onclick:()=>go('home')},rdI('home',18),'Back to my home screen')); }
-  const top=h('div',{class:'pt-ribbon'},h('span',null,'Member portal concept for D&D Wrecker Roadside · sample account'),h('a',{href:'?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||'')},'Back to website'));
+  const top=h('div',{class:'pt-ribbon'},h('span',null,'Member portal concept for D&D Wrecker Roadside · sample account'),h('span',{class:'pt-rlinks'},h('a',{href:dq+'&view=admin'},'Owner portal'),h('a',{href:'?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||'')},'Back to website')));
   const topnav=h('header',{class:'nx-top'},h('div',{class:'nx-top-in'},
     h('button',{type:'button',class:'nx-brand',onclick:()=>go('home'),'aria-label':'D&D Roadside home'},(CL||logo)?h('img',{src:CL||logo,alt:'D&D Wrecker Service'}):h('b',null,'D&D Roadside')),
     mkNav('nx-nav',[['home','home','Home'],['perks','tag','Discounts'],['request','alert','Get Help'],['plans','shield','My Plan'],['profile','user','Me']]),
