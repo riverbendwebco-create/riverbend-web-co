@@ -31,7 +31,7 @@ jobs:
                     except Exception: pass
                   await pg.wait_for_timeout(1500)
                   await pg.screenshot(path=f'assets-src/shots/live-{s}.jpg',type='jpeg',quality=85)
-                  print('OK',s, await pg.evaluate("[!!document.querySelector('.rd-haz'), !!document.querySelector('.rd-nav .rd-haz'), !!document.querySelector('.bgpic'), document.documentElement.outerHTML.length]"))
+                  print('OK',s, await pg.evaluate("[document.querySelector('.rd-band-side img')&&document.querySelector('.rd-band-side img').getAttribute('src')]"))
                 except Exception as e: print('FAIL',s,e)
               await b.close()
           asyncio.run(main())
@@ -42,4 +42,4 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add assets-src && git commit -m "Live check DD [skip ci]" && git push
+          git add assets-src && git commit -m "Live check DD 2 [skip ci]" && git push
