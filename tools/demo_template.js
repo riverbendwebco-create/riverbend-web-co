@@ -5358,7 +5358,8 @@ Object.assign(RD_I,{
  trash:['M3 6h18','M8 6V4h8v2','M19 6l-1 14H6L5 6'],
  dl:['M12 3v12','m7 10 5 5 5-5','M5 21h14'],
  more:['M5 12h.01M12 12h.01M19 12h.01'],
- refresh:['M21 12a9 9 0 1 1-3-6.7L21 8','M21 3v5h-5']
+ refresh:['M21 12a9 9 0 1 1-3-6.7L21 8','M21 3v5h-5'],
+ chart:['M3 3v18h18','M7 15v3M11 10v8M15 12v6M19 6v12']
 });
 function rdAdmin(C){
   const X=C.x, dq='?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||'');
@@ -5368,6 +5369,8 @@ function rdAdmin(C){
   const svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||k;
   if(!document.getElementById('rdFonts')) document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap'}));
   const KEY='ddAdmin:'+(new URLSearchParams(location.search).get('d')||''), QKEY='ddQueue:'+(new URLSearchParams(location.search).get('d')||'');
+  const TRB=/^img\//.test((X.pics||{}).bandSide||'')?X.pics.bandSide:'', TR77=/^img\//.test((X.pics||{}).cardTruck||'')?X.pics.cardTruck:'', TRP=/^img\//.test((X.pics||{}).hero||'')?X.pics.hero:'';
+  const ago=t=>{ const m=Math.round((Date.now()-t)/6e4); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' d ago'; };
   const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const day=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   const tm=d=>new Date(d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
@@ -5454,25 +5457,62 @@ function rdAdmin(C){
     ds.sort((a,b)=>(!!a.off)-(!!b.off)||(!!jobOf(a.name))-(!!jobOf(b.name)));
     drawList();
     modal('Dispatch a driver',h('p',{class:'ad-mut'},svcName(r.svc)+' · '+r.loc),
-      ds.length?h('div',{class:'ad-f'},h('span',null,'Pick who goes'),list):h('div',{class:'ad-sample'},'No drivers on your team yet. ',h('button',{type:'button',class:'ad-link',onclick:()=>{ closeModal(); go('settings'); }},'Add your employees'),' and they show up here to tap.'),
+      ds.length?h('div',{class:'ad-f'},h('span',null,'Pick who goes'),list):h('div',{class:'ad-sample'},'No drivers on your team yet. ',h('button',{type:'button',class:'ad-link',onclick:()=>{ closeModal(); go('emp'); }},'Add your employees'),' and they show up here to tap.'),
       ds.length?null:field('Driver',typed),field('Truck',t),field('Arrival time (minutes)',e),
       h('div',{class:'ad-row'},btn('Dispatch and notify member','check',()=>{ const n=(pick||'').trim(); if(!n){ toast('Pick a driver'); return; } updReq(r,{status:'assigned',driver:n,truck:t.value.trim(),eta:e.value?String(Math.round(+e.value)):'',at:Date.now()}); log(r.id+': '+n+' dispatched to '+svcName(r.svc)); closeModal(); toast(n+' dispatched. The member sees it on their request screen.'); refresh(); },'pri')),
       h('p',{class:'ad-foot'},'Only what you pick and type here is shown to the member. Nothing is guessed.')); }
 
   const PAGES={
-    dash:()=>{ const act=S.members.filter(m=>m.status==='active'||m.status==='past_due'||m.status==='canceling'), mrr=S.members.reduce((a,m)=>a+perMonth(m),0), rq=allReqs(), open=rq.filter(r=>r.status!=='done'&&r.status!=='canceled'), due=S.members.filter(m=>m.status==='past_due');
-      const mix=S.plans.map(p=>[p.name,S.members.filter(m=>m.plan===p.name&&m.status!=='canceled').length]); const mx=Math.max(1,...mix.map(x=>x[1]));
-      const att=[...rq.filter(r=>r.status==='new').map(r=>h('button',{type:'button',class:'ad-li',onclick:()=>go('reqs')},h('span',{class:'ad-li-i r'},rdI(r.svc,20)),h('div',null,h('b',null,'New request: '+svcName(r.svc)),h('small',null,(r.live?r.name:(memOf(r.mem)||{}).name||'')+' · '+r.loc+' · '+tm(r.t))),rdI('arrow',16))),
-            ...due.map(m=>h('button',{type:'button',class:'ad-li',onclick:()=>openMember(m)},h('span',{class:'ad-li-i y'},rdI('card',20)),h('div',null,h('b',null,'Payment failed: '+m.name),h('small',null,m.plan+' · overdue since '+day(m.next))),rdI('arrow',16))),
-            ...S.members.filter(m=>m.status==='canceling').map(m=>h('button',{type:'button',class:'ad-li',onclick:()=>openMember(m)},h('span',{class:'ad-li-i m'},rdI('x',20)),h('div',null,h('b',null,'Canceling: '+m.name),h('small',null,'Ends '+day(m.next)+'. A call might keep them.')),rdI('arrow',16)))];
-      const week=S.members.filter(m=>(m.status==='active'||m.status==='canceling')&&m.next>now&&m.next<now+31*D);
-      return h('div',{class:'ad-page'},head('Good '+(new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening'),'Here\'s D&D Roadside today.',deskAlert(),btn('New request','plus',()=>openNewReq(),'pri')),
-        h('div',{class:'ad-kpis'},[['users','Active members',String(act.length),S.members.filter(m=>m.joined>now-30*D).length+' joined in the last 30 days'],['dollar','Monthly revenue',money(mrr),'From active subscriptions'],['beacon','Open requests',String(open.length),rq.filter(r=>r.status==='new').length+' waiting for a driver'],['alert','Past due',String(due.length),money(due.reduce((a,m)=>a+perMonth(m),0))+' a month at risk']].map(([ic,l,v,s2],i)=>h('button',{type:'button',class:'ad-kpi'+(i===3&&due.length?' warn':i===2&&open.length?' hot':''),onclick:()=>go(i===2?'reqs':i===3?'members':i===1?'subs':'members',i===3?'past_due':null)},h('span',{class:'ad-ci'},rdI(ic,22)),h('small',null,l),h('b',null,v),h('p',null,s2)))),
-        h('div',{class:'ad-two'},
-          card('Needs your attention','bell',null,h('div',{class:'ad-list'},...(att.length?att.slice(0,7):[h('p',{class:'ad-mut ad-empty'},'You\'re all caught up.')]))),
-          card('Plan mix','shield',null,h('div',{class:'ad-bars'},mix.map(([n,c])=>h('div',null,h('span',null,n),h('i',null,h('em',{style:'width:'+Math.round(c/mx*100)+'%'})),h('b',null,String(c))))),
-            h('div',{class:'ad-kv sm'},h('div',null,h('small',null,'Charges in next 30 days'),h('b',null,week.length+' · '+money(week.reduce((a,m)=>a+(m.bill==='annual'?planOf(m.plan).yr:planOf(m.plan).mo),0)))),h('div',null,h('small',null,'Yearly members'),h('b',null,String(S.members.filter(m=>m.bill==='annual'&&m.status!=='canceled').length)))))),
-        card('Recent activity','history',btn('See all','arrow',()=>go('settings','log'),'ghost'),h('div',{class:'ad-log'},S.log.slice(0,6).map(l=>h('p',null,h('small',null,tm(l.t)+' · '+day(l.t)),l.txt))))); },
+    dash:()=>{ const rq=allReqs(), open=rq.filter(r=>/^(new|assigned|enroute|arrived)$/.test(r.status)), due=S.members.filter(m=>m.status==='past_due');
+      const act=S.members.filter(m=>m.status==='active'||m.status==='past_due'||m.status==='canceling'), mrr=S.members.reduce((a,m)=>a+perMonth(m),0);
+      const mStart=new Date(); mStart.setDate(1); mStart.setHours(0,0,0,0); const newM=S.members.filter(m=>m.joined>=+mStart);
+      const ds=drivers(), onS=ds.filter(t=>!t.off), freeD=onS.filter(t=>!jobOf(t.name));
+      const months=[...Array(6)].map((_,i)=>{ const d=new Date(mStart); d.setMonth(d.getMonth()-5+i); const end=new Date(d); end.setMonth(end.getMonth()+1); return {l:d.toLocaleDateString('en-US',{month:'short'}),end:+end}; });
+      const mrrAt=e=>S.members.filter(m=>m.joined<e&&m.status!=='canceled').reduce((a,m)=>a+(m.status==='paused'?0:m.bill==='annual'?planOf(m.plan).yr/12:planOf(m.plan).mo),0);
+      const revS=months.map(m=>mrrAt(m.end)), memS=months.map(m=>S.members.filter(x=>x.joined<m.end&&x.status!=='canceled').length);
+      const days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-6+i); return +d; }), callS=days.map(d=>rq.filter(r=>r.t>=d&&r.t<d+D).length);
+      const spark=v=>{ const mx=Math.max(1,...v), w=110, hh=38, pts=v.map((y,i)=>[i*(w/(v.length-1)),hh-3-(y/mx)*(hh-8)]); const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 '+w+' '+hh); s.setAttribute('class','oc-spark'); s.setAttribute('aria-hidden','true');
+        const ln='M'+pts.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join(' L'); s.innerHTML='<defs><linearGradient id="ocg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4DA3FF" stop-opacity=".45"/><stop offset="1" stop-color="#4DA3FF" stop-opacity="0"/></linearGradient></defs><path d="'+ln+' L'+w+' '+hh+' L0 '+hh+'Z" fill="url(#ocg)"/><path d="'+ln+'" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linejoin="round"/>'; return s; };
+      const kpi=(ic,l,v,sub,sp,go2,tone)=>h('button',{type:'button',class:'oc-kpi'+(tone?' '+tone:''),onclick:go2},h('span',{class:'oc-kpi-i'},rdI(ic,30)),h('div',null,h('small',null,l),h('b',null,v),h('p',null,sub)),sp||null);
+      const bars=()=>{ const mx=Math.max(1,...revS), s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 300 150'); s.setAttribute('class','oc-bars'); s.setAttribute('role','img'); s.setAttribute('aria-label','Monthly recurring revenue, last 6 months');
+        let g='<defs><linearGradient id="ocb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB6FF"/><stop offset="1" stop-color="#0B3FB8"/></linearGradient></defs>'; [0,1,2,3].forEach(i=>{ g+='<line x1="0" x2="300" y1="'+(10+i*35)+'" y2="'+(10+i*35)+'" stroke="rgba(148,178,255,.1)"/>'; });
+        revS.forEach((v,i)=>{ const bh=Math.max(2,(v/mx)*110), x=12+i*48; g+='<rect x="'+x+'" y="'+(125-bh)+'" width="28" height="'+bh+'" rx="4" fill="url(#ocb)"><title>'+months[i].l+': '+money(v)+'</title></rect><text x="'+(x+14)+'" y="143" fill="#8FA3C7" font-size="11" text-anchor="middle">'+months[i].l+'</text>'; });
+        const pts=revS.map((v,i)=>(26+i*48)+','+(125-Math.max(2,(v/mx)*110))); g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#BFE0FF" stroke-width="1.6"/>'+pts.map(p=>'<circle cx="'+p.split(',')[0]+'" cy="'+p.split(',')[1]+'" r="3" fill="#fff"/>').join(''); s.innerHTML=g; return s; };
+      const tiers=S.plans.map((p,i)=>[p.name,S.members.filter(m=>m.plan===p.name&&m.status!=='canceled').length,['#4DA3FF','#8B7BFF','#C9D6F2','#3DDC84'][i%4]]), tot=Math.max(1,tiers.reduce((a,t)=>a+t[1],0));
+      const donut=()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 120 120'); s.setAttribute('class','oc-donut'); s.setAttribute('aria-hidden','true'); let a=0, g='<circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="16"/>'; const C2=2*Math.PI*44;
+        tiers.forEach(t=>{ const f=t[1]/tot; g+='<circle cx="60" cy="60" r="44" fill="none" stroke="'+t[2]+'" stroke-width="16" stroke-dasharray="'+(f*C2-2).toFixed(1)+' '+C2.toFixed(1)+'" stroke-dashoffset="'+(-a*C2).toFixed(1)+'" transform="rotate(-90 60 60)"/>'; a+=f; }); s.innerHTML=g; return s; };
+      const top=tiers.slice().sort((x,y)=>y[1]-x[1])[0]||['',0];
+      const col=(k,t,n,list)=>h('div',{class:'oc-dcol '+k},h('div',{class:'oc-dcol-h'},h('i',null,String(n)),h('b',null,t)),list.length?list.slice(0,3).map(r=>{ const who=r.live?r.name:(memOf(r.mem)||{}).name||''; return h('button',{type:'button',class:'oc-dit',onclick:()=>go('reqs')},h('span',null,h('b',null,r.id+' · '+svcName(r.svc)),h('small',null,(r.driver?r.driver+(r.truck?' · '+r.truck:''):r.loc)+' · '+ago(r.t))),h('em',null,'View')); }):h('p',{class:'ad-mut'},'None'));
+      const DUB=[42.5006,-90.6646], HG=[42.5328,-90.4346];
+      const callMap=()=>{ const z=10, n=1024, proj=(la,lo)=>{ const lr=la*Math.PI/180; return [(lo+180)/360*n*256,(1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n*256]; }, c=proj((DUB[0]+HG[0])/2,(DUB[1]+HG[1])/2);
+        const tiles=h('div',{class:'dd-osm-t'}), tx=Math.floor(c[0]/256), ty=Math.floor(c[1]/256);
+        for(let dy=-2;dy<=2;dy++) for(let dx=-3;dx<=3;dx++){ const im=h('img',{alt:'',loading:'lazy',draggable:'false',src:'https://tile.openstreetmap.org/'+z+'/'+(tx+dx)+'/'+(ty+dy)+'.png'}); im.onerror=()=>{ im.style.visibility='hidden'; }; im.style.left='calc(50% + '+Math.round((tx+dx)*256-c[0])+'px)'; im.style.top='calc(50% + '+Math.round((ty+dy)*256-c[1])+'px)'; tiles.append(im); }
+        const pin=(la,lo,cls,txt)=>{ const p=proj(la,lo); const e=h('span',{class:'oc-pin '+cls,title:txt},h('i'),h('em',null,txt)); e.style.left='calc(50% + '+Math.round(p[0]-c[0])+'px)'; e.style.top='calc(50% + '+Math.round(p[1]-c[1])+'px)'; return e; };
+        return h('div',{class:'dd-osm oc-map'},tiles,pin(DUB[0],DUB[1],'base','D&D Dubuque'),pin(HG[0],HG[1],'base l','D&D Hazel Green'),...open.filter(r=>r.lat!=null).map(r=>pin(r.lat,r.lon,'call',r.id+' · '+svcName(r.svc))),h('a',{class:'dd-osm-c',href:'https://www.openstreetmap.org/copyright',target:'_blank',rel:'noopener'},'© OpenStreetMap')); };
+      const mapped=open.filter(r=>r.lat!=null).length;
+      return h('div',{class:'ad-page oc'},
+        h('section',{class:'oc-hero'},h('div',{class:'oc-hero-sky'}),TR77?h('img',{class:'oc-t77',src:TR77,alt:'D&D white 27-ton rotator'}):null,TRB?h('img',{class:'oc-tb',src:TRB,alt:'D&D blue wrecker'}):null,
+          h('div',{class:'oc-hero-copy'},h('h1',null,'OWNER PORTAL'),h('p',null,'MANAGE · DISPATCH · GROW'),h('div',{class:'oc-hero-acts'},btn('New request','plus',()=>openNewReq(),'pri'),deskAlert()))),
+        h('div',{class:'oc-kpis'},
+          kpi('phone','Active calls',String(open.length),rq.filter(r=>r.t>=+new Date(new Date().setHours(0,0,0,0))).length+' today · '+rq.filter(r=>r.status==='new').length+' waiting',spark(callS),()=>go('reqs'),open.some(r=>r.status==='new')?'hot':''),
+          kpi('dollar','Monthly revenue',money(mrr),'Recurring, from active plans',spark(revS),()=>go('subs')),
+          kpi('users','Active members',String(act.length),newM.length+' new this month',spark(memS),()=>go('members')),
+          kpi('tow','Fleet availability',ds.length?Math.round(freeD.length/ds.length*100)+'%':'No drivers',ds.length?freeD.length+' of '+ds.length+' drivers free · '+onS.length+' on shift':'Add drivers in Fleet',null,()=>go('fleet'))),
+        h('div',{class:'oc-row1'},
+          card('Dispatch operations','bolt',btn('Open dispatch','arrow',()=>go('reqs'),'ghost'),h('div',{class:'oc-queue'},open.length?open.slice().sort((x,y)=>(x.status==='new'?0:1)-(y.status==='new'?0:1)||(x.pri==='Urgent'?0:1)-(y.pri==='Urgent'?0:1)||y.t-x.t).slice(0,4).map(r=>h('button',{type:'button',class:'oc-qi',onclick:()=>go('reqs')},h('span',{class:'ad-li-i'+(r.status==='new'?' r':'')},rdI(r.svc,20)),h('span',null,h('b',null,r.id+' · '+svcName(r.svc)),h('small',null,(r.driver||r.loc)+' · '+ago(r.t))),h('span',{class:'ad-b '+(RS[r.status]||['','m'])[1]},(RS[r.status]||[r.status])[0]))):h('p',{class:'ad-mut'},'No open calls right now.')),h('div',{class:'oc-dcols'},col('new','New',rq.filter(r=>r.status==='new').length,rq.filter(r=>r.status==='new')),col('asg','Assigned',rq.filter(r=>r.status==='assigned').length,rq.filter(r=>r.status==='assigned')),col('enr','En route',rq.filter(r=>r.status==='enroute'||r.status==='arrived').length,rq.filter(r=>r.status==='enroute'||r.status==='arrived')),col('don','Completed',rq.filter(r=>r.status==='done').length,rq.filter(r=>r.status==='done')))),
+          card('Call map','pin',h('span',{class:'ad-b b'},mapped+' on map'),callMap(),h('p',{class:'ad-foot'},'Shows D&D\'s two towns and calls that shared a location. Truck GPS isn\'t connected, so trucks are not shown.'))),
+        h('div',{class:'oc-row2'},
+          card('Revenue trend','chart',h('span',{class:'ad-b m'},'6 months'),bars(),h('p',{class:'ad-foot'},'Monthly recurring revenue, worked out from member records.')),
+          card('Membership tiers','shield',null,h('div',{class:'oc-tiers'},h('div',{class:'oc-dn'},donut(),h('b',null,Math.round(top[1]/tot*100)+'%'),h('small',null,top[0])),h('ul',null,tiers.map(t=>h('li',null,h('i',{style:'background:'+t[2]}),h('span',null,t[0]),h('b',null,Math.round(t[1]/tot*100)+'%')))))),
+          card('Fleet health','wrench',btn('View fleet','arrow',()=>go('fleet'),'ghost'),h('div',{class:'oc-fh'},h('ul',null,
+              h('li',null,rdI('users',18),h('span',null,ds.length?onS.length+' of '+ds.length+' drivers on shift':'No drivers added yet')),
+              h('li',null,rdI('tow',18),h('span',null,(S.trucks||[]).length?(S.trucks.length+' trucks on file'):'No truck records yet')),
+              h('li',null,rdI('clock',18),h('span',null,'Maintenance tracking comes with truck records'))),
+            TRP?h('div',{class:'oc-fh-img',style:'--img:'+cssUrl(TRP)}):null))),
+        h('div',{class:'oc-row3'},
+          card('Recent activity','history',btn('See all','arrow',()=>go('emp'),'ghost'),h('div',{class:'oc-log'},S.log.slice(0,5).map(l=>h('p',null,h('span',null,l.txt),h('small',null,ago(l.t)))))),
+          h('section',{class:'oc-brand'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'ALWAYS HERE. DAY OR NIGHT.'),h('small',null,'Sample data · nothing is charged'))));
+    },
     reqs:()=>{ const rq=allReqs(); const cols=[['new','New'],['assigned','Driver assigned'],['enroute','On the way'],['done','Completed']];
       return h('div',{class:'ad-page'},head('Roadside requests','Assign a driver and members see it on their phone.',btn('New request','plus',()=>openNewReq(),'pri')),
         h('div',{class:'ad-board'},cols.map(([k,t])=>{ const list=rq.filter(r=>r.status===k||(k==='enroute'&&r.status==='arrived')); return h('section',{class:'ad-col'},h('div',{class:'ad-col-h'},h('b',null,t),h('span',null,String(list.length))),
@@ -5512,8 +5552,8 @@ function rdAdmin(C){
         h('div',{class:'ad-perks'},S.perks.map(p=>{ const o=h('input',{type:'text',value:p.offer,'aria-label':'Deal for '+p.name,onchange:e=>{ p.offer=e.target.value.trim()||p.offer; log(p.name+' deal changed to '+p.offer); toast('Saved'); }});
           return h('section',{class:'ad-card ad-perk'},h('div',{class:'ad-perk-h'},h('span',{class:'ad-li-i'},rdI('tag',20)),h('div',null,h('b',null,p.name),h('small',null,[p.cat,p.addr].filter(Boolean).join(' · ')))),
             field('Member deal',o),h('div',{class:'ad-row'},p.phone?h('a',{class:'ad-btn ghost',href:'tel:'+p.phone.replace(/\D/g,'')},rdI('phone',16),h('span',null,p.phone)):null,btn('Remove','trash',()=>{ S.perks=S.perks.filter(x=>x!==p); log('Discount partner removed: '+p.name); toast(p.name+' removed'); refresh(); },'ghost dang'))); }))); },
-    settings:a=>{ const nm=h('input',{type:'text',placeholder:'Full name'}), em=h('input',{type:'email',placeholder:'name@example.com (optional for drivers)'}), rl=h('select',null,['Driver','Dispatcher','Office','Owner'].map(r=>h('option',null,r)));
-      const bulk=h('textarea',{rows:5,placeholder:'One name per line, like:\nMike Johnson\nSarah Lee\nTom Becker'}), brole=h('select',null,['Driver','Dispatcher','Office'].map(r=>h('option',null,r)));
+    emp:a=>{ const nm=h('input',{type:'text',placeholder:'Full name'}), em=h('input',{type:'email',placeholder:'name@example.com (optional for drivers)'}), rl=h('select',null,['Driver','Dispatcher','Administrator','Owner'].map(r=>h('option',null,r)));
+      const bulk=h('textarea',{rows:5,placeholder:'One name per line, like:\nMike Johnson\nSarah Lee\nTom Becker'}), brole=h('select',null,['Driver','Dispatcher','Administrator'].map(r=>h('option',null,r)));
       const addNames=(names,role)=>{ let n=0; names.map(x=>x.trim()).filter(x=>x&&!/^(name|full name|employee|employees)$/i.test(x)).forEach(x=>{ if(!S.team.some(t=>t.name.toLowerCase()===x.toLowerCase())){ S.team.push({name:x,email:'',role,truck:''}); n++; } }); if(n) log(n+' '+role.toLowerCase()+(n>1?'s':'')+' added to the team'); save(); return n; };
       const file=h('input',{type:'file',accept:'.csv,.txt,text/csv,text/plain',class:'ad-file',onchange:ev=>{ const f=ev.target.files&&ev.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ const names=String(rd.result||'').split(/\r?\n/).map(l=>l.split(',')[0].replace(/^"|"$/g,'')); const n=addNames(names,brole.value); toast(n?n+' added from '+f.name:'No new names found in '+f.name); refresh(); }; rd.readAsText(f); }});
       const roster=S.team.map(t=>{ const job=t.role==='Driver'?jobOf(t.name):null;
@@ -5522,27 +5562,53 @@ function rdAdmin(C){
           t.role==='Driver'?h('a',{class:'ad-x',href:drvSms(t),'aria-label':'Text '+t.name+' their driver link'},rdI('mail',16)):null,
           t.role==='Driver'?h('input',{type:'text',class:'ad-truck',value:t.truck||'',placeholder:'Truck','aria-label':'Truck for '+t.name,onchange:ev=>{ t.truck=ev.target.value.trim(); log(t.name+' truck set to '+(t.truck||'none')); toast('Saved'); }}):null,
           t.role!=='Owner'||S.team.filter(x=>x.role==='Owner').length>1?h('button',{type:'button',class:'ad-x','aria-label':'Remove '+t.name,onclick:()=>{ S.team=S.team.filter(x=>x!==t); log('Team member removed: '+t.name); refresh(); }},rdI('x',16)):null); });
-      return h('div',{class:'ad-page'},head('Team & settings','Add your employees once. Drivers show up when you dispatch.'),
+      return h('div',{class:'ad-page'},head('Employees & permissions','Add your employees once. Drivers show up when you dispatch.'),
         h('div',{class:'ad-two'},
           card('Your team','users',h('span',{class:'ad-b b'},drivers().length+' drivers'),h('div',{class:'ad-list'},roster),
             h('h3',{class:'ad-sub'},'Add your employees'),
             h('p',{class:'ad-mut'},'Paste names or upload a list (a .csv or .txt with one name per line). Everyone is added right away.'),
             bulk,h('div',{class:'ad-grid2'},field('Add them as',brole),h('div',{class:'ad-f'},h('span',null,'Or upload a list'),h('label',{class:'ad-btn ghost ad-up'},rdI('dl',17),h('span',null,'Choose file'),file))),
             btn('Add employees','plus',()=>{ const n=addNames(bulk.value.split(/\r?\n/),brole.value); toast(n?n+' added to your team':'No new names to add'); refresh(); },'pri'),
-            h('h3',{class:'ad-sub'},'Give someone a login'),field('Name',nm),field('Email',em),field('Role',rl),btn('Add and send invite','mail',()=>{ if(!nm.value.trim()){ toast('Enter a name'); return; } if(rl.value!=='Driver'&&!/.+@.+\..+/.test(em.value)){ toast('Dispatchers, office staff and owners need an email to log in'); return; } S.team.push({name:nm.value.trim(),email:em.value.trim(),role:rl.value,truck:''}); log('Added '+nm.value.trim()+' as '+rl.value); toast(rl.value==='Driver'&&!em.value?'Driver added':'Added. In the real portal they get a setup link by email.'); refresh(); },'ghost'),
-            h('div',{class:'ad-roles'},[['Owner','Everything, including prices, refunds and team'],['Dispatcher','Requests and drivers. Sees member name, phone and plan, never billing'],['Office','Members and billing. No price changes'],['Driver','Gets dispatched to jobs. No portal login needed']].map(([r,d])=>h('p',null,h('b',null,r+': '),d)))),
-          card('Activity log','history',null,h('div',{class:'ad-log tall'},S.log.map(l=>h('p',null,h('small',null,tm(l.t)+' · '+day(l.t)),l.txt))))),
-        card('Demo data','refresh',null,h('p',{class:'ad-mut'},'Everything here is sample data saved in this browser. Reset puts it back the way it started.'),h('div',{class:'ad-row'},btn('Export members CSV','dl',exportCsv,'ghost'),btn('Reset demo data','refresh',()=>{ S=seed(); save(); putQueue([]); toast('Demo data reset'); go('dash'); },'ghost dang')))); }
+            h('h3',{class:'ad-sub'},'Give someone a login'),field('Name',nm),field('Email',em),field('Role',rl),btn('Add and send invite','mail',()=>{ if(!nm.value.trim()){ toast('Enter a name'); return; } if(rl.value!=='Driver'&&!/.+@.+\..+/.test(em.value)){ toast('Dispatchers, administrators and owners need an email to log in'); return; } S.team.push({name:nm.value.trim(),email:em.value.trim(),role:rl.value,truck:''}); log('Added '+nm.value.trim()+' as '+rl.value); toast(rl.value==='Driver'&&!em.value?'Driver added':'Added. In the real portal they get a setup link by email.'); refresh(); },'ghost'),
+            h('div',{class:'ad-roles'},[['Owner','Everything, including prices, refunds and team'],['Administrator','Members, billing, partners and reports. No price changes or owner settings'],['Dispatcher','Dispatch and drivers. Sees member name, phone and plan, never billing'],['Driver','Their own jobs only, from their driver link']].map(([r,d])=>h('p',null,h('b',null,r+': '),d)))),
+          card('Activity log','history',null,h('div',{class:'ad-log tall'},S.log.map(l=>h('p',null,h('small',null,tm(l.t)+' · '+day(l.t)),l.txt)))))); }
+,
+    fleet:()=>{ const ds=drivers(); const photos=[[TRB,'Blue wrecker'],[TR77,'27-ton rotator'],...((X.fleet||{}).tiles||[]).filter(t=>/semi/i.test(t[1]||'')).map(t=>[t[0],'Semi tractor'])].filter(p=>p[0]);
+      return h('div',{class:'ad-page'},head('Fleet & drivers',ds.length?ds.filter(t=>!t.off).length+' of '+ds.length+' drivers on shift':'Add your drivers to start dispatching',btn('Add drivers','plus',()=>go('emp'),'pri')),
+        card('Drivers','users',null,ds.length?h('div',{class:'oc-drvs'},ds.map(t=>{ const job=jobOf(t.name); return h('div',{class:'oc-drv'+(t.off?' off':'')},h('b',{class:'ad-av sm'},t.name.split(' ').map(w=>w[0]).join('').slice(0,2)),h('div',null,h('b',null,t.name),h('small',null,job?'On '+job.id+' · '+svcName(job.svc):t.off?'Off shift':'Available'+(t.truck?' · '+t.truck:''))),
+            h('button',{type:'button',class:'ad-shift'+(t.off?'':' on'),onclick:()=>{ t.off=!t.off; log(t.name+(t.off?' went off shift':' is on shift')); refresh(); }},t.off?'Off shift':'On shift'),h('a',{class:'ad-x',href:drvLink(t.name),target:'_blank',rel:'noopener','aria-label':'Open '+t.name+'\'s driver screen'},rdI('ne',16))); })):h('p',{class:'ad-mut ad-empty'},'No drivers yet. Add them in Employees & permissions.')),
+        card('Your trucks','tow',h('span',{class:'ad-b m'},'Photos only'),h('div',{class:'oc-trucks'},photos.map(p=>h('figure',null,h('img',{src:p[0],alt:'D&D '+p[1],loading:'lazy'}),h('figcaption',null,p[1])))),
+          h('p',{class:'ad-foot'},'Truck profiles with registration, inspections and maintenance come next. They need D&D\'s real truck details, so nothing is filled in for them.'))); },
+    reports:()=>{ let from=new Date(); from.setMonth(from.getMonth()-1); let to=new Date(); const fi=h('input',{type:'date',value:from.toISOString().slice(0,10)}), ti=h('input',{type:'date',value:to.toISOString().slice(0,10)}); const out=h('div',{class:'oc-rep'});
+      const draw=()=>{ const a=+new Date(fi.value+'T00:00'), b=+new Date(ti.value+'T23:59'); const rq=allReqs().filter(r=>r.t>=a&&r.t<=b), jn=S.members.filter(m=>m.joined>=a&&m.joined<=b), lg=S.log.filter(l=>l.t>=a&&l.t<=b);
+        const bySvc=svcs.map(s2=>[s2[1],rq.filter(r=>r.svc===s2[0]).length]).filter(x=>x[1]);
+        out.replaceChildren(h('div',{class:'ad-kv'},[['Roadside calls',String(rq.length)],['Completed',String(rq.filter(r=>r.status==='done').length)],['New members',String(jn.length)],['Recurring revenue now',money(S.members.reduce((x,m)=>x+perMonth(m),0))+'/mo']].map(([k,v])=>h('div',null,h('small',null,k),h('b',null,v)))),
+          h('h3',{class:'ad-sub'},'Calls by service'),bySvc.length?h('div',{class:'ad-bars'},bySvc.map(([n,c])=>h('div',null,h('span',null,n),h('i',null,h('em',{style:'width:'+Math.round(c/Math.max(...bySvc.map(x=>x[1]))*100)+'%'})),h('b',null,String(c))))):h('p',{class:'ad-mut'},'No calls in these dates.'),
+          h('h3',{class:'ad-sub'},'Activity in these dates'),h('div',{class:'ad-log'},lg.length?lg.slice(0,20).map(l=>h('p',null,h('small',null,day(l.t)+' · '),l.txt)):h('p',{class:'ad-mut'},'Nothing logged.')));
+        out._csv=()=>[['Request','Service','Member','Location','Status','Driver','Truck','Time'],...rq.map(r=>[r.id,svcName(r.svc),r.live?r.name:(memOf(r.mem)||{}).name||'',r.loc,(RS[r.status]||[r.status])[0],r.driver||'',r.truck||'',new Date(r.t).toLocaleString('en-US')])]; };
+      fi.onchange=draw; ti.onchange=draw; draw();
+      const dl=(rows,name)=>{ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'); const a2=h('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:name}); document.body.append(a2); a2.click(); a2.remove(); toast(name+' downloaded'); };
+      return h('div',{class:'ad-page'},head('Reports & analytics','Pick dates, then export.',btn('Print / save PDF','dl',()=>window.print(),'ghost')),
+        card('Dates','clock',null,h('div',{class:'ad-grid2'},field('From',fi),field('To',ti)),h('div',{class:'ad-row'},btn('Calls CSV','dl',()=>dl(out._csv(),'dd-calls.csv'),'ghost'),btn('Members CSV','dl',exportCsv,'ghost'))),card('Summary','chart',null,out)); },
+    settings:()=>h('div',{class:'ad-page'},head('Settings','Business details, alerts and connections.'),
+      h('div',{class:'ad-two'},
+        card('Business','home',null,h('div',{class:'ad-kv'},[['Name',C.name||''],['Main phone',C.phone||''],...((X.locs||[]).map(l=>[l[0],l[1]]))].map(([k,v])=>h('div',null,h('small',null,k),h('b',null,v))))),
+        card('Alerts','bell',null,h('p',{class:'ad-mut'},'Sound and phone notifications for new requests while this page is open.'),deskAlert())),
+      card('Connections','gear',null,h('div',{class:'ad-list'},[['Square payments','Not connected','Charges, subscriptions, refunds'],['Text messages','Not connected','Texts to drivers and members'],['Truck GPS','Not connected','Live truck positions on the map'],['Maps','Connected','OpenStreetMap for call locations']].map(([n,st,d])=>h('div',{class:'ad-li'},h('div',null,h('b',null,n),h('small',null,d)),h('span',{class:'ad-b '+(st==='Connected'?'g':'m')},st))))),
+      card('Demo data','refresh',null,h('p',{class:'ad-mut'},'Everything here is sample data saved in this browser. Reset puts it back the way it started.'),h('div',{class:'ad-row'},btn('Reset demo data','refresh',()=>{ S=seed(); save(); putQueue([]); toast('Demo data reset'); go('dash'); },'ghost dang'))))
+
   };
   function openNewReq(){ const mem=h('select',null,S.members.filter(m=>m.status!=='canceled').map(m=>h('option',{value:m.id},m.name+' · '+m.plan))), sv=h('select',null,svcs.map(s=>h('option',{value:s[0]},s[1]))), loc=h('input',{type:'text',placeholder:'Where they are'});
     modal('New request (phone call)',field('Member',mem),field('Service',sv),field('Location',loc),h('div',{class:'ad-row'},btn('Add request','plus',()=>{ if(!loc.value.trim()){ toast('Enter the location'); return; } const id='R-'+(1043+S.reqs.length); S.reqs.unshift({id,mem:mem.value,svc:sv.value,loc:loc.value.trim(),t:Date.now(),status:'new',pri:'Standard'}); log(id+': added from a phone call'); closeModal(); go('reqs'); },'pri'))); }
   function exportCsv(){ const rows=[['Member ID','Name','Email','Phone','Plan','Billing','Status','Next charge','Monthly value','Vehicles'],...S.members.map(m=>[m.id,m.name,m.email,m.phone,m.plan,m.bill,(STAT[m.status]||[m.status])[0],m.status==='paused'||m.status==='canceled'?'':new Date(m.next).toISOString().slice(0,10),perMonth(m).toFixed(2),m.cars.join('; ')])];
     const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'); const a=h('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:'dd-members.csv'}); document.body.append(a); a.click(); a.remove(); toast('Members CSV downloaded'); }
-  const items=[['dash','grid','Dashboard'],['reqs','beacon','Requests'],['members','users','Members'],['subs','dollar','Plans & Billing'],['perks','tag','Discounts'],['settings','gear','Team & Settings']];
+  const items=[['dash','grid','Dashboard'],['reqs','beacon','Dispatch'],['fleet','tow','Fleet & Drivers'],['members','users','Members & Customers'],['subs','dollar','Memberships & Billing'],['perks','tag','Discounts & Partners'],['emp','shield','Employees & Permissions'],['reports','chart','Reports & Analytics'],['settings','gear','Settings']];
   const mk=(cls,list,sz)=>h('nav',{class:cls,'aria-label':'Owner menu'},list.map(([k,ic,t])=>{ const b=h('button',{type:'button','data-k':k,onclick:()=>go(k)},rdI(ic,sz),h('span',null,t)); (navBtns[k]=navBtns[k]||[]).push(b); return b; }));
   const side=h('aside',{class:'db-side ad-side'},h('button',{type:'button',class:'db-logo',onclick:()=>go('dash'),'aria-label':'Dashboard'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null),h('p',{class:'ad-tag'},'OWNER PORTAL'),mk('db-nav',items,26),
     h('a',{class:'ad-swap',href:dq+'&view=portal'},rdI('user',18),h('span',null,'See the member app')));
-  const tabs=mk('pt-tabs ad-tabs',[['dash','grid','Home'],['reqs','beacon','Requests'],['members','users','Members'],['subs','dollar','Billing'],['settings','gear','More']],22);
+  const tabs=mk('pt-tabs ad-tabs',[['dash','grid','Dashboard'],['reqs','beacon','Dispatch'],['fleet','tow','Fleet'],['reports','chart','Reports']],22);
+  const moreBtn=h('button',{type:'button',onclick:()=>modal('Menu',h('div',{class:'oc-menu'},items.map(([k,ic,t])=>h('button',{type:'button',class:cur===k?'on':'',onclick:()=>{ closeModal(); go(k); }},rdI(ic,22),h('span',null,t)))),h('a',{class:'ad-btn ghost',href:dq+'&view=portal'},rdI('user',17),h('span',null,'See the member app')))},rdI('more',22),h('span',null,'More'));
+  tabs.append(moreBtn);
   const topm=h('header',{class:'ad-topm'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'Owner portal'));
   const ribbon=h('div',{class:'ad-ribbon'},h('span',null,'Owner portal concept for D&D Wrecker Roadside · sample data, nothing is charged'),h('a',{href:dq},'Back to website'));
   /* new-request alert: sound, banner, title badge, phone notification */
