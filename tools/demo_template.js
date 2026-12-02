@@ -5317,6 +5317,10 @@ Object.assign(RD_I,{
  key:['M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z','M16.5 7.5h.01'],
  fuel:['M3 22h12','M4 9h10','M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18','M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5'],
  winch:['M3.5 15.5V12.6L6 8h8.6l3.6 4.6h1.6a1.2 1.2 0 0 1 1.2 1.2v1.7','M3.5 12.6h16.7','M9.5 17h5','M7 18.6a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8z','M17 18.6a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8z','M2 21.5c1.6-1.2 3.3-1.2 5 0s3.3 1.2 5 0 3.3-1.2 5 0 3.3 1.2 5 0'],
+ beacon:['M6.5 18v-5.5a5.5 5.5 0 0 1 11 0V18','M4.5 18h15v3h-15z','M12 2.5v2','M4.6 5.6 6 7','M19.4 5.6 18 7','M2.5 12h2','M19.5 12h2','M10 13.5a2 2 0 0 1 2-2'],
+ headset:['M3 14v-2a9 9 0 0 1 18 0v2','M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z','M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z','M18 18v1a3 3 0 0 1-3 3h-2'],
+ down:['m6 9 6 6 6-6'],
+ history:['M3 12a9 9 0 1 0 2.6-6.4L3 8','M3 3v5h5','M12 7v5l3 2'],
  warn:['M19 18H5a2 2 0 0 1-2-2v-3.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2z','M5 10.5l1.6-3.4A2 2 0 0 1 8.4 6h7.2a2 2 0 0 1 1.8 1.1l1.6 3.4','M7 14.3h.01','M17 14.3h.01','M5 18v2','M19 18v2','M3.5 3.5l1.6 1.6','M12 1.5v2.2','M20.5 3.5l-1.6 1.6']});
 function rdPortal(C){
   const X=C.x, dq='?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||''), join=dq+'&view=portal&screen=join';
@@ -5537,26 +5541,37 @@ function rdPortal(C){
   const planFeats=p=>(p.feat||[]).map(f=>f[0]);
   let acctTab='profile';
   Object.assign(PAGES,{
-    home:()=>{ const last=hist[0], v=MEM.vehicles.find(x=>x.primary)||MEM.vehicles[0];
-      const sec=(cls,title,link,to,...kids)=>h('section',{class:'hm-sec '+(cls||'')},h('div',{class:'hm-sh'},h('h2',null,title),link?h('button',{type:'button',onclick:()=>go(to)},link,rdI('arrow',14)):null),...kids);
-      const row=(ic,b,sm,end,red)=>h('div',{class:'hm-row'},h('span',{class:'hm-ri'+(red?' red':'')},ic),h('div',null,h('b',null,b),sm?h('small',null,sm):null),end||null);
-      const cardBox=h('div',{class:'hm-card',role:'link',tabindex:'0','aria-label':'Open my membership card'},card());
-      cardBox.addEventListener('click',e=>{ e.stopPropagation(); go('card'); },true); cardBox.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); go('card'); } },true);
-      return h('div',{class:'pt-page hm'},
-        h('div',{class:'hm-main'},
-          h('div',{class:'hm-top'},
-            h('div',{class:'hm-greet'},h('p',{class:'hm-hi'},greet+','),h('h1',null,MEM.first),h('p',{class:'hm-status'},h('i'),MEM.plan+' member · '+MEM.status)),
-            TRUCK?h('img',{class:'hm-truck',src:TRUCK,alt:'D&D Wrecker Service blue tow truck',width:1082,height:665,decoding:'async'}):null),
-          M.active?h('button',{type:'button',class:'dx-active hm-live',onclick:()=>go('track')},h('i'),h('span',null,h('b',null,'Your request is with D&D dispatch'),h('small',null,'Keep your phone close. Tap for status.')),rdI('arrow',18)):null,
-          h('button',{type:'button',class:'hm-sos',onclick:()=>go('request')},h('span',{class:'hm-sos-i'},rdI('tow',26)),h('span',{class:'hm-sos-t'},h('b',null,'Request roadside assistance'),h('small',null,'Help is one tap away, 24/7')),rdI('arrow',20)),
-          h('div',{class:'hm-quick'},[['tow','Tow'],['jump','Battery'],['tire','Flat tire'],['key','Lockout']].map(q=>h('button',{type:'button',onclick:()=>go('request',q[0])},h('span',null,rdI(q[0],22)),q[1]))),
-          C.tel?h('a',{class:'hm-call',href:C.tel},rdI('phone',16),h('span',null,'Call dispatch'),h('b',null,C.phoneTxt)):null),
-        sec('hm-cardsec','Membership card','Open','card',cardBox),
-        h('div',{class:'hm-info'},
-          sec('','Ready for you','My plan','plans',...[['tow','Free tow','Every 3 months, up to 15 miles'],['jump','Jump start','1 free every month'],['key','Lockout','1 free every month']].map(r=>row(rdI(r[0],18),r[1],r[2],h('em',{class:'hm-ok'},'Ready')))),
-          sec('','Your vehicle',v?'Manage':'Add','vehicles',v?row(rdI('car',18),[v.year,v.make].filter(Boolean).join(' '),[v.color,'Primary'].filter(Boolean).join(' · ')):h('p',{class:'hm-empty'},'Add your car so your driver spots you fast.')),
-          sec('','Recent activity','View all','history',last?row(rdI(last[0],18),last[1],last[4]+' · '+last[3],h('em',{class:'hm-ok'},last[2])):h('p',{class:'hm-empty'},'No roadside help yet.')),
-          sec('','Member discounts','All '+perks.length,'perks',...perks.slice(0,3).map(p=>row(h('b',null,(String(p[4]).match(/\d+%/)||['%'])[0]),p[0],p[4]))))); },
+    home:()=>{ const last=hist[0];
+      const ph=(ic,title,to)=>h('div',{class:'db-ph'},h('span',{class:'db-ph-i'},rdI(ic,22)),h('h2',null,title),to?h('button',{type:'button',onclick:()=>go(to)},'View all',rdI('arrow',15)):null);
+      const feats=planFeats(plus).slice(0,4);
+      return h('div',{class:'pt-page db'},
+        h('section',{class:'db-hero'},
+          h('div',{class:'db-sky','aria-hidden':'true'}),h('div',{class:'db-wet','aria-hidden':'true'}),
+          h('div',{class:'db-trucks'},CT?h('img',{class:'db-t77',src:CT,alt:'D&D white 27-ton heavy wrecker',decoding:'async'}):null,TRUCK?h('img',{class:'db-tblue',src:TRUCK,alt:'D&D blue light-duty wrecker',decoding:'async'}):null),
+          h('div',{class:'db-hero-copy'},
+            h('p',{class:'db-wb'},'Welcome Back,'),h('h1',null,MEM.first+'!'),h('i',{class:'db-rule'}),
+            h('p',{class:'db-sub'},'Your D&D '+MEM.plan+' Membership',h('br'),'is '+MEM.status.toLowerCase()+' and ready.'),
+            h('div',{class:'db-active'},h('span',null,rdI('check',22)),h('div',null,h('b',null,'Membership '+MEM.status),h('small',null,'Renews '+MEM.renew))),
+            M.active?h('button',{type:'button',class:'dx-active db-live',onclick:()=>go('track')},h('i'),h('span',null,h('b',null,'Your request is with D&D dispatch'),h('small',null,'Tap for status')),rdI('arrow',18)):null,
+            h('button',{type:'button',class:'db-req',onclick:()=>go('request')},h('span',{class:'db-req-i'},rdI('beacon',26)),h('span',null,'Request Roadside Assistance'),rdI('arrow',20)))),
+        h('div',{class:'db-mem'},
+          h('section',{class:'db-cardp'},
+            h('div',{class:'db-cardp-in'},
+              h('div',{class:'db-cl'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'D&D '+MEM.plan.toUpperCase()+' MEMBER')),
+              h('div',{class:'db-cr'},h('b',{class:'db-name'},MEM.name),h('p',null,'Member ID:',h('br'),h('strong',null,MEM.id)),h('p',null,'Renewal Date:',h('br'),h('strong',null,MEM.renew)),h('span',{class:'db-act'},rdI('check',16),MEM.status))),
+            h('button',{type:'button',class:'db-pill',onclick:()=>go('card')},rdI('qr',18),h('span',null,'View my member card'))),
+          h('section',{class:'db-ben'},h('div',{class:'db-ben-h'},h('span',null,rdI('shield',30)),h('h2',null,'Membership Benefits')),
+            h('ul',null,feats.map(f=>h('li',null,h('i',null,rdI('check',14)),f))),
+            h('p',{class:'db-script','aria-hidden':'true'},'Always Here.',h('br'),'Day or Night.'))),
+        h('div',{class:'db-quick'},[['car','Manage','Your Vehicles','vehicles'],['tag','View','Discounts','perks'],['card','View Your','Plan','plans'],['headset','Need Help?','Contact Us','support']].map(q=>h('button',{type:'button',onclick:()=>go(q[3])},h('span',{class:'db-q-i'},rdI(q[0],30)),h('span',{class:'db-q-t'},q[1],h('br'),q[2]),rdI('arrow',18)))),
+        h('div',{class:'db-two'},
+          h('section',{class:'db-box'},ph('car','Your Vehicles','vehicles'),
+            h('div',{class:'db-vehs'},MEM.vehicles.slice(0,2).map(v=>h('article',{class:'db-veh'},h('div',{class:'db-veh-pic'},rdI('car',58)),h('b',null,[v.year,v.make].filter(Boolean).join(' ')),h('small',null,[v.color,v.primary?'Primary vehicle':''].filter(Boolean).join(' · ')),h('button',{type:'button',onclick:()=>go('vehicles')},'Manage Vehicle'))),
+              MEM.vehicles.length<2?h('button',{type:'button',class:'db-veh db-veh-add',onclick:()=>go('vehicles')},h('div',{class:'db-veh-pic'},rdI('plus',40)),h('b',null,'Add a vehicle'),h('small',null,'So your driver spots you fast')):null)),
+          h('section',{class:'db-box db-deal'},ph('tag','Exclusive Member Discounts','perks'),
+            h('div',{class:'db-deal-art',style:'--img:'+cssUrl('img/dd-yard.jpg')},h('div',null,h('b',null,'SAVE BIG',h('br'),'WITH D&D'),h('p',null,perks.length+' local businesses. Real savings.'),h('button',{type:'button',onclick:()=>go('perks')},'Browse Discounts',rdI('arrow',16)))))),
+        h('section',{class:'db-box db-recent'},ph('history','Recent Activity','history'),
+          last?h('div',{class:'db-rec'},h('span',null,rdI('check',22)),h('div',null,h('b',null,last[1]+' '+last[2]),h('small',null,last[4]+' · '+last[3]+' · sample record'))):h('p',{class:'nx-muted'},'No roadside help yet.'))); },
     card:()=>{ const el=card(); return h('div',{class:'pt-page'},head('My Membership Card','Your D&D '+MEM.plan+' membership'),
       h('div',{class:'nx-cardstage'},el),
       h('div',{class:'nx-cardacts'},nxBtn('Show discount pass','qr',()=>el.classList.toggle('flip')),nxBtn('Print card','card',()=>window.print()),nxBtn('View benefits','shield',()=>go('plans'))),
@@ -5628,7 +5643,12 @@ function rdPortal(C){
     h('button',{type:'button',class:'nx-brand',onclick:()=>go('home'),'aria-label':'D&D Roadside home'},(CL||logo)?h('img',{src:CL||logo,alt:'D&D Wrecker Service'}):h('b',null,'D&D Roadside')),
     mkNav('nx-nav',[['home','home','Home'],['perks','tag','Discounts'],['request','alert','Get Help'],['plans','shield','My Plan'],['profile','user','Me']]),
     h('div',{class:'nx-right'},C.tel?h('a',{class:'nx-call',href:C.tel},rdI('phone',16),h('span',null,C.phoneTxt)):null,h('button',{type:'button',class:'nx-av',onclick:()=>go('profile'),'aria-label':'My account'},MEM.initials))));
-  const app=h('div',{class:'pt nx',onfocusin:e=>{ if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=='checkbox'){ app.classList.add('kb'); setTimeout(()=>{ try{ e.target.scrollIntoView({block:'center',behavior:'smooth'}); }catch(_){} },320); } },onfocusout:()=>setTimeout(()=>{ if(!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')) app.classList.remove('kb'); },120)},h('i',{class:'dx-load'}),h('i',{class:'nx-bg','aria-hidden':'true'}),top,topnav,h('main',{class:'pt-main nx-main'},view),tabbar);
+  const sbItems=[['home','home','Home'],['perks','tag','Discounts'],['request','beacon','Get Help'],['plans','shield','My Plan'],['vehicles','car','My Vehicles'],['profile','user','Account'],['support','headset','Support']];
+  const sidebar=h('aside',{class:'db-side'},h('button',{type:'button',class:'db-logo',onclick:()=>go('home'),'aria-label':'D&D Roadside home'},(CL||logo)?h('img',{src:CL||logo,alt:'D&D Wrecker Service'}):null),
+    h('nav',{class:'db-nav','aria-label':'Member menu'},sbItems.map(([k,ic,t])=>{ const b=h('button',{type:'button','data-k':k,onclick:()=>go(k)},rdI(ic,28),h('span',null,t)); (navBtns[k]=navBtns[k]||[]).push(b); return b; })),
+    C.tel?h('a',{class:'db-side-call',href:C.tel},h('span',null,rdI('headset',40)),h('b',null,'24/7 Support'),h('strong',null,String(C.phoneTxt||'').replace(/[()]/g,'').replace(' ','-'))):null);
+  const userbar=h('div',{class:'db-user'},h('button',{type:'button',class:'db-bell','aria-label':'Notifications',onclick:()=>go('history')},rdI('bell',22)),h('button',{type:'button',class:'db-av',onclick:()=>go('profile'),'aria-label':'My account'},h('b',null,MEM.initials),rdI('down',16)));
+  const app=h('div',{class:'pt nx',onfocusin:e=>{ if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=='checkbox'){ app.classList.add('kb'); setTimeout(()=>{ try{ e.target.scrollIntoView({block:'center',behavior:'smooth'}); }catch(_){} },320); } },onfocusout:()=>setTimeout(()=>{ if(!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')) app.classList.remove('kb'); },120)},h('i',{class:'dx-load'}),h('i',{class:'nx-bg','aria-hidden':'true'}),top,topnav,h('div',{class:'db-shell'},sidebar,h('main',{class:'pt-main nx-main db-main'},userbar,view)),tabbar);
   let tc=document.querySelector('meta[name="theme-color"]'); if(!tc){ tc=h('meta',{name:'theme-color'}); document.head.append(tc); } tc.setAttribute('content','#060B16');
   go(qs.get('welcome')?'welcome':'home'); return app;
 }
