@@ -5187,18 +5187,19 @@ function roadside(C){
   const kick=t=>h('p',{class:'rd-kick'},t);
   const tow=Math.max(...plans.map(p=>{ const m=(p.feat||[]).map(f=>f[0]).join(' ').match(/up to (\d+) miles/i); return m?+m[1]:0; }),0);
 
-  const nav=h('header',{class:'rd-nav'},h('div',{class:'rd-haz'}),h('div',{class:'rd-w rd-nav-in'},
+  const heroBg=/^img\//.test(P.hero||'')?pic('hero',2000):'';
+  const nav=h('header',{class:'rd-nav'+(heroBg?' dk':'')},h('div',{class:'rd-haz'}),h('div',{class:'rd-w rd-nav-in'},
     h('a',{class:'rd-brand',href:'#top',onclick:e=>{e.preventDefault();scrollTo('top');}},logo?h('span',{class:'rd-logo'},h('img',{src:logo,alt:C.name+' logo'})):rdI('tow',26),h('b',null,'D&D Roadside')),
     h('nav',{class:'rd-links','aria-label':'Sections'},[['rd-svc','Services'],['rd-plans','Plans'],['rd-perks','Perks'],['rd-faq','FAQ'],['rd-req','Contact']].map(([id,t])=>h('button',{type:'button',onclick:()=>scrollTo(id)},t))),
     h('div',{class:'rd-nav-cta'},ext(site,h('span',null,rdI('user',17),'Sign in'),'rd-login'),ext(join,'Join now','rd-btn y'))));
 
-  const hero=h('section',{class:'rd-hero',id:'top'},h('div',{class:'rd-w rd-hero-in'},
+  const hero=h('section',{class:'rd-hero'+(heroBg?' bgpic':''),id:'top',style:heroBg?'--rdhero:'+cssUrl(heroBg):null},heroBg?h('div',{class:'rd-hero-bg',role:'img','aria-label':'D&D Wrecker Service tow trucks in front of the shop'}):null,h('div',{class:'rd-w rd-hero-in'},
     C.tel?h('a',{class:'rd-phone rv',href:C.tel},h('i',null,rdI('phone',16)),C.phoneTxt):null,
     h('h1',{class:'rv'},'Roadside help',h('br'),'24/7 membership'),
     X.area?h('p',{class:'rd-area rv'},X.area):null,
     h('p',{class:'rd-lead rv'},'Towing, jump starts, lockouts, flat tires, fuel delivery and more from D&D Wrecker Service in '+(C.city||'Dubuque, IA')+'. Coverage starts immediately.'),
     h('div',{class:'rd-hero-b rv'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans'))),
-    pic('hero')?h('div',{class:'rd-w'},h('div',{class:'rd-hero-pic rv'+(/^img\//.test(P.hero||'')?' own':'')},h('img',{src:pic('hero',2000),alt:/^img\//.test(P.hero||'')?'D&D Wrecker Service logo and tow trucks at the shop':'Tow truck loading a vehicle',loading:'eager'}))):null);
+    pic('hero')&&!heroBg?h('div',{class:'rd-w'},h('div',{class:'rd-hero-pic rv'+(/^img\//.test(P.hero||'')?' own':'')},h('img',{src:pic('hero',2000),alt:/^img\//.test(P.hero||'')?'D&D Wrecker Service logo and tow trucks at the shop':'Tow truck loading a vehicle',loading:'eager'}))):null);
 
   const strip=h('section',{class:'rd-strip'},h('div',{class:'rd-w rd-strip-in'},plans.map((p,i)=>h('button',{type:'button',class:'rd-tier rv'+(i?' d'+i:''),onclick:()=>scrollTo('rd-plans')},
     h('span',{class:'rd-tier-i'},rdI(i===0?'shield':i===1?'star':'crown',34)),h('b',null,p.name),h('span',null,'$'+p.mo+' / month'))),

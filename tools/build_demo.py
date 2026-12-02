@@ -4998,6 +4998,12 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-hero-pic img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;animation:rdZoom 14s ease-out both}
 .rd-hero-pic.own{aspect-ratio:auto;max-width:1060px;margin-left:auto;margin-right:auto}.rd-hero-pic.own img{height:auto;animation-duration:10s}
 @keyframes rdZoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+.rd-hero.bgpic{position:relative;isolation:isolate;background:#0B1220;color:#fff;min-height:min(100vh,920px);padding:150px 0 110px;display:flex;align-items:center;justify-content:center}
+.rd-hero-bg{position:absolute;inset:0;z-index:-2;background:var(--rdhero) center 62%/cover no-repeat;animation:rdZoom 14s ease-out both}
+.rd-hero.bgpic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,22,.78) 0%,rgba(8,12,22,.62) 45%,rgba(8,12,22,.86) 100%)}
+.rd-hero.bgpic h1{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45)}.rd-hero.bgpic .rd-lead{color:rgba(255,255,255,.88)}
+.rd-hero.bgpic .rd-area{color:#9cc2ff}.rd-hero.bgpic .rd-btn:not(.ghost){background:var(--y)}.rd-hero.bgpic .rd-btn:not(.ghost):hover{background:var(--yd)}.rd-hero.bgpic .rd-btn.ghost{color:#fff;border-color:#fff}.rd-hero.bgpic .rd-btn.ghost:hover{background:#fff;color:#171717}
+.rd-nav.dk:not(.sc) .rd-links button,.rd-nav.dk:not(.sc) .rd-login,.rd-nav.dk:not(.sc) .rd-brand b{color:#fff}
 .rd-strip{padding:56px 0 30px}.rd-strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .rd-tier{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 18px;border-bottom:3px solid var(--y);text-align:center}
 .rd-tier-i{width:74px;height:74px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:10px;transition:background .3s,transform .3s}.rd-tier:hover .rd-tier-i{background:var(--y);color:#fff;transform:translateY(-4px)}
@@ -5125,7 +5131,7 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
  .rd-toggle{display:grid;grid-template-columns:1fr 1fr;width:100%}.rd-tg{padding:12px 8px;font-size:.9rem}
  .rd-perk a,.rd-perk span{min-height:32px}.rd-perk a{min-height:40px}
  .rd-svc-card .rd-btn,.rd-hot .rd-btn{height:46px}}
-@media (prefers-reduced-motion:reduce){.rd-hero-pic img,.rd-play i,.rd-perk{animation:none}}
+@media (prefers-reduced-motion:reduce){.rd-hero-bg,.rd-hero-pic img,.rd-play i,.rd-perk{animation:none}}
 /* ===== D&D member portal concept (?view=portal) ===== */
 body.t-pt{margin:0;background:#060B16;color:#E8EEF9;font-family:"DM Sans",Inter,system-ui,sans-serif}
 .pt{--b:#0A4BD1;--b2:#5B9BFF;--bd:#0033A0;--n:#060B16;--n2:#0D1526;--n3:#131E35;--ln:rgba(148,178,255,.14);--mut:#8FA3C7;--cd:"Barlow Semi Condensed","Arial Narrow",sans-serif;min-height:100vh;background:radial-gradient(900px 520px at 85% -10%,rgba(10,75,209,.35),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(0,51,160,.3),transparent 60%),#060B16}
