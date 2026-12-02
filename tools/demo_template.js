@@ -5313,8 +5313,8 @@ function rdPortal(C){
   const plans=(X.plans||[]).filter(p=>p&&p.name);
   const perks=(X.perks||[]).filter(p=>Array.isArray(p)&&p[0]);
   const plus=plans.find(p=>p.name===new URLSearchParams(location.search).get('plan'))||plans.find(p=>p.name==='Plus')||plans[0]||{name:'Plus'};
-  const tone={tow:'#FF5A6E',jump:'#FFC53D',tire:'#FF8A3D',key:'#A78BFA',fuel:'#34D399',winch:'#38BDF8',warn:'#F87171',batt:'#4ADE80'};
-  if(!document.getElementById('rdFonts')) document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap'}));
+  const tone={tow:'#4DA3FF',jump:'#4DA3FF',tire:'#4DA3FF',key:'#4DA3FF',fuel:'#4DA3FF',winch:'#4DA3FF',warn:'#FF5A6E',batt:'#4DA3FF'};
+  if(!document.getElementById('rdFonts')) document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap'}));
   const SAY={tow:['I need a tow','Car won\'t drive or isn\'t safe to drive'],jump:['My battery\'s dead','Car clicks or won\'t start'],tire:['I have a flat','We\'ll change it to your spare'],key:['I\'m locked out','Keys inside the car'],fuel:['I ran out of gas','We\'ll bring enough to get you going'],winch:['I\'m stuck','Ditch, mud or snow'],warn:['I was in an accident','We\'ll get you and your car safe'],batt:['I need a new battery','Replaced right where you are']};
   const say=s=>SAY[s[0]]||[s[1],s[2]];
   const firstFeat=p=>((p.feat||[]).find(f=>/miles/i.test(f[0]))||(p.feat||[])[0]||[''])[0];
