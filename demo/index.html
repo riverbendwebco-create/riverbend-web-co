@@ -11622,7 +11622,7 @@ function roadside(C){
   const tow=Math.max(...plans.map(p=>{ const m=(p.feat||[]).map(f=>f[0]).join(' ').match(/up to (\d+) miles/i); return m?+m[1]:0; }),0);
 
   const heroBg=/^img\//.test(P.hero||'')?pic('hero',2000):'';
-  const nav=h('header',{class:'rd-nav'+(heroBg?' dk':'')},h('div',{class:'rd-haz'}),h('div',{class:'rd-w rd-nav-in'},
+  const nav=h('header',{class:'rd-nav'+(heroBg?' dk':'')},h('div',{class:'rd-w rd-nav-in'},
     h('a',{class:'rd-brand',href:'#top',onclick:e=>{e.preventDefault();scrollTo('top');}},logo?h('span',{class:'rd-logo'},h('img',{src:logo,alt:C.name+' logo'})):rdI('tow',26),h('b',null,'D&D Roadside')),
     h('nav',{class:'rd-links','aria-label':'Sections'},[['rd-svc','Services'],['rd-plans','Plans'],['rd-perks','Perks'],['rd-faq','FAQ'],['rd-req','Contact']].map(([id,t])=>h('button',{type:'button',onclick:()=>scrollTo(id)},t))),
     h('div',{class:'rd-nav-cta'},ext(site,h('span',null,rdI('user',17),'Sign in'),'rd-login'),ext(join,'Join now','rd-btn y'))));
