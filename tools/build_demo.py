@@ -5004,6 +5004,9 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-hero.bgpic h1{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45)}.rd-hero.bgpic .rd-lead{color:rgba(255,255,255,.88)}
 .rd-hero.bgpic .rd-area{color:#9cc2ff}.rd-hero.bgpic .rd-btn:not(.ghost){background:var(--y)}.rd-hero.bgpic .rd-btn:not(.ghost):hover{background:var(--yd)}.rd-hero.bgpic .rd-btn.ghost{color:#fff;border-color:#fff}.rd-hero.bgpic .rd-btn.ghost:hover{background:#fff;color:#171717}
 .rd-nav.dk:not(.sc) .rd-links button,.rd-nav.dk:not(.sc) .rd-login,.rd-nav.dk:not(.sc) .rd-brand b{color:#fff}
+@media (max-width:640px){.rd-hero.bgpic{min-height:0;padding:calc(66px + 75vw - 22px) 0 60px}
+ .rd-hero-bg{top:66px;bottom:auto;height:75vw;background-size:100% auto;background-position:center top}
+ .rd-hero.bgpic::after{background:linear-gradient(180deg,rgba(8,12,22,0) 66px,rgba(8,12,22,0) calc(66px + 52vw),#0B1220 calc(66px + 75vw))}}
 .rd-strip{padding:56px 0 30px}.rd-strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .rd-tier{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 18px;border-bottom:3px solid var(--y);text-align:center}
 .rd-tier-i{width:74px;height:74px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:10px;transition:background .3s,transform .3s}.rd-tier:hover .rd-tier-i{background:var(--y);color:#fff;transform:translateY(-4px)}
