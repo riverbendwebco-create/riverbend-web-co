@@ -5387,8 +5387,8 @@ function rdPortal(C){
   const side=h('aside',{class:'pt-side'},h('div',{class:'pt-brand'},logo?h('img',{src:logo,alt:'D&D Wrecker Service'}):null,h('div',null,h('b',null,'D&D Roadside'),h('small',null,'Member home'))),mkNav('pt-snav'),
     h('a',{class:'pt-side-call',href:C.tel||'#'},h('i',null,rdI('phone',18)),h('span',null,h('small',null,'Talk to dispatch 24/7'),h('b',null,C.phoneTxt||''))));
   const tabbar=mkNav('pt-tabs',tabsM);
-  function go(k,arg){ const lb=document.querySelector('.dx-load'); if(lb){ lb.classList.remove('on'); void lb.offsetWidth; lb.classList.add('on'); } Object.values(navBtns).flat().forEach(b=>b.classList.toggle('on',b.dataset.k===k||k==='track'&&b.dataset.k==='request'||k==='welcome'&&b.dataset.k==='home'||['history','refer','vehicles','billing','support'].includes(k)&&b.dataset.k==='profile'&&b.closest('.pt-tabs'))); view.replaceChildren(PAGES[k](arg)); view.scrollTop=0; window.scrollTo({top:0,left:0,behavior:'instant'}); view.animate&&view.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'}); }
-  const head=(t,sub)=>h('div',{class:'pt-head'},h('div',null,sub?h('small',null,sub):null,h('h1',null,t)),h('div',{class:'pt-head-r'},h('button',{type:'button',class:'pt-icbtn','aria-label':'Notifications'},rdI('bell',20),h('i')),h('span',{class:'pt-av'},MEM.initials)));
+  function go(k,arg){ const lb=document.querySelector('.dx-load'); if(lb){ lb.classList.remove('on'); void lb.offsetWidth; lb.classList.add('on'); } Object.values(navBtns).flat().forEach(b=>b.classList.toggle('on',b.dataset.k===k||k==='track'&&b.dataset.k==='request'||k==='welcome'&&b.dataset.k==='home'||['history','refer','vehicles','billing','support','card'].includes(k)&&b.dataset.k==='profile')); view.replaceChildren(PAGES[k](arg)); view.scrollTop=0; window.scrollTo({top:0,left:0,behavior:'instant'}); view.animate&&view.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'}); }
+  const head=(t,sub,right)=>h('div',{class:'pt-head nx-head'},h('div',null,h('h1',null,t),sub?h('p',null,sub):null),right||null);
 
   // membership card with tilt and flip
   const CT=/^img\//.test((X.pics||{}).cardTruck||'')?X.pics.cardTruck:'', CL=/^img\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
@@ -5452,7 +5452,7 @@ function rdPortal(C){
         const bar=h('div',{class:'pt-steps'},L.map((l,i)=>h('div',{class:i<si?'done':i===si?'on':''},h('i',null,i<si?rdI('check',14):String(i+1)),h('span',null,l))));
         const sv=svcs.find(s=>s[0]===st.svc);
         const fast=st.svc==='warn';
-        const nav=(ok,label,fn)=>h('div',{class:'pt-fnav'},step?h('button',{type:'button',class:'pt-ghost',onclick:()=>{ step--; if(fast&&step===2) step=1; draw(); }},rdI('back',18),'Back'):null,C.tel?h('a',{class:'pt-callin',href:C.tel,'aria-label':'Call D&D instead'},rdI('phone',18),h('span',null,'Call')):null,h('button',{type:'button',class:'pt-cta',disabled:!ok,onclick:fn||(()=>{ step++; if(fast&&step===2){ st.pri='Urgent'; step=3; } draw(); })},label||'Next',rdI('arrow',18)));
+        const nav=(ok,label,fn)=>h('div',{class:'pt-fnav'},step?h('button',{type:'button',class:'pt-ghost',onclick:()=>{ step--; if(fast&&step===2) step=1; draw(); }},rdI('back',18),'Back'):null,C.tel?h('a',{class:'pt-callin',href:C.tel,'aria-label':'Call D&D instead'},rdI('phone',18),h('span',null,'Call')):null,h('button',{type:'button',class:'pt-cta',disabled:!ok,onclick:fn||(()=>{ step++; if(fast&&step===2){ st.pri='Urgent'; step=3; } draw(); })},label||'Next step',rdI('arrow',18)));
         let body;
         if(step===0) body=[h('h2',{class:'pt-q'},'What happened?'),h('p',{class:'pt-qs'},'Take a breath. Tap the one that fits and we\'ll take it from here.'),h('div',{class:'pt-opts'},svcs.map(s=>h('button',{type:'button',class:'pt-opt'+(st.svc===s[0]?' on':''),style:'--c:'+tone[s[0]],onclick:()=>{ st.svc=s[0]; if(s[0]==='warn') st.pri='Urgent'; step=1; draw(); }},h('span',null,rdI(s[0],24)),h('div',null,h('b',null,say(s)[0]),h('small',null,say(s)[1])))))];
         else if(step===1){ const inp=h('input',{type:'text',placeholder:'Street, highway mile marker or a store nearby',value:st.loc,oninput:e=>{ st.loc=e.target.value; ctas.querySelector('.pt-cta').disabled=!st.loc.trim(); }});
@@ -5473,7 +5473,7 @@ function rdPortal(C){
           h('div',{class:'pt-cost'},h('span',null,rdI('shield',20)),h('div',null,h('small',null,'COST TO YOU'),h('b',null,costOf(st.svc)[0]),h('p',null,costOf(st.svc)[1]))),
           h('p',{class:'pt-note'},'Concept demo: no truck is dispatched from this page.'),nav(true,'Send a truck to me',()=>{ M.active=null; tracker(sv,st); go('track'); })];
         paint(bar,body); };
-      const paint=(bar,body)=>{ const tot=st.svc==='warn'?3:4, cur=st.svc==='warn'&&step===3?3:step+1; wrap.replaceChildren(head('Let\'s get you help','Step '+cur+' of '+tot+', about a minute'),bar,h('div',{class:'pt-form'},body)); return wrap; };
+      const paint=(bar,body)=>{ const tot=st.svc==='warn'?3:4, cur=st.svc==='warn'&&step===3?3:step+1; wrap.replaceChildren(head('Request Assistance','We\'re here to help. Step '+cur+' of '+tot+', about a minute.'),bar,h('div',{class:'pt-form'},body)); return wrap; };
       draw(); return wrap; },
     track:()=>M.active?tracker(M.active.sv,M.active.st):PAGES.home(),
     vehicles:()=>{ const wrap=h('div',{class:'pt-page'}); const draw=()=>{ const ins=[h('input',{type:'text',placeholder:'Year',inputmode:'numeric'}),h('input',{type:'text',placeholder:'Make and model'}),h('input',{type:'text',placeholder:'Color'})];
@@ -5530,6 +5530,76 @@ function rdPortal(C){
       h('div',{class:'pt-panel'},h('label',{class:'pt-tog'},h('span',null,h('b',null,'Bigger text and buttons'),h('small',{style:'display:block'},'Easier to read and tap')),h('input',{type:'checkbox',checked:M.big?true:null,onchange:e=>{ M.big=e.target.checked; app.classList.toggle('big',M.big); }}),h('i')),
         ['Text me when my driver is on the way','Email me my receipts','Tell me about new discounts'].map((t,i)=>h('label',{class:'pt-tog'},h('span',null,t),h('input',{type:'checkbox',checked:i<2?true:null}),h('i')))))
   };
+
+  /* ===== Premium portal pages (nx) ===== */
+  const nxBtn=(label,icon,fn,cls)=>h('button',{type:'button',class:'nx-btn '+(cls||''),onclick:fn},icon?rdI(icon,18):null,h('span',null,label));
+  const initials=n=>String(n).replace(/&/g,' ').split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const planFeats=p=>(p.feat||[]).map(f=>f[0]);
+  let acctTab='profile';
+  Object.assign(PAGES,{
+    home:()=>{ const last=hist[0];
+      return h('div',{class:'pt-page nx-home'},
+        h('section',{class:'nx-hero'},
+          h('div',{class:'nx-hero-copy'},
+            h('h1',null,'Welcome back, '+MEM.first+'!'),
+            h('p',{class:'nx-lead'},'Your D&D Roadside membership is '+MEM.status.toLowerCase()+' and ready.'),
+            h('div',{class:'nx-badge'},h('b',null,MEM.plan.toUpperCase()+' MEMBER'),h('i'),h('span',null,h('em'),MEM.status)),
+            M.active?h('button',{type:'button',class:'dx-active',onclick:()=>go('track')},h('i'),h('span',null,h('b',null,'Your request is with D&D dispatch'),h('small',null,'Keep your phone close. Tap for status.')),rdI('arrow',18)):null,
+            h('button',{type:'button',class:'nx-req',onclick:()=>go('request')},h('span',{class:'nx-req-i'},rdI('tow',30)),h('span',{class:'nx-req-t'},'Request roadside',h('br'),'assistance'),rdI('arrow',22)),
+            C.tel?h('a',{class:'nx-call2',href:C.tel},rdI('phone',16),'Or call dispatch 24/7 ',h('b',null,C.phoneTxt)):null),
+          h('div',{class:'nx-duo'},CT?stage(CT,'D&D white 27-ton heavy wrecker','nx-back wide',true):null,TRUCK?stage(TRUCK,'D&D blue light-duty wrecker','nx-front',true):null,
+            h('div',{class:'nx-cap'},h('b',null,'24/7 ROADSIDE ASSISTANCE'),h('span',null,'Always here. Day or night.')))),
+        h('div',{class:'nx-tiles'},[['car','Registered vehicles',MEM.vehicles.length+' vehicle'+(MEM.vehicles.length===1?'':'s'),'vehicles'],['tag','Available discounts','View '+perks.length+' offers','perks'],['shield','Membership benefits','Explore benefits','plans'],['qr','Membership card','View my card','card']].map(t=>h('button',{type:'button',class:'nx-tile',onclick:()=>go(t[3])},h('span',{class:'nx-tile-i'},rdI(t[0],24)),h('span',null,h('small',null,t[1]),h('b',null,t[2])),rdI('arrow',16)))),
+        h('section',{class:'nx-panel nx-recent'},h('div',{class:'nx-ph'},h('h2',null,'Recent activity'),h('button',{type:'button',onclick:()=>go('history')},'View all',rdI('arrow',14))),
+          last?h('div',{class:'nx-act'},h('span',{class:'nx-ok'},rdI('check',20)),h('div',null,h('b',null,last[1]+' · '+last[2]),h('small',null,last[4]+' · '+last[3])),h('em',null,'Sample history')):h('p',{class:'nx-muted'},'No roadside help yet. We\'re here when you need us.'))); },
+    card:()=>{ const el=card(); return h('div',{class:'pt-page'},head('My Membership Card','Your D&D '+MEM.plan+' membership'),
+      h('div',{class:'nx-cardstage'},el),
+      h('div',{class:'nx-cardacts'},nxBtn('Show discount pass','qr',()=>el.classList.toggle('flip')),nxBtn('Print card','card',()=>window.print()),nxBtn('View benefits','shield',()=>go('plans'))),
+      h('p',{class:'nx-muted nx-center'},'Show this card at D&D partner shops for your member discounts.')); },
+    perks:()=>h('div',{class:'pt-page'},head('Discounts & Benefits','Save more with your D&D membership'),
+      h('div',{class:'nx-deals'},perks.map(p=>{ const dg=String(p[3]||'').replace(/\D/g,''), t=dg.length>=10?'tel:+1'+dg.slice(-10):''; const off=String(p[4]||''); const m=off.match(/(\d+%)\s*off\s*(.*)/i);
+        return h('article',{class:'nx-deal'},h('span',{class:'nx-deal-logo'},initials(p[0])),h('div',null,h('b',{class:'nx-deal-off'},m?m[1]+' OFF':off),h('strong',null,m&&m[2]?m[2].replace(/^./,c=>c.toUpperCase()):p[1]),h('small',null,'at '+p[0]),
+          h('div',{class:'nx-deal-links'},p[2]?h('a',{href:'https://maps.google.com/?q='+encodeURIComponent(p[0]+' '+p[2]),target:'_blank',rel:'noopener'},'Get directions',rdI('arrow',14)):null,t?h('a',{href:t},'Call'):null))); })),
+      h('div',{class:'nx-thanks'},CL?h('img',{src:CL,alt:''}):null,h('b',null,'Thank you for being a D&D member!'))),
+    plans:()=>h('div',{class:'pt-page'},head('My Plan','Choose the plan that fits your needs'),
+      h('div',{class:'nx-plans'},plans.map(p=>{ const cur=p===plus; return h('article',{class:'nx-plan'+(cur?' cur':'')},p.rec?h('span',{class:'nx-crown'},rdI('crown',26)):null,h('h3',null,p.name),p.rec?h('small',{class:'nx-pop'},'Most popular'):h('small',{class:'nx-pop'},p.sub||''),h('div',{class:'nx-price'},'$'+p.mo,h('small',null,'/month')),
+        h('ul',null,planFeats(p).map(f=>h('li',null,rdI('check',15),f))),
+        cur?h('span',{class:'nx-cur'},rdI('check',16),'Current plan'):h('a',{class:'nx-btn',href:join+'&plan='+encodeURIComponent(p.name)},h('span',null,'Select plan'))); })),
+      C.tel?h('p',{class:'nx-muted nx-center'},'Need help choosing? Call us: ',h('a',{href:C.tel},C.phoneTxt)):null,
+      faqs.length?h('div',{class:'pt-panel pt-faq nx-panel'},h('div',{class:'pt-ph'},h('h2',null,'Questions?')),faqs.map(f=>h('details',null,h('summary',null,f[0],rdI('plus',18)),h('p',null,f[1])))):null),
+    vehicles:()=>{ const wrap=h('div',{class:'pt-page'}); let edit=-1, open=false;
+      const draw=()=>{ const v0=edit>=0?MEM.vehicles[edit]:{}; const ins=[h('input',{type:'text',placeholder:'Year (like 2019)',inputmode:'numeric',value:v0.year||''}),h('input',{type:'text',placeholder:'Make and model (like Ford F-150)',value:v0.make||''}),h('input',{type:'text',placeholder:'Color',value:v0.color||''})];
+        wrap.replaceChildren(...[head('My Vehicles','Manage your registered vehicles',h('button',{type:'button',class:'nx-btn sm',onclick:()=>{ edit=-1; open=true; draw(); }},rdI('plus',16),h('span',null,'Add vehicle'))),
+          open?h('section',{class:'nx-panel nx-vform'},h('div',{class:'nx-ph'},h('h2',null,edit>=0?'Edit vehicle':'Add a vehicle')),h('div',{class:'nx-vform-g'},ins.map(x=>h('div',{class:'pt-inp'},x))),
+            h('div',{class:'nx-row-b'},h('button',{type:'button',class:'nx-btn',onclick:()=>{ const v={year:ins[0].value.trim(),make:ins[1].value.trim(),color:ins[2].value.trim()}; if(!v.make){ ins[1].focus(); return; } if(edit>=0) Object.assign(MEM.vehicles[edit],v); else MEM.vehicles.push(Object.assign(v,{primary:!MEM.vehicles.length})); open=false; edit=-1; draw(); }},rdI('check',16),h('span',null,'Save vehicle')),h('button',{type:'button',class:'nx-btn ghost',onclick:()=>{ open=false; edit=-1; draw(); }},h('span',null,'Cancel')))):null,
+          h('div',{class:'nx-vgrid'},MEM.vehicles.map((v,i)=>h('article',{class:'nx-veh'},h('div',{class:'nx-veh-pic'},rdI('car',64)),h('b',null,[v.year,v.make].filter(Boolean).join(' ')),h('small',null,[v.color,v.primary?'Primary':''].filter(Boolean).join(' · ')),
+            h('div',{class:'nx-row-b'},h('button',{type:'button',class:'nx-btn ghost sm',onclick:()=>{ edit=i; open=true; draw(); }},h('span',null,'Edit')),h('button',{type:'button',class:'nx-btn ghost sm',onclick:()=>{ MEM.vehicles.splice(i,1); if(MEM.vehicles[0]&&!MEM.vehicles.some(x=>x.primary)) MEM.vehicles[0].primary=true; draw(); }},h('span',null,'Remove'))))),
+            MEM.vehicles.length?null:h('div',{class:'nx-panel nx-muted'},'No vehicles yet. Add one so your driver spots you fast.')),
+          h('p',{class:'pt-note'},'Demo: vehicles are kept until you reload the page.')].filter(Boolean)); };
+      draw(); return wrap; },
+    billing:()=>{ acctTab='billing'; return PAGES.profile(); },
+    support:()=>h('div',{class:'pt-page'},head('Support','We\'re here to help, 24/7'),
+      h('div',{class:'nx-support'},
+        h('section',{class:'nx-panel'},((X.locs||[]).length?X.locs:[[C.city||'',C.phoneTxt]]).map(l=>{ const d=String(l[1]||'').replace(/\D/g,'').slice(-10); return h('a',{class:'nx-sline',href:d?'tel:+1'+d:'#'},h('span',{class:'nx-tile-i'},rdI('phone',22)),h('div',null,h('b',null,'Call us · '+l[0]),h('small',null,l[1]+' · 24/7 emergency line'))); }),
+          sms?h('a',{class:'nx-sline',href:sms},h('span',{class:'nx-tile-i'},rdI('mail',22)),h('div',null,h('b',null,'Text dispatch'),h('small',null,'When calling is hard'))):null,
+          h('button',{type:'button',class:'nx-sline',onclick:()=>go('request')},h('span',{class:'nx-tile-i red'},rdI('alert',22)),h('div',null,h('b',null,'Request roadside assistance'),h('small',null,'Send us where you are in about a minute')))),
+        h('div',{class:'nx-support-art'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('p',null,'Always here. Day or night.'))),
+      faqs.length?h('div',{class:'pt-panel pt-faq nx-panel'},h('div',{class:'pt-ph'},h('h2',null,'Common questions')),faqs.map(f=>h('details',null,h('summary',null,f[0],rdI('plus',18)),h('p',null,f[1])))):null),
+    profile:()=>{ const wrap=h('div',{class:'pt-page'});
+      const items=[['profile','user','Profile'],['payment','card','Payment methods'],['billing','clock','Billing history'],['vehicles','car','My vehicles'],['notes','bell','Notifications'],['privacy','shield','Privacy & security'],['support','phone','Support'],['refer','gift','Invite friends']];
+      const body=()=>{ const tog=(t,on)=>h('label',{class:'pt-tog'},h('span',null,t),h('input',{type:'checkbox',checked:on?true:null}),h('i'));
+        if(acctTab==='payment') return [h('h2',null,'Payment methods'),h('div',{class:'nx-empty'},rdI('card',28),h('b',null,'No card on file in this demo'),h('small',null,'Members add a card when they join. It\'s stored by the payment processor, never by D&D.')),h('button',{type:'button',class:'nx-btn',disabled:true},rdI('plus',16),h('span',null,'Add payment method'))];
+        if(acctTab==='billing') return [h('h2',null,'Billing history'),h('div',{class:'nx-kv'},[['Plan',MEM.plan],['Price','$'+plus.mo+' / month'],['Next payment',MEM.renew],['Status',MEM.status]].map(r=>h('div',null,h('small',null,r[0]),h('b',null,r[1])))),h('div',{class:'nx-empty'},rdI('clock',26),h('b',null,'Your receipts will show here'),h('small',null,'Every payment with a receipt, once billing is connected.'))];
+        if(acctTab==='notes') return [h('h2',null,'Notifications'),h('div',{class:'nx-togs'},tog('Text me when my driver is on the way',1),tog('Email me my receipts',1),tog('Tell me about new discounts',0))];
+        if(acctTab==='privacy') return [h('h2',null,'Privacy & security'),h('div',{class:'nx-togs'},h('label',{class:'pt-tog'},h('span',null,h('b',null,'Bigger text and buttons'),h('small',{style:'display:block'},'Easier to read and tap')),h('input',{type:'checkbox',checked:M.big?true:null,onchange:e=>{ M.big=e.target.checked; app.classList.toggle('big',M.big); }}),h('i'))),
+          h('div',{class:'nx-row-b'},h('button',{type:'button',class:'nx-btn ghost',disabled:true},h('span',null,'Download my data')),h('button',{type:'button',class:'nx-btn ghost danger',disabled:true},h('span',null,'Delete my account'))),h('p',{class:'pt-note'},'Demo: these work once real accounts are connected.')];
+        return [h('h2',null,'Profile'),h('div',{class:'nx-prof'},h('span',{class:'pt-av lg'},MEM.initials),h('div',null,h('b',null,MEM.name),h('small',null,MEM.plan+' member since '+MEM.since+(MEM.sample?' · sample account':'')))),
+          h('div',{class:'nx-kv'},[['Member ID',MEM.id],['Plan',MEM.plan],['Status',MEM.status],['Renews',MEM.renew]].map(r=>h('div',null,h('small',null,r[0]),h('b',null,r[1]))))]; };
+      const draw=()=>wrap.replaceChildren(head('Account & Billing','Manage your account information and payment methods'),
+        h('div',{class:'nx-acct'},h('nav',{class:'nx-subnav','aria-label':'Account'},items.map(it=>h('button',{type:'button',class:acctTab===it[0]?'on':'',onclick:()=>{ if(['vehicles','support','refer'].includes(it[0])) return go(it[0]); acctTab=it[0]; draw(); }},rdI(it[1],18),h('span',null,it[2])))),
+          h('section',{class:'nx-panel nx-acct-body'},...body())));
+      draw(); return wrap; }
+  });
   function mapSvg(on){ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 400 180'); s.setAttribute('preserveAspectRatio','xMidYMid slice'); s.setAttribute('aria-hidden','true');
     ['M-10 120 C80 100 140 140 220 110 S360 60 420 80','M60 -10 L90 200','M250 -10 C240 60 270 120 260 200','M-10 40 L420 55','M150 -10 L170 200'].forEach((d,i)=>{ const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); p.setAttribute('class',i?'rd2':'rd1'); s.append(p); });
     const river=document.createElementNS('http://www.w3.org/2000/svg','path'); river.setAttribute('d','M330 -10 C300 50 360 110 320 200'); river.setAttribute('class','rv1'); s.prepend(river); return s; }
@@ -5537,7 +5607,7 @@ function rdPortal(C){
     if(!M.active) M.active={sv,st,t:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
     const A=M.active, nm=A.sv?say(A.sv)[0]:'';
     const steps=[['done','Request received',A.t],['on','A dispatcher is reviewing it','D&D will call you to confirm'],['','Driver assigned','Your driver\'s name and truck appear here'],['','On the way','Arrival time appears here'],['','Help arrived','']];
-    return h('div',{class:'pt-page dx-track'},head('Request sent','We\'ve got it, '+MEM.first),
+    return h('div',{class:'pt-page dx-track'},head('Request Status','We\'ve got it, '+MEM.first+'. Track every step here.'),
       h('div',{class:'dx-row dx-two'},
         h('section',{class:'dx-glass'},
           h('div',{class:'dx-reqsum'},h('span',{class:'dx-ico'},rdI(A.sv?A.sv[0]:'tow',22)),h('div',null,h('b',null,nm),h('small',null,A.st.loc||''))),
@@ -5545,12 +5615,15 @@ function rdPortal(C){
           A.st.pri==='Urgent'?h('div',{class:'pt-safe'},rdI('alert',20),h('p',null,h('b',null,'While you wait: '),'hazards on, stay buckled in and away from traffic. If anyone is hurt, call 911.')):null,
           h('div',{class:'pt-acts'},C.tel?h('a',{class:'pt-act g',href:C.tel},rdI('phone',18),h('span',null,'Call dispatch')):null,sms?h('a',{class:'pt-act',href:sms},rdI('mail',18),h('span',null,'Text dispatch')):null,h('button',{type:'button',class:'pt-act',onclick:()=>{ M.active=null; go('home'); }},rdI('back',18),h('span',null,'Cancel request'))),
           h('p',{class:'pt-note'},'Demo: D&D dispatch is not connected yet, so no truck is sent from this page. Driver, truck and arrival time will show here only when a dispatcher assigns them.')),
-        h('section',{class:'dx-glass dx-fleetcard'},h('div',{class:'dx-ph'},h('h2',null,'The D&D fleet'),h('small',null,'Light duty to 27-ton heavy')),
-          TRUCK?stage(TRUCK,'D&D blue tow truck','sm'):null,CT?stage(CT,'D&D white 27-ton heavy wrecker','sm wide'):null,
-          h('p',{class:'dx-sub'},'Dispatch sends the right truck for your vehicle, from a car to a semi.'))),
+        h('section',{class:'dx-glass nx-mapcard'},h('div',{class:'nx-map'},mapSvg(true),h('span',{class:'pt-pin drop'},rdI('pin',30)),h('div',{class:'nx-map-note'},rdI('tow',22),h('b',null,'Live map turns on when a driver is assigned'),h('small',null,'You\'ll see your driver and truck here, never a guess.'))),
+          h('div',{class:'nx-driver'},h('span',{class:'nx-tile-i'},rdI('user',22)),h('div',null,h('b',null,'Driver: waiting for dispatch'),h('small',null,'D&D assigns the right truck for your vehicle')),C.tel?h('a',{class:'nx-btn sm',href:C.tel},rdI('phone',16),h('span',null,'Call dispatch')):null))),
       h('button',{type:'button',class:'dx-ghost',onclick:()=>go('home')},rdI('home',18),'Back to my home screen')); }
   const top=h('div',{class:'pt-ribbon'},h('span',null,'Member portal concept for D&D Wrecker Roadside · sample account'),h('a',{href:'?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||'')},'Back to website'));
-  const app=h('div',{class:'pt'},h('i',{class:'dx-load'}),top,h('div',{class:'pt-shell'},side,h('main',{class:'pt-main'},view)),tabbar);
+  const topnav=h('header',{class:'nx-top'},h('div',{class:'nx-top-in'},
+    h('button',{type:'button',class:'nx-brand',onclick:()=>go('home'),'aria-label':'D&D Roadside home'},(CL||logo)?h('img',{src:CL||logo,alt:'D&D Wrecker Service'}):h('b',null,'D&D Roadside')),
+    mkNav('nx-nav',[['home','home','Home'],['perks','tag','Discounts'],['request','alert','Get Help'],['plans','shield','My Plan'],['profile','user','Me']]),
+    h('div',{class:'nx-right'},C.tel?h('a',{class:'nx-call',href:C.tel},rdI('phone',16),h('span',null,C.phoneTxt)):null,h('button',{type:'button',class:'nx-av',onclick:()=>go('profile'),'aria-label':'My account'},MEM.initials))));
+  const app=h('div',{class:'pt nx'},h('i',{class:'dx-load'}),h('i',{class:'nx-bg','aria-hidden':'true'}),top,topnav,h('main',{class:'pt-main nx-main'},view),tabbar);
   let tc=document.querySelector('meta[name="theme-color"]'); if(!tc){ tc=h('meta',{name:'theme-color'}); document.head.append(tc); } tc.setAttribute('content','#060B16');
   go(qs.get('welcome')?'welcome':'home'); return app;
 }
