@@ -5372,12 +5372,16 @@ function rdPortal(C){
   const head=(t,sub)=>h('div',{class:'pt-head'},h('div',null,sub?h('small',null,sub):null,h('h1',null,t)),h('div',{class:'pt-head-r'},h('button',{type:'button',class:'pt-icbtn','aria-label':'Notifications'},rdI('bell',20),h('i')),h('span',{class:'pt-av'},'AS')));
 
   // membership card with tilt and flip
+  const CT=/^img\//.test((X.pics||{}).cardTruck||'')?X.pics.cardTruck:'', CL=/^img\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
   function card(){
     const inner=h('div',{class:'pt-card-in'},
-      h('div',{class:'pt-card-f'},h('div',{class:'pt-card-top'},h('div',null,h('small',null,'MEMBERSHIP'),h('b',null,plus.name.toUpperCase())),logo?h('img',{src:logo,alt:''}):null),
-        h('div',{class:'pt-chip'}),
-        h('div',{class:'pt-card-bot'},h('div',null,h('small',null,'MEMBER'),h('b',null,'Alex Sample'),h('em',null,'Renews '+renew)),h('div',{class:'pt-st'},h('small',null,'STATUS'),h('b',null,h('i'),'Active'))),
-        h('span',{class:'pt-flip-hint'},rdI('qr',14),'Tap to show your discount pass')),
+      h('div',{class:'pt-card-f pc'},
+        CT?h('img',{class:'pc-truck',src:CT,alt:'',loading:'lazy'}):null,h('i',{class:'pc-carbon'}),h('i',{class:'pc-streak'}),
+        h('div',{class:'pc-plan'},h('span',null,'MEMBERSHIP'),h('b',null,plus.name.toUpperCase())),
+        CL?h('div',{class:'pc-logo'},h('img',{src:CL,alt:'D&D Wrecker Service'})):null,
+        h('div',{class:'pc-mem'},h('span',null,'MEMBER'),h('b',null,'Alex Sample'),h('em',null,'Renews '+renew)),
+        h('div',{class:'pc-act'},h('i',null,rdI('check',20)),h('div',null,h('b',null,'ACTIVE'),h('small',null,'MEMBER STATUS'))),
+        h('div',{class:'pc-bar'},h('span',{class:'pc-chev'},rdI('arrow',14),rdI('arrow',14),rdI('arrow',14)),h('span',{class:'pc-bar-t'},'24/7 ROADSIDE ASSISTANCE'),h('span',{class:'pt-flip-hint'},rdI('qr',14),'Tap for pass'))),
       h('div',{class:'pt-card-b'},h('div',{class:'pt-qr'},qr()),h('div',null,h('small',null,'MEMBER PASS'),h('b',null,'Show at partner shops'),h('p',null,'Your discount applies at all '+perks.length+' partners.'),h('em',null,'Sample pass'))));
     const el=h('div',{class:'pt-card',tabindex:'0',role:'button','aria-label':'Membership card, tap to flip',onclick:()=>{ if(matchMedia('(max-width:820px)').matches) return; el.classList.toggle('flip'); },onkeydown:e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.classList.toggle('flip'); } },
       onmousemove:e=>{ const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; el.style.setProperty('--rx',(-y*10)+'deg'); el.style.setProperty('--ry',(x*14)+'deg'); el.style.setProperty('--gx',(x*100+50)+'%'); },

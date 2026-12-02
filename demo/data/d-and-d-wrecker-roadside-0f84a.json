@@ -212,7 +212,9 @@
    "req": "img/dd-logo-sky.jpg",
    "svc": "img/dd-logo-sky.jpg",
    "plansBg": "img/dd-semi.jpg",
-   "bandSide": "img/dd-wrecker-blue.webp"
+   "bandSide": "img/dd-wrecker-blue.webp",
+   "cardTruck": "img/dd-wrecker-77.webp",
+   "cardLogo": "img/dd-roadside-logo-cut.png"
   },
   "faq": [
    [
