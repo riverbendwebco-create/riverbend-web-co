@@ -5218,9 +5218,11 @@ function roadside(C){
   const feats=[['phone','24/7 hotline','Prefer to talk? Dispatchers are standing by day and night.'],['bolt','Coverage starts now','Sign up and you are covered immediately. Upgrade anytime.'],['tow','Free tows included','A free tow every 3 or 6 months, depending on your plan.'],['tag','Local member perks','Discounts at '+perks.length+' partner businesses around the Tri-State.']];
   const featSec=h('section',{class:'rd-feats'},h('div',{class:'rd-w rd-feats-in'},feats.map((f,i)=>h('div',{class:'rd-feat rv'+(i?' d'+i:'')},h('span',null,rdI(f[0],40)),h('b',null,f[1]),h('p',null,f[2])))));
 
-  const band=h('section',{class:'rd-band'},pic('band')?h('img',{src:pic('band',2200),alt:'D&D Wrecker Service tow trucks at the shop',loading:'lazy'}):null,h('div',{class:'rd-w rd-band-in'},
-    h('h2',{class:'rv'},'Roadside help',h('br'),'when you need it'),
-    C.tel?h('a',{class:'rd-play rv',href:C.tel},h('i',null,rdI('phone',26)),h('span',null,'Call the 24/7 Roadside Hotline',h('b',null,C.phoneTxt))):null));
+  const side=/^img\/[a-z0-9._-]+$/.test(P.bandSide||'')?P.bandSide:'';
+  const band=h('section',{class:'rd-band'+(side?' side':'')},pic('band')?h('img',{class:'rd-band-bg',src:pic('band',2200),alt:'D&D Wrecker Service tow trucks at the shop',loading:'lazy'}):null,h('div',{class:'rd-w rd-band-in'},
+    h('div',null,h('h2',{class:'rv'},'Roadside help',h('br'),'when you need it'),
+    C.tel?h('a',{class:'rd-play rv',href:C.tel},h('i',null,rdI('phone',26)),h('span',null,'Call the 24/7 Roadside Hotline',h('b',null,C.phoneTxt))):null),
+    side?h('figure',{class:'rd-band-side rv d1'},h('img',{src:side,alt:'D&D Wrecker Service flyer: Heavy to small, we tow it all. 24/7 service.',loading:'lazy',width:618,height:618})):null));
 
   const stats=[['24/7','Hotline availability'],[String(svcs.length),'Roadside services'],[tow?tow+' mi':'','Towing on Pro'],[String(perks.length),'Partner discounts']].filter(s=>s[0]);
   const about=h('section',{class:'rd-sec'},h('div',{class:'rd-w rd-about'},
