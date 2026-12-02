@@ -5187,60 +5187,13 @@ function roadside(C){
   const kick=t=>h('p',{class:'rd-kick'},t);
   const tow=Math.max(...plans.map(p=>{ const m=(p.feat||[]).map(f=>f[0]).join(' ').match(/up to (\d+) miles/i); return m?+m[1]:0; }),0);
 
-  const T=(X.trucks||[]).filter(t=>t&&/^img\/[a-z0-9._-]+$/.test(t.img||'')&&t.w&&t.h);
-  const heroBg=T.length?'':/^img\//.test(P.hero||'')?pic('hero',2000):'';
-  const nav=h('header',{class:'rd-nav'+(heroBg||T.length?' dk':'')},h('div',{class:'rd-haz'}),h('div',{class:'rd-w rd-nav-in'},
+  const heroBg=/^img\//.test(P.hero||'')?pic('hero',2000):'';
+  const nav=h('header',{class:'rd-nav'+(heroBg?' dk':'')},h('div',{class:'rd-haz'}),h('div',{class:'rd-w rd-nav-in'},
     h('a',{class:'rd-brand',href:'#top',onclick:e=>{e.preventDefault();scrollTo('top');}},logo?h('span',{class:'rd-logo'},h('img',{src:logo,alt:C.name+' logo'})):rdI('tow',26),h('b',null,'D&D Roadside')),
     h('nav',{class:'rd-links','aria-label':'Sections'},[['rd-svc','Services'],['rd-plans','Plans'],['rd-perks','Perks'],['rd-faq','FAQ'],['rd-req','Contact']].map(([id,t])=>h('button',{type:'button',onclick:()=>scrollTo(id)},t))),
     h('div',{class:'rd-nav-cta'},ext(site,h('span',null,rdI('user',17),'Sign in'),'rd-login'),ext(join,'Join now','rd-btn y'))));
 
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tImg=(t,eager,sizes)=>h('img',{src:t.img+'-900.webp',srcset:t.img+'-900.webp 900w, '+t.img+'-1800.webp 1800w',sizes:sizes||'(max-width:760px) 100vw, 60vw',width:t.w,height:t.h,alt:'D&D Wrecker Service '+t.unit+', '+t.name.toLowerCase(),loading:eager?'eager':'lazy',fetchpriority:eager?'high':null,decoding:'async'});
-  const heroX=T.length?(()=>{ const t=T[0];
-    const truck=h('div',{class:'rx-truck'},h('div',{class:'rx-shadow'}),h('div',{class:'rx-car'},tImg(t,true),h('i',{class:'rx-lamp'})),h('div',{class:'rx-refl','aria-hidden':'true'},h('img',{src:t.img+'-900.webp',alt:'',width:t.w,height:t.h,loading:'eager'})));
-    const sec=h('section',{class:'rd-hero rx',id:'top'},
-      h('div',{class:'rx-sky','aria-hidden':'true'}),h('div',{class:'rx-floor','aria-hidden':'true'},h('div',{class:'rx-grid'})),h('div',{class:'rx-beams','aria-hidden':'true'},h('i'),h('i'),h('i')),
-      h('div',{class:'rd-w rx-in'},
-        h('div',{class:'rx-copy'},
-          h('p',{class:'rx-live'},h('i'),'24/7 roadside assistance'),
-          h('h1',null,'Roadside help',h('br'),h('span',null,'24/7 membership')),
-          X.area?h('p',{class:'rd-area'},X.area):null,
-          h('p',{class:'rd-lead'},'Towing, jump starts, lockouts, flat tires, fuel delivery and more from D&D Wrecker Service in '+(C.city||'Dubuque, IA')+'. Coverage starts immediately.'),
-          h('div',{class:'rx-cta'},C.tel?h('a',{class:'rd-btn rx-call',href:C.tel},rdI('phone',18),h('span',null,h('small',null,'Need help now? Call 24/7'),h('b',null,C.phoneTxt))):null,
-            h('div',{class:'rx-cta2'},ext(join,'Become a member','rd-btn y',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans')))),
-        truck));
-    if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches){ let tx=0,ty=0,cx=0,cy=0,raf=0;
-      const step=()=>{ cx+=(tx-cx)*.08; cy+=(ty-cy)*.08; sec.style.setProperty('--mx',cx.toFixed(4)); sec.style.setProperty('--my',cy.toFixed(4)); raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.001?requestAnimationFrame(step):0; };
-      sec.addEventListener('pointermove',e=>{ const r=sec.getBoundingClientRect(); tx=(e.clientX-r.left)/r.width-.5; ty=(e.clientY-r.top)/r.height-.5; if(!raf) raf=requestAnimationFrame(step); });
-      sec.addEventListener('pointerleave',()=>{ tx=0; ty=0; if(!raf) raf=requestAnimationFrame(step); }); }
-    return sec; })():null;
-
-  /* Fleet showcase: the real trucks, explore each one */
-  const fleetX=T.length>1?(()=>{ let on=0, spot=-1;
-    const card=h('div',{class:'fx-card',role:'status'});
-    const stage=h('div',{class:'fx-stage'});
-    const slides=T.map((t,i)=>h('figure',{class:'fx-slide'+(i?'':' on')+(t.face==='l'?' fl':'')},h('div',{class:'fx-glow'}),h('div',{class:'fx-pic',style:'aspect-ratio:'+t.w+'/'+t.h+';width:min(100%,calc(var(--sh) * '+(t.w/t.h).toFixed(4)+'))'},tImg(t,false,'(max-width:760px) 100vw, 1100px'),
-      (t.spots||[]).map((p,j)=>h('button',{type:'button',class:'fx-spot',style:'left:'+p[0]+'%;top:'+p[1]+'%','aria-label':p[2],onclick:()=>pickSpot(j)},h('i')))),h('div',{class:'fx-floor'})));
-    stage.append(...slides);
-    const unit=h('p',{class:'fx-unit'}), nm=h('h3',{class:'fx-name'}), sub=h('p',{class:'fx-sub'});
-    const tabs=T.map((t,i)=>h('button',{type:'button',class:'fx-tab'+(i?'':' on'),'aria-pressed':String(!i),onclick:()=>go(i)},h('small',null,t.unit),h('b',null,t.name)));
-    const chips=h('div',{class:'fx-chips'});
-    function pickSpot(j){ spot=j; const t=T[on], p=(t.spots||[])[j]; [...slides[on].querySelectorAll('.fx-spot')].forEach((b,k)=>b.classList.toggle('on',k===j));
-      chips.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===j)); card.replaceChildren(h('b',null,p[2]),h('span',null,p[3])); card.classList.add('show'); }
-    function go(i){ if(i===on) return; const dir=i>on?1:-1; slides[on].classList.remove('on'); slides[on].dataset.out=dir; slides[i].dataset.out=''; slides[i].style.setProperty('--in',dir); void slides[i].offsetWidth; slides[i].classList.add('on'); on=i; spot=-1;
-      tabs.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',String(k===i)); }); fill(); }
-    function fill(){ const t=T[on]; unit.textContent=t.unit; nm.textContent=t.name; sub.textContent=t.sub; card.classList.remove('show'); card.replaceChildren(h('span',null,'Tap a glowing point on the truck to explore it.'));
-      chips.replaceChildren(...(t.spots||[]).map((p,j)=>h('button',{type:'button',onclick:()=>pickSpot(j)},p[2]))); slides.forEach(sl=>sl.querySelectorAll('.fx-spot').forEach(b=>b.classList.remove('on'))); }
-    let sx=null; stage.addEventListener('pointerdown',e=>{ sx=e.clientX; }); stage.addEventListener('pointerup',e=>{ if(sx==null) return; const d=e.clientX-sx; sx=null; if(Math.abs(d)>50) go(Math.max(0,Math.min(T.length-1,on+(d<0?1:-1)))); });
-    fill();
-    return h('section',{class:'fx',id:'rd-fleetx'},h('div',{class:'rd-w'},
-      h('div',{class:'fx-head rv'},h('div',null,h('p',{class:'rd-kick'},'Meet the fleet'),h('h2',{class:'rd-big'},'Real D&D trucks. Ready to roll.')),h('div',{class:'fx-tabs',role:'group','aria-label':'Choose a truck'},tabs)),
-      stage,
-      h('div',{class:'fx-info'},h('div',null,unit,nm,sub),h('div',{class:'fx-explore'},chips,card),
-        h('div',{class:'fx-act'},C.tel?h('a',{class:'rd-btn y',href:C.tel},rdI('phone',17),'Request service'):null,h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'Membership plans')))));
-  })():null;
-
-  const hero=heroX||h('section',{class:'rd-hero'+(heroBg?' bgpic':''),id:'top',style:heroBg?'--rdhero:'+cssUrl(heroBg):null},heroBg?h('div',{class:'rd-hero-bg',role:'img','aria-label':'D&D Wrecker Service tow trucks in front of the shop'}):null,h('div',{class:'rd-w rd-hero-in'},
+  const hero=h('section',{class:'rd-hero'+(heroBg?' bgpic':''),id:'top',style:heroBg?'--rdhero:'+cssUrl(heroBg):null},heroBg?h('div',{class:'rd-hero-bg',role:'img','aria-label':'D&D Wrecker Service tow trucks in front of the shop'}):null,h('div',{class:'rd-w rd-hero-in'},
     C.tel?h('a',{class:'rd-phone rv',href:C.tel},h('i',null,rdI('phone',16)),C.phoneTxt):null,
     h('h1',{class:'rv'},'Roadside help',h('br'),'24/7 membership'),
     X.area?h('p',{class:'rd-area rv'},X.area):null,
@@ -5347,7 +5300,7 @@ function roadside(C){
     h('div',{class:'rd-foot-b'},h('span',null,'© '+new Date().getFullYear()+' D&D Wrecker Roadside'),h('span',null,C.city||''))));
 
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
-  return h('div',{class:'rd'},nav,h('main',null,hero,strip,fleetX,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
+  return h('div',{class:'rd'},nav,h('main',null,hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
 }
 /* ---------- D&D member portal concept (?view=portal): sample account, nothing is sent ---------- */
 Object.assign(RD_I,{bell:['M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9','M10.3 21a1.94 1.94 0 0 0 3.4 0'],clock:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M12 7v5l3 2'],car:['M5 17h14v-5l-2-5H7l-2 5z','M5 12h14','M7.5 17v2M16.5 17v2','M8 14.5h.01M16 14.5h.01'],map:['M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z','M9 4v14M15 6v14'],qr:['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z','M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2'],copy:['M9 9h11v11H9z','M5 15H4V4h11v1'],back:['M15 18l-6-6 6-6'],route:['M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z','M6 15V9a4 4 0 0 1 4-4h4M18 9v6a4 4 0 0 1-4 4h-4']});
