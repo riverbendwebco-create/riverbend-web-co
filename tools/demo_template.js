@@ -100,6 +100,7 @@ function build(d){
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='sunshine'){ document.body.className='t-sn'; const pg=sunshine(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='rollin'){ document.body.className='t-ri'; const cat=new URLSearchParams(location.search).get('view')==='catering'; const pg=cat?rollinCatering(C):rollin(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); if(cat){ document.title="Catering | "+(C.name||''); scrollTo(0,0); } else if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView(),60); } return; }
+  if(C.variant==='roadside'&&new URLSearchParams(location.search).get('view')==='driver'){ document.body.className='t-pt'; document.title=(C.name||'')+' | Driver'; root.replaceChildren(rdDriver(C)); return; }
   if(C.variant==='roadside'&&new URLSearchParams(location.search).get('view')==='admin'){ document.body.className='t-pt'; document.title=(C.name||'')+' | Owner portal concept'; root.replaceChildren(rdAdmin(C)); return; }
   if(C.variant==='roadside'&&new URLSearchParams(location.search).get('view')==='portal'){ document.body.className='t-pt'; document.title=(C.name||'')+' | Member portal concept'; root.replaceChildren(rdPortal(C)); return; }
   if(C.variant==='roadside'){ document.body.className='t-rd'; const pg=roadside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); rdNav(pg); return; }
@@ -5305,6 +5306,44 @@ function roadside(C){
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
   return h('div',{class:'rd'},nav,h('main',null,hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
 }
+/* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
+function rdDriver(C){
+  const X=C.x, d=new URLSearchParams(location.search).get('d')||'', KEY='ddAdmin:'+d, QKEY='ddQueue:'+d, who=(new URLSearchParams(location.search).get('who')||'').toLowerCase();
+  const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'', CL=/^img\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
+  const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]), svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||k;
+  if(!document.getElementById('rdFonts')) document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap'}));
+  const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const tm=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const rd=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }, wr=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+  const box=h('main',{class:'dv-main'}); let sig='';
+  const upd=(r,ch)=>{ if(r.live){ const q=rd(QKEY)||[]; const x=q.find(y=>y.id===r.id); if(x){ Object.assign(x,ch); wr(QKEY,q); } } else { const S=rd(KEY); const x=S&&S.reqs.find(y=>y.id===r.id); if(x){ Object.assign(x,ch); S.log.unshift({t:Date.now(),txt:r.id+': '+(ch.status==='enroute'?'driver on the way':ch.status==='arrived'?'driver arrived':ch.status==='done'?'completed by driver':'updated by driver')}); wr(KEY,S); } } draw(true); };
+  function draw(force){
+    const S=rd(KEY), me=S&&S.team.find(t=>t.role==='Driver'&&slug(t.name)===who);
+    const all=S?[...(rd(QKEY)||[]).map(r=>Object.assign({live:true},r)),...S.reqs]:[];
+    const mine=me?all.filter(r=>r.driver===me.name):[], act=mine.filter(r=>/^(assigned|enroute|arrived)$/.test(r.status)).sort((a,b)=>a.t-b.t), done=mine.filter(r=>r.status==='done'&&r.fin&&new Date(r.fin).toDateString()===new Date().toDateString());
+    const ns=JSON.stringify([me&&me.off,act.map(r=>r.id+r.status+r.eta),done.length]); if(!force&&ns===sig) return; sig=ns;
+    if(!me){ box.replaceChildren(h('section',{class:'dv-card dv-empty'},rdI('alert',30),h('h1',null,'We couldn\'t find your jobs'),h('p',null,'Ask the office to text you a new driver link.'))); return; }
+    const memOf=id=>(S.members||[]).find(m=>m.id===id)||{};
+    const jobCard=(r,top)=>{ const m=r.live?{name:r.name,phone:r.phone}:memOf(r.mem); const dest=r.lat!=null?r.lat+','+r.lon:r.loc;
+      const next=r.status==='assigned'?['I\'m on my way','route','enroute']:r.status==='enroute'?['I\'ve arrived','pin','arrived']:['Job done','check','done'];
+      const note=h('input',{type:'text',placeholder:'Note for the office (optional)',value:r.dnote||''});
+      return h('section',{class:'dv-card'+(top?' top':'')},
+        h('div',{class:'dv-jh'},h('span',{class:'dv-ji'},rdI(r.svc,28)),h('div',null,h('small',null,r.id+' · sent '+tm(r.t)),h('h2',null,svcName(r.svc))),r.pri==='Urgent'?h('span',{class:'ad-b r'},'Near traffic'):null),
+        h('div',{class:'dv-kv'},h('div',null,h('small',null,'Member'),h('b',null,m.name||'Member')),m.cars&&m.cars[0]?h('div',null,h('small',null,'Vehicle'),h('b',null,m.cars[0])):null,h('div',{class:'wide'},h('small',null,'Where'),h('b',null,r.loc)),r.truck?h('div',null,h('small',null,'Your truck'),h('b',null,r.truck)):null),
+        top?h('div',{class:'dv-acts'},h('a',{class:'ad-btn',href:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest),target:'_blank',rel:'noopener'},rdI('route',18),h('span',null,'Navigate')),m.phone?h('a',{class:'ad-btn',href:'tel:'+String(m.phone).replace(/\D/g,'')},rdI('phone',18),h('span',null,'Call member')):null):null,
+        top?h('div',{class:'dv-steps'},[['assigned','Dispatched'],['enroute','On the way'],['arrived','Arrived'],['done','Done']].map(([k,t],i)=>h('span',{class:['assigned','enroute','arrived','done'].indexOf(r.status)>=i?'on':''},t))):null,
+        top?note:null,
+        top?h('button',{type:'button',class:'dv-go',onclick:()=>{ const ch={status:next[2],dnote:note.value.trim()}; if(next[2]==='arrived') ch.arr=Date.now(); if(next[2]==='done') ch.fin=Date.now(); upd(r,ch); }},rdI(next[1],24),h('span',null,next[0])):null,
+        top?h('p',{class:'dv-foot'},'The member and the office see each tap right away.'):null); };
+    box.replaceChildren(...[
+      h('div',{class:'dv-hi'},h('div',null,h('small',null,'D&D driver'),h('h1',null,'Hi, '+me.name.split(' ')[0])),h('button',{type:'button',class:'ad-shift'+(me.off?'':' on'),onclick:()=>{ const S2=rd(KEY); const t=S2.team.find(x=>x.name===me.name); t.off=!t.off; S2.log.unshift({t:Date.now(),txt:t.name+(t.off?' went off shift':' is on shift')}); wr(KEY,S2); draw(true); }},me.off?'Off shift':'On shift')),
+      act.length?jobCard(act[0],true):h('section',{class:'dv-card dv-empty'},rdI('tow',32),h('h2',null,me.off?'You\'re off shift':'No job right now'),h('p',null,me.off?'Tap On shift when you start working.':'When the office dispatches you, the job shows up here.')),
+      act.length>1?h('h3',{class:'dv-sub'},'Up next'):null,...act.slice(1).map(r=>jobCard(r,false)),
+      h('p',{class:'dv-today'},done.length+' job'+(done.length===1?'':'s')+' finished today')].filter(Boolean));
+  }
+  draw(true); setInterval(()=>draw(false),3000); addEventListener('storage',()=>draw(false));
+  return h('div',{class:'pt nx dv'},h('header',{class:'dv-top'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'Driver'),h('span',{class:'dv-demo'},'Concept demo')),box);
+}
 /* ---------- D&D owner portal concept (?view=admin): sample members, edits stay in this browser ---------- */
 Object.assign(RD_I,{
  users:['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z','M22 21v-2a4 4 0 0 0-3-3.9','M16 3.1a4 4 0 0 1 0 7.8'],
@@ -5361,7 +5400,7 @@ function rdAdmin(C){
   const perMonth=m=>m.status==='paused'||m.status==='canceled'?0:m.bill==='annual'?planOf(m.plan).yr/12:planOf(m.plan).mo;
   const STAT={active:['Active','g'],past_due:['Past due','r'],paused:['Paused','y'],canceling:['Cancels at period end','y'],canceled:['Canceled','m']};
   const badge=s=>h('span',{class:'ad-b '+(STAT[s]||['','m'])[1]},(STAT[s]||[s])[0]);
-  const RS={new:['New','r'],assigned:['Driver assigned','b'],enroute:['On the way','b'],done:['Completed','g'],canceled:['Canceled','m']};
+  const RS={new:['New','r'],assigned:['Driver assigned','b'],enroute:['On the way','b'],arrived:['Driver arrived','g'],done:['Completed','g'],canceled:['Canceled','m']};
   const rbadge=s=>h('span',{class:'ad-b '+(RS[s]||['','m'])[1]},(RS[s]||[s])[0]);
   const toastEl=h('div',{class:'ad-toast',role:'status','aria-live':'polite'});
   const toast=t=>{ toastEl.textContent=t; toastEl.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>toastEl.classList.remove('on'),2600); };
@@ -5402,13 +5441,17 @@ function rdAdmin(C){
     draw();
   }
   /* assign driver sheet: owner types the real driver, truck and ETA */
+  const deskAlert=()=>{ const b=h('button',{type:'button',class:'ad-btn ghost ad-desk-alert'+(alertsOn?' on':''),onclick:()=>{ alertBtn.click(); b.classList.add('on'); b.querySelector('span').textContent='Alerts on'; }},rdI('bell',16),h('span',null,alertsOn?'Alerts on':'Turn on alerts')); return b; };
   const drivers=()=>S.team.filter(t=>t.role==='Driver');
+  const drvLink=n=>dq+'&view=driver&who='+encodeURIComponent(String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+  const drvSms=t=>'sms:?&body='+encodeURIComponent('D&D jobs for '+t.name+': '+location.origin+location.pathname+drvLink(t.name));
   const jobOf=n=>allReqs().find(r=>r.driver===n&&(r.status==='assigned'||r.status==='enroute'));
   function openAssign(r){ const ds=drivers(); let pick=r.driver||''; const t=h('input',{type:'text',value:r.truck||'',placeholder:'Truck (like Unit 7, blue F-550)'}), e=h('input',{type:'number',min:'1',max:'240',value:r.eta||'',placeholder:'Minutes'});
     const typed=h('input',{type:'text',value:ds.some(x=>x.name===pick)?'':pick,placeholder:'Driver name',oninput:ev=>{ pick=ev.target.value; }});
     const list=h('div',{class:'ad-drivers'});
     const drawList=()=>list.replaceChildren(...ds.map(x=>{ const job=jobOf(x.name), busy=job&&job.id!==r.id;
-      return h('button',{type:'button',class:'ad-drv-pick'+(pick===x.name?' on':'')+(busy?' busy':''),onclick:()=>{ pick=x.name; if(x.truck&&!t.value) t.value=x.truck; drawList(); }},h('b',{class:'ad-av sm'},x.name.split(' ').map(w=>w[0]).join('').slice(0,2)),h('span',null,h('b',null,x.name),h('small',null,busy?'On '+job.id+' · '+svcName(job.svc):x.truck?'Available · '+x.truck:'Available')),pick===x.name?rdI('check',18):null); }));
+      return h('button',{type:'button',class:'ad-drv-pick'+(pick===x.name?' on':'')+(busy?' busy':'')+(x.off?' off':''),onclick:()=>{ pick=x.name; if(x.truck&&!t.value) t.value=x.truck; drawList(); }},h('b',{class:'ad-av sm'},x.name.split(' ').map(w=>w[0]).join('').slice(0,2)),h('span',null,h('b',null,x.name),h('small',null,busy?'On '+job.id+' · '+svcName(job.svc):x.off?'Off shift':x.truck?'Available · '+x.truck:'Available')),pick===x.name?rdI('check',18):null); }));
+    ds.sort((a,b)=>(!!a.off)-(!!b.off)||(!!jobOf(a.name))-(!!jobOf(b.name)));
     drawList();
     modal('Dispatch a driver',h('p',{class:'ad-mut'},svcName(r.svc)+' · '+r.loc),
       ds.length?h('div',{class:'ad-f'},h('span',null,'Pick who goes'),list):h('div',{class:'ad-sample'},'No drivers on your team yet. ',h('button',{type:'button',class:'ad-link',onclick:()=>{ closeModal(); go('settings'); }},'Add your employees'),' and they show up here to tap.'),
@@ -5423,7 +5466,7 @@ function rdAdmin(C){
             ...due.map(m=>h('button',{type:'button',class:'ad-li',onclick:()=>openMember(m)},h('span',{class:'ad-li-i y'},rdI('card',20)),h('div',null,h('b',null,'Payment failed: '+m.name),h('small',null,m.plan+' · overdue since '+day(m.next))),rdI('arrow',16))),
             ...S.members.filter(m=>m.status==='canceling').map(m=>h('button',{type:'button',class:'ad-li',onclick:()=>openMember(m)},h('span',{class:'ad-li-i m'},rdI('x',20)),h('div',null,h('b',null,'Canceling: '+m.name),h('small',null,'Ends '+day(m.next)+'. A call might keep them.')),rdI('arrow',16)))];
       const week=S.members.filter(m=>(m.status==='active'||m.status==='canceling')&&m.next>now&&m.next<now+31*D);
-      return h('div',{class:'ad-page'},head('Good '+(new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening'),'Here\'s D&D Roadside today.',btn('New request','plus',()=>openNewReq(),'pri')),
+      return h('div',{class:'ad-page'},head('Good '+(new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening'),'Here\'s D&D Roadside today.',deskAlert(),btn('New request','plus',()=>openNewReq(),'pri')),
         h('div',{class:'ad-kpis'},[['users','Active members',String(act.length),S.members.filter(m=>m.joined>now-30*D).length+' joined in the last 30 days'],['dollar','Monthly revenue',money(mrr),'From active subscriptions'],['beacon','Open requests',String(open.length),rq.filter(r=>r.status==='new').length+' waiting for a driver'],['alert','Past due',String(due.length),money(due.reduce((a,m)=>a+perMonth(m),0))+' a month at risk']].map(([ic,l,v,s2],i)=>h('button',{type:'button',class:'ad-kpi'+(i===3&&due.length?' warn':i===2&&open.length?' hot':''),onclick:()=>go(i===2?'reqs':i===3?'members':i===1?'subs':'members',i===3?'past_due':null)},h('span',{class:'ad-ci'},rdI(ic,22)),h('small',null,l),h('b',null,v),h('p',null,s2)))),
         h('div',{class:'ad-two'},
           card('Needs your attention','bell',null,h('div',{class:'ad-list'},...(att.length?att.slice(0,7):[h('p',{class:'ad-mut ad-empty'},'You\'re all caught up.')]))),
@@ -5432,15 +5475,18 @@ function rdAdmin(C){
         card('Recent activity','history',btn('See all','arrow',()=>go('settings','log'),'ghost'),h('div',{class:'ad-log'},S.log.slice(0,6).map(l=>h('p',null,h('small',null,tm(l.t)+' · '+day(l.t)),l.txt))))); },
     reqs:()=>{ const rq=allReqs(); const cols=[['new','New'],['assigned','Driver assigned'],['enroute','On the way'],['done','Completed']];
       return h('div',{class:'ad-page'},head('Roadside requests','Assign a driver and members see it on their phone.',btn('New request','plus',()=>openNewReq(),'pri')),
-        h('div',{class:'ad-board'},cols.map(([k,t])=>{ const list=rq.filter(r=>r.status===k); return h('section',{class:'ad-col'},h('div',{class:'ad-col-h'},h('b',null,t),h('span',null,String(list.length))),
+        h('div',{class:'ad-board'},cols.map(([k,t])=>{ const list=rq.filter(r=>r.status===k||(k==='enroute'&&r.status==='arrived')); return h('section',{class:'ad-col'},h('div',{class:'ad-col-h'},h('b',null,t),h('span',null,String(list.length))),
           list.length?list.map(r=>{ const m=r.live?null:memOf(r.mem); const who=r.live?r.name:(m||{}).name||'Member';
             return h('article',{class:'ad-rq'+(r.pri==='Urgent'&&k!=='done'?' urg':'')},h('div',{class:'ad-rq-h'},h('span',{class:'ad-li-i'},rdI(r.svc,20)),h('div',null,h('b',null,svcName(r.svc)),h('small',null,r.id+' · '+tm(r.t))),r.pri==='Urgent'&&k!=='done'?h('span',{class:'ad-b r'},'Near traffic'):null),
               h('p',null,h('b',null,who),r.live?h('span',{class:'ad-b b'},'From member portal'):null),h('p',{class:'ad-mut'},r.loc),
-              r.driver?h('p',{class:'ad-drv'},rdI('tow',16),r.driver+(r.truck?' · '+r.truck:'')+(r.eta?' · '+r.eta+' min':'')):null,
+              r.driver?h('p',{class:'ad-drv'},rdI('tow',16),r.driver+(r.truck?' · '+r.truck:'')+(r.eta&&r.status!=='arrived'?' · '+r.eta+' min':'')):null,
+              r.status==='arrived'?h('p',null,h('span',{class:'ad-b g'},'Driver is on scene'+(r.arr?' since '+tm(r.arr):''))):null,
+              r.dnote?h('p',{class:'ad-mut'},'Driver note: '+r.dnote):null,
               h('div',{class:'ad-rq-a'},r.lat!=null?h('a',{class:'ad-btn ghost',href:'https://maps.google.com/?q='+r.lat+','+r.lon,target:'_blank',rel:'noopener'},rdI('pin',16),h('span',null,'Map')):null,
                 (r.phone||(m&&m.phone))?h('a',{class:'ad-btn ghost',href:'tel:'+String(r.phone||m.phone).replace(/\D/g,'')},rdI('phone',16),h('span',null,'Call')):null,
-                k==='new'?btn('Dispatch driver','tow',()=>openAssign(r),'pri'):k==='assigned'?btn('On the way','route',()=>{ updReq(r,{status:'enroute'}); log(r.id+': on the way'); refresh(); },'pri'):k==='enroute'?btn('Mark complete','check',()=>{ updReq(r,{status:'done'}); log(r.id+': completed'); refresh(); },'pri'):null,
-                k==='assigned'?btn('Edit','edit',()=>openAssign(r),'ghost'):null)); }):h('p',{class:'ad-mut ad-empty'},'Nothing here.')); }))); },
+                k==='new'?btn('Dispatch driver','tow',()=>openAssign(r),'pri'):k==='assigned'?btn('On the way','route',()=>{ updReq(r,{status:'enroute'}); log(r.id+': on the way'); refresh(); },'pri'):k==='enroute'?btn('Mark complete','check',()=>{ updReq(r,{status:'done',fin:Date.now()}); log(r.id+': completed'); refresh(); },'pri'):null,
+                k==='assigned'?btn('Edit','edit',()=>openAssign(r),'ghost'):null,
+                r.driver&&k!=='done'?h('a',{class:'ad-btn ghost',href:drvLink(r.driver),target:'_blank',rel:'noopener'},rdI('ne',16),h('span',null,'Driver screen')):null)); }):h('p',{class:'ad-mut ad-empty'},'Nothing here.')); }))); },
     members:f=>{ let q='', fs=f||'all'; const list=h('div',{class:'ad-table'});
       const draw=()=>{ const rows=S.members.filter(m=>(fs==='all'||m.status===fs||m.plan===fs)&&(!q||(m.name+' '+m.id+' '+m.phone+' '+m.email+' '+m.cars.join(' ')).toLowerCase().includes(q)));
         list.replaceChildren(h('div',{class:'ad-tr ad-th'},['Member','Plan','Status','Next charge','Monthly'].map(t=>h('span',null,t))),...rows.map(m=>h('button',{type:'button',class:'ad-tr',onclick:()=>openMember(m)},h('span',{class:'ad-who'},h('b',{class:'ad-av sm'},m.name.split(' ').map(w=>w[0]).join('').slice(0,2)),h('span',null,h('b',null,m.name),h('small',null,m.id+' · '+m.phone))),h('span',{'data-l':'Plan'},m.plan+(m.bill==='annual'?' · yearly':'')),h('span',{'data-l':'Status'},badge(m.status)),h('span',{'data-l':'Next charge'},m.status==='paused'||m.status==='canceled'?'None':day(m.next)),h('span',{'data-l':'Monthly'},money(perMonth(m))))),rows.length?null:h('p',{class:'ad-mut ad-empty'},'No members match.')); };
@@ -5471,7 +5517,9 @@ function rdAdmin(C){
       const addNames=(names,role)=>{ let n=0; names.map(x=>x.trim()).filter(x=>x&&!/^(name|full name|employee|employees)$/i.test(x)).forEach(x=>{ if(!S.team.some(t=>t.name.toLowerCase()===x.toLowerCase())){ S.team.push({name:x,email:'',role,truck:''}); n++; } }); if(n) log(n+' '+role.toLowerCase()+(n>1?'s':'')+' added to the team'); save(); return n; };
       const file=h('input',{type:'file',accept:'.csv,.txt,text/csv,text/plain',class:'ad-file',onchange:ev=>{ const f=ev.target.files&&ev.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ const names=String(rd.result||'').split(/\r?\n/).map(l=>l.split(',')[0].replace(/^"|"$/g,'')); const n=addNames(names,brole.value); toast(n?n+' added from '+f.name:'No new names found in '+f.name); refresh(); }; rd.readAsText(f); }});
       const roster=S.team.map(t=>{ const job=t.role==='Driver'?jobOf(t.name):null;
-        return h('div',{class:'ad-li'},h('b',{class:'ad-av sm'},(t.name||'?').split(' ').map(w=>w[0]).join('').slice(0,2)),h('div',null,h('b',null,t.name),h('small',null,t.role+(job?' · on '+job.id+' ('+svcName(job.svc)+')':t.role==='Driver'?' · available':'')+(t.email?' · '+t.email:''))),
+        return h('div',{class:'ad-li'},h('b',{class:'ad-av sm'},(t.name||'?').split(' ').map(w=>w[0]).join('').slice(0,2)),h('div',null,h('b',null,t.name),h('small',null,t.role+(job?' · on '+job.id+' ('+svcName(job.svc)+')':t.role==='Driver'?(t.off?' · off shift':' · available'):'')+(t.email?' · '+t.email:''))),
+          t.role==='Driver'?h('button',{type:'button',class:'ad-shift'+(t.off?'':' on'),'aria-pressed':String(!t.off),onclick:()=>{ t.off=!t.off; log(t.name+(t.off?' went off shift':' is on shift')); refresh(); }},t.off?'Off shift':'On shift'):null,
+          t.role==='Driver'?h('a',{class:'ad-x',href:drvSms(t),'aria-label':'Text '+t.name+' their driver link'},rdI('mail',16)):null,
           t.role==='Driver'?h('input',{type:'text',class:'ad-truck',value:t.truck||'',placeholder:'Truck','aria-label':'Truck for '+t.name,onchange:ev=>{ t.truck=ev.target.value.trim(); log(t.name+' truck set to '+(t.truck||'none')); toast('Saved'); }}):null,
           t.role!=='Owner'||S.team.filter(x=>x.role==='Owner').length>1?h('button',{type:'button',class:'ad-x','aria-label':'Remove '+t.name,onclick:()=>{ S.team=S.team.filter(x=>x!==t); log('Team member removed: '+t.name); refresh(); }},rdI('x',16)):null); });
       return h('div',{class:'ad-page'},head('Team & settings','Add your employees once. Drivers show up when you dispatch.'),
@@ -5495,10 +5543,22 @@ function rdAdmin(C){
   const side=h('aside',{class:'db-side ad-side'},h('button',{type:'button',class:'db-logo',onclick:()=>go('dash'),'aria-label':'Dashboard'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null),h('p',{class:'ad-tag'},'OWNER PORTAL'),mk('db-nav',items,26),
     h('a',{class:'ad-swap',href:dq+'&view=portal'},rdI('user',18),h('span',null,'See the member app')));
   const tabs=mk('pt-tabs ad-tabs',[['dash','grid','Home'],['reqs','beacon','Requests'],['members','users','Members'],['subs','dollar','Billing'],['settings','gear','More']],22);
-  const topm=h('header',{class:'ad-topm'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'Owner portal'),h('button',{type:'button',class:'ad-btn ghost',onclick:()=>go('perks')},rdI('tag',16),h('span',null,'Discounts')));
+  const topm=h('header',{class:'ad-topm'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'Owner portal'));
   const ribbon=h('div',{class:'ad-ribbon'},h('span',null,'Owner portal concept for D&D Wrecker Roadside · sample data, nothing is charged'),h('a',{href:dq},'Back to website'));
-  addEventListener('storage',e=>{ if(e.key===QKEY&&(cur==='reqs'||cur==='dash')&&modalWrap.hidden) refresh(); });
-  const app=h('div',{class:'pt nx ad'},ribbon,topm,h('div',{class:'db-shell'},side,h('main',{class:'ad-main'},view)),tabs,modalWrap,toastEl);
+  /* new-request alert: sound, banner, title badge, phone notification */
+  let seen=new Set(allReqs().map(r=>r.id)), actx=null, alertsOn=false; const baseTitle=document.title;
+  const beep=()=>{ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); [0,.32,.64].forEach(o=>{ const g=actx.createGain(), os=actx.createOscillator(); os.type='square'; os.frequency.value=o===.32?660:880; g.gain.setValueAtTime(.0001,actx.currentTime+o); g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+o+.02); g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+o+.26); os.connect(g).connect(actx.destination); os.start(actx.currentTime+o); os.stop(actx.currentTime+o+.3); }); }catch(e){} };
+  const alertBar=h('div',{class:'ad-alert',hidden:true,role:'alert'});
+  const showAlert=r=>{ const who=r.live?r.name:(memOf(r.mem)||{}).name||'Member';
+    alertBar.replaceChildren(h('span',{class:'ad-alert-i'},rdI(r.svc,26)),h('div',null,h('b',null,'New request: '+svcName(r.svc)+(r.pri==='Urgent'?' · near traffic':'')),h('small',null,who+' · '+r.loc)),btn('Dispatch now','tow',()=>{ alertBar.hidden=true; document.title=baseTitle; go('reqs'); openAssign(r); },'pri'),h('button',{type:'button',class:'ad-x','aria-label':'Dismiss',onclick:()=>{ alertBar.hidden=true; document.title=baseTitle; }},rdI('x',18)));
+    alertBar.hidden=false; document.title='(!) New request · '+baseTitle; if(alertsOn) beep(); try{ if(navigator.vibrate) navigator.vibrate([300,120,300]); }catch(e){}
+    try{ if(window.Notification&&Notification.permission==='granted'&&document.hidden) new Notification('D&D: new '+svcName(r.svc)+' request',{body:who+' · '+r.loc}); }catch(e){} };
+  const checkNew=()=>{ const fresh=allReqs().filter(r=>!seen.has(r.id)); fresh.forEach(r=>seen.add(r.id)); const n=fresh.filter(r=>r.status==='new'); if(n.length){ showAlert(n[0]); if((cur==='reqs'||cur==='dash')&&modalWrap.hidden) refresh(); } };
+  const alertBtn=h('button',{type:'button',class:'ad-btn ghost ad-alerts',onclick:async()=>{ alertsOn=true; beep(); try{ if(window.Notification&&Notification.permission==='default') await Notification.requestPermission(); }catch(e){} alertBtn.classList.add('on'); alertBtn.querySelector('span').textContent='Alerts on'; toast('Alerts on. Keep this page open and you\'ll hear new requests.'); }},rdI('bell',16),h('span',null,'Turn on alerts'));
+  topm.append(alertBtn);
+  addEventListener('storage',e=>{ if(e.key===KEY){ try{ const n=JSON.parse(e.newValue||'null'); if(n&&n.v===1) S=n; }catch(_){} } if((e.key===QKEY||e.key===KEY)&&(cur==='reqs'||cur==='dash')&&modalWrap.hidden) refresh(); if(e.key===QKEY) checkNew(); });
+  const app=h('div',{class:'pt nx ad'},ribbon,alertBar,topm,h('div',{class:'db-shell'},side,h('main',{class:'ad-main'},view)),tabs,modalWrap,toastEl);
+  setInterval(()=>{ if(app.isConnected) checkNew(); },3000);
   go(new URLSearchParams(location.search).get('tab')&&PAGES[new URLSearchParams(location.search).get('tab')]?new URLSearchParams(location.search).get('tab'):'dash');
   return app;
 }
@@ -5855,8 +5915,8 @@ function rdPortal(C){
     if(A.st.gps&&navigator.geolocation){ if(A.watch!=null) navigator.geolocation.clearWatch(A.watch);
       A.watch=navigator.geolocation.watchPosition(p=>{ if(!mapBox.isConnected||M.active!==A){ navigator.geolocation.clearWatch(A.watch); A.watch=null; return; } const c=p.coords; Object.assign(A.st,{lat:c.latitude,lon:c.longitude,acc:c.accuracy}); drawMap(true); },()=>{},{enableHighAccuracy:true,maximumAge:10000}); }
     const Q=(()=>{ try{ return (JSON.parse(localStorage.getItem(QK)||'[]').find(r=>r.id===A.id))||{}; }catch(e){ return {}; } })(), qs2=Q.status||'new', sig=qs2+'|'+(Q.driver||'')+'|'+(Q.eta||'');
-    const lv=['new','assigned','enroute','done'].indexOf(qs2), etaT=Q.eta&&Q.at?new Date(Q.at+Q.eta*6e4).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'';
-    const steps=[['done','Request received',A.t],[lv>=1?'done':'on',lv>=1?'Confirmed by D&D dispatch':'A dispatcher is reviewing it',lv>=1?'':'D&D will call you to confirm'],[lv>=1?'done':'',lv>=1?'Driver assigned: '+Q.driver:'Driver assigned',lv>=1?(Q.truck||''):'Your driver\'s name and truck appear here'],[lv>=3?'done':lv>=1?'on':'',lv===2?'On the way now':'On the way',lv>=1&&lv<3&&etaT?'Arriving around '+etaT:lv>=3?'':'Arrival time appears here'],[lv>=3?'done':'','Help arrived','']];
+    const lv=({new:0,assigned:1,enroute:2,arrived:3,done:4})[qs2]??0, etaT=Q.eta&&Q.at?new Date(Q.at+Q.eta*6e4).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'';
+    const steps=[['done','Request received',A.t],[lv>=1?'done':'on',lv>=1?'Confirmed by D&D dispatch':'A dispatcher is reviewing it',lv>=1?'':'D&D will call you to confirm'],[lv>=1?'done':'',lv>=1?'Driver assigned: '+Q.driver:'Driver assigned',lv>=1?(Q.truck||''):'Your driver\'s name and truck appear here'],[lv>=3?'done':lv>=1?'on':'',lv===2?'On the way now':'On the way',lv>=1&&lv<3&&etaT?'Arriving around '+etaT:lv>=3?'':'Arrival time appears here'],[lv>=3?'done':'',lv===3?'Your driver is here':'Help arrived',lv===3?'Look for '+(Q.truck||'the D&D truck'):lv>=4?'All done. Drive safe.':'']];
     if(A.poll) clearInterval(A.poll);
     A.poll=setInterval(()=>{ if(!document.querySelector('.dx-track')||M.active!==A){ clearInterval(A.poll); return; } try{ const r=(JSON.parse(localStorage.getItem(QK)||'[]').find(x=>x.id===A.id))||{}; if((r.status||'new')+'|'+(r.driver||'')+'|'+(r.eta||'')!==sig) go('track'); }catch(e){} },3000);
     return h('div',{class:'pt-page dx-track'},head('Request Status','We\'ve got it, '+MEM.first+'. Track every step here.'),
