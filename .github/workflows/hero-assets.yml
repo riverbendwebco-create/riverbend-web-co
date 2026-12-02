@@ -17,7 +17,7 @@ jobs:
           cat > shot.py <<'PY'
           import asyncio
           from playwright.async_api import async_playwright
-          S=['mason-dixon-saloon-b801e', 'the-holler-inn-9593e', 'dotties-cafe-33f78', 'buz-coffee-and-energy-8ead1', 'fade-babe-hair-salon-d8adc', 'welborn-painting-and-drywall-b63f8', 'big-bill-s-sandwich-shop-a35fe', 'becwar-tile-and-marble-9a344', 'bloom-tattoo-74aa0', 'hey-city-power-wash-and-maintenance-d6d5f', 'expert-lawns-f567e', 'and-shawarma', 'd-and-d-wrecker-roadside-0f84a', 'fat-tuesday-s-e4930', 'rollin-ice-cream-7fc25', 'test-restaurant-demo', 'sample-bar', 'sample-restaurant', 'sample-trade', 'sample-auto', 'sample-realtor']
+          S=['d-and-d-wrecker-roadside-0f84a']
           async def main():
             async with async_playwright() as p:
               b=await p.chromium.launch()
@@ -25,13 +25,13 @@ jobs:
                 try:
                   pg=await b.new_page(viewport={'width':1440,'height':900})
                   await pg.goto('https://riverbendwebco.com/demo/?d='+s,wait_until='load',timeout=60000)
-                  await pg.wait_for_timeout(9000)
+                  await pg.wait_for_timeout(7000)
                   for t in ['Decline','Accept','Got it']:
                     try: await pg.get_by_role('button',name=t).first.click(timeout=1500); break
                     except Exception: pass
                   await pg.wait_for_timeout(1500)
-                  await pg.screenshot(path=f'assets-src/shots/demos/{s}.jpg',type='jpeg',quality=85)
-                  print('OK',s)
+                  await pg.screenshot(path=f'assets-src/shots/live-{s}.jpg',type='jpeg',quality=85)
+                  print('OK',s, await pg.evaluate("[!!document.querySelector('.rd-haz'), !!document.querySelector('.rd-nav .rd-haz'), !!document.querySelector('.bgpic'), document.documentElement.outerHTML.length]"))
                 except Exception as e: print('FAIL',s,e)
               await b.close()
           asyncio.run(main())
@@ -42,4 +42,4 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add assets-src && git commit -m "Demo screenshots [skip ci]" && git push
+          git add assets-src && git commit -m "Live check DD [skip ci]" && git push
