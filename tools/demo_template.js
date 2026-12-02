@@ -5222,7 +5222,7 @@ function roadside(C){
   const band=h('section',{class:'rd-band'+(side?' side':'')},pic('band')?h('img',{class:'rd-band-bg',src:pic('band',2200),alt:'D&D Wrecker Service tow trucks at the shop',loading:'lazy'}):null,h('div',{class:'rd-w rd-band-in'},
     h('div',null,h('h2',{class:'rv'},'Roadside help',h('br'),'when you need it'),
     C.tel?h('a',{class:'rd-play rv',href:C.tel},h('i',null,rdI('phone',26)),h('span',null,'Call the 24/7 Roadside Hotline',h('b',null,C.phoneTxt))):null),
-    side?h('figure',{class:'rd-band-side rv d1'},h('img',{src:side,alt:'D&D Wrecker Service flyer: Heavy to small, we tow it all. 24/7 service.',loading:'lazy',width:618,height:618})):null));
+    side?h('figure',{class:'rd-band-side rv d1'},h('img',{src:side,alt:'D&D Wrecker Service tow truck, 24 hour service',loading:'lazy'})):null));
 
   const stats=[['24/7','Hotline availability'],[String(svcs.length),'Roadside services'],[tow?tow+' mi':'','Towing on Pro'],[String(perks.length),'Partner discounts']].filter(s=>s[0]);
   const about=h('section',{class:'rd-sec'},h('div',{class:'rd-w rd-about'},

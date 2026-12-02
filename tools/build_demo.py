@@ -5026,9 +5026,10 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-feat span{display:inline-grid;place-items:center;width:64px;height:64px;margin-bottom:12px}.rd-feat b{display:block;font-family:var(--cd);font-size:1.35rem;text-transform:uppercase;margin-bottom:8px}.rd-feat p{margin:0;color:var(--mut);font-size:.94rem;line-height:1.55}
 .rd-band{position:relative;min-height:560px;display:flex;align-items:center;color:#fff;overflow:hidden;background:#222}
 .rd-band .rd-band-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rd-band.side .rd-band-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;align-items:center;padding-top:70px;padding-bottom:70px}
-.rd-band-side{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.15)}.rd-band-side img{display:block;width:100%;height:auto}
-@media (max-width:860px){.rd-band.side .rd-band-in{grid-template-columns:1fr;gap:30px;padding-top:56px;padding-bottom:56px}.rd-band-side{max-width:460px}}
+.rd-band.side .rd-band-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:40px;align-items:center;padding-top:70px;padding-bottom:70px}
+.rd-band.side{background:radial-gradient(60% 70% at 72% 60%,#123a8f 0,#0a1a44 45%,#060c1f 100%)}.rd-band.side .rd-band-bg{display:none}.rd-band.side::after{display:none}
+.rd-band-side{margin:0;position:relative}.rd-band-side::after{content:"";position:absolute;left:6%;right:6%;bottom:-14px;height:30px;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);z-index:-1}.rd-band-side img{display:block;width:100%;height:auto;filter:drop-shadow(0 28px 30px rgba(0,0,0,.75))}
+@media (max-width:860px){.rd-band.side .rd-band-in{grid-template-columns:1fr;gap:30px;padding-top:56px;padding-bottom:56px}.rd-band-side{max-width:520px}}
 .rd-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.2) 70%)}
 .rd-band-in{position:relative;z-index:1;width:100%}.rd-band h2{font-size:clamp(2.8rem,6.5vw,6rem);margin-bottom:40px}
 .rd-play{display:inline-flex;align-items:center;gap:18px;color:#fff;text-decoration:none}.rd-play i{width:84px;height:84px;border-radius:50%;background:var(--y);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(10,75,209,.6);animation:rdPulse 2.2s infinite}
