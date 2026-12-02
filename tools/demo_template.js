@@ -5459,13 +5459,19 @@ function rdPortal(C){
         const nav=(ok,label,fn)=>h('div',{class:'pt-fnav'},step?h('button',{type:'button',class:'pt-ghost',onclick:()=>{ step--; if(fast&&step===2) step=1; draw(); }},rdI('back',18),'Back'):null,C.tel?h('a',{class:'pt-callin',href:C.tel,'aria-label':'Call D&D instead'},rdI('phone',18),h('span',null,'Call')):null,h('button',{type:'button',class:'pt-cta',disabled:!ok,onclick:fn||(()=>{ step++; if(fast&&step===2){ st.pri='Urgent'; step=3; } draw(); })},label||'Next step',rdI('arrow',18)));
         let body;
         if(step===0) body=[h('h2',{class:'pt-q'},'What happened?'),h('p',{class:'pt-qs'},'Take a breath. Tap the one that fits and we\'ll take it from here.'),h('div',{class:'pt-opts'},svcs.map(s=>h('button',{type:'button',class:'pt-opt'+(st.svc===s[0]?' on':''),style:'--c:'+tone[s[0]],onclick:()=>{ st.svc=s[0]; if(s[0]==='warn') st.pri='Urgent'; step=1; draw(); }},h('span',null,rdI(s[0],24)),h('div',null,h('b',null,say(s)[0]),h('small',null,say(s)[1])))))];
-        else if(step===1){ const inp=h('input',{type:'text',placeholder:'Street, highway mile marker or a store nearby',value:st.loc,oninput:e=>{ st.loc=e.target.value; ctas.querySelector('.pt-cta').disabled=!st.loc.trim(); }});
+        else if(step===1){ const inp=h('input',{type:'text',placeholder:'Street, highway mile marker or a store nearby',value:st.gps?'':st.loc,oninput:e=>{ st.loc=e.target.value; if(st.gps){ st.gps=false; st.lat=st.lon=st.acc=null; } ctas.querySelector('.pt-cta').disabled=!st.loc.trim(); },
+            onchange:async e=>{ const q=e.target.value.trim(); if(q.length<4) return; const g=await findPlace(q); if(g&&!st.gps&&st.loc.trim()===q){ st.lat=g.lat; st.lon=g.lon; st.acc=null; if(wrap.isConnected) draw(); } }});
           const ctas=nav(!!st.loc.trim());
           body=[h('div',{class:'pt-sel',style:'--c:'+tone[st.svc]},h('span',null,rdI(st.svc,22)),h('div',null,h('b',null,sv?say(sv)[0]:''),h('button',{type:'button',onclick:()=>{ step=0; draw(); }},'Pick something else'))),
             fast?h('div',{class:'pt-safe red'},rdI('alert',20),h('p',null,h('b',null,'If anyone is hurt, call 911 first. '),'Then just tell us where you are and we\'ll send a truck right away. Turn on your hazards and stay away from traffic.')):null,
             h('h2',{class:'pt-q'},'Where are you right now?'),
-            h('button',{type:'button',class:'pt-gps'+(st.loc?' on':''),onclick:()=>{ st.loc='Sample spot: US-20 near Dubuque, IA'; draw(); }},rdI('pin',22),h('span',null,h('b',null,st.loc?'Got it, we found you':'Find me automatically'),h('small',null,st.loc||'Uses your phone\'s location'))),
-            h('div',{class:'pt-map'},mapSvg(!!st.loc),h('span',{class:'pt-pin'+(st.loc?' drop':'')},rdI('pin',30))),
+            h('button',{type:'button',class:'pt-gps'+(st.gps?' on':'')+(st.busy?' busy':''),disabled:!!st.busy,onclick:async()=>{ st.busy=true; st.err=''; draw();
+                try{ const c=await locate(); Object.assign(st,{lat:c.latitude,lon:c.longitude,acc:c.accuracy,gps:true}); st.loc='Your phone\'s GPS location'; st.busy=false; draw();
+                  const nm=await placeName(c.latitude,c.longitude); if(st.gps&&nm){ st.loc=nm; if(wrap.isConnected) draw(); } }
+                catch(e){ st.busy=false; st.err=e&&e.code===1?'Location is turned off for this site. Type where you are below, or turn location on in your browser settings and try again.':'We couldn\'t get your location. Type where you are below.'; draw(); } }},
+              rdI('pin',22),h('span',null,h('b',null,st.busy?'Finding you…':st.gps?'Got it, we found you':'Find me automatically'),h('small',null,st.gps?st.loc+(st.acc?' · within about '+Math.round(st.acc*3.28)+' ft':''):'Uses your phone\'s location'))),
+            st.err?h('p',{class:'pt-err'},st.err):null,
+            st.lat!=null?h('div',{class:'pt-map real'},osmMap(st.lat,st.lon,st.acc,false)):h('div',{class:'pt-map'},mapSvg(false),h('span',{class:'pt-pin'},rdI('pin',30))),
             h('label',{class:'pt-lbl'},'Or type where you are',h('div',{class:'pt-inp'},rdI('route',18),inp)),
             h('label',{class:'pt-lbl'},'Anything we should know? (optional)',h('textarea',{rows:3,placeholder:'Like: silver Silverado on the right shoulder, front tire is flat',oninput:e=>{ st.det=e.target.value; }},st.det)),ctas]; return paint(bar,body,true); }
         else if(step===2){ const pick=(k,v)=>{ st[k]=v; draw(); };
@@ -5620,12 +5626,35 @@ function rdPortal(C){
           h('section',{class:'nx-panel nx-acct-body'},...body())));
       draw(); return wrap; }
   });
+  /* Real map: OpenStreetMap tiles around the member's real position. No library. */
+  function osmMap(lat,lon,acc,live){ const z=acc&&acc>1500?13:acc&&acc>400?15:16, n=Math.pow(2,z);
+    const fx=(lon+180)/360*n, lr=lat*Math.PI/180, fy=(1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n;
+    const tx=Math.floor(fx), ty=Math.floor(fy), ox=(fx-tx)*256, oy=(fy-ty)*256;
+    const tiles=h('div',{class:'dd-osm-t'});
+    for(let dy=-2;dy<=2;dy++) for(let dx=-3;dx<=3;dx++){ const x=((tx+dx)%n+n)%n, y=ty+dy; if(y<0||y>=n) continue;
+      const im=h('img',{alt:'',draggable:'false',loading:'lazy',src:'https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png'}); im.onerror=()=>{ im.style.visibility='hidden'; };
+      im.style.left='calc(50% + '+Math.round(dx*256-ox)+'px)'; im.style.top='calc(50% + '+Math.round(dy*256-oy)+'px)'; tiles.append(im); }
+    const mpp=156543.03*Math.cos(lr)/n, r=acc?Math.min(260,Math.max(14,acc/mpp)):0;
+    return h('div',{class:'dd-osm'+(live?' dd-live':'')},tiles,r?h('i',{class:'dd-osm-acc',style:'width:'+(2*r)+'px;height:'+(2*r)+'px'}):null,h('i',{class:'dd-osm-me'}),
+      h('a',{class:'dd-osm-c',href:'https://www.openstreetmap.org/copyright',target:'_blank',rel:'noopener'},'© OpenStreetMap')); }
+  const mapsLink=(lat,lon)=>'https://maps.google.com/?q='+lat.toFixed(6)+','+lon.toFixed(6);
+  async function placeName(lat,lon){ try{ const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&lat='+lat+'&lon='+lon); const j=await r.json(); const a=j.address||{};
+      const road=[a.house_number,a.road].filter(Boolean).join(' '), town=a.city||a.town||a.village||a.hamlet||a.county||'';
+      return [road,[town,a.state].filter(Boolean).join(', ')].filter(Boolean).join(', ')||j.display_name||''; }catch(e){ return ''; } }
+  async function findPlace(q){ try{ const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q='+encodeURIComponent(q)); const j=await r.json(); return j&&j[0]?{lat:+j[0].lat,lon:+j[0].lon}:null; }catch(e){ return null; } }
+  function locate(){ return new Promise((ok,no)=>{ if(!navigator.geolocation) return no({code:0}); navigator.geolocation.getCurrentPosition(p=>ok(p.coords),no,{enableHighAccuracy:true,timeout:15000,maximumAge:30000}); }); }
   function mapSvg(on){ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 400 180'); s.setAttribute('preserveAspectRatio','xMidYMid slice'); s.setAttribute('aria-hidden','true');
     ['M-10 120 C80 100 140 140 220 110 S360 60 420 80','M60 -10 L90 200','M250 -10 C240 60 270 120 260 200','M-10 40 L420 55','M150 -10 L170 200'].forEach((d,i)=>{ const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); p.setAttribute('class',i?'rd2':'rd1'); s.append(p); });
     const river=document.createElementNS('http://www.w3.org/2000/svg','path'); river.setAttribute('d','M330 -10 C300 50 360 110 320 200'); river.setAttribute('class','rv1'); s.prepend(river); return s; }
   function tracker(sv,st){
     if(!M.active) M.active={sv,st,t:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
     const A=M.active, nm=A.sv?say(A.sv)[0]:'';
+        const mapBox=h('div',{class:'nx-map'});
+    const drawMap=(live)=>{ if(A.st.lat!=null) mapBox.replaceChildren(osmMap(A.st.lat,A.st.lon,A.st.acc,live),h('span',{class:'dd-me-tag'+(live?' dd-live':'')},h('i'),live?'Your location · live':A.st.gps?'Your location':'Where you said you are'));
+      else mapBox.replaceChildren(mapSvg(false),h('div',{class:'nx-map-note'},rdI('pin',22),h('b',null,'We couldn\'t place you on the map'),h('small',null,'D&D will call to confirm where you are.'))); };
+    drawMap(false);
+    if(A.st.gps&&navigator.geolocation){ if(A.watch!=null) navigator.geolocation.clearWatch(A.watch);
+      A.watch=navigator.geolocation.watchPosition(p=>{ if(!mapBox.isConnected||M.active!==A){ navigator.geolocation.clearWatch(A.watch); A.watch=null; return; } const c=p.coords; Object.assign(A.st,{lat:c.latitude,lon:c.longitude,acc:c.accuracy}); drawMap(true); },()=>{},{enableHighAccuracy:true,maximumAge:10000}); }
     const steps=[['done','Request received',A.t],['on','A dispatcher is reviewing it','D&D will call you to confirm'],['','Driver assigned','Your driver\'s name and truck appear here'],['','On the way','Arrival time appears here'],['','Help arrived','']];
     return h('div',{class:'pt-page dx-track'},head('Request Status','We\'ve got it, '+MEM.first+'. Track every step here.'),
       h('div',{class:'dx-row dx-two'},
@@ -5633,9 +5662,11 @@ function rdPortal(C){
           h('div',{class:'dx-reqsum'},h('span',{class:'dx-ico'},rdI(A.sv?A.sv[0]:'tow',22)),h('div',null,h('b',null,nm),h('small',null,A.st.loc||''))),
           h('ol',{class:'dx-steps'},steps.map(s2=>h('li',{class:s2[0]},h('i',null,s2[0]==='done'?rdI('check',13):''),h('div',null,h('b',null,s2[1]),s2[2]?h('small',null,s2[2]):null)))),
           A.st.pri==='Urgent'?h('div',{class:'pt-safe'},rdI('alert',20),h('p',null,h('b',null,'While you wait: '),'hazards on, stay buckled in and away from traffic. If anyone is hurt, call 911.')):null,
-          h('div',{class:'pt-acts'},C.tel?h('a',{class:'pt-act g',href:C.tel},rdI('phone',18),h('span',null,'Call dispatch')):null,sms?h('a',{class:'pt-act',href:sms},rdI('mail',18),h('span',null,'Text dispatch')):null,h('button',{type:'button',class:'pt-act',onclick:()=>{ M.active=null; go('home'); }},rdI('back',18),h('span',null,'Cancel request'))),
+          h('div',{class:'pt-acts'},C.tel?h('a',{class:'pt-act g',href:C.tel},rdI('phone',18),h('span',null,'Call dispatch')):null,sms?h('a',{class:'pt-act',href:sms},rdI('mail',18),h('span',null,'Text dispatch')):null,h('button',{type:'button',class:'pt-act',onclick:()=>{ if(A.watch!=null&&navigator.geolocation) navigator.geolocation.clearWatch(A.watch); M.active=null; go('home'); }},rdI('back',18),h('span',null,'Cancel request'))),
           h('p',{class:'pt-note'},'Demo: D&D dispatch is not connected yet, so no truck is sent from this page. Driver, truck and arrival time will show here only when a dispatcher assigns them.')),
-        h('section',{class:'dx-glass nx-mapcard'},h('div',{class:'nx-map'},mapSvg(true),h('span',{class:'pt-pin drop'},rdI('pin',30)),h('div',{class:'nx-map-note'},rdI('tow',22),h('b',null,'Live map turns on when a driver is assigned'),h('small',null,'You\'ll see your driver and truck here, never a guess.'))),
+        h('section',{class:'dx-glass nx-mapcard'},mapBox,h('div',{class:'dd-note'},rdI('tow',20),h('div',null,h('b',null,'Your driver shows on this map once one is assigned'),h('small',null,'Until then it shows only you. We never guess where the truck is.'))),
+          A.st.lat!=null?h('div',{class:'dd-share'},sms?h('a',{class:'nx-btn sm',href:sms+'?&body='+encodeURIComponent('D&D member '+MEM.name+' ('+MEM.id+') needs help here: '+mapsLink(A.st.lat,A.st.lon))},rdI('mail',16),h('span',null,'Text my location to dispatch')):null,
+            h('a',{class:'dd-open',href:mapsLink(A.st.lat,A.st.lon),target:'_blank',rel:'noopener'},rdI('route',16),h('span',null,'Open in Maps'))):null,
           h('div',{class:'nx-driver'},h('span',{class:'nx-tile-i'},rdI('user',22)),h('div',null,h('b',null,'Driver: waiting for dispatch'),h('small',null,'D&D assigns the right truck for your vehicle')),C.tel?h('a',{class:'nx-btn sm',href:C.tel},rdI('phone',16),h('span',null,'Call dispatch')):null))),
       h('button',{type:'button',class:'dx-ghost',onclick:()=>go('home')},rdI('home',18),'Back to my home screen')); }
   const top=h('div',{class:'pt-ribbon'},h('span',null,'Member portal concept for D&D Wrecker Roadside · sample account'),h('a',{href:'?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||'')},'Back to website'));
