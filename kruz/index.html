@@ -129,6 +129,23 @@ section.s{padding:clamp(70px,10vw,130px) 0;border-top:1px solid var(--line)}
 .fact.tt{grid-column:1/-1;display:flex;align-items:center;gap:18px;border-color:rgba(31,107,255,.55);background:linear-gradient(135deg,rgba(31,107,255,.28),rgba(11,63,209,.08) 60%),var(--bg2);box-shadow:0 0 40px -12px rgba(31,107,255,.6)}
 .fact.tt svg{width:44px;height:44px;flex:none;color:#fff;padding:10px;border-radius:12px;background:var(--or)}
 .fact.tt b{font-size:clamp(2rem,3.4vw,2.8rem)}
+.globe{position:relative;height:clamp(380px,96vw,660px);margin-top:18px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;overflow:hidden}
+.globe.dragging{cursor:grabbing}.globe.dragging .gl-card{pointer-events:none!important}
+.gl-dots{position:absolute;inset:0}
+.gl-ball{position:absolute;left:50%;top:50%;width:0;height:0;perspective:900px}
+.gl-card{position:absolute;left:0;top:0;width:var(--cw,120px);margin:calc(var(--cw,120px)*-.3125) 0 0 calc(var(--cw,120px)*-.5);aspect-ratio:16/10;border-radius:9px;overflow:hidden;border:1px solid rgba(76,184,255,.4);background:#07090d;box-shadow:0 8px 24px -10px rgba(0,0,0,.9),0 0 18px -6px rgba(31,107,255,.6);will-change:transform,opacity;transition:border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.gl-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.gl-card span{position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font:600 .62rem/1.2 Urbanist,sans-serif;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-card.main{border-color:rgba(76,184,255,.75)}
+.gl-card.sel{border:2px solid var(--or2);box-shadow:0 0 0 3px rgba(76,184,255,.25),0 0 34px -4px rgba(76,184,255,.9)}
+.gl-card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gl-info{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px auto 0;max-width:560px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.gl-info.on{opacity:1;transform:none}
+.gl-info div{min-width:0}.gl-info small{display:block;font:500 .72rem 'JetBrains Mono',monospace;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gl-info b{display:block;font-size:1.1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-info .btn{flex:none}
+.gl-hint{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font:500 .72rem 'JetBrains Mono',monospace;color:var(--mut)}
+.gl-hint span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;border-radius:50%;background:var(--or2);vertical-align:middle}
+@media (max-width:600px){.gl-card span{font-size:.5rem;padding:10px 5px 3px}.gl-info b{font-size:1rem}}
 .demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 .demo{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#121110,#0a0a09);transition:border-color .3s,transform .3s}
 .demo:hover{border-color:rgba(31,107,255,.55);transform:translateY(-3px)}
@@ -281,11 +298,16 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;
 <section class="s" id="work">
   <div class="wrap">
     <h2>Selected <span class="it">work.</span></h2>
-    <p class="lede">Websites I designed and built. Over 50 so far.</p>
-    <div class="grid" id="works"></div>
-    <h3 class="sub">Live demos <span class="it">for local businesses.</span></h3>
-    <p class="lede">Custom demo sites I built through Riverbend Web Co. Tap one to open it.</p>
-    <div class="demos" id="demos"></div>
+    <p class="lede">Websites I designed and built. Over 50 so far. Spin the globe and tap a site to see it.</p>
+    <div class="globe" id="globe" aria-label="Globe of websites I built. Use Tab to move between sites.">
+      <canvas class="gl-dots" id="glDots" aria-hidden="true"></canvas>
+      <div class="gl-ball" id="glBall"></div>
+    </div>
+    <div class="gl-info" id="glInfo" aria-live="polite">
+      <div><small id="glCat"></small><b id="glName"></b></div>
+      <a class="btn" id="glOpen" href="#" target="_blank" rel="noopener">Open site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <p class="gl-hint"><span>Drag to spin</span><span>Tap a site to bring it front</span><span>Tap again to open</span></p>
   </div>
 </section>
 
@@ -316,9 +338,66 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;
 <script>
 {
 const DEMOS=[["mason-dixon-saloon-b801e", "Mason Dixon Saloon", "Country western bar & smokehouse"], ["the-holler-inn-9593e", "The Holler Inn", "Trailside bar & grill"], ["buz-coffee-and-energy-8ead1", "BUZ Coffee & Energy", "Coffee shop"], ["fade-babe-hair-salon-d8adc", "Fade Babe", "Barbershop & hair studio"], ["welborn-painting-and-drywall-b63f8", "Welborn Painting & Drywall", "Contractor"], ["big-bill-s-sandwich-shop-a35fe", "Big Bill's Sandwich Shop", "Sandwiches & coffee"], ["becwar-tile-and-marble-9a344", "Becwar Tile & Marble", "Tile store & install"], ["bloom-tattoo-74aa0", "Bloom Tattoo", "Tattoo studio"], ["hey-city-power-wash-and-maintenance-d6d5f", "Key City Powerwash", "Pressure washing"], ["expert-lawns-f567e", "Expert Lawns", "Lawn care & snow removal"], ["and-shawarma", "And Shawarma", "Mediterranean"], ["d-and-d-wrecker-roadside-0f84a", "D&D Wrecker Roadside", "Roadside assistance"], ["fat-tuesday-s-e4930", "Fat Tuesday's", "Cajun kitchen & bar"], ["rollin-ice-cream-7fc25", "Rollin' Icecream", "Rolled ice cream"], ["test-restaurant-demo", "Cortelli's", "Online ordering demo"], ["sample-bar", "The Timber Ridge Tavern", "Sample: bar & grill"], ["sample-restaurant", "Vela Osteria", "Sample: Italian osteria"], ["sample-trade", "Northline Painting", "Sample: contractor"], ["sample-auto", "Ironbridge Auto Center", "Sample: auto repair"], ["sample-realtor", "Dana Whitaker", "Sample: realtor"]];
-document.getElementById('demos').innerHTML=DEMOS.map(([k,n,c])=>`<a class="demo" href="https://riverbendwebco.com/demo/?d=${k}" target="_blank" rel="noopener"><img src="shots/demos/${k}.jpg" alt="${n} demo website" loading="lazy"><div><b>${n}</b><span>${c}</span></div></a>`).join('');
+/* demos rendered on the globe below */
 const WORK=[['cypher-llc.com','Website design & build'],['ghostplatform.ai','Website design & build'],['chefnerdai.com','Website design & build'],['tinyappcode.com','Website design & build']];
-document.getElementById('works').innerHTML=WORK.map(([d,t])=>`<a class="work" href="https://${d}" target="_blank" rel="noopener"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>${d}</span></div><img src="shots/${d}.jpg" alt="Screenshot of ${d}" loading="lazy"></div><div><small>${t}</small><h3>${d}</h3></div><div class="go"><span>Visit site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></div></a>`).join('');
+/* ---- 3D work globe: cards on a sphere, drag/swipe to spin, scroll nudges it, tap to bring front, tap again to open ---- */
+(()=>{
+const ITEMS=[...WORK.map(([d,t])=>({n:d,c:t,u:'https://'+d,img:'shots/'+d+'.jpg',main:1})),...DEMOS.map(([k,n,c])=>({n,c,u:'https://riverbendwebco.com/demo/?d='+k,img:'shots/demos/'+k+'.jpg'}))];
+const G=document.getElementById('globe'),ball=document.getElementById('glBall'),cv=document.getElementById('glDots'),cx=cv.getContext('2d');
+const iN=document.getElementById('glName'),iC=document.getElementById('glCat'),iA=document.getElementById('glOpen');
+const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=ITEMS.length,GA=Math.PI*(3-Math.sqrt(5));
+const V=ITEMS.map((_,i)=>{ const y=1-(i+.5)/N*2, r=Math.sqrt(1-y*y), th=GA*i; return [Math.cos(th)*r,y*.92,Math.sin(th)*r]; });
+const cards=ITEMS.map((it,i)=>{ const a=document.createElement('a'); a.className='gl-card'+(it.main?' main':''); a.href=it.u; a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label',it.n+', '+it.c);
+  a.innerHTML='<img src="'+it.img+'" alt="" loading="lazy" draggable="false"><span>'+it.n+'</span>'; ball.appendChild(a); return a; });
+let R=200,CW=120,F=900,w=0,h=0,dpr=1;
+const size=()=>{ w=G.clientWidth; h=G.clientHeight; R=Math.min(w*.40,h*.42,300); CW=Math.round(R*.62); F=R*4.2; dpr=Math.min(2,devicePixelRatio||1); cv.width=w*dpr; cv.height=h*dpr; cv.style.width=w+'px'; cv.style.height=h+'px'; G.style.setProperty('--cw',CW+'px'); };
+size(); addEventListener('resize',size);
+let ry=.4,rx=-.18,vy=RMo?0:.0022,vx=0,trY=null,trX=null,sel=-1,drag=null,moved=0,lastT=0,idleT=0;
+const rot=(v)=>{ const c=Math.cos(ry),s=Math.sin(ry),x1=v[0]*c+v[2]*s,z1=-v[0]*s+v[2]*c,y1=v[1],cX=Math.cos(rx),sX=Math.sin(rx); return [x1,y1*cX-z1*sX,y1*sX+z1*cX]; };
+const wrap=a=>{ while(a>Math.PI) a-=2*Math.PI; while(a<-Math.PI) a+=2*Math.PI; return a; };
+function select(i,spin){ sel=i; const it=ITEMS[i]; iN.textContent=it.n; iC.textContent=it.main?'Website design & build':'Demo · '+it.c.replace(/^Sample:\s*/,''); iA.href=it.u; document.getElementById('glInfo').classList.add('on');
+  cards.forEach((c,k)=>c.classList.toggle('sel',k===i)); if(spin!==false){ idleT=-5000; const v=V[i],r=Math.hypot(v[0],v[2]); trY=ry+wrap(Math.atan2(-v[0],v[2])-ry); trX=Math.atan2(v[1],r); vy=0; vx=0; } }
+// sphere of dots
+const DOTS=[]; for(let la=-75;la<=75;la+=15) for(let lo=0;lo<360;lo+=6){ const a=la*Math.PI/180,b=lo*Math.PI/180; DOTS.push([Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)]); }
+for(let lo=0;lo<360;lo+=30) for(let la=-84;la<=84;la+=4){ const a=la*Math.PI/180,b=lo*Math.PI/180; DOTS.push([Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)]); }
+function frame(t){
+  const dt=Math.min(50,t-(lastT||t)); lastT=t;
+  if(trY!=null){ ry+=(trY-ry)*.12; rx+=(trX-rx)*.12; if(Math.abs(trY-ry)<.002&&Math.abs(trX-rx)<.002){ trY=trX=null; } }
+  else if(!drag){ ry+=vy*dt/16; rx+=vx*dt/16; vx*=.94; if(!RMo){ idleT+=dt; if(idleT>2500) vy+=(.0022-vy)*.02; else vy*=.96; } rx+=(-.18-rx)*.01; }
+  rx=Math.max(-1.1,Math.min(1.1,rx));
+  // dots
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,w,h);
+  const g=cx.createRadialGradient(w/2-R*.3,h/2-R*.35,R*.1,w/2,h/2,R*1.05); g.addColorStop(0,'rgba(76,184,255,.16)'); g.addColorStop(.7,'rgba(31,107,255,.06)'); g.addColorStop(1,'rgba(31,107,255,0)');
+  cx.fillStyle=g; cx.beginPath(); cx.arc(w/2,h/2,R*1.02,0,7); cx.fill();
+  cx.strokeStyle='rgba(76,184,255,.22)'; cx.lineWidth=1; cx.beginPath(); cx.arc(w/2,h/2,R*.92,0,7); cx.stroke();
+  for(const d of DOTS){ const p=rot(d), z=p[2]; const s=F/(F-z*R*.92); cx.fillStyle=z>0?'rgba(120,200,255,'+(.15+.55*z)+')':'rgba(76,184,255,'+(.06+.08*(1+z))+')'; const r2=z>0?1.3:0.9; cx.fillRect(w/2+p[0]*R*.92*s-r2/2,h/2+p[1]*R*.92*s-r2/2,r2,r2); }
+  // cards
+  let best=-2,bi=0;
+  for(let i=0;i<N;i++){ const p=rot(V[i]), z=p[2], s=F/(F-z*R); if(z>best){ best=z; bi=i; }
+    const c=cards[i], x=p[0]*R*s, y=p[1]*R*s, ay=Math.atan2(p[0],z)*57.3, ax=-Math.asin(Math.max(-1,Math.min(1,p[1])))*57.3;
+    c.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) rotateY('+ay.toFixed(1)+'deg) rotateX('+ax.toFixed(1)+'deg) scale('+(s*(.55+.45*Math.max(0,z))).toFixed(3)+')';
+    c.style.zIndex=Math.round((z+1)*100); c.style.opacity=z<-.15?Math.max(0,.25+z*.3).toFixed(2):(.35+.65*Math.min(1,(z+.15)/.9)).toFixed(2);
+    c.style.pointerEvents=z<0?'none':''; c.tabIndex=z<-.2&&i!==sel?-1:0; }
+  if(sel<0&&!drag) select(bi,false);
+  requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+// drag / swipe
+G.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,type:e.pointerType}; moved=0; trY=trX=null; vy=0; vx=0; idleT=0; });
+addEventListener('pointermove',e=>{ if(!drag||e.pointerId!==drag.id) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(drag.type==='touch'&&!moved&&Math.abs(dy)>Math.abs(dx)*1.2&&Math.abs(dy)>8){ drag=null; return; } // vertical swipe scrolls the page
+  if(Math.abs(dx)+Math.abs(dy)>2){ moved+=Math.abs(dx)+Math.abs(dy); G.classList.add('dragging'); if(drag.type==='touch') e.preventDefault(); }
+  const k=1.4/R; ry+=dx*k; rx-=dy*k; vy=dx*k*.9; vx=-dy*k*.9; drag.x=e.clientX; drag.y=e.clientY; },{passive:false});
+const end=()=>{ if(!drag) return; drag=null; setTimeout(()=>G.classList.remove('dragging'),0); idleT=0; };
+addEventListener('pointerup',end); addEventListener('pointercancel',end);
+G.addEventListener('touchmove',e=>{ if(drag&&moved>6) e.preventDefault(); },{passive:false});
+// tap: first tap brings a card front, second tap opens it
+cards.forEach((c,i)=>{ c.addEventListener('click',e=>{ if(moved>6){ e.preventDefault(); return; } if(sel!==i||trY!=null){ e.preventDefault(); select(i); } });
+  c.addEventListener('focus',()=>{ if(sel!==i) select(i); }); });
+// scrolling past the globe gently spins it
+let sy=scrollY; addEventListener('scroll',()=>{ const d=scrollY-sy; sy=scrollY; const r=G.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight&&!drag&&trY==null){ ry+=d*.0025; idleT=0; } },{passive:true});
+G.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); const n=(sel+(e.key==='ArrowRight'?1:N-1))%N; select(n); cards[n].focus({preventScroll:true}); } });
+})();
 document.getElementById('yr').textContent=new Date().getFullYear();
 // barcode
 const bar=document.getElementById('bar');let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
