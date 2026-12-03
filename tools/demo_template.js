@@ -5887,9 +5887,25 @@ function rdPortal(C){
         h('h2',{class:'rx-h2'},'Billing History'),
         h('section',{class:'rx-box rx-list'},...pays.map(d=>h('div',{class:'rx-li'},h('span',null,fmt(d)+' · '+p.name),h('b',null,money(amt))))),h('p',{class:'rx-fine'},'Sample payments for the demo.')); },
 
-    vehicles:mode=>{ const f={year:h('input',{type:'text',inputmode:'numeric',placeholder:'Year',maxlength:4}),make:h('input',{type:'text',placeholder:'Make and model'}),color:h('input',{type:'text',placeholder:'Color'})};
-      return h('div',{class:'rx-page'},head('My Vehicles'),h('section',{class:'rx-box rx-list'},...S.vehicles.map(v=>h('button',{type:'button',onclick:()=>{ S.vehicles.forEach(x=>x.primary=x===v); saveS(); render(); }},ic('car',22),h('span',null,[v.year,v.make].filter(Boolean).join(' '),h('small',null,v.color||'')),h('em',null,v.primary?'Primary':'Make primary')))),
-        mode==='add'?h('section',{class:'rx-box rx-form'},f.year,f.make,f.color,btn('Save Vehicle','red',()=>{ if(!f.make.value.trim()){ toast('Add the make and model'); return; } const nv={id:Date.now(),year:f.year.value.trim(),make:f.make.value.trim(),color:f.color.value.trim(),plate:'',primary:!S.vehicles.length}; S.vehicles.push(nv); RQ.veh=nv.id; saveS(); toast('Vehicle saved'); back(); })):btn('Add a Vehicle','outline',()=>go('vehicles','add',true),'plus')); },
+    vehicles:mode=>{ const name=v=>[v.year,v.make].filter(Boolean).join(' ')||'Vehicle';
+      const row=v=>{ const el=h('div',{class:'rx-pm'+(v.primary?' def':'')});
+        const draw=ask=>el.replaceChildren(h('span',{class:'rx-pm-ic'},ic('car',22)),h('span',{class:'rx-pm-t wrap'},h('b',null,v.make||'Vehicle'),h('small',null,[v.year,v.color,v.plate].filter(Boolean).join('  ·  ')||' ')),
+          ask?h('span',{class:'rx-pm-a'},h('button',{type:'button',class:'rx-pm-x',onclick:()=>{ S.vehicles=S.vehicles.filter(x=>x!==v); if(v.primary&&S.vehicles[0]) S.vehicles[0].primary=true; if(RQ.veh===v.id) RQ.veh=null; saveS(); toast('Vehicle removed'); render(); }},'Remove'),h('button',{type:'button',class:'rx-pm-b',onclick:()=>draw(false)},'Cancel'))
+            :h('span',{class:'rx-pm-a'},v.primary?h('em',null,'Primary'):h('button',{type:'button',class:'rx-pm-b',onclick:()=>{ S.vehicles.forEach(x=>x.primary=x===v); saveS(); toast('Primary vehicle updated'); render(); }},'Set primary'),
+              h('button',{type:'button',class:'rx-pm-del','aria-label':'Remove '+name(v),onclick:()=>draw(true)},ic('trash',18))));
+        draw(false); return el; };
+      let addForm=null;
+      if(mode==='add'){ const f={year:h('input',{type:'text',inputmode:'numeric',placeholder:'Year',maxlength:4}),make:h('input',{type:'text',placeholder:'Make and model (e.g. Ford F-150)'}),color:h('input',{type:'text',placeholder:'Color'}),plate:h('input',{type:'text',placeholder:'Plate (optional)',maxlength:10,autocapitalize:'characters'})};
+        f.year.addEventListener('input',()=>{ f.year.value=f.year.value.replace(/\D/g,'').slice(0,4); });
+        addForm=h('section',{class:'rx-box rx-form'},h('div',{class:'rx-pm-row two'},f.year,f.color),f.make,f.plate,
+          btn('Save Vehicle','red',()=>{ const y=f.year.value.trim(), mk=f.make.value.trim(), ny=new Date().getFullYear()+1;
+            if(y&&(+y<1900||+y>ny)){ toast('Check the year'); return; }
+            if(!mk){ toast('Add the make and model'); return; }
+            const nv={id:Date.now(),year:y,make:mk,color:f.color.value.trim(),plate:f.plate.value.trim().toUpperCase(),primary:!S.vehicles.length}; S.vehicles.push(nv); RQ.veh=nv.id; saveS(); toast('Vehicle saved'); curArg=null; render(); },'plus'),
+          btn('Cancel','ghost',()=>{ curArg=null; render(); })); }
+      return h('div',{class:'rx-page'},head('My Vehicles','The primary vehicle is picked first when you request help.'),
+        S.vehicles.length?h('section',{class:'rx-box rx-pms'},...S.vehicles.map(row)):h('p',{class:'rx-fine'},'No vehicles saved yet.'),
+        addForm||btn('Add a Vehicle','outline',()=>{ curArg='add'; render(); },'plus')); },
 
     perks:()=>h('div',{class:'rx-page'},head('Discounts','Show your member card at checkout.'),h('section',{class:'rx-box rx-list'},...perks.map(pk=>h('button',{type:'button',onclick:()=>go('perk',pk[0])},ic('tag',22),h('span',null,pk[0],h('small',null,pk[1])),h('em',{class:'red'},pk[4]))))),
 
