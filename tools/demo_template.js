@@ -5311,7 +5311,7 @@ function roadside(C){
 function rdDriver(C){
   const X=C.x, d=new URLSearchParams(location.search).get('d')||'', KEY='ddAdmin:'+d, QKEY='ddQueue:'+d, who=(new URLSearchParams(location.search).get('who')||'').toLowerCase();
   const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'', CL=/^img\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
-  const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]), svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||k;
+  const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]), svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||(k==='other'?'Something else':k);
   if(!document.getElementById('rdFonts')) document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap'}));
   const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const tm=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
@@ -5330,7 +5330,7 @@ function rdDriver(C){
       const note=h('input',{type:'text',placeholder:'Note for the office (optional)',value:r.dnote||''});
       return h('section',{class:'dv-card'+(top?' top':'')},
         h('div',{class:'dv-jh'},h('span',{class:'dv-ji'},rdI(r.svc,28)),h('div',null,h('small',null,r.id+' · sent '+tm(r.t)),h('h2',null,svcName(r.svc))),r.pri==='Urgent'?h('span',{class:'ad-b r'},'Near traffic'):null),
-        h('div',{class:'dv-kv'},h('div',null,h('small',null,'Member'),h('b',null,m.name||'Member')),m.cars&&m.cars[0]?h('div',null,h('small',null,'Vehicle'),h('b',null,m.cars[0])):null,h('div',{class:'wide'},h('small',null,'Where'),h('b',null,r.loc)),r.truck?h('div',null,h('small',null,'Your truck'),h('b',null,r.truck)):null),
+        h('div',{class:'dv-kv'},h('div',null,h('small',null,'Member'),h('b',null,m.name||'Member')),m.cars&&m.cars[0]?h('div',null,h('small',null,'Vehicle'),h('b',null,m.cars[0])):null,h('div',{class:'wide'},h('small',null,'Where'),h('b',null,r.loc)),r.det?h('div',{class:'wide'},h('small',null,'Member says'),h('b',null,r.det)):null,r.truck?h('div',null,h('small',null,'Your truck'),h('b',null,r.truck)):null),
         top?h('div',{class:'dv-acts'},h('a',{class:'ad-btn',href:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest),target:'_blank',rel:'noopener'},rdI('route',18),h('span',null,'Navigate')),m.phone?h('a',{class:'ad-btn',href:'tel:'+String(m.phone).replace(/\D/g,'')},rdI('phone',18),h('span',null,'Call member')):null):null,
         top?h('div',{class:'dv-steps'},[['assigned','Dispatched'],['enroute','On the way'],['arrived','Arrived'],['done','Done']].map(([k,t],i)=>h('span',{class:['assigned','enroute','arrived','done'].indexOf(r.status)>=i?'on':''},t))):null,
         top?note:null,
@@ -5367,7 +5367,7 @@ function rdAdmin(C){
   const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
   const CL=/^img\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]);
-  const svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||k;
+  const svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||(k==='other'?'Something else':k);
   if(!document.getElementById('rdFonts')) document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap'}));
   const KEY='ddAdmin:'+(new URLSearchParams(location.search).get('d')||''), QKEY='ddQueue:'+(new URLSearchParams(location.search).get('d')||'');
   const TRB=/^img\//.test((X.pics||{}).bandSide||'')?X.pics.bandSide:'', TR77=/^img\//.test((X.pics||{}).cardTruck||'')?X.pics.cardTruck:'', TRP=/^img\//.test((X.pics||{}).hero||'')?X.pics.hero:'';
@@ -5520,6 +5520,7 @@ function rdAdmin(C){
           list.length?list.map(r=>{ const m=r.live?null:memOf(r.mem); const who=r.live?r.name:(m||{}).name||'Member';
             return h('article',{class:'ad-rq'+(r.pri==='Urgent'&&k!=='done'?' urg':'')},h('div',{class:'ad-rq-h'},h('span',{class:'ad-li-i'},rdI(r.svc,20)),h('div',null,h('b',null,svcName(r.svc)),h('small',null,r.id+' · '+tm(r.t))),r.pri==='Urgent'&&k!=='done'?h('span',{class:'ad-b r'},'Near traffic'):null),
               h('p',null,h('b',null,who),r.live?h('span',{class:'ad-b b'},'From member portal'):null),h('p',{class:'ad-mut'},r.loc),
+              r.det?h('p',null,h('span',{class:'ad-b y'},'Note'),r.det):null,
               r.driver?h('p',{class:'ad-drv'},rdI('tow',16),r.driver+(r.truck?' · '+r.truck:'')+(r.eta&&r.status!=='arrived'?' · '+r.eta+' min':'')):null,
               r.status==='arrived'?h('p',null,h('span',{class:'ad-b g'},'Driver is on scene'+(r.arr?' since '+tm(r.arr):''))):null,
               r.dnote?h('p',{class:'ad-mut'},'Driver note: '+r.dnote):null,
@@ -5648,7 +5649,7 @@ Object.assign(RD_I,{
  history:['M3 12a9 9 0 1 0 2.6-6.4L3 8','M3 3v5h5','M12 7v5l3 2'],
  warn:['M19 18H5a2 2 0 0 1-2-2v-3.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2z','M5 10.5l1.6-3.4A2 2 0 0 1 8.4 6h7.2a2 2 0 0 1 1.8 1.1l1.6 3.4','M7 14.3h.01','M17 14.3h.01','M5 18v2','M19 18v2','M3.5 3.5l1.6 1.6','M12 1.5v2.2','M20.5 3.5l-1.6 1.6']});
 /* ---------- D&D member app (?view=portal): light app style, sample account, talks to the owner portal on this device ---------- */
-Object.assign(RD_I,{chev:['m9 6 6 6-6 6'],filter:['M4 6h16','M7 12h10','M10 18h4'],calendar:['M4 5h16v16H4z','M4 10h16','M8 3v4','M16 3v4'],lock:['M6 11h12v10H6z','M8 11V7a4 4 0 0 1 8 0v4'],logout:['M15 4h4v16h-4','M10 8l-4 4 4 4','M6 12h11'],doc:['M6 3h9l4 4v14H6z','M14 3v5h5','M9 13h7','M9 17h7']});
+Object.assign(RD_I,{other:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7','M12 17h.01'],chev:['m9 6 6 6-6 6'],filter:['M4 6h16','M7 12h10','M10 18h4'],calendar:['M4 5h16v16H4z','M4 10h16','M8 3v4','M16 3v4'],lock:['M6 11h12v10H6z','M8 11V7a4 4 0 0 1 8 0v4'],logout:['M15 4h4v16h-4','M10 8l-4 4 4 4','M6 12h11'],doc:['M6 3h9l4 4v14H6z','M14 3v5h5','M9 13h7','M9 17h7']});
 /* ---------- D&D member portal (?view=portal): simple navy layout, sample account, talks to the owner portal on this device ---------- */
 function rdPortal(C){
   const X=C.x, qs=new URLSearchParams(location.search), D=qs.get('d')||'', dq='?d='+encodeURIComponent(D), QK='ddQueue:'+D, VK='ddMember:'+D;
@@ -5656,7 +5657,7 @@ function rdPortal(C){
   const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'', CL=img('cardLogo')||logo, TRUCK=img('bandSide'), T77=img('cardTruck');
   if(!document.getElementById('ltFonts')) document.head.append(h('link',{id:'ltFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'}));
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&s[0]), plans=(X.plans||[]).filter(p=>p&&p.name), perks=(X.perks||[]).filter(p=>Array.isArray(p)&&p[0]);
-  const svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||k;
+  const svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||(k==='other'?'Something else':k);
   const money=n=>'$'+Number(n||0).toFixed(2);
   const fmt=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   const fmtS=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
@@ -5677,6 +5678,7 @@ function rdPortal(C){
     if(k==='fuel') return find(/fuel/i)?{ok:1,note:find(/fuel/i)}:{ok:0};
     if(k==='tire') return find(/flat tire/i)?{ok:1,note:'Flat tire change'}:{ok:0};
     return {ok:0}; }
+  const CF={k:null,det:'',unsafe:false,veh:null};
   const LOC={lat:null,lon:null,acc:null,txt:'',gps:false,busy:false,err:''};
   function locate(){ return new Promise((ok,no)=>{ if(!navigator.geolocation) return no({code:0}); navigator.geolocation.getCurrentPosition(p=>ok(p.coords),no,{enableHighAccuracy:true,timeout:15000,maximumAge:30000}); }); }
   async function placeName(lat,lon){ try{ const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&lat='+lat+'&lon='+lon); const j=await r.json(); const a=j.address||{}; const road=[a.house_number,a.road].filter(Boolean).join(' '), town=a.city||a.town||a.village||a.hamlet||a.county||''; return [road,[town,a.state].filter(Boolean).join(', ')].filter(Boolean).join(', ')||j.display_name||''; }catch(e){ return ''; } }
@@ -5725,28 +5727,29 @@ function rdPortal(C){
           row('Past requests',last?svcName(last.svc)+' \u00b7 '+fmtS(last.t):'None yet',()=>go('history')))); },
 
     help:()=>h('div',{class:'ddp-page'},h('h1',{class:'ddp-h1'},'What happened?'),
-      list(...svcs.map(s=>{ const c=cov(s[0]); return row(s[1],s[2],()=>go('confirm',s[0]),c.ok?'Included':''); })),
+      list(...svcs.map(s=>{ const c=cov(s[0]); return row(s[1],s[2],()=>go('confirm',s[0]),c.ok?'Included':''); }),row('Something else','Tell us what\u2019s wrong',()=>go('confirm','other'))),
       TEL?link('Not sure? Call D&D  '+PH,'out',TEL):null),
 
-    confirm:k=>{ const s=svcs.find(x=>x[0]===k)||svcs[0], c=cov(k); let veh=(S.vehicles.find(v=>v.primary)||S.vehicles[0]||{}).id, unsafe=false;
+    confirm:k=>{ const other=k==='other', s=other?['other','Something else','']:(svcs.find(x=>x[0]===k)||svcs[0]), c=cov(k); if(CF.k!==k) Object.assign(CF,{k,det:'',unsafe:false,veh:(S.vehicles.find(v=>v.primary)||S.vehicles[0]||{}).id}); let veh=CF.veh, unsafe=CF.unsafe;
       const re=()=>{ if(cur==='confirm') render(); };
       const locIn=h('input',{type:'text',value:LOC.gps?'':LOC.txt,placeholder:'Address, mile marker or nearby store','aria-label':'Where are you',oninput:e=>{ if(LOC.gps){ LOC.gps=false; LOC.lat=LOC.lon=LOC.acc=null; } LOC.txt=e.target.value; },onchange:async e=>{ const g=await findPlace(e.target.value.trim()); if(g&&!LOC.gps){ LOC.lat=g.lat; LOC.lon=g.lon; } }});
-      const det=h('input',{type:'text',placeholder:'Optional','aria-label':'Notes for the driver'});
+      const det=other?h('textarea',{rows:4,placeholder:'What happened and what do you need? Example: my car is making a grinding noise and I need it towed to my mechanic.','aria-label':'What\u2019s wrong and what you need',oninput:e=>{ CF.det=e.target.value; }}):h('input',{type:'text',placeholder:'Optional','aria-label':'Notes for the driver',oninput:e=>{ CF.det=e.target.value; }}); det.value=CF.det;
       const seg=(opts,get,set)=>{ const w=h('div',{class:'ddp-seg'}); opts.forEach(([v,t])=>w.append(h('button',{type:'button',class:get()===v?'on':'',onclick:e=>{ set(v); [...w.children].forEach(b=>b.classList.toggle('on',b===e.currentTarget)); }},t))); return w; };
       return h('div',{class:'ddp-page'},top(s[1]),
-        h('p',{class:'ddp-cost'},c.ok?'Included in your '+S.plan+' plan':'Not in your plan. D&D gives you the price first.'),
+        other?label('What\u2019s wrong and what do you need?'):null,other?det:null,
+        h('p',{class:'ddp-cost'},other?'D&D will call to confirm. You get the price first if it isn\u2019t included.':c.ok?'Included in your '+S.plan+' plan':'Not in your plan. D&D gives you the price first.'),
         label('Where are you?'),
         LOC.gps?h('div',{class:'ddp-gps'},h('b',null,LOC.txt),LOC.acc?h('small',null,'Within about '+Math.round(LOC.acc*3.28)+' ft'):null):locIn,
         LOC.gps?null:btn(LOC.busy?'Finding you\u2026':'Use my location','out',()=>findMe(re)),
         LOC.err?h('p',{class:'ddp-err'},LOC.err):null,
         LOC.lat!=null?h('div',{class:'ddp-map'},osmMap(LOC.lat,LOC.lon,LOC.acc,false)):null,
-        label('Are you safe?'),seg([[false,'Safe spot'],[true,'Near traffic']],()=>unsafe,v=>{ unsafe=v; }),
+        label('Are you safe?'),seg([[false,'Safe spot'],[true,'Near traffic']],()=>unsafe,v=>{ unsafe=v; CF.unsafe=v; }),
         S.vehicles.length>1?label('Vehicle'):null,
-        S.vehicles.length>1?h('select',{'aria-label':'Vehicle',onchange:e=>{ veh=+e.target.value; }},S.vehicles.map(v=>h('option',{value:v.id,selected:v.id===veh},[v.color,v.year,v.make].filter(Boolean).join(' ')))):null,
-        label('Note for the driver'),det,
-        btn('Send request','help',()=>{ if(!LOC.txt.trim()&&LOC.lat==null){ toast('Tell us where you are'); locIn.focus(); return; }
+        S.vehicles.length>1?h('select',{'aria-label':'Vehicle',onchange:e=>{ veh=+e.target.value; CF.veh=veh; }},S.vehicles.map(v=>h('option',{value:v.id,selected:v.id===veh},[v.color,v.year,v.make].filter(Boolean).join(' ')))):null,
+        other?null:label('Note for the driver'),other?null:det,
+        btn('Send request','help',()=>{ if(other&&!det.value.trim()){ toast('Tell us what\u2019s wrong'); det.focus(); return; } if(!LOC.txt.trim()&&LOC.lat==null){ toast('Tell us where you are'); locIn.focus(); return; }
           const v=S.vehicles.find(x=>x.id===veh)||S.vehicles[0]||{}; const r={id:'R-'+String(Date.now()).slice(-5),svc:k,loc:LOC.txt,lat:LOC.lat,lon:LOC.lon,t:Date.now(),name:S.name,phone:S.phone,veh:[v.color,v.year,v.make].filter(Boolean).join(' '),det:det.value.trim(),status:'new',pri:unsafe?'Urgent':'Standard',mine:true,gps:LOC.gps,acc:LOC.acc};
-          try{ const q=queue(); q.unshift(r); localStorage.setItem(QK,JSON.stringify(q.slice(0,20))); }catch(e){} stack=[]; cur='track'; curArg=null; render(); }),
+          try{ const q=queue(); q.unshift(r); localStorage.setItem(QK,JSON.stringify(q.slice(0,20))); }catch(e){} CF.k=null; stack=[]; cur='track'; curArg=null; render(); }),
         h('p',{class:'ddp-fine'},'Demo: no truck is sent.')); },
 
     track:()=>{ const r=activeReq()||queue().find(x=>x.mine);
