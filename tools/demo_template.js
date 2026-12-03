@@ -5752,8 +5752,8 @@ function rdPortal(C){
   const SCR={
     home:()=>{ const p=plan(), a=activeReq();
       return h('div',{class:'rx-page rx-home'},
-        img('appHero')?h('section',{class:'rx-hero img'},h('img',{class:'rx-hero-bg',src:img('appHero'),alt:'D&D Wrecker Service tow trucks at sunset',fetchpriority:'high'})):h('section',{class:'rx-hero'},TRUCK?h('img',{class:'rx-hero-truck',src:TRUCK,alt:'D&D Wrecker Service blue tow truck'}):null),
-        h('div',{class:'rx-hero-t'},h('p',null,'Welcome Back,'),h('h1',null,shortName()),h('p',{class:'rx-ok'},verified(),'Membership Active')),
+        h('section',{class:'rx-hero'+(img('appHero')?' img':'')},img('appHero')?h('img',{class:'rx-hero-bg',src:img('appHero'),alt:'D&D Wrecker Service tow trucks at sunset',fetchpriority:'high'}):TRUCK?h('img',{class:'rx-hero-truck',src:TRUCK,alt:'D&D Wrecker Service blue tow truck'}):null,
+          h('div',{class:'rx-hero-in'},h('p',null,'Welcome Back,'),h('h1',null,shortName()),h('p',{class:'rx-ok'},verified(),'Membership Active'))),
         a?h('button',{type:'button',class:'rx-live',onclick:()=>go('track')},h('i'),h('span',null,svcName(a.svc)+': '+STAT[a.status]),ic('chev',18)):null,
         helpBtn(a),
         mcard(false,()=>tab('card')),
