@@ -81,27 +81,30 @@ button{font:inherit;color:inherit}
 .hint.gone{opacity:0}
 
 
-/* intro: logo, ring draws around it, a slash cuts through and the page tears open */
+/* intro: the corner KK mark, big. A light traces its outline, slices down the middle, and the page rips open */
 .ix-on body{overflow:hidden}
-.ix{position:fixed;inset:0;z-index:9999;pointer-events:auto;cursor:pointer}
-.ix-h{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,#0a1430 0%,#030408 55%,#000 100%);display:grid;place-items:center;transition:transform 1s cubic-bezier(.7,0,.2,1);will-change:transform}
-.ix-h.a{clip-path:polygon(0 0,100% 0,100% 38%,0 62%)}
-.ix-h.b{clip-path:polygon(0 62%,100% 38%,100% 100%,0 100%)}
-.ix-in{position:relative;width:min(52vw,260px);aspect-ratio:1;display:grid;place-items:center;animation:ixIn .9s cubic-bezier(.2,.8,.2,1) both}
-.ix-in img{width:70%;height:70%;object-fit:contain;filter:drop-shadow(0 0 24px rgba(40,120,255,.55))}
-.ix-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.ix-ring circle{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:578;stroke-dashoffset:578;filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(76,184,255,.8));animation:ixRing 1.05s .25s cubic-bezier(.65,0,.35,1) forwards}
-.ix-cut{position:absolute;left:-10%;right:-10%;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,transparent,#fff 12%,#fff 88%,transparent);box-shadow:0 0 12px #fff,0 0 30px rgba(76,184,255,.95);transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(0);transform-origin:0 50%;opacity:0}
-.ix.cut .ix-cut{animation:ixCut .35s cubic-bezier(.8,0,.2,1) forwards}
-.ix-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.ix.cut .ix-flash{animation:ixFlash .5s .25s ease-out}
-.ix.go .ix-h.a{transform:translate(-4%,-110%) rotate(-4deg)}
-.ix.go .ix-h.b{transform:translate(4%,110%) rotate(-4deg)}
-.ix.go .ix-cut{animation:ixCutOut .25s forwards}@keyframes ixCutOut{from{opacity:1;transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(1)}to{opacity:0;transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(1)}}
-@keyframes ixIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
-@keyframes ixRing{to{stroke-dashoffset:0}}
-@keyframes ixCut{0%{opacity:1;transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(0)}100%{opacity:1;transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(1)}}
-@keyframes ixFlash{0%{opacity:.35}100%{opacity:0}}
+.ix{position:fixed;inset:0;z-index:9999;cursor:pointer}
+.ix-h{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(55% 45% at 50% 50%,#08132e 0%,#02040a 60%,#000 100%);will-change:transform;transition:transform 1.05s cubic-bezier(.75,0,.2,1)}
+.ix-h.a{clip-path:polygon(0 0,49.44% 0.00%,48.88% 3.85%,50.48% 7.69%,48.63% 11.54%,50.11% 15.38%,49.57% 19.23%,48.59% 23.08%,50.02% 26.92%,48.52% 30.77%,49.79% 34.62%,48.62% 38.46%,48.69% 42.31%,49.76% 46.15%,51.05% 50.00%,48.80% 53.85%,49.11% 57.69%,50.41% 61.54%,51.43% 65.38%,50.25% 69.23%,49.67% 73.08%,51.52% 76.92%,48.55% 80.77%,51.15% 84.62%,49.33% 88.46%,48.86% 92.31%,48.78% 96.15%,49.39% 100.00%,0 100%)}
+.ix-h.b{clip-path:polygon(100% 0,49.44% 0.00%,48.88% 3.85%,50.48% 7.69%,48.63% 11.54%,50.11% 15.38%,49.57% 19.23%,48.59% 23.08%,50.02% 26.92%,48.52% 30.77%,49.79% 34.62%,48.62% 38.46%,48.69% 42.31%,49.76% 46.15%,51.05% 50.00%,48.80% 53.85%,49.11% 57.69%,50.41% 61.54%,51.43% 65.38%,50.25% 69.23%,49.67% 73.08%,51.52% 76.92%,48.55% 80.77%,51.15% 84.62%,49.33% 88.46%,48.86% 92.31%,48.78% 96.15%,49.39% 100.00%,100% 100%)}
+.ix-in{position:relative;width:min(62vw,320px);aspect-ratio:1;animation:ixIn .7s cubic-bezier(.2,.8,.2,1) both}
+.ix-in img,.ix-in svg{position:absolute;inset:0;width:100%;height:100%}
+.ix-in img{filter:drop-shadow(0 0 22px rgba(31,107,255,.5))}
+.ix-in svg{overflow:visible;mix-blend-mode:screen;filter:drop-shadow(0 0 3px #cfe6ff) drop-shadow(0 0 10px #3b8cff)}
+.ix-o{stroke:#e6f3ff;stroke-width:2.2;stroke-dasharray:1000;stroke-dashoffset:1000;opacity:.85;animation:ixDraw 1.15s .45s cubic-bezier(.55,0,.35,1) forwards}
+.ix-t{stroke:#fff;stroke-width:4;stroke-dasharray:60 940;stroke-dashoffset:1060;opacity:0;animation:ixTrace 1.15s .45s cubic-bezier(.55,0,.35,1) forwards}
+.ix-cut{position:absolute;left:50%;top:-5%;bottom:-5%;width:3px;margin-left:-1.5px;background:linear-gradient(180deg,transparent,#fff 8%,#fff 92%,transparent);box-shadow:0 0 10px #fff,0 0 28px #3b8cff,0 0 60px rgba(59,140,255,.6);transform:scaleY(0);transform-origin:50% 0;opacity:0}
+.ix.cut .ix-cut{animation:ixSlice .38s cubic-bezier(.85,0,.15,1) forwards}
+.ix.cut .ix-in{animation:ixHit .38s ease-out both}
+.ix.go .ix-h.a{transform:translateX(-62%) rotate(-3deg)}
+.ix.go .ix-h.b{transform:translateX(62%) rotate(3deg)}
+.ix.go .ix-cut{animation:ixGone .3s forwards}
+@keyframes ixIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes ixDraw{to{stroke-dashoffset:0}}
+@keyframes ixTrace{0%{opacity:1;stroke-dashoffset:1060}92%{opacity:1}100%{opacity:0;stroke-dashoffset:60}}
+@keyframes ixSlice{0%{opacity:1;transform:scaleY(0)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes ixGone{from{opacity:1;transform:scaleY(1)}to{opacity:0;transform:scaleY(1) scaleX(4)}}
+@keyframes ixHit{0%{transform:none}60%{transform:scale(1.03)}100%{transform:none}}
 /* lanyard + badge */
 .rope{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible}
 .badge{position:absolute;left:0;top:0;z-index:6;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;width:var(--cw);height:var(--ch);transform-origin:50% 0;touch-action:none;cursor:grab;perspective:1200px;will-change:transform}
@@ -249,8 +252,8 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;
 </style>
 </head>
 <body>
-<div class="ix" id="ix" aria-hidden="true"><div class="ix-h a"><div class="ix-in"><svg class="ix-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg><img src="logo-intro.webp" alt=""></div></div><div class="ix-h b"><div class="ix-in"><svg class="ix-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg><img src="logo-intro.webp" alt=""></div></div><i class="ix-cut"></i><i class="ix-flash"></i></div>
-<script>(()=>{const x=document.getElementById("ix");let seen=false;try{seen=sessionStorage.getItem("kkIntro")==="1";sessionStorage.setItem("kkIntro","1")}catch(e){}if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches){x.remove();return}document.documentElement.classList.add("ix-on");x.style.setProperty("--ang",(Math.atan2(.24*innerHeight,innerWidth)*180/Math.PI).toFixed(2)+"deg");const done=()=>{if(!x.isConnected)return;x.remove();document.documentElement.classList.remove("ix-on")};x.addEventListener("click",()=>{x.classList.add("go");setTimeout(done,700)});setTimeout(()=>x.classList.add("cut"),1500);setTimeout(()=>x.classList.add("go"),1850);setTimeout(done,2900)})()</script>
+<div class="ix" id="ix" aria-hidden="true"><div class="ix-h a"><div class="ix-in"><img src="logo-intro.webp" alt=""><svg viewBox="0 0 1122 1122"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ix-o" pathLength="1000" vector-effect="non-scaling-stroke" d="M544 73L123 311L123 673L547 965L581 965L1009 684L1007 311L581 70Z"/><path class="ix-t" pathLength="1000" vector-effect="non-scaling-stroke" d="M544 73L123 311L123 673L547 965L581 965L1009 684L1007 311L581 70Z"/></g></svg></div></div><div class="ix-h b"><div class="ix-in"><img src="logo-intro.webp" alt=""><svg viewBox="0 0 1122 1122"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ix-o" pathLength="1000" vector-effect="non-scaling-stroke" d="M544 73L123 311L123 673L547 965L581 965L1009 684L1007 311L581 70Z"/><path class="ix-t" pathLength="1000" vector-effect="non-scaling-stroke" d="M544 73L123 311L123 673L547 965L581 965L1009 684L1007 311L581 70Z"/></g></svg></div></div><i class="ix-cut"></i></div>
+<script>(()=>{const x=document.getElementById("ix");let seen=false;try{seen=sessionStorage.getItem("kkIntro2")==="1";sessionStorage.setItem("kkIntro2","1")}catch(e){}if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches){x.remove();return}document.documentElement.classList.add("ix-on");const done=()=>{if(!x.isConnected)return;x.remove();document.documentElement.classList.remove("ix-on")};x.addEventListener("click",()=>{x.classList.add("cut","go");setTimeout(done,900)});setTimeout(()=>x.classList.add("cut"),1750);setTimeout(()=>x.classList.add("go"),2150);setTimeout(done,3300)})()</script>
 
 <header class="nav">
   <a class="mark lg" href="#top" aria-label="Kruz Kitelinger, home"><img src="logo-cut-sm.png" alt=""><svg viewBox="0 0 1122 1122">
