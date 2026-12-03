@@ -6524,7 +6524,7 @@ body.t-rx{margin:0;background:#000}
 .rx-mc-thru{right:4.44%;top:84.85%;display:flex;align-items:center;gap:1.3cqw}
 .rx-mc-thru small{font-size:1.4cqw;line-height:1.15;font-weight:500;letter-spacing:.03em;color:#b9c0ca}
 .rx-mc-thru b{font-size:4.32cqw;font-weight:700;color:#bfc4cc;font-variant-numeric:tabular-nums}
-.rx-mc:focus-visible{outline:2px solid #3d8bff;outline-offset:3px}
+.rx-mc:focus-visible{outline:2px solid #3d8bff;outline-offset:3px}.rx-mc-flow{position:absolute;inset:2.5px;z-index:0;border-radius:3.5%/5.7%;overflow:hidden;pointer-events:none}.rx-mc-flow i{position:absolute;inset:0;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;overflow:hidden}.rx-mc-flow i::before{content:"";position:absolute;left:-60cqw;top:-60cqw;width:220cqw;height:220cqw;will-change:transform;animation:rxFlow 6s linear infinite}.rx-mc-flow i.s::before{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 22cqw,rgba(255,255,255,.55) 30cqw,#fff 33cqw,rgba(255,255,255,.55) 36cqw,rgba(255,255,255,0) 44cqw,rgba(255,255,255,0) 50cqw)}.rx-mc-flow i.b::before{background:repeating-linear-gradient(115deg,rgba(80,160,255,0) 0,rgba(80,160,255,0) 22cqw,rgba(80,160,255,.6) 30cqw,#9fd0ff 33cqw,rgba(80,160,255,.6) 36cqw,rgba(80,160,255,0) 44cqw,rgba(80,160,255,0) 50cqw);animation-delay:-3s}@keyframes rxFlow{from{transform:translate(0,0)}to{transform:translate(45.32cqw,21.13cqw)}}@media (prefers-reduced-motion:reduce){.rx-mc-flow{display:none}}
 .rx .rx-hero.img{height:auto;aspect-ratio:3/2;display:block;margin:0 -16px;background:#000}.rx .rx-home:has(.rx-hero.img){padding-top:0}
 .rx .rx-hero.img::after{background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 18%)}
 .rx-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
@@ -13191,6 +13191,7 @@ function rdPortal(C){
   const mcard=(big,fn)=>{ const p=plan(), r=new Date(S.renew), thru=String(r.getMonth()+1).padStart(2,'0')+'/'+String(r.getFullYear()).slice(-2), bg=img('memberCard');
     if(!bg) return h('div',{class:'rx-mc'},h('p',{class:'rx-mc-id'},idPretty()));
     return h(fn?'button':'div',{type:fn?'button':null,class:'rx-mc'+(big?' big':''),onclick:fn||null,style:'--mcbg:url('+bg+')','aria-label':'D&D '+p.name+' roadside member card for '+S.name+', member number '+idPretty()+', valid thru '+thru},
+      img('cardFlowS')||img('cardFlowB')?h('div',{class:'rx-mc-flow','aria-hidden':'true'},img('cardFlowS')?h('i',{class:'s',style:'--m:url('+img('cardFlowS')+')'}):null,img('cardFlowB')?h('i',{class:'b',style:'--m:url('+img('cardFlowB')+')'}):null):null,
       h('span',{class:'rx-mc-plan'},p.name.toUpperCase()),
       h('span',{class:'rx-mc-name'},S.name.toUpperCase()),
       h('span',{class:'rx-mc-lbl'},'Member #'),

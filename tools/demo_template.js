@@ -5747,6 +5747,7 @@ function rdPortal(C){
   const mcard=(big,fn)=>{ const p=plan(), r=new Date(S.renew), thru=String(r.getMonth()+1).padStart(2,'0')+'/'+String(r.getFullYear()).slice(-2), bg=img('memberCard');
     if(!bg) return h('div',{class:'rx-mc'},h('p',{class:'rx-mc-id'},idPretty()));
     return h(fn?'button':'div',{type:fn?'button':null,class:'rx-mc'+(big?' big':''),onclick:fn||null,style:'--mcbg:url('+bg+')','aria-label':'D&D '+p.name+' roadside member card for '+S.name+', member number '+idPretty()+', valid thru '+thru},
+      img('cardFlowS')||img('cardFlowB')?h('div',{class:'rx-mc-flow','aria-hidden':'true'},img('cardFlowS')?h('i',{class:'s',style:'--m:url('+img('cardFlowS')+')'}):null,img('cardFlowB')?h('i',{class:'b',style:'--m:url('+img('cardFlowB')+')'}):null):null,
       h('span',{class:'rx-mc-plan'},p.name.toUpperCase()),
       h('span',{class:'rx-mc-name'},S.name.toUpperCase()),
       h('span',{class:'rx-mc-lbl'},'Member #'),

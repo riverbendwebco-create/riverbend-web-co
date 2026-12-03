@@ -217,7 +217,9 @@
    "cardLogo": "img/dd-logo-cut.webp",
    "appHero": "img/dd-hero-bridge-glow.webp",
    "memberCard": "img/dd-member-card-carbon.webp",
-   "appIcon": "img/dd-app-icon-v2.png"
+   "appIcon": "img/dd-app-icon-v2.png",
+   "cardFlowS": "img/dd-card-flow-s.png",
+   "cardFlowB": "img/dd-card-flow-b.png"
   },
   "faq": [
    [
