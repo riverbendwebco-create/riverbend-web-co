@@ -6269,6 +6269,10 @@ body.t-rx{margin:0;background:#000}
 .rx .rx-hero.img::after{background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 18%)}
 .rx-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .rx .rx-hero.img::after{background:linear-gradient(0deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,.55) 24%,rgba(5,5,5,0) 46%)}
+.rx-lights{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.rx-lights i{position:absolute;width:6.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.95) 0%,rgba(255,150,40,.55) 22%,rgba(255,120,20,.18) 45%,rgba(255,110,0,0) 70%);animation:rxGlow 3s ease-in-out infinite alternate}
+@keyframes rxGlow{0%{opacity:.55;transform:translate(-50%,-50%) scale(.85)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.rx-lights i{animation:none;opacity:.8}}
 .rx-hero-in{position:absolute;left:16px;right:16px;bottom:2px;z-index:3}
 .rx-hero-in p{margin:0;font-size:.95rem;font-weight:600;text-shadow:0 1px 6px #000}
 .rx-hero-in h1{margin:0 0 4px;font-size:2rem;font-weight:800;font-style:italic;letter-spacing:-.02em;line-height:1;text-shadow:0 2px 10px #000}
