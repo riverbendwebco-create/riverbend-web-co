@@ -6319,6 +6319,20 @@ button.ddp-row{cursor:pointer}.ddp-row>span{min-width:0}.ddp-row small{display:b
 .ddp-prog .on i{background:#D0101A}.ddp-prog .on span{color:#fff}.ddp-prog .next i{background:linear-gradient(90deg,#D0101A 0%,#2A2A2E 0%);background-size:200% 100%;animation:ddpLoad 1.6s linear infinite;background-image:linear-gradient(90deg,#2A2A2E 0%,#D0101A 50%,#2A2A2E 100%)}
 @keyframes ddpLoad{from{background-position:100% 0}to{background-position:-100% 0}}
 .ddp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.ddp-two>:only-child{grid-column:1/-1}
+/* ddp: credit card shape (Amex proportions) */
+.ddp .ddp-metal{display:grid!important;grid-template-columns:minmax(0,1fr);justify-items:stretch;grid-template-rows:auto auto 1fr auto;gap:0!important;aspect-ratio:1.586/1;width:100%;padding:5.5% 6%!important;border-radius:14px!important;overflow:visible;font-family:Inter,system-ui,sans-serif}
+.ddp .ddp-metal::before,.ddp .ddp-metal::after{border-radius:15px!important}.ddp .ddp-metal::after{border-radius:18px!important}
+.ddp-mc-top{display:flex;justify-content:space-between;align-items:flex-start}.ddp-mc-top img{height:clamp(34px,11vw,58px)}
+.ddp-mc-top span{text-align:right;font-size:clamp(.78rem,3.2vw,1rem);font-weight:800;letter-spacing:.22em;color:#EDEDF0}.ddp-mc-top small{display:block;margin-top:3px;font-size:.5rem;letter-spacing:.24em;color:#8E8E96;font-weight:700}
+.ddp .ddp-chip{display:block;width:13%;aspect-ratio:1.3/1;margin-top:4%;border-radius:5px!important;border:1px solid rgba(0,0,0,.5);
+ background:linear-gradient(90deg,transparent 32%,rgba(0,0,0,.28) 33%,rgba(0,0,0,.28) 35%,transparent 36%,transparent 64%,rgba(0,0,0,.28) 65%,rgba(0,0,0,.28) 67%,transparent 68%),linear-gradient(0deg,transparent 30%,rgba(0,0,0,.25) 31%,rgba(0,0,0,.25) 34%,transparent 35%,transparent 65%,rgba(0,0,0,.25) 66%,rgba(0,0,0,.25) 69%,transparent 70%),linear-gradient(135deg,#E9E2C8,#B9A97A 45%,#EDE6CF 60%,#A8986A)}
+.ddp-mc-num{align-self:center;margin:0;font-size:clamp(1.05rem,5.4vw,1.7rem);font-weight:600;letter-spacing:.16em;white-space:pre;font-variant-numeric:tabular-nums;color:#fff;
+ background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E8 50%,#C9C9CF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.95)) drop-shadow(0 1px 0 rgba(255,255,255,.3))}
+.ddp-mc-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.ddp-mc-name{font-size:clamp(.85rem,4vw,1.15rem);font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E8 50%,#C9C9CF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.95)) drop-shadow(0 1px 0 rgba(255,255,255,.35)) drop-shadow(0 0 6px rgba(255,255,255,.2))}
+.ddp-mc-name small,.ddp-mc-thru small{display:block;font-size:.5rem;letter-spacing:.2em;font-weight:700;-webkit-text-fill-color:#8E8E96;color:#8E8E96;margin-bottom:4px}
+.ddp-mc-thru{display:flex;align-items:center;gap:6px;font-size:clamp(.85rem,3.8vw,1.05rem);font-weight:700;letter-spacing:.08em;color:#EDEDF0;font-variant-numeric:tabular-nums}.ddp-mc-thru small{margin:0;line-height:1.15;font-size:.45rem}
+.ddp .ddp-metal.lg{padding:6% 6.5%}
 /* ddp: carbon fiber card with traced glowing edge, spotlit tabs */
 @property --ddpA{syntax:'<angle>';inherits:false;initial-value:0deg}
 .ddp .ddp-metal{position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.12);
@@ -12918,6 +12932,12 @@ function rdPortal(C){
   const rank=n=>Math.max(0,plans.findIndex(p=>p.name===n));
   const feats=p=>(p.feat||[]).map(f=>f[0]);
   const allFeats=n=>{ let out=[]; plans.slice(0,rank(n)+1).forEach(p=>feats(p).forEach(f=>{ if(/^(all|everything)/i.test(f)) return; const re=/free tow/i.test(f)?/free tow/i:/towing up to/i.test(f)?/towing up to/i:null; if(re) out=out.filter(x=>!re.test(x)); out.push(f); })); return out; };
+  const mcard=(big,fn)=>{ const p=plan(), r=new Date(S.renew), thru=String(r.getMonth()+1).padStart(2,'0')+'/'+String(r.getFullYear()).slice(-2), since=String(new Date(S.since).getFullYear()).slice(-2), id=memberId().replace(/-/g,'');
+    return h(fn?'button':'div',{type:fn?'button':null,class:'ddp-metal'+(big?' lg':''),onclick:fn||null,'aria-label':'D&D '+p.name+' member card for '+S.name},
+      h('div',{class:'ddp-mc-top'},CL?h('img',{src:CL,alt:''}):null,h('span',null,p.name.toUpperCase(),h('small',null,'ROADSIDE MEMBER'))),
+      h('i',{class:'ddp-chip','aria-hidden':'true'}),
+      h('p',{class:'ddp-mc-num'},id.slice(0,4)+'  '+id.slice(4,7)+'  '+id.slice(7)),
+      h('div',{class:'ddp-mc-bot'},h('span',{class:'ddp-mc-name'},h('small',null,'MEMBER SINCE '+since),S.name),h('span',{class:'ddp-mc-thru'},h('small',null,'VALID',h('br'),'THRU'),thru))); };
   const memberId=()=>{ let x=7; for(const ch of S.name+S.plan) x=(x*31+ch.charCodeAt(0))%1000000; return 'DDR-'+S.plan[0]+'-'+String(x).padStart(6,'0'); };
   function cov(k){ const f=allFeats(S.plan), find=re=>f.find(x=>re.test(x));
     if(k==='tow') return find(/free tow/i)?{ok:1,note:find(/free tow/i)+(find(/towing up to/i)?', '+find(/towing up to/i).toLowerCase():'')}:{ok:0};
@@ -12967,7 +12987,7 @@ function rdPortal(C){
         a?h('button',{type:'button',class:'ddp-live',onclick:()=>go('track')},h('span',null,svcName(a.svc)+': '+STAT[a.status],h('small',null,'Tap to follow your request')),h('i',null,'\u203a')):null,
         h('button',{type:'button',class:'ddp-btn help big',onclick:()=>a?go('track'):tab('help')},h('span',null,a?'Follow my request':'Get roadside help',h('small',null,a?STAT[a.status]:'24/7 \u00b7 A real person dispatches')),h('i',{'aria-hidden':'true'},'\u2192')),
         TEL?link('Call D&D  '+PH,'out',TEL):null,
-        h('button',{type:'button',class:'ddp-metal',onclick:()=>tab('card')},h('div',{class:'ddp-metal-t'},CL?h('img',{src:CL,alt:''}):null,h('span',null,p.name.toUpperCase())),h('div',{class:'ddp-metal-b'},h('span',null,h('small',null,'MEMBER'),S.name),h('span',null,h('small',null,'ID'),memberId()))),
+        mcard(false,()=>tab('card')),
         list(row('My plan',p.name+' \u00b7 '+money(S.bill==='annual'?p.yr:p.mo)+(S.bill==='annual'?'/yr':'/mo'),()=>go('plan')),
           row('My vehicles',v?[v.year,v.make].filter(Boolean).join(' '):'Add your vehicle',()=>go('vehicles')),
           row('Discounts',perks.length+' local deals',()=>go('perks')),
@@ -13020,7 +13040,7 @@ function rdPortal(C){
 
     card:()=>{ const p=plan();
       return h('div',{class:'ddp-page'},h('h1',{class:'ddp-h1'},'Member card'),
-        h('div',{class:'ddp-metal lg'},h('div',{class:'ddp-metal-t'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('span',null,p.name.toUpperCase())),h('div',{class:'ddp-metal-b'},h('span',null,h('small',null,'MEMBER'),S.name),h('span',null,h('small',null,'VALID THROUGH'),fmt(S.renew))),h('p',{class:'ddp-metal-id'},memberId())),
+        mcard(true),h('p',{class:'ddp-fine left'},'Member ID '+memberId()),
         h('p',{class:'ddp-fine left'},'Show this card to your driver or at a partner business.'),
         TEL?link('Call D&D  '+PH,'out',TEL):null); },
 

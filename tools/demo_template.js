@@ -5671,6 +5671,12 @@ function rdPortal(C){
   const rank=n=>Math.max(0,plans.findIndex(p=>p.name===n));
   const feats=p=>(p.feat||[]).map(f=>f[0]);
   const allFeats=n=>{ let out=[]; plans.slice(0,rank(n)+1).forEach(p=>feats(p).forEach(f=>{ if(/^(all|everything)/i.test(f)) return; const re=/free tow/i.test(f)?/free tow/i:/towing up to/i.test(f)?/towing up to/i:null; if(re) out=out.filter(x=>!re.test(x)); out.push(f); })); return out; };
+  const mcard=(big,fn)=>{ const p=plan(), r=new Date(S.renew), thru=String(r.getMonth()+1).padStart(2,'0')+'/'+String(r.getFullYear()).slice(-2), since=String(new Date(S.since).getFullYear()).slice(-2), id=memberId().replace(/-/g,'');
+    return h(fn?'button':'div',{type:fn?'button':null,class:'ddp-metal'+(big?' lg':''),onclick:fn||null,'aria-label':'D&D '+p.name+' member card for '+S.name},
+      h('div',{class:'ddp-mc-top'},CL?h('img',{src:CL,alt:''}):null,h('span',null,p.name.toUpperCase(),h('small',null,'ROADSIDE MEMBER'))),
+      h('i',{class:'ddp-chip','aria-hidden':'true'}),
+      h('p',{class:'ddp-mc-num'},id.slice(0,4)+'  '+id.slice(4,7)+'  '+id.slice(7)),
+      h('div',{class:'ddp-mc-bot'},h('span',{class:'ddp-mc-name'},h('small',null,'MEMBER SINCE '+since),S.name),h('span',{class:'ddp-mc-thru'},h('small',null,'VALID',h('br'),'THRU'),thru))); };
   const memberId=()=>{ let x=7; for(const ch of S.name+S.plan) x=(x*31+ch.charCodeAt(0))%1000000; return 'DDR-'+S.plan[0]+'-'+String(x).padStart(6,'0'); };
   function cov(k){ const f=allFeats(S.plan), find=re=>f.find(x=>re.test(x));
     if(k==='tow') return find(/free tow/i)?{ok:1,note:find(/free tow/i)+(find(/towing up to/i)?', '+find(/towing up to/i).toLowerCase():'')}:{ok:0};
@@ -5720,7 +5726,7 @@ function rdPortal(C){
         a?h('button',{type:'button',class:'ddp-live',onclick:()=>go('track')},h('span',null,svcName(a.svc)+': '+STAT[a.status],h('small',null,'Tap to follow your request')),h('i',null,'\u203a')):null,
         h('button',{type:'button',class:'ddp-btn help big',onclick:()=>a?go('track'):tab('help')},h('span',null,a?'Follow my request':'Get roadside help',h('small',null,a?STAT[a.status]:'24/7 \u00b7 A real person dispatches')),h('i',{'aria-hidden':'true'},'\u2192')),
         TEL?link('Call D&D  '+PH,'out',TEL):null,
-        h('button',{type:'button',class:'ddp-metal',onclick:()=>tab('card')},h('div',{class:'ddp-metal-t'},CL?h('img',{src:CL,alt:''}):null,h('span',null,p.name.toUpperCase())),h('div',{class:'ddp-metal-b'},h('span',null,h('small',null,'MEMBER'),S.name),h('span',null,h('small',null,'ID'),memberId()))),
+        mcard(false,()=>tab('card')),
         list(row('My plan',p.name+' \u00b7 '+money(S.bill==='annual'?p.yr:p.mo)+(S.bill==='annual'?'/yr':'/mo'),()=>go('plan')),
           row('My vehicles',v?[v.year,v.make].filter(Boolean).join(' '):'Add your vehicle',()=>go('vehicles')),
           row('Discounts',perks.length+' local deals',()=>go('perks')),
@@ -5773,7 +5779,7 @@ function rdPortal(C){
 
     card:()=>{ const p=plan();
       return h('div',{class:'ddp-page'},h('h1',{class:'ddp-h1'},'Member card'),
-        h('div',{class:'ddp-metal lg'},h('div',{class:'ddp-metal-t'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('span',null,p.name.toUpperCase())),h('div',{class:'ddp-metal-b'},h('span',null,h('small',null,'MEMBER'),S.name),h('span',null,h('small',null,'VALID THROUGH'),fmt(S.renew))),h('p',{class:'ddp-metal-id'},memberId())),
+        mcard(true),h('p',{class:'ddp-fine left'},'Member ID '+memberId()),
         h('p',{class:'ddp-fine left'},'Show this card to your driver or at a partner business.'),
         TEL?link('Call D&D  '+PH,'out',TEL):null); },
 
