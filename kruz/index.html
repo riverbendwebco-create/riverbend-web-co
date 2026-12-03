@@ -80,6 +80,28 @@ button{font:inherit;color:inherit}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,107,255,0)}100%{box-shadow:0 0 0 0 rgba(31,107,255,0)}}
 .hint.gone{opacity:0}
 
+
+/* intro: logo, ring draws around it, a slash cuts through and the page tears open */
+.ix-on body{overflow:hidden}
+.ix{position:fixed;inset:0;z-index:9999;pointer-events:auto;cursor:pointer}
+.ix-h{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,#0a1430 0%,#030408 55%,#000 100%);display:grid;place-items:center;transition:transform 1s cubic-bezier(.7,0,.2,1);will-change:transform}
+.ix-h.a{clip-path:polygon(0 0,100% 0,100% 38%,0 62%)}
+.ix-h.b{clip-path:polygon(0 62%,100% 38%,100% 100%,0 100%)}
+.ix-in{position:relative;width:min(52vw,260px);aspect-ratio:1;display:grid;place-items:center;animation:ixIn .9s cubic-bezier(.2,.8,.2,1) both}
+.ix-in img{width:70%;height:70%;object-fit:contain;filter:drop-shadow(0 0 24px rgba(40,120,255,.55))}
+.ix-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ix-ring circle{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:578;stroke-dashoffset:578;filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(76,184,255,.8));animation:ixRing 1.05s .25s cubic-bezier(.65,0,.35,1) forwards}
+.ix-cut{position:absolute;left:-10%;right:-10%;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,transparent,#fff 12%,#fff 88%,transparent);box-shadow:0 0 12px #fff,0 0 30px rgba(76,184,255,.95);transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(0);transform-origin:0 50%;opacity:0}
+.ix.cut .ix-cut{animation:ixCut .35s cubic-bezier(.8,0,.2,1) forwards}
+.ix-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.ix.cut .ix-flash{animation:ixFlash .5s .25s ease-out}
+.ix.go .ix-h.a{transform:translate(-4%,-110%) rotate(-4deg)}
+.ix.go .ix-h.b{transform:translate(4%,110%) rotate(-4deg)}
+.ix.go .ix-cut{animation:ixCutOut .25s forwards}@keyframes ixCutOut{from{opacity:1;transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(1)}to{opacity:0;transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(1)}}
+@keyframes ixIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes ixRing{to{stroke-dashoffset:0}}
+@keyframes ixCut{0%{opacity:1;transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(0)}100%{opacity:1;transform:rotate(calc(-1*var(--ang,13.5deg))) scaleX(1)}}
+@keyframes ixFlash{0%{opacity:.35}100%{opacity:0}}
 /* lanyard + badge */
 .rope{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible}
 .badge{position:absolute;left:0;top:0;z-index:6;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;width:var(--cw);height:var(--ch);transform-origin:50% 0;touch-action:none;cursor:grab;perspective:1200px;will-change:transform}
@@ -227,6 +249,9 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;
 </style>
 </head>
 <body>
+<div class="ix" id="ix" aria-hidden="true"><div class="ix-h a"><div class="ix-in"><svg class="ix-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg><img src="logo-intro.webp" alt=""></div></div><div class="ix-h b"><div class="ix-in"><svg class="ix-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/></svg><img src="logo-intro.webp" alt=""></div></div><i class="ix-cut"></i><i class="ix-flash"></i></div>
+<script>(()=>{const x=document.getElementById("ix");let seen=false;try{seen=sessionStorage.getItem("kkIntro")==="1";sessionStorage.setItem("kkIntro","1")}catch(e){}if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches){x.remove();return}document.documentElement.classList.add("ix-on");x.style.setProperty("--ang",(Math.atan2(.24*innerHeight,innerWidth)*180/Math.PI).toFixed(2)+"deg");const done=()=>{if(!x.isConnected)return;x.remove();document.documentElement.classList.remove("ix-on")};x.addEventListener("click",()=>{x.classList.add("go");setTimeout(done,700)});setTimeout(()=>x.classList.add("cut"),1500);setTimeout(()=>x.classList.add("go"),1850);setTimeout(done,2900)})()</script>
+
 <header class="nav">
   <a class="mark lg" href="#top" aria-label="Kruz Kitelinger, home"><img src="logo-cut-sm.png" alt=""><svg viewBox="0 0 1122 1122">
   <g fill="none" stroke-linecap="round">
