@@ -6125,7 +6125,7 @@ body.t-rx{margin:0;background:#000}
 .rx-logo{height:54px;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}.rx-logo.home{grid-column:1;justify-self:start;height:64px}
 .rx-top.home{grid-template-columns:auto 1fr}.rx-top.home .rx-top-l{display:none}.rx-top.home .rx-top-r{justify-self:end}
 .rx-back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;font-weight:600;font-size:.95rem;cursor:pointer;min-height:44px;padding:0}
-.rx-icb{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;cursor:pointer;color:#fff}
+.rx-icb{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;cursor:pointer;color:#fff;text-decoration:none}
 .rx-view{display:block;padding:0 16px calc(92px + env(safe-area-inset-bottom))}
 .rx-page{display:flex;flex-direction:column;gap:14px;padding-top:6px;animation:rxIn .25s cubic-bezier(.2,.8,.2,1) both}@keyframes rxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .rx-ph h1{margin:0;font-size:1.75rem;font-weight:800;letter-spacing:-.02em}.rx-ph p{margin:4px 0 0;color:var(--mu);font-size:.92rem}

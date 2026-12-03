@@ -5148,6 +5148,7 @@ function trade(C){
 
 /* ---------- Roadside membership (D&D Wrecker Roadside): public tour of the member app ---------- */
 const RD_I={
+ fb:['M12 2.6a9.4 9.4 0 1 0 0 18.8 9.4 9.4 0 0 0 0-18.8z','M15.4 7.6h-1.5c-1.1 0-1.8.7-1.8 1.8v11.9','M9.6 12.6h5.2'],
  tow:['M3 6h11v9H3z','M14 9h4l3 3v3h-7','M7 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z'],
  jump:['M3 8h15v8H3z','M18 11h2v2h-2'],
  tire:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
@@ -5733,7 +5734,7 @@ function rdPortal(C){
   function drawTop(){ const home=cur==='home'; topbar.classList.toggle('home',home);
     topbar.replaceChildren(home?h('span',{class:'rx-top-l'}):h('button',{type:'button',class:'rx-back',onclick:back},ic('back',20),h('span',null,'Back')),
       CL?h('img',{class:'rx-logo'+(home?' home':''),src:CL,alt:'D&D Wrecker Service',onclick:()=>tab('home')}):null,
-      h('span',{class:'rx-top-r'},h('button',{type:'button',class:'rx-icb rx-bell','aria-label':'Requests and updates',onclick:()=>activeReq()?go('track'):go('history')},ic('bell',24),activeReq()?h('i',{class:'rx-dot'}):null),h('button',{type:'button',class:'rx-icb','aria-label':'Menu',onclick:openMenu},ic('menu',24)))); }
+      h('span',{class:'rx-top-r'},C.fb?h('a',{class:'rx-icb rx-fb',href:C.fb,target:'_blank',rel:'noopener noreferrer','aria-label':'D&D Wrecker Service on Facebook'},ic('fb',24)):null,h('button',{type:'button',class:'rx-icb rx-bell','aria-label':'Requests and updates',onclick:()=>activeReq()?go('track'):go('history')},ic('bell',24),activeReq()?h('i',{class:'rx-dot'}):null),h('button',{type:'button',class:'rx-icb','aria-label':'Menu',onclick:openMenu},ic('menu',24)))); }
   const sheet=h('div',{class:'rx-sheet',hidden:true,onclick:e=>{ if(e.target===sheet) sheet.hidden=true; }});
   function openMenu(){ sheet.replaceChildren(h('nav',{class:'rx-menu','aria-label':'Menu'},h('div',{class:'rx-menu-h'},h('b',null,'Menu'),h('button',{type:'button',class:'rx-icb','aria-label':'Close',onclick:()=>{ sheet.hidden=true; }},ic('x',22))),
       ...[['home','home','Home'],['card','card','My Card'],['help','headset','Help & Support'],['plan','shield','My Plan'],['vehicles','car','My Vehicles'],['perks','tag','Discounts'],['history','history','Past Requests'],['account','user','Account']].map(([k,i,t])=>h('button',{type:'button',class:'rx-mrow',onclick:()=>{ sheet.hidden=true; ['home','card','help','account'].includes(k)?tab(k):go(k); }},ic(i,22),h('span',null,t),ic('chev',18))),
