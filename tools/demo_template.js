@@ -5724,7 +5724,7 @@ function rdPortal(C){
   function tab(k){ stack=[]; cur=k; curArg=null; render(); }
   const TABOF={home:'home',card:'card',help:'help',request:'help',track:'help',account:'account',plan:'account',plans:'account',change:'account',profile:'account',vehicles:'account',history:'account',perks:'home',perk:'home',payments:'account'};
   const topbar=h('header',{class:'rx-top'});
-  function drawTop(){ const home=cur==='home';
+  function drawTop(){ const home=cur==='home'; topbar.classList.toggle('home',home);
     topbar.replaceChildren(home?h('span',{class:'rx-top-l'}):h('button',{type:'button',class:'rx-back',onclick:back},ic('back',20),h('span',null,'Back')),
       CL?h('img',{class:'rx-logo'+(home?' home':''),src:CL,alt:'D&D Wrecker Service',onclick:()=>tab('home')}):null,
       h('span',{class:'rx-top-r'},h('button',{type:'button',class:'rx-icb rx-bell','aria-label':'Requests and updates',onclick:()=>activeReq()?go('track'):go('history')},ic('bell',24),activeReq()?h('i',{class:'rx-dot'}):null),h('button',{type:'button',class:'rx-icb','aria-label':'Menu',onclick:openMenu},ic('menu',24)))); }
@@ -5753,7 +5753,7 @@ function rdPortal(C){
         btn(a?'Follow My Request':'Get Roadside Help','red big',()=>a?go('track'):tab('help'),'tow','arrow'),
         mcard(false,()=>tab('card')),
         h('div',{class:'rx-quick'},[['shield','My Plan',()=>go('plan')],['card','My Card',()=>tab('card')],['headset','Help & Support',()=>tab('help')],['user','Account',()=>tab('account')]].map(([i,t,f])=>h('button',{type:'button',onclick:f},ic(i,26),h('span',null,t)))),
-        h('button',{type:'button',class:'rx-plan-mini',onclick:()=>go('plan')},h('span',{class:'rx-plan-ic'},ic('calendar',26)),h('div',null,h('small',null,'Your Plan'),h('b',null,p.name),checks(shortFeats(p).slice(0,2))),h('span',{class:'rx-plan-price'},h('b',null,money(S.bill==='annual'?p.yr:p.mo)),h('small',null,S.bill==='annual'?' / year':' / month'),ic('chev',16)))); },
+        h('button',{type:'button',class:'rx-plan-mini',onclick:()=>go('plan')},h('span',{class:'rx-plan-ic'},ic('calendar',26)),h('div',null,h('small',null,'Your Plan'),h('b',null,p.name)),h('span',{class:'rx-plan-price'},h('b',null,money(S.bill==='annual'?p.yr:p.mo)),h('small',null,S.bill==='annual'?' / year':' / month'),ic('chev',16)),checks(['24/7 roadside assistance',...allFeats(p.name)]))); },
 
     help:()=>{ const p=plan(), f=allFeats(p.name);
       return h('div',{class:'rx-page'},head('Help & Support','Get the assistance you need, anytime.'),
