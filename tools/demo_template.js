@@ -5739,7 +5739,7 @@ function rdPortal(C){
   /* the member card (credit card shape) */
   const mcard=(big,fn)=>{ const p=plan(), r=new Date(S.renew), thru=String(r.getMonth()+1).padStart(2,'0')+'/'+String(r.getFullYear()).slice(-2), bg=img('memberCard');
     if(!bg) return h('div',{class:'rx-mc'},h('p',{class:'rx-mc-id'},idPretty()));
-    return h(fn?'button':'div',{type:fn?'button':null,class:'rx-mc'+(big?' big':''),onclick:fn||null,style:'background-image:url('+bg+')','aria-label':'D&D '+p.name+' roadside member card for '+S.name+', member number '+idPretty()+', valid thru '+thru},
+    return h(fn?'button':'div',{type:fn?'button':null,class:'rx-mc'+(big?' big':''),onclick:fn||null,style:'--mcbg:url('+bg+')','aria-label':'D&D '+p.name+' roadside member card for '+S.name+', member number '+idPretty()+', valid thru '+thru},
       h('span',{class:'rx-mc-plan'},p.name.toUpperCase()),
       h('span',{class:'rx-mc-name'},S.name.toUpperCase()),
       h('span',{class:'rx-mc-lbl'},'Member #'),
@@ -5761,7 +5761,6 @@ function rdPortal(C){
         a?h('button',{type:'button',class:'rx-live',onclick:()=>go('track')},h('i'),h('span',null,svcName(a.svc)+': '+STAT[a.status]),ic('chev',18)):null,
         helpBtn(a),
         mcard(false,()=>tab('card')),
-        h('div',{class:'rx-quick'},[['shield','My Plan',()=>go('plan')],['card','My Card',()=>tab('card')],['headset','Help & Support',()=>tab('help')],['user','Account',()=>tab('account')]].map(([i,t,f])=>h('button',{type:'button',onclick:f},ic(i,26),h('span',null,t)))),
         h('button',{type:'button',class:'rx-plan-mini',onclick:()=>go('plan')},h('span',{class:'rx-plan-ic'},ic('calendar',26)),h('div',null,h('small',null,'Your Plan'),h('b',null,p.name)),h('span',{class:'rx-plan-price'},h('b',null,money(S.bill==='annual'?p.yr:p.mo)),h('small',null,S.bill==='annual'?' / year':' / month'),ic('chev',16)),checks(['24/7 roadside assistance',...allFeats(p.name)]))); },
 
     help:()=>{ const p=plan(), f=allFeats(p.name);

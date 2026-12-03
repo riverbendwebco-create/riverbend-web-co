@@ -6265,8 +6265,11 @@ body.t-rx{margin:0;background:#000}
  background-color:#101010;background-size:100% 100%,100% 100%,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 30px rgba(0,0,0,.55)}
 .rx .rx-card-l{justify-content:space-between}
 @media (prefers-reduced-motion:reduce){.rx .rx-card::before{animation-duration:12s}}
-.rx-mc{position:relative;display:block;width:100%;aspect-ratio:2129/1314;container-type:inline-size;padding:0;border:0;border-radius:3.6%/5.8%;background:#1b2535 center/100% 100% no-repeat;overflow:hidden;cursor:pointer;font-family:Roboto,Inter,Arial,sans-serif;color:#d3d8df;box-shadow:0 18px 30px -14px #000;text-align:left}
-.rx-mc>span{position:absolute;line-height:1;white-space:nowrap;text-shadow:0 .25cqw .2cqw rgba(0,0,0,.75),0 -.12cqw 0 rgba(255,255,255,.22)}
+.rx-mc{position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:2129/1314;container-type:inline-size;padding:0;border:0;border-radius:3.6%/5.8%;background:#111;overflow:hidden;cursor:pointer;font-family:Roboto,Inter,Arial,sans-serif;color:#d3d8df;box-shadow:0 0 14px rgba(255,255,255,.35),0 0 4px rgba(255,255,255,.5),0 18px 30px -14px #000;text-align:left}
+.rx-mc::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(0deg);background:conic-gradient(rgba(255,255,255,.35) 0deg,#fff 25deg,rgba(255,255,255,.35) 65deg,rgba(255,255,255,.35) 180deg,#fff 205deg,rgba(255,255,255,.35) 245deg,rgba(255,255,255,.35) 360deg);animation:rxSpin 4s linear infinite}
+.rx-mc::after{content:"";position:absolute;z-index:-1;inset:2.5px;border-radius:3.5%/5.7%;background:var(--mcbg) center/100% 100% no-repeat #111}
+@media (prefers-reduced-motion:reduce){.rx-mc::before{animation-duration:12s}}
+.rx-mc>span{position:absolute;z-index:1;line-height:1;white-space:nowrap;text-shadow:0 .25cqw .2cqw rgba(0,0,0,.75),0 -.12cqw 0 rgba(255,255,255,.22)}
 .rx-mc-plan{right:11.73%;top:8.43%;font-size:6.42cqw;font-weight:900;letter-spacing:.01em;background:linear-gradient(180deg,#3d95ff,#1556d4);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important;filter:drop-shadow(0 .25cqw .15cqw rgba(0,0,0,.7))}
 .rx-mc-name{left:8.15%;top:44.28%;font-size:2.85cqw;font-weight:600;letter-spacing:.04em;color:#b8bec7}
 .rx-mc-lbl{left:4.7%;top:78.9%;font-size:3.08cqw;font-weight:400;color:#aeb5bf}
