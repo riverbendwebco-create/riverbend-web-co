@@ -5678,6 +5678,7 @@ function rdPortal(C){
   if(!S||!S.v) S={v:1,first:'Alex',name:'Alex Sample',phone:'(563) 555-0110',email:'alex.sample@example.com',plan:defPlan,bill:'monthly',since:Date.now()-165*864e5,renew:Date.now()+200*864e5,vehicles:[{id:1,year:'2018',make:'Chevrolet Silverado',color:'Silver',plate:'',primary:true}]};
   if(qs.get('plan')&&plans.some(p=>p.name===qs.get('plan'))) S.plan=qs.get('plan');
   const saveS=()=>{ try{ localStorage.setItem(VK,JSON.stringify(S)); }catch(e){} };
+  if(!Array.isArray(S.cards)) S.cards=[{id:1,brand:'Visa',last4:'4242',exp:'08/28',def:true}];
   const plan=()=>plans.find(p=>p.name===S.plan)||plans[0]||{name:S.plan,feat:[],mo:0,yr:0};
   const rank=n=>Math.max(0,plans.findIndex(p=>p.name===n));
   const feats=p=>(p.feat||[]).map(f=>f[0]);
@@ -5852,9 +5853,39 @@ function rdPortal(C){
       return h('div',{class:'rx-page'},head('Personal Information'),h('section',{class:'rx-box rx-form'},...[['Full Name','name'],['Mobile','phone'],['Email','email']].map(([a,k])=>h('label',null,h('small',null,a),f[k]))),
         btn('Save','red',()=>{ if(!f.name.value.trim()){ toast('Add your name'); return; } S.name=f.name.value.trim(); S.first=S.name.split(' ')[0]; S.phone=f.phone.value.trim(); S.email=f.email.value.trim(); saveS(); toast('Saved'); back(); })); },
 
-    payments:()=>{ const p=plan(), amt=S.bill==='annual'?p.yr:p.mo, pays=[...Array(S.bill==='annual'?1:3)].map((_,i)=>{ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-i); return d; });
-      return h('div',{class:'rx-page'},head('Payments & Billing'),h('section',{class:'rx-box rx-sum'},h('div',null,h('small',null,'Card on file'),h('b',null,'Saved with Square')),h('div',null,h('small',null,'Next charge'),h('b',null,fmt(S.renew)+' \u00b7 '+money(amt)))),
-        h('section',{class:'rx-box rx-list'},...pays.map(d=>h('div',{class:'rx-li'},h('span',null,fmt(d)+' \u00b7 '+p.name),h('b',null,money(amt))))),h('p',{class:'rx-fine'},'Sample payments for the demo.')); },
+    payments:mode=>{ const p=plan(), amt=S.bill==='annual'?p.yr:p.mo, pays=[...Array(S.bill==='annual'?1:3)].map((_,i)=>{ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-i); return d; }), dc=S.cards.find(c=>c.def)||S.cards[0];
+      const row=c=>{ const el=h('div',{class:'rx-pm'+(c.def?' def':'')});
+        const draw=ask=>el.replaceChildren(h('span',{class:'rx-pm-ic'},ic('card',22)),h('span',{class:'rx-pm-t'},h('b',null,c.brand),h('small',null,'\u2022\u2022\u2022\u2022 '+c.last4+'  \u00b7  '+c.exp)),
+          ask?h('span',{class:'rx-pm-a'},h('button',{type:'button',class:'rx-pm-x',onclick:()=>{ S.cards=S.cards.filter(x=>x!==c); if(c.def&&S.cards[0]) S.cards[0].def=true; saveS(); toast('Card removed'); render(); }},'Remove'),h('button',{type:'button',class:'rx-pm-b',onclick:()=>draw(false)},'Cancel'))
+            :h('span',{class:'rx-pm-a'},c.def?h('em',null,'Default'):h('button',{type:'button',class:'rx-pm-b',onclick:()=>{ S.cards.forEach(x=>x.def=x===c); saveS(); toast('Default card updated'); render(); }},'Set default'),
+              h('button',{type:'button',class:'rx-pm-del','aria-label':'Remove '+c.brand+' ending '+c.last4,onclick:()=>{ if(S.cards.length<2){ toast('Add another card before removing this one'); return; } draw(true); }},ic('trash',18))));
+        draw(false); return el; };
+      let addForm=null;
+      if(mode==='add'){ const dig=v=>v.replace(/\D/g,'');
+        const f={name:h('input',{type:'text',placeholder:'Name on card',autocomplete:'cc-name',value:S.name}),num:h('input',{type:'text',inputmode:'numeric',placeholder:'Card number',autocomplete:'cc-number',maxlength:23}),
+          exp:h('input',{type:'text',inputmode:'numeric',placeholder:'MM / YY',autocomplete:'cc-exp',maxlength:7}),cvc:h('input',{type:'text',inputmode:'numeric',placeholder:'CVC',autocomplete:'cc-csc',maxlength:4}),zip:h('input',{type:'text',inputmode:'numeric',placeholder:'ZIP',autocomplete:'postal-code',maxlength:5})};
+        f.num.addEventListener('input',()=>{ f.num.value=dig(f.num.value).slice(0,19).replace(/(\d{4})(?=\d)/g,'$1 '); });
+        f.exp.addEventListener('input',()=>{ const d=dig(f.exp.value).slice(0,4); f.exp.value=d.length>2?d.slice(0,2)+' / '+d.slice(2):d; });
+        const brand=n=>/^4/.test(n)?'Visa':/^(5[1-5]|2[2-7])/.test(n)?'Mastercard':/^3[47]/.test(n)?'Amex':/^(6011|65)/.test(n)?'Discover':'Card';
+        const luhn=n=>{ let s=0; for(let i=0;i<n.length;i++){ let d=+n[n.length-1-i]; if(i%2){ d*=2; if(d>9) d-=9; } s+=d; } return s%10===0; };
+        addForm=h('section',{class:'rx-box rx-form'},f.name,f.num,h('div',{class:'rx-pm-row'},f.exp,f.cvc,f.zip),
+          btn('Save Card','red',()=>{ const n=dig(f.num.value), x=dig(f.exp.value), mm=+x.slice(0,2), yy=+x.slice(2,4), now=new Date(), ny=now.getFullYear()%100;
+            if(!f.name.value.trim()){ toast('Add the name on the card'); return; }
+            if(n.length<13||!luhn(n)){ toast('Check the card number'); return; }
+            if(x.length!==4||mm<1||mm>12||yy<ny||(yy===ny&&mm<now.getMonth()+1)){ toast('Check the expiration date'); return; }
+            if(!/^\d{3,4}$/.test(f.cvc.value)){ toast('Check the CVC'); return; }
+            if(!/^\d{5}$/.test(f.zip.value)){ toast('Add the billing ZIP'); return; }
+            const last4=n.slice(-4); f.num.value=''; f.cvc.value='';
+            if(S.cards.some(c=>c.last4===last4&&c.exp===x.slice(0,2)+'/'+x.slice(2))){ toast('That card is already saved'); return; }
+            S.cards.push({id:Date.now(),brand:brand(n),last4,exp:x.slice(0,2)+'/'+x.slice(2),def:!S.cards.length}); saveS(); toast('Card saved'); curArg=null; render(); },'lock'),
+          btn('Cancel','ghost',()=>{ curArg=null; render(); }),h('p',{class:'rx-fine'},'Demo: the card number never leaves this phone and isn’t stored. Only the last 4 digits are kept so it shows in your list. In the live app, cards are saved securely by Square.')); }
+      return h('div',{class:'rx-page'},head('Payments & Billing'),
+        h('section',{class:'rx-box rx-sum'},h('div',null,h('small',null,'Card on file'),h('b',null,dc?dc.brand+' •••• '+dc.last4:'None')),h('div',null,h('small',null,'Next charge'),h('b',null,fmt(S.renew)+' · '+money(amt)))),
+        h('h2',{class:'rx-h2'},'Payment Methods'),
+        h('section',{class:'rx-box rx-pms'},...S.cards.map(row)),
+        addForm||btn('Add a Card','outline',()=>{ curArg='add'; render(); },'plus'),
+        h('h2',{class:'rx-h2'},'Billing History'),
+        h('section',{class:'rx-box rx-list'},...pays.map(d=>h('div',{class:'rx-li'},h('span',null,fmt(d)+' · '+p.name),h('b',null,money(amt))))),h('p',{class:'rx-fine'},'Sample payments for the demo.')); },
 
     vehicles:mode=>{ const f={year:h('input',{type:'text',inputmode:'numeric',placeholder:'Year',maxlength:4}),make:h('input',{type:'text',placeholder:'Make and model'}),color:h('input',{type:'text',placeholder:'Color'})};
       return h('div',{class:'rx-page'},head('My Vehicles'),h('section',{class:'rx-box rx-list'},...S.vehicles.map(v=>h('button',{type:'button',onclick:()=>{ S.vehicles.forEach(x=>x.primary=x===v); saveS(); render(); }},ic('car',22),h('span',null,[v.year,v.make].filter(Boolean).join(' '),h('small',null,v.color||'')),h('em',null,v.primary?'Primary':'Make primary')))),
