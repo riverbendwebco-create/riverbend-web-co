@@ -5684,9 +5684,9 @@ function rdPortal(C){
   async function findMe(after){ LOC.busy=true; LOC.err=''; after(); try{ const c=await locate(); Object.assign(LOC,{lat:c.latitude,lon:c.longitude,acc:c.accuracy,gps:true,txt:'Current location'}); LOC.busy=false; after(); const nm=await placeName(c.latitude,c.longitude); if(nm&&LOC.gps){ LOC.txt=nm; after(); } }
     catch(e){ LOC.busy=false; LOC.err=e&&e.code===1?'Location is off. Type where you are.':'Couldn\u2019t find you. Type where you are.'; after(); } }
   function osmMap(lat,lon,acc,live){ const z=acc&&acc>1500?13:acc&&acc>400?15:16, n=Math.pow(2,z), fx=(lon+180)/360*n, lr=lat*Math.PI/180, fy=(1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n, tx=Math.floor(fx), ty=Math.floor(fy), ox=(fx-tx)*256, oy=(fy-ty)*256, tiles=h('div',{class:'dd-osm-t'});
-    for(let dy=-2;dy<=2;dy++) for(let dx=-3;dx<=3;dx++){ const x=((tx+dx)%n+n)%n, y=ty+dy; if(y<0||y>=n) continue; const im=h('img',{alt:'',draggable:'false',loading:'lazy',src:'https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png'}); im.onerror=()=>{ im.style.visibility='hidden'; }; im.style.left='calc(50% + '+Math.round(dx*256-ox)+'px)'; im.style.top='calc(50% + '+Math.round(dy*256-oy)+'px)'; tiles.append(im); }
+    for(let dy=-2;dy<=2;dy++) for(let dx=-3;dx<=3;dx++){ const x=((tx+dx)%n+n)%n, y=ty+dy; if(y<0||y>=n) continue; const im=h('img',{alt:'',draggable:'false',loading:'lazy',src:'https://'+'abcd'[(x+y)%4]+'.basemaps.cartocdn.com/dark_all/'+z+'/'+x+'/'+y+'@2x.png'}); im.onerror=()=>{ im.style.visibility='hidden'; }; im.style.left='calc(50% + '+Math.round(dx*256-ox)+'px)'; im.style.top='calc(50% + '+Math.round(dy*256-oy)+'px)'; tiles.append(im); }
     const mpp=156543.03*Math.cos(lr)/n, r=acc?Math.min(260,Math.max(14,acc/mpp)):0;
-    return h('div',{class:'dd-osm'+(live?' dd-live':'')},tiles,r?h('i',{class:'dd-osm-acc',style:'width:'+(2*r)+'px;height:'+(2*r)+'px'}):null,h('i',{class:'dd-osm-me'}),h('a',{class:'dd-osm-c',href:'https://www.openstreetmap.org/copyright',target:'_blank',rel:'noopener'},'\u00a9 OpenStreetMap')); }
+    return h('div',{class:'dd-osm'+(live?' dd-live':'')},tiles,r?h('i',{class:'dd-osm-acc',style:'width:'+(2*r)+'px;height:'+(2*r)+'px'}):null,h('i',{class:'dd-osm-me'}),h('a',{class:'dd-osm-c',href:'https://www.openstreetmap.org/copyright',target:'_blank',rel:'noopener'},'\u00a9 OpenStreetMap \u00a9 CARTO')); }
   const mapsLink=(lat,lon)=>'https://maps.google.com/?q='+lat.toFixed(6)+','+lon.toFixed(6);
   const digits=String(C.phone||'').replace(/\D/g,'').slice(-10), TEL=digits?'tel:+1'+digits:'', SMS=digits?'sms:+1'+digits:'', PH=digits?'('+digits.slice(0,3)+') '+digits.slice(3,6)+'-'+digits.slice(6):'';
   const toastEl=h('div',{class:'ddp-toast',role:'status','aria-live':'polite'});
@@ -5714,11 +5714,11 @@ function rdPortal(C){
     home:()=>{ const p=plan(), a=activeReq(), v=S.vehicles.find(x=>x.primary)||S.vehicles[0], last=queue().find(r=>r.mine);
       return h('div',{class:'ddp-page'},
         TRUCK?h('div',{class:'ddp-truck'},h('img',{src:TRUCK,alt:'D&D Wrecker Service tow truck'})):null,
-        h('div',null,h('h1',{class:'ddp-hi'},'Hi '+S.first),h('p',{class:'ddp-status'},h('i'),p.name+' membership active \u00b7 renews '+fmtS(S.renew))),
+        h('div',null,h('p',{class:'ddp-date'},new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})),h('h1',{class:'ddp-hi'},'Hi '+S.first),h('p',{class:'ddp-status'},h('i'),p.name+' membership active \u00b7 renews '+fmtS(S.renew))),
         a?h('button',{type:'button',class:'ddp-live',onclick:()=>go('track')},h('span',null,svcName(a.svc)+': '+STAT[a.status],h('small',null,'Tap to follow your request')),h('i',null,'\u203a')):null,
-        btn(a?'Follow my request':'Get roadside help','help',()=>a?go('track'):tab('help')),
+        h('button',{type:'button',class:'ddp-btn help big',onclick:()=>a?go('track'):tab('help')},h('span',null,a?'Follow my request':'Get roadside help',h('small',null,a?STAT[a.status]:'24/7 \u00b7 A real person dispatches')),h('i',{'aria-hidden':'true'},'\u2192')),
         TEL?link('Call D&D  '+PH,'out',TEL):null,
-        h('button',{type:'button',class:'ddp-card',onclick:()=>tab('card')},h('span',null,h('b',null,'Member card'),h('small',null,memberId())),h('em',null,'Show \u203a')),
+        h('button',{type:'button',class:'ddp-metal',onclick:()=>tab('card')},h('div',{class:'ddp-metal-t'},CL?h('img',{src:CL,alt:''}):null,h('span',null,p.name.toUpperCase())),h('div',{class:'ddp-metal-b'},h('span',null,h('small',null,'MEMBER'),S.name),h('span',null,h('small',null,'ID'),memberId()))),
         list(row('My plan',p.name+' \u00b7 '+money(S.bill==='annual'?p.yr:p.mo)+(S.bill==='annual'?'/yr':'/mo'),()=>go('plan')),
           row('My vehicles',v?[v.year,v.make].filter(Boolean).join(' '):'Add your vehicle',()=>go('vehicles')),
           row('Discounts',perks.length+' local deals',()=>go('perks')),
@@ -5752,21 +5752,25 @@ function rdPortal(C){
     track:()=>{ const r=activeReq()||queue().find(x=>x.mine);
       if(!r) return h('div',{class:'ddp-page'},h('h1',{class:'ddp-h1'},'No open request'),btn('Get roadside help','help',()=>tab('help')));
       const lv=({new:0,assigned:1,enroute:2,arrived:3,done:4,canceled:-1})[r.status]??0, eta=r.eta&&r.at?tm(r.at+r.eta*6e4):'';
-      const mapBox=h('div',{class:'ddp-map tall'}); const drawMap=live=>{ if(r.lat!=null) mapBox.replaceChildren(osmMap(r.lat,r.lon,r.acc,live)); else mapBox.replaceChildren(h('p',{class:'ddp-nomap'},r.loc)); }; drawMap(false);
+      const mapBox=h('div',{class:'ddp-tmap'}); const drawMap=live=>{ if(r.lat!=null) mapBox.replaceChildren(osmMap(r.lat,r.lon,r.acc,live)); else mapBox.replaceChildren(h('p',{class:'ddp-nomap'},r.loc)); }; drawMap(false);
       if(r.gps&&navigator.geolocation&&lv>=0&&lv<4) watchId=navigator.geolocation.watchPosition(p=>{ if(!mapBox.isConnected) return; r.lat=p.coords.latitude; r.lon=p.coords.longitude; r.acc=p.coords.accuracy; drawMap(true); },()=>{},{enableHighAccuracy:true,maximumAge:10000});
-      clearInterval(poll); const sig=r.status+'|'+(r.driver||'')+'|'+(r.eta||''); poll=setInterval(()=>{ if(cur!=='track'){ clearInterval(poll); return; } const x=queue().find(y=>y.id===r.id)||{}; if((x.status||'')+'|'+(x.driver||'')+'|'+(x.eta||'')!==sig) render(); },3000);
-      const steps=[['Request sent',tm(r.t)],['Driver assigned',lv>=1?r.driver+(r.truck?' \u00b7 '+r.truck:''):''],['On the way',lv>=2&&eta&&lv<3?'Around '+eta:''],['Help arrived','']];
-      return h('div',{class:'ddp-page'},
-        h('div',null,h('p',{class:'ddp-label'},svcName(r.svc)+' \u00b7 '+r.id),h('h1',{class:'ddp-h1'},lv===-1?'Canceled':lv>=4?'All done':STAT[r.status])),
-        mapBox,
-        h('ol',{class:'ddp-steps'},steps.map(([t,d],i)=>h('li',{class:i<=Math.min(lv,3)&&lv>=0?'done':''},h('b',null,t),d?h('small',null,d):null))),
-        TEL?link('Call D&D  '+PH,'out',TEL):null,
-        r.lat!=null&&lv>=0&&lv<4&&SMS?link('Text my location to D&D','out',SMS+'?&body='+encodeURIComponent('D&D member '+S.name+' ('+memberId()+') needs help here: '+mapsLink(r.lat,r.lon))):null,
+      const ago=h('span',null); const tick=()=>{ const m=Math.max(0,Math.round((Date.now()-r.t)/6e4)); ago.textContent=m<1?'Sent just now':'Sent '+m+' min ago'; }; tick();
+      clearInterval(poll); const sig=r.status+'|'+(r.driver||'')+'|'+(r.eta||''); poll=setInterval(()=>{ if(cur!=='track'){ clearInterval(poll); return; } tick(); const x=queue().find(y=>y.id===r.id)||{}; if((x.status||'')+'|'+(x.driver||'')+'|'+(x.eta||'')!==sig) render(); },3000);
+      const title=lv===-1?'Request canceled':lv>=4?'All done':lv===3?'Your driver is here':lv===2?'Driver on the way':lv===1?'Driver assigned':'Finding your driver';
+      const sub=lv>=1&&r.driver?r.driver+(r.truck?' · '+r.truck:''):lv===0?'D&D dispatch has your request':'';
+      return h('div',{class:'ddp-page ddp-trackp'},
+        h('div',{class:'ddp-tmapwrap'},mapBox,h('div',{class:'ddp-tbadge'+(lv>=0&&lv<4?' live':'')},h('i'),lv>=0&&lv<4?'LIVE':'CLOSED'),h('p',{class:'ddp-tloc'},r.loc)),
+        h('section',{class:'ddp-tcard'},
+          h('div',{class:'ddp-tmeta'},h('span',null,svcName(r.svc).toUpperCase()+' · '+r.id),ago),
+          h('h1',null,title),sub?h('p',{class:'ddp-tsub'},sub):null,
+          lv===2&&eta?h('div',{class:'ddp-eta'},h('small',null,'ARRIVING AROUND'),h('b',null,eta)):null,
+          h('div',{class:'ddp-prog'},['Sent','Assigned','On the way','Arrived'].map((t,i)=>h('div',{class:lv>=0&&i<=Math.min(lv,3)?'on':lv>=0&&i===lv+1?'next':''},h('i'),h('span',null,t))))),
+        h('div',{class:'ddp-two'},TEL?link('Call D&D','out',TEL):null,r.lat!=null&&lv>=0&&lv<4&&SMS?link('Text location','out',SMS+'?&body='+encodeURIComponent('D&D member '+S.name+' ('+memberId()+') needs help here: '+mapsLink(r.lat,r.lon))):null),
         lv>=0&&lv<3?btn('Cancel request','text',()=>{ try{ const q=queue(); const x=q.find(y=>y.id===r.id); if(x){ x.status='canceled'; localStorage.setItem(QK,JSON.stringify(q)); } }catch(e){} toast('Request canceled'); tab('home'); }):btn('Done','out',()=>tab('home'))); },
 
     card:()=>{ const p=plan();
       return h('div',{class:'ddp-page'},h('h1',{class:'ddp-h1'},'Member card'),
-        h('div',{class:'ddp-mcard'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('p',null,p.name.toUpperCase()+' MEMBER'),h('b',null,S.name),h('dl',null,h('dt',null,'Member ID'),h('dd',null,memberId()),h('dt',null,'Valid through'),h('dd',null,fmt(S.renew)))),
+        h('div',{class:'ddp-metal lg'},h('div',{class:'ddp-metal-t'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('span',null,p.name.toUpperCase())),h('div',{class:'ddp-metal-b'},h('span',null,h('small',null,'MEMBER'),S.name),h('span',null,h('small',null,'VALID THROUGH'),fmt(S.renew))),h('p',{class:'ddp-metal-id'},memberId())),
         h('p',{class:'ddp-fine left'},'Show this card to your driver or at a partner business.'),
         TEL?link('Call D&D  '+PH,'out',TEL):null); },
 
