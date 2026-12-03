@@ -6088,7 +6088,7 @@ button.ddp-row{cursor:pointer}.ddp-row>span{min-width:0}.ddp-row small{display:b
 @keyframes ddpTrace{to{--ddpA:360deg}}
 .ddp .ddp-metal>*{position:relative;z-index:1}
 .ddp .ddp-metal-t span{color:#E6E6EA}
-.ddp .ddp-metal-b>span:first-child{font-size:1.15rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1a1a1c;background:linear-gradient(180deg,#8E8E95 0%,#3C3C41 48%,#A2A2A9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.28)) drop-shadow(0 -1px 0 rgba(0,0,0,.9))}
+.ddp .ddp-metal-b>span:first-child{font-size:1.15rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1a1a1c;background:linear-gradient(180deg,#FFFFFF 0%,#E4E4E8 50%,#C9C9CF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.95)) drop-shadow(0 1px 0 rgba(255,255,255,.35)) drop-shadow(0 0 6px rgba(255,255,255,.25))}
 .ddp .ddp-metal-b>span:first-child small{-webkit-text-fill-color:#9A9AA2;color:#9A9AA2;letter-spacing:.16em;text-transform:uppercase;font-size:.62rem}
 .ddp .ddp-metal.lg .ddp-metal-b>span:first-child{font-size:1.3rem}.ddp .ddp-metal-b small{color:#9A9AA2}
 /* tabs: spotlight on the active button */
