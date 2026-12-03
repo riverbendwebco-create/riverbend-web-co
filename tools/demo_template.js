@@ -5737,30 +5737,14 @@ function rdPortal(C){
   const activeReq=()=>queue().find(r=>r.mine&&/^(new|assigned|enroute|arrived)$/.test(r.status));
   const STAT={new:'Finding your driver',assigned:'Driver assigned',enroute:'Driver on the way',arrived:'Your driver is here',done:'All done',canceled:'Canceled'};
   /* the member card (credit card shape) */
-  const mapSvg=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 400 252'); v.setAttribute('preserveAspectRatio','xMidYMid slice'); v.setAttribute('aria-hidden','true'); v.setAttribute('class','rx-mc-map');
-    let waves=''; for(let y=4;y<252;y+=5){ waves+='<path d="M150 '+y+' q6 -2 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/>'; }
-    let ribs=''; for(let i=1;i<16;i++){ const k=i/16, x=178+80*k, ay=(1-k)*(1-k)*202+2*k*(1-k)*146+k*k*192, dy=202-10*k; ribs+='<line x1="'+x.toFixed(1)+'" y1="'+ay.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+dy.toFixed(1)+'"/>'; }
-    const sh=(x,y)=>'<g transform="translate('+x+' '+y+')"><path d="M-6 -7h12v6c0 5-3 8-6 9c-3-1-6-4-6-9z" fill="#1d2a3d" stroke="#9aa6b6" stroke-width=".8"/><text y="-2.6" font-size="2.6" text-anchor="middle" fill="#9aa6b6">US</text><text y="3.6" font-size="5.4" font-weight="700" text-anchor="middle" fill="#c4ccd6">20</text></g>';
-    v.innerHTML='<defs><clipPath id="rxRiv"><path d="M168 0C176 60 158 120 172 170S186 230 178 252H252C262 220 254 170 246 130S216 50 208 0Z"/></clipPath></defs>'+
-      '<g fill="none" stroke-linecap="round"><path d="M96 24L168 80L206 0" stroke="#aab4c2" stroke-opacity=".45" stroke-width="1"/><path d="M26 252L190 0" stroke="#2f7cf6" stroke-width="1.6"/><path d="M46 252L212 0" stroke="#aab4c2" stroke-opacity=".3" stroke-width="7"/><path d="M0 160L84 252" stroke="#aab4c2" stroke-opacity=".4" stroke-width="1"/><path d="M0 178L60 234" stroke="#2f7cf6" stroke-opacity=".8" stroke-width="1.2"/><path d="M206 30L196 230" stroke="#2f7cf6" stroke-opacity=".7" stroke-width="1"/></g>'+
-      '<g clip-path="url(#rxRiv)" fill="none" stroke="#9aa6b6" stroke-opacity=".38" stroke-width=".6">'+waves+'</g>'+
-      '<g fill="none" stroke="#9aa6b6" stroke-opacity=".55" stroke-width="1"><path d="M168 0C176 60 158 120 172 170S186 230 178 252"/><path d="M208 0C216 50 238 90 246 130S262 220 252 252"/><path d="M246 0C250 30 262 55 290 62C320 66 336 80 360 118"/><path d="M150 252C148 236 138 222 140 206"/><path d="M120 140C128 160 138 175 140 196C142 220 152 236 160 252"/><path d="M268 252C266 230 270 210 266 198"/></g>'+
-      '<path d="M108 178C128 176 140 198 166 203L178 202L258 192C300 196 318 150 348 134L400 104" fill="none" stroke="#a3aebd" stroke-width="5.4" stroke-linecap="round"/><path d="M108 178C128 176 140 198 166 203L178 202L258 192C300 196 318 150 348 134L400 104" fill="none" stroke="#243247" stroke-width="3.4" stroke-linecap="round"/><path d="M108 178C128 176 140 198 166 203L178 202L258 192C300 196 318 150 348 134L400 104" fill="none" stroke="#3d8bff" stroke-width=".6" stroke-dasharray="2 2"/>'+
-      '<g fill="none" stroke="#c4ccd6" stroke-width=".7"><path d="M178 202Q218 146 258 192" stroke-width="1.3"/><path d="M178 205Q218 152 258 195"/><path d="M174 206L178 202M258 192L262 196" stroke-width="1.6"/>'+ribs+'</g>'+
-      '<g fill="#1d2a3d" stroke="#c4ccd6" stroke-width="1.2"><circle cx="108" cy="178" r="3.4"/><circle cx="372" cy="120" r="3.4"/></g>'+
-      sh(354,152)+sh(150,234)+
-      '<g fill="#aeb8c6" font-family="Inter,Arial,sans-serif" font-weight="600" letter-spacing=".4"><text x="98" y="167" font-size="7">DUBUQUE, IA</text><text x="331" y="100" font-size="7.4">HAZEL</text><text x="321" y="109" font-size="7.4">GREEN, WI</text><text x="188" y="216" font-size="4.6" fill="#8d98a8">JULIEN DUBUQUE BRIDGE</text><text x="196" y="236" font-size="4.6" fill="#8d98a8">MISSISSIPPI RIVER</text></g>';
-    return v; };
-  const tools=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('aria-hidden','true'); v.setAttribute('class','rx-mc-tools');
-    v.innerHTML='<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5a4 4 0 0 0-4.6 5.4L3.6 15.2a1.6 1.6 0 0 0 2.3 2.3l6.3-6.3a4 4 0 0 0 5.4-4.6l-2.3 2.3-2-.4-.4-2z"/><path d="M4 4l5.5 5.5M14 14l5.6 5.6a1.4 1.4 0 0 0 2-2L16 12"/><path d="M3 3l2.2.6.6 2.2"/></g>'; return v; };
-  const mcard=(big,fn)=>{ const p=plan(), r=new Date(S.renew), thru=String(r.getMonth()+1).padStart(2,'0')+'/'+String(r.getFullYear()).slice(-2), since=String(new Date(S.since).getFullYear());
-    return h(fn?'button':'div',{type:fn?'button':null,class:'rx-mc'+(big?' big':''),onclick:fn||null,'aria-label':'D&D '+p.name+' member card for '+S.name},
-      mapSvg(),
-      CL?h('img',{class:'rx-mc-logo',src:CL,alt:''}):null,
-      h('p',{class:'rx-mc-tier'},h('span',null,p.name.toUpperCase(),tools()),h('small',null,'ROADSIDE MEMBER')),
-      h('div',{class:'rx-mc-id'},h('small',null,'Member #'),h('b',null,idPretty()),h('span',null,S.name.toUpperCase())),
-      h('p',{class:'rx-mc-thru'},h('small',null,'VALID',h('br'),'THRU'),thru),
-      fn?h('span',{class:'rx-mc-more'},'View Card Details',ic('chev',14)):h('span',{class:'rx-mc-more'},'Member since '+since)); };
+  const mcard=(big,fn)=>{ const p=plan(), r=new Date(S.renew), thru=String(r.getMonth()+1).padStart(2,'0')+'/'+String(r.getFullYear()).slice(-2), bg=img('memberCard');
+    if(!bg) return h('div',{class:'rx-mc'},h('p',{class:'rx-mc-id'},idPretty()));
+    return h(fn?'button':'div',{type:fn?'button':null,class:'rx-mc'+(big?' big':''),onclick:fn||null,style:'background-image:url('+bg+')','aria-label':'D&D '+p.name+' roadside member card for '+S.name+', member number '+idPretty()+', valid thru '+thru},
+      h('span',{class:'rx-mc-plan'},p.name.toUpperCase()),
+      h('span',{class:'rx-mc-name'},S.name.toUpperCase()),
+      h('span',{class:'rx-mc-lbl'},'Member #'),
+      h('span',{class:'rx-mc-num'},idPretty()),
+      h('span',{class:'rx-mc-thru'},h('small',null,'VALID',h('br'),'THRU'),h('b',null,thru))); };
   const verified=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('aria-hidden','true'); v.setAttribute('class','rx-verified');
     v.innerHTML='<circle cx="12" cy="12" r="11" fill="#22C55E"/><circle cx="12" cy="12" r="11" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/><path d="M6.8 12.4l3.4 3.4 7-7.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>'; return v; };
   const siren=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 64 64'); v.setAttribute('aria-hidden','true'); v.setAttribute('class','rx-siren');

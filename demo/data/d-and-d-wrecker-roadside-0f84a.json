@@ -215,7 +215,8 @@
    "bandSide": "img/dd-wrecker-blue.webp",
    "cardTruck": "img/dd-wrecker-77.webp",
    "cardLogo": "img/dd-logo-cut.webp",
-   "appHero": "img/dd-hero-bridge-glow.webp"
+   "appHero": "img/dd-hero-bridge-glow.webp",
+   "memberCard": "img/dd-member-card.webp"
   },
   "faq": [
    [
