@@ -6216,6 +6216,38 @@ body.t-rx{margin:0;background:#000}
 .rx-tabs button.on{color:var(--red)}.rx-tabs button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--red);box-shadow:0 0 12px rgba(225,6,15,.9)}
 .rx-tabs button.on::after{content:"";position:absolute;bottom:4px;left:30%;right:30%;height:3px;border-radius:3px;background:#fff;opacity:.9}
 .rx-toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,10px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:.9rem;transition:.2s;max-width:90vw;text-align:center}.rx-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* rx: plain hero with the blue truck */
+.rx .rx-hero{background:linear-gradient(180deg,#141416 0%,#0b0b0c 70%,#070707 100%)}.rx .rx-hero::before{display:none}
+.rx .rx-hero::after{background:linear-gradient(90deg,rgba(7,7,7,.85) 0%,rgba(7,7,7,.45) 40%,rgba(7,7,7,0) 62%),linear-gradient(0deg,#070707 0%,transparent 30%)}
+.rx .rx-hero-truck{right:-16%;bottom:4%;width:78%;max-width:420px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.85))}
+/* bell dot */
+.rx-bell{position:relative}.rx-dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #050505}
+/* confirm */
+.rx-conf{padding:4px 16px;gap:0}.rx-conf>div{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--ln)}.rx-conf>div:last-child{border-bottom:0}
+.rx-conf-i{display:grid;place-items:center;width:44px;flex:none;color:#fff}.rx-conf small{display:block;color:var(--mu);font-size:.85rem}.rx-conf b{display:block;font-size:1.12rem;font-weight:700;line-height:1.25}
+.rx-textlink{display:inline-flex;align-items:center;justify-content:center;gap:4px;align-self:center;border:0;background:none;color:#fff;font-weight:600;font-size:.95rem;cursor:pointer;min-height:40px}.rx-textlink.u{text-decoration:underline;text-underline-offset:3px}
+.rx-fine svg{vertical-align:-2px}
+/* satellite map */
+.rx-sat{position:absolute;inset:0;overflow:hidden;background:#1b1d1a}.rx-sat .dd-osm-t img{position:absolute;width:256px;height:256px;max-width:none;filter:saturate(.85) brightness(.82)}
+.rx-route{position:absolute;left:calc(50% - 2000px);top:calc(50% - 2000px);width:4000px;height:4000px;pointer-events:none;z-index:2}
+.rx-pin{position:absolute;z-index:4;transform:translate(-50%,-92%);color:#FF2027;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}.rx-pin svg{fill:#FF2027;stroke:#fff;stroke-width:1.4}
+.rx-truck{position:absolute;z-index:5;display:grid;place-items:center;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,32,39,.55) 0%,rgba(255,32,39,.15) 60%,transparent 70%);color:#fff}
+.rx-truck svg{padding:6px;width:40px;height:40px;border-radius:50%;background:#1B3E8F;border:2px solid #fff}
+.rx-truck::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,32,39,.6);animation:ddPing 1.8s ease-out infinite}
+.rx .rx-sat .dd-osm-c{z-index:6}
+.rx-tinfo{position:absolute;right:14px;top:12px;z-index:7;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.75);font-size:.72rem;font-weight:700}
+.rx .rx-tbadge{border-radius:10px;padding:8px 12px;font-size:.85rem;letter-spacing:.06em;background:rgba(10,10,11,.85);border:1px solid rgba(255,255,255,.15)}
+.rx-trackp .rx-tmapwrap{height:44vh;max-height:400px}
+.rx .rx-tcard{margin-top:-26px}.rx .rx-tmeta{font-size:.9rem;letter-spacing:0;font-weight:500;color:#C9C9CF}.rx .rx-tmeta span:last-child{color:var(--mu);font-size:.85rem}.rx .rx-tcard h2{font-size:1.7rem}
+/* stepper with dots */
+.rx-dots{display:grid;grid-template-columns:repeat(4,1fr);margin-top:6px;position:relative}
+.rx-dots>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:#C9C9CF}
+.rx-dots>div::before{content:"";position:absolute;top:13px;right:50%;left:-50%;height:2px;background:#3a3a3f;z-index:0}.rx-dots>div:first-child::before{display:none}
+.rx-dots>div.done::before,.rx-dots>div.now::before{background:var(--red)}
+.rx-dots i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #5a5a60;background:#1c1c1f;color:#fff}
+.rx-dots .done i{background:var(--red);border-color:#ff9a9d}.rx-dots .now i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(225,6,15,.25)}
+.rx-dots .done span,.rx-dots .now span{color:#fff}
 .rx :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:600px){body.t-rx{background:#000}.rx{border-left:1px solid #1a1a1d;border-right:1px solid #1a1a1d}}
 @media (max-width:360px){.rx-quick button{font-size:.66rem}.rx-card-id b{font-size:1.1rem}}
@@ -7071,7 +7103,7 @@ html = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://web.squarecdn.com https://sandbox.web.squarecdn.com https://*.squarecdn.com https://js.squareup.com https://js.squareupsandbox.com https://*.cardinalcommerce.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.squarecdn.com; font-src https://fonts.gstatic.com https://*.squarecdn.com https://d1g145x70srn7h.cloudfront.net data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.weather.gov https://nominatim.openstreetmap.org https://pci-connect.squareup.com https://pci-connect.squareupsandbox.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com; form-action 'none'; base-uri 'none'; object-src 'none'; media-src https://assets.mixkit.co; frame-src https://www.google.com https://maps.google.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://web.squarecdn.com https://sandbox.web.squarecdn.com https://*.squarecdn.com https://js.squareup.com https://js.squareupsandbox.com https://*.cardinalcommerce.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.squarecdn.com; font-src https://fonts.gstatic.com https://*.squarecdn.com https://d1g145x70srn7h.cloudfront.net data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.weather.gov https://nominatim.openstreetmap.org https://router.project-osrm.org https://pci-connect.squareup.com https://pci-connect.squareupsandbox.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com; form-action 'none'; base-uri 'none'; object-src 'none'; media-src https://assets.mixkit.co; frame-src https://www.google.com https://maps.google.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com">
 <title>Website Preview | Riverbend Web Co.</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">

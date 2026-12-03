@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://web.squarecdn.com https://sandbox.web.squarecdn.com https://*.squarecdn.com https://js.squareup.com https://js.squareupsandbox.com https://*.cardinalcommerce.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.squarecdn.com; font-src https://fonts.gstatic.com https://*.squarecdn.com https://d1g145x70srn7h.cloudfront.net data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.weather.gov https://nominatim.openstreetmap.org https://pci-connect.squareup.com https://pci-connect.squareupsandbox.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com; form-action 'none'; base-uri 'none'; object-src 'none'; media-src https://assets.mixkit.co; frame-src https://www.google.com https://maps.google.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://web.squarecdn.com https://sandbox.web.squarecdn.com https://*.squarecdn.com https://js.squareup.com https://js.squareupsandbox.com https://*.cardinalcommerce.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.squarecdn.com; font-src https://fonts.gstatic.com https://*.squarecdn.com https://d1g145x70srn7h.cloudfront.net data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.weather.gov https://nominatim.openstreetmap.org https://router.project-osrm.org https://pci-connect.squareup.com https://pci-connect.squareupsandbox.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com; form-action 'none'; base-uri 'none'; object-src 'none'; media-src https://assets.mixkit.co; frame-src https://www.google.com https://maps.google.com https://*.squarecdn.com https://*.squareup.com https://*.squareupsandbox.com https://*.cardinalcommerce.com">
 <title>Website Preview | Riverbend Web Co.</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6463,6 +6463,38 @@ body.t-rx{margin:0;background:#000}
 .rx-tabs button.on{color:var(--red)}.rx-tabs button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--red);box-shadow:0 0 12px rgba(225,6,15,.9)}
 .rx-tabs button.on::after{content:"";position:absolute;bottom:4px;left:30%;right:30%;height:3px;border-radius:3px;background:#fff;opacity:.9}
 .rx-toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,10px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:.9rem;transition:.2s;max-width:90vw;text-align:center}.rx-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* rx: plain hero with the blue truck */
+.rx .rx-hero{background:linear-gradient(180deg,#141416 0%,#0b0b0c 70%,#070707 100%)}.rx .rx-hero::before{display:none}
+.rx .rx-hero::after{background:linear-gradient(90deg,rgba(7,7,7,.85) 0%,rgba(7,7,7,.45) 40%,rgba(7,7,7,0) 62%),linear-gradient(0deg,#070707 0%,transparent 30%)}
+.rx .rx-hero-truck{right:-16%;bottom:4%;width:78%;max-width:420px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.85))}
+/* bell dot */
+.rx-bell{position:relative}.rx-dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #050505}
+/* confirm */
+.rx-conf{padding:4px 16px;gap:0}.rx-conf>div{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--ln)}.rx-conf>div:last-child{border-bottom:0}
+.rx-conf-i{display:grid;place-items:center;width:44px;flex:none;color:#fff}.rx-conf small{display:block;color:var(--mu);font-size:.85rem}.rx-conf b{display:block;font-size:1.12rem;font-weight:700;line-height:1.25}
+.rx-textlink{display:inline-flex;align-items:center;justify-content:center;gap:4px;align-self:center;border:0;background:none;color:#fff;font-weight:600;font-size:.95rem;cursor:pointer;min-height:40px}.rx-textlink.u{text-decoration:underline;text-underline-offset:3px}
+.rx-fine svg{vertical-align:-2px}
+/* satellite map */
+.rx-sat{position:absolute;inset:0;overflow:hidden;background:#1b1d1a}.rx-sat .dd-osm-t img{position:absolute;width:256px;height:256px;max-width:none;filter:saturate(.85) brightness(.82)}
+.rx-route{position:absolute;left:calc(50% - 2000px);top:calc(50% - 2000px);width:4000px;height:4000px;pointer-events:none;z-index:2}
+.rx-pin{position:absolute;z-index:4;transform:translate(-50%,-92%);color:#FF2027;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}.rx-pin svg{fill:#FF2027;stroke:#fff;stroke-width:1.4}
+.rx-truck{position:absolute;z-index:5;display:grid;place-items:center;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,32,39,.55) 0%,rgba(255,32,39,.15) 60%,transparent 70%);color:#fff}
+.rx-truck svg{padding:6px;width:40px;height:40px;border-radius:50%;background:#1B3E8F;border:2px solid #fff}
+.rx-truck::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,32,39,.6);animation:ddPing 1.8s ease-out infinite}
+.rx .rx-sat .dd-osm-c{z-index:6}
+.rx-tinfo{position:absolute;right:14px;top:12px;z-index:7;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.75);font-size:.72rem;font-weight:700}
+.rx .rx-tbadge{border-radius:10px;padding:8px 12px;font-size:.85rem;letter-spacing:.06em;background:rgba(10,10,11,.85);border:1px solid rgba(255,255,255,.15)}
+.rx-trackp .rx-tmapwrap{height:44vh;max-height:400px}
+.rx .rx-tcard{margin-top:-26px}.rx .rx-tmeta{font-size:.9rem;letter-spacing:0;font-weight:500;color:#C9C9CF}.rx .rx-tmeta span:last-child{color:var(--mu);font-size:.85rem}.rx .rx-tcard h2{font-size:1.7rem}
+/* stepper with dots */
+.rx-dots{display:grid;grid-template-columns:repeat(4,1fr);margin-top:6px;position:relative}
+.rx-dots>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:#C9C9CF}
+.rx-dots>div::before{content:"";position:absolute;top:13px;right:50%;left:-50%;height:2px;background:#3a3a3f;z-index:0}.rx-dots>div:first-child::before{display:none}
+.rx-dots>div.done::before,.rx-dots>div.now::before{background:var(--red)}
+.rx-dots i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #5a5a60;background:#1c1c1f;color:#fff}
+.rx-dots .done i{background:var(--red);border-color:#ff9a9d}.rx-dots .now i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(225,6,15,.25)}
+.rx-dots .done span,.rx-dots .now span{color:#fff}
 .rx :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:600px){body.t-rx{background:#000}.rx{border-left:1px solid #1a1a1d;border-right:1px solid #1a1a1d}}
 @media (max-width:360px){.rx-quick button{font-size:.66rem}.rx-card-id b{font-size:1.1rem}}
@@ -12701,14 +12733,19 @@ function rdDriver(C){
         top?h('div',{class:'dv-steps'},[['assigned','Dispatched'],['enroute','On the way'],['arrived','Arrived'],['done','Done']].map(([k,t],i)=>h('span',{class:['assigned','enroute','arrived','done'].indexOf(r.status)>=i?'on':''},t))):null,
         top?note:null,
         top?h('button',{type:'button',class:'dv-go',onclick:()=>{ const ch={status:next[2],dnote:note.value.trim()}; if(next[2]==='arrived') ch.arr=Date.now(); if(next[2]==='done') ch.fin=Date.now(); upd(r,ch); }},rdI(next[1],24),h('span',null,next[0])):null,
-        top?h('p',{class:'dv-foot'},'The member and the office see each tap right away.'):null); };
+        top?h('p',{class:'dv-foot'},r.status==='arrived'?'The member and the office see each tap right away.':'While you\u2019re on this job, your phone\u2019s location is shared with the member so they can see you coming.'):null); };
     box.replaceChildren(...[
       h('div',{class:'dv-hi'},h('div',null,h('small',null,'D&D driver'),h('h1',null,'Hi, '+me.name.split(' ')[0])),h('button',{type:'button',class:'ad-shift'+(me.off?'':' on'),onclick:()=>{ const S2=rd(KEY); const t=S2.team.find(x=>x.name===me.name); t.off=!t.off; S2.log.unshift({t:Date.now(),txt:t.name+(t.off?' went off shift':' is on shift')}); wr(KEY,S2); draw(true); }},me.off?'Off shift':'On shift')),
       act.length?jobCard(act[0],true):h('section',{class:'dv-card dv-empty'},rdI('tow',32),h('h2',null,me.off?'You\'re off shift':'No job right now'),h('p',null,me.off?'Tap On shift when you start working.':'When the office dispatches you, the job shows up here.')),
       act.length>1?h('h3',{class:'dv-sub'},'Up next'):null,...act.slice(1).map(r=>jobCard(r,false)),
       h('p',{class:'dv-today'},done.length+' job'+(done.length===1?'':'s')+' finished today')].filter(Boolean));
   }
-  draw(true); setInterval(()=>draw(false),3000); addEventListener('storage',()=>draw(false));
+  let dWatch=null, lastShare=0;
+  const share=()=>{ const S0=rd(KEY), me=S0&&S0.team.find(t=>t.role==='Driver'&&slug(t.name)===who); if(!me||!navigator.geolocation) return; const all=[...(rd(QKEY)||[]).map(r=>Object.assign({live:true},r)),...S0.reqs]; const job=all.find(r=>r.driver===me.name&&/^(assigned|enroute)$/.test(r.status));
+    if(job&&dWatch==null) dWatch=navigator.geolocation.watchPosition(p=>{ if(Date.now()-lastShare<8000) return; lastShare=Date.now(); const S1=rd(KEY), m1=S1&&S1.team.find(t=>slug(t.name)===who); if(!m1) return; const a1=[...(rd(QKEY)||[]).map(r=>Object.assign({live:true},r)),...S1.reqs], j1=a1.find(r=>r.driver===m1.name&&/^(assigned|enroute)$/.test(r.status)); if(!j1) return;
+      const ch={tlat:p.coords.latitude,tlon:p.coords.longitude,tat:Date.now()}; if(j1.live){ const q=rd(QKEY)||[]; const x=q.find(y=>y.id===j1.id); if(x){ Object.assign(x,ch); wr(QKEY,q); } } else { const x=S1.reqs.find(y=>y.id===j1.id); if(x){ Object.assign(x,ch); wr(KEY,S1); } } },()=>{},{enableHighAccuracy:true,maximumAge:5000});
+    if(!job&&dWatch!=null){ navigator.geolocation.clearWatch(dWatch); dWatch=null; } };
+  draw(true); share(); setInterval(()=>{ draw(false); share(); },3000); addEventListener('storage',()=>draw(false));
   return h('div',{class:'pt nx dv'},h('header',{class:'dv-top'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'Driver'),h('span',{class:'dv-demo'},'Concept demo')),box);
 }
 /* ---------- D&D owner portal concept (?view=admin): sample members, edits stay in this browser ---------- */
@@ -13017,7 +13054,7 @@ Object.assign(RD_I,{
 /* ---------- D&D member app (?view=portal): light app style, sample account, talks to the owner portal on this device ---------- */
 Object.assign(RD_I,{other:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7','M12 17h.01'],chev:['m9 6 6 6-6 6'],filter:['M4 6h16','M7 12h10','M10 18h4'],calendar:['M4 5h16v16H4z','M4 10h16','M8 3v4','M16 3v4'],lock:['M6 11h12v10H6z','M8 11V7a4 4 0 0 1 8 0v4'],logout:['M15 4h4v16h-4','M10 8l-4 4 4 4','M6 12h11'],doc:['M6 3h9l4 4v14H6z','M14 3v5h5','M9 13h7','M9 17h7']});
 /* ---------- D&D member portal (?view=portal): black and red app, matches the owner's mockup; sample account, talks to the owner portal on this device ---------- */
-Object.assign(RD_I,{menu:['M4 7h16','M4 12h16','M4 17h16'],info:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M12 11v5','M12 8h.01'],cross:['M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14z','M12 2v3','M12 19v3','M2 12h3','M19 12h3','M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],chat:['M4 5h16v11H9l-5 4z'],receipt:['M6 3h12v18l-3-2-3 2-3-2-3 2z','M9 8h6','M9 12h6'],dots:['M5 12h.01','M12 12h.01','M19 12h.01'],idcard:['M3 6h18v12H3z','M7 10h4','M7 14h3','M14 10h3v4h-3z']});
+Object.assign(RD_I,{menu:['M4 7h16','M4 12h16','M4 17h16'],info:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M12 11v5','M12 8h.01'],cross:['M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14z','M12 2v3','M12 19v3','M2 12h3','M19 12h3','M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],chat:['M4 5h16v11H9l-5 4z'],receipt:['M6 3h12v18l-3-2-3 2-3-2-3 2z','M9 8h6','M9 12h6'],dots:['M5 12h.01','M12 12h.01','M19 12h.01'],send:['M22 2 11 13','M22 2l-7 20-4-9-9-4z'],idcard:['M3 6h18v12H3z','M7 10h4','M7 14h3','M14 10h3v4h-3z']});
 function rdPortal(C){
   const X=C.x, qs=new URLSearchParams(location.search), D=qs.get('d')||'', dq='?d='+encodeURIComponent(D), QK='ddQueue:'+D, VK='ddMember:'+D;
   const img=k=>/^img\/[a-z0-9._-]+$/.test((X.pics||{})[k]||'')?X.pics[k]:'';
@@ -13058,6 +13095,17 @@ function rdPortal(C){
     for(let dy=-2;dy<=2;dy++) for(let dx=-3;dx<=3;dx++){ const x=((tx+dx)%n+n)%n, y=ty+dy; if(y<0||y>=n) continue; const im=h('img',{alt:'',draggable:'false',loading:'lazy',src:'https://'+'abcd'[(x+y)%4]+'.basemaps.cartocdn.com/dark_all/'+z+'/'+x+'/'+y+'@2x.png'}); im.onerror=()=>{ im.style.visibility='hidden'; }; im.style.left='calc(50% + '+Math.round(dx*256-ox)+'px)'; im.style.top='calc(50% + '+Math.round(dy*256-oy)+'px)'; tiles.append(im); }
     const mpp=156543.03*Math.cos(lr)/n, r=acc?Math.min(260,Math.max(14,acc/mpp)):0;
     return h('div',{class:'dd-osm'+(live?' dd-live':'')},tiles,r?h('i',{class:'dd-osm-acc',style:'width:'+(2*r)+'px;height:'+(2*r)+'px'}):null,h('i',{class:'dd-osm-me'}),h('a',{class:'dd-osm-c',href:'https://www.openstreetmap.org/copyright',target:'_blank',rel:'noopener'},'\u00a9 OpenStreetMap \u00a9 CARTO')); }
+  /* satellite map that fits the member pin and, when the driver shares it, the truck and the road route */
+  const ROUTES={};
+  async function roadRoute(a,b){ const k=[a.lat,a.lon,b.lat,b.lon].map(x=>x.toFixed(3)).join(','); if(ROUTES[k]) return ROUTES[k]; try{ const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+b.lon+','+b.lat+';'+a.lon+','+a.lat+'?overview=full&geometries=geojson'); const j=await r.json(); const c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates; if(c&&c.length) return ROUTES[k]={pts:c.map(([lo,la])=>[la,lo]),min:Math.round(j.routes[0].duration/60)}; }catch(e){} return null; }
+  function satMap(me,truck,route,w,hh){ const proj=(la,lo,z)=>{ const n=Math.pow(2,z)*256, lr=la*Math.PI/180; return [(lo+180)/360*n,(1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n]; };
+    const pts=[me,truck].filter(Boolean); let z=17; if(truck){ for(z=17;z>4;z--){ const a=proj(me.lat,me.lon,z), b=proj(truck.lat,truck.lon,z); if(Math.abs(a[0]-b[0])<(w-130)&&Math.abs(a[1]-b[1])<(hh-160)) break; } } else z=me.acc&&me.acc>800?14:16;
+    const cl=pts.reduce((a,p)=>a+p.lat,0)/pts.length, cn=pts.reduce((a,p)=>a+p.lon,0)/pts.length, c=proj(cl,cn,z), n=Math.pow(2,z), tx=Math.floor(c[0]/256), ty=Math.floor(c[1]/256), tiles=h('div',{class:'dd-osm-t'});
+    for(let dy=-2;dy<=2;dy++) for(let dx=-3;dx<=3;dx++){ const x=((tx+dx)%n+n)%n, y=ty+dy; if(y<0||y>=n) continue; const im=h('img',{alt:'',draggable:'false',loading:'lazy',src:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+z+'/'+y+'/'+x}); im.onerror=()=>{ im.style.visibility='hidden'; }; im.style.left='calc(50% + '+Math.round((tx+dx)*256-c[0])+'px)'; im.style.top='calc(50% + '+Math.round((ty+dy)*256-c[1])+'px)'; tiles.append(im); }
+    const at=(la,lo,el)=>{ const p=proj(la,lo,z); el.style.left='calc(50% + '+Math.round(p[0]-c[0])+'px)'; el.style.top='calc(50% + '+Math.round(p[1]-c[1])+'px)'; return el; };
+    let line=null; if(truck){ const path=(route&&route.length?route:[[truck.lat,truck.lon],[me.lat,me.lon]]).map(([la,lo])=>{ const p=proj(la,lo,z); return (p[0]-c[0]+2000).toFixed(1)+','+(p[1]-c[1]+2000).toFixed(1); }).join(' ');
+      line=document.createElementNS('http://www.w3.org/2000/svg','svg'); line.setAttribute('class','rx-route'); line.setAttribute('viewBox','0 0 4000 4000'); line.innerHTML='<polyline points="'+path+'" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="'+path+'" fill="none" stroke="#FF1F26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'; }
+    return h('div',{class:'rx-sat'},tiles,line,at(me.lat,me.lon,h('span',{class:'rx-pin'},ic('pin',34))),truck?at(truck.lat,truck.lon,h('span',{class:'rx-truck'},ic('tow',26))):null,h('a',{class:'dd-osm-c',href:'https://www.esri.com/',target:'_blank',rel:'noopener'},'Imagery \u00a9 Esri'+(route?' \u00b7 Route OSRM':''))); }
   const mapsLink=(lat,lon)=>'https://maps.google.com/?q='+lat.toFixed(6)+','+lon.toFixed(6);
   const digits=String(C.phone||'').replace(/\D/g,'').slice(-10), TEL=digits?'tel:+1'+digits:'', SMS=digits?'sms:+1'+digits:'', PH=digits?'('+digits.slice(0,3)+') '+digits.slice(3,6)+'-'+digits.slice(6):'';
   const toastEl=h('div',{class:'rx-toast',role:'status','aria-live':'polite'});
@@ -13077,7 +13125,7 @@ function rdPortal(C){
   function drawTop(){ const home=cur==='home';
     topbar.replaceChildren(home?h('span',{class:'rx-top-l'}):h('button',{type:'button',class:'rx-back',onclick:back},ic('back',20),h('span',null,'Back')),
       CL?h('img',{class:'rx-logo'+(home?' home':''),src:CL,alt:'D&D Wrecker Service',onclick:()=>tab('home')}):null,
-      h('span',{class:'rx-top-r'},home?h('button',{type:'button',class:'rx-icb','aria-label':'Past requests',onclick:()=>go('history')},ic('bell',22)):null,h('button',{type:'button',class:'rx-icb','aria-label':'Menu',onclick:openMenu},ic('menu',24)))); }
+      h('span',{class:'rx-top-r'},h('button',{type:'button',class:'rx-icb rx-bell','aria-label':'Requests and updates',onclick:()=>activeReq()?go('track'):go('history')},ic('bell',24),activeReq()?h('i',{class:'rx-dot'}):null),h('button',{type:'button',class:'rx-icb','aria-label':'Menu',onclick:openMenu},ic('menu',24)))); }
   const sheet=h('div',{class:'rx-sheet',hidden:true,onclick:e=>{ if(e.target===sheet) sheet.hidden=true; }});
   function openMenu(){ sheet.replaceChildren(h('nav',{class:'rx-menu','aria-label':'Menu'},h('div',{class:'rx-menu-h'},h('b',null,'Menu'),h('button',{type:'button',class:'rx-icb','aria-label':'Close',onclick:()=>{ sheet.hidden=true; }},ic('x',22))),
       ...[['home','home','Home'],['card','card','My Card'],['help','headset','Help & Support'],['plan','shield','My Plan'],['vehicles','car','My Vehicles'],['perks','tag','Discounts'],['history','history','Past Requests'],['account','user','Account']].map(([k,i,t])=>h('button',{type:'button',class:'rx-mrow',onclick:()=>{ sheet.hidden=true; ['home','card','help','account'].includes(k)?tab(k):go(k); }},ic(i,22),h('span',null,t),ic('chev',18))),
@@ -13097,7 +13145,7 @@ function rdPortal(C){
   const SCR={
     home:()=>{ const p=plan(), a=activeReq();
       return h('div',{class:'rx-page rx-home'},
-        h('section',{class:'rx-hero'},T77?h('img',{class:'rx-hero-truck',src:T77,alt:'D&D Wrecker Service rotator tow truck'}):null,
+        h('section',{class:'rx-hero'},TRUCK?h('img',{class:'rx-hero-truck',src:TRUCK,alt:'D&D Wrecker Service blue tow truck'}):null,
           h('div',{class:'rx-hero-t'},h('p',null,'Welcome Back,'),h('h1',null,shortName()),h('p',{class:'rx-ok'},h('i',null,ic('check',12)),'Membership Active'))),
         a?h('button',{type:'button',class:'rx-live',onclick:()=>go('track')},h('i'),h('span',null,svcName(a.svc)+': '+STAT[a.status]),ic('chev',18)):null,
         btn(a?'Follow My Request':'Get Roadside Help','red big',()=>a?go('track'):tab('help'),'tow','arrow'),
@@ -13131,28 +13179,36 @@ function rdPortal(C){
             ...[[false,'Safe spot','Parking lot, driveway or side street'],[true,'Near traffic','Highway shoulder or busy road']].map(([u,t,d])=>h('button',{type:'button',class:'rx-opt'+(RQ.unsafe===u?' on':''),onclick:()=>{ RQ.unsafe=u; re(); }},h('i'),h('span',null,t,h('small',null,d))))),
           btn('Continue','red',()=>{ RQ.step=3; re(); },null,'arrow'),btn('Back','ghost',()=>{ RQ.step=1; re(); })]; }
       else { const v=S.vehicles.find(x=>x.id===RQ.veh)||S.vehicles[0]||{};
-        body=[h('section',{class:'rx-box rx-sum'},[['Service',svcName(RQ.svc)],['Location',LOC.txt],['Vehicle',[v.color,v.year,v.make].filter(Boolean).join(' ')],['Situation',RQ.unsafe?'Near traffic':'Safe spot'],RQ.det?['Details',RQ.det]:null,['Cost',RQ.svc!=='other'&&c.ok?'Included in your plan':'D&D quotes first']].filter(Boolean).map(([a,b])=>h('div',null,h('small',null,a),h('b',null,b)))),
+        body=[h('section',{class:'rx-box rx-conf'},[[RQ.svc==='other'?'dots':'tow','Service',svcName(RQ.svc)],['pin','Location',LOC.txt],['car','Vehicle',[[v.year,v.make].filter(Boolean).join(' '),v.color].filter(Boolean).join(' · ')],['shield','Situation',RQ.unsafe?'Near traffic':'Safe spot'],RQ.det?['chat','Details',RQ.det]:null,['dollar','Coverage',RQ.svc!=='other'&&c.ok?'Included in your plan':'D&D gives you the price first']].filter(Boolean).map(([i2,a,b])=>h('div',null,h('span',{class:'rx-conf-i'},ic(i2,30)),h('span',null,h('small',null,a),h('b',null,b))))),
           btn('Send Request','red',()=>{ const r={id:'R-'+String(Date.now()).slice(-5),svc:RQ.svc,loc:LOC.txt,lat:LOC.lat,lon:LOC.lon,t:Date.now(),name:S.name,phone:S.phone,veh:[v.color,v.year,v.make].filter(Boolean).join(' '),det:RQ.det.trim(),status:'new',pri:RQ.unsafe?'Urgent':'Standard',mine:true,gps:LOC.gps,acc:LOC.acc};
-            try{ const q=queue(); q.unshift(r); localStorage.setItem(QK,JSON.stringify(q.slice(0,20))); }catch(e){} Object.assign(RQ,{svc:'',det:'',unsafe:false,step:1}); stack=[]; cur='track'; curArg=null; render(); },'tow','arrow'),
-          btn('Back','ghost',()=>{ RQ.step=2; re(); }),h('p',{class:'rx-fine'},'Demo: no truck is sent.')]; }
+            try{ const q=queue(); q.unshift(r); localStorage.setItem(QK,JSON.stringify(q.slice(0,20))); }catch(e){} Object.assign(RQ,{svc:'',det:'',unsafe:false,step:1}); stack=[]; cur='track'; curArg=null; render(); },'send'),
+          h('button',{type:'button',class:'rx-textlink',onclick:()=>{ RQ.step=2; re(); }},ic('back',16),'Back'),h('p',{class:'rx-fine'},ic('info',14),' Demo: no truck is sent.')]; }
+      if(st===3) return h('div',{class:'rx-page'},head('Confirm Your Request','Please review your information before submitting.'),...body);
       return h('div',{class:'rx-page'},head('Request Roadside Help','Tell us what you need and we\u2019ll be on the way.'),stepper,...body); },
 
     track:()=>{ const r=activeReq()||queue().find(x=>x.mine);
       if(!r) return h('div',{class:'rx-page'},head('No Open Request'),btn('Get Roadside Help','red big',()=>tab('help'),'tow','arrow'));
-      const lv=({new:0,assigned:1,enroute:2,arrived:3,done:4,canceled:-1})[r.status]??0, eta=r.eta&&r.at?tm(r.at+r.eta*6e4):'';
-      const mapBox=h('div',{class:'rx-tmap'}); const drawMap=live=>{ if(r.lat!=null) mapBox.replaceChildren(osmMap(r.lat,r.lon,r.acc,live)); else mapBox.replaceChildren(h('p',{class:'rx-nomap'},r.loc)); }; drawMap(false);
-      if(r.gps&&navigator.geolocation&&lv>=0&&lv<4) watchId=navigator.geolocation.watchPosition(p=>{ if(!mapBox.isConnected) return; r.lat=p.coords.latitude; r.lon=p.coords.longitude; r.acc=p.coords.accuracy; drawMap(true); },()=>{},{enableHighAccuracy:true,maximumAge:10000});
+      const lv=({new:0,assigned:1,enroute:2,arrived:3,done:4,canceled:-1})[r.status]??0, eta=r.eta&&r.at?tm(r.at+r.eta*6e4):'', open=lv>=0&&lv<4;
+      const mapBox=h('div',{class:'rx-tmap'}), info=h('span',{class:'rx-tinfo',hidden:true});
+      const me=()=>r.lat!=null?{lat:r.lat,lon:r.lon,acc:r.acc}:null, tk=()=>open&&lv>=1&&r.tlat!=null&&Date.now()-(r.tat||0)<10*6e4?{lat:r.tlat,lon:r.tlon}:null;
+      let lastKey='';
+      const drawMap=async()=>{ const m=me(); if(!m){ mapBox.replaceChildren(h('p',{class:'rx-nomap'},r.loc)); return; } const t=tk(), w=mapBox.clientWidth||400, hh=mapBox.clientHeight||330;
+        mapBox.replaceChildren(satMap(m,t,null,w,hh)); info.hidden=!t; if(t) info.textContent='Live truck location';
+        if(t){ const rt=await roadRoute(m,t); if(rt&&mapBox.isConnected){ mapBox.replaceChildren(satMap(m,t,rt.pts,w,hh)); info.textContent='About '+rt.min+' min away by road'; } } };
+      requestAnimationFrame(drawMap);
+      if(r.gps&&navigator.geolocation&&open) watchId=navigator.geolocation.watchPosition(p=>{ if(!mapBox.isConnected) return; const moved=r.lat==null||Math.abs(r.lat-p.coords.latitude)+Math.abs(r.lon-p.coords.longitude)>.0005; r.lat=p.coords.latitude; r.lon=p.coords.longitude; r.acc=p.coords.accuracy; if(moved) drawMap(); },()=>{},{enableHighAccuracy:true,maximumAge:15000});
       const ago=h('span',null); const tick=()=>{ const m=Math.max(0,Math.round((Date.now()-r.t)/6e4)); ago.textContent=m<1?'Sent just now':'Sent '+m+' min ago'; }; tick();
-      clearInterval(poll); const sig=r.status+'|'+(r.driver||'')+'|'+(r.eta||''); poll=setInterval(()=>{ if(cur!=='track'){ clearInterval(poll); return; } tick(); const x=queue().find(y=>y.id===r.id)||{}; if((x.status||'')+'|'+(x.driver||'')+'|'+(x.eta||'')!==sig) render(); },3000);
-      return h('div',{class:'rx-page'},
-        h('div',{class:'rx-tmapwrap'},mapBox,h('span',{class:'rx-tbadge'+(lv>=0&&lv<4?' live':'')},h('i'),lv>=0&&lv<4?'LIVE':'CLOSED')),
-        h('section',{class:'rx-box rx-tcard'},h('div',{class:'rx-tmeta'},h('span',null,svcName(r.svc).toUpperCase()+' \u00b7 '+r.id),ago),h('h2',null,lv===-1?'Request canceled':STAT[r.status]),
-          lv>=1&&r.driver?h('p',{class:'rx-tsub'},r.driver+(r.truck?' \u00b7 '+r.truck:'')):h('p',{class:'rx-tsub'},r.loc),
-          lv===2&&eta?h('p',{class:'rx-eta'},h('small',null,'ARRIVING AROUND'),h('b',null,eta)):null,
-          h('div',{class:'rx-prog'},['Sent','Assigned','On the way','Arrived'].map((t,i)=>h('div',{class:lv>=0&&i<=Math.min(lv,3)?'on':lv>=0&&i===lv+1?'next':''},h('i'),h('span',null,t))))),
+      clearInterval(poll); const sig=r.status+'|'+(r.driver||'')+'|'+(r.eta||''); poll=setInterval(()=>{ if(cur!=='track'){ clearInterval(poll); return; } tick(); const x=queue().find(y=>y.id===r.id)||{}; if((x.status||'')+'|'+(x.driver||'')+'|'+(x.eta||'')!==sig){ render(); return; }
+        const k=[x.tlat,x.tlon].map(v=>v==null?'':(+v).toFixed(4)).join(','); if(k!==lastKey){ lastKey=k; r.tlat=x.tlat; r.tlon=x.tlon; r.tat=x.tat; drawMap(); } },4000);
+      const title=lv===-1?'Request canceled':lv>=4?'All done':lv===3?'Your driver is here':lv===2?'Driver on the way':lv===1?'Driver assigned':'Finding your driver';
+      return h('div',{class:'rx-page rx-trackp'},
+        h('div',{class:'rx-tmapwrap'},mapBox,h('span',{class:'rx-tbadge'+(open?' live':'')},h('i'),open?'LIVE':'CLOSED'),info),
+        h('section',{class:'rx-box rx-tcard'},h('div',{class:'rx-tmeta'},h('span',null,'Request #'+r.id),ago),h('h2',null,title),
+          lv>=1&&r.driver?h('p',{class:'rx-tsub'},r.driver+(r.truck?' · '+r.truck:'')+(lv===2&&eta?' · around '+eta:'')):null,
+          h('div',{class:'rx-dots'},['Sent','Assigned','On the way','Arrived'].map((t,i)=>{ const done=lv>=0&&(i<lv||(lv>=3&&i===3)), now=lv>=0&&i===lv&&lv<3; return h('div',{class:done?'done':now?'now':''},h('i',null,done?ic('check',14):null),h('span',null,t)); }))),
         TEL?link('Call D&D '+PH,'red',TEL,'phone'):null,
-        r.lat!=null&&lv>=0&&lv<4&&SMS?link('Text My Location to D&D','outline',SMS+'?&body='+encodeURIComponent('D&D member '+S.name+' ('+memberId()+') needs help here: '+mapsLink(r.lat,r.lon)),'pin'):null,
-        lv>=0&&lv<3?btn('Cancel Request','ghost',()=>{ try{ const q=queue(); const x=q.find(y=>y.id===r.id); if(x){ x.status='canceled'; localStorage.setItem(QK,JSON.stringify(q)); } }catch(e){} toast('Request canceled'); tab('home'); }):btn('Done','outline',()=>tab('home'))); },
+        r.lat!=null&&open&&SMS?link('Text my location to D&D','outline',SMS+'?&body='+encodeURIComponent('D&D member '+S.name+' ('+memberId()+') needs help here: '+mapsLink(r.lat,r.lon)),'pin'):null,
+        lv>=0&&lv<3?h('button',{type:'button',class:'rx-textlink u',onclick:()=>{ try{ const q=queue(); const x=q.find(y=>y.id===r.id); if(x){ x.status='canceled'; localStorage.setItem(QK,JSON.stringify(q)); } }catch(e){} toast('Request canceled'); tab('home'); }},'Cancel Request'):btn('Done','outline',()=>tab('home'))); },
 
     card:()=>h('div',{class:'rx-page'},head('Your Membership Card','Your active membership information.'),mcard(true),
       btn('Copy Member ID','outline',async()=>{ try{ await navigator.clipboard.writeText(memberId()); toast('Member ID copied'); }catch(e){ toast(memberId()); } },'copy'),
