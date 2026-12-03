@@ -106,6 +106,7 @@ function build(d){
   if(C.variant==='roadside'){ document.body.className='t-rd'; const pg=roadside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); rdNav(pg); return; }
   if(C.variant==='realty'){ document.body.className='t-rt'; const pg=realty(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='cloud'){ clAge(C); document.body.className='t-cl'; const pg=cloudShop(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(/^kruz kitelinger\b/i.test(C.name||'')){ location.replace('/kruz/'); return; }
   if(/^zephyr\b/i.test(C.name)) C.variant='zephyr';
   if(/^spirited\b/i.test(C.name)){ document.body.className='t-sp'; const pg=spirited(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(/^mountain\s?top\b/i.test(C.name)){ document.body.className='t-mt'; const pg=mountaintop2(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
