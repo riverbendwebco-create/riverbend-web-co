@@ -5727,7 +5727,7 @@ function rdPortal(C){
   function go(k,arg,replace){ if(!replace) stack.push([cur,curArg]); cur=k; curArg=arg; render(); }
   function back(){ const p=stack.pop(); if(p){ cur=p[0]; curArg=p[1]; } else { cur='home'; curArg=null; } render(); }
   function tab(k){ stack=[]; cur=k; curArg=null; render(); }
-  const TABOF={home:'home',card:'card',help:'help',request:'help',track:'help',account:'account',plan:'account',plans:'account',change:'account',profile:'account',vehicles:'account',history:'account',perks:'home',perk:'home',payments:'account'};
+  const TABOF={home:'home',card:'card',help:'help',request:'help',track:'help',account:'account',plan:'account',plans:'account',change:'account',profile:'account',vehicles:'account',history:'account',perks:'perks',perk:'perks',payments:'account'};
   const topbar=h('header',{class:'rx-top'});
   function drawTop(){ const home=cur==='home'; topbar.classList.toggle('home',home);
     topbar.replaceChildren(home?h('span',{class:'rx-top-l'}):h('button',{type:'button',class:'rx-back',onclick:back},ic('back',20),h('span',null,'Back')),
@@ -5871,7 +5871,7 @@ function rdPortal(C){
   };
 
   if(qs.get('screen')==='join'||qs.get('screen')==='login'){ document.body.className='t-rx'; history.replaceState(null,'',dq+'&view=portal'); }
-  const TABS=[['home','home','Home'],['card','card','Card'],['help','headset','Help'],['account','user','Account']];
+  const TABS=[['home','home','Home'],['card','card','Card'],['perks','tag','Discounts'],['account','user','Account']];
   const tabs=h('nav',{class:'rx-tabs','aria-label':'Member menu'},TABS.map(([k,i,t])=>{ const b=h('button',{type:'button',onclick:()=>tab(k)},ic(i,22),h('span',null,t)); navBtns[k]=b; return b; }));
   const ribbon=h('div',{class:'rx-ribbon'},h('span',null,'D&D member portal \u00b7 sample account'),h('span',null,h('a',{href:dq+'&view=admin'},'Owner'),h('a',{href:dq},'Website')));
   const app=h('div',{class:'rx'},ribbon,topbar,view,tabs,sheet,toastEl);
