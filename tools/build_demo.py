@@ -6269,10 +6269,10 @@ body.t-rx{margin:0;background:#000}
 .rx .rx-hero.img::after{background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 18%)}
 .rx-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .rx .rx-hero.img::after{background:linear-gradient(0deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,.55) 24%,rgba(5,5,5,0) 46%)}
-.rx-hero-in{position:absolute;left:16px;right:16px;bottom:10px;z-index:3}
+.rx-hero-in{position:absolute;left:16px;right:16px;bottom:2px;z-index:3}
 .rx-hero-in p{margin:0;font-size:.95rem;font-weight:600;text-shadow:0 1px 6px #000}
 .rx-hero-in h1{margin:0 0 4px;font-size:2rem;font-weight:800;font-style:italic;letter-spacing:-.02em;line-height:1;text-shadow:0 2px 10px #000}
-.rx-hero-in .rx-ok{font-size:.95rem!important}.rx-hero-in .rx-verified{width:20px;height:20px}
+.rx-hero-in .rx-ok{font-size:.95rem!important;margin-bottom:0!important}.rx-hero-in .rx-verified{width:20px;height:20px;filter:drop-shadow(0 0 5px rgba(34,197,94,.6))}
 .rx .rx-hero.img+.rx-help,.rx .rx-hero.img~.rx-live{margin-top:-2px}
 .rx-help{display:flex;align-items:center;gap:14px;width:100%;min-height:78px;padding:10px 18px 12px;border:0;border-radius:20px;background:#C41E26;box-shadow:inset 0 -4px 0 #A3141B,0 10px 24px -12px rgba(196,30,38,.9);color:#fff;cursor:pointer;text-align:center;transition:transform .12s,filter .15s}
 .rx-help:hover{filter:brightness(1.06)}.rx-help:active{transform:translateY(1px);box-shadow:inset 0 -2px 0 #A3141B}
