@@ -63,7 +63,7 @@ button{font:inherit;color:inherit}
 @keyframes run{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.run{animation:none;opacity:0}}
 .hero::after{content:"";position:absolute;right:8vw;bottom:10vh;width:min(46vw,640px);aspect-ratio:1;border-radius:50%;z-index:0;background:radial-gradient(circle,rgba(31,107,255,.28),transparent 65%);pointer-events:none}
-.copy h1{margin:0;font-weight:400;font-size:clamp(3rem,5.4vw,5.6rem);line-height:.98;letter-spacing:-.025em}
+.copy h1{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.copy .role:first-of-type{margin-top:0}.copy h1.x{margin:0;font-weight:400;font-size:clamp(3rem,5.4vw,5.6rem);line-height:.98;letter-spacing:-.025em}
 .copy h1 b{font-weight:600}
 .role{margin:12px 0 0;line-height:1.15;font-size:clamp(1.4rem,2.4vw,2rem);font-weight:400;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .role .it{color:var(--or);font-size:1.15em}
@@ -228,8 +228,10 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;
   .links{display:none}
   .hint{display:none!important}
   .mark.lg{width:54px;height:54px}
-  .copy{top:auto;bottom:5vh;width:auto;right:max(5vw,18px)}
-  .copy h1{font-size:clamp(2.4rem,10.5vw,4rem)}
+  .hero{min-height:0}
+  .copy{position:relative;left:auto;right:auto;bottom:auto;top:auto;width:auto;margin:0 max(5vw,18px);padding:calc(66px + 13vw + min(46vh,96vw) - 28px) 0 34px}
+  .copy h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .copy .role:first-of-type{margin-top:0}
   .ghost{top:66px;left:0;right:0;text-align:center;font-size:15.5vw;-webkit-text-stroke:1px #f4f8ff}
   .head{right:-24vw;top:calc(66px + 13vw);bottom:auto;height:min(46vh,96vw)}
   .hero::after{right:-6vw;top:12vh;bottom:auto;width:80vw}
@@ -454,7 +456,7 @@ function layout(){
   cw=narrow?Math.min(190,W*.44,H*.21):Math.min(210,W*.15,H*.2);ch=cw*1.4;
   badge.style.setProperty('--cw',cw+'px');badge.style.setProperty('--ch',ch+'px');
   anchor={x:Math.max(W*.05,18)+cw/2,y:-12}; // top left, where the KK mark was
-  ropeLen=narrow?Math.min(Math.max(178,H*.21),document.querySelector('.copy').offsetTop-ch-18):Math.min(Math.max(100,H*.115),document.querySelector('.copy').offsetTop-ch-18);seg=ropeLen/N;
+  ropeLen=narrow?Math.min(Math.max(178,H*.21),(document.querySelector('.copy .role').getBoundingClientRect().top-hero.getBoundingClientRect().top)-ch-18):Math.min(Math.max(100,H*.115),(document.querySelector('.copy .role').getBoundingClientRect().top-hero.getBoundingClientRect().top)-ch-18);seg=ropeLen/N;
   hint.style.left=(anchor.x+cw/2+28)+'px';hint.style.top=(anchor.y+ropeLen+ch*.55)+'px';hint.style.transform='';
 }
 function init(){
