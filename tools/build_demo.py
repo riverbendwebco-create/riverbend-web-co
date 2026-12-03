@@ -6270,9 +6270,7 @@ body.t-rx{margin:0;background:#000}
 .rx-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .rx .rx-hero.img::after{background:linear-gradient(0deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,.55) 24%,rgba(5,5,5,0) 46%)}
 .rx-lights{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen}
-.rx-lights i{position:absolute;width:4.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.95) 0%,rgba(255,150,40,.55) 22%,rgba(255,120,20,.18) 45%,rgba(255,110,0,0) 70%);animation:rxGlow 3s ease-in-out infinite alternate}
-@keyframes rxGlow{0%{opacity:.55;transform:translate(-50%,-50%) scale(.85)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
-@media (prefers-reduced-motion:reduce){.rx-lights i{animation:none;opacity:.8}}
+.rx-lights i{position:absolute;width:calc(3.2% * var(--s,1));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,246,220,.95) 0 9%,rgba(255,176,60,.7) 18%,rgba(255,130,20,.28) 38%,rgba(255,110,0,0) 68%)}.rx-lights i.w{background:radial-gradient(circle,rgba(255,255,255,.95) 0 10%,rgba(225,238,255,.6) 22%,rgba(200,220,255,.2) 42%,rgba(200,220,255,0) 70%)}.rx-lights i.r{background:radial-gradient(circle,rgba(255,220,210,.9) 0 8%,rgba(255,40,30,.6) 20%,rgba(230,20,10,.22) 40%,rgba(200,0,0,0) 68%)}
 .rx-hero-in{position:absolute;left:16px;right:16px;bottom:2px;z-index:3}
 .rx-hero-in p{margin:0;font-size:.95rem;font-weight:600;text-shadow:0 1px 6px #000}
 .rx-hero-in h1{margin:0 0 4px;font-size:2rem;font-weight:800;font-style:italic;letter-spacing:-.02em;line-height:1;text-shadow:0 2px 10px #000}
