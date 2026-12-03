@@ -6495,6 +6495,12 @@ body.t-rx{margin:0;background:#000}
 .rx-dots i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #5a5a60;background:#1c1c1f;color:#fff}
 .rx-dots .done i{background:var(--red);border-color:#ff9a9d}.rx-dots .now i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(225,6,15,.25)}
 .rx-dots .done span,.rx-dots .now span{color:#fff}
+.rx .rx-hero{height:260px;display:flex;flex-direction:column;justify-content:flex-end}
+.rx .rx-hero-truck{bottom:auto;top:10px;right:2%;width:66%;max-width:380px}
+.rx .rx-hero::after{background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,.75) 32%,rgba(7,7,7,0) 60%)}
+.rx .rx-hero-t{padding:0 18px 6px}.rx .rx-hero-t h1{margin-bottom:8px}
+.rx .rx-ok{gap:8px;font-size:1.05rem!important;font-weight:800!important;color:#4ADE80;letter-spacing:.01em}
+.rx-verified{width:24px;height:24px;flex:none;filter:drop-shadow(0 0 6px rgba(34,197,94,.55))}
 .rx-help{display:flex;align-items:center;gap:14px;width:100%;min-height:78px;padding:10px 18px 12px;border:0;border-radius:20px;background:#C41E26;box-shadow:inset 0 -4px 0 #A3141B,0 10px 24px -12px rgba(196,30,38,.9);color:#fff;cursor:pointer;text-align:center;transition:transform .12s,filter .15s}
 .rx-help:hover{filter:brightness(1.06)}.rx-help:active{transform:translateY(1px);box-shadow:inset 0 -2px 0 #A3141B}
 .rx-siren{width:46px;height:46px;flex:none}.rx-help-bar{width:2px;align-self:stretch;margin:4px 0;background:rgba(255,255,255,.9);flex:none}
@@ -13144,6 +13150,8 @@ function rdPortal(C){
     return h(fn?'button':'div',{type:fn?'button':null,class:'rx-card'+(big?' big':''),onclick:fn||null,'aria-label':'D&D '+p.name+' member card for '+S.name},
       h('div',{class:'rx-card-l'},CL?h('img',{src:CL,alt:''}):null,h('i',{class:'rx-chip','aria-hidden':'true'}),fn?h('span',{class:'rx-card-more'},'View Card Details',ic('chev',14)):h('span',{class:'rx-card-since'},'MEMBER SINCE '+since,h('b',null,S.name.toUpperCase()))),
       h('div',{class:'rx-card-r'},h('p',{class:'rx-card-tier'},p.name.toUpperCase(),h('small',null,'ROADSIDE MEMBER')),h('div',{class:'rx-card-id'},fn?h('small',null,'Member #'):null,h('b',null,idPretty()),fn?h('span',null,S.name.toUpperCase()):null),h('p',{class:'rx-card-thru'},h('small',null,'VALID',h('br'),'THRU'),thru))); };
+  const verified=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('aria-hidden','true'); v.setAttribute('class','rx-verified');
+    v.innerHTML='<path fill="#22C55E" d="M12 1.5l2.5 1.8 3.1-.2 1 2.9 2.6 1.7-.7 3 .7 3-2.6 1.7-1 2.9-3.1-.2L12 22.5l-2.5-1.8-3.1.2-1-2.9-2.6-1.7.7-3-.7-3 2.6-1.7 1-2.9 3.1.2z"/><path d="M7.6 12.3l3 3 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'; return v; };
   const siren=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 64 64'); v.setAttribute('aria-hidden','true'); v.setAttribute('class','rx-siren');
     v.innerHTML='<g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M32 4v8"/><path d="M15 10l5 7"/><path d="M49 10l-5 7"/><path d="M5 25l8 4"/><path d="M59 25l-8 4"/></g><path fill="#fff" d="M17 54V40a15 15 0 0 1 30 0v14z"/><path fill="none" stroke="#C41E26" stroke-width="3.2" stroke-linecap="round" d="M25 52V40a7 7 0 0 1 7-7"/><rect fill="#fff" x="10" y="54" width="44" height="8" rx="1.5"/>'; return v; };
   const helpBtn=a=>h('button',{type:'button',class:'rx-help',onclick:()=>a?go('track'):tab('help')},siren(),h('i',{class:'rx-help-bar','aria-hidden':'true'}),h('span',{class:'rx-help-t'},h('b',null,a?'FOLLOW MY REQUEST':'GET ROADSIDE HELP'),h('small',null,a?STAT[a.status].toUpperCase():'24/7 \u00b7 REAL DISPATCH SUPPORT')),ic('arrow',28));
@@ -13154,7 +13162,7 @@ function rdPortal(C){
     home:()=>{ const p=plan(), a=activeReq();
       return h('div',{class:'rx-page rx-home'},
         h('section',{class:'rx-hero'},TRUCK?h('img',{class:'rx-hero-truck',src:TRUCK,alt:'D&D Wrecker Service blue tow truck'}):null,
-          h('div',{class:'rx-hero-t'},h('p',null,'Welcome Back,'),h('h1',null,shortName()),h('p',{class:'rx-ok'},h('i',null,ic('check',12)),'Membership Active'))),
+          h('div',{class:'rx-hero-t'},h('p',null,'Welcome Back,'),h('h1',null,shortName()),h('p',{class:'rx-ok'},verified(),'Membership Active'))),
         a?h('button',{type:'button',class:'rx-live',onclick:()=>go('track')},h('i'),h('span',null,svcName(a.svc)+': '+STAT[a.status]),ic('chev',18)):null,
         helpBtn(a),
         mcard(false,()=>tab('card')),

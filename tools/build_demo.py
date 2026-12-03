@@ -6248,6 +6248,12 @@ body.t-rx{margin:0;background:#000}
 .rx-dots i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #5a5a60;background:#1c1c1f;color:#fff}
 .rx-dots .done i{background:var(--red);border-color:#ff9a9d}.rx-dots .now i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(225,6,15,.25)}
 .rx-dots .done span,.rx-dots .now span{color:#fff}
+.rx .rx-hero{height:260px;display:flex;flex-direction:column;justify-content:flex-end}
+.rx .rx-hero-truck{bottom:auto;top:10px;right:2%;width:66%;max-width:380px}
+.rx .rx-hero::after{background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,.75) 32%,rgba(7,7,7,0) 60%)}
+.rx .rx-hero-t{padding:0 18px 6px}.rx .rx-hero-t h1{margin-bottom:8px}
+.rx .rx-ok{gap:8px;font-size:1.05rem!important;font-weight:800!important;color:#4ADE80;letter-spacing:.01em}
+.rx-verified{width:24px;height:24px;flex:none;filter:drop-shadow(0 0 6px rgba(34,197,94,.55))}
 .rx-help{display:flex;align-items:center;gap:14px;width:100%;min-height:78px;padding:10px 18px 12px;border:0;border-radius:20px;background:#C41E26;box-shadow:inset 0 -4px 0 #A3141B,0 10px 24px -12px rgba(196,30,38,.9);color:#fff;cursor:pointer;text-align:center;transition:transform .12s,filter .15s}
 .rx-help:hover{filter:brightness(1.06)}.rx-help:active{transform:translateY(1px);box-shadow:inset 0 -2px 0 #A3141B}
 .rx-siren{width:46px;height:46px;flex:none}.rx-help-bar{width:2px;align-self:stretch;margin:4px 0;background:rgba(255,255,255,.9);flex:none}
