@@ -6318,7 +6318,29 @@ button.ddp-row{cursor:pointer}.ddp-row>span{min-width:0}.ddp-row small{display:b
 .ddp-prog .on i{background:#E5342A}.ddp-prog .on span{color:#fff}.ddp-prog .next i{background:linear-gradient(90deg,#E5342A 0%,#2A2A2E 0%);background-size:200% 100%;animation:ddpLoad 1.6s linear infinite;background-image:linear-gradient(90deg,#2A2A2E 0%,#E5342A 50%,#2A2A2E 100%)}
 @keyframes ddpLoad{from{background-position:100% 0}to{background-position:-100% 0}}
 .ddp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.ddp-two>:only-child{grid-column:1/-1}
-@media (prefers-reduced-motion:reduce){.ddp-page,.ddp-btn.help.big::after,.ddp .dd-osm-me::after,.ddp-prog .next i,.ddp-tbadge.live i{animation:none}}
+/* ddp: carbon fiber card with traced glowing edge, spotlit tabs */
+@property --ddpA{syntax:'<angle>';inherits:false;initial-value:0deg}
+.ddp .ddp-metal{position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.12);
+ background:linear-gradient(120deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 60%,rgba(255,255,255,.06) 100%),
+ linear-gradient(27deg,#151515 5px,transparent 5px) 0 5px,linear-gradient(207deg,#151515 5px,transparent 5px) 10px 0,
+ linear-gradient(27deg,#262626 5px,transparent 5px) 0 10px,linear-gradient(207deg,#262626 5px,transparent 5px) 10px 5px,
+ linear-gradient(90deg,#1c1c1c 10px,transparent 10px),
+ linear-gradient(#1e1e1e 25%,#1a1a1a 25%,#1a1a1a 50%,transparent 50%,transparent 75%,#292929 75%,#292929);
+ background-color:#131313;background-size:100% 100%,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px}
+.ddp .ddp-metal::before,.ddp .ddp-metal::after{content:"";position:absolute;inset:-1px;z-index:2;pointer-events:none;padding:2px;
+ background:conic-gradient(from var(--ddpA),rgba(255,255,255,.18) 0deg,rgba(255,255,255,.18) 200deg,rgba(255,255,255,.6) 280deg,#fff 330deg,#fff 345deg,rgba(255,255,255,.18) 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ animation:ddpTrace 4.5s linear infinite}
+.ddp .ddp-metal::after{inset:-4px;filter:blur(8px);opacity:1;padding:5px}
+@keyframes ddpTrace{to{--ddpA:360deg}}
+.ddp .ddp-metal>*{position:relative;z-index:1}
+.ddp .ddp-metal-t span{color:#E6E6EA}.ddp .ddp-metal-b small{color:#9A9AA2}
+/* tabs: spotlight on the active button */
+.ddp-tabs button{position:relative;overflow:hidden;transition:color .2s}
+.ddp-tabs button::before{content:"";position:absolute;left:50%;top:-30px;width:110px;height:70px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0));opacity:0;transition:opacity .25s;pointer-events:none}
+.ddp-tabs button.on::before{opacity:1}
+.ddp-tabs button.on{border-top-color:#fff;text-shadow:0 0 12px rgba(255,255,255,.55)!important}
+@media (prefers-reduced-motion:reduce){.ddp .ddp-metal::before,.ddp .ddp-metal::after,.ddp-page,.ddp-btn.help.big::after,.ddp .dd-osm-me::after,.ddp-prog .next i,.ddp-tbadge.live i{animation:none}}
 .ddp-hi{font-size:2.1rem;margin-top:8px}.ddp-btn.help{letter-spacing:.01em}.ddp-card{border:1px solid #2C2C30}
 @media (min-width:640px){body.t-ddp{background:#000}.ddp{border-left:1px solid var(--ln);border-right:1px solid var(--ln)}}
 @media (prefers-reduced-motion:reduce){.ddp-toast{transition:none}}
