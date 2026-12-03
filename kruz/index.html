@@ -257,11 +257,15 @@ footer{padding:28px max(5vw,18px);border-top:1px solid var(--line);display:flex;
     <defs>
       <linearGradient id="strap" x1="0" x2="1"><stop offset="0" stop-color="#0b3fd1"/><stop offset=".5" stop-color="#2f7bff"/><stop offset="1" stop-color="#0b3fd1"/></linearGradient>
       <path id="rp" d=""/>
+      <filter id="rpsh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/><feOffset dx="2" dy="4"/></filter>
     </defs>
-    <use href="#rp" stroke="rgba(0,0,0,.45)" stroke-width="26" fill="none" transform="translate(6 10)" stroke-linecap="round"/>
-    <use href="#rp" stroke="#1f6bff" stroke-width="22" fill="none" stroke-linecap="round"/>
-    <use href="#rp" stroke="#4c8dff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".55"/>
-    <text font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#eaf3ff" letter-spacing="2" dy="3.5"><textPath href="#rp" id="tp">KRUZ KITELINGER · WEB DESIGNER · KRUZ KITELINGER · WEB DESIGNER · KRUZ KITELINGER · WEB DESIGNER · KRUZ KITELINGER ·</textPath></text>
+    <use href="#rp" stroke="#000" stroke-width="22" fill="none" stroke-linecap="butt" opacity=".45" filter="url(#rpsh)"/>
+    <use href="#rp" stroke="#0a36b8" stroke-width="22" fill="none" stroke-linecap="butt"/>
+    <use href="#rp" stroke="#1e63f0" stroke-width="19.5" fill="none" stroke-linecap="butt"/>
+    <use href="#rp" stroke="#8fb7ff" stroke-width="16" fill="none" stroke-linecap="butt" stroke-dasharray="2.2 1.8" opacity=".55"/>
+    <use href="#rp" stroke="#1e63f0" stroke-width="14.4" fill="none" stroke-linecap="butt"/>
+    <use href="#rp" stroke="#000" stroke-width="14.4" fill="none" stroke-linecap="butt" stroke-dasharray=".8 1.4" opacity=".07"/>
+    <text font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#eaf3ff" letter-spacing="2" dy="3.3" opacity=".92"><textPath href="#rp" id="tp">KRUZ KITELINGER · WEB DESIGNER · KRUZ KITELINGER · WEB DESIGNER · KRUZ KITELINGER · WEB DESIGNER · KRUZ KITELINGER ·</textPath></text>
   </svg>
 
   <div class="badge" id="badge" role="img" aria-label="ID badge: Kruz Kitelinger. Web and UI/UX design, social media and marketing. Drag it, throw it, or tap to flip.">
