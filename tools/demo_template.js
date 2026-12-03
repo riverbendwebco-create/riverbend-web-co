@@ -5349,7 +5349,7 @@ function rdDriver(C){
       const ch={tlat:p.coords.latitude,tlon:p.coords.longitude,tat:Date.now()}; if(j1.live){ const q=rd(QKEY)||[]; const x=q.find(y=>y.id===j1.id); if(x){ Object.assign(x,ch); wr(QKEY,q); } } else { const x=S1.reqs.find(y=>y.id===j1.id); if(x){ Object.assign(x,ch); wr(KEY,S1); } } },()=>{},{enableHighAccuracy:true,maximumAge:5000});
     if(!job&&dWatch!=null){ navigator.geolocation.clearWatch(dWatch); dWatch=null; } };
   draw(true); share(); setInterval(()=>{ draw(false); share(); },3000); addEventListener('storage',()=>draw(false));
-  return h('div',{class:'pt nx dv'},h('header',{class:'dv-top'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'Driver'),h('span',{class:'dv-demo'},'Concept demo')),box);
+  return h('div',{class:'pt nx dv rxo'},h('header',{class:'dv-top'},CL?h('img',{src:CL,alt:'D&D Wrecker Service'}):null,h('b',null,'Driver'),h('span',{class:'dv-demo'},'Concept demo')),box);
 }
 /* ---------- D&D owner portal concept (?view=admin): sample members, edits stay in this browser ---------- */
 Object.assign(RD_I,{
