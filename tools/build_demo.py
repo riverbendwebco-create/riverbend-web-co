@@ -6265,6 +6265,24 @@ body.t-rx{margin:0;background:#000}
  background-color:#101010;background-size:100% 100%,100% 100%,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 30px rgba(0,0,0,.55)}
 .rx .rx-card-l{justify-content:space-between}
 @media (prefers-reduced-motion:reduce){.rx .rx-card::before{animation-duration:12s}}
+.rx-mc{position:relative;display:block;width:100%;aspect-ratio:1.586/1;container-type:inline-size;padding:0;border-radius:16px;overflow:hidden;text-align:left;cursor:pointer;color:#eef2f6;font-family:Inter,sans-serif;
+ border:2.5px solid transparent;background:radial-gradient(120% 90% at 85% 15%,#3e4c61 0%,rgba(62,76,97,0) 60%) padding-box,linear-gradient(150deg,#141d2b 0%,#1f2b3d 45%,#2e3b4f 100%) padding-box,linear-gradient(135deg,#f4f6f9,#8a94a1 28%,#eef1f5 52%,#76808d 78%,#dde2e8) border-box;
+ box-shadow:0 18px 30px -14px #000,inset 0 1px 0 rgba(255,255,255,.18)}
+.rx-mc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 35%)}
+.rx-mc-map{position:absolute;inset:0;width:100%;height:100%}
+.rx-mc-logo{position:absolute;left:5%;top:9%;width:34%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.rx-mc-tier{position:absolute;right:5.5%;top:7%;margin:0;text-align:right}
+.rx-mc-tier span{display:inline-flex;align-items:center;gap:1.6cqw;font-size:8cqw;font-weight:900;letter-spacing:.01em;line-height:1;background:linear-gradient(180deg,#5aa2ff,#1d63e0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
+.rx-mc-tools{width:6cqw;height:6cqw;color:#c4ccd6}
+.rx-mc-tier small{display:block;margin-top:.8cqw;font-size:3.3cqw;font-weight:600;letter-spacing:.06em;color:#d4dae2}
+.rx-mc-id{position:absolute;left:40%;top:37%;white-space:nowrap}
+.rx-mc-id small{display:block;font-size:3.4cqw;color:#c9d0d9}
+.rx-mc-id b{display:block;font-size:6.6cqw;font-weight:800;letter-spacing:.01em;line-height:1.1;color:#eef1f5;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(0,0,0,.7),0 -1px 0 rgba(255,255,255,.25)}
+.rx-mc-id span{display:block;margin-top:1.4cqw;font-size:4cqw;font-weight:700;letter-spacing:.05em;color:#dfe4ea;text-shadow:0 1px 0 rgba(0,0,0,.7),0 -1px 0 rgba(255,255,255,.2)}
+.rx-mc-thru{position:absolute;right:6%;bottom:9%;display:flex;align-items:center;gap:1.6cqw;margin:0;font-size:6.2cqw;font-weight:700;color:#e8ecf1;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(0,0,0,.7)}
+.rx-mc-thru small{font-size:2.6cqw;line-height:1.1;font-weight:600;color:#c9d0d9}
+.rx-mc-more{position:absolute;left:5%;bottom:7%;display:inline-flex;align-items:center;gap:1cqw;font-size:3.6cqw;font-weight:600;color:#a9b3c1}.rx-mc-more svg{width:3.6cqw;height:3.6cqw}
+.rx-mc:focus-visible{outline:2px solid #3d8bff;outline-offset:3px}
 .rx .rx-hero.img{height:auto;aspect-ratio:3/2;display:block;margin:0 -16px;background:#000}.rx .rx-home:has(.rx-hero.img){padding-top:0}
 .rx .rx-hero.img::after{background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 18%)}
 .rx-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
