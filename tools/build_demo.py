@@ -6254,6 +6254,17 @@ body.t-rx{margin:0;background:#000}
 .rx .rx-hero-t{padding:0 18px 6px}.rx .rx-hero-t h1{margin-bottom:8px}
 .rx .rx-ok{gap:8px;font-size:1.05rem!important;font-weight:800!important;color:#4ADE80;letter-spacing:.01em}
 .rx-verified{width:24px;height:24px;flex:none;filter:drop-shadow(0 0 6px rgba(34,197,94,.55))}
+/* card: always-running white outline, glossy high-contrast carbon */
+.rx .rx-card{background:#0c0c0c;border:0;box-shadow:0 0 16px rgba(255,255,255,.28),0 18px 30px -14px #000}
+.rx .rx-card::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:160%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(0deg);
+ background:conic-gradient(rgba(255,255,255,.55) 0deg,#fff 30deg,rgba(255,255,255,.55) 70deg,rgba(255,255,255,.55) 180deg,#fff 210deg,rgba(255,255,255,.55) 250deg,rgba(255,255,255,.55) 360deg);animation:rxSpin 4s linear infinite}
+@keyframes rxSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.rx .rx-card::after{inset:2.5px;z-index:-1;padding:0;border-radius:14px;-webkit-mask:none;mask:none;animation:none;
+ background:linear-gradient(158deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 22%,rgba(255,255,255,0) 40%),linear-gradient(115deg,transparent 54%,rgba(255,255,255,.1) 60%,rgba(255,255,255,.02) 66%,transparent 72%),
+ linear-gradient(27deg,#0b0b0b 5px,transparent 5px) 0 5px,linear-gradient(207deg,#0b0b0b 5px,transparent 5px) 10px 0,linear-gradient(27deg,#383838 5px,transparent 5px) 0 10px,linear-gradient(207deg,#383838 5px,transparent 5px) 10px 5px,linear-gradient(90deg,#1a1a1a 10px,transparent 10px),linear-gradient(#202020 25%,#151515 25%,#151515 50%,transparent 50%,transparent 75%,#3a3a3a 75%,#3a3a3a);
+ background-color:#101010;background-size:100% 100%,100% 100%,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 30px rgba(0,0,0,.55)}
+.rx .rx-card-l{justify-content:space-between}
+@media (prefers-reduced-motion:reduce){.rx .rx-card::before{animation-duration:12s}}
 .rx-help{display:flex;align-items:center;gap:14px;width:100%;min-height:78px;padding:10px 18px 12px;border:0;border-radius:20px;background:#C41E26;box-shadow:inset 0 -4px 0 #A3141B,0 10px 24px -12px rgba(196,30,38,.9);color:#fff;cursor:pointer;text-align:center;transition:transform .12s,filter .15s}
 .rx-help:hover{filter:brightness(1.06)}.rx-help:active{transform:translateY(1px);box-shadow:inset 0 -2px 0 #A3141B}
 .rx-siren{width:46px;height:46px;flex:none}.rx-help-bar{width:2px;align-self:stretch;margin:4px 0;background:rgba(255,255,255,.9);flex:none}
@@ -6262,7 +6273,7 @@ body.t-rx{margin:0;background:#000}
 .rx :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:600px){body.t-rx{background:#000}.rx{border-left:1px solid #1a1a1d;border-right:1px solid #1a1a1d}}
 @media (max-width:360px){.rx-quick button{font-size:.66rem}.rx-card-id b{font-size:1.1rem}}
-@media (prefers-reduced-motion:reduce){.rx-page,.rx-card::after,.rx .dd-osm-me::after,.rx-prog .next i{animation:none}}
+@media (prefers-reduced-motion:reduce){.rx-page,.rx .dd-osm-me::after,.rx-prog .next i{animation:none}}
 /* real map (OpenStreetMap tiles) */
 .dd-osm{position:absolute;inset:0;overflow:hidden;background:#dfe3e8}
 .dd-osm-t img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;filter:saturate(.85)}
