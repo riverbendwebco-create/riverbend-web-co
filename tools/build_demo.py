@@ -6248,6 +6248,11 @@ body.t-rx{margin:0;background:#000}
 .rx-dots i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #5a5a60;background:#1c1c1f;color:#fff}
 .rx-dots .done i{background:var(--red);border-color:#ff9a9d}.rx-dots .now i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(225,6,15,.25)}
 .rx-dots .done span,.rx-dots .now span{color:#fff}
+.rx-help{display:flex;align-items:center;gap:14px;width:100%;min-height:78px;padding:10px 18px 12px;border:0;border-radius:20px;background:#C41E26;box-shadow:inset 0 -4px 0 #A3141B,0 10px 24px -12px rgba(196,30,38,.9);color:#fff;cursor:pointer;text-align:center;transition:transform .12s,filter .15s}
+.rx-help:hover{filter:brightness(1.06)}.rx-help:active{transform:translateY(1px);box-shadow:inset 0 -2px 0 #A3141B}
+.rx-siren{width:46px;height:46px;flex:none}.rx-help-bar{width:2px;align-self:stretch;margin:4px 0;background:rgba(255,255,255,.9);flex:none}
+.rx-help-t{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.rx-help-t b{font-size:clamp(1rem,5vw,1.45rem);font-weight:800;letter-spacing:.01em;line-height:1.05;white-space:nowrap}.rx-help-t small{font-size:clamp(.62rem,3vw,.82rem);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.rx-help>svg:last-child{flex:none}
 .rx :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (min-width:600px){body.t-rx{background:#000}.rx{border-left:1px solid #1a1a1d;border-right:1px solid #1a1a1d}}
 @media (max-width:360px){.rx-quick button{font-size:.66rem}.rx-card-id b{font-size:1.1rem}}
