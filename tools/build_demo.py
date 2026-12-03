@@ -6265,9 +6265,9 @@ body.t-rx{margin:0;background:#000}
  background-color:#101010;background-size:100% 100%,100% 100%,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 30px rgba(0,0,0,.55)}
 .rx .rx-card-l{justify-content:space-between}
 @media (prefers-reduced-motion:reduce){.rx .rx-card::before{animation-duration:12s}}
-.rx .rx-hero.img{height:auto;aspect-ratio:3/2;display:block;margin:-6px -16px 0;background:#000}
+.rx .rx-hero.img{height:auto;aspect-ratio:3/2;display:block;margin:0 -16px;background:#000}.rx .rx-home:has(.rx-hero.img){padding-top:0}
 .rx .rx-hero.img::after{background:linear-gradient(0deg,#070707 0%,rgba(7,7,7,0) 18%)}
-.rx-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.rx-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .rx .rx-hero.img::after{background:linear-gradient(0deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,.55) 24%,rgba(5,5,5,0) 46%)}
 .rx-hero-in{position:absolute;left:16px;right:16px;bottom:2px;z-index:3}
 .rx-hero-in p{margin:0;font-size:.95rem;font-weight:600;text-shadow:0 1px 6px #000}
