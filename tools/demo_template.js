@@ -5661,6 +5661,11 @@ function rdPortal(C){
   const X=C.x, qs=new URLSearchParams(location.search), D=qs.get('d')||'', dq='?d='+encodeURIComponent(D), QK='ddQueue:'+D, VK='ddMember:'+D;
   const img=k=>/^img\/[a-z0-9._-]+$/.test((X.pics||{})[k]||'')?X.pics[k]:'';
   const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'', CL=img('cardLogo')||logo, T77=img('cardTruck'), TRUCK=img('bandSide');
+  if(img('appIcon')){ const hd=document.head, put=(tag,at)=>{ const e=document.createElement(tag); for(const k in at) e.setAttribute(k,at[k]); hd.appendChild(e); };
+    hd.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(e=>e.remove());
+    put('link',{rel:'apple-touch-icon',sizes:'180x180',href:img('appIcon')}); put('link',{rel:'icon',type:'image/png',href:img('appIcon')});
+    put('meta',{name:'apple-mobile-web-app-title',content:String(X.appName||'Roadside').slice(0,30)}); put('meta',{name:'apple-mobile-web-app-capable',content:'yes'}); put('meta',{name:'mobile-web-app-capable',content:'yes'});
+    put('meta',{name:'apple-mobile-web-app-status-bar-style',content:'black'}); put('meta',{name:'theme-color',content:'#000000'}); document.title=String(X.appName||'Roadside')+' Member Portal'; }
   if(!document.getElementById('rxFonts')) document.head.append(h('link',{id:'rxFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Roboto+Mono:wght@500&display=swap'}));
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&s[0]), plans=(X.plans||[]).filter(p=>p&&p.name), perks=(X.perks||[]).filter(p=>Array.isArray(p)&&p[0]);
   const svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||(k==='other'?'Something Else':k);

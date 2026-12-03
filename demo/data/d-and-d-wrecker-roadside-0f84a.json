@@ -216,7 +216,8 @@
    "cardTruck": "img/dd-wrecker-77.webp",
    "cardLogo": "img/dd-logo-cut.webp",
    "appHero": "img/dd-hero-bridge-glow.webp",
-   "memberCard": "img/dd-member-card-carbon.webp"
+   "memberCard": "img/dd-member-card-carbon.webp",
+   "appIcon": "img/dd-app-icon-180.png"
   },
   "faq": [
    [
@@ -293,6 +294,7 @@
    ],
    "tag": "Big jobs. No problem."
   },
-  "appHeroAR": 1.7914
+  "appHeroAR": 1.7914,
+  "appName": "D&D Roadside"
  }
 }
