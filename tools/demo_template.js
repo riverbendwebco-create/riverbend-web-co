@@ -6652,7 +6652,7 @@ function indMenu(C){
   if(!document.getElementById('im-fonts')){ const l=document.createElement('link'); l.id='im-fonts'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@400;500;600&family=Libre+Baskerville&display=swap'; document.head.append(l); }
   const svg=(d,s)=>{ const e=document.createElementNS('http://www.w3.org/2000/svg','svg'); e.setAttribute('viewBox','0 0 24 24'); e.setAttribute('width',s||18); e.setAttribute('height',s||18); e.setAttribute('fill','none'); e.setAttribute('stroke','currentColor'); e.setAttribute('stroke-width','1.6'); e.setAttribute('stroke-linecap','round'); e.setAttribute('stroke-linejoin','round'); e.setAttribute('aria-hidden','true'); e.innerHTML=d; return e; };
   const IC={l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',zoom:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-    flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3.2C11 9 11 6 12 3z"/>',leaf:'<path d="M5 19c9 0 14-6 14-15C10 4 5 9 5 19zM5 19l7-7"/>',bowl:'<path d="M3 11h18a9 9 0 01-18 0zM8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"/>',plate:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>'};
+    flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3.2C11 9 11 6 12 3z"/>',leaf:'<path d="M5 19c9 0 14-6 14-15C10 4 5 9 5 19zM5 19l7-7"/>',bowl:'<path d="M3 11h18a9 9 0 01-18 0zM8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"/>',plate:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',gift:'<rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8M12 8v13M12 8C10 4 6 4 6 6.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/>',check:'<path d="M5 12l5 5 9-10"/>'};
   const money=n=>'$'+n.toFixed(2);
   const go=id=>{ const t=document.getElementById(id); if(t) window.scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:RM?'auto':'smooth'}); };
   const name=C.name||'Our kitchen', brand=name.replace(/\s+restaurant$/i,'');
@@ -6668,11 +6668,60 @@ function indMenu(C){
   const nav=h('header',{class:'im-nav'},h('div',{class:'im-nav-in'},
     h('nav',{class:'im-links'},[['im-menu','Menu'],['im-dishes','Popular'],['im-lunch','Lunch'],['im-visit','Visit']].map(([id,t])=>h('button',{type:'button',onclick:()=>go(id)},t))),
     h('button',{type:'button',class:'im-logo','aria-label':brand+' home',onclick:()=>window.scrollTo({top:0,behavior:RM?'auto':'smooth'})},h('img',{src:IM_IMG('logo-maroon'),alt:brand+', authentic Indian cuisine',width:'900',height:'735'})),
-    h('div',{class:'im-nav-r'},C.tel?h('a',{class:'im-tel',href:C.tel},svg(IC.phone,17),h('span',null,C.phoneTxt)):null)));
+    h('div',{class:'im-nav-r'},h('button',{type:'button',class:'im-loy-btn',onclick:()=>loyOpen()},svg(IC.star,16),h('span',null,'Loyalty Program')),C.tel?h('a',{class:'im-tel',href:C.tel,'aria-label':'Call '+C.phoneTxt},svg(IC.phone,17),h('span',null,C.phoneTxt)):null)));
+
+
+  /* ---------- loyalty program popup (sign in with phone or email + one-time code, like the Cortelli's rewards) ----------
+     Demo only: nothing is sent and points live on this device. In demo mode the code is always 1111.
+     The rewards list is a sample until it is set to India Palace's real program. */
+  const LK='imLoyal:'+(C.name||'');
+  const LOY=[{pts:50,t:'Free mango lassi'},{pts:100,t:'Free garlic naan and samosa'},{pts:200,t:'$15 off your next meal'}];
+  const lget=()=>{ try{ return JSON.parse(localStorage.getItem(LK)||'null'); }catch(e){ return null; } };
+  const lset=v=>{ try{ localStorage.setItem(LK,JSON.stringify(v)); }catch(e){} };
+  const loyBox=h('div',{class:'im-loy',role:'dialog','aria-modal':'true','aria-label':brand+' Loyalty Program',hidden:true,onclick:e=>{ if(e.target===loyBox) loyClose(); }});
+  const loyBody=h('div',{class:'im-loy-b'});
+  function loyOpen(){ loyDraw(); loyBox.hidden=false; document.documentElement.classList.add('im-lock'); requestAnimationFrame(()=>loyBox.classList.add('on')); setTimeout(()=>{ const f=loyBox.querySelector('input,button.im-btn'); if(f) f.focus(); },80); }
+  function loyClose(){ loyBox.classList.remove('on'); document.documentElement.classList.remove('im-lock'); setTimeout(()=>{ loyBox.hidden=true; },260); }
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!loyBox.hidden) loyClose(); });
+  let pend=null;
+  function loyDraw(){ const a=lget();
+    if(a&&a.in){ const next=LOY.find(r=>r.pts>a.pts), pct=next?Math.round(a.pts/next.pts*100):100;
+      loyBody.replaceChildren(h('p',{class:'im-script'},'welcome back'),h('h3',null,'Your points'),
+        h('div',{class:'im-loy-pts'},h('b',null,String(a.pts)),h('span',null,'points')),
+        h('div',{class:'im-loy-bar'},h('i',{style:'width:'+pct+'%'})),
+        h('p',{class:'im-loy-next'},next?(next.pts-a.pts)+' points until '+next.t.toLowerCase()+'.':'You can redeem every reward.'),
+        h('div',{class:'im-loy-card'},svg(IC.user,18),h('span',null,h('b',null,'Member '+a.no),h('small',null,'Show this at the register to earn and redeem.'))),
+        h('ul',{class:'im-loy-list'},LOY.map(r=>h('li',{class:a.pts>=r.pts?'ok':null},h('em',null,r.pts),h('span',null,r.t),a.pts>=r.pts?svg(IC.check,16):null))),
+        h('div',{class:'im-loy-row'},h('button',{type:'button',class:'im-btn line dark',onclick:()=>{ const v=lget(); v.in=false; lset(v); loyDraw(); }},'Sign out'),h('button',{type:'button',class:'im-btn',onclick:loyClose},'Done')),
+        h('p',{class:'im-loy-fine'},'Demo: sample rewards and points on this device only. We set this to '+brand+'’s real program.'));
+      return; }
+    if(pend){ const code=h('input',{type:'text',inputmode:'numeric',autocomplete:'one-time-code',maxlength:'6',placeholder:'Enter the code','aria-label':'Verification code'}), err=h('p',{class:'im-loy-err','aria-live':'polite'});
+      const verify=()=>{ if(code.value.trim()!=='1111'){ err.textContent='That code does not match. In this demo the code is 1111.'; return; }
+        const old=lget(); const v=old&&old.id===pend?old:{id:pend,pts:0,no:String(Math.floor(100000+Math.random()*900000))}; v.in=true; if(!old||old.id!==pend) v.pts=0; lset(v); pend=null; loyDraw(); };
+      code.addEventListener('keydown',e=>{ if(e.key==='Enter') verify(); });
+      loyBody.replaceChildren(h('p',{class:'im-script'},'almost there'),h('h3',null,'Enter your code'),h('p',{class:'im-loy-p'},'We sent a 6-digit code to '+pend+'. Demo: use 1111, nothing is sent.'),code,err,
+        h('div',{class:'im-loy-row'},h('button',{type:'button',class:'im-btn line dark',onclick:()=>{ pend=null; loyDraw(); }},'Back'),h('button',{type:'button',class:'im-btn',onclick:verify},'Verify')));
+      setTimeout(()=>code.focus(),50); return; }
+    const inp=h('input',{type:'text',inputmode:'email',autocomplete:'tel email',placeholder:'Phone number or email','aria-label':'Phone number or email'});
+    const agree=h('input',{type:'checkbox'}), err=h('p',{class:'im-loy-err','aria-live':'polite'});
+    const send=()=>{ const v=inp.value.trim(), digits=v.replace(/\D/g,''); const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||digits.length===10||(digits.length===11&&digits[0]==='1');
+      if(!ok){ err.textContent='Enter a 10-digit phone number or an email address.'; return; } if(!agree.checked){ err.textContent='Check the box to agree to the program terms first.'; return; }
+      pend=v.includes('@')?v.toLowerCase():'('+digits.slice(-10,-7)+') '+digits.slice(-7,-4)+'-'+digits.slice(-4); loyDraw(); };
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') send(); });
+    loyBody.replaceChildren(h('p',{class:'im-script'},'join or sign in'),h('h3',null,'Earn points every visit'),
+      h('p',{class:'im-loy-p'},'Use your phone number or email. New members join the first time they sign in, and you get a fresh code every time so your points stay safe.'),
+      inp,h('label',{class:'im-loy-agree'},agree,h('span',null,'I agree to the '+brand+' Loyalty Program terms and to get a one-time sign-in code. No marketing texts.')),err,
+      h('button',{type:'button',class:'im-btn wide',onclick:send},'Send my code'),
+      h('p',{class:'im-loy-fine'},'Demo: the code is 1111 and nothing is sent.'));
+  }
+  loyBox.append(h('div',{class:'im-loy-in'},
+    h('div',{class:'im-loy-side'},h('img',{src:IM_IMG('logo'),alt:''}),h('b',null,'Loyalty Program'),
+      h('ol',null,[[IC.user,'Join with your phone or email'],[IC.star,'Earn points every visit'],[IC.gift,'Trade points for rewards']].map(([ic,t])=>h('li',null,h('span',null,svg(ic,18)),t)))),
+    loyBody,h('button',{type:'button',class:'im-loy-x','aria-label':'Close',onclick:loyClose},svg(IC.x,20))));
 
   /* ---------- hero slider ---------- */
-  const slides=[['1585937421612-70a008356fbe','Curry'],['1631515243349-e0cb75fb8d3a','Biryani'],['1772730064951-89b427965dbc','Tikka masala']];
-  const slideEls=slides.map(([id],i)=>h('div',{class:'im-slide'+(i===0?' on':''),style:'background-image:'+cssUrl(UP(id,2200))}));
+  const slides=['hero1','hero2','hero3'];
+  const slideEls=slides.map((k,i)=>h('div',{class:'im-slide'+(i===0?' on':''),style:'background-image:'+cssUrl(IM_IMG(k))}));
   let si=0; const dots=slides.map((_,i)=>h('button',{type:'button',class:i===0?'on':null,'aria-label':'Show photo '+(i+1),onclick:()=>show(i,true)}));
   function show(i,user){ si=(i+slides.length)%slides.length; slideEls.forEach((e,k)=>e.classList.toggle('on',k===si)); dots.forEach((e,k)=>e.classList.toggle('on',k===si)); if(user) restart(); }
   let timer=null; const restart=()=>{ clearInterval(timer); if(!RM) timer=setInterval(()=>show(si+1),6500); };
@@ -6689,7 +6738,7 @@ function indMenu(C){
     h('button',{type:'button',class:'im-arr r','aria-label':'Next photo',onclick:()=>show(si+1,true)},svg(IC.r,22)),
     h('div',{class:'im-dots'},dots),
     wave,
-    h('p',{class:'im-credit'},'Stock photos (Unsplash). Your own food photos go here.'));
+  );
 
   /* ---------- categories ---------- */
   const cats=[['samosa','Appetizers',1],['biryani','Biryani',2],['naan','Breads',2],['paneer','Vegetarian',3],['veg-thali-l','Lunch',4],['soup','Soups',1],['gulab','Desserts',5]];
@@ -6890,9 +6939,9 @@ function indMenu(C){
     h('div',null,h('p',{class:'im-script'},'find us'),C.addr||city?h('p',null,[C.addr,city].filter(Boolean).join(', ')):null,C.tel?h('p',null,h('a',{href:C.tel},C.phoneTxt)):null,C.email?h('p',null,h('a',{href:'mailto:'+C.email},C.email)):null),
     h('div',null,h('p',{class:'im-script'},'explore'),[['im-menu','Menu'],['im-dishes','Popular dishes'],['im-lunch','Lunch specials'],['im-visit','Hours']].map(([id,t])=>h('button',{type:'button',onclick:()=>go(id)},t))),
     mapQ?h('iframe',{class:'im-map',title:'Map to '+brand,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',src:'https://www.google.com/maps?q='+encodeURIComponent(mapQ)+'&output=embed'}):null),
-    h('div',{class:'im-w im-foot-row'},h('span',null,'© '+new Date().getFullYear()+' '+name+(city?' · '+city:'')),h('span',null,'All of our food is cooked with various different spices and we are not responsible for any allergens.')));
+    h('div',{class:'im-w im-foot-row'},h('span',null,'© '+new Date().getFullYear()+' '+name+(city?' · '+city:'')),h('span',null,'All of our food is cooked with various different spices and we are not responsible for any allergens. Some section photos are stock (Unsplash).')));
 
-  const page=h('div',{class:'demo im'},nav,hero,catSec,split,dishes,menuSec,lunch,feats,visit,foot,zv);
+  const page=h('div',{class:'demo im'},nav,hero,catSec,split,dishes,menuSec,lunch,feats,visit,foot,zv,loyBox);
   requestAnimationFrame(()=>{ layout(); page.classList.add('ready'); restart(); });
   let rt,lastW=innerWidth; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(Math.abs(innerWidth-lastW)>30||(innerWidth>=900)!==two){ lastW=innerWidth; if(!busy) layout(); } },160); });
   let tick=false;
