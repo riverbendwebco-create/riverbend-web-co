@@ -6989,6 +6989,8 @@ html.im-lock{overflow:hidden}
 .im-lunch-t p:not(.im-script){color:#E2D4CE;line-height:1.7;margin:14px 0 0}
 .im-lunch-t .im-times{margin:22px 0 26px}.im-lunch-t .im-times div{min-width:0;flex:1}
 .im-lunch-t .im-times b{white-space:nowrap;font-size:clamp(1.25rem,4.6vw,1.8rem)}.im-lunch-t .im-times div{padding:12px 14px}
+.im-lunch-t .im-lunch-hrs{color:var(--gold)!important;font:500 .8rem var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 26px!important;line-height:1.7}
+.im-lunch-cta{display:flex;justify-content:center}
 .im-foot-hrs{margin-top:14px;max-width:280px}
 .im-foot-hrs div{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:.88rem;border-bottom:1px solid rgba(255,255,255,.07)}
 .im-foot-hrs div.on{color:#fff;font-weight:500}

@@ -6751,8 +6751,8 @@ function indMenu(C){
   const lunchCard=h('div',{class:'im-lunch-card im-fade',id:'im-lunch'},h('div',{class:'im-lunch-pic',style:'background-image:'+cssUrl(IM_IMG('hero3'))}),
     h('div',{class:'im-lunch-t'},h('p',{class:'im-script'},lunchNow?'lunch is on now':'lunch specials'),h('h2',null,'Lunch from $12.95'),
       h('p',null,'Every lunch plate comes with rice. Choose from 12 meat and 9 vegetable curries.'),
-      h('div',{class:'im-times'},h('div',null,h('small',null,'Mon to Fri'),h('b',null,'11:30 to 2:30')),h('div',null,h('small',null,'Saturday'),h('b',null,'12:00 to 2:30'))),
-      h('button',{type:'button',class:'im-btn',onclick:()=>toMenu(pgOf('Lunch: Meat Luncheon'))},'See the lunch menu')));
+      h('p',{class:'im-lunch-hrs'},'Mon to Fri 11:30 to 2:30 · Saturday 12:00 to 2:30'),
+      h('div',{class:'im-lunch-cta'},h('button',{type:'button',class:'im-btn',onclick:()=>toMenu(pgOf('Lunch: Meat Luncheon'))},'See the lunch menu'))));
   const dishes=h('section',{class:'im-dishes',id:'im-dishes'},h('div',{class:'im-w im-dl'},
     h('div',{class:'im-fade'},h('p',{class:'im-script'},'from our kitchen'),h('h2',null,'Popular Dishes'),h('div',{class:'im-pop1'},pop.map(row))),
     lunchCard));
