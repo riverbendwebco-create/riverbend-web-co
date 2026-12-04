@@ -7642,5 +7642,14 @@
         "headline": "Every season,|handled."
       }
     }
+  },
+  {
+    "key": "indiapalace-menubook-1",
+    "matchName": "India Palace Restaurant",
+    "patch": true,
+    "data": {
+      "variant": "indmenu",
+      "city": "Greenville, SC"
+    }
   }
 ]
