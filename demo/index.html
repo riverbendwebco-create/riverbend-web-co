@@ -7135,7 +7135,7 @@ html.tr-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.tr-drawer,.tr-toast,.tr-rowi,.tr-route,.tr-bar-bg i{transition:none}}
 
 /* ===== INDIAN MENU BOOK (indmenu variant) ===== */
-body.t-im{background:#F4F1F0;margin:0}
+body.t-im{background:#1A1214;margin:0}
 .im{--bg:#F4F1F0;--ink:#1D1517;--mut:#6F6466;--mar:#7E0321;--mar2:#9A0A2C;--gold:#C99A5B;--dark:#1A1214;--line:rgba(29,21,23,.12);--ser:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;
   font-family:var(--sans);color:var(--ink);background:var(--bg);overflow-x:clip;padding-bottom:72px}
 .im *{box-sizing:border-box}
@@ -7238,6 +7238,8 @@ html.im-lock{overflow:hidden}
 .im-lunch-t .im-times b{white-space:nowrap;font-size:clamp(1.25rem,4.6vw,1.8rem)}.im-lunch-t .im-times div{padding:12px 14px}
 .im-lunch-t .im-lunch-hrs{color:var(--gold)!important;font:500 .8rem var(--sans)!important;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 26px!important;line-height:1.7}
 .im-lunch-cta{display:flex;justify-content:center}
+.im-lunch-hrs span{display:block;text-align:center;white-space:nowrap}
+@media (max-width:480px){.im-lunch-t .im-lunch-hrs{font-size:.7rem!important;letter-spacing:.03em}}
 .im-foot-hrs{margin-top:14px;max-width:280px}
 .im-foot-hrs div{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:.88rem;border-bottom:1px solid rgba(255,255,255,.07)}
 .im-foot-hrs div.on{color:#fff;font-weight:500}
@@ -7252,7 +7254,7 @@ html.im-lock{overflow:hidden}
 .im-menu .im-found{text-align:center}
 @media (max-width:700px){.im-menu .im-cat span{width:64px;height:64px}.im-menu .im-cat b{font-size:1rem}}
 
-.im-menu{padding:110px 0 100px;background:radial-gradient(70% 60% at 50% 55%,#2C1A1E,var(--dark) 70%);color:#F6ECE6}
+.im-menu{padding:100px 0 56px;background:radial-gradient(70% 60% at 50% 55%,#2C1A1E,var(--dark) 70%);color:#F6ECE6}
 .im-menu-tools{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .im-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.im-tabs::-webkit-scrollbar{display:none}
 .im-tabs button{flex:none;height:42px;padding:0 16px;border:1px solid rgba(246,236,230,.2);border-radius:2px;background:none;cursor:pointer;font:500 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#CBB9B3;transition:all .2s}
@@ -7382,7 +7384,7 @@ html.im-lock{overflow:hidden}
 .im-visit-cta .im-btn{height:46px;padding:0 18px}
 @media (max-width:700px){.im-visit-in{justify-content:center}.im-visit-card{aspect-ratio:auto;border-radius:28px;padding:40px 24px}.im-visit{padding:220px 0 60px}}
 /* footer */
-.im-foot{background:var(--dark);color:#D8C9C4;padding:80px 0 30px}
+.im-foot{background:var(--dark);color:#D8C9C4;padding:44px 0 30px;border-top:1px solid rgba(255,255,255,.08)}
 .im-foot-in{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:36px;align-items:start}
 .im-foot-logo{width:200px;height:auto}
 .im-foot .im-script{color:var(--gold)}
@@ -14576,7 +14578,7 @@ function indMenu(C){
   const lunchCard=h('div',{class:'im-lunch-card im-fade',id:'im-lunch'},h('div',{class:'im-lunch-pic',style:'background-image:'+cssUrl(IM_IMG('hero3'))}),
     h('div',{class:'im-lunch-t'},h('p',{class:'im-script'},lunchNow?'lunch is on now':'lunch specials'),h('h2',null,'Lunch from $12.95'),
       h('p',null,'Every lunch plate comes with rice. Choose from 12 meat and 9 vegetable curries.'),
-      h('p',{class:'im-lunch-hrs'},'Mon to Fri 11:30 to 2:30 · Saturday 12:00 to 2:30'),
+      h('p',{class:'im-lunch-hrs'},h('span',null,'Monday through Friday 11:30 to 2:30'),h('span',null,'Saturday 12:00 to 2:30')),
       h('div',{class:'im-lunch-cta'},h('button',{type:'button',class:'im-btn',onclick:()=>toMenu(pgOf('Lunch: Meat Luncheon'))},'See the lunch menu'))));
   const dishes=h('section',{class:'im-dishes',id:'im-dishes'},h('div',{class:'im-w im-dl'},
     h('div',{class:'im-fade'},h('p',{class:'im-script'},'from our kitchen'),h('h2',null,'Popular Dishes'),h('div',{class:'im-pop1'},pop.map(row))),
