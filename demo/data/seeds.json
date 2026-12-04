@@ -7651,5 +7651,23 @@
       "variant": "indmenu",
       "city": "Greenville, SC"
     }
+  },
+  {
+    "key": "indiapalace-hours-1",
+    "matchName": "India Palace Restaurant",
+    "patch": true,
+    "data": {
+      "hours": [
+        "Closed",
+        "11:30am - 2:30pm, 5pm - 9:30pm",
+        "11:30am - 2:30pm, 5pm - 9:30pm",
+        "11:30am - 2:30pm, 5pm - 9:30pm",
+        "11:30am - 2:30pm, 5pm - 9:30pm",
+        "11:30am - 2:30pm, 5pm - 9:30pm",
+        "11:30am - 2:30pm, 5pm - 9:30pm"
+      ],
+      "address": "59 Liberty Ln",
+      "phone": "(864) 271-8875"
+    }
   }
 ]
