@@ -6967,7 +6967,7 @@ html.im-lock{overflow:hidden}
 @media (max-width:960px){.im-split-in{grid-template-columns:1fr 1fr}.im-split-t{grid-column:1/-1}.im-split-pic,.im-split-oval{height:320px}}
 @media (max-width:560px){.im-split-pic,.im-split-oval{height:230px}}
 /* popular */
-.im-dishes{padding:40px 0 110px}
+.im-dishes{padding:90px 0 100px}
 .im-pop{display:grid;grid-template-columns:1fr 150px 1fr;gap:30px;align-items:center}
 .im-pop-mid{display:flex;justify-content:center}.im-pop-mid img{width:140px;opacity:.85}
 .im-pop-row{display:block;width:100%;text-align:left;background:none;border:0;padding:16px 0;cursor:pointer}
@@ -6980,6 +6980,15 @@ html.im-lock{overflow:hidden}
 @media (max-width:860px){.im-pop{grid-template-columns:1fr}.im-pop-mid{order:-1}.im-pop-mid img{width:100px}}
 @media (max-width:420px){.im-pop-l b{white-space:normal;font-size:1.3rem}}
 /* menu book */
+.im-menu .im-cat-row{margin-bottom:26px}
+.im-menu .im-cat b{color:#E9DAD4;font-size:1.15rem;transition:color .2s}
+.im-menu .im-cat span{width:92px;height:92px;border-color:rgba(255,255,255,.12);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.im-menu .im-cat.on span{border-color:var(--gold);transform:translateY(-6px)}
+.im-menu .im-cat.on b{color:var(--gold)}
+.im-menu .im-find{margin:0 auto}
+.im-menu .im-found{text-align:center}
+@media (max-width:700px){.im-menu .im-cat span{width:64px;height:64px}.im-menu .im-cat b{font-size:1rem}}
+
 .im-menu{padding:110px 0 100px;background:radial-gradient(70% 60% at 50% 55%,#2C1A1E,var(--dark) 70%);color:#F6ECE6}
 .im-menu-tools{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .im-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.im-tabs::-webkit-scrollbar{display:none}
@@ -7084,7 +7093,7 @@ html.im-lock{overflow:hidden}
 @media (max-width:700px){.im-visit-in{justify-content:center}.im-visit-card{aspect-ratio:auto;border-radius:28px;padding:40px 24px}.im-visit{padding:220px 0 60px}}
 /* footer */
 .im-foot{background:var(--dark);color:#D8C9C4;padding:80px 0 30px}
-.im-foot-in{display:grid;grid-template-columns:1fr 1fr .8fr 1.3fr;gap:36px;align-items:start}
+.im-foot-in{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:36px;align-items:start}
 .im-foot-logo{width:200px;height:auto}
 .im-foot .im-script{color:var(--gold)}
 .im-foot p{margin:0 0 8px;line-height:1.6}.im-foot a{color:inherit;text-decoration:none}.im-foot a:hover{color:#fff}

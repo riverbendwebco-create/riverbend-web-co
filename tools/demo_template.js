@@ -6740,19 +6740,6 @@ function indMenu(C){
     wave,
   );
 
-  /* ---------- categories ---------- */
-  const cats=[['samosa','Appetizers',1],['biryani','Biryani',2],['naan','Breads',2],['paneer','Vegetarian',3],['veg-thali-l','Lunch',4],['soup','Soups',1],['gulab','Desserts',5]];
-  const catSec=h('section',{class:'im-cats'},h('div',{class:'im-w im-cat-row'},cats.map(([img,t,p],i)=>h('button',{type:'button',class:'im-cat im-fade',style:'transition-delay:'+(i*60)+'ms',onclick:()=>toMenu(p)},h('span',null,h('img',{src:IM_IMG(img),alt:'',loading:'lazy'})),h('b',null,t)))));
-
-  /* ---------- spices split ---------- */
-  const split=h('section',{class:'im-split'},h('div',{class:'im-w im-split-in'},
-    h('div',{class:'im-split-t im-fade'},h('h2',null,'Spices, slow ',h('br'),'simmered.'),
-      h('p',null,'Dall makhni simmered in butter with garlic and ginger. Biryani steam-cooked with saffron. Breads baked fresh in our tandoori oven. Every dish is cooked with its own blend of spices.'),
-      h('ul',{class:'im-contact'},C.tel?h('li',null,svg(IC.phone,17),h('a',{href:C.tel},C.phoneTxt)):null,C.addr||city?h('li',null,svg(IC.pin,17),h('a',{href:C.maps||null,target:'_blank',rel:'noopener'},[C.addr,city].filter(Boolean).join(', '))):null,C.email?h('li',null,svg(IC.mail,17),h('a',{href:'mailto:'+C.email},C.email)):null),
-      h('button',{type:'button',class:'im-btn',onclick:()=>go('im-menu')},'Read the menu')),
-    h('div',{class:'im-split-pic im-fade','data-par':'0.05'},h('img',{src:UP('1694579740719-0e601c5d2437',1000),alt:'Curry cooking in a kadai pan',loading:'lazy'})),
-    h('div',{class:'im-split-oval im-fade','data-par':'-0.06'},h('img',{src:UP('1601050690597-df0568f70950',900),alt:'Samosas',loading:'lazy'}))));
-
   /* ---------- popular dishes ---------- */
   const pick=n=>IM_MENU.find(i=>i.n===n);
   const pop=['Chicken Biryani','Lamb Biryani',"Chef's Special Biryani",'Garlic Naan','Paneer Tikka Masala','Malai Kofta','Dall Makhni','Vegetarian Thali'].map(pick).filter(Boolean);
@@ -6886,11 +6873,12 @@ function indMenu(C){
   const prevB=h('button',{type:'button',class:'im-turn','aria-label':'Previous page',onclick:()=>turn(-1)},svg(IC.l,22));
   const nextB=h('button',{type:'button',class:'im-turn','aria-label':'Next page',onclick:()=>turn(1)},svg(IC.r,22));
   const counter=h('span',{class:'im-count'});
-  const tabs=[1,2,3,4,5].map(p=>h('button',{type:'button',onclick:()=>jump(p)},IM_PAGES[p].t));
+  const cats=[['samosa','Appetizers',1],['biryani','Biryani',2],['naan','Breads',2],['paneer','Vegetarian',3],['veg-thali-l','Lunch',4],['soup','Soups',1],['gulab','Desserts',5]];
+  const tabs=cats.map(([img,t,p])=>{ const b=h('button',{type:'button',class:'im-cat',onclick:()=>jump(p)},h('span',null,h('img',{src:IM_IMG(img),alt:'',loading:'lazy'})),h('b',null,t)); b._p=p; return b; });
   function ui(){ prevB.disabled=s<=0; nextB.disabled=s>=maxS();
     const on=two?[Lp(s),Rp(s)]:[Rp(s)]; const real=on.filter(x=>x>=1&&x<=5);
     counter.textContent=real.length?real.map(x=>IM_PAGES[x].t).join(' · '):(Rp(s)===0?'Cover':'Visit us');
-    tabs.forEach((b,i)=>b.classList.toggle('on',on.includes(i+1))); }
+    tabs.forEach(b=>b.classList.toggle('on',on.includes(b._p))); }
   /* search */
   const q=h('input',{type:'search',placeholder:'Find a dish: biryani, naan, paneer...','aria-label':'Search the menu',autocomplete:'off'});
   const res=h('div',{class:'im-res',hidden:true}), found=h('p',{class:'im-found','aria-live':'polite'});
@@ -6901,7 +6889,7 @@ function indMenu(C){
   q.addEventListener('keydown',e=>{ if(e.key==='Escape'){ res.hidden=true; q.blur(); } if(e.key==='Enter'){ const b=res.querySelector('button'); if(b) b.click(); } });
   const menuSec=h('section',{class:'im-menu',id:'im-menu'},h('div',{class:'im-w'},
     h('div',{class:'im-head light'},h('p',{class:'im-script'},'turn the page'),h('h2',null,'Our Menu')),
-    h('div',{class:'im-menu-tools'},h('div',{class:'im-tabs',role:'tablist'},tabs),h('div',{class:'im-find'},svg(IC.search,18),q,res)),found),
+    h('div',{class:'im-cat-row'},tabs),h('div',{class:'im-find'},svg(IC.search,18),q,res),found),
     stage,h('div',{class:'im-ctrl'},prevB,counter,nextB),
     h('p',{class:'im-hint'},FINE?'Grab a page corner and drag it, or click a page to turn it. Use the magnifier to read up close.':'Swipe to turn the page. Tap a page to read it up close.'));
   /* zoom viewer */
@@ -6923,10 +6911,6 @@ function indMenu(C){
       h('div',{class:'im-times'},h('div',null,h('small',null,'Monday to Friday'),h('b',null,'11:30 to 2:30')),h('div',null,h('small',null,'Saturday'),h('b',null,'12:00 to 2:30'))),
       h('button',{type:'button',class:'im-btn',onclick:()=>toMenu(4)},'See the lunch menu'))));
 
-  /* ---------- features ---------- */
-  const feats=h('section',{class:'im-feats'},h('div',{class:'im-w im-feat-row'},[[IC.flame,'Tandoori oven','Naan, roti and paratha, baked fresh to order.'],[IC.leaf,vegN+' vegetarian dishes',veganN+' of them vegan, marked (V) on the menu.'],[IC.bowl,'Seven biryanis','Vegetable to the Chef’s Special with shrimp, fish and chicken.'],[IC.plate,'Thali dinners','Samosa, curries, rice, soup, bread and gulab jamun.']]
-    .map(([ic,t,d],i)=>h('div',{class:'im-feat im-fade',style:'transition-delay:'+(i*80)+'ms'},h('span',null,svg(ic,34)),h('b',null,t),h('p',null,d)))));
-
   /* ---------- visit ---------- */
   const rows=osHours(C), mapQ=[C.name,C.addr,city].filter(Boolean).join(', ');
   const visit=h('section',{class:'im-visit',id:'im-visit'},h('div',{class:'im-visit-pic','data-par':'0.08',style:'background-image:'+cssUrl(UP('1728910156510-77488f19b152',1800))}),
@@ -6937,11 +6921,10 @@ function indMenu(C){
   const foot=h('footer',{class:'im-foot'},h('div',{class:'im-w im-foot-in'},
     h('div',null,h('img',{src:IM_IMG('logo'),alt:brand,class:'im-foot-logo',loading:'lazy'})),
     h('div',null,h('p',{class:'im-script'},'find us'),C.addr||city?h('p',null,[C.addr,city].filter(Boolean).join(', ')):null,C.tel?h('p',null,h('a',{href:C.tel},C.phoneTxt)):null,C.email?h('p',null,h('a',{href:'mailto:'+C.email},C.email)):null),
-    h('div',null,h('p',{class:'im-script'},'explore'),[['im-menu','Menu'],['im-dishes','Popular dishes'],['im-lunch','Lunch specials'],['im-visit','Hours']].map(([id,t])=>h('button',{type:'button',onclick:()=>go(id)},t))),
     mapQ?h('iframe',{class:'im-map',title:'Map to '+brand,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',src:'https://www.google.com/maps?q='+encodeURIComponent(mapQ)+'&output=embed'}):null),
     h('div',{class:'im-w im-foot-row'},h('span',null,'© '+new Date().getFullYear()+' '+name+(city?' · '+city:'')),h('span',null,'All of our food is cooked with various different spices and we are not responsible for any allergens. Some section photos are stock (Unsplash).')));
 
-  const page=h('div',{class:'demo im'},nav,hero,catSec,split,dishes,menuSec,lunch,feats,visit,foot,zv,loyBox);
+  const page=h('div',{class:'demo im'},nav,hero,dishes,menuSec,lunch,visit,foot,zv,loyBox);
   requestAnimationFrame(()=>{ layout(); page.classList.add('ready'); restart(); });
   let rt,lastW=innerWidth; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(Math.abs(innerWidth-lastW)>30||(innerWidth>=900)!==two){ lastW=innerWidth; if(!busy) layout(); } },160); });
   let tick=false;
