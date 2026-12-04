@@ -6727,7 +6727,10 @@ function indMenu(C){
   let timer=null; const restart=()=>{ clearInterval(timer); if(!RM) timer=setInterval(()=>show(si+1),6500); };
   const wave=document.createElementNS('http://www.w3.org/2000/svg','svg'); wave.setAttribute('class','im-wave'); wave.setAttribute('viewBox','0 0 1440 90'); wave.setAttribute('preserveAspectRatio','none'); wave.setAttribute('aria-hidden','true');
   wave.innerHTML='<path d="M0 46C160 8 300 8 450 34S760 92 940 62 1260 4 1440 40V90H0Z" fill="currentColor"/>';
-  const hero=h('section',{class:'im-hero',id:'im-top'},h('div',{class:'im-slides','aria-hidden':'true'},slideEls),h('div',{class:'im-hero-shade'}),
+  // review count confirmed by Kruz from their Google listing (Dec 3, 2026)
+  const stars=()=>h('span',{class:'im-stars','aria-hidden':'true'},[0,1,2,3,4].map(()=>svg('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/>',15)));
+  const revBadge=/india palace/i.test(name)?h('div',{class:'im-rev'},stars(),h('span',null,h('b',null,'Over 700'),' five-star reviews on Google')):null;
+  const hero=h('section',{class:'im-hero',id:'im-top'},h('div',{class:'im-slides','aria-hidden':'true'},slideEls),h('div',{class:'im-hero-shade'}),revBadge,
     h('div',{class:'im-hero-in'},
       palace('im-hero-mark'),
       h('p',{class:'im-hero-script'},'Authentic'),
