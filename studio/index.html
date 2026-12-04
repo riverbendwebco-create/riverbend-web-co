@@ -465,6 +465,8 @@ const el=(tag,props,...kids)=>{const n=document.createElement(tag);if(props)for(
 const svgUse=id=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','16');s.setAttribute('height','16');const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+id);s.append(u);return s;};
 
 let token=''; try{ token=(window.RBAuth&&RBAuth.token())||sessionStorage.getItem('rbStudio')||''; }catch(_){}
+/* mark this device as Riverbend team so our own demo opens do not trigger view alerts */
+try{ if(token) localStorage.setItem('rbTeam','1'); }catch(_){}
 let demos=[], cur=null, dirty=false, pending={logo:null,hero:null,removeLogo:false,removeHero:false};
 
 function toast(msg,err){const t=$('#toast');t.textContent=msg;t.classList.toggle('err',!!err);t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600);}
@@ -486,7 +488,7 @@ $('#loginForm').addEventListener('submit',async e=>{
   const b=$('#loginBtn'), m=$('#loginMsg'); b.disabled=true; b.textContent='Checking…'; m.textContent=''; m.className='msg';
   const r=await api({action:'login',password:pw});
   b.disabled=false; b.textContent='Log In';
-  if(r.ok){ token=r.token; try{sessionStorage.setItem('rbStudio',token);}catch(_){} $('#pw').value=''; showApp(); return; }
+  if(r.ok){ token=r.token; try{sessionStorage.setItem('rbStudio',token); localStorage.setItem('rbTeam','1');}catch(_){} $('#pw').value=''; showApp(); return; }
   m.className='msg err';
   m.textContent={badpassword:'That password is not right.',locked:'Too many tries. Wait 15 minutes and try again.',nopassword:'Your password was just emailed to riverbendwebco@gmail.com. Check your inbox, then log in.',network:'Can’t reach the server. Check your connection.'}[r.error]||'Something went wrong. Try again.';
 });

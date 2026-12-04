@@ -61,9 +61,23 @@ fetch('data/'+slug+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch
   if(!d){ if(!clBuilt) fail('Preview not found','This preview may have been removed.'); return; }
   let js=''; try{ js=JSON.stringify(d); }catch(e){}
   if(d.variant==='cloud'){ try{ localStorage.setItem(CLK,js); }catch(e){} } else { try{ localStorage.removeItem(CLK); }catch(e){} }
+  trackView(slug);
   if(clBuilt&&js===clBuilt) return;
   build(d);
 }).catch(()=>{ if(!clBuilt) fail('Couldn’t load this preview','Check your connection and refresh.'); });
+
+/* Tell the owner when a prospect opens their demo: one ping per browser session.
+   Skipped for the Riverbend team (signed in, or this device has opened the Studio) and inside the Studio preview. */
+function trackView(s){
+  try{
+    if(window.top!==window) return;
+    if(localStorage.getItem('rbTeam')||localStorage.getItem('rbAuth')||sessionStorage.getItem('rbAuth')||sessionStorage.getItem('rbStudio')) return;
+    if(/[?&]me=1\b/.test(location.search)){ localStorage.setItem('rbTeam','1'); return; }
+    const k='rbViewed:'+s; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
+    const dev=matchMedia('(pointer:coarse)').matches?(Math.min(screen.width,screen.height)<700?'phone':'tablet'):'computer';
+    fetch(API+'?action=demo_view&slug='+encodeURIComponent(s)+'&dev='+dev).catch(()=>{});
+  }catch(e){}
+}
 
 function build(d){
   const style=['pub','lounge','trade','western'].includes(d.style)?d.style:'pub';

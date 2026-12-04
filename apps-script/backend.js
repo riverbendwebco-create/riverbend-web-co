@@ -73,6 +73,7 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.action === 'version') return json_({ ok: true, billing: BILL_VERSION, restaurant: REST_V });
   if (p.action === 'unsub') { try { return json_(outUnsub_(String(p.t || ''))); } catch (eu) { console.error(eu); return json_({ ok: false, error: 'server' }); } }
+  if (p.action === 'demo_view') { try { return json_(demoView_(String(p.slug || ''), String(p.dev || ''))); } catch (ev) { console.error(ev); return json_({ ok: false }); } }
   if (p.action === 'demo') {
     try { applySeeds_(); } catch (e0) { console.error(e0); }
     try { return json_(publicDemo_(String(p.slug || ''))); } catch (err) { console.error(err); return json_({ ok: false, error: 'server' }); }
@@ -598,6 +599,47 @@ function getDemo_(slug, withPrivate) {
   demo.hero = imgData_(demo.heroId);
   delete demo.logoId; delete demo.heroId;
   return { ok: true, demo: demo };
+}
+
+/* ---------- Demo views: know when a prospect opens their demo ----------
+   The demo page pings this once per browser session. Opens from the Riverbend team (signed in on that device)
+   are skipped on the page itself. Logs to the "Demo Views" tab and emails the owner on the first open,
+   then at most once every 3 hours per demo. Nothing personal is stored: no IP, no location. */
+function demoView_(slug, dev) {
+  if (!/^[a-z0-9-]{3,80}$/.test(slug)) return { ok: false };
+  var cache = CacheService.getScriptCache();
+  var rk = 'dvr_' + slug, n = Number(cache.get(rk) || 0);
+  if (n > 40) return { ok: true };                       // flood guard
+  cache.put(rk, String(n + 1), 600);
+  var r = getDemo_(slug, false);
+  if (!r.ok) return { ok: false };
+  var name = String((r.demo && r.demo.name) || slug);
+  dev = /^(phone|tablet|computer)$/.test(dev) ? dev : 'unknown device';
+  var props = PropertiesService.getScriptProperties(), ck = 'DV_' + slug.slice(0, 60);
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  var count;
+  try {
+    count = Number(props.getProperty(ck) || 0) + 1; props.setProperty(ck, String(count));
+    var ss = ss_(), sh = ss.getSheetByName('Demo Views');
+    if (!sh) { sh = ss.insertSheet('Demo Views'); sh.appendRow(['Opened', 'Business', 'Demo', 'Device', 'Open #']); sh.setFrozenRows(1); sh.getRange(1, 1, 1, 5).setFontWeight('bold').setBackground('#0F172A').setFontColor('#FFFFFF'); }
+    var safe = function (v) { v = String(v || ''); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+    sh.appendRow([new Date(), safe(name), 'https://riverbendwebco.com/demo/?d=' + slug, dev, count]);
+  } finally { lock.releaseLock(); }
+  var mk = 'dvm_' + slug;
+  if (!cache.get(mk)) {
+    cache.put(mk, '1', 10800);
+    var when = Utilities.formatDate(new Date(), 'America/Chicago', "EEE MMM d 'at' h:mm a");
+    var link = 'https://riverbendwebco.com/demo/?d=' + slug;
+    var head = count === 1 ? name + ' just opened their demo for the first time' : name + ' opened their demo again';
+    MailApp.sendEmail({ to: OWNER_EMAIL, name: 'Riverbend Studio',
+      subject: (count === 1 ? 'Opened: ' : 'Opened again: ') + name + ' demo',
+      body: head + '.\n\nWhen: ' + when + ' (Central)\nDevice: ' + dev + '\nTimes opened: ' + count + '\n\nDemo: ' + link + '\nAll opens: Riverbend Leads sheet, Demo Views tab.\n',
+      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px;color:#0F172A"><p style="font-size:18px;font-weight:bold;margin:0 0 12px">' + esc_(head) + '</p>' +
+        '<p style="margin:0 0 4px"><b>When:</b> ' + esc_(when) + ' (Central)</p><p style="margin:0 0 4px"><b>Device:</b> ' + esc_(dev) + '</p><p style="margin:0 0 16px"><b>Times opened:</b> ' + count + '</p>' +
+        '<p style="margin:0 0 16px"><a href="' + link + '" style="background:#1D4ED8;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">Open their demo</a></p>' +
+        '<p style="color:#64748B;font-size:13px;margin:0">Every open is listed in the Riverbend Leads sheet, Demo Views tab. You get at most one email every 3 hours per demo.</p></div>' });
+  }
+  return { ok: true };
 }
 
 function publicDemo_(slug) {
@@ -1879,7 +1921,7 @@ var BILL_TIERS = {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-11-23s3';
+var BILL_VERSION = '2026-12-03v1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
