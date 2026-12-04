@@ -6967,7 +6967,7 @@ html.im-lock{overflow:hidden}
 @media (max-width:960px){.im-split-in{grid-template-columns:1fr 1fr}.im-split-t{grid-column:1/-1}.im-split-pic,.im-split-oval{height:320px}}
 @media (max-width:560px){.im-split-pic,.im-split-oval{height:230px}}
 /* popular */
-.im-dishes{padding:90px 0 100px}
+.im-dishes{padding:80px 0 90px}
 .im-pop{display:grid;grid-template-columns:1fr 150px 1fr;gap:30px;align-items:center}
 .im-pop-mid{display:flex;justify-content:center}.im-pop-mid img{width:140px;opacity:.85}
 .im-pop-row{display:block;width:100%;text-align:left;background:none;border:0;padding:16px 0;cursor:pointer}
@@ -6979,6 +6979,20 @@ html.im-lock{overflow:hidden}
 .im-pop-row:hover b{color:var(--mar)}
 @media (max-width:860px){.im-pop{grid-template-columns:1fr}.im-pop-mid{order:-1}.im-pop-mid img{width:100px}}
 @media (max-width:420px){.im-pop-l b{white-space:normal;font-size:1.3rem}}
+.im-dl{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.im-pop1{margin-top:22px}
+.im-lunch-card{position:relative;overflow:hidden;background:var(--dark);color:#fff;border-radius:4px;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(40,10,15,.22)}
+.im-lunch-card .im-lunch-pic{position:relative;inset:auto;height:260px;background-size:cover;background-position:center;opacity:1}
+.im-lunch-t{padding:30px 32px 34px}
+.im-lunch-t .im-script{color:var(--gold)}
+.im-lunch-t h2{font-size:clamp(2.2rem,3.6vw,3rem)}
+.im-lunch-t p:not(.im-script){color:#E2D4CE;line-height:1.7;margin:14px 0 0}
+.im-lunch-t .im-times{margin:22px 0 26px}.im-lunch-t .im-times div{min-width:0;flex:1}
+.im-lunch-t .im-times b{white-space:nowrap;font-size:clamp(1.25rem,4.6vw,1.8rem)}.im-lunch-t .im-times div{padding:12px 14px}
+.im-foot-hrs{margin-top:14px;max-width:280px}
+.im-foot-hrs div{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:.88rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.im-foot-hrs div.on{color:#fff;font-weight:500}
+@media (max-width:900px){.im-dl{grid-template-columns:1fr;gap:40px}.im-lunch-card .im-lunch-pic{height:200px}}
 /* menu book */
 .im-menu .im-cat-row{margin-bottom:26px}
 .im-menu .im-cat b{color:#E9DAD4;font-size:1.15rem;transition:color .2s}

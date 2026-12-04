@@ -6746,9 +6746,16 @@ function indMenu(C){
   const pick=n=>IM_MENU.find(i=>i.n===n);
   const pop=['Chicken Biryani','Lamb Biryani',"Chef's Special Biryani",'Tandoori Mix Grill','Tandoori Chicken','Shrimp Tikka Masala','Dall Makhani','Garlic Naan'].map(pick).filter(Boolean);
   const row=it=>h('button',{type:'button',class:'im-pop-row',onclick:()=>toMenu(it.pg||1)},h('span',{class:'im-pop-l'},h('b',null,it.n),h('i'),h('em',null,price(it))),h('span',{class:'im-pop-d'},it.d+(it.vegan?'. Vegan':it.veg?'. Vegetarian':'')));
-  const dishes=h('section',{class:'im-dishes',id:'im-dishes'},h('div',{class:'im-w'},
-    h('div',{class:'im-head im-fade'},h('p',{class:'im-script'},'from our kitchen'),h('h2',null,'Popular Dishes')),
-    h('div',{class:'im-pop im-fade'},h('div',null,pop.slice(0,4).map(row)),h('div',{class:'im-pop-mid','aria-hidden':'true'},h('img',{src:IM_IMG('mark-maroon'),alt:''})),h('div',null,pop.slice(4).map(row)))));
+  const now=new Date(), dow=now.getDay(), mins=now.getHours()*60+now.getMinutes();
+  const lunchNow=(dow>=1&&dow<=5&&mins>=690&&mins<870)||(dow===6&&mins>=720&&mins<870);
+  const lunchCard=h('div',{class:'im-lunch-card im-fade',id:'im-lunch'},h('div',{class:'im-lunch-pic',style:'background-image:'+cssUrl(IM_IMG('hero3'))}),
+    h('div',{class:'im-lunch-t'},h('p',{class:'im-script'},lunchNow?'lunch is on now':'lunch specials'),h('h2',null,'Lunch from $12.95'),
+      h('p',null,'Every lunch plate comes with rice. Choose from 12 meat and 9 vegetable curries.'),
+      h('div',{class:'im-times'},h('div',null,h('small',null,'Mon to Fri'),h('b',null,'11:30 to 2:30')),h('div',null,h('small',null,'Saturday'),h('b',null,'12:00 to 2:30'))),
+      h('button',{type:'button',class:'im-btn',onclick:()=>toMenu(pgOf('Lunch: Meat Luncheon'))},'See the lunch menu')));
+  const dishes=h('section',{class:'im-dishes',id:'im-dishes'},h('div',{class:'im-w im-dl'},
+    h('div',{class:'im-fade'},h('p',{class:'im-script'},'from our kitchen'),h('h2',null,'Popular Dishes'),h('div',{class:'im-pop1'},pop.map(row))),
+    lunchCard));
 
   /* ---------- the menu book with a real page curl ---------- */
   /* typeset menu pages from their own menu (Cinzel names, Cormorant descriptions), flowed into pages automatically */
@@ -6932,29 +6939,15 @@ function indMenu(C){
   function zoomClose(){ zv.classList.remove('on'); document.documentElement.classList.remove('im-lock'); setTimeout(()=>{ zv.hidden=true; if(sFor(zp)!==s) jump(zp); },250); }
   addEventListener('keydown',e=>{ if(zv.hidden) return; if(e.key==='Escape') zoomClose(); if(e.key==='ArrowRight'&&zp<LAST()-1) zoomOpen(zp+1); if(e.key==='ArrowLeft'&&zp>1) zoomOpen(zp-1); });
 
-  /* ---------- lunch band ---------- */
-  const now=new Date(), dow=now.getDay(), mins=now.getHours()*60+now.getMinutes();
-  const lunchNow=(dow>=1&&dow<=5&&mins>=690&&mins<870)||(dow===6&&mins>=720&&mins<870);
-  const lunch=h('section',{class:'im-lunch',id:'im-lunch'},h('div',{class:'im-lunch-pic','data-par':'0.1',style:'background-image:'+cssUrl(UP('1767114915989-c6ab3c8fc42e',1800))}),
-    h('div',{class:'im-w im-lunch-in'},h('div',{class:'im-fade'},h('p',{class:'im-script'},lunchNow?'lunch is on now':'lunch specials'),h('h2',null,'Lunch from $12.95'),
-      h('p',null,'Every lunch plate comes with rice. Choose from 12 meat and 9 vegetable curries, a thali, or the all-you-can-eat buffet plate (dine-in only, with plain naan).'),
-      h('div',{class:'im-times'},h('div',null,h('small',null,'Monday to Friday'),h('b',null,'11:30 to 2:30')),h('div',null,h('small',null,'Saturday'),h('b',null,'12:00 to 2:30'))),
-      h('button',{type:'button',class:'im-btn',onclick:()=>toMenu(pgOf('Lunch: Meat Luncheon'))},'See the lunch menu'))));
-
-  /* ---------- visit ---------- */
   const rows=osHours(C), mapQ=[C.name,C.addr,city].filter(Boolean).join(', ');
-  const visit=h('section',{class:'im-visit',id:'im-visit'},h('div',{class:'im-visit-pic','data-par':'0.08',style:'background-image:'+cssUrl(UP('1728910156510-77488f19b152',1800))}),
-    h('div',{class:'im-w im-visit-in'},h('div',{class:'im-visit-card im-fade'},h('p',{class:'im-script'},'plan your visit'),h('h2',null,'Come Hungry'),
-      C.hasHours?h('div',{class:'im-hours'},rows.map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v)))):null,
-      h('div',{class:'im-visit-cta'},C.tel?h('a',{class:'im-btn',href:C.tel},svg(IC.phone,17),'Call '+C.phoneTxt):null,C.maps?h('a',{class:'im-btn line dark',href:C.maps,target:'_blank',rel:'noopener'},svg(IC.pin,17),'Directions'):null))));
-
-  const foot=h('footer',{class:'im-foot'},h('div',{class:'im-w im-foot-in'},
+  const foot=h('footer',{class:'im-foot',id:'im-visit'},h('div',{class:'im-w im-foot-in'},
     h('div',null,h('img',{src:IM_IMG('logo'),alt:brand,class:'im-foot-logo',loading:'lazy'})),
-    h('div',null,h('p',{class:'im-script'},'find us'),C.addr||city?h('p',null,[C.addr,city].filter(Boolean).join(', ')):null,C.tel?h('p',null,h('a',{href:C.tel},C.phoneTxt)):null,C.email?h('p',null,h('a',{href:'mailto:'+C.email},C.email)):null),
+    h('div',null,h('p',{class:'im-script'},'find us'),C.addr||city?h('p',null,[C.addr,city].filter(Boolean).join(', ')):null,C.tel?h('p',null,h('a',{href:C.tel},C.phoneTxt)):null,C.email?h('p',null,h('a',{href:'mailto:'+C.email},C.email)):null,
+      C.hasHours?h('div',{class:'im-foot-hrs'},rows.map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v)))):null),
     mapQ?h('iframe',{class:'im-map',title:'Map to '+brand,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',src:'https://www.google.com/maps?q='+encodeURIComponent(mapQ)+'&output=embed'}):null),
     h('div',{class:'im-w im-foot-row'},h('span',null,'© '+new Date().getFullYear()+' '+name+(city?' · '+city:'')),h('span',null,'All of our food is cooked with various different spices and we are not responsible for any allergens. Some section photos are stock (Unsplash).')));
 
-  const page=h('div',{class:'demo im'},nav,hero,dishes,menuSec,lunch,visit,foot,zv,loyBox);
+  const page=h('div',{class:'demo im'},nav,hero,dishes,menuSec,foot,zv,loyBox);
   requestAnimationFrame(()=>{ page.classList.add('ready'); restart(); const go2=()=>{ paginate(); layout(); }; let done=false; const once=()=>{ if(done) return; done=true; go2(); };
     if(document.fonts&&document.fonts.ready){ Promise.race([document.fonts.load('600 18px Cinzel').then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,1800))]).then(once); } else once(); });
   let rt,lastW=innerWidth; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(Math.abs(innerWidth-lastW)>30||(innerWidth>=900)!==two){ lastW=innerWidth; if(!busy) layout(); } },160); });
