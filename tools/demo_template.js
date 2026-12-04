@@ -6925,7 +6925,7 @@ function indMenu(C){
   q.addEventListener('keydown',e=>{ if(e.key==='Escape'){ res.hidden=true; q.blur(); } if(e.key==='Enter'){ const b=res.querySelector('button'); if(b) b.click(); } });
   const menuSec=h('section',{class:'im-menu',id:'im-menu'},h('div',{class:'im-w'},
     h('div',{class:'im-head light'},h('p',{class:'im-script'},'turn the page'),h('h2',null,'Our Menu')),
-    h('div',{class:'im-cat-row'},tabs),h('div',{class:'im-find'},svg(IC.search,18),q,res),found),
+    h('div',{class:'im-cat-row'},tabs)),
     stage,h('div',{class:'im-ctrl'},prevB,counter,nextB),
     h('p',{class:'im-hint'},FINE?'Grab a page corner and drag it, or click a page to turn it. Use the magnifier to read up close.':'Swipe to turn the page. Tap a page to read it up close.'));
   /* zoom viewer */

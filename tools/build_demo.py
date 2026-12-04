@@ -6998,7 +6998,9 @@ html.im-lock{overflow:hidden}
 .im-foot-hrs div.on{color:#fff;font-weight:500}
 @media (max-width:900px){.im-dl{grid-template-columns:1fr;gap:40px}.im-lunch-card .im-lunch-pic{height:200px}}
 /* menu book */
-.im-menu .im-cat-row{margin-bottom:26px}
+.im-menu .im-cat-row{margin-bottom:0}
+.im-menu .im-head{margin-bottom:22px}
+.im-menu .im-head h2{font-size:clamp(2.4rem,5vw,3.6rem)}
 .im-menu .im-cat b{color:#E9DAD4;font-size:1.15rem;transition:color .2s}
 .im-menu .im-cat span{width:92px;height:92px;border-color:rgba(255,255,255,.12);box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .im-menu .im-cat.on span{border-color:var(--gold);transform:translateY(-6px)}
@@ -7007,7 +7009,7 @@ html.im-lock{overflow:hidden}
 .im-menu .im-found{text-align:center}
 @media (max-width:700px){.im-menu .im-cat span{width:64px;height:64px}.im-menu .im-cat b{font-size:1rem}}
 
-.im-menu{padding:100px 0 56px;background:radial-gradient(70% 60% at 50% 55%,#2C1A1E,var(--dark) 70%);color:#F6ECE6}
+.im-menu{padding:40px 0 56px;background:radial-gradient(70% 60% at 50% 55%,#2C1A1E,var(--dark) 70%);color:#F6ECE6}
 .im-menu-tools{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .im-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.im-tabs::-webkit-scrollbar{display:none}
 .im-tabs button{flex:none;height:42px;padding:0 16px;border:1px solid rgba(246,236,230,.2);border-radius:2px;background:none;cursor:pointer;font:500 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#CBB9B3;transition:all .2s}
@@ -7024,7 +7026,7 @@ html.im-lock{overflow:hidden}
 .im-res p{margin:10px 12px;color:var(--mut)}
 .im-zoom[hidden],.im-res[hidden]{display:none!important}
 .im-found{min-height:1.4em;margin:12px 0 0;color:var(--gold)}
-.im-stage{display:flex;justify-content:center;padding:34px 16px 0}
+.im-stage{display:flex;justify-content:center;padding:26px 16px 0}
 .im-book{position:relative;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .im-book:active{cursor:grabbing}
 .im-book::after{content:'';position:absolute;left:3%;right:3%;bottom:-28px;height:36px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.65),transparent 72%);filter:blur(4px);z-index:-1}
