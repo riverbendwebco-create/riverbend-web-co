@@ -1,0 +1,61 @@
+// Clover restaurants (Kabob Boys): server-side prices, Clover Hosted Checkout session, paid on return, owner-only keys.
+const {load}=require('./harness'); const crypto=require('crypto');
+const R=[]; const ok=(n,c,i='')=>R.push({n,c:!!c,i:String(i)});
+const {B,H}=load();
+const hex=b=>crypto.createHash('sha256').update(b).digest('hex');
+H.props.AUTH_USERS=JSON.stringify({'kruz@x.com':{email:'kruz@x.com',name:'Kruz',role:'owner',status:'active',gen:1},'owen@x.com':{email:'owen@x.com',name:'Owen',role:'sales',status:'active',gen:1}});
+const tok=e=>{ const t=crypto.randomBytes(32).toString('hex'); H.props['AUTH_S_'+hex('s:'+t)]=JSON.stringify({e,g:1,x:Date.now()+36e5}); return t; };
+const K=tok('kruz@x.com'), O=tok('owen@x.com');
+const CL=[]; H.fetch=(u,o)=>{ if(!/clover\.com/.test(u)) return null; const b=JSON.parse(o.payload); CL.push({u,h:o.headers,b});
+  const bad=/^bad/.test(o.headers.Authorization.slice(7)); const j=bad?{message:'Unauthorized'}:{href:'https://checkout.clover.com/pay/X'+CL.length,checkoutSessionId:'SESS'+CL.length};
+  return {getResponseCode:()=>bad?401:200,getContentText:()=>JSON.stringify(j)}; };
+const site='kabob-boys-ordering';
+const P=b=>JSON.parse(B.doPost({postData:{contents:JSON.stringify(Object.assign({site},b))}}).t);
+const idem=()=>crypto.randomUUID();
+const menu=require('../../demo/data/kabob-boys-ordering.json').items;
+
+ok('Before keys: page stays in demo mode (live false)',(r=>r.ok&&!r.live&&r.pos==='clover')(P({action:'rest_config'})));
+ok('Sales account cannot save Clover keys',B.studio_({action:'restaurant_settings',token:O,cloverSite:site,cloverSave:true,cloverMid:'ABCDEFGHJK123',cloverKey:'x'.repeat(36)}).ok!==true);
+let s=B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverSave:true,cloverTarget:'production',cloverMid:'ABCDEFGHJK123',cloverKey:'bad'+'x'.repeat(33)});
+ok('A wrong key is rejected and not stored',!s.ok&&s.error==='clover'&&!H.props.REST_CLOVER_KEY_KABOB_BOYS_ORDERING_PRODUCTION,JSON.stringify(s));
+s=B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverSave:true,cloverTarget:'production',cloverMid:'ABCDEFGHJK123',cloverKey:'goodkey-'+'x'.repeat(30)});
+ok('A good key is checked with a $1 checkout (not charged) on api.clover.com and stored',s.ok&&CL.at(-1).u==='https://api.clover.com/invoicingcheckoutservice/v1/checkouts'&&CL.at(-1).h['X-Clover-Merchant-Id']==='ABCDEFGHJK123'&&H.props.REST_CLOVER_KEY_KABOB_BOYS_ORDERING_PRODUCTION,JSON.stringify(s));
+ok('Settings never show the key',!JSON.stringify(s).includes('goodkey')&&s.settings.clover[0].production.connected);
+ok('Still test mode until GO LIVE (no sandbox key yet, so not live)',!P({action:'rest_config'}).live);
+ok('GO LIVE must be typed exactly',B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverMode:'production',confirmText:'go live'}).error==='confirm');
+ok('GO LIVE switches Kabob Boys to live Clover',B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverMode:'production',confirmText:'GO LIVE'}).ok);
+let c=P({action:'rest_config'});
+ok('Config: live, not test, Clover, 58 items with server prices in order',c.live&&!c.test&&c.pos==='clover'&&c.menu.length===menu.length&&c.menu.every((m,i)=>m.name===menu[i].name&&Math.abs(m.price-menu[i].price)<0.001));
+ok('Cortelli\'s is untouched (still Square)',P({action:'rest_config',site:'test-restaurant-demo'}).pos!=='clover');
+
+// live: codes by email (phone codes need SMS)
+const T_V=B.restaurant_?'RT-2026-11-30':'';
+const clr=()=>Object.keys(H.cache).filter(k=>/^rl_/.test(k)).forEach(k=>delete H.cache[k]);
+clr(); const m0=H.mails.length; let r=P({action:'rest_code',contact:'guest@example.com',agree:true,terms:T_V});
+const cd=r.ok&&H.mails[m0]&&(H.mails[m0].subject.match(/\d{6}/)||[])[0];
+let v=P({action:'rest_verify',contact:'guest@example.com',code:cd});
+ok('Live sign-in with an emailed code',v.ok&&v.member.pts===0,JSON.stringify(r)+JSON.stringify(v));
+const gi=menu.findIndex(i=>i.group==='From The Grill'), li=menu.findIndex(i=>/^mango lassi$/i.test(i.name));
+const base={action:'rest_order',name:'Test Person',phone:'3015550100',email:'guest@example.com',mode:'pickup',tip:15,items:[{id:'m'+gi,qty:2},{id:'m'+li,qty:1,price:0.01}]};
+ok('No order without the sign-in',P(Object.assign({idem:idem()},base)).error==='signin');
+const oid=idem(); let o=P(Object.assign({idem:oid,mtoken:v.mtoken},base));
+const food=Math.round(menu[gi].price*100)*2+Math.round(menu[li].price*100), body=CL.at(-1).b;
+ok('Order makes a Clover checkout and sends the customer there',o.ok&&/^https:\/\/checkout\.clover\.com\//.test(o.redirect)&&/^[a-f0-9]{48}$/.test(o.order.key),JSON.stringify(o));
+ok('Clover line items use server prices in cents, 6% tax rate, the tip line, order note',body.shoppingCart.lineItems[0].price===Math.round(menu[gi].price*100)&&body.shoppingCart.lineItems[0].unitQty===2&&body.shoppingCart.lineItems[1].price===Math.round(menu[li].price*100)
+  &&body.shoppingCart.lineItems[0].taxRates[0].rate===600000&&body.shoppingCart.lineItems.at(-1).name==='Tip'&&body.shoppingCart.lineItems.at(-1).price===Math.round(food*0.15)&&/Web order #.*PICKUP.*Test Person/.test(body.shoppingCart.lineItems[0].note),JSON.stringify(body));
+ok('Return addresses come back to the Kabob Boys page with the order key',body.redirectUrls.success==='https://riverbendwebco.com/demo/?d=kabob-boys-ordering&clover=ok&k='+o.order.key&&/clover=cancel/.test(body.redirectUrls.cancel));
+const rows=H.sheets['Restaurant Orders'].rows;
+ok('Order is logged as awaiting payment',rows.at(-1)[17]==='Awaiting payment'&&rows.at(-1)[19]==='Live');
+ok('Same idempotency key does not open a second checkout',(()=>{ const n=CL.length; const again=P(Object.assign({idem:oid,mtoken:v.mtoken},base)); return again.ok&&again.redirect===o.redirect&&CL.length===n; })());
+ok('Status before payment: not paid',P({action:'rest_status',key:o.order.key}).stage===0);
+ok('A made-up key is refused',P({action:'rest_clover_done',key:'a'.repeat(48),result:'ok'}).error==='notfound');
+let d=P({action:'rest_clover_done',key:o.order.key,result:'ok'});
+ok('Back from Clover: order marked paid, points added (1 per food dollar)',d.ok&&d.paid&&d.order.pts===Math.floor(food/100)&&d.member.pts===Math.floor(food/100)&&rows.at(-1)[17]==='Paid on Clover',JSON.stringify(d));
+let d2=P({action:'rest_clover_done',key:o.order.key,result:'ok'});
+ok('Coming back twice does not add points twice',d2.ok&&d2.paid&&d2.member===null);
+ok('Status after payment: in the kitchen',P({action:'rest_status',key:o.order.key}).stage===1);
+ok('The sign-in ends with the order',P(Object.assign({idem:idem(),mtoken:v.mtoken},base)).error==='signin');
+ok('Back to test mode works',B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverMode:'sandbox'}).ok&&!P({action:'rest_config'}).live);
+
+R.forEach(x=>console.log((x.c?'PASS ':'FAIL ')+x.n+(x.c?'':'  '+x.i.slice(0,600))));
+console.log(R.filter(x=>x.c).length+'/'+R.length+' passed'); if(R.some(x=>!x.c)) process.exitCode=1;

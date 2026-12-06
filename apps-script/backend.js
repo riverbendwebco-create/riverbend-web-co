@@ -1921,7 +1921,7 @@ var BILL_TIERS = {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-03v1';
+var BILL_VERSION = '2026-12-06c1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -3747,7 +3747,71 @@ var REST_SITES = {
     ['Pizza', 'Margherita', 1500], ['Pizza', 'Pepperoni', 1600], ['Pizza', 'Supreme', 1800],
     ['Subs', 'Meatball Sub', 1200], ['Subs', 'Chicken Parm Sub', 1300], ['Subs', 'Italian Sub', 1200],
     ['Desserts', 'Tiramisu', 800], ['Desserts', 'Cannoli', 600],
-    ['Drinks', 'Soft Drink', 300], ['Drinks', 'Iced Tea', 300], ['Drinks', 'Italian Soda', 400]] }
+    ['Drinks', 'Soft Drink', 300], ['Drinks', 'Iced Tea', 300], ['Drinks', 'Italian Soda', 400]] },
+  'kabob-boys-ordering': { name: 'Kabob Boys', town: 'Frederick', tax: 6, prep: 20, pos: 'clover', menu: [
+    ["From The Grill", "#1 Boneless Chicken Kabob", 1575],
+    ["From The Grill", "#2 Chicken Tikka", 1575],
+    ["From The Grill", "#3 Ground Chicken Seekh Kabob", 1525],
+    ["From The Grill", "#5 Chicken Chapli Kabob", 1525],
+    ["From The Grill", "#6 Beef Seekh Kabob (Kobideh)", 1675],
+    ["From The Grill", "#7 Beef Chapli Kabob", 1675],
+    ["From The Grill", "#8 Lamb Shish Kabob", 2075],
+    ["From The Grill", "#9 Grilled Veggies", 1375],
+    ["House Specials", "Chicken Karahi (Boneless)", 2975],
+    ["House Specials", "Butter Chicken", 1775],
+    ["House Specials", "Kabob Karahi", 2525],
+    ["House Specials", "Beef Tawa Qeema", 2425],
+    ["House Specials", "Chicken Tawa Qeema", 2025],
+    ["House Specials", "Chicken Biryani", 1425],
+    ["House Specials", "Lamb Karahi", 3975],
+    ["House Specials", "Lamb Biryani", 1775],
+    ["House Specials", "Family Platter", 6075],
+    ["House Specials", "Kabob Wraps", 1200],
+    ["Lunch Special", "Make A Plate", 1200],
+    ["Lunch Special", "The Boys Chicken Over Rice", 1175],
+    ["Sides", "Chana (Chickpeas)", 500],
+    ["Sides", "Samosa", 500],
+    ["Sides", "Samosa Chaat", 1000],
+    ["Sides", "Regular Naan", 250],
+    ["Sides", "Garlic Naan", 350],
+    ["Sides", "Cheese Naan", 600],
+    ["Sides", "Sesame Naan", 350],
+    ["Sides", "Nutella Naan", 700],
+    ["Sides", "Chicken Qeema Naan", 700],
+    ["Sides", "Beef Qeema Naan", 850],
+    ["Sides", "Boy's House Salad", 699],
+    ["Sides", "French Fries", 400],
+    ["Sides", "Chicken Tenders & Fries", 1000],
+    ["Sides", "Rice", 500],
+    ["Add a Skewer", "Chicken Kabob", 800],
+    ["Add a Skewer", "Chicken Tikka", 800],
+    ["Add a Skewer", "Chicken Seekh Kabob", 400],
+    ["Add a Skewer", "Beef Seekh Kabob", 500],
+    ["Add a Skewer", "Lamb Shish Kabob", 1200],
+    ["Add a Skewer", "Beef Chapli Kabob (EACH)", 500],
+    ["Add a Skewer", "Chicken Chapli Kabob", 500],
+    ["Add a Skewer", "Chicken Cheese Kabob", 500],
+    ["Add a Skewer", "Grilled Veggie Kabob", 800],
+    ["Sauces", "Green Sauce (Spicy)", 100],
+    ["Sauces", "Taziski Sauce", 100],
+    ["Sauces", "Tamarind Sauce", 100],
+    ["Sauces", "Harissa (Spicy)", 100],
+    ["Desserts", "Baklava", 400],
+    ["Desserts", "Gulab Jamun", 400],
+    ["Drinks", "Mango Lassi", 500],
+    ["Drinks", "Sweet Lassi", 400],
+    ["Drinks", "Salted Lassi", 400],
+    ["Drinks", "Can Soda", 200],
+    ["Drinks", "Water Bottle", 200],
+    ["Drinks", "Karak Chai", 350],
+    ["Drinks", "Green Tea", 300],
+    ["Drinks", "Moroccan Mint Tea", 350],
+    ["Drinks", "Juice", 300]],
+    rewards: [
+      { id: 'naan', pts: 30, label: 'Free garlic naan', names: /^garlic naan$/i },
+      { id: 'drink', pts: 40, label: 'Free mango lassi', names: /^mango lassi$/i },
+      { id: 'samosa', pts: 60, label: 'Free samosas', names: /^samosa$/i },
+      { id: 'grill', pts: 180, label: 'Free grill plate', group: 'From The Grill' }] }
 };
 var REST_REWARDS = [
   { id: 'drink', pts: 40, label: 'Free soft drink', names: /^(soft drink|iced tea|italian soda)$/i },
@@ -3763,6 +3827,7 @@ var REST_TEST_CODE = '1111'; // test (sandbox) mode only
 var REST_SESSION_SEC = 1800; // a sign-in lasts one visit (30 min) and ends when an order is placed
 
 function restToday_() { return Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd'); }
+function restRewards_(site) { var c = REST_SITES[site]; return (c && c.rewards) || REST_REWARDS; }
 function restSite_(s) { s = String(s || ''); return REST_SITES[s] ? { id: s, cfg: REST_SITES[s] } : null; }
 function restEnv_() { return PropertiesService.getScriptProperties().getProperty('REST_ENV') === 'production' ? 'production' : 'sandbox'; }
 function restProp_(k, env) { return PropertiesService.getScriptProperties().getProperty('REST_' + k + '_' + env.toUpperCase()) || ''; }
@@ -3832,7 +3897,7 @@ function restNewMember_(site, env, ct) {
 }
 function restMemberView_(m) {
   return { pts: m.pts, phone: m.phone ? '(' + m.phone.slice(0, 3) + ') ' + m.phone.slice(3, 6) + '-' + m.phone.slice(6) : '', email: m.email || '',
-    hist: (m.hist || []).slice(-5).reverse(), rewards: REST_REWARDS.map(function (r) { return { id: r.id, pts: r.pts, label: r.label, can: m.pts >= r.pts }; }) };
+    hist: (m.hist || []).slice(-5).reverse(), rewards: restRewards_(m.site).map(function (r) { return { id: r.id, pts: r.pts, label: r.label, can: m.pts >= r.pts }; }) };
 }
 function restSessionMember_(site, env, tok) {
   if (!/^[a-f0-9]{48}$/.test(String(tok || ''))) return null;
@@ -3845,7 +3910,7 @@ function restSessionMember_(site, env, tok) {
 /* ---------- public actions ---------- */
 function rest_(d) {
   var S = restSite_(d.site); if (!S) return { ok: false, error: 'site' };
-  var c = restConn_();
+  var c = S.cfg.pos === 'clover' ? cloverConn_(S.id) : restConn_();
   try {
     switch (d.action) {
       case 'rest_config': return restConfig_(S, c);
@@ -3854,11 +3919,15 @@ function rest_(d) {
       case 'rest_member': { var m = restSessionMember_(S.id, c.env, d.mtoken); return m ? { ok: true, member: restMemberView_(m) } : { ok: false, error: 'signin' }; }
       case 'rest_order': return restOrder_(S, c, d);
       case 'rest_status': return restStatus_(S, c, d);
+      case 'rest_clover_done': return restCloverDone_(S, c, d);
     }
   } catch (e) { console.error(e); return { ok: false, error: 'server' }; }
   return { ok: false, error: 'action' };
 }
 function restConfig_(S, c) {
+  if (c.pos === 'clover') return { ok: true, v: REST_V, live: c.ready, test: c.env === 'sandbox', pos: 'clover', appId: '', locationId: '',
+    tax: S.cfg.tax, prep: S.cfg.prep, menu: S.cfg.menu.map(function (m, i) { return { id: 'm' + i, name: m[1], price: m[2] / 100 }; }),
+    terms: REST_TERMS_V, delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes', sms: c.env === 'sandbox' };
   return { ok: true, v: REST_V, live: c.ready, test: c.env === 'sandbox', appId: c.ready ? c.app : '', locationId: c.ready ? c.loc : '',
     tax: S.cfg.tax, prep: S.cfg.prep, menu: S.cfg.menu.map(function (m, i) { return { id: 'm' + i, name: m[1], price: m[2] / 100 }; }),
     terms: REST_TERMS_V, delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes',
@@ -3924,7 +3993,7 @@ function restTotals_(S, d, member) {
   if (mode === 'delivery' && !q) return { error: 'address' };
   var disc = 0, rw = null;
   if (d.reward) {
-    rw = REST_REWARDS.filter(function (r) { return r.id === d.reward; })[0];
+    rw = restRewards_(S.id).filter(function (r) { return r.id === d.reward; })[0];
     if (!rw) return { error: 'reward' };
     if (!member) return { error: 'signin' };
     if (member.pts < rw.pts) return { error: 'points' };
@@ -3938,6 +4007,7 @@ function restTotals_(S, d, member) {
   return { lines: lines, sub: sub, disc: disc, rw: rw, food: food, tax: tax, del: del, tip: tip, total: food + tax + del + tip, mode: mode, prov: prov, q: q, tipPct: tipPct };
 }
 function restOrder_(S, c, d) {
+  if (c.pos === 'clover') return restOrderClover_(S, c, d);
   if (!c.ready) return { ok: false, error: 'notready' };
   if (!/^[A-Za-z0-9\-]{16,64}$/.test(String(d.idem || ''))) return { ok: false, error: 'bad' };
   if (!/^[A-Za-z0-9:_\-]{8,400}$/.test(String(d.source || ''))) return { ok: false, error: 'card' };
@@ -4010,6 +4080,106 @@ function restOrder_(S, c, d) {
     return out;
   } finally { lock.releaseLock(); }
 }
+/* ---------- Clover restaurants (Hosted Checkout) ----------
+   The customer pays on Clover's own secure page (card details never touch our server). We price the order here,
+   create a Clover checkout session with the line items, save the order as "awaiting payment", and send the customer
+   to Clover. Clover sends them back to the order page, which confirms the order and adds the points.
+   Keys are entered by the owner on /restaurant and live in Script Properties (per restaurant, per environment). */
+function cloverKey_(id) { return String(id).replace(/[^a-z0-9]/gi, '_').toUpperCase().slice(0, 40); }
+function cloverConn_(id) {
+  var p = PropertiesService.getScriptProperties(), K = cloverKey_(id);
+  var env = p.getProperty('REST_CLOVER_ENV_' + K) === 'production' ? 'production' : 'sandbox', E = env.toUpperCase();
+  var mid = p.getProperty('REST_CLOVER_MID_' + K + '_' + E) || '', key = p.getProperty('REST_CLOVER_KEY_' + K + '_' + E) || '';
+  return { pos: 'clover', env: env, mid: mid, key: key, ready: !!(mid && key), base: env === 'production' ? 'https://api.clover.com' : 'https://apisandbox.dev.clover.com' };
+}
+function cloverCheckout_(c, body) {
+  var r = UrlFetchApp.fetch(c.base + '/invoicingcheckoutservice/v1/checkouts', { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + c.key, 'X-Clover-Merchant-Id': c.mid, accept: 'application/json' }, payload: JSON.stringify(body) });
+  var code = r.getResponseCode(), txt = r.getContentText(), j = {}; try { j = JSON.parse(txt); } catch (e) {}
+  return { ok: code >= 200 && code < 300 && !!j.href, status: code, data: j, text: String(txt).slice(0, 300) };
+}
+function restOrderClover_(S, c, d) {
+  if (!c.ready) return { ok: false, error: 'notready' };
+  if (!/^[A-Za-z0-9\-]{16,64}$/.test(String(d.idem || ''))) return { ok: false, error: 'bad' };
+  var name = String(d.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
+  var phone = restContact_(d.phone), email = d.email ? restContact_(d.email) : null;
+  if (!name) return { ok: false, error: 'name' };
+  if (!phone || phone.kind !== 'phone') return { ok: false, error: 'phone' };
+  if (d.email && (!email || email.kind !== 'email')) return { ok: false, error: 'email' };
+  var notes = String(d.notes || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 140);
+  if (d.mode === 'delivery' && c.env !== 'sandbox' && PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') !== 'yes') return { ok: false, error: 'nodelivery' };
+  var cache = CacheService.getScriptCache(), done = cache.get('ro_' + d.idem);
+  if (done) return JSON.parse(done);
+  if (!restLimit_('order:' + phone.v, 6, 600) || !restLimit_('orderall', 120, 600)) return { ok: false, error: 'busy' };
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    done = cache.get('ro_' + d.idem); if (done) return JSON.parse(done);
+    var member = restSessionMember_(S.id, c.env, d.mtoken);
+    if (!member) return { ok: false, error: 'signin' };
+    var T = restTotals_(S, d, member);
+    if (T.error) return { ok: false, error: T.error };
+    var no = (Date.now().toString(36).slice(-4) + Math.floor(Math.random() * 36).toString(36)).toUpperCase();
+    var key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48);
+    var tax = [{ name: 'Sales Tax', rate: Math.round(S.cfg.tax * 100000) }];
+    var who = T.mode === 'delivery' ? 'DELIVERY via ' + REST_PROV[T.prov] + ' to ' + String(d.addr).slice(0, 100) : 'PICKUP';
+    var items = T.lines.map(function (l) { return { name: l.name, price: l.price, unitQty: l.qty, taxRates: tax }; });
+    if (T.disc) {
+      // the reward makes its item free: one unit of that item goes in at no charge
+      var hit = items.filter(function (it) { return it.price === T.disc && (T.rw.group ? true : T.rw.names.test(it.name)); })[0];
+      if (hit) { if (hit.unitQty > 1) { hit.unitQty -= 1; items.push({ name: hit.name + ' (reward: ' + T.rw.label + ')', price: 0, unitQty: 1 }); } else { hit.price = 0; hit.name += ' (reward: ' + T.rw.label + ')'; } }
+    }
+    items[0].note = ('Web order #' + no + ' | ' + who + ' | ' + name + ' ' + phone.v + (notes ? ' | ' + notes : '')).slice(0, 255);
+    if (T.del) items.push({ name: 'Delivery fee (' + REST_PROV[T.prov] + ')', price: T.del, unitQty: 1 });
+    if (T.tip) items.push({ name: 'Tip', price: T.tip, unitQty: 1 });
+    var back = 'https://riverbendwebco.com/demo/?d=' + encodeURIComponent(S.id);
+    var body = { customer: { firstName: name.split(' ')[0].slice(0, 40), lastName: name.split(' ').slice(1).join(' ').slice(0, 40) || name.slice(0, 40), phoneNumber: phone.v },
+      shoppingCart: { lineItems: items },
+      redirectUrls: { success: back + '&clover=ok&k=' + key, failure: back + '&clover=fail&k=' + key, cancel: back + '&clover=cancel&k=' + key } };
+    if (email) body.customer.email = email.v;
+    var r = cloverCheckout_(c, body);
+    if (!r.ok) return { ok: false, error: 'clover', detail: r.status + ' ' + r.text };
+    var rec = { no: no, site: S.id, env: c.env, pos: 'clover', paid: false, at: new Date().toISOString(), mode: T.mode, prov: T.prov, addr: T.mode === 'delivery' ? String(d.addr).slice(0, 120) : '',
+      lines: T.lines.map(function (l) { return { name: l.name, qty: l.qty, price: l.price }; }), sub: T.sub, disc: T.disc, reward: T.rw && T.disc ? T.rw.label : '', rwPts: T.rw && T.disc ? T.rw.pts : 0,
+      tax: T.tax, del: T.del, tip: T.tip, total: T.total, pts: Math.floor(T.food / 100), member: member.id,
+      eta: T.q ? T.q[T.prov].eta : S.cfg.prep, miles: T.q ? T.q.miles : 0, order: '', payment: '', session: String(r.data.checkoutSessionId || ''), receipt: '' };
+    var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS);
+    sh.appendRow([new Date(), S.cfg.name, rec.no, T.mode === 'delivery' ? 'Delivery' : 'Pickup', T.mode === 'delivery' ? REST_PROV[T.prov] : '', restSafe_(name), '(' + phone.v.slice(0, 3) + ') ' + phone.v.slice(3, 6) + '-' + phone.v.slice(6), restSafe_(email ? email.v : ''),
+      restSafe_(rec.lines.map(function (l) { return l.qty + ' ' + l.name; }).join(', ')), rec.sub / 100, rec.disc ? -rec.disc / 100 : '', rec.tax / 100, rec.del / 100, rec.tip / 100, rec.total / 100, rec.pts,
+      'Clover checkout ' + rec.session, 'Awaiting payment', '', c.env === 'production' ? 'Live' : 'Test', sha256Hex_('rk:' + key), JSON.stringify(rec)]);
+    CacheService.getScriptCache().remove('rs_' + sha256Hex_('rs:' + d.mtoken));
+    var out = { ok: true, redirect: r.data.href, order: { no: no, key: key } };
+    cache.put('ro_' + d.idem, JSON.stringify(out), 900);
+    return out;
+  } finally { lock.releaseLock(); }
+}
+/* The customer is back from Clover's page. Clover only sends them to the success address after a payment,
+   so the order is marked paid and the points are added once (the order key is single-use for this). */
+function restCloverDone_(S, c, d) {
+  if (!/^[a-f0-9]{48}$/.test(String(d.key || ''))) return { ok: false, error: 'bad' };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS), n = sh.getLastRow(); if (n < 2) return { ok: false, error: 'notfound' };
+    var h = sha256Hex_('rk:' + d.key), from = Math.max(2, n - 500), vals = sh.getRange(from, 21, n - from + 1, 2).getValues(), row = -1, rec = null;
+    for (var i = vals.length - 1; i >= 0; i--) if (vals[i][0] && sameHex_(String(vals[i][0]), h)) { row = from + i; try { rec = JSON.parse(vals[i][1]); } catch (e) {} break; }
+    if (!rec || rec.site !== S.id || rec.pos !== 'clover') return { ok: false, error: 'notfound' };
+    var member = null;
+    if (d.result === 'ok' && !rec.paid) {
+      rec.paid = true; rec.paidAt = new Date().toISOString();
+      member = restMembers_(S.id, rec.env).filter(function (m) { return m.id === rec.member; })[0] || null;
+      if (member) {
+        if (rec.rwPts) member.pts = Math.max(0, member.pts - rec.rwPts);
+        member.pts += rec.pts; member.life += rec.pts; member.last = restToday_();
+        member.hist = (member.hist || []).concat([{ d: member.last, t: 'Order #' + rec.no + (rec.reward ? ' (used ' + rec.reward.toLowerCase() + ')' : ''), p: rec.pts - (rec.rwPts || 0) }]).slice(-30);
+        restSaveMember_(member);
+      }
+      sh.getRange(row, 18).setValue('Paid on Clover'); sh.getRange(row, 22).setValue(JSON.stringify(rec));
+    }
+    if (!rec.paid) return { ok: true, paid: false };
+    return { ok: true, paid: true, order: { no: rec.no, key: d.key, mode: rec.mode, prov: rec.prov, addr: rec.addr, lines: rec.lines, sub: rec.sub / 100, disc: rec.disc / 100, reward: rec.reward,
+      tax: rec.tax / 100, del: rec.del / 100, tip: rec.tip / 100, total: rec.total / 100, pts: rec.pts, eta: rec.eta, miles: rec.miles, receipt: '', at: Date.parse(rec.paidAt || rec.at) },
+      member: member ? restMemberView_(member) : null };
+  } finally { lock.releaseLock(); }
+}
 function restFindOrder_(key) {
   if (!/^[a-f0-9]{48}$/.test(String(key || ''))) return null;
   var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS), n = sh.getLastRow(); if (n < 2) return null;
@@ -4020,6 +4190,7 @@ function restFindOrder_(key) {
 var REST_STAGE = { PROPOSED: 0, RESERVED: 1, PREPARED: 2, COMPLETED: 3, CANCELED: -1 };
 function restStatus_(S, c, d) {
   var rec = restFindOrder_(d.key); if (!rec || rec.site !== S.id) return { ok: false, error: 'notfound' };
+  if (rec.pos === 'clover') return { ok: true, state: rec.paid ? 'RESERVED' : 'PROPOSED', stage: rec.paid ? 1 : 0 };
   var cache = CacheService.getScriptCache(), ck = 'rst_' + rec.order, hit = cache.get(ck);
   if (hit) return { ok: true, state: hit, stage: REST_STAGE[hit] };
   var conn = rec.env === c.env ? c : restConn_(rec.env);
@@ -4046,6 +4217,12 @@ function restSettingsView_() {
   var out = { env: restEnv_(), courier: PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes' };
   ['sandbox', 'production'].forEach(function (e) {
     var c = restConn_(e); out[e] = { connected: c.ready, own: c.own, app: c.app ? c.app.slice(0, 14) + '...' : '', location: c.loc || '' };
+  });
+  var pp = PropertiesService.getScriptProperties();
+  out.clover = Object.keys(REST_SITES).filter(function (k) { return REST_SITES[k].pos === 'clover'; }).map(function (k) {
+    var K = cloverKey_(k), c = cloverConn_(k), mid = function (E) { var m = pp.getProperty('REST_CLOVER_MID_' + K + '_' + E) || ''; return m ? m.slice(0, 4) + '...' + m.slice(-2) : ''; };
+    return { site: k, name: REST_SITES[k].name, env: c.env, sandbox: { connected: !!pp.getProperty('REST_CLOVER_KEY_' + K + '_SANDBOX'), mid: mid('SANDBOX') },
+      production: { connected: !!pp.getProperty('REST_CLOVER_KEY_' + K + '_PRODUCTION'), mid: mid('PRODUCTION') } };
   });
   return out;
 }
@@ -4077,6 +4254,26 @@ function restSettings_(d, me) {
     p.setProperty('REST_ENV', 'production');
   } else if (d.mode === 'sandbox') p.setProperty('REST_ENV', 'sandbox');
   if (d.courier === 'yes' || d.courier === 'no') p.setProperty('REST_COURIER_READY', d.courier);
+  // Clover restaurants: Merchant ID + Ecommerce private key (Hosted Checkout), checked by opening a $1 test checkout (nothing is charged)
+  if (d.cloverSite) {
+    var cs = restSite_(d.cloverSite); if (!cs || cs.cfg.pos !== 'clover') return { ok: false, error: 'site' };
+    var K = cloverKey_(cs.id);
+    if (d.cloverSave) {
+      var cenv = d.cloverTarget === 'production' ? 'production' : 'sandbox', CE = cenv.toUpperCase();
+      var mid = String(d.cloverMid || '').trim(), ck = String(d.cloverKey || '').trim();
+      if (!/^[A-Z0-9]{10,20}$/.test(mid)) return { ok: false, error: 'cloverid' };
+      if (!/^[A-Za-z0-9\-]{20,100}$/.test(ck)) return { ok: false, error: 'cloverkey' };
+      var test = cloverCheckout_({ base: cenv === 'production' ? 'https://api.clover.com' : 'https://apisandbox.dev.clover.com', mid: mid, key: ck },
+        { customer: { firstName: 'Setup', lastName: 'Check' }, shoppingCart: { lineItems: [{ name: 'Connection check (not charged)', price: 100, unitQty: 1 }] } });
+      if (!test.ok) return { ok: false, error: 'clover', detail: 'Clover said ' + test.status + (test.status === 401 ? ' (check the private key and that it is a Hosted Checkout token for this ' + (cenv === 'production' ? 'live' : 'sandbox') + ' merchant)' : '') + '. ' + test.text };
+      p.setProperty('REST_CLOVER_MID_' + K + '_' + CE, mid); p.setProperty('REST_CLOVER_KEY_' + K + '_' + CE, ck);
+    }
+    if (d.cloverMode === 'production') {
+      if (String(d.confirmText || '') !== 'GO LIVE') return { ok: false, error: 'confirm' };
+      if (!p.getProperty('REST_CLOVER_KEY_' + K + '_PRODUCTION')) return { ok: false, error: 'notready' };
+      p.setProperty('REST_CLOVER_ENV_' + K, 'production');
+    } else if (d.cloverMode === 'sandbox') p.setProperty('REST_CLOVER_ENV_' + K, 'sandbox');
+  }
   return { ok: true, settings: restSettingsView_() };
 }
 function restOrders_(site, env) {
