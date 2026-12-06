@@ -6133,6 +6133,10 @@ function tableOrder(C){
   const KEY='trDemo2:'+(C.name||'x');
   const menu=(C.items.length?C.items.map((i,ix)=>({id:'c'+ix,group:i.group||'Menu',name:i.name,price:trPrice(i.price),desc:i.desc||'',photo:i.photo||''})):TR_MENU).filter(i=>i.price>0);
   const byName=n=>menu.find(i=>i.name.toLowerCase()===String(n).toLowerCase());
+  /* per-restaurant settings (sales tax %, sample rewards) come from the demo data; Cortelli's keeps the defaults */
+  const POS=C.x.pos==='clover'?'Clover':'Square';
+  const TAX=typeof C.x.tax==='number'?C.x.tax/100:TR_TAX;
+  const REW=Array.isArray(C.x.rewards)&&C.x.rewards.length?C.x.rewards.map(r=>Object.assign({},r,r.names?{match:new RegExp('^('+String(r.names).replace(/[.*+?^${}()[\]\\]/g,'\\$&')+')$','i')}:{})):TR_REWARDS;
   /* ---------- state (this browser only) ---------- */
   let S={cart:[],mode:'delivery',addr:'',provider:'doordash',tip:0.18,accounts:{},session:'',reward:'',orders:[]};
   try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object') S=Object.assign(S,s); }catch(e){}
@@ -6157,14 +6161,14 @@ function tableOrder(C){
     return {miles:Math.round(miles*10)/10,doordash:{fee:dd,eta:22+Math.round(miles*3.2)},uber:{fee:ub,eta:24+Math.round(miles*3.4)}};
   }
   function rewardLine(){
-    const r=TR_REWARDS.find(x=>x.id===S.reward), a=acct(); if(!r||!a) return null;
+    const r=REW.find(x=>x.id===S.reward), a=acct(); if(!r||!a) return null;
     const ls=S.cart.map(l=>menu.find(m=>m.id===l.id)).filter(it=>it&&(r.group?it.group===r.group:r.match.test(it.name)));
     return {r,amt:ls.length?Math.max(...ls.map(i=>i.price)):0};
   }
   function totals(){
     const sub=S.cart.reduce((t,l)=>{ const it=menu.find(m=>m.id===l.id); return t+(it?it.price*l.qty:0); },0);
     const rw=rewardLine(), disc=rw?rw.amt:0, Q=quotes(), q=Q?Q[S.provider]:null;
-    const food=Math.max(0,sub-disc), tax=Math.round(food*TR_TAX*100)/100;
+    const food=Math.max(0,sub-disc), tax=Math.round(food*TAX*100)/100;
     const del=S.mode==='delivery'&&q?q.fee:0, tip=Math.round(food*S.tip*100)/100;
     return {sub,disc,rw,food,tax,del,tip,total:Math.round((food+tax+del+tip)*100)/100,Q,q,count:S.cart.reduce((t,l)=>t+l.qty,0)};
   }
@@ -6211,7 +6215,7 @@ function tableOrder(C){
         b.addEventListener('click',()=>{ S.provider=k; save(); refresh(); }); return b; }));
     put(pickupBox,icon(I.clock,18),h('span',null,h('b',null,'Ready in about 20 minutes'),' at '+brand+', '+town+'. We’ll text you when it’s ready.'));
   }
-  const testBar=h('div',{class:'tr-testbar',hidden:true},h('b',null,'Test mode'),h('span',null,'Orders go to a Square test account and appear in the test POS. Pay with card 4111 1111 1111 1111. Nothing is really charged.'));
+  const testBar=h('div',{class:'tr-testbar',hidden:true},h('b',null,'Test mode'),h('span',null,'Orders go to a '+POS+' test account and appear in the test POS. Pay with card 4111 1111 1111 1111. Nothing is really charged.'));
   const setup=h('div',{class:'tr-setup rv'},h('div',{class:'tr-setup-top'},modeRow,addrRow),provBox,pickupBox);
 
   /* ---------- menu (rows with thumbnails, like a real ordering site) ---------- */
@@ -6290,11 +6294,11 @@ function tableOrder(C){
   function drawPortal(){
     const a=acct();
     if(a){
-      const next=TR_REWARDS.find(r=>r.pts>a.pts), pct=next?Math.round(a.pts/next.pts*100):100;
+      const next=REW.find(r=>r.pts>a.pts), pct=next?Math.round(a.pts/next.pts*100):100;
       put(rewardsBody,
         h('div',{class:'tr-pts'},h('small',null,'Signed in · '+(LIVE.on?a.label:(/@/.test(S.session)?S.session:fmtPhone(S.session)))),h('div',{class:'tr-pts-n'},h('b',null,String(a.pts)),h('span',null,'points')),
           h('div',{class:'tr-prog'},h('i',{style:'width:'+pct+'%'})),h('p',null,next?(next.pts-a.pts)+' points to your next reward: '+next.label.toLowerCase()+'.':'You can claim any reward.')),
-        h('div',{class:'tr-rw-list'},TR_REWARDS.map(r=>{ const can=a.pts>=r.pts, on=S.reward===r.id;
+        h('div',{class:'tr-rw-list'},REW.map(r=>{ const can=a.pts>=r.pts, on=S.reward===r.id;
           return h('div',{class:'tr-rw'+(can?'':' locked')+(on?' on':'')},h('i',null,icon(I.star,17)),h('div',null,h('b',null,r.label),h('span',null,r.pts+' points')),
             h('button',{type:'button',class:'tr-btn sm '+(on?'line':'gold'),disabled:!can&&!on,onclick:()=>{ if(on){ S.reward=''; save(); refresh(); return; } useReward(r); }},on?'Remove':can?'Use':'Locked')); })),
         a.history&&a.history.length?h('div',{class:'tr-hist'},h('small',null,'Recent activity'),a.history.slice(0,4).map(o=>h('div',null,h('span',null,o.when+' · '+o.what),h('b',{class:o.pts<0?'neg':null},(o.pts>=0?'+':'')+o.pts)))):null,
@@ -6334,14 +6338,14 @@ function tableOrder(C){
   const rewards=h('section',{class:'tr-rewards',id:'tr-rewards'},h('div',{class:'o2-w tr-rw-in'},
     h('div',{class:'rv'},h('small',{class:'o2-label'},brand+' Rewards'),h('h2',null,'Eat well. Earn more.'),
       h('p',{class:'tr-rw-lead'},'Earn 1 point for every dollar. Sign in with your phone number or email and a one-time code to check your points, earn on every order and use a reward at checkout.'),
-      h('div',{class:'tr-tiers'},TR_REWARDS.map(r=>h('div',null,h('b',null,String(r.pts)),h('small',null,'points'),h('span',null,r.label))))),
+      h('div',{class:'tr-tiers'},REW.map(r=>h('div',null,h('b',null,String(r.pts)),h('small',null,'points'),h('span',null,r.label))))),
     h('div',{class:'tr-portal rv'},h('div',{class:'tr-portal-h'},icon(I.star,20),h('b',null,'Check my points')),rewardsBody)));
 
   /* ---------- story + gallery (photos only, no invented claims) ---------- */
   const pics=['1555396273-367ea4eb4db5','1574071318508-1cdbab80d002','1515516969-d4008cc6241a','1571877227200-a0d98ea607e9'].map(id=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1200&q=70');
   const story=h('section',{class:'o2-sec tr-story',id:'tr-story'},h('div',{class:'o2-w tr-story-in'},
     h('div',{class:'tr-story-pics rv'},pics.map((u,i)=>h('div',{class:'tr-sp p'+i,role:'img','aria-label':'Photo from '+brand,style:'background-image:'+cssUrl(u)}))),
-    h('div',{class:'rv'},h('small',{class:'o2-label'},'Our Story'),h('h2',null,'A neighborhood Italian kitchen'),
+    h('div',{class:'rv'},h('small',{class:'o2-label'},'Our Story'),h('h2',null,C.x.storyH||'A neighborhood Italian kitchen'),
       h('p',{class:'o2-lead'},C.about||('At '+brand+' the sauce simmers all afternoon, the dough is stretched to order and the meatballs are rolled by hand. Come in for a long dinner with friends, grab a sub for lunch, or order online and we’ll have it hot and ready.')),
       h('div',{class:'tr-story-cta'},h('button',{type:'button',class:'tr-btn gold',onclick:()=>go('tr-order')},'Start an order'),C.phoneTxt?h('a',{class:'tr-btn line',href:C.tel||null},icon(I.call,17),C.phoneTxt):null))));
 
@@ -6370,7 +6374,7 @@ function tableOrder(C){
           h('div',{class:'tr-step'},h('button',{type:'button','aria-label':'Remove one',onclick:()=>{ setQty(it.id,l.qty-1); drawCart(); }},icon(I.minus,14)),h('span',null,String(l.qty)),h('button',{type:'button','aria-label':'Add one',onclick:()=>{ setQty(it.id,l.qty+1); drawCart(); }},icon(I.plus,14)))); }));
       const a=acct();
       const rw=a?h('div',{class:'tr-drw'},h('div',{class:'tr-drw-h'},icon(I.star,16),h('b',null,a.pts+' points'),h('span',null,'Tap a reward to use it')),
-        h('div',{class:'tr-drw-l'},TR_REWARDS.filter(r=>a.pts>=r.pts||S.reward===r.id).map(r=>h('button',{type:'button',class:S.reward===r.id?'on':null,onclick:()=>{ if(S.reward===r.id){ S.reward=''; save(); refresh(); } else useReward(r); drawCart(); }},r.label))),
+        h('div',{class:'tr-drw-l'},REW.filter(r=>a.pts>=r.pts||S.reward===r.id).map(r=>h('button',{type:'button',class:S.reward===r.id?'on':null,onclick:()=>{ if(S.reward===r.id){ S.reward=''; save(); refresh(); } else useReward(r); drawCart(); }},r.label))),
         T.rw&&!T.rw.amt?h('p',{class:'tr-err'},'Add a '+(T.rw.r.group||'').toLowerCase().replace(/s$/,'')+' to use this reward.'):null)
         :h('button',{type:'button',class:'tr-drw-in',onclick:()=>{ closeCart(); go('tr-rewards'); }},icon(I.star,16),'Sign in with your phone or email to use points');
       const where=S.mode==='delivery'?h('div',{class:'tr-where'},icon(I.car,18),h('div',null,h('b',null,T.q?'Delivery by '+P().name+' · '+T.q.eta+'–'+(T.q.eta+8)+' min':'Delivery'),h('span',null,S.addr||'No address yet')),h('button',{type:'button',class:'tr-link',onclick:()=>{ closeCart(); go('tr-order'); }},'Change'))
@@ -6395,10 +6399,10 @@ function tableOrder(C){
     const nt=h('input',{type:'text',class:'tr-in',placeholder:S.mode==='delivery'?'Gate code, door, building (optional)':'Notes for the kitchen (optional)',value:info.notes,'aria-label':'Notes'});
     const err=h('p',{class:'tr-err','aria-live':'polite'});
     const cardHost=h('div',{class:'tr-sqcard'});
-    const pay=h('div',{class:'tr-pay'},h('div',{class:'tr-pay-h'},h('b',null,'Payment'),h('span',null,'Secured by Square')),
+    const pay=h('div',{class:'tr-pay'},h('div',{class:'tr-pay-h'},h('b',null,'Payment'),h('span',null,'Secured by '+POS+'')),
       LIVE.on?h('div',{class:'tr-pay-box'},cardHost,LIVE.test?h('p',{class:'tr-testcard'},'Test mode: use card 4111 1111 1111 1111, any future date, CVV 111, ZIP 12345. Nothing is really charged.'):null)
       :h('div',{class:'tr-pay-box'},h('div',{class:'tr-card'},h('span',null,'Card number'),h('span',null,'MM / YY'),h('span',null,'CVV'),h('span',null,'ZIP')),
-        h('p',null,'Demo: no card needed and nothing is charged. On the live site this is Square’s secure card form with Apple Pay and Google Pay.')));
+        h('p',null,'Demo: no card needed and nothing is charged. On the live site this is '+POS+'’s secure card form with Apple Pay and Google Pay.')));
     if(LIVE.on) mountCard(cardHost);
     const place=async e=>{ info={name:nm.value.trim().slice(0,60),phone:ph.value.trim().slice(0,20),email:em?em.value.trim().slice(0,120):'',notes:nt.value.trim().slice(0,140)};
       if(!info.name){ err.textContent='Add your name so we know whose order it is.'; nm.focus(); return; }
@@ -6549,7 +6553,7 @@ function tableOrder(C){
         h('div',null,h('b',null,'Delivery by '+pv.name),h('span',null,'Live courier map turns on when '+pv.api+' is connected.'))))
       :h('div',{class:'tr-tmap tr-tpick'},icon(I.store,34),h('b',null,'Pickup at '+brand),h('span',null,town+' · look for the pickup shelf inside the front door'));
     put(track,h('div',{class:'o2-w'},h('div',{class:'tr-tcard'},
-      LIVE.test?h('p',{class:'tr-livetag'},'Test mode · this order is in the restaurant’s Square test account'):null,
+      LIVE.test?h('p',{class:'tr-livetag'},'Test mode · this order is in the restaurant’s '+POS+' test account'):null,
       h('div',{class:'tr-thead'},h('div',null,h('small',null,'Order #'+o.id+' · '+(del?'Delivery':'Pickup')),h('h2',null,o.canceled?'Order canceled':heads[stg]),h('p',null,o.canceled?'Call the restaurant if you have questions.':descs[stg])),
         h('div',{class:'tr-teta'+(done?' done':'')},done?icon(o.canceled?I.x:I.check,28):[h('small',null,del?'Arriving about':'Ready about'),h('b',null,fT(ready))])),
       h('div',{class:'tr-stages',style:'--n:4'},h('div',{class:'tr-bar-bg'},h('i',{style:'width:'+(stg/3*100)+'%'})),
@@ -6560,7 +6564,7 @@ function tableOrder(C){
           h('div',{class:'tot'},h('span',null,'Total paid'),h('span',null,trMoney(o.total))),
           h('p',null,'+'+o.pts+' reward points'),
           del?h('p',null,'Delivering to '+o.addr):null,
-          h('div',{class:'tr-tbtns'},o.receipt?h('a',{class:'tr-link',href:o.receipt,target:'_blank',rel:'noopener'},'Square receipt'):null,
+          h('div',{class:'tr-tbtns'},o.receipt?h('a',{class:'tr-link',href:o.receipt,target:'_blank',rel:'noopener'},''+POS+' receipt'):null,
             h('button',{type:'button',class:'tr-link',onclick:()=>{ track.hidden=true; clearInterval(tickT); }},'Hide')))))));
     trackLink.hidden=!S.orders.length;
   }
@@ -6580,9 +6584,9 @@ function tableOrder(C){
   function drawOwner(){
     const o=S.orders[0];
     const toggle=h('button',{type:'button',class:'tr-own-t','aria-expanded':ownerOpen?'true':'false',onclick:()=>{ ownerOpen=!ownerOpen; drawOwner(); }},
-      h('div',null,h('small',null,'For restaurant owners'),h('b',null,'Behind the scenes: how this connects to Square')),icon(I.down,22));
+      h('div',null,h('small',null,'For restaurant owners'),h('b',null,'Behind the scenes: how this connects to '+POS+'')),icon(I.down,22));
     if(!ownerOpen){ put(owner,h('div',{class:'o2-w'},toggle)); return; }
-    const flow=h('div',{class:'tr-flow'},[[I.bag,'Customer orders here','Menu, pickup or delivery, tip, rewards.'],[I.printer,'Square takes the payment and sends the ticket','Shows in Square POS and prints on the kitchen printer, like any online order.'],[I.car,'The courier is booked','DoorDash Drive or Uber Direct (Uber Eats couriers). Status comes back to this page.'],[I.star,'Points are added','Square Loyalty, the same account the customer uses in the restaurant.']].map(([ic,t,s],i)=>h('div',{class:'tr-flow-c'},h('i',null,icon(ic,20)),h('small',null,'Step '+(i+1)),h('b',null,t),h('span',null,s))));
+    const flow=h('div',{class:'tr-flow'},[[I.bag,'Customer orders here','Menu, pickup or delivery, tip, rewards.'],[I.printer,''+POS+' takes the payment and sends the ticket','Shows in '+POS+' POS and prints on the kitchen printer, like any online order.'],[I.car,'The courier is booked','DoorDash Drive or Uber Direct (Uber Eats couriers). Status comes back to this page.'],[I.star,'Points are added',(POS===''+POS+''?''+POS+' Loyalty':'Clover Rewards')+', the same account the customer uses in the restaurant.']].map(([ic,t,s],i)=>h('div',{class:'tr-flow-c'},h('i',null,icon(ic,20)),h('small',null,'Step '+(i+1)),h('b',null,t),h('span',null,s))));
     let money=null;
     if(o){
       const pv=TR_PROV[o.provider]||TR_PROV.doordash;
@@ -6592,15 +6596,15 @@ function tableOrder(C){
         [['Customer paid',trMoney(o.total),''],['Food (after rewards)',trMoney(o.sub-o.disc),'Restaurant'],['Sales tax',trMoney(o.tax),'Restaurant collects and pays the state'],
          o.mode==='delivery'?['Delivery fee',trMoney(o.del),'Paid by the customer, passed to '+pv.api]:null,
          ['Tip',trMoney(o.tip),o.mode==='delivery'?'Goes to the courier':'Goes to the staff'],
-         ['Card processing (est.)','-'+trMoney(card),'Square online rate, 2.9% + 30¢'],
+         ['Card processing (est.)','-'+trMoney(card),''+POS+' online rate, 2.9% + 30¢'],
          ['Restaurant keeps from the food',trMoney(keep),'']].filter(Boolean).map(r=>h('div',{class:'tr-mrow'},h('span',null,r[0]),h('em',null,r[2]),h('b',null,r[1]))),
         h('p',{class:'tr-fine'},'The same food through a delivery app: '+trMoney(lo)+' to '+trMoney(hi)+' in commission (15% to 30% depending on the plan), and the app keeps the customer’s contact details.'));
     }
     put(owner,h('div',{class:'o2-w'},toggle,h('div',{class:'tr-own-b'},
-      h('p',{class:'tr-own-lead'},'Every order lands in Square POS like an online order, prints in the kitchen and pays out to the restaurant’s Square account. The customer pays the delivery fee, so the restaurant keeps the full menu price.'),
+      h('p',{class:'tr-own-lead'},'Every order lands in '+POS+' POS like an online order, prints in the kitchen and pays out to the restaurant’s '+POS+' account. The customer pays the delivery fee, so the restaurant keeps the full menu price.'),
       flow,h('div',{class:'tr-owner-g'},
-        h('div',null,h('small',{class:'o2-label'},'Kitchen ticket (Square POS)'),o?ticket(o):h('div',{class:'tr-ticket empty'},h('span',null,'Place a test order and its kitchen ticket appears here.')),
-          h('p',{class:'tr-fine'},'Delivery orders go into Square as pickup orders for the courier, which is how Square handles delivery booked outside its own apps.')),
+        h('div',null,h('small',{class:'o2-label'},'Kitchen ticket ('+POS+' POS)'),o?ticket(o):h('div',{class:'tr-ticket empty'},h('span',null,'Place a test order and its kitchen ticket appears here.')),
+          h('p',{class:'tr-fine'},'Delivery orders go into '+POS+' as pickup orders for the courier, which is how '+POS+' handles delivery booked outside its own apps.')),
         h('div',null,money||h('div',{class:'tr-money empty'},h('p',null,'Place a test order to see the full money breakdown.')),
           h('button',{type:'button',class:'tr-link',onclick:()=>{ if(!confirm('Clear the demo cart, orders and rewards accounts on this device?')) return; try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }},'Reset demo'))))));
   }
