@@ -8,42 +8,42 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>/* ===== OSTERIA v2: fine dining, script wordmark, cream pages ===== */
-.o2{--cream:#FBF5EC;--ink:#2B1A12;--brown:#21140E;--rust:#8A5536;--mut:#6E5A4B;--line:#D9C9B3;--script:'Allura',cursive;--serif:'Lora',Georgia,serif;--disp:'Cormorant Garamond',Georgia,serif;background:var(--cream);color:var(--ink);font-family:var(--font-b)}
-body.t-o2{background:#FBF5EC}
+.o2{--cream:#FFFFFF;--ink:#0F172A;--brown:#0B1220;--rust:#1D4ED8;--mut:#475569;--line:#E2E8F0;--script:'Allura',cursive;--serif:'Lora',Georgia,serif;--disp:'Cormorant Garamond',Georgia,serif;background:var(--cream);color:var(--ink);font-family:var(--font-b)}
+body.t-o2{background:#FFFFFF}
 .o2-w{max-width:1180px;margin:0 auto;padding:0 32px}
 .o2-narrow{max-width:820px;text-align:center}
-.o2-hero{position:relative;height:100vh;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#FBF5EC;overflow:hidden;background:#21140E}
+.o2-hero{position:relative;height:100vh;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#FFFFFF;overflow:hidden;background:#0B1220}
 .o2-hero-bg{position:absolute;inset:-3%;background-size:cover;background-position:center;animation:o2Drift 18s ease-in-out infinite alternate}
 @keyframes o2Drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
-.o2-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,11,7,.55) 0%,rgba(20,11,7,.28) 35%,rgba(20,11,7,.35) 65%,rgba(20,11,7,.8) 100%)}
+.o2-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,24,.55) 0%,rgba(8,13,24,.28) 35%,rgba(8,13,24,.35) 65%,rgba(8,13,24,.8) 100%)}
 .o2-hnav{position:relative;z-index:2;width:100%;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);padding:26px 32px 0}
-.o2-hnav button{background:none;border:0;color:#FBF5EC;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;transition:opacity .2s}
+.o2-hnav button{background:none;border:0;color:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;transition:opacity .2s}
 .o2-hnav button:hover{opacity:.75}
 .o2-hnav i{font-family:var(--script);font-style:normal;font-size:2.05rem;line-height:1}
 .o2-hnav small{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .o2-hero-c{position:relative;z-index:2;text-align:center;padding:0 20px 70px}
-.o2-mark{font-family:var(--script);font-weight:400;font-size:clamp(5rem,15vw,11.5rem);line-height:.9;margin:0;color:#FBF5EC;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.o2-mark{font-family:var(--script);font-weight:400;font-size:clamp(5rem,15vw,11.5rem);line-height:.9;margin:0;color:#FFFFFF;text-shadow:0 6px 40px rgba(0,0,0,.45)}
 .o2-sub{font-family:var(--serif);font-size:clamp(.95rem,1.6vw,1.2rem);letter-spacing:.22em;text-transform:uppercase;margin-top:26px}
 .o2-open{margin-top:14px;font-size:.85rem;letter-spacing:.12em;opacity:.85}
-.o2-bar{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(251,245,236,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 #E7DAC8;transform:translateY(-100%);transition:transform .35s ease}
+.o2-bar{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 #E2E8F0;transform:translateY(-100%);transition:transform .35s ease}
 .o2-bar.on{transform:none}
 .o2-bar-in{max-width:1180px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:30px}
 .o2-bar-mark{background:none;border:0;cursor:pointer;font-family:var(--script);font-size:2.4rem;color:var(--ink);line-height:1}
 .o2-bar-nav{display:flex;gap:30px;margin-left:auto}
 .o2-bar-nav button{background:none;border:0;cursor:pointer;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
 .o2-bar-nav button:hover{color:var(--rust)}
-.o2-pill{background:var(--ink);color:#FBF5EC;border:0;border-radius:4px;padding:10px 18px;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.o2-pill{background:var(--ink);color:#FFFFFF;border:0;border-radius:4px;padding:10px 18px;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .o2-intro{padding:120px 0 70px}
 .o2 h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,2.9rem);line-height:1.15;color:var(--ink);margin:0 0 24px}
 .o2-lead{font-family:var(--font-b);font-size:1.12rem;line-height:1.85;color:var(--mut);white-space:pre-line}
 .o2-ul{display:inline-block;margin-top:26px;background:none;border:0;padding:0 0 2px;border-bottom:1px solid currentColor;color:var(--rust);font-family:var(--serif);font-size:1.15rem;font-weight:500;cursor:pointer;text-decoration:none}
-.o2-ul.light{color:#F0D9B5}
+.o2-ul.light{color:#BFDBFE}
 .o2-trio{display:grid;grid-template-columns:1fr 2fr 1fr;gap:18px;padding-top:30px;padding-bottom:70px}
 .o2-ph{border:0;padding:0;cursor:zoom-in;background-size:cover;background-position:center;border-radius:3px}
 .o2-trio .o2-ph{height:420px}
-.o2-rule{border:0;height:5px;border-top:1px solid #BFAE98;border-bottom:1px solid #BFAE98;margin:0}
+.o2-rule{border:0;height:5px;border-top:1px solid #CBD5E1;border-bottom:1px solid #CBD5E1;margin:0}
 .o2-sec{padding:100px 0}
 .o2-two{display:grid;grid-template-columns:180px 1fr;gap:40px;margin-bottom:60px}
 .o2-label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);padding-top:10px}
@@ -63,7 +63,7 @@ body.t-o2{background:#FBF5EC}
 .o2-items{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px}
 .o2-it-top{display:flex;gap:10px;align-items:baseline}
 .o2-it-top b{font-family:var(--serif);font-weight:500;font-size:1.12rem;color:var(--ink)}
-.o2-dots{flex:1;border-bottom:1px dotted #BFAE97;transform:translateY(-4px);min-width:20px}
+.o2-dots{flex:1;border-bottom:1px dotted #CBD5E1;transform:translateY(-4px);min-width:20px}
 .o2-it-top span:last-child:not(.o2-dots){font-family:var(--serif);color:var(--rust);white-space:nowrap}
 .o2-it p{color:var(--mut);font-size:.93rem;line-height:1.55;margin-top:4px}
 @media (max-width:760px){.o2-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:24px;scrollbar-width:none;margin:0 -20px 30px;padding:0 20px}.o2-tabs::-webkit-scrollbar{display:none}.o2-tab{white-space:nowrap;font-size:1.15rem}.o2-items{grid-template-columns:1fr;gap:20px}}
@@ -74,19 +74,19 @@ body.t-o2{background:#FBF5EC}
 .o2-revs blockquote{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.6;color:var(--ink)}
 .o2-revs figcaption{margin-top:14px;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .o2-src{text-align:center;color:var(--mut);font-size:.82rem;margin-top:24px}
-.o2-res{position:relative;padding:120px 0;background:#21140E;color:#FBF5EC;overflow:hidden}
+.o2-res{position:relative;padding:120px 0;background:#0B1220;color:#FFFFFF;overflow:hidden}
 .o2-res-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22}
 .o2-res-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.o2-script{display:block;font-family:var(--script);font-style:normal;font-size:2.6rem;line-height:1;color:#F0D9B5}
-.o2-res h2{color:#FBF5EC;margin-top:4px}
-.o2-res p{color:#E3D3BD;line-height:1.8}
-.o2-card{background:#FBF5EC;color:var(--ink);border-radius:4px;padding:34px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.o2-script{display:block;font-family:var(--script);font-style:normal;font-size:2.6rem;line-height:1;color:#BFDBFE}
+.o2-res h2{color:#FFFFFF;margin-top:4px}
+.o2-res p{color:#CBD5E1;line-height:1.8}
+.o2-card{background:#FFFFFF;color:var(--ink);border-radius:4px;padding:34px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
 .o2-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .o2-form .full{grid-column:1/-1}
 .o2-form label{display:block;font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
-.o2-form input,.o2-form textarea,.o2-form select{width:100%;background:transparent;border:0;border-bottom:1px solid #CDBBA3;color:var(--ink);padding:9px 2px;outline:none;font-family:var(--serif);font-size:1rem}
+.o2-form input,.o2-form textarea,.o2-form select{width:100%;background:transparent;border:0;border-bottom:1px solid #CBD5E1;color:var(--ink);padding:9px 2px;outline:none;font-family:var(--serif);font-size:1rem}
 .o2-form input:focus,.o2-form textarea:focus{border-bottom-color:var(--rust)}
-.o2-form button{min-height:50px;background:var(--ink);color:#FBF5EC;border:0;border-radius:4px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;cursor:pointer;margin-top:8px}
+.o2-form button{min-height:50px;background:var(--ink);color:#FFFFFF;border:0;border-radius:4px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;cursor:pointer;margin-top:8px}
 .o2-form button:hover{background:var(--rust)}
 .o2-ok{display:none}.o2-ok h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin-bottom:8px}.o2-ok p{color:var(--mut)}
 .o2-visit{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
@@ -95,33 +95,33 @@ body.t-o2{background:#FBF5EC}
 .o2-hrs>div{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
 .o2-hrs>div.on{color:var(--rust)}
 .o2-phone{display:block;margin-top:8px;font-family:var(--serif);font-size:1.6rem;color:var(--ink);text-decoration:none}
-.o2-map{position:relative;aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:#EFE4D4}
-.o2-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.3) saturate(.75) contrast(.95)}
-.o2-foot{background:#21140E;color:#E3D3BD;padding:80px 0 40px}
+.o2-map{position:relative;aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:#F1F5F9}
+.o2-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:none}
+.o2-foot{background:#0B1220;color:#CBD5E1;padding:80px 0 40px}
 .o2-foot-in{display:grid;gap:36px;justify-items:center;text-align:center}
-.o2-foot-mark{font-family:var(--script);font-size:4.2rem;line-height:1;color:#FBF5EC}
+.o2-foot-mark{font-family:var(--script);font-size:4.2rem;line-height:1;color:#FFFFFF}
 .o2-foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;width:100%;max-width:900px}
-.o2-foot-cols small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#B59E82;margin-bottom:10px}
-.o2-foot-cols p,.o2-foot-cols a{font-family:var(--serif);font-size:1.05rem;color:#FBF5EC;text-decoration:none}
+.o2-foot-cols small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#94A3B8;margin-bottom:10px}
+.o2-foot-cols p,.o2-foot-cols a{font-family:var(--serif);font-size:1.05rem;color:#FFFFFF;text-decoration:none}
 .o2-foot-nav{display:flex;flex-direction:column;gap:6px;align-items:center}
-.o2-foot-nav button{background:none;border:0;color:#FBF5EC;font-family:var(--serif);font-size:1.05rem;cursor:pointer}
-.o2-foot .socials{display:flex;gap:10px}.o2-foot .socials a{width:40px;height:40px;border:1px solid rgba(251,245,236,.35);border-radius:50%;color:#FBF5EC}
-.o2-copy{color:#8F7A63;font-size:.8rem}
+.o2-foot-nav button{background:none;border:0;color:#FFFFFF;font-family:var(--serif);font-size:1.05rem;cursor:pointer}
+.o2-foot .socials{display:flex;gap:10px}.o2-foot .socials a{width:40px;height:40px;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:#FFFFFF}
+.o2-copy{color:#64748B;font-size:.8rem}
 @media (max-width:860px){.o2-hnav{grid-template-columns:repeat(2,1fr);gap:8px;padding-top:16px}.o2-hnav i{font-size:1.6rem}.o2-bar-nav{display:none}.o2-bar-in{justify-content:space-between}.o2-pill{margin-left:auto}.o2-w{padding:0 20px}.o2-intro{padding:80px 0 40px}.o2-trio{grid-template-columns:1fr 1fr}.o2-trio .o2-ph{height:200px}.o2-trio .t1{grid-column:1/-1;order:-1;height:260px}.o2-two{grid-template-columns:1fr;gap:10px;margin-bottom:36px}.o2-sec{padding:70px 0}.o2-menu-split,.o2-res-in,.o2-visit{grid-template-columns:1fr;gap:36px}.o2-menu-pic{position:relative;top:0;aspect-ratio:16/10}.o2-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}.o2-revs{grid-template-columns:1fr}.o2-form{grid-template-columns:1fr}.o2-foot-cols{grid-template-columns:1fr;gap:26px}}
 /* Osteria v2: menu photo stays put (no sticky scroll) */
-.o2-menu-pic{position:relative;top:0;border-radius:4px;box-shadow:0 24px 50px rgba(43,26,18,.18)}
+.o2-menu-pic{position:relative;top:0;border-radius:4px;box-shadow:0 24px 50px rgba(15,23,42,.18)}
 /* Osteria v2: hero name centered */
 .o2-hero{justify-content:center}
 .o2-hnav{position:absolute;top:0;left:50%;transform:translateX(-50%)}
 .o2-hero-c{padding:0 20px}
 
 /* Intro: real plated fettuccine Alfredo, slow push-in, then fade into the site */
-.os-intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#0E0907;display:grid;place-items:center;transition:opacity .3s ease,visibility .3s;cursor:pointer}
+.os-intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#070B14;display:grid;place-items:center;transition:opacity .3s ease,visibility .3s;cursor:pointer}
 .os-intro.out{opacity:0;visibility:hidden}
-.os-intro-pic{position:absolute;inset:-4%;background-size:cover;background-position:center 58%;opacity:0;transform:scale(1.14);filter:brightness(.8) contrast(1.1) saturate(1.1) sepia(.12)}
+.os-intro-pic{position:absolute;inset:-4%;background-size:cover;background-position:center 58%;opacity:0;transform:scale(1.14);filter:brightness(.8) contrast(1.1) saturate(1.1) sepia(0)}
 .os-intro.go .os-intro-pic{animation:osPush 2.9s cubic-bezier(.2,.6,.2,1) forwards}
 @keyframes osPush{0%{opacity:0;transform:scale(1.14)}18%{opacity:1}100%{opacity:1;transform:scale(1.0)}}
-.os-intro::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(14,9,7,0) 0%,rgba(14,9,7,.18) 50%,rgba(14,9,7,.85) 100%),linear-gradient(180deg,rgba(40,20,10,.12),rgba(14,9,7,.4));pointer-events:none}
+.os-intro::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(8,13,24,0) 0%,rgba(8,13,24,.18) 50%,rgba(8,13,24,.85) 100%),linear-gradient(180deg,rgba(8,13,24,.12),rgba(8,13,24,.4));pointer-events:none}
 .os-steam2{position:absolute;left:50%;top:38%;width:240px;height:220px;transform:translateX(-50%);z-index:1;pointer-events:none}
 .os-steam2 i{position:absolute;bottom:0;width:70px;height:150px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,250,240,.22),rgba(255,250,240,0) 70%);filter:blur(14px);opacity:0}
 .os-steam2 i:nth-child(1){left:30px}.os-steam2 i:nth-child(2){left:90px}.os-steam2 i:nth-child(3){left:150px}
@@ -135,10 +135,19 @@ body.t-o2{background:#FBF5EC}
 .os-intro .os-sprig{color:#C9A35B}
 @keyframes osTxt{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 
-:root{--font-b:'Lora',Georgia,serif}
+:root{--font-b:'Manrope',system-ui,sans-serif}
+.o2-hnav i{font-family:'Lora',Georgia,serif!important;font-size:1.3rem!important;font-weight:500}
+.o2-panel-h i{font-family:'Manrope',sans-serif!important;font-size:.72rem!important;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)!important;margin-bottom:8px}
+.o2-panel-h h3{color:var(--ink)!important}
+.o2-it-top b em{font-family:'Manrope',sans-serif!important;font-size:.62rem!important;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:#1D4ED8;color:#fff!important;padding:4px 8px;border-radius:2px;vertical-align:3px}
+.o2-revs blockquote{font-style:normal!important;font-size:1.08rem!important;color:var(--mut)!important}
+.o2-revs figcaption{margin:0 0 12px!important;font-size:.8rem!important;color:var(--ink)!important}
+.vp-lbl{color:#BFDBFE!important;padding-top:0}
+.vp-steps{background:#fff;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;padding:80px 0!important}
+.o2-tab{font-family:'Manrope',sans-serif!important;font-size:1rem!important;font-weight:600}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Lora',Georgia,serif;-webkit-font-smoothing:antialiased}
+body{font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 html.os-lock,html.os-lock body{overflow:hidden}
 .os-eyebrow{display:block;font-size:.74rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
 .os-intro-txt b{font-family:'Allura',cursive;font-weight:400;font-size:clamp(4rem,12vw,8rem)}
@@ -154,23 +163,23 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;margin-top:40px;padding-top:34px;border-top:1px solid var(--line)}
 .vp-cta .o2-pill{display:inline-block;text-decoration:none;padding:14px 26px}
 .vp-cta span{color:var(--mut);font-size:.9rem}
-.o2-grid a{position:relative;display:block;overflow:hidden;border-radius:3px;background:#21140E;color:#FBF5EC;text-decoration:none}
+.o2-grid a{position:relative;display:block;overflow:hidden;border-radius:3px;background:#0B1220;color:#FFFFFF;text-decoration:none}
 .o2-grid a .o2-ph{position:absolute;inset:0;border-radius:0;transition:transform .8s cubic-bezier(.2,.7,.2,1);background-position:top center}
 .o2-grid a:hover .o2-ph{transform:scale(1.04)}
-.o2-grid a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,11,7,.9) 0%,rgba(20,11,7,.55) 30%,rgba(20,11,7,0) 60%)}
+.o2-grid a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,13,24,.9) 0%,rgba(8,13,24,.55) 30%,rgba(8,13,24,0) 60%)}
 .o2-grid figcaption{position:absolute;left:20px;right:20px;bottom:16px;z-index:1}
 .o2-grid figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:1.2rem}
-.o2-grid figcaption small{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E9D6B8}
+.o2-grid figcaption small{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#CBD5E1}
 .o2-trio{padding-top:90px}
 .vp-steps{padding-top:30px}
 .vp-steps figcaption{color:var(--rust)}
-.o2-form select{width:100%;background:transparent;border:0;border-bottom:1px solid #CDBBA3;color:var(--ink);padding:9px 2px;outline:none;font-family:var(--serif);font-size:1rem;-webkit-appearance:none;appearance:none;border-radius:0}
+.o2-form select{width:100%;background:transparent;border:0;border-bottom:1px solid #CBD5E1;color:var(--ink);padding:9px 2px;outline:none;font-family:var(--serif);font-size:1rem;-webkit-appearance:none;appearance:none;border-radius:0}
 .o2-form input.err{border-bottom-color:#B3261E}
 .vp-err{color:#B3261E;font-size:.88rem}
 .o2-info .o2-ul{justify-self:start}
 .vp-mail{font-size:1.25rem;word-break:break-all}
-.vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#21140E;color:#E3D3BD;font-size:.8rem;text-align:center;padding:8px 14px}
-.vp-flag a{color:#F0D9B5}
+.vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B1220;color:#CBD5E1;font-size:.8rem;text-align:center;padding:8px 14px}
+.vp-flag a{color:#BFDBFE}
 .o2-foot{padding-bottom:70px}
 @media (max-width:860px){.o2-hnav i{font-size:1.45rem}.o2-mark{font-size:clamp(4.6rem,22vw,7rem)}.o2-sub{letter-spacing:.14em;font-size:.82rem;padding:0 6px}.o2-grid{grid-template-columns:1fr;grid-auto-rows:220px}.o2-grid .g0{grid-column:auto;grid-row:auto}.o2-res{padding:80px 0}}
 @media (prefers-reduced-motion:reduce){.o2-hero-bg{animation:none}.rv{opacity:1;transform:none;transition:none}}
@@ -185,7 +194,7 @@ html.os-lock,html.os-lock body{overflow:hidden}
     <button type="button" data-go="o2-gal"><i>Our Work</i><small>Portfolio</small></button>
     <button type="button" data-go="o2-menu"><i>Plans</i><small>Pricing</small></button>
     <button type="button" data-go="o2-res"><i>Free Preview</i><small>Get Started</small></button>
-    <button type="button" data-go="o2-visit"><i>Say Hello</i><small>Contact</small></button>
+    <button type="button" data-go="o2-visit"><i>Contact Us</i><small>Contact</small></button>
   </nav>
   <div class="o2-hero-c">
     <h1 class="o2-mark">Riverbend</h1>
@@ -201,7 +210,7 @@ html.os-lock,html.os-lock body{overflow:hidden}
 </div></header>
 
 <section class="o2-sec" id="o2-menu">
-  <div class="o2-w o2-two rv"><small class="o2-label">Pricing</small><p class="o2-big">Pick a plan the way you would pick a table: start with nothing down, or pay the build upfront and keep your monthly low.</p></div>
+  <div class="o2-w o2-two rv"><small class="o2-label">Pricing</small><p class="o2-big">Choose the plan that fits your business. Start with $0 down, or pay the development fee upfront for a lower monthly rate.</p></div>
   <div class="o2-w o2-menu-box rv">
     <div class="o2-tabs" role="tablist" id="tabs"></div>
     <div class="o2-panel" role="tabpanel" id="panel"></div>
@@ -210,37 +219,37 @@ html.os-lock,html.os-lock body{overflow:hidden}
 </section>
 
 <section class="o2-sec o2-gal" id="o2-gal">
-  <div class="o2-w o2-two rv"><small class="o2-label">Portfolio</small><p class="o2-big">A few sites we have built, plus two sample designs you can click through like a customer would.</p></div>
+  <div class="o2-w o2-two rv"><small class="o2-label">Portfolio</small><p class="o2-big">Selected client work, plus two sample sites you can explore the way your customers would.</p></div>
   <div class="o2-w o2-grid" id="grid"></div>
 </section>
 
 <section class="o2-sec vp-steps"><div class="o2-w o2-revs">
-  <figure class="rv"><blockquote>A quick call, a text or a coffee if you are near Dubuque. No long forms and no obligation.</blockquote><figcaption>01 · Talk</figcaption></figure>
-  <figure class="rv"><blockquote>We build your free custom preview with your logo, menu and photos. Unlimited changes before launch.</blockquote><figcaption>02 · Build</figcaption></figure>
-  <figure class="rv"><blockquote>Go live on your own domain, set up for Google Search and Maps. Text us any time you need an update.</blockquote><figcaption>03 · Launch</figcaption></figure>
+  <figure class="rv"><figcaption>01 · Consultation</figcaption><blockquote>A short call to learn your business, your goals and your timeline. No obligation.</blockquote></figure>
+  <figure class="rv"><figcaption>02 · Design</figcaption><blockquote>We build a custom preview with your branding, content and photos, with unlimited revisions before launch.</blockquote></figure>
+  <figure class="rv"><figcaption>03 · Launch</figcaption><blockquote>Your site goes live on your own domain, configured for Google Search and Maps, with ongoing updates on request.</blockquote></figure>
 </div></section>
 
 <section class="o2-res" id="o2-res">
   <div class="o2-res-bg" style="background-image:url('/preview/river/scene/s4.webp')"></div>
   <div class="o2-w o2-res-in">
-    <div class="rv"><i class="o2-script">Free Preview</i><h2>See your website before you pay a dollar</h2><p>Tell us about your business and we will design a custom preview of your new site. You will hear from us within one business day.</p><a class="o2-ul light" href="tel:+16083060135">Or call (608) 306-0135</a></div>
+    <div class="rv"><small class="o2-label vp-lbl">Free Preview</small><h2>Request a free website preview</h2><p>Share a few details about your business and we will prepare a custom preview of your new website. A member of our team will contact you within one business day.</p><a class="o2-ul light" href="tel:+16083060135">Or call (608) 306-0135</a></div>
     <div class="o2-card rv">
       <form class="o2-form" id="leadForm" novalidate>
-        <div><label for="fBiz">Business Name</label><input id="fBiz" autocomplete="organization" placeholder="Lock &amp; Dam Tap" required></div>
+        <div><label for="fBiz">Business Name</label><input id="fBiz" autocomplete="organization" placeholder="Your business name" required></div>
         <div><label for="fName">Your Name</label><input id="fName" autocomplete="name" placeholder="Jane Smith" required></div>
         <div><label for="fReach">Phone or Email</label><input id="fReach" autocomplete="email" placeholder="(563) 555-0100" required></div>
         <div><label for="fType">Business Type</label><select id="fType"><option>Bar or Restaurant</option><option>Salon or Barber</option><option>Trade or Contractor</option><option>Auto</option><option>Retail</option><option>Other</option></select></div>
         <div class="full"><label for="fPlan">Plan Interest</label><select id="fPlan"><option>Not sure yet</option><option>Starter</option><option>Custom</option><option>Premium</option><option>Custom app or software</option></select></div>
         <p class="vp-err full" id="fErr" hidden>Please fill in your business, name and a valid phone or email.</p>
-        <button type="submit" class="full" id="fBtn">Send Me My Free Preview</button>
+        <button type="submit" class="full" id="fBtn">Request My Free Preview</button>
       </form>
-      <div class="o2-ok" id="fOk"><h3>Thank you, your request is in.</h3><p>We will reach out within one business day to talk about your free preview.</p></div>
+      <div class="o2-ok" id="fOk"><h3>Thank you. Your request has been received.</h3><p>A member of our team will contact you within one business day.</p></div>
     </div>
   </div>
 </section>
 
 <section class="o2-sec" id="o2-visit">
-  <div class="o2-w o2-two rv"><small class="o2-label">Contact</small><p class="o2-big">Based in Dubuque, Iowa, building websites for small businesses everywhere.</p></div>
+  <div class="o2-w o2-two rv"><small class="o2-label">Contact</small><p class="o2-big">Headquartered in Dubuque, Iowa. Serving small businesses nationwide.</p></div>
   <div class="o2-w o2-visit">
     <div class="o2-info rv">
       <div><small class="o2-label">Call or Text</small><a class="o2-phone" href="tel:+16083060135">(608) 306-0135</a></div>
@@ -254,7 +263,7 @@ html.os-lock,html.os-lock body{overflow:hidden}
 <footer class="o2-foot"><div class="o2-w o2-foot-in">
   <span class="o2-foot-mark">Riverbend</span>
   <div class="o2-foot-cols">
-    <div><small>Studio</small><p>Dubuque, Iowa</p></div>
+    <div><small>Office</small><p>Dubuque, Iowa</p></div>
     <div><small>Call</small><p><a href="tel:+16083060135">(608) 306-0135</a></p></div>
     <div><small>Explore</small><div class="o2-foot-nav"><button type="button" data-go="o2-gal">Portfolio</button><button type="button" data-go="o2-menu">Pricing</button><button type="button" data-go="o2-res">Get Started</button></div></div>
   </div>
@@ -265,17 +274,17 @@ html.os-lock,html.os-lock body{overflow:hidden}
 <script>
 const $=s=>document.querySelector(s);
 const PLANS={
- '$0 Down':{lead:'Start with',note:'$0 down. 12-month minimum, then your plan drops to a lower care rate.',items:[
+ '$0 Down':{lead:'Monthly plans',note:'$0 down. 12-month minimum, then your plan drops to a lower care rate.',items:[
   ['Starter','$149/mo','A professionally designed custom website, unlimited routine updates, secure hosting and maintenance, and business-hours support. Then $109/month care rate.'],
   ['Custom','$249/mo','Everything in Starter plus enhanced custom design, expanded functionality, more personalized experiences and priority support. Then $179/month care rate.','Recommended'],
   ['Premium','$379/mo','Everything in Custom plus premium development, advanced interactive design, 3D effects where they fit, and 24/7 priority support for website emergencies. Then $269/month care rate.'],
  ]},
- 'Pay Upfront & Save':{lead:'Or choose',note:'Pay the build upfront for a lower monthly. 6-month minimum, then month-to-month.',items:[
+ 'Pay Upfront & Save':{lead:'Upfront plans',note:'Pay the build upfront for a lower monthly. 6-month minimum, then month-to-month.',items:[
   ['Starter','$799 + $79/mo','One-time development fee, then $79/month. Save $401 over 2 years vs. $0 down.'],
   ['Custom','$1,499 + $119/mo','One-time development fee, then $119/month. Save $781 over 2 years vs. $0 down.','Recommended'],
   ['Premium','$2,499 + $179/mo','One-time development fee, then $179/month, with 24/7 priority support for website emergencies. Save $981 over 2 years vs. $0 down.'],
  ]},
- 'Every Plan Includes':{lead:'Enjoy',note:'No per-page pricing. Pages are based on what your business actually needs.',items:[
+ 'Every Plan Includes':{lead:'Standard on every plan',note:'No per-page pricing. Pages are based on what your business actually needs.',items:[
   ['Fully custom design','','Designed and developed from scratch, never a template.'],
   ['Desktop and mobile','','Built to look right and load fast on every screen.'],
   ['Secure managed hosting','','Hosting and SSL handled for you.'],
@@ -285,7 +294,7 @@ const PLANS={
   ['Foundational SEO','','Set up to be found on Google Search.'],
   ['Google Business Profile','','Setup assistance so you show on Google Maps.'],
  ]},
- 'Beyond Websites':{lead:'Try our',note:'Custom technology is quoted separately in a personalized written proposal.',items:[
+ 'Beyond Websites':{lead:'Custom technology',note:'Custom technology is quoted separately in a personalized written proposal.',items:[
   ['Mobile apps','Quoted','iOS and Android applications built around how you work.'],
   ['Customer portals','Quoted','Secure accounts, logins and customer or owner portals.'],
   ['Dashboards and dispatch','Quoted','Owner dashboards and employee or dispatch management.'],
@@ -346,7 +355,7 @@ form.addEventListener('submit',e=>{
   fetch(RB_FORM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'lead',fields:{'Business Name':biz,'Contact Name':name,'Phone or Email':reach,'Business Type':$('#fType').value,'Plan Interest':$('#fPlan').value+' (Vela style preview page)'},file:null})})
     .then(r=>{ if(!r.ok) throw 0; form.style.display='none'; $('#fOk').style.display='block'; })
     .catch(()=>{ $('#fErr').textContent='That did not send. Please call or text (608) 306-0135.'; $('#fErr').hidden=false; })
-    .finally(()=>{ btn.disabled=false; btn.textContent='Send Me My Free Preview'; });
+    .finally(()=>{ btn.disabled=false; btn.textContent='Request My Free Preview'; });
 });
 
 /* Intro, once per visit (same as Vela Osteria) */

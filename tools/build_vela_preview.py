@@ -15,11 +15,29 @@ def between(a, b):
 o2 = between('/* ===== OSTERIA v2', '/* ===== CLOUD')
 intro = between('/* Intro: real plated', '@media (max-width:860px){.os-links')
 
+PAL=[('#FBF5EC','#FFFFFF'),('#21140E','#0B1220'),('#2B1A12','#0F172A'),('#8A5536','#1D4ED8'),('#6E5A4B','#475569'),
+ ('#D9C9B3','#E2E8F0'),('#E7DAC8','#E2E8F0'),('#BFAE98','#CBD5E1'),('#BFAE97','#CBD5E1'),('#CDBBA3','#CBD5E1'),('#F0D9B5','#BFDBFE'),
+ ('#E3D3BD','#CBD5E1'),('#B59E82','#94A3B8'),('#8F7A63','#64748B'),('#EFE4D4','#F1F5F9'),('#0E0907','#070B14'),
+ ('rgba(20,11,7','rgba(8,13,24'),('rgba(14,9,7','rgba(8,13,24'),('rgba(40,20,10','rgba(8,13,24'),('rgba(251,245,236','rgba(255,255,255'),('rgba(43,26,18','rgba(15,23,42'),
+ ('filter:sepia(.3) saturate(.75) contrast(.95)','filter:none'),('#E9D6B8','#CBD5E1'),('sepia(.12)','sepia(0)')]
+def recolor(x):
+    for a,c in PAL: x=x.replace(a,c).replace(a.lower(),c)
+    return x
+
 CSS = o2 + intro + r"""
-:root{--font-b:'Lora',Georgia,serif}
+:root{--font-b:'Manrope',system-ui,sans-serif}
+.o2-hnav i{font-family:'Lora',Georgia,serif!important;font-size:1.3rem!important;font-weight:500}
+.o2-panel-h i{font-family:'Manrope',sans-serif!important;font-size:.72rem!important;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)!important;margin-bottom:8px}
+.o2-panel-h h3{color:var(--ink)!important}
+.o2-it-top b em{font-family:'Manrope',sans-serif!important;font-size:.62rem!important;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:#1D4ED8;color:#fff!important;padding:4px 8px;border-radius:2px;vertical-align:3px}
+.o2-revs blockquote{font-style:normal!important;font-size:1.08rem!important;color:var(--mut)!important}
+.o2-revs figcaption{margin:0 0 12px!important;font-size:.8rem!important;color:var(--ink)!important}
+.vp-lbl{color:#BFDBFE!important;padding-top:0}
+.vp-steps{background:#fff;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;padding:80px 0!important}
+.o2-tab{font-family:'Manrope',sans-serif!important;font-size:1rem!important;font-weight:600}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Lora',Georgia,serif;-webkit-font-smoothing:antialiased}
+body{font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 html.os-lock,html.os-lock body{overflow:hidden}
 .os-eyebrow{display:block;font-size:.74rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
 .os-intro-txt b{font-family:'Allura',cursive;font-weight:400;font-size:clamp(4rem,12vw,8rem)}
@@ -50,8 +68,8 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-err{color:#B3261E;font-size:.88rem}
 .o2-info .o2-ul{justify-self:start}
 .vp-mail{font-size:1.25rem;word-break:break-all}
-.vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#21140E;color:#E3D3BD;font-size:.8rem;text-align:center;padding:8px 14px}
-.vp-flag a{color:#F0D9B5}
+.vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B1220;color:#CBD5E1;font-size:.8rem;text-align:center;padding:8px 14px}
+.vp-flag a{color:#BFDBFE}
 .o2-foot{padding-bottom:70px}
 @media (max-width:860px){.o2-hnav i{font-size:1.45rem}.o2-mark{font-size:clamp(4.6rem,22vw,7rem)}.o2-sub{letter-spacing:.14em;font-size:.82rem;padding:0 6px}.o2-grid{grid-template-columns:1fr;grid-auto-rows:220px}.o2-grid .g0{grid-column:auto;grid-row:auto}.o2-res{padding:80px 0}}
 @media (prefers-reduced-motion:reduce){.o2-hero-bg{animation:none}.rv{opacity:1;transform:none;transition:none}}
@@ -60,17 +78,17 @@ html.os-lock,html.os-lock body{overflow:hidden}
 JS = r"""
 const $=s=>document.querySelector(s);
 const PLANS={
- '$0 Down':{lead:'Start with',note:'$0 down. 12-month minimum, then your plan drops to a lower care rate.',items:[
+ '$0 Down':{lead:'Monthly plans',note:'$0 down. 12-month minimum, then your plan drops to a lower care rate.',items:[
   ['Starter','$149/mo','A professionally designed custom website, unlimited routine updates, secure hosting and maintenance, and business-hours support. Then $109/month care rate.'],
   ['Custom','$249/mo','Everything in Starter plus enhanced custom design, expanded functionality, more personalized experiences and priority support. Then $179/month care rate.','Recommended'],
   ['Premium','$379/mo','Everything in Custom plus premium development, advanced interactive design, 3D effects where they fit, and 24/7 priority support for website emergencies. Then $269/month care rate.'],
  ]},
- 'Pay Upfront & Save':{lead:'Or choose',note:'Pay the build upfront for a lower monthly. 6-month minimum, then month-to-month.',items:[
+ 'Pay Upfront & Save':{lead:'Upfront plans',note:'Pay the build upfront for a lower monthly. 6-month minimum, then month-to-month.',items:[
   ['Starter','$799 + $79/mo','One-time development fee, then $79/month. Save $401 over 2 years vs. $0 down.'],
   ['Custom','$1,499 + $119/mo','One-time development fee, then $119/month. Save $781 over 2 years vs. $0 down.','Recommended'],
   ['Premium','$2,499 + $179/mo','One-time development fee, then $179/month, with 24/7 priority support for website emergencies. Save $981 over 2 years vs. $0 down.'],
  ]},
- 'Every Plan Includes':{lead:'Enjoy',note:'No per-page pricing. Pages are based on what your business actually needs.',items:[
+ 'Every Plan Includes':{lead:'Standard on every plan',note:'No per-page pricing. Pages are based on what your business actually needs.',items:[
   ['Fully custom design','','Designed and developed from scratch, never a template.'],
   ['Desktop and mobile','','Built to look right and load fast on every screen.'],
   ['Secure managed hosting','','Hosting and SSL handled for you.'],
@@ -80,7 +98,7 @@ const PLANS={
   ['Foundational SEO','','Set up to be found on Google Search.'],
   ['Google Business Profile','','Setup assistance so you show on Google Maps.'],
  ]},
- 'Beyond Websites':{lead:'Try our',note:'Custom technology is quoted separately in a personalized written proposal.',items:[
+ 'Beyond Websites':{lead:'Custom technology',note:'Custom technology is quoted separately in a personalized written proposal.',items:[
   ['Mobile apps','Quoted','iOS and Android applications built around how you work.'],
   ['Customer portals','Quoted','Secure accounts, logins and customer or owner portals.'],
   ['Dashboards and dispatch','Quoted','Owner dashboards and employee or dispatch management.'],
@@ -141,7 +159,7 @@ form.addEventListener('submit',e=>{
   fetch(RB_FORM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'lead',fields:{'Business Name':biz,'Contact Name':name,'Phone or Email':reach,'Business Type':$('#fType').value,'Plan Interest':$('#fPlan').value+' (Vela style preview page)'},file:null})})
     .then(r=>{ if(!r.ok) throw 0; form.style.display='none'; $('#fOk').style.display='block'; })
     .catch(()=>{ $('#fErr').textContent='That did not send. Please call or text (608) 306-0135.'; $('#fErr').hidden=false; })
-    .finally(()=>{ btn.disabled=false; btn.textContent='Send Me My Free Preview'; });
+    .finally(()=>{ btn.disabled=false; btn.textContent='Request My Free Preview'; });
 });
 
 /* Intro, once per visit (same as Vela Osteria) */
@@ -170,8 +188,8 @@ html = f"""<!DOCTYPE html>
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>{recolor(CSS)}</style>
 </head>
 <body class="t-o2">
 {body}<div class="vp-flag">Design preview in the Vela Osteria style. The live site is <a href="/">riverbendwebco.com</a>.</div>
