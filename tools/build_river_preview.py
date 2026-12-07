@@ -198,12 +198,13 @@ def _drop(html, pat, tag='section'):
     return html[:a] + html[b:]
 for _pat in ['<section class="work" id="work"', '<section class="section band-dark wu" id="why-us"', '<section class="section bg-soft" id="compare"',
              '<section class="section demos band-dark" id="demos"', '<section class="own-work"', '<section class="section pay-zero" id="pricing"',
-             '<section class="section owners" id="owners"', '<section class="section" id="local"', '<section class="section" id="faq"']:
+             '<section class="section owners" id="owners"', '<section class="section" id="local"']:
     out = _drop(out, _pat)
 a, b = _block(out, '<div class="rv-stop tall" data-rv="0.22" data-id="devices">')
 out = out[:a] + out[b:]
-for _id in ('faq', 'owners', 'local', 'compare', 'why-us', 'pricing'):
+for _id in ('owners', 'local', 'compare', 'why-us', 'pricing'):
     out = out.replace(f'href="#{_id}"', 'href="#contact"')
+out = out.replace('<a href="#demos" class="btn btn-outline">See Demos</a>', '<a href="#showcase" class="btn btn-outline">Our Work</a>')
 out = out.replace('href="#demos"', 'href="#showcase"').replace('href="#work"', 'href="#showcase"')
 out = out.replace('<h2>What Missing a Website Costs You</h2>', '<h2>Customers search before they visit. Be the one they find.</h2>')
 
