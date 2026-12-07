@@ -15,23 +15,25 @@ OUT = ROOT / 'apps-script' / 'agreement-3.0.html'
 JS = ROOT / 'tools' / 'agreement_v3.json'
 
 # Prices (must match BILL_BOOKS.v3 in apps-script/backend.js; checked by tools/billing_tests/pricing_v3_test.js)
+# zero = $0-down monthly for the 12-month minimum; after = $0-down care rate from the 13th monthly billing period
+# once = one-time development fee (pay upfront & save); care = upfront monthly rate
 P = {
-    'starter': {'n': 'Starter', 'zero': 139, 'care': 69, 'once': 699},
-    'custom': {'n': 'Custom', 'zero': 229, 'care': 99, 'once': 1399},
-    'premium': {'n': 'Premium', 'zero': 329, 'care': 149, 'once': 2099},
+    'starter': {'n': 'Starter', 'zero': 149, 'after': 109, 'care': 79, 'once': 799},
+    'custom': {'n': 'Custom', 'zero': 249, 'after': 179, 'care': 119, 'once': 1499},
+    'premium': {'n': 'Premium', 'zero': 379, 'after': 269, 'care': 179, 'once': 2499},
 }
 for t in P.values():
-    t['save'] = t['zero'] * 24 - (t['once'] + t['care'] * 24)
-assert [P[k]['save'] for k in P] == [981, 1721, 2221], 'savings changed'
+    t['save'] = (t['zero'] * 12 + t['after'] * 12) - (t['once'] + t['care'] * 24)
+assert [P[k]['save'] for k in P] == [401, 781, 981], 'savings changed: ' + str([P[k]['save'] for k in P])
 usd = lambda n: '${:,}'.format(n)
 
 T = {}
 T['billing'] = ('All recurring monthly payments are billed on the 1st of each month. When the website goes live, Riverbend charges a prorated amount for the rest of that calendar month, counting the launch day: monthly price ÷ days in that month × days remaining (including launch day), rounded to the nearest cent. Regular full monthly payments begin on the 1st of the following month. If the website launches on the 1st, the full monthly amount is charged that day instead, and there is no separate prorated charge.')
-T['example'] = ('Example: a Starter $0-down client whose website launches on November 16 pays $139 ÷ 30 × 15 = $69.50 on November 16, then $139 on December 1 and on the 1st of every month after.')
-T['zeroCommit'] = ('$0 down: Nothing is charged at signing or at checkout; Client saves a card at checkout for future payments. The 12-month minimum commitment is 12 full monthly payments. If the website launches on any day other than the 1st, the prorated launch charge covers only the rest of that month and is not one of the 12; the 12 full monthly payments are charged on the 1st of each month beginning the 1st after launch. If the website launches on the 1st, the full monthly payment charged that day is the first of the 12. After the 12th full payment, service continues automatically month-to-month at the same rate until Client cancels with 30 days’ written notice.')
+T['example'] = ('Example: a Starter $0-down client whose website launches on November 16 pays $149 ÷ 30 × 15 = $74.50 on November 16, then $149 on December 1 and on the 1st of every month after through the 12th full payment.')
+T['zeroCommit'] = ('$0 down: Nothing is charged at signing or at checkout; Client saves a card at checkout for future payments. The 12-month minimum commitment is 12 full monthly payments. If the website launches on any day other than the 1st, the prorated launch charge covers only the rest of that month and is not one of the 12; the 12 full monthly payments are charged on the 1st of each month beginning the 1st after launch. If the website launches on the 1st, the full monthly payment charged that day is the first of the 12. After the 12th full payment, service continues automatically month-to-month at the lower care rate for the package (Starter $109, Custom $179 or Premium $269 a month), starting with the next monthly billing date, until Client cancels with 30 days’ written notice. The care rate includes the same package features and support.')
 T['upCommit'] = ('Pay upfront & save: The one-time development fee is charged at checkout, when Client saves a card on Square’s secure payment page immediately after signing. Development does not begin until it is paid. At launch, Riverbend charges the prorated monthly service fee (or the full monthly fee if the website launches on the 1st), and regular monthly billing begins on the following 1st. The 6-month minimum commitment is 6 full monthly payments, counted the same way: if the website launches on any day other than the 1st, the prorated launch charge is not one of the 6; if it launches on the 1st, the full monthly payment charged that day is the first of the 6. After the 6th full payment, service continues automatically month-to-month at the same rate until Client cancels with 30 days’ written notice.')
 T['partial'] = ('How a partial launch month affects the minimum commitment: the prorated launch charge is in addition to the full monthly payments, so after a mid-month launch the minimum commitment runs through the 12th (or 6th) 1st after launch. For example, a website that launches on March 10 pays a prorated charge for March 10 to 31, then 12 full payments from April 1 through March 1 of the next year ($0 down) or 6 full payments from April 1 through September 1 (pay upfront & save).')
-T['savingsNote'] = 'Savings compare 24 months of continuous service at unchanged rates.'
+T['savingsNote'] = 'Savings compare 24 months of continuous service: $0 down at the monthly rate for 12 months and the care rate for 12 months, against the development fee plus 24 months at the upfront rate. Rates as listed, unchanged.'
 T['included'] = ('Every package includes: fully custom website design and development, with pages based on the agreed business requirements (no per-page pricing); desktop and mobile optimization; secure managed hosting and SSL; unlimited routine website updates; ongoing maintenance; website security monitoring; foundational SEO setup; and Google Business Profile setup assistance.')
 T['onboarding'] = ('Setup and onboarding: discovery call and planning; custom design built around Client’s brand; writing help and photo editing; mobile, speed and SEO setup; Google Business Profile setup; domain, hosting and SSL setup; testing, launch and a walkthrough.')
 T['customTech'] = ('Custom mobile apps, customer or owner portals, dashboards and other custom software are not part of these website packages. They are quoted separately in a personalized written proposal and are covered only by an agreement Client signs for that project.')
@@ -76,7 +78,7 @@ def html():
                 return i
         sys.exit('section %d not found' % n)
     p = lambda x: '<p>' + x + '</p>'
-    rows = ''.join('<tr><td><b>%s</b></td><td>%s/month</td><td>%s development fee + %s/month</td><td>%s</td></tr>' % (t['n'], usd(t['zero']), usd(t['once']), usd(t['care']), usd(t['save'])) for t in P.values())
+    rows = ''.join('<tr><td><b>%s</b></td><td>%s/month for 12 months, then %s/month care rate</td><td>%s development fee + %s/month</td><td>%s</td></tr>' % (t['n'], usd(t['zero']), usd(t['after']), usd(t['once']), usd(t['care']), usd(t['save'])) for t in P.values())
     lines[sec(1)] = ('<h2>1. Package and Payment Option</h2><table><tr><th>Package</th><th>$0 Down (12-month minimum)</th><th>Pay Upfront &amp; Save (6-month minimum)</th><th>Paying upfront saves (first 24 months)</th></tr>' + rows + '</table><p style="font-size:8.5pt;color:#475569;margin:0">' + T['savingsNote'] + '</p>')
     i1 = sec(1) + 1
     assert lines[i1].startswith('<p>All recurring monthly payments'), lines[i1][:60]
@@ -102,7 +104,7 @@ def html():
     b = s12.index('</p>', a)
     lines[sec(12)] = s12[:a] + T['checkbox'] + s12[b:]
     out = '\n'.join(lines).replace('Version 2.1', 'Version 3.0')
-    for bad in ('$109', '$179', '$349', '$499', '$999', '$2,499', '$35', 'per month, completed', 'roll over', 'No 12-month commitment', 'setup fee'):
+    for bad in ('$349', '$499 ', '$999', '$35', 'per month, completed', 'roll over', 'No 12-month commitment', 'setup fee', '$139', '$229', '$329', '$699'):
         if bad in out:
             sys.exit('old term left in agreement-3.0.html: ' + bad)
     OUT.write_text(out)
