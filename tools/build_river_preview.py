@@ -20,7 +20,7 @@ def must(old, new, count=1):
 
 out = out.replace("frame-src 'none'", "frame-src 'self'")
 # head: noindex, preview stylesheet
-must('</head>', '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&display=swap">\n<link rel="stylesheet" href="/preview/river/river.css">\n</head>')
+must('</head>', '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="/preview/river/river.css">\n</head>')
 
 # canvas + controls right after <body ...>
 body = re.search(r'<body[^>]*>', out)

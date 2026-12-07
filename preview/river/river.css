@@ -39,8 +39,8 @@ html.rv-reading .rv-veil{opacity:1}
   display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto auto auto;grid-template-areas:"copy stage" "sec stage" "price stage";gap:clamp(14px,3.2vh,40px) clamp(28px,4vw,72px);align-content:center}
 .rvx-copy{grid-area:copy;position:relative;padding-left:22px;align-self:start}
 .rvx-copy::before{content:"";position:absolute;left:0;top:6px;height:72%;width:2px;background:linear-gradient(#f59e0b,rgba(245,158,11,0))}
-.rvx-brand{white-space:nowrap;font:600 min(4vw,6.2vh)/1 'Crimson Pro',Georgia,serif;color:#f6eee2;margin:0 0 .6vh;letter-spacing:-.01em;text-shadow:0 3px 20px rgba(0,0,0,.6)}
-.hero.rvx h1{font:600 min(2.8vw,4.3vh)/1.04 'Crimson Pro',Georgia,serif;color:#f6eee2;margin:0 0 1.2vh;letter-spacing:-.005em;text-shadow:0 3px 20px rgba(0,0,0,.6)}
+.rvx-brand{white-space:nowrap;font:700 min(3.7vw,5.6vh)/1.02 var(--font-h);color:#fff;margin:0 0 .8vh;letter-spacing:-.035em;text-shadow:0 3px 20px rgba(0,0,0,.6)}
+.hero.rvx h1{font:600 min(2.5vw,3.9vh)/1.12 var(--font-h);color:#fff;margin:0 0 1.4vh;letter-spacing:-.025em;text-shadow:0 3px 20px rgba(0,0,0,.6)}
 .hero.rvx h1 em{font-style:normal;color:#fbbf24;background:none;-webkit-text-fill-color:#fbbf24}
 .hero.rvx h1 em::before,.hero.rvx h1 em::after{display:none}
 .rvx-sub{color:#fff;font-size:min(1.05rem,2.1vh);margin:0 0 1vh;text-shadow:0 1px 10px rgba(0,0,0,.8)}
@@ -57,7 +57,7 @@ html.rv-reading .rv-veil{opacity:1}
 .rvx-btn:focus-visible,.rvx a:focus-visible,.rv-stop a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
 .rvx-panel{position:relative;display:block;color:#fff;text-decoration:none;min-width:0}
 .rvx-ph{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;color:#fff;text-decoration:none;margin-bottom:1.2vh}
-.rvx-ph b,.rvx-cta>b,.rvx-sectx>b{display:block;font:600 min(1.75vw,3vh)/1.08 'Crimson Pro',Georgia,serif;color:#f6eee2;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.rvx-ph b,.rvx-cta>b,.rvx-sectx>b{display:block;font:600 min(1.5vw,2.6vh)/1.15 var(--font-h);color:#fff;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .rvx-ph b em,.rvx-cta>b em,.rvx-sectx>b em{font-style:normal;color:#fbbf24}
 .rvx-ph small,.rvx-cta>small,.rvx-sectx>small{display:block;color:#f8fafc;font-size:min(.86rem,1.75vh);margin-top:.4vh;text-shadow:0 1px 10px rgba(0,0,0,.85)}
 .rvx-circ{flex:none;display:grid;place-items:center;width:min(34px,4.2vh);height:min(34px,4.2vh);border:1.5px solid rgba(255,255,255,.75);border-radius:50%;color:#fff;background:rgba(3,7,18,.3);transition:background .2s}
@@ -107,7 +107,7 @@ a:hover>.rvx-circ{background:rgba(255,255,255,.16)}
 .rvx-tier:hover{transform:translateY(-2px)}
 .rvx-tier i{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font:700 .6rem/1 var(--font-b);letter-spacing:.06em;text-transform:uppercase;color:#1f1300;background:linear-gradient(#fcd34d,#f59e0b);padding:5px 9px;border-radius:5px;font-style:normal;white-space:nowrap}
 .rvx-ti{color:#f3f4f6;line-height:0}.rvx-ti svg{width:min(24px,2.8vh);height:min(24px,2.8vh)}
-.rvx-tier b{font:600 min(1.3rem,2.5vh)/1 'Crimson Pro',Georgia,serif}
+.rvx-tier b{font:600 min(1.3rem,2.5vh)/1 var(--font-h)}
 .rvx-tier small{color:#e2e8f0;font-size:min(.74rem,1.5vh);line-height:1.3}
 .rvx-tier strong{font:600 min(1.7rem,3.3vh)/1 var(--font-b);margin-top:.4vh}.rvx-tier strong span{font-size:.5em;font-weight:500}
 .rvx-tier em{font-style:normal;font-size:min(.72rem,1.45vh);padding:3px 10px;border:1px solid rgba(255,255,255,.5);border-radius:999px}
@@ -156,7 +156,7 @@ a:hover>.rvx-circ{background:rgba(255,255,255,.16)}
 .rvx-gtier b{font:500 clamp(1.05rem,1.7vw,1.4rem)/1 var(--font-b)}
 .rvx-gtier strong{font:600 clamp(1.6rem,2.8vw,2.5rem)/1 var(--font-b)}.rvx-gtier strong span{font-size:.45em;font-weight:500}
 .rvx-garrow{display:grid;place-items:center;width:56%;height:30px;border-radius:999px;border:1.5px solid rgba(147,197,253,.7)}
-.rvx-serif{font:600 clamp(2.4rem,5vw,4.4rem)/1.06 'Crimson Pro',Georgia,serif;margin:0 0 30px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.rvx-serif{font:700 clamp(2.2rem,4.6vw,4rem)/1.1 var(--font-h);letter-spacing:-.035em;margin:0 0 30px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.55)}
 .rv-stop[data-id="horizon"] .rv-cap{top:24vh}
 @media (max-width:900px){
   .rv-work{grid-template-columns:1fr;gap:3vh;text-align:center;top:calc(var(--rvx-nav) + 3vh)}.rv-work .rv-cap{text-align:center}
