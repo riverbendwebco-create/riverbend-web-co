@@ -125,8 +125,8 @@ HERO = ('<section class="hero hx rvh rvx" aria-labelledby="rvhTitle"><div class=
   f'<div class="rvx-ctas"><a href="#contact" class="rvx-btn gold">Get a Free Web Preview {ARROW}</a><a href="#demos" class="rvx-btn line">{I["play"]}See Live Demo Styles</a></div></div>'
   + STAGE +
   f'<a class="rvx-sec" href="#why-us">{SHIELD}<span class="rvx-sectx"><b>Cybersecurity <em>Built In</em></b><small>Security is part of every build: hardened, monitored and fast.</small>'
-  f'</span></span></span>{CIRC}</a>'
-  f'<div class="rvx-panel rvx-price"><a class="rvx-ph" href="#pricing"><span><b>Simple, Transparent <em>Pricing</em></b><small>Professional websites with flexible packages. $0 down.</small></span>{CIRC}</a><div class="rvx-tiers">'
+  f'</span></span></span></a>'
+  f'<div class="rvx-panel rvx-price"><a class="rvx-ph" href="#pricing"><span><b>Simple, Transparent <em>Pricing</em></b><small>Professional websites with flexible packages. $0 down.</small></span></a><div class="rvx-tiers">'
   + tier('leaf', 'Starter', 'Everything you need to get your business online.', 109) + tier('bigstar', 'Custom', 'Built for businesses ready to grow.', 179, True)
   + tier('layers', 'Premium', 'Our highest level of service, support, and optimization.', 349) + '</div></div>'
   '</div></section>\n')
