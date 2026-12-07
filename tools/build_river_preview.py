@@ -20,7 +20,7 @@ def must(old, new, count=1):
 
 out = out.replace("frame-src 'none'", "frame-src 'self'")
 # head: noindex, preview stylesheet
-must('</head>', '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="/preview/river/river.css">\n</head>')
+must('</head>', '<meta name="robots" content="noindex,nofollow">\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/preview/river/river.css">\n</head>')
 
 # canvas + controls right after <body ...>
 body = re.search(r'<body[^>]*>', out)
@@ -63,29 +63,26 @@ NAV = ('<header class="rvx-nav"><div class="rvx-nav-in">' + LOGO + '<nav aria-la
   '<span class="rvx-dd"><button type="button" aria-haspopup="true">About <i></i></button><span class="rvx-menu"><a href="#owners">Meet the owners</a><a href="#local">Built in Dubuque</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></span></span>'
   '</nav><a class="rvx-navbtn" href="#contact">Get a Free Web Preview</a></div></header>\n')
 UNS = lambda i: f'https://images.unsplash.com/photo-{i}?auto=format&fit=crop&w=700&q=70'
-def shot(url):
-    from urllib.parse import quote
-    return 'https://s.wordpress.com/mshots/v1/' + quote(url, safe='') + '?w=1440&h=900'
-def mshot(url):
-    from urllib.parse import quote
-    return 'https://s.wordpress.com/mshots/v1/' + quote(url, safe='') + '?w=390&h=844&vpw=390&vph=844'
-def mbp(img, alt, live='', keys=False):
-    d = f' data-live="{live}"' if live else ''
-    return (f'<span class="dv-mbp"><span class="dv-lid"><span class="dv-bezel"><span class="dv-notch"><i></i></span><span class="dv-scr"><img src="{img}" alt="{alt}"{d} decoding="async"></span></span></span>'
-            f'<span class="dv-base"><span class="dv-lip"></span></span></span>')
-def iph(img, alt, live=''):
-    d = f' data-live="{live}" data-phone="1"' if live else ''
-    return (f'<span class="dv-iph"><span class="dv-iscr"><span class="dv-sb"><span class="dv-island"></span></span><span class="dv-pg"><img src="{img}" alt="{alt}"{d} decoding="async">'
-            f'<iframe tabindex="-1" aria-hidden="true" title=""></iframe></span></span></span>')
+# Device mockups: every screen is a headless-Chrome capture at the device's real viewport
+# (tools/capture_device_shots.py): MacBook Pro 14" 1512x982, iPhone 15 393x798 under a 54pt status bar.
+def sbsvg():
+    return ('<svg viewBox="0 0 393 54" aria-hidden="true"><rect x="133.5" y="11" width="126" height="37" rx="18.5" fill="#000"/>'
+            '<text x="64" y="34" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Inter,Arial,sans-serif" font-size="17" font-weight="600" fill="currentColor">9:41</text>'
+            '<g fill="currentColor"><rect x="285" y="28" width="3.2" height="6" rx="1"/><rect x="290.5" y="25.5" width="3.2" height="8.5" rx="1"/><rect x="296" y="23" width="3.2" height="11" rx="1"/><rect x="301.5" y="20.5" width="3.2" height="13.5" rx="1"/>'
+            '<path d="M318 27.5a9 9 0 0113 0l-1.8 1.9a6.4 6.4 0 00-9.4 0zM321 31a5 5 0 017 0l-3.5 3.7z"/>'
+            '<rect x="337" y="21" width="24" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="339" y="23" width="20" height="8" rx="2" /></g></svg>')
+FRAME = '<img class="dv-frame" src="/preview/river/devices/macbook-frame.png" alt="" aria-hidden="true" width="1208" height="700">'
+def mbp(img, alt, keys=False):
+    # official MacBook frame image (transparent screen opening 935 x 586); the capture sits behind it
+    return (f'<span class="dv-mbp"><span class="dv-scr"><img src="{img}" alt="{alt}" width="1440" height="902" decoding="async"></span>{FRAME}</span>')
+def iph(img, alt, sb='#000', fg='#fff'):
+    return (f'<span class="dv-iph" style="--sb:{sb};--fg:{fg}"><span class="dv-iscr"><span class="dv-sb">{sbsvg()}</span><span class="dv-pg"><img src="{img}" alt="{alt}" width="786" height="1596" decoding="async"></span></span></span>')
 def mac(img, alt, live=''):
-    return mbp(img, alt, live)
-def _unused_mac(img, alt):
-    return (f'<span class="mbp"><span class="mbp-lid"><span class="mbp-cam"></span><img src="{img}" alt="{alt}" loading="eager" decoding="async"></span>'
-            f'<span class="mbp-base"><span class="mbp-lip"></span></span></span>')
+    return mbp(img, alt)
 def demo(name, label, icon, img, href):
-    return f'<a class="rvx-lap" href="{href}">{mac(img, name + " demo website", shot("https://riverbendwebco.com" + href))}<b>{I[icon]}{label}</b></a>'
+    return f'<a class="rvx-lap" href="{href}">{mac(img, name + " demo website")}<b>{I[icon]}{label}</b></a>'
 def site(mark, icon, label, href, img=''):
-    return f'<a class="rvx-lap" href="{href}" target="_blank" rel="noopener">{mac(img, label + " website", shot(href))}<b>{I[icon]}{label}</b></a>'
+    return f'<a class="rvx-lap" href="{href}" target="_blank" rel="noopener">{mac(img, label + " website")}<b>{I[icon]}{label}</b></a>'
 def tier(icon, name, text, price, pop=False):
     return (f'<a class="rvx-tier{" pop" if pop else ""}" href="#pricing">{"<i>Most popular</i>" if pop else ""}<span class="rvx-ti">{I[icon]}</span><b>{name}</b><small>{text}</small>'
             f'<strong>${price}<span>/mo</span></strong><em>$0 down</em></a>')
@@ -96,24 +93,34 @@ SHIELD = ('<svg class="rvx-shield" viewBox="0 0 120 140" aria-hidden="true"><def
 RACKS = '<span class="rvx-racks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
 
 import json
-SB = {'Cypher': '#05080a', 'G.H.O.S.T.': '#050505', 'Chef Nerd AI': '#0b1410', 'TinyAppCode': '#ffffff', 'Restaurant': '#0c0a08', 'Pub': '#0d0d0f', 'Contractor': '#ffffff', 'Lounge': '#0a0806'}
+def _top_color(webp):
+    """Colour of the top row of a phone capture, so the status bar matches the site like iOS does."""
+    try:
+        from PIL import Image
+        im = Image.open(ROOT / webp.lstrip('/')).convert('RGB'); w, h = im.size
+        px = [im.getpixel((x, 2)) for x in range(8, w, max(1, w // 24))]
+        c = tuple(sum(p[i] for p in px) // len(px) for i in range(3))
+    except Exception:
+        c = (0, 0, 0)
+    lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2])
+    return '#%02x%02x%02x' % c, ('#0b0f17' if lum > 150 else '#ffffff')
 ITEMS = [
- ('Cypher', 'Client site', '/img/hero/cypher.webp', 'https://cypher-llc.com/', True),
- ('G.H.O.S.T.', 'Client site', '/img/hero/ghost.webp', 'https://ghostplatform.ai/', True),
- ('Chef Nerd AI', 'Client site', '/img/hero/chefnerd.webp', 'https://chefnerdai.com/', True),
- ('TinyAppCode', 'Client site', '/img/hero/tinyapp.webp', 'https://tinyappcode.com/', True),
- ('Restaurant', 'Demo style', '/img/hero/s-restaurant.webp', '/demo/?d=sample-restaurant', False),
- ('Pub', 'Demo style', '/img/hero/s-bar.webp', '/demo/?d=sample-bar', False),
- ('Contractor', 'Demo style', '/img/hero/s-trade.webp', '/demo/?d=sample-trade', False),
- ('Lounge', 'Demo style', '/img/hero/s-lounge.webp', '/?preview=lounge', False)]
+ ('Cypher', 'Client site', '/preview/river/devices/cypher.webp', 'https://cypher-llc.com/', True),
+ ('G.H.O.S.T.', 'Client site', '/preview/river/devices/ghost.webp', 'https://ghostplatform.ai/', True),
+ ('Chef Nerd AI', 'Client site', '/preview/river/devices/chefnerd.webp', 'https://chefnerdai.com/', True),
+ ('TinyAppCode', 'Client site', '/preview/river/devices/tinyapp.webp', 'https://tinyappcode.com/', True),
+ ('Restaurant', 'Demo style', '/preview/river/devices/s-restaurant.webp', '/demo/?d=sample-restaurant', False),
+ ('Pub', 'Demo style', '/preview/river/devices/s-bar.webp', '/demo/?d=sample-bar', False),
+ ('Contractor', 'Demo style', '/preview/river/devices/s-trade.webp', '/demo/?d=sample-trade', False),
+ ('Auto Repair', 'Demo style', '/preview/river/devices/s-auto.webp', '/demo/?d=sample-auto', False)]
 def full(u): return u if u.startswith('http') else 'https://riverbendwebco.com' + u
-DATA = json.dumps([{'n': n, 'k': k, 'img': img, 'href': h, 'ext': e, 'live': shot(full(h)) if e else '', 'phone': mshot(full(h)) if e else '', 'frame': '' if e else h, 'sb': SB.get(n, '#000')} for n, k, img, h, e in ITEMS]).replace("'", '&#39;')
+def _m(img): return img.replace('.webp', '-m.webp')
+DATA = json.dumps([{'n': n, 'k': k, 'img': img, 'href': h, 'ext': e, 'phone': _m(img), 'sb': _top_color(_m(img))[0], 'fg': _top_color(_m(img))[1]} for n, k, img, h, e in ITEMS]).replace("'", '&#39;')
 def tab(i, n): return '<button type="button" data-i="%d"%s>%s</button>' % (i, ' class="on"' if i == 0 else '', n)
 STAGE = ('<div class="rvx-stage" data-items=\'' + DATA + '\'>'
   '<a class="rvx-devwrap" href="https://cypher-llc.com/" target="_blank" rel="noopener" aria-label="Open Cypher">'
-  + mbp('/img/hero/cypher.webp', 'Cypher website on a MacBook') + iph('/img/hero/cypher.webp', 'Cypher website on an iPhone') + '</a>'
-  '<div class="rvx-tabs"><span>Real sites we&rsquo;ve built</span>' + ''.join(tab(i, ITEMS[i][0]) for i in range(4)) + '</div>'
-  '<div class="rvx-tabs"><span>Explore demo styles</span>' + ''.join(tab(i, ITEMS[i][0]) for i in range(4, 8)) + '</div>'
+  + mbp('/preview/river/devices/cypher.webp', 'Cypher website on a MacBook') + iph('/preview/river/devices/cypher-m.webp', 'Cypher website on an iPhone', *_top_color('/preview/river/devices/cypher-m.webp')) + '</a>'
+  '<div class="rvx-nav8" role="group" aria-label="Sites">' + ''.join('<button type="button" data-i="%d"%s><i></i><span>%s</span></button>' % (i, ' class="on"' if i == 0 else '', ITEMS[i][0]) for i in range(8)) + '</div>'
   '<p class="rvx-now"><b>Cypher</b> <span>Client site</span> <a href="https://cypher-llc.com/" target="_blank" rel="noopener">Visit site ' + ARROW + '</a></p></div>')
 HERO = ('<section class="hero hx rvh rvx" aria-labelledby="rvhTitle"><div class="rvx-in">'
   '<div class="rvx-copy"><p class="rvx-brand">Riverbend Web Co.</p><h1 id="rvhTitle">Websites that bring you <em>customers.</em></h1>'
@@ -140,8 +147,8 @@ def gtier(name, price, pop=False):
 
 must('<section class="reviews" id="reviews"', stop(0.09, 'descent', '', 'rv-stop fly') + '<section class="reviews" id="reviews"')
 must('<section class="mac-scroll" id="showcase"', stop(0.22, 'devices', '<div class="rv-work"><div class="rv-cap left"><h2 class="rvx-glow">Our Work</h2><p class="rvx-gsub">Real websites. Real results.</p><a class="rv-link" href="#work">See all our work ' + ARROW + '</a></div>'
-     + '<div class="rv-devs">' + mbp('/img/hero/ghost.webp', 'G.H.O.S.T. website on a MacBook Pro', shot('https://ghostplatform.ai/'), True)
-     + iph('/img/hero/tinyapp.webp', 'TinyAppCode website on an iPhone', mshot('https://tinyappcode.com/')) + '</div></div>', 'rv-stop tall') + '<section class="mac-scroll" id="showcase"')
+     + '<div class="rv-devs">' + mbp('/preview/river/devices/ghost.webp', 'G.H.O.S.T. website on a MacBook Pro')
+     + iph('/preview/river/devices/tinyapp-m.webp', 'TinyAppCode website on an iPhone', *_top_color('/preview/river/devices/tinyapp-m.webp')) + '</div></div>', 'rv-stop tall') + '<section class="mac-scroll" id="showcase"')
 must('<section class="section band-dark wu" id="why-us"', stop(0.42, 'security', '<div class="rv-cap right">' + SHIELD + '<div><h2 class="rvx-glow">Cybersecurity</h2><p class="rvx-gsub">Enterprise-grade protection<br>for your business.</p></div></div>', 'rv-stop tall') + '<section class="section band-dark wu" id="why-us"')
 must('<section class="section pay-zero" id="pricing"', stop(0.66, 'pricing', '<div class="rv-cap wide"><h2 class="rvx-glow sm">Pricing</h2><p class="rvx-gsub">Flexible packages for every business.</p><div class="rvx-gtiers">'
      + gtier('Starter', 109) + gtier('Custom', 179, True) + gtier('Premium', 349) + '</div></div>', 'rv-stop tall') + '<section class="section pay-zero" id="pricing"')
@@ -150,7 +157,7 @@ must('<section class="section contact" id="contact"', stop(0.96, 'horizon', '<di
 # script + 3D toggle
 must('</body>', '''<script>
 (function(){var b=document.getElementById('rvToggle');if(!b)return;var off=false;try{off=localStorage.getItem('rv3d')==='off'}catch(e){}
-b.textContent=off?'Turn on 3D':'Turn off 3D';document.querySelectorAll('img[data-live]').forEach(function(im){var t=new Image();t.referrerPolicy='no-referrer';t.onload=function(){var ph=im.dataset.phone;if(t.naturalWidth>=(ph?380:1200)&&(!ph||t.naturalHeight>t.naturalWidth))im.src=t.src;};t.src=im.dataset.live;});var c=b.parentNode,t=function(){c.classList.toggle('hide',scrollY<innerHeight*0.7);document.documentElement.classList.toggle('rv-scrolled',scrollY>40)};addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){try{localStorage.setItem('rv3d',off?'on':'off')}catch(e){}location.reload();});})();
+b.textContent=off?'Turn on 3D':'Turn off 3D';var c=b.parentNode,t=function(){c.classList.toggle('hide',scrollY<innerHeight*0.7);document.documentElement.classList.toggle('rv-scrolled',scrollY>40)};addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){try{localStorage.setItem('rv3d',off?'on':'off')}catch(e){}location.reload();});})();
 </script>
 <script>
 (function(){var secs=[].slice.call(document.querySelectorAll('main>section:not(.hero)'));var root=document.documentElement;var t=0;
@@ -159,24 +166,37 @@ addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk);},{passi
 </script>
 <script>
 (function(){var st=document.querySelector('.rvx-stage');if(!st)return;var it=JSON.parse(st.dataset.items),i=0,user=false,timer;
-var lap=st.querySelector('.dv-scr img'),ph=st.querySelector('.dv-iscr img'),link=st.querySelector('.rvx-devwrap'),now=st.querySelector('.rvx-now'),btn=[].slice.call(st.querySelectorAll('.rvx-tabs button'));
-var ok={};function probe(u,phone,cb){if(ok[u]!==undefined)return cb(ok[u]);var t=new Image();t.referrerPolicy='no-referrer';t.onload=function(){ok[u]=t.naturalWidth>=(phone?380:1200)&&(!phone||t.naturalHeight>t.naturalWidth);cb(ok[u]);};t.onerror=function(){ok[u]=false;cb(false);};t.src=u;}
-var fr=st.querySelector('.dv-iscr iframe'),phn=st.querySelector('.dv-iph');
-function fit(){var pg=fr.parentNode,k=pg.clientWidth/390;fr.style.transform='scale('+k+')';fr.style.height=Math.ceil(pg.clientHeight/k)+'px';}
-addEventListener('resize',fit);
-function show(n){i=n;var d=it[n];phn.style.setProperty('--sb',d.sb||'#000');lap.src=d.img;lap.alt=d.n+' website on a MacBook';st.classList.remove('has-phone','phone-frame');
- if(d.live)probe(d.live,false,function(g){if(g&&i===n)lap.src=d.live;});
- if(d.frame){fr.onload=function(){if(i===n){fit();st.classList.add('has-phone','phone-frame');}};if(fr.getAttribute('src')!==d.frame)fr.src=d.frame;else{fit();st.classList.add('has-phone','phone-frame');}}
- else probe(d.phone,true,function(g){if(g&&i===n){ph.src=d.phone;ph.alt=d.n+' website on an iPhone';st.classList.add('has-phone');}});
+var lap=st.querySelector('.dv-scr img'),ph=st.querySelector('.dv-iscr img'),phn=st.querySelector('.dv-iph'),link=st.querySelector('.rvx-devwrap'),now=st.querySelector('.rvx-now'),btn=[].slice.call(st.querySelectorAll('.rvx-nav8 button'));
+var pre={};it.forEach(function(d){[d.img,d.phone].forEach(function(u){var m=new Image();m.src=u;pre[u]=m;});});function swap(el,u){var m=pre[u];(m.decode?m.decode():Promise.resolve()).then(function(){el.src=u;},function(){el.src=u;});}
+function show(n){i=n;var d=it[n];st.classList.add('has-phone');phn.style.setProperty('--sb',d.sb);phn.style.setProperty('--fg',d.fg);
+ swap(lap,d.img);lap.alt=d.n+' website on a MacBook';swap(ph,d.phone);ph.alt=d.n+' website on an iPhone';
  link.href=d.href;link.target=d.ext?'_blank':'';link.setAttribute('aria-label','Open '+d.n);
  now.innerHTML='<b>'+d.n+'</b> <span>'+d.k+'</span> <a href="'+d.href+'"'+(d.ext?' target="_blank" rel="noopener"':'')+'>'+(d.ext?'Visit site':'Open demo')+' &rarr;</a>';
  btn.forEach(function(b){b.classList.toggle('on',+b.dataset.i===n);});}
 btn.forEach(function(b){b.addEventListener('click',function(){user=true;clearInterval(timer);show(+b.dataset.i);});});
-it.forEach(function(d){if(d.live)probe(d.live,false,function(){});if(d.phone)probe(d.phone,true,function(){});});
 show(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){if(!user&&!document.hidden)show((i+1)%it.length);},4500);})();
 </script>
 <script type="module" src="/preview/river/river.js"></script>
 </body>''')
+
+
+# ---- #showcase: replace the three HTML-built fake screens with real captures at device size ----
+def _block(html, start_pat, tag='div'):
+    """Return (start, end) of the element that begins at start_pat, matching nested <tag>."""
+    st = html.index(start_pat); depth = 0
+    for m in re.finditer(r'<(/?)' + tag + r'\b[^>]*>', html[st:]):
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return st, st + m.end()
+    raise SystemExit('unbalanced ' + start_pat)
+SHOW = [('/preview/river/devices/s-bar.webp', 'Pub & Sports Bar demo website'), ('/preview/river/devices/s-restaurant.webp', 'Lounge & Eatery demo website'), ('/preview/river/devices/s-trade.webp', 'Service & Trade demo website')]
+a, b = _block(out, '<div class="mac-tabs"'); out = out[:a] + out[b:]   # no category pills over scrolling content
+a, b = _block(out, '<div class="mb">')
+out = out[:a] + '<div class="mb"><div class="mb-lid"><span class="dv-mbp"><span class="dv-scr">' + ''.join(
+    f'<div class="mbs{" on" if i == 0 else ""}" data-s="{i}"><img src="{img}" alt="{alt}" width="1440" height="902" decoding="async"></div>' for i, (img, alt) in enumerate(SHOW)) + '</span>' + FRAME + '</span></div></div>' + out[b:]
+a, b = _block(out, '<div class="mp-screen">')
+out = out[:a] + '<div class="mp-screen">' + ''.join(
+    f'<div class="mps{" on" if i == 0 else ""}" data-s="{i}"><span class="mp-sbs" style="--sb:{_top_color(img.replace(".webp", "-m.webp"))[0]};--fg:{_top_color(img.replace(".webp", "-m.webp"))[1]}">{sbsvg()}</span><img src="{img.replace(".webp", "-m.webp")}" alt="" width="786" height="1596" decoding="async"></div>' for i, (img, alt) in enumerate(SHOW)) + '</div>' + out[b:]
 
 dest = ROOT / 'preview' / 'river' / 'index.html'
 dest.write_text(out)

@@ -49,14 +49,28 @@ These rules come from building and launching riverbendwebco.com. Follow them on 
 ## 4. Design rules
 
 ### Look and feel
-- **Clean, Apple-style.** Generous white space, centered hero, big confident headlines.
-- **Typography:** system SF Pro on Apple devices, Inter everywhere else. Headlines weight 700 with tight letter spacing (about -0.03em). Small section labels in a monospace font.
-- **No em dashes anywhere.** Use commas, periods or colons instead.
-- **No emoji in the interface.** Use real SVG icons for everything (stars, checks, phone, map, social logos).
-- **Corners:** 10 to 12px on boxes and cards, 10px on buttons. Not super-rounded.
-- **No pill shapes.** Tags, chips and labels use square-ish 6px corners or no box at all.
+These rules apply to every site, page, app screen and design Riverbend makes, in this repo and in client repos, **unless the owner or client asks for something different in that request.** They exist so nothing we ship reads as machine-made.
+- **Clean and confident.** Generous space, big headlines, real photography, thin hairline dividers, big stat numbers.
+- **Corners are square by default.** If a corner is rounded at all, it is super tight: 2px to 4px on boxes, cards, buttons, inputs and screenshots. Never the standard 10 to 16px soft rounding. Hardware (a phone body, the Dynamic Island, a round chat launcher) may keep its true shape.
+- **No pills.** No capsule buttons, chips, tags, badges or tab bars. Use square or 2px to 4px corners, an underline, or no box at all.
+- **No category, filter or type pills over scrolling content.** Carousels, showcases and scroll stories do not get a row of chips or tabs naming the site types or categories ("Pub", "Restaurant", "Contractor"). Let the content advance by scroll or autoplay with one plain caption. If the visitor really needs to jump, use plain text navigation links with an underline, never boxed chips.
+- **Buttons are uniform or absent.** One height (44px), one padding, one weight, 2px to 4px corners, flat fill, no glow or lift. One solid primary style and one outlined secondary style for the whole site. If an action does not need to be a button, make it a text link in the navigation style.
+- **No skinny text bullets.** No dot or circle bullets, no small monospace eyebrow labels, no `01 / 06` counters, no `BARS · TAVERNS` tag lines, no ALL-CAPS letter-spaced micro labels over headings. Label things with a heavier word, a square marker, a rule or a left edge bar instead.
+- **No default type.** Never fall back to Inter, system-ui or SF Pro as the look of the site, and never set labels in a monospace font. Pick a distinctive heading face and a separate body face that fit the business, load them properly, and keep the pairing to two families.
+- **No light tinted boxes.** No pale gray, pale blue or off-white card and panel backgrounds. Boxes are white on dark pages with a hairline, or dark with a hairline, or have no fill at all. Sections alternate between full white and dark bands only.
 - **No beige.** Stick to the brand palette.
-- **Avoid the generic "AI landing page" look:** colored all-caps eyebrow labels, rows of boxed icon cards, and pill chips everywhere. Prefer numbered section labels (`01 / Recent work`), thin hairline dividers, and big stat numbers.
+- **No em dashes anywhere.** Use commas, periods or colons instead.
+- **No emoji in the interface.** Use real SVG icons.
+- **Avoid the generic "AI landing page" look:** rows of identical boxed icon cards, colored eyebrow labels, gradient blobs, pill chips, and a centered hero with three feature boxes under it. Vary the layout from section to section.
+- **Text must be readable on its background.** Never put dark text on a photo or dark text on dark art. Over photos use white or yellow text with a light dark scrim behind it (about 35% to 55% black, not a heavy box). Big numbers on photos are yellow `#FBBF24`.
+
+### Device mockups (MacBook, iMac, iPhone, any device)
+- **Use the real device frame images, never a CSS or SVG imitation.** The MacBook frame is `preview/river/devices/macbook-frame.png`, the same logo-free, transparent-screen PNG the C.O.S.M.O and G.H.O.S.T. sites use. Do not draw laptops or phones with CSS, SVG or vectors, and do not use Apple product photos.
+- **Every screen inside a device is a real capture.** Take it with headless Chrome at the size of that frame's screen opening. Never use a third-party screenshot service, a guessed crop, a stretched image or a hand-built fake screen.
+- **Sizes:** MacBook frame screen opening is 935 x 586, so capture at 1440 x 902. iPhone: capture at 393 x 798 with the mobile user agent, touch and `isMobile` so the site serves its real phone layout (a desktop page shrunk to 393px, or a window narrower than the site allows, is wrong). Use the frame image's own screen opening for any other device and measure it from the PNG's transparent area.
+- **Place the capture behind the frame image** (screen layer under, frame PNG on top, both positioned in percent of the frame's pixel size). The capture and the opening must have the same aspect ratio, so nothing is cropped or stretched. Check the rendered boxes.
+- **Screens are square.** No rounded corners on screenshots.
+- **Tool:** `python3 tools/capture_device_shots.py [names]` writes the webp files. After a capture, read the pixel size and look at the image before using it. Do not tell the owner it cannot be done; run the tool.
 
 ### Riverbend brand palette
 | Use | Color |
@@ -66,11 +80,10 @@ These rules come from building and launching riverbendwebco.com. Follow them on 
 | Dark base | `#0F172A` |
 | Dark secondary | `#1E293B` |
 | Near-black bands | `#050507` |
-| Soft section background | `#F8FAFC` |
 
 ### Page rhythm
-- Alternate section backgrounds so scrolling has rhythm: **white, soft gray `#F8FAFC`, and an occasional dark band.**
-- Do not make too many sections dark. If something "looks too dark," switch it to white or soft gray first.
+- Alternate section backgrounds so scrolling has rhythm: **full white and dark bands.** No pale gray or tinted section backgrounds.
+- Do not make too many sections dark. If something "looks too dark," switch it to white first.
 
 ### Header and hero
 - Dark glass sticky header that blends into the hero (no harsh white bar at the top).
@@ -84,8 +97,8 @@ These rules come from building and launching riverbendwebco.com. Follow them on 
 ### Images
 - Use real photography (Unsplash) for food, drinks, interiors and trades.
 - Every photo area has a **CSS gradient fallback** so the layout still looks right if an image fails to load.
-- Portfolio screenshots can come from a live screenshot service, but real screenshot files committed to the repo load faster and look sharper. Prefer files once available.
-- **Never use Apple product photos** or other brand imagery. Build device frames (MacBook-style laptop, iPhone) in HTML and CSS without logos.
+- Portfolio and device screenshots are real files captured in headless Chrome at the device size (see Device mockups) and committed to the repo. No live screenshot services.
+- **Never use Apple product photos** or other brand imagery. Device frames come from the logo-free frame images described in Device mockups.
 
 ### Motion and scroll effects
 - Every section responds to the scroll wheel (scroll-linked fade and slide), not just a one-time fade.
@@ -95,7 +108,7 @@ These rules come from building and launching riverbendwebco.com. Follow them on 
   - **Portfolio carousel:** auto-scrolling sideways in a loop, pauses on hover, every card clickable. No scroll bars, no bullet lists.
   - **Count-up stats** when a section scrolls into view.
 - Respect `prefers-reduced-motion`.
-- The iPhone mockup screen must fill its frame edge to edge (thin bezel, content stretches to the bottom).
+- The iPhone mockup screen must fill its frame edge to edge inside a thin, even black bezel, as on a real iPhone.
 
 ### Sections that convert
 1. Hero with clear promise and two buttons (see demos, get a free mockup).

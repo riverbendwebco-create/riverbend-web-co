@@ -7,7 +7,7 @@ Before making any change, read and follow **WEBSITE_BUILD_RULES.md** in this rep
 Key reminders:
 - Pull `main` before editing; push to `main` to deploy (Render redeploys in about a minute).
 - Screenshot desktop and phone before every push.
-- No em dashes, no emoji in the interface, no pill shapes, no beige.
+- No em dashes, no emoji in the interface, no pill shapes, no beige. Corners square or 2 to 4px at most, no dot bullets or mono micro labels, no Inter or system-font look, no light tinted boxes, readable text over photos. Device mockups use the real logo-free frame images (never CSS or SVG laptops/phones) with headless Chrome captures at the frame's screen size: `tools/capture_device_shots.py`. Full list: WEBSITE_BUILD_RULES.md section 4. Applies unless the user asks otherwise.
 - When pricing or terms change, update every place they appear, including the service agreement and the chat assistant.
 
 ## Backend (Google Apps Script)
