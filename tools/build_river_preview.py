@@ -21,7 +21,7 @@ def must(old, new, count=1):
 
 out = out.replace("frame-src 'none'", "frame-src 'self'")
 # head: noindex, preview stylesheet
-must('</head>', '<!--RV-NOINDEX-->\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/preview/river/river.css">\n</head>')
+must('</head>', '<!--RV-NOINDEX-->\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/preview/river/river.css">\n</head>')
 
 # canvas + controls right after <body ...>
 body = re.search(r'<body[^>]*>', out)
