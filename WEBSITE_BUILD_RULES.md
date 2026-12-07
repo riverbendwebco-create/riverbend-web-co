@@ -113,6 +113,26 @@ These rules come from building and launching riverbendwebco.com. Follow them on 
 - Foldable rows separated by thin lines, numbered, plus/minus toggle. No boxes.
 - Answers are specific: real prices, real terms, real timelines.
 
+### Owner preferences (learned Nov-Dec 2026)
+These apply to every new design, demo and preview.
+- **No cartoony effects or drawn illustrations.** Use real photos and clean, modern SVG visuals.
+- **Readable text first.** Text over a photo or animated background must be clearly readable (light text on a dark veil). No white boxes with light text, and no gray-on-gray.
+- **No glass or frosted boxes** around content. Let text sit directly on the background.
+- **Buttons are consistent.** Every "Choose plan" or primary call-to-action button in a set uses the same brand blue. The featured plan must still be readable, never a white card on a dark page.
+- **Device mockups look real.** Match the homepage showcase: silver MacBook frame with a small camera notch, dark iPhone with a thin bezel. Screens are filled edge to edge with a sharp, real screenshot or live page (no blurry thumbnails, no empty bands, no backgrounds peeking through behind the phone).
+- **Every demo link must load.** Open each demo before pushing; one broken demo (like the contractor demo crash) is a lost sale.
+- **Always real pricing** ($109 / $179 / $349 for $0 down, from the pricing table below). Never placeholder prices, even in a concept or preview.
+
+### Full-screen and immersive pages (river preview style)
+For pages built on one continuous background (for example the 3D river preview at `/preview/river/`). These rules replace "Page rhythm" above on those pages only.
+- **The hero fits exactly one screen** (100dvh, including the header) with nothing cut off. Test at 1920x1080, 1440x900, 1366x768, 390x844 and 375x667, plus a phone layout built for phones, not a shrunken desktop.
+- **No white sections.** Sections are transparent so the background keeps flowing from top to bottom; darken behind text instead of adding a white band.
+- **No dark strips or empty space** at the top of the hero. Compress the layout instead of leaving gaps.
+- **No sideways scrolling** at any width.
+- **Font:** Lexend for headings and body on these pages (not a serif). The main homepage still uses SF Pro / Inter until the owner approves a switch.
+- **Use the real Riverbend logo** (the SVG symbol), never a placeholder mark.
+- Keep the page in `/preview/` (noindex) until the owner approves it for production.
+
 ---
 
 ## 5. Content and honesty
