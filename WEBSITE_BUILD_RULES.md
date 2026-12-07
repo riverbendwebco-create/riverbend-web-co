@@ -180,7 +180,7 @@ Every package has two ways to pay. Pricing section: "Every package includes" str
 - Setup fee refunds: full before design starts, 50% after design starts and before first preview, none after first preview; full if Riverbend can't deliver.
 - Ownership excludes third-party licenses (fonts, plugins, stock photos, integrations) and Riverbend's pre-existing tools; files + domain help within 10 business days after obligations are resolved.
 - The agreement includes a Project Scope Details section (sent with the signed agreement); scope is not per-page pricing. Premium scope changes add no development charges.
-- The contract language source of truth lives in the agreement modal in index.html; the lawyer PDF is generated from the same text.
+- The contract language source of truth lives in the agreement modal in tools/homepage_source.html (built into index.html); the lawyer PDF is generated from the same text.
 - The service agreement language must be reviewed by a lawyer before it is used with customers.
 
 **Payment methods:** credit and debit cards through Square, ACH bank transfer, Venmo and PayPal. Listed in the pricing note, FAQ 08, agreement section 5 and the chat assistant `paymethod` answer.

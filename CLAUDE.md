@@ -1,6 +1,8 @@
 # Instructions for Claude
 
-This repo is the Riverbend Web Co. website (riverbendwebco.com), a single static `index.html` deployed by Render from the `main` branch.
+This repo is the Riverbend Web Co. website (riverbendwebco.com), a static site deployed by Render from the `main` branch.
+
+**Homepage (since Dec 7, 2026, the 3D river design):** `index.html` is GENERATED. Edit `tools/homepage_source.html` (content, pricing, agreement modal, forms, chat, scripts) and the river layer (`tools/build_river_preview.py`, `preview/river/river.css`, `river.js`, `scene/`, `devices/`), then run `python3 tools/build_river_preview.py`. It writes both `index.html` (live, indexed) and `preview/river/index.html` (noindex copy). Never hand-edit either output; commit them with the source.
 
 Before making any change, read and follow **WEBSITE_BUILD_RULES.md** in this repo. It covers the design rules, pricing, security checklist, hosting setup and QA steps.
 
@@ -16,7 +18,7 @@ Key reminders:
 - Only touch `apps-script/Code.gs` if a NEW Google service is needed (add it to `scopes_()`); that one change does require the user to paste and Allow once.
 
 ## Demo pages (/demo)
-- `demo/index.html` is GENERATED. Edit `tools/demo_template.js` (layout and data) and run `python3 tools/build_demo.py`; it pulls the demo CSS and icons straight from `index.html` so prospect demos always match the Lock & Dam Tap, Ember & Oak and Bluff City Pro designs.
+- `demo/index.html` is GENERATED. Edit `tools/demo_template.js` (layout and data) and run `python3 tools/build_demo.py`; it pulls the demo CSS and icons straight from `tools/homepage_source.html` so prospect demos always match the Lock & Dam Tap, Ember & Oak and Bluff City Pro designs.
 - Never invent facts on a prospect demo (no review counts, years in business, licenses, taps). Leave a section out if there is no real data for it.
 
 ## Owen's pull requests (auto-merge)
@@ -42,7 +44,7 @@ Key reminders:
 - Owner dashboard: riverbendwebco.com/billing (Studio password). Client page: riverbendwebco.com/pay/#<key> (private link per client). Backend: the `BILLING` section at the bottom of `apps-script/backend.js`; daily job `.github/workflows/daily-billing.yml` + `tools/daily_billing.py` (OIDC bot that may only run `billing_tick`).
 - Flow: agreement signed -> billing account (Billing tab of the Riverbend Leads sheet) -> client saves a card with Square's Web Payments SDK (setup fee charged then for Pay Upfront) -> owner clicks "Website Live - Activate Billing" -> prorated launch charge -> full charges on the 1st.
 - Monthly charges use Square Subscriptions (accounts with engine 'sub', all new signups): at "Website Live" we charge the exact prorated launch amount with the Payments API and create a Square subscription (plan "Riverbend Website Service", one variation per package/option, MONTHLY STATIC, billing day 1, can_prorate false) starting the next 1st (or today if launch is on the 1st). Square charges the card on the 1st, emails receipts and, on a decline, emails the client an invoice. billSubSync_ (daily job + Square webhooks as a nudge) mirrors the subscription's invoices as charges, which drives the 12-payment count, ownership, the agreement's reminder schedule and the dashboard. We never charge a failed subscription invoice directly (Square's API cannot mark an invoice paid, so that would double charge); a card update goes onto the subscription and the client pays the open invoice on Square's link. Cancellation: the subscription is canceled before the final month, which we charge prorated ourselves. Older accounts without engine 'sub' keep the Riverbend charge schedule. Setup fees and card storage: Payments + Cards APIs. Never store card numbers; keep only Square IDs.
-- Prices live in BILL_TIERS (cents). If prices change, update BILL_TIERS, TIERS in index.html, the agreement, the chat KB and WEBSITE_BUILD_RULES.md.
+- Prices live in BILL_TIERS (cents). If prices change, update BILL_TIERS, TIERS in tools/homepage_source.html (then rebuild index.html), the agreement, the chat KB and WEBSITE_BUILD_RULES.md.
 - Test mode (Square sandbox) is the default; customer emails in test mode go only to riverbendwebco@gmail.com and clients are not shown the pay link. Going live requires the owner to type GO LIVE in /billing settings. Access tokens are entered by the owner in /billing settings (Script Properties), never in the repo.
 - Cancellation refunds: if a payment already collected covers days after a cancellation's effective date (late-recorded notice), billRefundCheck_ proposes the exact refund per payment, emails both owners and shows it in /billing. billing_refund (owner account only, typed REFUND) issues it through Square with a fixed idempotency key; one proposal per payment. Never refund automatically.
 - Never automatically charge a remaining $0-down balance, take a site offline, or touch a domain. Suspension and ending billing need an owner click.

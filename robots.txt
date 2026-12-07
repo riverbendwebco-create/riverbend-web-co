@@ -8,5 +8,12 @@ Disallow: /dd-app/
 Disallow: /hero-preview/
 Disallow: /restaurant/
 Disallow: /preview/
+# the live homepage loads its 3D river, styles and device screenshots from /preview/river/, so Google may fetch those
+Allow: /preview/river/river.css
+Allow: /preview/river/river.js
+Allow: /preview/river/vendor/
+Allow: /preview/river/scene/
+Allow: /preview/river/devices/
+Disallow: /tools/
 
 Sitemap: https://riverbendwebco.com/sitemap.xml
