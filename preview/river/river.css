@@ -419,3 +419,15 @@ html body #why .pcard{border:0!important;background:transparent!important}
 .rv-veil{background:linear-gradient(180deg,rgba(22,30,44,.42),rgba(22,30,44,.38) 40%,rgba(22,30,44,.46))!important}
 /* showcase arrows and bars centred under the MacBook (78% of the stage, left-aligned) */
 .mac-arrows,.mac-progress{width:calc(min(900px,88vw)*.78)!important;margin-left:0!important;margin-right:calc(min(900px,88vw)*.22)!important}
+
+/* ---------- Our Work: one centred column, phone overlapping the MacBook corner like the hero ---------- */
+.rvwork .wrap{display:flex;flex-direction:column;align-items:center}
+.rvw-title{margin:0 0 28px;text-align:center;font:700 clamp(2rem,3.4vw,3rem)/1.1 var(--font-h);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.rvw-stage{width:100%;max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.rvw-dev{position:relative;display:block;width:min(100%,760px);margin:0 auto;padding:0}
+.rvw-dev .dv-iph{position:absolute;right:-5%;bottom:-6%;width:17%;z-index:5}
+.rvw-arrows{justify-content:center;width:100%;margin:26px 0 0;padding:0}
+.rvw-names{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:100%;max-width:760px;margin:20px auto 0;padding:0}
+.rvw-visit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:16px 0 0;padding:0;text-align:center;text-decoration:none}
+.rvw-visit span{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){.rvw-dev .dv-iph{right:-3%;bottom:-5%;width:24%}.rvw-names{grid-template-columns:repeat(3,1fr)}}
