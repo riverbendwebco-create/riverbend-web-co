@@ -60,7 +60,7 @@ const NOISE = `
   float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
   float fb(vec2 p){ float s=0., a=.5; for(int i=0;i<4;i++){ s+=a*n2(p); p*=2.07; a*=.5; } return s; }`;
 const landFS = `
-  uniform sampler2D tCol; uniform sampler2D tData; uniform float uTime; uniform float uFade; uniform float uYh; uniform vec2 uSun; uniform vec3 uMist; uniform float uSpeed; uniform sampler2D tLine; uniform float uTrail;
+  uniform sampler2D tCol; uniform sampler2D tData; uniform float uTime; uniform float uFade; uniform float uYh; uniform vec2 uSun; uniform vec3 uMist; uniform float uSpeed; uniform sampler2D tLine; uniform float uTrail; uniform float uGrade; uniform float uGlow;
   varying vec2 vUv; varying float vDisp; varying vec3 vView;
   const float IW = ${IW}.0, IH = ${IH}.0;
   ${NOISE}
@@ -89,6 +89,16 @@ const landFS = `
     float spark = pow(n2(q*vec2(3.0,1.2)*3.0 - vec2(0.0,t*4.0)), 14.0) * smoothstep(0.45, 0.9, lum) * water;
     float path = exp(-pow((px.x - uSun.x)/ (60.0 + 260.0*near), 2.0)) * water;
     c += vec3(1.0,0.78,0.5) * spark * (0.6 + 1.6*path);
+    // dusk grade (the storyboard's blue hour): shadows go cool, the sun and its glow stay warm
+    { float l = dot(c, vec3(0.3,0.59,0.11));
+      vec3 dusk = c*vec3(0.58,0.72,1.0)*0.86 + vec3(0.0,0.015,0.05)*(1.0-l);
+      dusk = mix(dusk, c, smoothstep(0.5,0.95,l));
+      c = mix(c, dusk, uGrade); }
+    // the river glows blue, with soft moving light in the current
+    if(uGlow > 0.001 && water > 0.01){
+      float sh = fb(q*vec2(0.8,0.3) - vec2(0.0, t*0.8));
+      c += vec3(0.08,0.32,0.85) * water * uGlow * (0.16 + 0.22*smoothstep(0.5,0.92,sh)) * smoothstep(uYh+4.0, uYh+80.0, px.y);
+    }
     // a thin light trail riding the current, weaving down the middle of the river toward the camera
     if(uTrail > 0.001 && water > 0.01){
       vec2 ln = texture2D(tLine, vec2(0.5, 1.0 - clamp(uv.y, 0.0, 1.0))).rg;
@@ -110,7 +120,7 @@ const landFS = `
     #include <colorspace_fragment>
   }`;
 const skyFS = `
-  uniform sampler2D tSky; uniform float uTime; uniform float uFade;
+  uniform sampler2D tSky; uniform float uTime; uniform float uFade; uniform float uGrade;
   varying vec2 vUv;
   ${NOISE}
   void main(){
@@ -118,6 +128,7 @@ const skyFS = `
     vec2 w = vec2(fb(uv*vec2(3.0,6.0) + vec2(uTime*0.02,0.0)), fb(uv*vec2(3.0,6.0)+vec2(5.2,uTime*0.015))) - 0.5;
     uv += w*0.006*smoothstep(0.3,1.0,uv.y) + vec2(uTime*0.0012, 0.0);
     vec3 c = texture2D(tSky, uv).rgb;
+    c = mix(c, c*vec3(0.82,0.86,1.06), uGrade*0.6);
     gl_FragColor = vec4(c, smoothstep(0.0, 0.25, uFade));
     #include <colorspace_fragment>
   }`;
@@ -130,7 +141,7 @@ function buildScene(cfg) {
   const lineT = tex(`/preview/river/scene/s${cfg.id}-line.png`, false); lineT.minFilter = THREE.LinearFilter; lineT.generateMipmaps = false;
   // sky plate, far away, oversized so parallax and screen shapes never show its edge
   const zs = ZFAR * 0.92, sw = IW / F * zs, sh = IH / F * zs;
-  const skyMat = new THREE.ShaderMaterial({ uniforms: { tSky: { value: sky }, uTime: U.uTime, uFade: { value: 0 } }, transparent: true, depthWrite: false,
+  const skyMat = new THREE.ShaderMaterial({ uniforms: { tSky: { value: sky }, uTime: U.uTime, uFade: { value: 0 }, uGrade: { value: 0 } }, transparent: true, depthWrite: false,
     vertexShader: `varying vec2 vUv; void main(){ vUv = (uv - 0.5)*1.6 + 0.5; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`, fragmentShader: skyFS });
   const skyM = new THREE.Mesh(new THREE.PlaneGeometry(sw * 1.6, sh * 1.6), skyMat); skyM.position.set(0, 0, -zs); skyM.renderOrder = 0; g.add(skyM);
   // land mesh (positions are photo uv; the vertex shader places them in 3D)
@@ -142,7 +153,7 @@ function buildScene(cfg) {
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(idx);
   const landMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: true,
     uniforms: { tCol: { value: col }, tData: { value: dat }, uTime: U.uTime, uFade: { value: 0 }, uYh: { value: cfg.yh }, uZn: { value: cfg.zn }, uF: { value: F },
-      uSun: { value: new THREE.Vector2(cfg.sun[0], cfg.sun[1]) }, uMist: { value: new THREE.Color(0xf2b27a) }, uSpeed: { value: 0 }, tLine: { value: lineT }, uTrail: { value: 0 } },
+      uSun: { value: new THREE.Vector2(cfg.sun[0], cfg.sun[1]) }, uMist: { value: new THREE.Color(0xf2b27a) }, uSpeed: { value: 0 }, tLine: { value: lineT }, uTrail: { value: 0 }, uGrade: { value: 0 }, uGlow: { value: 0 } },
     vertexShader: landVS, fragmentShader: landFS });
   const land = new THREE.Mesh(geo, landMat); land.frustumCulled = false; land.renderOrder = 1; g.add(land);
   cfg.g = g; cfg.skyMat = skyMat; cfg.landMat = landMat; cfg.skyTex = sky;
@@ -299,7 +310,10 @@ function drawScenes(time, toTarget) {
     c.g.visible = true;
     c.landMat.uniforms.uFade.value = fadeIn; c.skyMat.uniforms.uFade.value = fadeIn;
     c.landMat.uniforms.uSpeed.value = Math.min(1, Math.abs(vel) * 18);
-    c.landMat.uniforms.uTrail.value = sstep(0.06, 0.16, cur) * (1 - sstep(0.8, 0.95, cur));
+    const grade = THREE.MathUtils.lerp(0.55, 0.8, sstep(0.05, 0.2, cur)) * (1 - 0.8 * sstep(0.82, 0.97, cur));
+    c.landMat.uniforms.uGrade.value = grade; c.skyMat.uniforms.uGrade.value = grade;
+    c.landMat.uniforms.uGlow.value = THREE.MathUtils.lerp(1, 0.3, sstep(0.06, 0.16, cur)) * (1 - sstep(0.82, 0.97, cur));
+    c.landMat.uniforms.uTrail.value = 0.45 + 0.55 * sstep(0.06, 0.16, cur) - sstep(0.8, 0.95, cur);
     placeCamera(c, i === 0 ? lp : lp, time);
     renderer.clearDepth();
     renderer.render(c.scene, camera);

@@ -19,7 +19,7 @@ def must(old, new, count=1):
     out = out.replace(old, new)
 
 # head: noindex, preview stylesheet
-must('</head>', '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">\n<link rel="stylesheet" href="/preview/river/river.css">\n</head>')
+must('</head>', '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&display=swap">\n<link rel="stylesheet" href="/preview/river/river.css">\n</head>')
 
 # canvas + controls right after <body ...>
 body = re.search(r'<body[^>]*>', out)
@@ -33,56 +33,90 @@ ctl = ('\n<canvas id="rvCanvas" aria-hidden="true"></canvas>\n'
 out = out[:body.end()] + ctl + out[body.end():]
 
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+CIRC = '<span class="rvx-circ">' + ARROW + '</span>'
 CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-SHIELD = ('<svg class="rv-shield" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="rvsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>'
-          '<path d="M60 6l46 16v38c0 33-20 58-46 72C34 118 14 93 14 60V22z" fill="rgba(37,99,235,.14)" stroke="url(#rvsg)" stroke-width="4"/>'
-          '<rect x="42" y="64" width="36" height="30" rx="5" fill="none" stroke="#bfdbfe" stroke-width="4"/><path d="M48 64V54a12 12 0 0124 0v10" fill="none" stroke="#bfdbfe" stroke-width="4"/><circle cx="60" cy="79" r="4" fill="#bfdbfe"/></svg>')
-
-def laptop(img, label, href, ext=False):
-    t = ' target="_blank" rel="noopener"' if ext else ''
-    return (f'<a class="rvh-lap" href="{href}"{t}><span class="rvh-scr"><img src="{img}" alt="" loading="eager" decoding="async"></span>'
-            f'<span class="rvh-base"></span><b>{label}</b></a>')
-
-def plan(name, price, tag, pop=False):
-    badge = '<i>Most popular</i>' if pop else ''
-    return (f'<a class="rvh-plan{" pop" if pop else ""}" href="#pricing">{badge}<b>{name}</b><small>{tag}</small>'
+def ico(d, w=18): return f'<svg width="{w}" height="{w}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+I = {
+ 'star': ico('<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/>'),
+ 'shield': ico('<path d="M12 3l8 3v6c0 5-3.5 8.4-8 9.8C7.5 20.4 4 17 4 12V6z"/>'),
+ 'rocket': ico('<path d="M5 15c-1.5 1.5-2 4.5-2 4.5s3-.5 4.5-2M14 6l4 4M9.5 14.5l-3-3C9 5 15 3 21 3c0 6-2 12-8.5 14.5z"/>'),
+ 'play': ico('<path d="M7 5l12 7-12 7z"/>'),
+ 'fork': ico('<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/>'),
+ 'beer': ico('<path d="M5 8h10v12H5zM15 11h3v6h-3M5 8a3 3 0 013-3 3 3 0 015 0 2 2 0 012 3"/>'),
+ 'tools': ico('<path d="M14 6l4 4-9 9H5v-4zM4 4l6 6M15 3l6 6"/>'),
+ 'glass': ico('<path d="M5 4h14l-7 8zM12 12v8M8 20h8"/>'),
+ 'cube': ico('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+ 'hat': ico('<path d="M7 18h10v3H7zM6 14a4 4 0 01-1-7.5A4.5 4.5 0 0112 4a4.5 4.5 0 017 2.5 4 4 0 01-2 7.5v4H7z"/>'),
+ 'code': ico('<path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13 6l-2 12"/>'),
+ 'leaf': ico('<path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15zM5 19l8-8"/>', 26),
+ 'bigstar': '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fbbf24" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+ 'layers': ico('<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>', 26),
+}
+WAVE = ('<svg class="rvx-wave" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 30c20-14 40-14 58 0s38 14 54 0" fill="none" stroke="#e7d3b0" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M4 41c20-14 40-14 58 0s38 14 54 0" fill="none" stroke="#60a5fa" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M4 52c20-14 40-14 58 0s38 14 54 0" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/></svg>')
+LOGO = f'<a class="rvx-logo" href="#top">{WAVE}<span>Riverbend<br>Web Co.</span></a>'
+NAV = ('<header class="rvx-nav"><div class="rvx-nav-in">' + LOGO + '<nav aria-label="Main"><a href="#top">Home</a>'
+  '<span class="rvx-dd"><button type="button" aria-haspopup="true">Services <i></i></button><span class="rvx-menu"><a href="#how">How it works</a><a href="#compare">Website vs. Facebook</a><a href="#demos">Demo styles</a><a href="#pricing">Packages</a></span></span>'
+  '<a href="#demos">Demo Styles</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#why-us">Cybersecurity</a>'
+  '<span class="rvx-dd"><button type="button" aria-haspopup="true">About <i></i></button><span class="rvx-menu"><a href="#owners">Meet the owners</a><a href="#local">Built in Dubuque</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></span></span>'
+  '</nav><a class="rvx-navbtn" href="#contact">Get a Free Web Preview</a></div></header>\n')
+UNS = lambda i: f'https://images.unsplash.com/photo-{i}?auto=format&fit=crop&w=700&q=70'
+def demo(name, label, icon, img, href):
+    return (f'<a class="rvx-lap" href="{href}"><span class="rvx-scr" style="--img:url(\'{img}\')"><span class="rvx-mini"><i></i><i></i><i></i></span><em>{name}</em></span>'
+            f'<span class="rvx-base"></span><span class="rvx-stone"></span><b>{I[icon]}{label}</b></a>')
+def site(mark, icon, label, href):
+    return (f'<a class="rvx-lap" href="{href}" target="_blank" rel="noopener"><span class="rvx-scr dark"><span class="rvx-mark">{mark}</span></span>'
+            f'<span class="rvx-base"></span><span class="rvx-stone"></span><b>{I[icon]}{label}</b></a>')
+def tier(icon, name, text, price, pop=False):
+    return (f'<a class="rvx-tier{" pop" if pop else ""}" href="#pricing">{"<i>Most popular</i>" if pop else ""}<span class="rvx-ti">{I[icon]}</span><b>{name}</b><small>{text}</small>'
             f'<strong>${price}<span>/mo</span></strong><em>$0 down</em></a>')
+SHIELD = ('<svg class="rvx-shield" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="rvsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>'
+          '<path d="M60 6l46 16v38c0 33-20 58-46 72C34 118 14 93 14 60V22z" fill="rgba(37,99,235,.22)" stroke="url(#rvsg)" stroke-width="4"/>'
+          '<path d="M60 18l34 12v30c0 25-15 44-34 55C41 104 26 85 26 60V30z" fill="none" stroke="rgba(147,197,253,.45)" stroke-width="2"/>'
+          '<rect x="42" y="64" width="36" height="30" rx="5" fill="#bfdbfe"/><path d="M48 64V54a12 12 0 0124 0v10" fill="none" stroke="#bfdbfe" stroke-width="5"/><circle cx="60" cy="77" r="4" fill="#1d4ed8"/><rect x="58" y="78" width="4" height="9" rx="2" fill="#1d4ed8"/></svg>')
+RACKS = '<span class="rvx-racks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
 
-HERO = ('<section class="hero hx rvh" aria-labelledby="rvhTitle"><div class="rvh-in">'
-  '<div class="rvh-copy"><p class="rvh-brand">Riverbend Web Co.</p>'
-  '<h1 id="rvhTitle">Websites that bring you <em>customers.</em></h1>'
-  '<p class="rvh-lead">100% custom websites for small businesses and companies anywhere in the U.S. Designed, built and looked after for you.</p>'
-  '<ul class="rvh-trust"><li>Veteran-owned</li><li>Built by cybersecurity experts</li><li>Start for $0 down</li></ul>'
-  f'<div class="rvh-ctas"><a href="#contact" class="rvh-btn gold">Get a Free Web Preview {ARROW}</a><a href="#demos" class="rvh-btn ghost">See Live Demo Styles</a></div></div>'
-  f'<div class="rvh-panel p-demos"><a class="rvh-ph" href="#demos"><span><b>Explore Demo Styles</b><small>See how your business could look online.</small></span>{ARROW}</a><div class="rvh-laps">'
-  + laptop('/img/hero/s-restaurant.webp', 'Restaurant', '/demo/?d=sample-restaurant') + laptop('/img/hero/s-bar.webp', 'Bar &amp; Grill', '/demo/?d=sample-bar')
-  + laptop('/img/hero/s-trade.webp', 'Contractor', '/demo/?d=sample-trade') + laptop('/img/hero/s-realtor.webp', 'Realtor', '/demo/?d=sample-realtor') + '</div></div>'
-  f'<div class="rvh-panel p-work"><a class="rvh-ph" href="#work"><span><b>Real sites we&rsquo;ve built</b><small>Custom websites for real businesses and products.</small></span>{ARROW}</a><div class="rvh-laps">'
-  + laptop('/img/hero/cypher.webp', 'Cypher', 'https://cypher-llc.com/', True) + laptop('/img/hero/ghost.webp', 'G.H.O.S.T.', 'https://ghostplatform.ai/', True)
-  + laptop('/img/hero/chefnerd.webp', 'Chef Nerd AI', 'https://chefnerdai.com/', True) + laptop('/img/hero/tinyapp.webp', 'TinyAppCode', 'https://tinyappcode.com/', True) + '</div></div>'
-  f'<a class="rvh-panel p-sec" href="#why-us">{SHIELD}<span class="rvh-sec"><b>Cybersecurity <em>Built In</em></b><small>Websites built by people who do cybersecurity for a living.</small>'
-  f'<span class="rvh-checks"><span>{CHECK}SSL encryption on every site</span><span>{CHECK}Two-factor sign-in and hashed passwords</span><span>{CHECK}Server-side checks on every form</span></span></span></a>'
-  f'<div class="rvh-panel p-price"><a class="rvh-ph" href="#pricing"><span><b>Simple, Transparent <em>Pricing</em></b><small>Professional websites with flexible packages.</small></span>{ARROW}</a><div class="rvh-plans">'
-  + plan('Starter', 109, 'Everything you need to get your business online.') + plan('Custom', 179, 'Built for businesses ready to grow.', True)
-  + plan('Premium', 349, 'Our highest level of service, support, and optimization.') + '</div></div>'
-  f'<div class="rvh-panel p-cta"><b>Ready to see what <em>your website</em> could look like?</b><small>Request a free, custom preview of your new website.</small>'
-  f'<a href="#contact" class="rvh-btn gold">Request Free Web Preview {ARROW}</a></div>'
-  '</div><a class="rvh-scroll" href="#reviews"><span></span>Scroll to explore</a></section>\n')
+HERO = ('<section class="hero hx rvh rvx" aria-labelledby="rvhTitle"><div class="rvx-in">'
+  '<div class="rvx-copy"><p class="rvx-brand">Riverbend Web Co.</p><h1 id="rvhTitle">Websites that bring you <em>customers.</em></h1>'
+  '<p class="rvx-sub">Custom websites for small businesses and companies.</p>'
+  f'<p class="rvx-trust"><span>{I["star"]}Veteran-Owned</span><span>{I["shield"]}Built by Cybersecurity Experts</span><span>{I["rocket"]}Start for $0 down.</span></p>'
+  f'<div class="rvx-ctas"><a href="#contact" class="rvx-btn gold">Get a Free Web Preview {ARROW}</a><a href="#demos" class="rvx-btn line">{I["play"]}See Live Demo Styles</a></div></div>'
+  f'<div class="rvx-panel rvx-demos"><a class="rvx-ph" href="#demos"><span><b>Explore Demo Styles</b><small>See how your business could look online.</small></span>{CIRC}</a><div class="rvx-laps">'
+  + demo('The Riverbend Bistro', 'Restaurant', 'fork', UNS('1517248135467-4c7edcad34c4'), '/demo/?d=sample-restaurant')
+  + demo('The Bend Pub', 'Pub', 'beer', UNS('1514933651103-005eec06c04b'), '/?preview=pub')
+  + demo('Riverbend Contracting', 'Contractor', 'tools', UNS('1574359411659-15573a27fd0c'), '/demo/?d=sample-trade')
+  + demo('The Lounge', 'Lounge', 'glass', UNS('1514362545857-3bc16c4c7d1b'), '/?preview=lounge') + '</div></div>'
+  f'<div class="rvx-panel rvx-work"><a class="rvx-ph" href="#work"><span><b>Real sites we&rsquo;ve built</b><small>Custom, high-performance websites for real businesses and products.</small></span>{CIRC}</a><div class="rvx-laps">'
+  + site('<svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M3 8c5-5 11-5 14 0s9 5 14 0M3 15c5-5 11-5 14 0s9 5 14 0" fill="none" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round"/></svg><b class="cy">CYPHER</b>', 'cube', 'Cypher', 'https://cypher-llc.com/')
+  + site(I['shield'] + '<b>G.H.O.S.T.</b>', 'shield', 'G.H.O.S.T.', 'https://ghostplatform.ai/')
+  + site(I['hat'] + '<b>Chef Nerd AI</b>', 'hat', 'Chef Nerd AI', 'https://chefnerdai.com/')
+  + site('<span class="cd">' + I['code'] + '</span><b>TinyAppCode</b>', 'code', 'TinyAppCode', 'https://tinyappcode.com/') + '</div></div>'
+  f'<a class="rvx-sec" href="#why-us">{RACKS}{SHIELD}<span class="rvx-sectx"><b>Cybersecurity <em>Built In</em></b><small>Professional websites designed with real security, not just a pretty design.</small>'
+  f'<span class="rvx-checks"><span>{CHECK}Security-focused build practices</span><span>{CHECK}Threat protection &amp; monitoring</span><span>{CHECK}Performance, reliability, and peace of mind</span></span></span>{CIRC}</a>'
+  f'<div class="rvx-panel rvx-price"><a class="rvx-ph" href="#pricing"><span><b>Simple, Transparent <em>Pricing</em></b><small>Premium websites with flexible packages for businesses of any size.</small></span>{CIRC}</a><div class="rvx-tiers">'
+  + tier('leaf', 'Basic', 'Essential online presence to get you started.', 99) + tier('bigstar', 'Business', 'Our most popular plan. Built to attract and convert more customers.', 149, True)
+  + tier('layers', 'Pro', 'Advanced features, integrations, and growth support for serious businesses.', 249) + '</div></div>'
+  f'<div class="rvx-panel rvx-cta"><b>Ready to see what <em>your website</em> could look like?</b><small>Request a free, custom web preview for your business &mdash; no obligation, no upfront cost.</small>'
+  f'<a href="#contact" class="rvx-btn gold">Get a Free Web Preview {ARROW}</a>{WAVE}</div>'
+  '</div></section>\n')
 
-# replace the hero with the river hero (same headline, buttons and links; adds the overview panels)
 a = out.index('<section class="hero hx">'); b = out.index('<section class="reviews" id="reviews"')
 out = out[:a] + HERO + out[b:]
+hdr = out.index('<header class="nav">')
+out = out[:hdr] + NAV + out[hdr:]
 
 def stop(p, sid, inner, cls='rv-stop'):
     return f'<div class="{cls}" data-rv="{p}" data-id="{sid}">{inner}</div>\n'
+def gtier(name, price, pop=False):
+    return (f'<a class="rvx-gtier{" pop" if pop else ""}" href="#pricing">{"<i>Most Popular</i>" if pop else ""}<b>{name}</b><strong>${price}<span>/mo</span></strong><span class="rvx-garrow">{ARROW}</span></a>')
 
-# open-river stops (the storyboard moments) between the existing sections
 must('<section class="reviews" id="reviews"', stop(0.09, 'descent', '', 'rv-stop fly') + '<section class="reviews" id="reviews"')
-must('<section class="mac-scroll" id="showcase"', stop(0.22, 'devices', '<div class="rv-cap left"><h2 class="rv-glow">Our Work</h2><p>Real websites. Real results.</p><a class="rv-link" href="#work">See recent work ' + ARROW + '</a></div>', 'rv-stop tall') + '<section class="mac-scroll" id="showcase"')
-must('<section class="section band-dark wu" id="why-us"', stop(0.42, 'security', '<div class="rv-cap right">' + SHIELD + '<h2 class="rv-glow">Cybersecurity</h2><p>SSL, two-factor sign-in, hashed passwords and server-side checks, set up by people who do cybersecurity for a living.</p></div>', 'rv-stop tall') + '<section class="section band-dark wu" id="why-us"')
-must('<section class="section pay-zero" id="pricing"', stop(0.66, 'pricing', '<div class="rv-cap wide"><h2 class="rv-glow">Pricing</h2><p>Flexible packages for every business.</p><div class="rv-plans">'
-     + plan('Starter', 109, 'Everything you need to get your business online.') + plan('Custom', 179, 'Built for businesses ready to grow.', True) + plan('Premium', 349, 'Our highest level of service, support, and optimization.') + '</div></div>', 'rv-stop tall') + '<section class="section pay-zero" id="pricing"')
-must('<section class="section contact" id="contact"', stop(0.96, 'horizon', '<div class="rv-cap"><h2 class="rv-serif">Your Business.<br>Your Vision.<br>Our Expertise.</h2><a href="#contact" class="rvh-btn gold">Request Free Web Preview ' + ARROW + '</a></div>', 'rv-stop tall') + '<section class="section contact" id="contact"')
+must('<section class="mac-scroll" id="showcase"', stop(0.22, 'devices', '<div class="rv-cap left"><h2 class="rvx-glow">Our Work</h2><p class="rvx-gsub">Real websites. Real results.</p></div>', 'rv-stop tall') + '<section class="mac-scroll" id="showcase"')
+must('<section class="section band-dark wu" id="why-us"', stop(0.42, 'security', '<div class="rv-cap right">' + SHIELD + '<div><h2 class="rvx-glow">Cybersecurity</h2><p class="rvx-gsub">Enterprise-grade protection<br>for your business.</p></div></div>', 'rv-stop tall') + '<section class="section band-dark wu" id="why-us"')
+must('<section class="section pay-zero" id="pricing"', stop(0.66, 'pricing', '<div class="rv-cap wide"><h2 class="rvx-glow sm">Pricing</h2><p class="rvx-gsub">Flexible packages for every business.</p><div class="rvx-gtiers">'
+     + gtier('Starter', 99) + gtier('Custom', 199, True) + gtier('Premium', 299) + '</div></div>', 'rv-stop tall') + '<section class="section pay-zero" id="pricing"')
+must('<section class="section contact" id="contact"', stop(0.96, 'horizon', '<div class="rv-cap"><h2 class="rvx-serif">Your Business.<br>Your Vision.<br>Our Expertise.</h2><a href="#contact" class="rvx-btn glowline">Start Your Project ' + ARROW + '</a></div>', 'rv-stop tall') + '<section class="section contact" id="contact"')
 
 # script + 3D toggle
 must('</body>', '''<script>
