@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Builds preview/vela/index.html: the Riverbend homepage in the Vela Osteria
+(osteria v2) design. Styles are pulled straight from tools/build_demo.py so the
+preview always matches the Vela Osteria sample. Edit tools/vela_preview_body.html
+for content, then run: python3 tools/build_vela_preview.py"""
+import pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+demo = (ROOT / 'tools/build_demo.py').read_text()
+
+def between(a, b):
+    i = demo.index(a); j = demo.index(b, i)
+    return demo[i:j]
+
+o2 = between('/* ===== OSTERIA v2', '/* ===== CLOUD')
+intro = between('/* Intro: real plated', '@media (max-width:860px){.os-links')
+
+CSS = o2 + intro + r"""
+:root{--font-b:'Lora',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',Georgia,serif;-webkit-font-smoothing:antialiased}
+html.os-lock,html.os-lock body{overflow:hidden}
+.os-eyebrow{display:block;font-size:.74rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
+.os-intro-txt b{font-family:'Allura',cursive;font-weight:400;font-size:clamp(4rem,12vw,8rem)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* Riverbend: square corners everywhere (2 to 4px max) */
+.o2-pill,.o2-card,.o2-form button,.o2-ph,.o2-map{border-radius:3px}
+.o2-hero-bg{background-position:center 60%}
+.o2-hnav i{font-size:1.85rem}
+.o2-it-top b em{font-style:normal;font-family:var(--script);font-size:1.35rem;color:var(--rust);margin-left:8px}
+.o2-it.np .o2-it-top b{font-size:1.06rem}
+.vp-note{text-align:center;color:var(--mut);font-size:.95rem;margin-top:34px;font-style:italic}
+.vp-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;margin-top:40px;padding-top:34px;border-top:1px solid var(--line)}
+.vp-cta .o2-pill{display:inline-block;text-decoration:none;padding:14px 26px}
+.vp-cta span{color:var(--mut);font-size:.9rem}
+.o2-grid a{position:relative;display:block;overflow:hidden;border-radius:3px;background:#21140E;color:#FBF5EC;text-decoration:none}
+.o2-grid a .o2-ph{position:absolute;inset:0;border-radius:0;transition:transform .8s cubic-bezier(.2,.7,.2,1);background-position:top center}
+.o2-grid a:hover .o2-ph{transform:scale(1.04)}
+.o2-grid a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,11,7,.9) 0%,rgba(20,11,7,.55) 30%,rgba(20,11,7,0) 60%)}
+.o2-grid figcaption{position:absolute;left:20px;right:20px;bottom:16px;z-index:1}
+.o2-grid figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:1.2rem}
+.o2-grid figcaption small{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E9D6B8}
+.vp-steps{padding-top:30px}
+.vp-steps figcaption{color:var(--rust)}
+.o2-form select{width:100%;background:transparent;border:0;border-bottom:1px solid #CDBBA3;color:var(--ink);padding:9px 2px;outline:none;font-family:var(--serif);font-size:1rem;-webkit-appearance:none;appearance:none;border-radius:0}
+.o2-form input.err{border-bottom-color:#B3261E}
+.vp-err{color:#B3261E;font-size:.88rem}
+.o2-info .o2-ul{justify-self:start}
+.vp-mail{font-size:1.25rem;word-break:break-all}
+.vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#21140E;color:#E3D3BD;font-size:.8rem;text-align:center;padding:8px 14px}
+.vp-flag a{color:#F0D9B5}
+.o2-foot{padding-bottom:70px}
+@media (max-width:860px){.o2-hnav i{font-size:1.45rem}.o2-mark{font-size:clamp(4.6rem,22vw,7rem)}.o2-sub{letter-spacing:.14em;font-size:.82rem;padding:0 6px}.o2-grid{grid-template-columns:1fr;grid-auto-rows:220px}.o2-grid .g0{grid-column:auto;grid-row:auto}.o2-res{padding:80px 0}}
+@media (prefers-reduced-motion:reduce){.o2-hero-bg{animation:none}.rv{opacity:1;transform:none;transition:none}}
+"""
+
+JS = r"""
+const $=s=>document.querySelector(s);
+const PLANS={
+ '$0 Down':{lead:'Start with',note:'$0 down. 12-month minimum, then your plan drops to a lower care rate.',items:[
+  ['Starter','$149/mo','A professionally designed custom website, unlimited routine updates, secure hosting and maintenance, and business-hours support. Then $109/month care rate.'],
+  ['Custom','$249/mo','Everything in Starter plus enhanced custom design, expanded functionality, more personalized experiences and priority support. Then $179/month care rate.','Recommended'],
+  ['Premium','$379/mo','Everything in Custom plus premium development, advanced interactive design, 3D effects where they fit, and 24/7 priority support for website emergencies. Then $269/month care rate.'],
+ ]},
+ 'Pay Upfront & Save':{lead:'Or choose',note:'Pay the build upfront for a lower monthly. 6-month minimum, then month-to-month.',items:[
+  ['Starter','$799 + $79/mo','One-time development fee, then $79/month. Save $401 over 2 years vs. $0 down.'],
+  ['Custom','$1,499 + $119/mo','One-time development fee, then $119/month. Save $781 over 2 years vs. $0 down.','Recommended'],
+  ['Premium','$2,499 + $179/mo','One-time development fee, then $179/month, with 24/7 priority support for website emergencies. Save $981 over 2 years vs. $0 down.'],
+ ]},
+ 'Every Plan Includes':{lead:'Enjoy',note:'No per-page pricing. Pages are based on what your business actually needs.',items:[
+  ['Fully custom design','','Designed and developed from scratch, never a template.'],
+  ['Desktop and mobile','','Built to look right and load fast on every screen.'],
+  ['Secure managed hosting','','Hosting and SSL handled for you.'],
+  ['Unlimited routine updates','','Text us new hours, specials or photos any time.'],
+  ['Ongoing maintenance','','We keep the site current and running.'],
+  ['Security monitoring','','Watched by a team with a cybersecurity background.'],
+  ['Foundational SEO','','Set up to be found on Google Search.'],
+  ['Google Business Profile','','Setup assistance so you show on Google Maps.'],
+ ]},
+ 'Beyond Websites':{lead:'Try our',note:'Custom technology is quoted separately in a personalized written proposal.',items:[
+  ['Mobile apps','Quoted','iOS and Android applications built around how you work.'],
+  ['Customer portals','Quoted','Secure accounts, logins and customer or owner portals.'],
+  ['Dashboards and dispatch','Quoted','Owner dashboards and employee or dispatch management.'],
+  ['Payments and subscriptions','Quoted','Payment processing and subscription management.'],
+  ['Automation','Quoted','Automated text and email notifications and business workflows.'],
+  ['Integrations','Quoted','GPS and location features, custom APIs and secure databases.'],
+ ]},
+};
+const tabs=$('#tabs'), panel=$('#panel');
+function el(t,c,txt){ const e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
+function show(k){
+  [...tabs.children].forEach(b=>{ const on=b.textContent===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
+  const P=PLANS[k]; panel.classList.remove('in');
+  const head=el('div','o2-panel-h'); head.append(el('i',null,P.lead),el('h3',null,k));
+  const list=el('div','o2-items');
+  P.items.forEach(([n,p,d,tag])=>{ const it=el('div','o2-it'+(p?'':' np')), top=el('div','o2-it-top'), b=el('b',null,n);
+    if(tag){ b.append(el('em',null,tag)); }
+    top.append(b); if(p){ top.append(el('span','o2-dots'),el('span',null,p)); } it.append(top,el('p',null,d)); list.append(it); });
+  panel.replaceChildren(head,list,el('p','vp-note',P.note));
+  requestAnimationFrame(()=>panel.classList.add('in'));
+}
+Object.keys(PLANS).forEach(k=>{ const b=el('button','o2-tab',k); b.type='button'; b.setAttribute('role','tab'); b.addEventListener('click',()=>{ show(k); if(tabs.scrollWidth>tabs.clientWidth) b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}); }); tabs.append(b); });
+show('$0 Down');
+
+const WORK=[
+ ['cypher','Cypher LLC','Defense and intelligence','https://cypher-llc.com'],
+ ['ghost','Ghost Platform','AI software','https://ghostplatform.ai'],
+ ['chefnerd','Chef Nerd AI','AI cooking app','https://chefnerdai.com'],
+ ['tinyapp','Tiny App Code','App studio','https://tinyappcode.com'],
+ ['s-restaurant','Vela Osteria','Sample: Italian osteria','/demo/?d=sample-restaurant'],
+ ['s-bar','The Timber Ridge Tavern','Sample: bar and grill','/demo/?d=sample-bar'],
+];
+const grid=$('#grid');
+WORK.forEach(([img,n,c,u],i)=>{ const a=el('a','g'+i+' rv'); a.href=u; if(/^https/.test(u)){ a.target='_blank'; a.rel='noopener'; }
+  const ph=el('div','o2-ph'); ph.style.backgroundImage="url('/img/hero/"+img+".webp')";
+  const f=el('figcaption'); f.append(el('small',null,c),el('b',null,n)); a.append(ph,f); a.setAttribute('aria-label',n+', '+c); grid.append(a); });
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{ const t=document.getElementById(b.dataset.go); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }));
+$('#yr').textContent=new Date().getFullYear();
+
+const bar=$('.o2-bar'), hero=$('.o2-hero');
+if('IntersectionObserver' in window){
+  new IntersectionObserver(es=>es.forEach(e=>bar.classList.toggle('on',!e.isIntersecting)),{rootMargin:'-80px 0px 0px 0px'}).observe(hero);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(r=>io.observe(r));
+} else document.querySelectorAll('.rv').forEach(r=>r.classList.add('in'));
+
+/* Lead form: same backend as the homepage form (kind 'lead') */
+const RB_FORM_URL='https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec';
+const form=$('#leadForm');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const biz=$('#fBiz').value.trim(), name=$('#fName').value.trim(), reach=$('#fReach').value.trim();
+  const reachOk=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(reach)||reach.replace(/\D/g,'').length>=10;
+  [['#fBiz',!!biz],['#fName',!!name],['#fReach',reachOk]].forEach(([s,ok])=>$(s).classList.toggle('err',!ok));
+  if(!biz||!name||!reachOk){ $('#fErr').textContent='Please fill in your business, name and a valid phone or email.'; $('#fErr').hidden=false; return; }
+  $('#fErr').hidden=true; const btn=$('#fBtn'); btn.disabled=true; btn.textContent='Sending...';
+  fetch(RB_FORM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'lead',fields:{'Business Name':biz,'Contact Name':name,'Phone or Email':reach,'Business Type':$('#fType').value,'Plan Interest':$('#fPlan').value+' (Vela style preview page)'},file:null})})
+    .then(r=>{ if(!r.ok) throw 0; form.style.display='none'; $('#fOk').style.display='block'; })
+    .catch(()=>{ $('#fErr').textContent='That did not send. Please call or text (608) 306-0135.'; $('#fErr').hidden=false; })
+    .finally(()=>{ btn.disabled=false; btn.textContent='Send Me My Free Preview'; });
+});
+
+/* Intro, once per visit (same as Vela Osteria) */
+(function(){
+  try{ if(sessionStorage.getItem('rbVelaIntro')) return; }catch(e){}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box=el('div','os-intro'), pic=el('div','os-intro-pic'), txt=el('div','os-intro-txt');
+  pic.style.backgroundImage="url('/preview/river/scene/s1.webp')";
+  txt.append(el('span','os-eyebrow','Welcome to'),el('b',null,'Riverbend'));
+  box.append(pic,txt);
+  const done=()=>{ if(box.classList.contains('out')) return; box.classList.add('out'); document.documentElement.classList.remove('os-lock'); setTimeout(()=>box.remove(),300); try{ sessionStorage.setItem('rbVelaIntro','1'); }catch(e){} };
+  box.addEventListener('click',done); document.documentElement.classList.add('os-lock'); document.body.append(box);
+  const im=new Image(); let go=false; const start=()=>{ if(go) return; go=true; box.classList.add('go'); setTimeout(done,1500); };
+  im.onload=start; im.onerror=done; im.src='/preview/river/scene/s1.webp'; setTimeout(()=>{ if(!go) done(); },1800);
+})();
+"""
+
+body = (ROOT / 'tools/vela_preview_body.html').read_text()
+html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Riverbend Web Co. | Vela style preview</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+</head>
+<body class="t-o2">
+{body}<div class="vp-flag">Design preview in the Vela Osteria style. The live site is <a href="/">riverbendwebco.com</a>.</div>
+<script>{JS}</script>
+</body>
+</html>
+"""
+html = html.replace('—', ',')  # house rule: no em dashes
+out = ROOT / 'preview/vela/index.html'
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(html)
+print('wrote', out.relative_to(ROOT), len(html), 'bytes')
