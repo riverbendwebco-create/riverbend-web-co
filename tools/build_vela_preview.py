@@ -94,7 +94,8 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-ab-l p{color:#475569;line-height:1.85;font-size:1.04rem}
 .vp-ab-l p+p{margin-top:16px}
 .vp-own{display:grid;gap:14px;margin-top:34px}
-.vp-own>div{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:center;padding:16px 18px;border:1px solid #E2E8F0;border-radius:3px}
+.vp-own>div{display:grid;grid-template-columns:64px 1fr;column-gap:16px;align-items:center;padding:16px 18px;border:1px solid #E2E8F0;border-radius:3px}
+.vp-own img{grid-row:span 2;width:64px;height:64px;object-fit:cover;border-radius:3px;display:block}
 .vp-own i{grid-row:span 2;width:52px;height:52px;display:grid;place-items:center;background:#0B1220;color:#BFDBFE;font-style:normal;font-weight:800;font-size:.9rem;letter-spacing:.08em;border-radius:3px}
 .vp-own b{font-family:'Lora',Georgia,serif;font-weight:500;font-size:1.15rem;color:#0F172A}
 .vp-own small{font-size:.78rem;font-weight:600;color:#64748B}
