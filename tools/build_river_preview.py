@@ -226,12 +226,12 @@ D = '/preview/river/devices/'
 WORK = [('Cypher', 'cypher', 'https://cypher-llc.com/'), ('G.H.O.S.T.', 'ghost', 'https://ghostplatform.ai/'), ('C.O.S.M.O', 'cosmo', 'https://cosmoplatform.ai/'),
         ('Chef Nerd AI', 'chefnerd', 'https://chefnerdai.com/'), ('TinyAppCode', 'tinyapp', 'https://tinyappcode.com/')]
 _wd = json.dumps([{'n': n, 'img': D + k + '.webp', 'phone': D + k + '-m.webp', 'href': h, 'sb': _top_color(D + k + '-m.webp')[0], 'fg': _top_color(D + k + '-m.webp')[1]} for n, k, h in WORK]).replace("'", '&#39;')
-WORK_HTML = ('<section class="work rvwork" id="work" aria-label="Our work"><div class="wrap"><div class="section-head center"><span class="kicker">Our work</span><h2>Real sites we&rsquo;ve built.</h2></div>'
+WORK_HTML = ('<section class="work rvwork" id="work" aria-label="Our work"><div class="wrap"><h2 class="rvw-title">Our Work</h2>'
   '<div class="rvw-stage" data-items=\'' + _wd + '\'><a class="rvw-dev" href="https://cypher-llc.com/" target="_blank" rel="noopener" aria-label="Open Cypher">'
   + mbp(D + 'cypher.webp', 'Cypher website on a MacBook') + iph(D + 'cypher-m.webp', 'Cypher website on an iPhone', *_top_color(D + 'cypher-m.webp')) + '</a>'
   '<div class="rvx-arrows rvw-arrows"><button type="button" class="prev" aria-label="Previous site">' + ARROW + '</button><button type="button" class="next" aria-label="Next site">' + ARROW + '</button></div>'
   '<div class="rvw-names">' + ''.join('<button type="button" data-i="%d"%s>%s</button>' % (i, ' class="on"' if i == 0 else '', n) for i, (n, k, h) in enumerate(WORK)) + '</div>'
-  '<a class="rvw-visit" href="https://cypher-llc.com/" target="_blank" rel="noopener">Visit Cypher ' + ARROW + '</a></div></div></section>')
+  '<a class="rvw-visit" href="https://cypher-llc.com/" target="_blank" rel="noopener"><span>Visit Cypher</span>' + ARROW + '</a></div></div></section>')
 a, b = _block(out, '<section class="work" id="work"', 'section')
 out = out[:a] + WORK_HTML + out[b:]
 must('<script type="module" src="/preview/river/river.js"></script>', """<script>
@@ -240,7 +240,7 @@ var lap=st.querySelector('.dv-scr img'),ph=st.querySelector('.dv-pg img'),phn=st
 var pre={};it.forEach(function(d){[d.img,d.phone].forEach(function(u){var m=new Image();m.src=u;pre[u]=m;});});
 function swap(el,u){var m=pre[u];(m.decode?m.decode():Promise.resolve()).then(function(){el.src=u;},function(){el.src=u;});}
 function go(n){i=(n+it.length)%it.length;var d=it[i];swap(lap,d.img);swap(ph,d.phone);lap.alt=d.n+' website on a MacBook';ph.alt=d.n+' website on an iPhone';
- phn.style.setProperty('--sb',d.sb);phn.style.setProperty('--fg',d.fg);dev.href=d.href;dev.setAttribute('aria-label','Open '+d.n);vis.href=d.href;vis.firstChild.nodeValue='Visit '+d.n+' ';
+ phn.style.setProperty('--sb',d.sb);phn.style.setProperty('--fg',d.fg);dev.href=d.href;dev.setAttribute('aria-label','Open '+d.n);vis.href=d.href;vis.querySelector('span').textContent='Visit '+d.n;
  nm.forEach(function(b,k){b.classList.toggle('on',k===i);});}
 function user(n){clearInterval(t);go(n);}
 st.querySelector('.rvw-arrows .prev').addEventListener('click',function(){user(i-1);});st.querySelector('.rvw-arrows .next').addEventListener('click',function(){user(i+1);});
