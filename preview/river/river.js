@@ -263,6 +263,10 @@ const compMat = new THREE.ShaderMaterial({
       float k = smoothstep(0.004, -0.004, d);
       vec3 c = mix(a, b, k);
       c += vec3(0.7,0.9,1.0) * exp(-abs(d)*260.0) * 0.35 * step(-1.0, uLine);   // the bright meniscus at the waterline
+      // natural finish: lift the blacks and ease the contrast and saturation a little, so it reads as a photograph
+      float lum = dot(c, vec3(0.3,0.59,0.11));
+      c = mix(vec3(lum), c, 0.92);
+      c = c*0.90 + vec3(0.075,0.08,0.09);
       gl_FragColor = vec4(c,1.);
       #include <colorspace_fragment>
     }`, depthTest: false, depthWrite: false });
@@ -327,10 +331,10 @@ function drawScenes(time, toTarget) {
     c.g.visible = true;
     c.landMat.uniforms.uFade.value = fadeIn; c.skyMat.uniforms.uFade.value = fadeIn;
     c.landMat.uniforms.uSpeed.value = Math.min(1, Math.abs(vel) * 18);
-    const grade = 0.18 * (1 - sstep(0.82, 0.97, cur));
+    const grade = 0.0;   // natural colour: no blue-hour grade
     c.landMat.uniforms.uGrade.value = grade; c.skyMat.uniforms.uGrade.value = grade;
-    c.landMat.uniforms.uGlow.value = 0.25 * (1 - sstep(0.82, 0.97, cur));
-    c.landMat.uniforms.uTrail.value = 0.55 * sstep(0.04, 0.14, cur) * (1 - sstep(0.8, 0.95, cur));
+    c.landMat.uniforms.uGlow.value = 0.0;   // no added blue glow on the water
+    c.landMat.uniforms.uTrail.value = 0.3 * sstep(0.04, 0.14, cur) * (1 - sstep(0.8, 0.95, cur));
     placeCamera(c, i === 0 ? lp : lp, time);
     renderer.clearDepth();
     renderer.render(c.scene, camera);
