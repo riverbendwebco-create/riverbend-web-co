@@ -23,7 +23,7 @@ IPH = dict(viewport={'width': 393, 'height': 798}, device_scale_factor=2, is_mob
            user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1')
 SITES = {
     'cypher': 'https://cypher-llc.com/', 'ghost': 'https://ghostplatform.ai/',
-    'chefnerd': 'https://chefnerdai.com/', 'tinyapp': 'https://tinyappcode.com/',
+    'cosmo': 'https://cosmoplatform.ai/', 'chefnerd': 'https://chefnerdai.com/', 'tinyapp': 'https://tinyappcode.com/',
     's-restaurant': 'https://riverbendwebco.com/demo/?d=sample-restaurant',
     's-bar': 'https://riverbendwebco.com/demo/?d=sample-bar',
     's-trade': 'https://riverbendwebco.com/demo/?d=sample-trade',

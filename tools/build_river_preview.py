@@ -57,7 +57,7 @@ WAVE = ('<svg class="rvx-wave" viewBox="0 0 120 60" aria-hidden="true"><path d="
         '<path d="M4 41c20-14 40-14 58 0s38 14 54 0" fill="none" stroke="#60a5fa" stroke-width="7" stroke-linecap="round"/>'
         '<path d="M4 52c20-14 40-14 58 0s38 14 54 0" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/></svg>')
 LOGO = '<a class="rvx-logo" href="#top" aria-label="Riverbend Web Co. home"><svg class="rw" viewBox="0 0 1115 562" aria-hidden="true"><use href="#rw-dark"/></svg><span>Riverbend Web Co.<small>Dubuque, Iowa</small></span></a>'
-NAV = ('<header class="rvx-nav"><div class="rvx-nav-in">' + LOGO + '<nav aria-label="Main"><a href="#showcase">Our Work</a><a href="#how">How It Works</a><a href="#reviews">Reviews</a>'
+NAV = ('<header class="rvx-nav"><div class="rvx-nav-in">' + LOGO + '<nav aria-label="Main"><a href="#work">Our Work</a><a href="#demos">Demo Styles</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a>'
   '</nav><a class="rvx-navbtn" href="#contact">Get a Free Web Preview</a></div></header>\n')
 UNS = lambda i: f'https://images.unsplash.com/photo-{i}?auto=format&fit=crop&w=700&q=70'
 # Device mockups: every screen is a headless-Chrome capture at the device's real viewport
@@ -196,16 +196,15 @@ out = out[:a] + '<div class="mp-screen">' + ''.join(
 def _drop(html, pat, tag='section'):
     a, b = _block(html, pat, tag)
     return html[:a] + html[b:]
-for _pat in ['<section class="work" id="work"', '<section class="section band-dark wu" id="why-us"', '<section class="section bg-soft" id="compare"',
-             '<section class="section demos band-dark" id="demos"', '<section class="own-work"', '<section class="section pay-zero" id="pricing"',
+for _pat in ['<section class="section bg-soft" id="how"', '<section class="section band-dark wu" id="why-us"', '<section class="section bg-soft" id="compare"',
+             '<section class="own-work"',
              '<section class="section owners" id="owners"', '<section class="section" id="local"']:
     out = _drop(out, _pat)
 a, b = _block(out, '<div class="rv-stop tall" data-rv="0.22" data-id="devices">')
 out = out[:a] + out[b:]
-for _id in ('owners', 'local', 'compare', 'why-us', 'pricing'):
+for _id in ('owners', 'local', 'compare', 'why-us', 'how'):
     out = out.replace(f'href="#{_id}"', 'href="#contact"')
-out = out.replace('<a href="#demos" class="btn btn-outline">See Demos</a>', '<a href="#showcase" class="btn btn-outline">Our Work</a>')
-out = out.replace('href="#demos"', 'href="#showcase"').replace('href="#work"', 'href="#showcase"')
+
 out = out.replace('<h2>What Missing a Website Costs You</h2>', '<h2>Customers search before they visit. Be the one they find.</h2>')
 
 a, b = _block(out, '<div class="rv-stop tall" data-rv="0.96" data-id="horizon">')
@@ -221,6 +220,37 @@ sec.querySelector('.mac-arrows .prev').addEventListener('click',function(){stop(
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){if(!document.hidden)go(i+1);},5000);go(0);})();
 </script>
 <script type="module" src="/preview/river/river.js"></script>""")
+
+# ---- Our work: every client site in the real MacBook frame, arrows, small names under the carousel ----
+D = '/preview/river/devices/'
+WORK = [('Cypher', 'cypher', 'https://cypher-llc.com/'), ('G.H.O.S.T.', 'ghost', 'https://ghostplatform.ai/'), ('C.O.S.M.O', 'cosmo', 'https://cosmoplatform.ai/'),
+        ('Chef Nerd AI', 'chefnerd', 'https://chefnerdai.com/'), ('TinyAppCode', 'tinyapp', 'https://tinyappcode.com/')]
+_wd = json.dumps([{'n': n, 'img': D + k + '.webp', 'phone': D + k + '-m.webp', 'href': h, 'sb': _top_color(D + k + '-m.webp')[0], 'fg': _top_color(D + k + '-m.webp')[1]} for n, k, h in WORK]).replace("'", '&#39;')
+WORK_HTML = ('<section class="work rvwork" id="work" aria-label="Our work"><div class="wrap"><div class="section-head center"><span class="kicker">Our work</span><h2>Real sites we&rsquo;ve built.</h2></div>'
+  '<div class="rvw-stage" data-items=\'' + _wd + '\'><a class="rvw-dev" href="https://cypher-llc.com/" target="_blank" rel="noopener" aria-label="Open Cypher">'
+  + mbp(D + 'cypher.webp', 'Cypher website on a MacBook') + iph(D + 'cypher-m.webp', 'Cypher website on an iPhone', *_top_color(D + 'cypher-m.webp')) + '</a>'
+  '<div class="rvx-arrows rvw-arrows"><button type="button" class="prev" aria-label="Previous site">' + ARROW + '</button><button type="button" class="next" aria-label="Next site">' + ARROW + '</button></div>'
+  '<div class="rvw-names">' + ''.join('<button type="button" data-i="%d"%s>%s</button>' % (i, ' class="on"' if i == 0 else '', n) for i, (n, k, h) in enumerate(WORK)) + '</div>'
+  '<a class="rvw-visit" href="https://cypher-llc.com/" target="_blank" rel="noopener">Visit Cypher ' + ARROW + '</a></div></div></section>')
+a, b = _block(out, '<section class="work" id="work"', 'section')
+out = out[:a] + WORK_HTML + out[b:]
+must('<script type="module" src="/preview/river/river.js"></script>', """<script>
+(function(){var st=document.querySelector('.rvw-stage');if(!st)return;var it=JSON.parse(st.dataset.items),i=0,t;
+var lap=st.querySelector('.dv-scr img'),ph=st.querySelector('.dv-pg img'),phn=st.querySelector('.dv-iph'),dev=st.querySelector('.rvw-dev'),vis=st.querySelector('.rvw-visit'),nm=[].slice.call(st.querySelectorAll('.rvw-names button'));
+var pre={};it.forEach(function(d){[d.img,d.phone].forEach(function(u){var m=new Image();m.src=u;pre[u]=m;});});
+function swap(el,u){var m=pre[u];(m.decode?m.decode():Promise.resolve()).then(function(){el.src=u;},function(){el.src=u;});}
+function go(n){i=(n+it.length)%it.length;var d=it[i];swap(lap,d.img);swap(ph,d.phone);lap.alt=d.n+' website on a MacBook';ph.alt=d.n+' website on an iPhone';
+ phn.style.setProperty('--sb',d.sb);phn.style.setProperty('--fg',d.fg);dev.href=d.href;dev.setAttribute('aria-label','Open '+d.n);vis.href=d.href;vis.firstChild.nodeValue='Visit '+d.n+' ';
+ nm.forEach(function(b,k){b.classList.toggle('on',k===i);});}
+function user(n){clearInterval(t);go(n);}
+st.querySelector('.rvw-arrows .prev').addEventListener('click',function(){user(i-1);});st.querySelector('.rvw-arrows .next').addEventListener('click',function(){user(i+1);});
+nm.forEach(function(b,k){b.addEventListener('click',function(){user(k);});});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){if(!document.hidden)go(i+1);},5000);})();
+</script>
+<script type="module" src="/preview/river/river.js"></script>""")
+# pricing: one section, no repeated marketing block under it
+a, b = _block(out, '<div class="pr-custom')
+out = out[:a] + out[b:]
 
 dest = ROOT / 'preview' / 'river' / 'index.html'
 dest.write_text(out)
