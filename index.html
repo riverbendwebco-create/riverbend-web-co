@@ -228,6 +228,19 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B1220;color:#CBD5E1;font-size:.8rem;text-align:center;padding:8px 14px}
 .vp-flag a{color:#BFDBFE}
 .o2-foot{padding-bottom:70px}
+.o2-res{padding:110px 0!important}
+.o2-res-in{align-items:start!important}
+.vp-dl{margin-top:30px;border-top:1px solid rgba(255,255,255,.18)}
+.vp-drow{display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:4px 18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none}
+.vp-drow small{font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#BFDBFE}
+.vp-drow b{font-family:'Lora',Georgia,serif;font-weight:500;font-size:1.2rem;overflow-wrap:anywhere}
+.vp-drow span{grid-column:2;color:#CBD5E1;font-size:.88rem;margin-top:-2px}
+.vp-drow .vp-cr-go{width:18px;height:18px;color:#93C5FD;transition:transform .2s}
+a.vp-drow:hover b{color:#BFDBFE}
+a.vp-drow:hover .vp-cr-go{transform:translate(2px,-2px)}
+.vp-soc-l{justify-content:flex-start!important;margin:0!important}
+.vp-soc-l .vp-s{width:38px;height:38px}
+@media (max-width:860px){.o2-res{padding:80px 0!important}.vp-drow{grid-template-columns:1fr auto}.vp-drow small{grid-column:1/-1}.vp-drow span{grid-column:1}.vp-drow b{font-size:1.1rem}}
 .o2-sub{color:#fff!important}
 .o2-open{color:#fff!important;opacity:1!important}
 @media (min-width:701px){.o2-hero{height:78vh!important;min-height:560px!important;max-height:820px}}
@@ -303,7 +316,7 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
     <button type="button" data-go="o2-gal"><i>Our Work</i><small>Portfolio</small></button>
     <button type="button" data-go="o2-menu"><i>Plans</i><small>Pricing</small></button>
     <button type="button" data-go="o2-res"><i>Free Preview</i><small>Get Started</small></button>
-    <button type="button" data-go="o2-visit"><i>Contact Us</i><small>Contact</small></button>
+    <button type="button" data-go="o2-res"><i>Contact Us</i><small>Contact</small></button>
   </nav>
   <div class="o2-hero-c">
     <svg class="vp-hlogo" viewBox="0 0 1115 562" role="img" aria-label="Riverbend Web Co. logo"><use href="#rw-dark"/></svg>
@@ -321,7 +334,7 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
 
 <header class="o2-bar"><div class="o2-bar-in">
   <button type="button" class="o2-bar-mark vp-brand" data-go="o2-top" aria-label="Riverbend Web Co., back to top"><svg viewBox="0 0 1115 562" aria-hidden="true"><use href="#rw-light"/></svg><span>Riverbend Web Co.</span></button>
-  <nav class="o2-bar-nav"><button type="button" data-go="o2-gal">Portfolio</button><button type="button" data-go="o2-menu">Pricing</button><button type="button" data-go="o2-res">Get Started</button><button type="button" data-go="o2-visit">Contact</button></nav>
+  <nav class="o2-bar-nav"><button type="button" data-go="o2-gal">Portfolio</button><button type="button" data-go="o2-menu">Pricing</button><button type="button" data-go="o2-res">Get Started</button><button type="button" data-go="o2-res">Contact</button></nav>
   <button type="button" class="o2-pill" data-go="o2-res">Free Preview</button>
 </div></header>
 
@@ -359,7 +372,21 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
 <section class="o2-res" id="o2-res">
   <div class="o2-res-bg" style="background-image:url('/preview/river/scene/s4.webp')"></div>
   <div class="o2-w o2-res-in">
-    <div class="rv"><small class="o2-label vp-lbl">Free Preview</small><h2>Request a free website preview</h2><p>Share a few details about your business and we will prepare a custom preview of your new website. A member of our team will contact you within one business day.</p><a class="o2-ul light" href="tel:+16083060135">Or call (608) 306-0135</a></div>
+    <div class="rv">
+      <small class="o2-label vp-lbl">Free Preview &amp; Contact</small>
+      <h2>Let&rsquo;s talk about your website</h2>
+      <p>Send a few details and we will prepare a free custom preview of your new website. An owner will contact you within one business day. No pressure and no obligation.</p>
+      <div class="vp-dl">
+        <a class="vp-drow" href="tel:+16083060135"><small>Call or text</small><b>(608) 306-0135</b><svg class="vp-cr-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="vp-drow" href="mailto:riverbendwebco@gmail.com"><small>Email</small><b>riverbendwebco@gmail.com</b><svg class="vp-cr-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <div class="vp-drow"><small>Office</small><b>Dubuque, Iowa</b><span>Serving businesses nationwide</span></div>
+        <div class="vp-drow"><small>Follow us</small><div class="vp-soc vp-soc-l" aria-label="Riverbend on social media">
+    <span class="vp-s" data-href="https://www.facebook.com/share/1HBsStc5Ej/" aria-label="Riverbend Web Co. on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></span>
+    <span class="vp-s" data-href="https://www.tiktok.com/@riverbendwebco" aria-label="Riverbend Web Co. on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.5a5.9 5.9 0 1 0 5 5.8V9.1a7.6 7.6 0 0 0 4.4 1.4V7.4a4.4 4.4 0 0 1-4.4-4.4z"/></svg></span>
+    <span class="vp-s" data-href="https://www.instagram.com/riverbendwebco/" aria-label="Riverbend Web Co. on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
+  </div></div>
+      </div>
+    </div>
     <div class="o2-card rv">
       <form class="o2-form" id="leadForm" novalidate>
         <div><label for="fBiz">Business Name</label><input id="fBiz" autocomplete="organization" placeholder="Your business name" required></div>
@@ -374,28 +401,6 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
     </div>
   </div>
 </section>
-
-<section class="o2-sec vp-contact" id="o2-visit">
-  <div class="o2-w o2-two rv"><small class="o2-label">Contact</small><p class="o2-big">Headquartered in Dubuque, Iowa. Serving small businesses nationwide.</p></div>
-  <div class="o2-w rv"><div class="vp-cpanel">
-    <div class="vp-cl">
-      <h3>Let&rsquo;s talk about your website.</h3>
-      <p>Tell us what your business needs and an owner will get back to you within one business day. No pressure and no obligation.</p>
-      <div class="vp-cl-btns"><button type="button" class="vp-cbtn" data-go="o2-res">Request a free preview</button><a class="vp-cbtn ghost" href="tel:+16083060135">Call (608) 306-0135</a></div>
-    </div>
-    <div class="vp-cr">
-      <a class="vp-crow" href="tel:+16083060135"><small>Call or text</small><b>(608) 306-0135</b><svg class="vp-cr-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-      <a class="vp-crow" href="mailto:riverbendwebco@gmail.com"><small>Email</small><b>riverbendwebco@gmail.com</b><svg class="vp-cr-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-      <div class="vp-crow"><small>Office</small><b>Dubuque, Iowa</b><span class="vp-cr-note">Serving businesses nationwide</span></div>
-      <div class="vp-crow"><small>Follow us</small><div class="vp-soc vp-soc-dk" aria-label="Riverbend on social media">
-    <span class="vp-s" data-href="https://www.facebook.com/share/1HBsStc5Ej/" aria-label="Riverbend Web Co. on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></span>
-    <span class="vp-s" data-href="https://www.tiktok.com/@riverbendwebco" aria-label="Riverbend Web Co. on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.5a5.9 5.9 0 1 0 5 5.8V9.1a7.6 7.6 0 0 0 4.4 1.4V7.4a4.4 4.4 0 0 1-4.4-4.4z"/></svg></span>
-    <span class="vp-s" data-href="https://www.instagram.com/riverbendwebco/" aria-label="Riverbend Web Co. on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
-  </div></div>
-    </div>
-  </div></div>
-</section>
-
 <footer class="o2-foot"><div class="o2-w o2-foot-in">
   <span class="o2-foot-mark vp-brand vp-fbrand"><svg viewBox="0 0 1115 562" aria-hidden="true"><use href="#rw-dark"/></svg><span>Riverbend Web Co.</span></span>
   <div class="o2-foot-cols">
