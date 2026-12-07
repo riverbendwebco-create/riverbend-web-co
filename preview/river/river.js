@@ -28,11 +28,11 @@ const IW = 1672, IH = 941, VFOV = 42, F = (IH / 2) / Math.tan(THREE.MathUtils.de
 // yh: horizon row, zn: depth of the bottom row, fx: horizontal focus for tall screens (0..1), sun: sun position (px)
 // move: where the camera goes by the end of the scene [right, up, forward] in scene units, roll: banking
 const SC = [
-  { id: 1, yh: 222, zn: 170, fx: 0.6,  sun: [955, 207], move: [9, -20, 72],  yaw: -0.03,  roll: 0.02,   p: [0, 0.14] },
-  { id: 2, yh: 205, zn: 110, fx: 0.56, sun: [755, 192], move: [6, -10, 50],  yaw: 0.03,   roll: -0.02,  p: [0.07, 0.31] },
-  { id: 3, yh: 218, zn: 90,  fx: 0.54, sun: [685, 207], move: [5, -8, 40],   yaw: -0.03,  roll: 0.02,   p: [0.23, 0.5] },
-  { id: 4, yh: 290, zn: 7,   fx: 0.46, sun: [738, 270], move: [0.2, -0.2, 4.2], yaw: 0.03, roll: 0.02,  p: [0.42, 0.76] },
-  { id: 5, yh: 380, zn: 7,   fx: 0.42, sun: [650, 345], move: [0.0, 0.1, 4.0], yaw: -0.015, roll: -0.015, p: [0.68, 1.0] }
+  { id: 1, yh: 222, zn: 170, fx: 0.6,  sun: [955, 207], move: [9, -20, 72],  yaw: -0.03,  roll: 0.02,   p: [0, 0.19] },
+  { id: 2, yh: 205, zn: 110, fx: 0.56, sun: [755, 192], move: [6, -10, 50],  yaw: 0.03,   roll: -0.02,  p: [0.07, 0.38] },
+  { id: 3, yh: 218, zn: 90,  fx: 0.54, sun: [685, 207], move: [5, -8, 40],   yaw: -0.03,  roll: 0.02,   p: [0.24, 0.6] },
+  { id: 4, yh: 290, zn: 7,   fx: 0.46, sun: [738, 270], move: [0.2, -0.2, 4.2], yaw: 0.03, roll: 0.02,  p: [0.44, 0.84] },
+  { id: 5, yh: 380, zn: 7,   fx: 0.42, sun: [650, 345], move: [0.0, 0.1, 4.0], yaw: -0.015, roll: -0.015, p: [0.66, 1.0] }
 ];
 const MOBILE = small && tier !== 'high';
 const loader = new THREE.TextureLoader();
@@ -264,6 +264,10 @@ const compMat = new THREE.ShaderMaterial({
       float k = smoothstep(0.004, -0.004, d);
       vec3 c = mix(a, b, k);
       c += vec3(0.7,0.9,1.0) * exp(-abs(d)*260.0) * 0.35 * step(-1.0, uLine);   // the bright meniscus at the waterline
+      // natural finish: lift the blacks and ease the contrast and saturation a little, so it reads as a photograph
+      float lum = dot(c, vec3(0.3,0.59,0.11));
+      c = mix(vec3(lum), c, 0.92);
+      c = c*0.90 + vec3(0.075,0.08,0.09);
       gl_FragColor = vec4(c,1.);
       #include <colorspace_fragment>
     }`, depthTest: false, depthWrite: false });
@@ -328,10 +332,10 @@ function drawScenes(time, toTarget) {
     c.g.visible = true;
     c.landMat.uniforms.uFade.value = fadeIn; c.skyMat.uniforms.uFade.value = fadeIn;
     c.landMat.uniforms.uSpeed.value = Math.min(1, Math.abs(vel) * 18);
-    const grade = 0.18 * (1 - sstep(0.82, 0.97, cur));
+    const grade = 0.0;   // natural colour: no blue-hour grade
     c.landMat.uniforms.uGrade.value = grade; c.skyMat.uniforms.uGrade.value = grade;
-    c.landMat.uniforms.uGlow.value = 0.25 * (1 - sstep(0.82, 0.97, cur));
-    c.landMat.uniforms.uTrail.value = 0.55 * sstep(0.04, 0.14, cur) * (1 - sstep(0.8, 0.95, cur));
+    c.landMat.uniforms.uGlow.value = 0.0;   // no added blue glow on the water
+    c.landMat.uniforms.uTrail.value = 0.3 * sstep(0.04, 0.14, cur) * (1 - sstep(0.8, 0.95, cur));
     placeCamera(c, i === 0 ? lp : lp, time);
     renderer.clearDepth();
     renderer.render(c.scene, camera);

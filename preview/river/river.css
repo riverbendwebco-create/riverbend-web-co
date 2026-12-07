@@ -370,3 +370,52 @@ html:not(.rv-off) .upload .up-txt,html:not(.rv-off) .upload strong{color:#f1f5f9
 /* phones: one bottom bar only; no floating shortcut buttons or chat teaser over the content */
 @media (max-width:760px){.rv-ctl{display:none!important}.rba-teaser{display:none!important}}
 .mobile-cta{background:rgba(5,9,18,.94)!important;border-top:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}
+
+/* ---------- Our work carousel ---------- */
+.rvwork{padding-block:56px!important;background:transparent!important}
+.rvw-stage{position:relative;max-width:900px;margin:24px auto 0}
+.rvw-dev{position:relative;display:block;padding-right:12%}
+.rvw-dev .dv-iph{position:absolute;right:0;bottom:-3%;width:20%;z-index:5}
+.rvw-names{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px auto 0;max-width:760px}
+.rvw-names button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding-top:10px;border-top:3px solid rgba(255,255,255,.3);color:#e5e7eb;font:700 .92rem/1.2 var(--font-b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvw-names button.on{color:#fbbf24;border-top-color:#f59e0b}.rvw-names button:hover{color:#fff}
+.rvw-names button:focus-visible{outline:2px solid #fbbf24;outline-offset:3px}
+.rvw-visit{display:table;margin:14px auto 0;color:#fcd34d;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.rvw-visit svg{vertical-align:middle}
+@media (max-width:640px){.rvw-names{grid-template-columns:repeat(3,1fr)}}
+/* ---------- pricing: tight spacing, gold buttons, square toggle and ribbons ---------- */
+#pricing{padding-block:56px!important}
+html body #pricing .btn-amber{background:#f59e0b!important;border-color:#f59e0b!important;color:#1f1300!important}
+html body #pricing .pz-toggle{border-radius:3px!important;background:rgba(5,9,18,.5)!important;border:1px solid rgba(255,255,255,.2)!important}
+html body #pricing .pz-toggle button{border-radius:2px!important;color:#e5e7eb}
+html body #pricing .pz-toggle button.on,html body #pricing .pz-toggle [aria-pressed="true"]{background:#f59e0b!important;color:#1f1300!important}
+html body #pricing .ribbon{border-radius:2px!important;background:#f59e0b!important;color:#1f1300!important}
+#demos{padding-block:56px!important}
+html:not(.rv-off) a[style*="color:var(--amber)"]{color:#fcd34d!important}
+/* center the carousel controls under the MacBook, not under laptop + phone */
+.rvx-stage > .rvx-arrows{box-sizing:border-box;padding-right:9%}
+.rvw-arrows,.rvw-names{box-sizing:border-box;padding-right:12%}
+.rvw-names{max-width:none;margin-left:0;margin-right:0}
+.rvw-visit{display:block;text-align:center;box-sizing:border-box;padding-right:12%;text-decoration:none}
+.rvw-visit span,.rvw-visit{text-underline-offset:4px}
+
+/* the phone sits BESIDE the MacBook, never over its edge, so the black bezel shows all the way round */
+.rvx-devwrap{padding-right:21%}.rvx-devwrap .dv-iph{width:19%}
+.rvx-stage > .rvx-arrows{padding-right:21%}
+.rvw-dev{padding-right:21%}.rvw-dev .dv-iph{width:19%}
+.rvw-arrows,.rvw-names,.rvw-visit{padding-right:21%}
+.mb-lid{width:78%!important;margin:0!important}
+.mphone{right:0!important;bottom:0!important;width:17%!important;min-width:90px}
+.mac-arrows,.mac-progress{width:78%;margin-left:0;justify-content:center}
+.mac-progress{display:flex}
+/* no hairlines between sections: spacing alone separates them */
+html body main>section,html body .rvwork,html body .work{border-top:0!important;border-bottom:0!important;box-shadow:none!important}
+/* stat cards: no dividers at all */
+html body .why-grid{border-top:0!important}
+html body .wy,html body .wy:last-child{border:0!important;border-right:0!important}
+html body #why .pcard{border:0!important;background:transparent!important}
+
+/* lighter veil: a lifted navy wash, not near-black */
+.rv-veil{background:linear-gradient(180deg,rgba(22,30,44,.42),rgba(22,30,44,.38) 40%,rgba(22,30,44,.46))!important}
+/* showcase arrows and bars centred under the MacBook (78% of the stage, left-aligned) */
+.mac-arrows,.mac-progress{width:calc(min(900px,88vw)*.78)!important;margin-left:0!important;margin-right:calc(min(900px,88vw)*.22)!important}
