@@ -89,16 +89,16 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-flag a{color:#BFDBFE}
 .o2-foot{padding-bottom:70px}
 .vp-hlogo{display:block;width:clamp(150px,20vw,270px);height:auto;margin:0 auto 22px;filter:drop-shadow(0 8px 30px rgba(0,0,0,.45))}
-.vp-hname{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(2.4rem,6.4vw,5.4rem);letter-spacing:-.025em;line-height:1;color:#fff;margin:0;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.vp-hname{font-family:'Lora',Georgia,serif;font-weight:500;font-size:clamp(2.5rem,6.6vw,5.6rem);letter-spacing:-.01em;line-height:1;color:#fff;margin:0;text-shadow:0 6px 40px rgba(0,0,0,.45)}
 .o2-sub{font-family:'Manrope',sans-serif!important;font-weight:600;font-size:clamp(.78rem,1.2vw,.95rem)!important;letter-spacing:.24em!important;color:#BFDBFE;margin-top:20px!important}
 .o2-open{font-family:'Manrope',sans-serif;color:#E2E8F0}
-.vp-brand{display:inline-flex;align-items:center;gap:11px;font-family:'Manrope',sans-serif!important;font-weight:800;font-size:1.15rem!important;letter-spacing:-.01em;color:#0F172A}
+.vp-brand{display:inline-flex;align-items:center;gap:11px;font-family:'Lora',Georgia,serif!important;font-weight:500;font-size:1.3rem!important;letter-spacing:0;color:#0F172A}
 .vp-brand span{white-space:nowrap}
-@media (max-width:700px){.o2-bar .vp-brand{font-size:1rem!important;gap:8px}.o2-bar .vp-brand svg{height:28px}}
+@media (max-width:700px){.o2-bar .vp-brand{font-size:1.1rem!important;gap:8px}.o2-bar .vp-brand svg{height:28px}}
 .vp-brand svg{height:34px;width:auto;aspect-ratio:1115/562;flex:none}
-.vp-fbrand{font-size:1.5rem!important;color:#fff}.vp-fbrand svg{height:46px}
+.vp-fbrand{font-size:1.75rem!important;color:#fff}.vp-fbrand svg{height:46px}
 .vp-ilogo{display:block;width:clamp(130px,18vw,220px);height:auto;margin:0 auto 18px}
-.os-intro-txt b{font-family:'Manrope',sans-serif!important;font-weight:800!important;font-size:clamp(2.2rem,6vw,4.4rem)!important;letter-spacing:-.025em}
+.os-intro-txt b{font-family:'Lora',Georgia,serif!important;font-weight:500!important;font-size:clamp(2.3rem,6vw,4.6rem)!important;letter-spacing:-.01em}
 .os-intro-txt .os-eyebrow{color:#93C5FD!important}
 @media (max-width:860px){.o2-hnav i{font-size:1.45rem}.o2-mark{font-size:clamp(4.6rem,22vw,7rem)}.o2-sub{letter-spacing:.14em;font-size:.82rem;padding:0 6px}.o2-grid{grid-template-columns:1fr;grid-auto-rows:220px}.o2-grid .g0{grid-column:auto;grid-row:auto}.o2-res{padding:80px 0}}
 @media (prefers-reduced-motion:reduce){.o2-hero-bg{animation:none}.rv{opacity:1;transform:none;transition:none}}
@@ -251,6 +251,9 @@ body = (ROOT / 'tools/vela_preview_body.html').read_text()
 _hp = (ROOT / 'tools/homepage_source.html').read_text()
 SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + ''.join(
     re.search(r'<symbol id="%s".*?</symbol>' % k, _hp, re.S).group(0) for k in ('rw-dark', 'rw-light')) + '</svg>'
+# logo recolored to this page's palette: white + light blue on dark, navy + accent blue on light
+SPRITE = (SPRITE.replace('fill="#3B82F6"', 'fill="#93C5FD"')
+                .replace('fill="#1E293B"', 'fill="#0F172A"').replace('fill="#0052CC"', 'fill="#1D4ED8"'))
 body = SPRITE + body
 html = f"""<!DOCTYPE html>
 <html lang="en">
