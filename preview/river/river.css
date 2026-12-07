@@ -431,3 +431,14 @@ html body #why .pcard{border:0!important;background:transparent!important}
 .rvw-visit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:16px 0 0;padding:0;text-align:center;text-decoration:none}
 .rvw-visit span{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:640px){.rvw-dev .dv-iph{right:-3%;bottom:-5%;width:24%}.rvw-names{grid-template-columns:repeat(3,1fr)}}
+/* ---------- phones: pricing stays in the hero, as a compact row under the devices ---------- */
+@media (max-width:1100px){
+  .rvx-in{grid-template-areas:"copy" "stage" "price"}
+  .rvx-price{display:block!important;grid-area:price;justify-self:stretch;width:100%;max-width:520px;margin:0 auto;box-sizing:border-box}
+  .rvx-ph{justify-content:center;text-align:center}.rvx-ph b{font-size:1.25rem}.rvx-ph small{font-size:.8rem}
+  .rvx-tiers{gap:8px}
+  .rvx-tier{padding:14px 6px 12px}
+  .rvx-tier small,.rvx-ti{display:none}
+  .rvx-tier b{font-size:1.1rem}.rvx-tier strong{font-size:1.45rem}
+  .rvx-tier i{font-size:.55rem;padding:4px 7px}
+}
