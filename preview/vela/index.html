@@ -349,7 +349,7 @@ const WORK=[
  ['chefnerd','Chef Nerd AI','Client site · Restaurant software','https://chefnerdai.com'],
  ['s-trade','Northline Painting & Drywall','Sample · Local trade','/demo/?d=sample-trade'],
  ['tinyapp','TinyAppCode','Client site · App building course','https://tinyappcode.com'],
- ['s-salon','Studio Nine','Sample · Salon and boutique','/?preview=salon'],
+ ['s-salon.webp?v=2','Studio Nine','Sample · Salon and boutique','/?preview=salon'],
  ['s-auto','Ironbridge Auto Center','Sample · Auto repair and sales','/demo/?d=sample-auto'],
  ['s-realtor','Dana Whitaker','Sample · Real estate agent','/demo/?d=sample-realtor'],
 ];
@@ -358,7 +358,7 @@ const WORK=[
   const ext=u=>/^https/.test(u);
   WORK.forEach(([img,n,c,u],i)=>{ const a=el('a','vp-cf'); a.href=u; if(ext(u)){ a.target='_blank'; a.rel='noopener'; }
     a.setAttribute('aria-label',n+', '+c);
-    const ph=el('div','vp-cf-img'); ph.style.backgroundImage="url('/img/hero/"+img+".webp')"; a.append(ph); orb.append(a); cards.push({a,ph});
+    const ph=el('div','vp-cf-img'); ph.style.backgroundImage="url('/img/hero/"+(img.includes('.')?img:img+'.webp')+"')"; a.append(ph); orb.append(a); cards.push({a,ph});
     a.addEventListener('click',e=>{ if(moved){ e.preventDefault(); return; } const d=wrap(i-pos); if(Math.abs(d)>.5){ e.preventDefault(); target=pos+d; hold(); } }); });
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pos=0, target=0, drag=null, moved=false, hover=false, vis=true, last=performance.now(), idle=0, front=-1, cw=400, base=250, stp=50;
@@ -381,14 +381,13 @@ const WORK=[
     setFront(((Math.round(pos)%N)+N)%N);
   }
   function step(t){ const dt=Math.min(.05,(t-last)/1000); last=t;
-    if(!drag){ if(!hover&&!reduce){ idle+=dt; if(idle>2.6){ idle=0; target=Math.round(target)+1; } }
+    if(!drag){ if(!hover){ idle+=dt; if(idle>2.4){ idle=0; target=Math.round(target)+1; } }
       pos+=(target-pos)*Math.min(1,dt*5.5); if(Math.abs(target-pos)<.0005) pos=target; }
     frame(); if(vis) requestAnimationFrame(step); }
   $('#orbNext').addEventListener('click',()=>{ target=Math.round(target)+1; hold(); });
   $('#orbPrev').addEventListener('click',()=>{ target=Math.round(target)-1; hold(); });
-  orb.addEventListener('mouseenter',()=>hover=true); orb.addEventListener('mouseleave',()=>hover=false);
-  orb.addEventListener('focusin',()=>hover=true); orb.addEventListener('focusout',()=>hover=false);
-  orb.addEventListener('pointerdown',e=>{ drag={x:e.clientX,p:pos}; moved=false; });
+  orb.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') hover=true; }); orb.addEventListener('pointerleave',()=>hover=false);
+  orb.addEventListener('pointerdown',e=>{ drag={x:e.clientX,p:pos}; moved=false; hold(); });
   addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x; if(Math.abs(dx)>6) moved=true; pos=drag.p-dx/(base*.9); target=pos; });
   addEventListener('pointerup',()=>{ if(drag){ target=Math.round(pos); hold(); setTimeout(()=>moved=false,0); } drag=null; });
   if('IntersectionObserver' in window) new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v&&!vis){ vis=true; last=performance.now(); requestAnimationFrame(step); } vis=v; }).observe(orb);
