@@ -289,7 +289,7 @@ a.vp-cbox:hover{border-color:#1D4ED8;transform:translateY(-3px);box-shadow:0 18p
   <div class="o2-w o2-menu-box rv">
     <div class="o2-tabs" role="tablist" id="tabs"></div>
     <div class="o2-panel" role="tabpanel" id="panel"></div>
-    <div class="vp-cta"><a class="o2-pill" href="/#pricing">Choose a plan</a><span>Plans are signed on riverbendwebco.com with the Version 3.0 service agreement.</span></div>
+    <div class="vp-cta"><a class="o2-pill" href="/signup/#pricing">Choose a plan</a><span>Plans are signed on riverbendwebco.com with the Version 3.0 service agreement.</span></div>
   </div>
 </section>
 
@@ -410,7 +410,7 @@ const WORK=[
  ['chefnerd','Chef Nerd AI','Client site · Restaurant software','https://chefnerdai.com'],
  ['s-trade','Northline Painting & Drywall','Sample · Local trade','/demo/?d=sample-trade'],
  ['tinyapp','TinyAppCode','Client site · App building course','https://tinyappcode.com'],
- ['s-salon.webp?v=2','Studio Nine','Sample · Salon and boutique','/?preview=salon'],
+ ['s-salon.webp?v=2','Studio Nine','Sample · Salon and boutique','/signup/?preview=salon'],
  ['s-auto','Ironbridge Auto Center','Sample · Auto repair and sales','/demo/?d=sample-auto'],
  ['s-realtor','Dana Whitaker','Sample · Real estate agent','/demo/?d=sample-realtor'],
 ];
@@ -478,7 +478,7 @@ form.addEventListener('submit',e=>{
   [['#fBiz',!!biz],['#fName',!!name],['#fReach',reachOk]].forEach(([s,ok])=>$(s).classList.toggle('err',!ok));
   if(!biz||!name||!reachOk){ $('#fErr').textContent='Please fill in your business, name and a valid phone or email.'; $('#fErr').hidden=false; return; }
   $('#fErr').hidden=true; const btn=$('#fBtn'); btn.disabled=true; btn.textContent='Sending...';
-  fetch(RB_FORM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'lead',fields:{'Business Name':biz,'Contact Name':name,'Phone or Email':reach,'Business Type':$('#fType').value,'Plan Interest':$('#fPlan').value+' (Vela style preview page)'},file:null})})
+  fetch(RB_FORM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'lead',fields:{'Business Name':biz,'Contact Name':name,'Phone or Email':reach,'Business Type':$('#fType').value,'Plan Interest':$('#fPlan').value},file:null})})
     .then(r=>{ if(!r.ok) throw 0; form.style.display='none'; $('#fOk').style.display='block'; })
     .catch(()=>{ $('#fErr').textContent='That did not send. Please call or text (608) 306-0135.'; $('#fErr').hidden=false; })
     .finally(()=>{ btn.disabled=false; btn.textContent='Request My Free Preview'; });
