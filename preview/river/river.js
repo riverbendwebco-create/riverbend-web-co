@@ -164,28 +164,38 @@ const camera = new THREE.PerspectiveCamera(VFOV, 1, 0.05, ZFAR * 1.2);
 
 /* ---------------- devices (laptop + phone with real client sites), drawn over the scene ---------------- */
 const devScene = new THREE.Scene();
-devScene.add(new THREE.HemisphereLight(0xeef2ff, 0x1b2230, 1.0));
-const key = new THREE.DirectionalLight(0xfff0e0, 2.0); key.position.set(3, 4, 2); devScene.add(key);
+devScene.add(new THREE.HemisphereLight(0xeef2ff, 0x1b2230, 0.35));
+const key = new THREE.DirectionalLight(0xfff0e0, 1.2); key.position.set(3, 4, 2); devScene.add(key);
 const rim = new THREE.DirectionalLight(0x9ec5ff, 1.1); rim.position.set(-4, 2, -3); devScene.add(rim);
-const shots = ['/img/hero/cypher.webp', '/img/hero/ghost.webp', '/img/hero/chefnerd.webp', '/img/hero/tinyapp.webp'].map(src => { const t = loader.load(src); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
+const shots = ['/img/hero/cypher.webp', '/img/hero/ghost.webp', '/img/hero/chefnerd.webp', '/img/hero/tinyapp.webp'].map(src => { const t = loader.load(src, tt => { if (tt.userData.fit) tt.userData.fit(); }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
 function rrect(w, h, r) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
 function slab(w, h, depth, r, mat) { const g = new THREE.ExtrudeGeometry(rrect(w, h, r), { depth, bevelEnabled: true, bevelThickness: depth * 0.25, bevelSize: Math.min(r * 0.4, depth * 0.4), bevelSegments: 4, curveSegments: 10 }); g.center(); return new THREE.Mesh(g, mat); }
-const alu = new THREE.MeshPhysicalMaterial({ color: 0xb4b8bf, metalness: 0.8, roughness: 0.3, envMapIntensity: 0.3 });
-const darkAlu = new THREE.MeshPhysicalMaterial({ color: 0x2b2e33, metalness: 1, roughness: 0.35 });
+const alu = new THREE.MeshPhysicalMaterial({ color: 0xe3e4e6, metalness: 1, roughness: 0.32, envMapIntensity: 1.0 });
+const darkAlu = new THREE.MeshPhysicalMaterial({ color: 0x3a3c40, metalness: 1, roughness: 0.28, envMapIntensity: 1.0 });
 const glass = new THREE.MeshPhysicalMaterial({ color: 0x050608, metalness: 0.2, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05 });
 const devices = new THREE.Group(); devScene.add(devices);
 const laptop = new THREE.Group();
 const base = slab(3.2, 2.2, 0.09, 0.12, alu); base.rotation.x = -Math.PI / 2; laptop.add(base);
-const kb = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 1.05), new THREE.MeshStandardMaterial({ color: 0x1b1d21, roughness: 0.7 })); kb.rotation.x = -Math.PI / 2; kb.position.set(0, 0.062, -0.32); laptop.add(kb);
+const kbTex = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 400; const g = c.getContext('2d');
+  g.fillStyle = '#c9cbcf'; g.fillRect(0, 0, 1024, 400);
+  const rows = [[14, 1], [14, 1], [13, 1], [12, 1], [12, 1]], kw = 1024 / 14.6; let y = 10;
+  rows.forEach(([n], r) => { const h = r === 0 ? 38 : 66; let x = 10; for (let i = 0; i < n; i++) { const w = (r === 4 && i === 5) ? kw * 4.4 : (i === n - 1 && r > 0 && r < 4 ? kw * 1.6 + (r - 1) * kw * 0.35 : kw - 6);
+      g.fillStyle = '#16171a'; g.beginPath(); g.roundRect(x, y, w, h, 6); g.fill(); x += w + 6; if (x > 1010) break; } y += h + 8; });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
+const kb = new THREE.Mesh(new THREE.PlaneGeometry(2.78, 1.08), new THREE.MeshStandardMaterial({ map: kbTex, roughness: 0.6, metalness: 0.3 })); kb.rotation.x = -Math.PI / 2; kb.position.set(0, 0.071, -0.36); laptop.add(kb);
+const pad = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.72), new THREE.MeshPhysicalMaterial({ color: 0xd2d4d8, metalness: 1, roughness: 0.18 })); pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.07, 0.6); laptop.add(pad);
 const lid = new THREE.Group(); lid.position.set(0, 0.05, -1.08); laptop.add(lid);
 const lidBody = slab(3.2, 2.1, 0.05, 0.12, alu); lidBody.position.set(0, 1.05, -0.05); lid.add(lidBody);
-const bezel = new THREE.Mesh(new THREE.ShapeGeometry(rrect(3.1, 2.0, 0.09), 10), glass); bezel.position.set(0, 1.05, 0.004); lid.add(bezel);
+const bezel = new THREE.Mesh(new THREE.ShapeGeometry(rrect(3.12, 2.04, 0.1), 10), glass); bezel.position.set(0, 1.05, 0.004); lid.add(bezel);
 const screenMat = new THREE.MeshBasicMaterial({ map: shots[0], toneMapped: false });
-const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.94, 1.70), screenMat); screen.position.set(0, 1.08, 0.009); lid.add(screen);
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.98, 1.86), screenMat); screen.position.set(0, 1.04, 0.009); lid.add(screen);
+const notch = new THREE.Mesh(new THREE.ShapeGeometry(rrect(0.34, 0.07, 0.03), 6), new THREE.MeshBasicMaterial({ color: 0x050506 })); notch.position.set(0, 1.96, 0.011); lid.add(notch);
+// cover-fit each screenshot to the 16:10 screen
+shots.forEach(t => { const fit = () => { const ia = t.image.width / t.image.height, sa = 2.98 / 1.86; if (ia > sa) { t.repeat.set(sa / ia, 1); t.offset.set((1 - sa / ia) / 2, 0); } else { t.repeat.set(1, ia / sa); t.offset.set(0, 1 - ia / sa); } t.needsUpdate = true; }; if (t.image) fit(); else t.onUpdate = null; t.userData.fit = fit; });
 const phone = new THREE.Group();
 phone.add(slab(0.78, 1.62, 0.07, 0.13, darkAlu));
 const pGlass = new THREE.Mesh(new THREE.ShapeGeometry(rrect(0.76, 1.6, 0.12), 10), glass); pGlass.position.z = 0.058; phone.add(pGlass);
-const pTex = shots[3].clone(); pTex.repeat.set(0.42, 1); pTex.needsUpdate = true;
+const pTex = shots[3].clone(); pTex.repeat.set(0.46 * 417 / 720 * 1.0, 1); pTex.offset.set(0.02, 0); pTex.needsUpdate = true;
 const pScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 1.52), new THREE.MeshBasicMaterial({ map: pTex, toneMapped: false })); pScreen.position.z = 0.061; phone.add(pScreen);
 const island = new THREE.Mesh(new THREE.ShapeGeometry(rrect(0.2, 0.06, 0.03), 6), new THREE.MeshBasicMaterial({ color: 0x000000 })); island.position.set(0, 0.69, 0.063); phone.add(island);
 const ring = new THREE.Mesh(new THREE.RingGeometry(1.6, 2.6, 96), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { opacity: { value: 0 }, uTime: U.uTime },
@@ -197,7 +207,10 @@ devices.add(laptop, phone, ring);
 const devCam = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
 // reflections on the metal and glass come from the sunset sky itself
 const pmrem = new THREE.PMREMGenerator(renderer);
-loader.load('/preview/river/scene/s2-sky.webp', t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; devScene.environment = pmrem.fromEquirectangular(t).texture; });
+{ const st = new THREE.Scene(); st.background = new THREE.Color(0x9aa0a8);
+  const box = (w, h, x, y, z, ry, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); st.add(m); };
+  box(14, 4, 0, 9, 0, 0, 0xffffff); box(6, 10, -10, 2, 4, 0, 0xdfe6f0); box(6, 10, 10, 2, 4, 0, 0xffe9d6); box(18, 3, 0, 1, -10, 0, 0xc7d2e0); box(30, 30, 0, -10, 0, 0, 0x5b6068);
+  devScene.environment = pmrem.fromScene(st, 0.03).texture; }
 
 /* ---------------- under the surface: security infrastructure ---------------- */
 const under = new THREE.Scene();
@@ -327,11 +340,10 @@ function drawDevices(time) {
   devices.scale.setScalar((wide ? 0.8 : 0.6) * (0.86 + 0.14 * e) * e * x + 0.0001);
   devices.position.x = wide ? 0.75 : 0;
   ring.material.opacity = 0.9 * e * x;
-  laptop.position.set(wide ? -0.6 : 0, -0.6, 0); laptop.rotation.set(0.32 - 0.1 * e, (1 - e) * 1.2 - 0.3 + Math.sin(time * 0.4) * 0.03, 0);
+  laptop.position.set(wide ? -0.6 : 0, -0.6, 0); laptop.rotation.set(0.5 - 0.1 * e, (1 - e) * 1.2 - 0.3 + Math.sin(time * 0.4) * 0.03, 0);
   lid.rotation.x = 1.5 - 1.78 * sstep(0.1, 0.46, dl);
   phone.position.set(wide ? 2.3 : 1.1, 0.1 + Math.sin(time * 0.9) * 0.05, 1.2 - (1 - e) * 2.5); phone.rotation.set(0.05, -0.38 - (1 - e) * 0.9, 0.03);
   const shot = Math.min(2, Math.floor(sstep(0.1, 0.9, dl) * 3)); if (screenMat.map !== shots[shot]) screenMat.map = shots[shot];
-  pTex.offset.x = 0.58 * (0.5 + 0.5 * Math.sin(time * 0.25));
   renderer.clearDepth(); renderer.render(devScene, devCam);
 }
 let last = performance.now(), running = true, shown = false;

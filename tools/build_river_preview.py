@@ -62,12 +62,13 @@ NAV = ('<header class="rvx-nav"><div class="rvx-nav-in">' + LOGO + '<nav aria-la
   '<span class="rvx-dd"><button type="button" aria-haspopup="true">About <i></i></button><span class="rvx-menu"><a href="#owners">Meet the owners</a><a href="#local">Built in Dubuque</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></span></span>'
   '</nav><a class="rvx-navbtn" href="#contact">Get a Free Web Preview</a></div></header>\n')
 UNS = lambda i: f'https://images.unsplash.com/photo-{i}?auto=format&fit=crop&w=700&q=70'
+def mac(img, alt):
+    return (f'<span class="mbp"><span class="mbp-lid"><span class="mbp-cam"></span><img src="{img}" alt="{alt}" loading="eager" decoding="async"></span>'
+            f'<span class="mbp-base"><span class="mbp-lip"></span></span></span>')
 def demo(name, label, icon, img, href):
-    return (f'<a class="rvx-lap" href="{href}"><span class="rvx-scr" style="--img:url(\'{img}\')"><span class="rvx-mini"><i></i><i></i><i></i></span><em>{name}</em></span>'
-            f'<span class="rvx-base"></span><span class="rvx-stone"></span><b>{I[icon]}{label}</b></a>')
-def site(mark, icon, label, href):
-    return (f'<a class="rvx-lap" href="{href}" target="_blank" rel="noopener"><span class="rvx-scr dark"><span class="rvx-mark">{mark}</span></span>'
-            f'<span class="rvx-base"></span><span class="rvx-stone"></span><b>{I[icon]}{label}</b></a>')
+    return f'<a class="rvx-lap" href="{href}">{mac(img, name + " demo website")}<b>{I[icon]}{label}</b></a>'
+def site(mark, icon, label, href, img=''):
+    return f'<a class="rvx-lap" href="{href}" target="_blank" rel="noopener">{mac(img, label + " website")}<b>{I[icon]}{label}</b></a>'
 def tier(icon, name, text, price, pop=False):
     return (f'<a class="rvx-tier{" pop" if pop else ""}" href="#pricing">{"<i>Most popular</i>" if pop else ""}<span class="rvx-ti">{I[icon]}</span><b>{name}</b><small>{text}</small>'
             f'<strong>${price}<span>/mo</span></strong><em>$0 down</em></a>')
@@ -83,16 +84,16 @@ HERO = ('<section class="hero hx rvh rvx" aria-labelledby="rvhTitle"><div class=
   f'<p class="rvx-trust"><span>{I["star"]}Veteran-Owned</span><span>{I["shield"]}Built by Cybersecurity Experts</span><span>{I["rocket"]}Start for $0 down.</span></p>'
   f'<div class="rvx-ctas"><a href="#contact" class="rvx-btn gold">Get a Free Web Preview {ARROW}</a><a href="#demos" class="rvx-btn line">{I["play"]}See Live Demo Styles</a></div></div>'
   f'<div class="rvx-panel rvx-demos"><a class="rvx-ph" href="#demos"><span><b>Explore Demo Styles</b><small>See how your business could look online.</small></span>{CIRC}</a><div class="rvx-laps">'
-  + demo('The Riverbend Bistro', 'Restaurant', 'fork', UNS('1517248135467-4c7edcad34c4'), '/demo/?d=sample-restaurant')
-  + demo('The Bend Pub', 'Pub', 'beer', UNS('1514933651103-005eec06c04b'), '/?preview=pub')
-  + demo('Riverbend Contracting', 'Contractor', 'tools', UNS('1574359411659-15573a27fd0c'), '/demo/?d=sample-trade')
-  + demo('The Lounge', 'Lounge', 'glass', UNS('1514362545857-3bc16c4c7d1b'), '/?preview=lounge') + '</div></div>'
+  + demo('Restaurant', 'Restaurant', 'fork', '/img/hero/s-restaurant.webp', '/demo/?d=sample-restaurant')
+  + demo('Pub', 'Pub', 'beer', '/img/hero/s-bar.webp', '/demo/?d=sample-bar')
+  + demo('Contractor', 'Contractor', 'tools', '/img/hero/s-trade.webp', '/demo/?d=sample-trade')
+  + demo('Lounge', 'Lounge', 'glass', '/img/hero/s-lounge.webp', '/?preview=lounge') + '</div></div>'
   f'<div class="rvx-panel rvx-work"><a class="rvx-ph" href="#work"><span><b>Real sites we&rsquo;ve built</b><small>Custom, high-performance websites for real businesses and products.</small></span>{CIRC}</a><div class="rvx-laps">'
-  + site('<svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M3 8c5-5 11-5 14 0s9 5 14 0M3 15c5-5 11-5 14 0s9 5 14 0" fill="none" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round"/></svg><b class="cy">CYPHER</b>', 'cube', 'Cypher', 'https://cypher-llc.com/')
-  + site(I['shield'] + '<b>G.H.O.S.T.</b>', 'shield', 'G.H.O.S.T.', 'https://ghostplatform.ai/')
-  + site(I['hat'] + '<b>Chef Nerd AI</b>', 'hat', 'Chef Nerd AI', 'https://chefnerdai.com/')
-  + site('<span class="cd">' + I['code'] + '</span><b>TinyAppCode</b>', 'code', 'TinyAppCode', 'https://tinyappcode.com/') + '</div></div>'
-  f'<a class="rvx-sec" href="#why-us">{RACKS}{SHIELD}<span class="rvx-sectx"><b>Cybersecurity <em>Built In</em></b><small>Professional websites designed with real security, not just a pretty design.</small>'
+  + site('<svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M3 8c5-5 11-5 14 0s9 5 14 0M3 15c5-5 11-5 14 0s9 5 14 0" fill="none" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round"/></svg><b class="cy">CYPHER</b>', 'cube', 'Cypher', 'https://cypher-llc.com/', '/img/hero/cypher.webp')
+  + site(I['shield'] + '<b>G.H.O.S.T.</b>', 'shield', 'G.H.O.S.T.', 'https://ghostplatform.ai/', '/img/hero/ghost.webp')
+  + site(I['hat'] + '<b>Chef Nerd AI</b>', 'hat', 'Chef Nerd AI', 'https://chefnerdai.com/', '/img/hero/chefnerd.webp')
+  + site('<span class="cd">' + I['code'] + '</span><b>TinyAppCode</b>', 'code', 'TinyAppCode', 'https://tinyappcode.com/', '/img/hero/tinyapp.webp') + '</div></div>'
+  f'<a class="rvx-sec" href="#why-us">{SHIELD}<span class="rvx-sectx"><b>Cybersecurity <em>Built In</em></b><small>Professional websites designed with real security, not just a pretty design.</small>'
   f'<span class="rvx-checks"><span>{CHECK}Security-focused build practices</span><span>{CHECK}Threat protection &amp; monitoring</span><span>{CHECK}Performance, reliability, and peace of mind</span></span></span>{CIRC}</a>'
   f'<div class="rvx-panel rvx-price"><a class="rvx-ph" href="#pricing"><span><b>Simple, Transparent <em>Pricing</em></b><small>Premium websites with flexible packages for businesses of any size.</small></span>{CIRC}</a><div class="rvx-tiers">'
   + tier('leaf', 'Basic', 'Essential online presence to get you started.', 99) + tier('bigstar', 'Business', 'Our most popular plan. Built to attract and convert more customers.', 149, True)
