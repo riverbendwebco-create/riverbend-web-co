@@ -134,7 +134,7 @@ These apply to every new design, demo and preview.
 - **Buttons are consistent.** Every "Choose plan" or primary call-to-action button in a set uses the same brand blue. The featured plan must still be readable, never a white card on a dark page.
 - **Device mockups look real.** Match the homepage showcase: silver MacBook frame with a small camera notch, dark iPhone with a thin bezel. Screens are filled edge to edge with a sharp, real screenshot or live page (no blurry thumbnails, no empty bands, no backgrounds peeking through behind the phone).
 - **Every demo link must load.** Open each demo before pushing; one broken demo (like the contractor demo crash) is a lost sale.
-- **Always real pricing** ($109 / $179 / $349 for $0 down, from the pricing table below). Never placeholder prices, even in a concept or preview.
+- **Always real pricing** ($149 / $249 / $379 for $0 down, from the pricing table below). Never placeholder prices, even in a concept or preview.
 
 ### Full-screen and immersive pages (river preview style)
 For pages built on one continuous background (for example the 3D river preview at `/preview/river/`). These rules replace "Page rhythm" above on those pages only.
@@ -158,29 +158,31 @@ For pages built on one continuous background (for example the 3D river preview a
 
 ---
 
-## 6. Riverbend pricing (current)
+## 6. Riverbend pricing (current: Agreement 3.0, live since Dec 7, 2026)
 
-> **Pending:** new pricing and Agreement 3.0 are built and waiting for owner approval (preview: /preview/pricing/, details in CLAUDE.md). Until approved, the table below is the live pricing.
+Clients who signed Agreement 2.1 (before Dec 7, 2026) keep their old prices and terms forever (backend price book v2). Everything below is for new signups.
 
+Every package has two ways to pay. Pricing section: "Every package includes" strip (9 benefits), "$0 Down / Pay Upfront & Save" toggle ($0 Down selected by default), three cards (Custom = Recommended, Premium = 24/7 support card), a $0 Down vs Pay Upfront & Save terms box, the "Need More Than a Website?" custom technology section with its inquiry form, and expandable explainers. No per-page pricing anywhere.
 
-Every package has two ways to pay. Pricing section: "Every package includes" strip, "$0 Down / Pay Upfront" toggle ($0 Down first), three cards (Custom = Most Popular featured card, Premium = 24/7 support card), a $0 Down vs Pay Upfront terms box, and four expandable explainers (setup, updates, 24/7, ownership). No per-page pricing anywhere.
-
-| Package | $0 down (12-month agreement) | Pay upfront (month-to-month, 30 days' notice) | Saves over 12 months | Updates and support |
+| Package | $0 down (12-month minimum) | Then care rate (month-to-month) | Pay upfront & save (6-month minimum) | Upfront saves over 24 months |
 |---|---|---|---|---|
-| Starter | $109/mo | $499 + $50/mo | $209 | 1 update/month within 3 business days, email support |
-| Custom (most popular) | $179/mo | $999 + $75/mo | $249 | 3 updates/month within 2 business days, priority business-hours support, select new features |
-| Premium | $349/mo | $2,499 + $100/mo | $489 | Unlimited updates (routine within 1 business day), 24/7 support availability, major redesigns and new features planned with the client |
+| Starter | $149/mo | $109/mo | $799 development fee + $79/mo | $401 |
+| Custom (recommended) | $249/mo | $179/mo | $1,499 development fee + $119/mo | $781 |
+| Premium | $379/mo | $269/mo | $2,499 development fee + $179/mo | $981 |
 
-- Every package includes: fully custom design and development, pages based on agreed business needs, mobile-friendly design, hosting and SSL, SEO foundation, security and maintenance.
-- An update = one change request up to 30 minutes of work (hours, pictures, text, contact info, adding to or modifying existing content). Unused updates do not roll over. Extra updates $35 each on Starter and Custom; bigger Starter work $65/hour quoted first.
-- Ownership (same words on the site and in the agreement): $0 down = custom website deliverables after all 12 required payments; pay upfront = once the build fee is paid in full. Hosting, maintenance, support and third-party subscriptions are separate services. After ownership, a client who leaves gets a full copy of the files and help moving the domain.
-- Cancellation: $0 down = 12-month agreement, then month-to-month with 30 days' notice; canceling early makes the remaining payments of the 12 months due, then the deliverables transfer. Pay upfront = month-to-month, 30 days' notice.
-- Premium 24/7: critical emergencies get priority attention around the clock; routine changes follow the normal schedule. Never advertise guaranteed instant fixes.
-- Billing: every recurring payment is on the 1st. Launch-day charge = monthly price / days in month x days remaining including launch day, rounded to the cent; launch on the 1st = full month, no extra charge. $0 down: nothing at signing, prorated launch charge, then 12 full payments starting the next 1st (launch on the 1st counts as payment 1); ownership after the prorated charge + 12 full payments. Pay upfront: setup fee at signing, prorated monthly at launch, then the 1st; 30 days' written notice, final month prorated to the effective date.
+- Every package includes: fully custom design and development, pages based on agreed business requirements, desktop and mobile optimization, secure managed hosting and SSL, unlimited routine website updates, ongoing maintenance, website security monitoring, foundational SEO setup, Google Business Profile setup assistance.
+- Packages: Starter (professional custom site, standard business-hours support, updates within 3 business days), Custom (enhanced design, expanded functionality, personalized experiences, priority business-hours support, updates within 2 business days), Premium (premium development, advanced interactive design, 3D animations and visual effects where appropriate, advanced functionality, 24/7 priority support for critical emergencies, updates within 1 business day).
+- Routine updates are unlimited, with no monthly limit or per-update fee: changes to existing content (hours, photos, text, contact info, menus, existing services, events). Bigger work (new systems, redevelopment, features outside the package) is quoted in writing and approved first; Starter larger work $65/hour quoted first.
+- Care rate: after the 12th full $0-down payment the monthly rate drops automatically (Square plan phase 2); the client gets one email. Same features and support.
+- Ownership: $0 down = after all 12 required full payments and any prorated launch charge; pay upfront & save = once the development fee is paid.
+- Cancellation: during either minimum (12 or 6 full payments), the remaining payments are invoiced as an early-cancellation balance (never charged to the card automatically). After the minimum, 30 days' written notice, final month prorated to the effective date.
+- Premium 24/7: critical emergencies get priority attention around the clock; routine changes follow the normal business-hours schedule. Never advertise guaranteed instant fixes.
+- Billing: every recurring payment is on the 1st. Launch-day charge = monthly price / days in month x days remaining including launch day, rounded to the cent; launch on the 1st = full month and counts as payment 1. The prorated launch charge is in addition to the 12 (or 6) full payments.
+- Custom apps, portals, dashboards and software: never fixed prices on the site. "Book Your Free Consultation" / "Request a Custom Quote" -> inquiry email + "Custom Tech Inquiries" sheet -> personalized written proposal ($0 down or upfront). Nothing is agreed or charged until approved.
 - Payment method authorized through Square before development; Riverbend never stores card numbers.
 - Billing runs from riverbendwebco.com/billing: client saves a card on the private /pay/ link (setup fee charged then for upfront), owner clicks "Website Live - Activate Billing" at launch, the daily job charges the 1st. Test mode until an owner switches to live.
 - Failed payments: 1st charge/notify, 3rd reminder, 5th grace ends, 6th past due (no late fee), 10th final warning, 15th may suspend non-essential services (never auto take site offline or hold domain; hosting interruption needs separate notice and owner approval), 30 days termination process. Restore within 1 business day, no reinstatement fee.
-- Setup fee refunds: full before design starts, 50% after design starts and before first preview, none after first preview; full if Riverbend can't deliver.
+- Development fee refunds (2.1 clients: setup fee): full before design starts, 50% after design starts and before first preview, none after first preview; full if Riverbend can't deliver.
 - Ownership excludes third-party licenses (fonts, plugins, stock photos, integrations) and Riverbend's pre-existing tools; files + domain help within 10 business days after obligations are resolved.
 - The agreement includes a Project Scope Details section (sent with the signed agreement); scope is not per-page pricing. Premium scope changes add no development charges.
 - The contract language source of truth lives in the agreement modal in tools/homepage_source.html (built into index.html); the lawyer PDF is generated from the same text.

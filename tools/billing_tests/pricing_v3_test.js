@@ -25,8 +25,8 @@ const V3={starter:[14900,7900,79900,10900],custom:[24900,11900,149900,17900],pre
   ok('2.1 prices unchanged',B.BILL_BOOKS.v2.tiers.starter.zero===10900&&B.BILL_BOOKS.v2.tiers.premium.once===249900);
 }
 
-/* 2. Before approval: a 3.0 signature makes a SANDBOX preview account; 2.1 signatures unchanged */
-{ const {B,H}=load(); H.today='2026-12-07'; H.props.SQUARE_ENV='production'; H.props.SQUARE_TOKEN_PRODUCTION='live';
+/* 2. Before approval (PRICING_V3_LIVE=false): a 3.0 signature makes a SANDBOX preview account; 2.1 signatures unchanged */
+{ const {B,H}=load(); B.setV3Live(false); H.today='2026-12-07'; H.props.SQUARE_ENV='production'; H.props.SQUARE_TOKEN_PRODUCTION='live';
   const s=sign(B,H,'custom-zero','Preview Co','3.0','Custom ($0 Down + $1/mo) FAKE');
   ok('3.0 before approval: account is sandbox test even when Square is live',s.acct.env==='sandbox'&&s.acct.book==='v3'&&s.acct.flags.pricingPreview);
   ok('3.0 before approval: client gets no payment link',s.resp.ok&&s.resp.pay==='');
@@ -39,6 +39,10 @@ const V3={starter:[14900,7900,79900,10900],custom:[24900,11900,149900,17900],pre
   ok('No version (old cached page) = 2.1 terms',n.acct.book==='v2'&&n.acct.setup===49900&&n.acct.monthly===5000);
   const pdf=H.lastPdfHtml||''; ok('2.1 PDF still uses the 2.1 template',/Version 2\.1/.test(pdf)&&!/Version 3\.0/.test(pdf));
 }
+
+/* 0. Live now: PRICING_V3_LIVE is true in backend.js */
+{ const {B,H}=load(); H.today='2026-12-07'; const s=sign(B,H,'custom-zero','Live Default Co','3.0');
+  ok('Live: a 3.0 signature creates a normal account at $249 (not a sandbox preview)',s.acct.book==='v3'&&!s.acct.flags.pricingPreview&&s.acct.monthly===24900); }
 
 /* 3. After approval: six combinations, checkout, launch, commitments */
 { const {B,H}=load(); B.setV3Live(true); H.today='2026-12-07';
@@ -112,7 +116,7 @@ const V3={starter:[14900,7900,79900,10900],custom:[24900,11900,149900,17900],pre
 }
 
 /* 6. In-person Square items follow the approved pricing only */
-{ const {B}=load();
+{ const {B}=load(); B.setV3Live(false);
   ok('Before approval the Square item library stays at 2.1',B.catNew_()[0][1]===10900);
   B.setV3Live(true); const n=B.catNew_();
   ok('After approval: 12 new items, $0 down / care rate / development fee / monthly',n.length===12&&n[0][1]===14900&&n[1][1]===10900&&n[2][1]===79900&&n[3][1]===7900&&/Care Rate/.test(n[1][0])&&/Development Fee/.test(n[2][0]));

@@ -1970,7 +1970,7 @@ var BILL_TIERS = BILL_BOOKS.v2.tiers; // legacy name: Agreement 2.1 prices
 /* New pricing (Agreement 3.0) goes live only after the owner approves it: set PRICING_V3_LIVE = true in the
    same push that publishes the new homepage. Until then a Version 3.0 signature (from the /preview/pricing/
    page) creates a SANDBOX test account: emails go only to Riverbend and nothing real is charged. */
-var PRICING_V3_LIVE = false;
+var PRICING_V3_LIVE = true;
 function billV3Live_() { return PRICING_V3_LIVE === true; }
 function billActiveBook_() { return billV3Live_() ? 'v3' : 'v2'; }
 function billBookForVersion_(v) { return String(v || '').trim() === '3.0' ? 'v3' : 'v2'; }
@@ -1992,7 +1992,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-07p4';
+var BILL_VERSION = '2026-12-07live3';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,

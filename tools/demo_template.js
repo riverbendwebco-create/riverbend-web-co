@@ -4955,7 +4955,7 @@ function realty(C){
 /* ===================== MARKETING PLAN (Riverbend offer for a demo's business) ===================== */
 /* Website plans: keep in step with the Pricing section of the homepage (tools/homepage_source.html).
    PRICING_V3 switches the demos to Agreement 3.0 pricing; flip it to true only when the owner approves the new pricing. */
-const PRICING_V3=false;
+const PRICING_V3=true;
 const MK_WEB_21=[
   {id:'web1',name:'Starter',price:109,per:'mo',label:'per month, $0 down (12-month agreement). Or $499 upfront + $50/mo, save $209',what:'Everything you need to get your business online. 100% custom, no per-page pricing. $0 down at $109 a month with a 12-month agreement, or $499 upfront then $50 a month, month-to-month.',more:["Fully custom website, pages based on your business needs","Mobile-friendly design, hosting and SSL","SEO foundation and Google Business Profile setup","Website security and maintenance","1 website update per month, done within 3 business days","Standard email support"],idea:()=>''},
   {id:'web2',name:'Custom (most popular)',price:179,per:'mo',label:'per month, $0 down (12-month agreement). Or $999 upfront + $75/mo, save $249',what:'Built for businesses ready to grow. $0 down at $179 a month with a 12-month agreement, or $999 upfront then $75 a month, month-to-month.',more:["Everything in Starter","3 website updates per month, done within 2 business days","Priority business-hours support","Ongoing SEO and local search optimization","Google Business Profile assistance","Analytics and a quarterly performance review","Select new features: forms, galleries, booking, menus and integrations"],idea:()=>''},

@@ -15,6 +15,8 @@ J = json.loads((ROOT / 'tools' / 'agreement_v3.json').read_text())
 P = J['tiers']
 usd = lambda n: '${:,}'.format(n)
 s = SRC.read_text()
+if 'Version 3.0' in s:
+    sys.exit('pricing_v3_page: tools/homepage_source.html is already on Agreement 3.0 (live since Dec 7, 2026). Nothing to do.')
 
 
 def rep(old, new, count=1):
