@@ -28,7 +28,7 @@ if not body:
     sys.exit('build_river_preview: no <body>')
 ctl = ('\n<canvas id="rvCanvas" aria-hidden="true"></canvas><div class="rv-veil" aria-hidden="true"></div>\n'
        '<div class="rv-ctl" role="group" aria-label="Page shortcuts">'
-       '<a class="rv-skip" href="#pricing">Skip to pricing</a>'
+       
        '<a class="rv-skip" href="#contact">Contact</a>'
        '<button type="button" id="rvToggle">Turn off 3D</button></div>\n')
 out = out[:body.end()] + ctl + out[body.end():]
@@ -57,10 +57,7 @@ WAVE = ('<svg class="rvx-wave" viewBox="0 0 120 60" aria-hidden="true"><path d="
         '<path d="M4 41c20-14 40-14 58 0s38 14 54 0" fill="none" stroke="#60a5fa" stroke-width="7" stroke-linecap="round"/>'
         '<path d="M4 52c20-14 40-14 58 0s38 14 54 0" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/></svg>')
 LOGO = '<a class="rvx-logo" href="#top" aria-label="Riverbend Web Co. home"><svg class="rw" viewBox="0 0 1115 562" aria-hidden="true"><use href="#rw-dark"/></svg><span>Riverbend Web Co.<small>Dubuque, Iowa</small></span></a>'
-NAV = ('<header class="rvx-nav"><div class="rvx-nav-in">' + LOGO + '<nav aria-label="Main"><a href="#top">Home</a>'
-  '<span class="rvx-dd"><button type="button" aria-haspopup="true">Services <i></i></button><span class="rvx-menu"><a href="#how">How it works</a><a href="#compare">Website vs. Facebook</a><a href="#demos">Demo styles</a><a href="#pricing">Packages</a></span></span>'
-  '<a href="#demos">Demo Styles</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#why-us">Cybersecurity</a>'
-  '<span class="rvx-dd"><button type="button" aria-haspopup="true">About <i></i></button><span class="rvx-menu"><a href="#owners">Meet the owners</a><a href="#local">Built in Dubuque</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></span></span>'
+NAV = ('<header class="rvx-nav"><div class="rvx-nav-in">' + LOGO + '<nav aria-label="Main"><a href="#showcase">Our Work</a><a href="#how">How It Works</a><a href="#reviews">Reviews</a>'
   '</nav><a class="rvx-navbtn" href="#contact">Get a Free Web Preview</a></div></header>\n')
 UNS = lambda i: f'https://images.unsplash.com/photo-{i}?auto=format&fit=crop&w=700&q=70'
 # Device mockups: every screen is a headless-Chrome capture at the device's real viewport
@@ -128,8 +125,8 @@ HERO = ('<section class="hero hx rvh rvx" aria-labelledby="rvhTitle"><div class=
   f'<div class="rvx-ctas"><a href="#contact" class="rvx-btn gold">Get a Free Web Preview {ARROW}</a><a href="#demos" class="rvx-btn line">{I["play"]}See Live Demo Styles</a></div></div>'
   + STAGE +
   f'<a class="rvx-sec" href="#why-us">{SHIELD}<span class="rvx-sectx"><b>Cybersecurity <em>Built In</em></b><small>Security is part of every build: hardened, monitored and fast.</small>'
-  f'</span></span></span>{CIRC}</a>'
-  f'<div class="rvx-panel rvx-price"><a class="rvx-ph" href="#pricing"><span><b>Simple, Transparent <em>Pricing</em></b><small>Professional websites with flexible packages. $0 down.</small></span>{CIRC}</a><div class="rvx-tiers">'
+  f'</span></span></span></a>'
+  f'<div class="rvx-panel rvx-price"><a class="rvx-ph" href="#pricing"><span><b>Simple, Transparent <em>Pricing</em></b><small>Professional websites with flexible packages. $0 down.</small></span></a><div class="rvx-tiers">'
   + tier('leaf', 'Starter', 'Everything you need to get your business online.', 109) + tier('bigstar', 'Custom', 'Built for businesses ready to grow.', 179, True)
   + tier('layers', 'Premium', 'Our highest level of service, support, and optimization.', 349) + '</div></div>'
   '</div></section>\n')
@@ -144,13 +141,12 @@ def stop(p, sid, inner, cls='rv-stop'):
 def gtier(name, price, pop=False):
     return (f'<a class="rvx-gtier{" pop" if pop else ""}" href="#pricing">{"<i>Most Popular</i>" if pop else ""}<b>{name}</b><strong>${price}<span>/mo</span></strong><span class="rvx-garrow">{ARROW}</span></a>')
 
-must('<section class="reviews" id="reviews"', stop(0.09, 'descent', '', 'rv-stop fly') + '<section class="reviews" id="reviews"')
+pass  # no empty river spacer under the hero
 must('<section class="mac-scroll" id="showcase"', stop(0.22, 'devices', '<div class="rv-work"><div class="rv-cap left"><h2 class="rvx-glow">Our Work</h2><p class="rvx-gsub">Real websites. Real results.</p><a class="rv-link" href="#work">See all our work ' + ARROW + '</a></div>'
      + '<div class="rv-devs">' + mbp('/preview/river/devices/ghost.webp', 'G.H.O.S.T. website on a MacBook Pro')
      + iph('/preview/river/devices/tinyapp-m.webp', 'TinyAppCode website on an iPhone', *_top_color('/preview/river/devices/tinyapp-m.webp')) + '</div></div>', 'rv-stop tall') + '<section class="mac-scroll" id="showcase"')
-must('<section class="section band-dark wu" id="why-us"', stop(0.42, 'security', '<div class="rv-cap right">' + SHIELD + '<div><h2 class="rvx-glow">Cybersecurity</h2><p class="rvx-gsub">Enterprise-grade protection<br>for your business.</p></div></div>', 'rv-stop tall') + '<section class="section band-dark wu" id="why-us"')
-must('<section class="section pay-zero" id="pricing"', stop(0.66, 'pricing', '<div class="rv-cap wide"><h2 class="rvx-glow sm">Pricing</h2><p class="rvx-gsub">Flexible packages for every business.</p><div class="rvx-gtiers">'
-     + gtier('Starter', 109) + gtier('Custom', 179, True) + gtier('Premium', 349) + '</div></div>', 'rv-stop tall') + '<section class="section pay-zero" id="pricing"')
+must('<section class="section band-dark wu" id="why-us"', '<section class="section band-dark wu" id="why-us"')
+must('<section class="section pay-zero" id="pricing"', '<section class="section pay-zero" id="pricing"')
 must('<section class="section contact" id="contact"', stop(0.96, 'horizon', '<div class="rv-cap"><h2 class="rvx-serif">Your Business.<br>Your Vision.<br>Our Expertise.</h2><a href="#contact" class="rvx-btn glowline">Start Your Project ' + ARROW + '</a></div>', 'rv-stop tall') + '<section class="section contact" id="contact"')
 
 # script + 3D toggle
@@ -195,6 +191,36 @@ out = out[:a] + '<div class="mb"><div class="mb-lid"><span class="dv-mbp"><span 
 a, b = _block(out, '<div class="mp-screen">')
 out = out[:a] + '<div class="mp-screen">' + ''.join(
     f'<div class="mps{" on" if i == 0 else ""}" data-s="{i}"><span class="mp-sbs" style="--sb:{_top_color(img.replace(".webp", "-m.webp"))[0]};--fg:{_top_color(img.replace(".webp", "-m.webp"))[1]}">{sbsvg()}</span><img src="{img.replace(".webp", "-m.webp")}" alt="" width="786" height="1596" decoding="async"></div>' for i, (img, alt) in enumerate(SHOW)) + '</div>' + out[b:]
+
+# ---- compress: one hook, proof, how it works, one call to action. Pricing lives in the hero only. ----
+def _drop(html, pat, tag='section'):
+    a, b = _block(html, pat, tag)
+    return html[:a] + html[b:]
+for _pat in ['<section class="work" id="work"', '<section class="section band-dark wu" id="why-us"', '<section class="section bg-soft" id="compare"',
+             '<section class="section demos band-dark" id="demos"', '<section class="own-work"', '<section class="section pay-zero" id="pricing"',
+             '<section class="section owners" id="owners"', '<section class="section" id="local"']:
+    out = _drop(out, _pat)
+a, b = _block(out, '<div class="rv-stop tall" data-rv="0.22" data-id="devices">')
+out = out[:a] + out[b:]
+for _id in ('owners', 'local', 'compare', 'why-us', 'pricing'):
+    out = out.replace(f'href="#{_id}"', 'href="#contact"')
+out = out.replace('<a href="#demos" class="btn btn-outline">See Demos</a>', '<a href="#showcase" class="btn btn-outline">Our Work</a>')
+out = out.replace('href="#demos"', 'href="#showcase"').replace('href="#work"', 'href="#showcase"')
+out = out.replace('<h2>What Missing a Website Costs You</h2>', '<h2>Customers search before they visit. Be the one they find.</h2>')
+
+a, b = _block(out, '<div class="rv-stop tall" data-rv="0.96" data-id="horizon">')
+out = out[:a] + out[b:]
+# showcase: no pinned scroll space. Arrows and a slow autoplay flip the laptop and phone together.
+must("const sec=$('#showcase'); if(!sec) return;", "const sec=null; if(!sec) return;")
+out = out.replace('<div class="mac-progress"', '<div class="rvx-arrows mac-arrows"><button type="button" class="prev" aria-label="Previous">' + ARROW + '</button><button type="button" class="next" aria-label="Next">' + ARROW + '</button></div><div class="mac-progress"', 1)
+must('<script type="module" src="/preview/river/river.js"></script>', """<script>
+(function(){var sec=document.getElementById('showcase');if(!sec)return;var scr=[].slice.call(sec.querySelectorAll('.mbs')),ph=[].slice.call(sec.querySelectorAll('.mps')),dots=[].slice.call(sec.querySelectorAll('.mac-progress i')),i=0,t;
+function go(n){i=(n+scr.length)%scr.length;[scr,ph,dots].forEach(function(l){l.forEach(function(e,k){e.classList.toggle('on',k===i);});});}
+function stop(){clearInterval(t);}
+sec.querySelector('.mac-arrows .prev').addEventListener('click',function(){stop();go(i-1);});sec.querySelector('.mac-arrows .next').addEventListener('click',function(){stop();go(i+1);});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){if(!document.hidden)go(i+1);},5000);go(0);})();
+</script>
+<script type="module" src="/preview/river/river.js"></script>""")
 
 dest = ROOT / 'preview' / 'river' / 'index.html'
 dest.write_text(out)

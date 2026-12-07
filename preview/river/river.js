@@ -116,7 +116,11 @@ const landFS = `
     float mband = exp(-pow((px.y - uYh - 70.0)/110.0, 2.0)) * (1.0 - near);
     float m = smoothstep(0.42, 0.9, fb(px*vec2(0.004,0.012) + vec2(uTime*0.012, 0.0))) * mband;
     c = mix(c, uMist, m*0.35);
-    gl_FragColor = vec4(c, a*smoothstep(0.0,1.0,land));
+    // tear guard: where the depth jumps between neighbouring pixels (tree tops against the sky) the mesh
+    // would stretch into streaks as the camera moves. Fade those fragments out and let the sky show through.
+    float keep = 1.0 - smoothstep(0.018, 0.06, fwidth(vDisp));
+    if(keep < 0.02) discard;
+    gl_FragColor = vec4(c, a*smoothstep(0.0,1.0,land)*keep);
     #include <colorspace_fragment>
   }`;
 const skyFS = `
@@ -126,7 +130,7 @@ const skyFS = `
   void main(){
     vec2 uv = vUv;
     vec2 w = vec2(fb(uv*vec2(3.0,6.0) + vec2(uTime*0.02,0.0)), fb(uv*vec2(3.0,6.0)+vec2(5.2,uTime*0.015))) - 0.5;
-    uv += w*0.006*smoothstep(0.3,1.0,uv.y) + vec2(uTime*0.0012, 0.0);
+    uv += w*0.0025*smoothstep(0.45,1.0,uv.y);   // clouds breathe in place; no sideways drift, so the sky never slides behind the trees or wraps
     vec3 c = texture2D(tSky, uv).rgb;
     c = mix(c, c*vec3(0.82,0.86,1.06), uGrade*0.6);
     gl_FragColor = vec4(c, smoothstep(0.0, 0.25, uFade));
@@ -173,7 +177,7 @@ function slab(w, h, depth, r, mat) { const g = new THREE.ExtrudeGeometry(rrect(w
 const alu = new THREE.MeshPhysicalMaterial({ color: 0xe3e4e6, metalness: 1, roughness: 0.32, envMapIntensity: 1.0 });
 const darkAlu = new THREE.MeshPhysicalMaterial({ color: 0x3a3c40, metalness: 1, roughness: 0.28, envMapIntensity: 1.0 });
 const glass = new THREE.MeshPhysicalMaterial({ color: 0x050608, metalness: 0.2, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05 });
-const devices = new THREE.Group(); devScene.add(devices);
+const devices = new THREE.Group(); devices.visible = false; devScene.add(devices);   // device mockups are real frame images in the page now, not a 3D imitation
 const laptop = new THREE.Group();
 const base = slab(3.2, 2.2, 0.09, 0.12, alu); base.rotation.x = -Math.PI / 2; laptop.add(base);
 const kbTex = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 400; const g = c.getContext('2d');
