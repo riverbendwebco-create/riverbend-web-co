@@ -9,7 +9,8 @@ and (preview copy only) a noindex tag. Edit tools/homepage_source.html, never in
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-src = (ROOT / 'tools' / 'homepage_source.html').read_text()
+NEXT = '--next' in sys.argv   # new pricing (Agreement 3.0) preview: tools/homepage_source.next.html -> /preview/pricing/ only
+src = (ROOT / 'tools' / ('homepage_source.next.html' if NEXT else 'homepage_source.html')).read_text()
 out = src
 
 def must(old, new, count=1):
@@ -81,8 +82,16 @@ def demo(name, label, icon, img, href):
     return f'<a class="rvx-lap" href="{href}">{mac(img, name + " demo website")}<b>{I[icon]}{label}</b></a>'
 def site(mark, icon, label, href, img=''):
     return f'<a class="rvx-lap" href="{href}" target="_blank" rel="noopener">{mac(img, label + " website")}<b>{I[icon]}{label}</b></a>'
+def _card(t):
+    # the hero pricing reads the $0-down price and the one-line description from the pricing cards in the source
+    m = re.search(r'data-tier="%s".*?<p class="sub">(.*?)</p>.*?<div class="pz-z"><div class="price"><span class="big">\$([\d,]+)</span>' % t, src, flags=re.S)
+    if not m:
+        sys.exit('build_river_preview: pricing card not found: ' + t)
+    return m.group(1), m.group(2)
 def tier(icon, name, text, price, pop=False):
-    return (f'<a class="rvx-tier{" pop" if pop else ""}" href="#pricing">{"<i>Most popular</i>" if pop else ""}<span class="rvx-ti">{I[icon]}</span><b>{name}</b><small>{text}</small>'
+    text, price = _card(name.lower())
+    tag = 'Recommended' if 'Recommended</span>' in src else 'Most popular'
+    return (f'<a class="rvx-tier{" pop" if pop else ""}" href="#pricing">{"<i>" + tag + "</i>" if pop else ""}<span class="rvx-ti">{I[icon]}</span><b>{name}</b><small>{text}</small>'
             f'<strong>${price}<span>/mo</span></strong></a>')
 SHIELD = ('<svg class="rvx-shield" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="rvsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>'
           '<path d="M60 6l46 16v38c0 33-20 58-46 72C34 118 14 93 14 60V22z" fill="rgba(37,99,235,.22)" stroke="url(#rvsg)" stroke-width="4"/>'
@@ -282,6 +291,11 @@ for _pat in ['<section class="mac-scroll" id="showcase"', '<section class="work 
     out = _drop(out, _pat)
 out = out.replace('href="#showcase"', 'href="#demos"').replace('href="#work"', 'href="#demos"')
 
+if NEXT:
+    nd = ROOT / 'preview' / 'pricing'; nd.mkdir(exist_ok=True)
+    (nd / 'index.html').write_text(GEN.replace('homepage_source.html', 'homepage_source.next.html (NEW PRICING PREVIEW)') + out.replace('<!--RV-NOINDEX-->', '<meta name="robots" content="noindex,nofollow">'))
+    print('built preview/pricing/index.html (new pricing preview)', f'{len(out)//1024} KB')
+    sys.exit(0)
 dest = ROOT / 'preview' / 'river' / 'index.html'
 dest.write_text(GEN + out.replace('<!--RV-NOINDEX-->', '<meta name="robots" content="noindex,nofollow">'))
 live = ROOT / 'index.html'

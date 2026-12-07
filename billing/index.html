@@ -135,7 +135,7 @@ async function load(){
     el('td',null,el('b',{text:a.business}),el('div',{style:'font-size:.78rem;color:var(--mut)',text:a.owner+(a.env!==r.settings.env?' (test account)':'')})),
     el('td',{text:a.packageName+', '+a.optionName}),el('td',{class:'hide-m',text:usd(a.monthly)}),
     el('td',null,el('div',{text:a.statusText,style:'margin-bottom:4px'}),tagFor(a)),
-    el('td',{class:'hide-m',text:a.pay==='zero'?a.fullPaid+' of 12':String(a.fullPaid)}),
+    el('td',{class:'hide-m',text:a.commitment?a.fullPaid+' of '+a.commitment:String(a.fullPaid)}),
     el('td',{text:a.nextDate?usd(a.nextAmount)+' on '+ld(a.nextDate):a.nextText}))));
   const want=openId||(location.hash||'').slice(1); if(want&&r.accounts.some(a=>a.id===want)) openAcct(want);
 }
@@ -147,10 +147,10 @@ function openAcct(id){
     el('div',{class:'row2',style:'justify-content:space-between;margin-bottom:12px'},el('div',null,el('small',{class:'k',text:a.id}),el('h2',{style:'margin:4px 0 0',text:a.business})),el('button',{class:'btn',type:'button',text:'Close',onclick:()=>{d.classList.add('hidden');openId='';}})),
     el('div',{class:'grid'},
       field('Customer',a.owner), field('Email / phone',a.email+' · '+a.phone), field('Package',a.packageName), field('Payment option',a.optionName),
-      field('Setup fee',a.setup?usd(a.setup)+(a.setupPaid?' (paid)':' (not paid)'):'None'), field('Monthly rate',usd(a.monthly)), field('Launch date',a.launch?ld(a.launch):'Not live yet'),
+      field(a.book==='v3'?'Development fee':'Setup fee',a.setup?usd(a.setup)+(a.setupPaid?' (paid)':' (not paid)'):'None'), field('Monthly rate',usd(a.monthly)), field('Launch date',a.launch?ld(a.launch):'Not live yet'),
       field('First (prorated) charge',fc?usd(fc.amount)+' · '+fc.status+(fc.kind==='full'?' (launched on the 1st)':''):'At launch'),
       field('Next billing date',a.nextDate?ld(a.nextDate):a.nextText), field('Next payment',a.nextDate?usd(a.nextAmount):'None'), field('Payment status',a.payStatus), field('Past-due balance',usd(a.pastDue)),
-      field('Full payments made',a.fullPaid), field('Required payments left',a.pay==='zero'?a.remaining:'None (month-to-month)'), field('Agreement',a.agreement), field('Ownership',a.ownership),
+      field('Full payments made',a.fullPaid), field('Required payments left',a.commitment?a.remaining+' of '+a.commitment:'None (month-to-month)'), field('Agreement version',a.agreementVersion||'2.1'), field('Agreement',a.agreement), field('Ownership',a.ownership),
       field('Subscription status',a.statusText), field('Card on file',a.card||'Not set up'), field('Mode',a.env==='production'?'Live':'Test (sandbox)'), field('Cancellation',a.cancel?(a.cancel.mode==='review'?'Request '+ld(a.cancel.notice)+': owner review':'Effective '+ld(a.cancel.effective)):'None')),
     el('div',{class:'actions'},
       a.status==='awaiting_card'||a.status==='building'?el('button',{class:'btn primary',type:'button',text:'Find card saved in Square app',onclick:()=>act({action:'billing_findcard',id:a.id},'Checked Square.').then(r=>{ if(r&&r.ok) dmsg(r.detail,r.found); })}):null,
@@ -173,7 +173,7 @@ function openAcct(id){
       el('td',null,f.status!=='done'?el('button',{class:'btn primary',type:'button',text:'Approve refund',onclick:()=>refundFlow(a,f)}):null)))))):null,
     el('h3',{style:'font-size:.9rem;margin:16px 0 6px',text:'Payments'}),
     a.charges.length?el('table',null,el('thead',null,el('tr',null,...['Type','Period','Due','Amount','Status','Tries'].map(t=>el('th',{text:t})))),el('tbody',null,...a.charges.slice().reverse().map(c=>el('tr',null,
-      el('td',{text:{setup:'Setup fee',prorated:'Prorated launch',full:'Full monthly',final:'Final (prorated)'}[c.kind]||c.kind}),el('td',{text:c.period||''}),el('td',{text:ld(c.due)}),el('td',{text:usd(c.amount)}),
+      el('td',{text:{setup:a.book==='v3'?'Development fee':'Setup fee',prorated:'Prorated launch',full:'Full monthly',final:'Final (prorated)'}[c.kind]||c.kind}),el('td',{text:c.period||''}),el('td',{text:ld(c.due)}),el('td',{text:usd(c.amount)}),
       el('td',null,el('span',{class:'tag '+(c.status==='paid'&&!c.refunded&&!c.disputed?'ok':c.status==='failed'?'bad':'warn'),text:c.refunded?'refunded':c.disputed?'disputed':c.manual?'paid (outside Square)':c.status}),c.error?el('div',{style:'font-size:.75rem;color:var(--mut);margin-top:3px',text:c.error}):null),
       el('td',{text:String(c.attempts)}))))):el('div',{class:'msg',text:'No payments yet.'}),
     el('h3',{style:'font-size:.9rem;margin:16px 0 6px',text:'History'}),

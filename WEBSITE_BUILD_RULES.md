@@ -160,6 +160,9 @@ For pages built on one continuous background (for example the 3D river preview a
 
 ## 6. Riverbend pricing (current)
 
+> **Pending:** new pricing and Agreement 3.0 are built and waiting for owner approval (preview: /preview/pricing/, details in CLAUDE.md). Until approved, the table below is the live pricing.
+
+
 Every package has two ways to pay. Pricing section: "Every package includes" strip, "$0 Down / Pay Upfront" toggle ($0 Down first), three cards (Custom = Most Popular featured card, Premium = 24/7 support card), a $0 Down vs Pay Upfront terms box, and four expandable explainers (setup, updates, 24/7, ownership). No per-page pricing anywhere.
 
 | Package | $0 down (12-month agreement) | Pay upfront (month-to-month, 30 days' notice) | Saves over 12 months | Updates and support |

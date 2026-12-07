@@ -26,11 +26,11 @@ function load(){
     ContentService:{createTextOutput:t=>({t,setMimeType(){return this},text:t}),MimeType:{JSON:1}},
     DriveApp:(()=>{ const F={getFoldersByName:()=>({hasNext:()=>false}),createFolder:()=>F,createFile:f=>{ H.driveFiles=(H.driveFiles||[]).concat([f.n]); return {getUrl:()=>'https://drive/x'}; },getId:()=>'F'}; return {getFolderById:()=>F,createFolder:()=>F,getFileById:()=>({moveTo(){}})}; })(), SpreadsheetApp:{},
     Session:{getScriptTimeZone:()=>'America/Chicago'},
-    UrlFetchApp:{fetch:(u,o)=>{ if(H.fetch){ const r=H.fetch(u,o); if(r) return r; } if(/agreement\.html/.test(u)) return {getResponseCode:()=>200,getContentText:()=>fs.readFileSync(require('path').join(__dirname,'../../apps-script/agreement.html'),'utf8')}; throw new Error('no network in tests'); }}, Logger:{log(){}}, console
+    UrlFetchApp:{fetch:(u,o)=>{ if(H.fetch){ const r=H.fetch(u,o); if(r) return r; } if(/agreement(-3\.0)?\.html/.test(u)) return {getResponseCode:()=>200,getContentText:()=>fs.readFileSync(require('path').join(__dirname,'../../apps-script/'+(/agreement-3\.0\.html/.test(u)?'agreement-3.0.html':'agreement.html')),'utf8')}; throw new Error('no network in tests'); }}, Logger:{log(){}}, console
   };
   const code=fs.readFileSync(require('path').join(__dirname,'../../apps-script/backend.js'),'utf8')+`
   function ss_(){ return __SS; } function applySeeds_(){}
-  return {auth_,team_,authUsers_,AUTH_SEED,doPost,doGet,studio_,pay_,billing_,prorate_,finalMonth_,billTick_,billGet_,billAll_,billView_,billLaunch_,billCancel_,billRefund_,billWebhook_,billCreateFromAgreement_,billCounts_,billByKey_,rest_,restaurant_,restQuote_,outStyle_,outSampleUrl_,outDraft_,setFake:f=>{SQ_FAKE=f}, botAuthed_, BOTS};`;
+  return {auth_,team_,authUsers_,AUTH_SEED,doPost,doGet,studio_,pay_,billing_,prorate_,finalMonth_,billTick_,billGet_,billAll_,billView_,billLaunch_,billCancel_,billRefund_,billWebhook_,billCreateFromAgreement_,billCounts_,billByKey_,rest_,restaurant_,restQuote_,outStyle_,outSampleUrl_,outDraft_,setFake:f=>{SQ_FAKE=f}, botAuthed_, BOTS, BILL_BOOKS, billPlanText_, payConsent_, agreementSchedule_, agreementPdf_, billCommit_, billPlans_, subKey_, catNew_, catOld_, setV3Live:v=>{PRICING_V3_LIVE=v}};`;
   const B=new Function(...Object.keys(g),'__SS',code)(...Object.values(g),SS);
   // fake Square
   const S=H.sq; let n=0; const id=p=>p+(++n).toString().padStart(6,'0');
