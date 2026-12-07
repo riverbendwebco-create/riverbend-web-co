@@ -323,10 +323,10 @@ function drawScenes(time, toTarget) {
     c.g.visible = true;
     c.landMat.uniforms.uFade.value = fadeIn; c.skyMat.uniforms.uFade.value = fadeIn;
     c.landMat.uniforms.uSpeed.value = Math.min(1, Math.abs(vel) * 18);
-    const grade = THREE.MathUtils.lerp(0.55, 0.8, sstep(0.05, 0.2, cur)) * (1 - 0.8 * sstep(0.82, 0.97, cur));
+    const grade = 0.18 * (1 - sstep(0.82, 0.97, cur));
     c.landMat.uniforms.uGrade.value = grade; c.skyMat.uniforms.uGrade.value = grade;
-    c.landMat.uniforms.uGlow.value = THREE.MathUtils.lerp(1, 0.3, sstep(0.06, 0.16, cur)) * (1 - sstep(0.82, 0.97, cur));
-    c.landMat.uniforms.uTrail.value = 0.45 + 0.55 * sstep(0.06, 0.16, cur) - sstep(0.8, 0.95, cur);
+    c.landMat.uniforms.uGlow.value = 0.25 * (1 - sstep(0.82, 0.97, cur));
+    c.landMat.uniforms.uTrail.value = 0.55 * sstep(0.04, 0.14, cur) * (1 - sstep(0.8, 0.95, cur));
     placeCamera(c, i === 0 ? lp : lp, time);
     renderer.clearDepth();
     renderer.render(c.scene, camera);
@@ -366,7 +366,6 @@ function loop(now) {
     drawScenes(time, null);
   }
   renderer.setRenderTarget(null);
-  drawDevices(time);
   if (!shown) { shown = true; doc.classList.add('rv-ready'); }
   if (!reduce) requestAnimationFrame(loop);
 }
