@@ -347,3 +347,14 @@ html body .rv-link{font-weight:700;color:#fcd34d;text-decoration:underline;text-
 .dv-iscr::after,.mp-screen::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 1px #000,inset 0 0 10px 2px rgba(0,0,0,.55);border-radius:inherit}
 
 .rvx-sec{padding-right:0}
+
+/* tight vertical rhythm: no pinned scroll space, 56px between sections */
+.mac-scroll{height:auto!important;--open:1;--phone:1;background:transparent}
+.mac-sticky{position:relative!important;height:auto!important;padding:64px 0 48px!important}
+.mac-stage{transform:none!important}
+.mac-arrows{justify-content:center;margin-top:20px}
+.reviews{padding-block:48px!important}
+#how{padding-block:56px!important}
+.story-step{min-height:30vh!important}
+.contact{padding-block:64px!important}
+.mac-stage .float-card{display:none!important}

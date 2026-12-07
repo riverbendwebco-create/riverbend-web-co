@@ -141,12 +141,12 @@ def stop(p, sid, inner, cls='rv-stop'):
 def gtier(name, price, pop=False):
     return (f'<a class="rvx-gtier{" pop" if pop else ""}" href="#pricing">{"<i>Most Popular</i>" if pop else ""}<b>{name}</b><strong>${price}<span>/mo</span></strong><span class="rvx-garrow">{ARROW}</span></a>')
 
-must('<section class="reviews" id="reviews"', stop(0.09, 'descent', '', 'rv-stop fly') + '<section class="reviews" id="reviews"')
+pass  # no empty river spacer under the hero
 must('<section class="mac-scroll" id="showcase"', stop(0.22, 'devices', '<div class="rv-work"><div class="rv-cap left"><h2 class="rvx-glow">Our Work</h2><p class="rvx-gsub">Real websites. Real results.</p><a class="rv-link" href="#work">See all our work ' + ARROW + '</a></div>'
      + '<div class="rv-devs">' + mbp('/preview/river/devices/ghost.webp', 'G.H.O.S.T. website on a MacBook Pro')
      + iph('/preview/river/devices/tinyapp-m.webp', 'TinyAppCode website on an iPhone', *_top_color('/preview/river/devices/tinyapp-m.webp')) + '</div></div>', 'rv-stop tall') + '<section class="mac-scroll" id="showcase"')
-must('<section class="section band-dark wu" id="why-us"', stop(0.42, 'security', '', 'rv-stop fly') + '<section class="section band-dark wu" id="why-us"')
-must('<section class="section pay-zero" id="pricing"', stop(0.66, 'pricing', '', 'rv-stop fly') + '<section class="section pay-zero" id="pricing"')
+must('<section class="section band-dark wu" id="why-us"', '<section class="section band-dark wu" id="why-us"')
+must('<section class="section pay-zero" id="pricing"', '<section class="section pay-zero" id="pricing"')
 must('<section class="section contact" id="contact"', stop(0.96, 'horizon', '<div class="rv-cap"><h2 class="rvx-serif">Your Business.<br>Your Vision.<br>Our Expertise.</h2><a href="#contact" class="rvx-btn glowline">Start Your Project ' + ARROW + '</a></div>', 'rv-stop tall') + '<section class="section contact" id="contact"')
 
 # script + 3D toggle
@@ -201,11 +201,25 @@ for _pat in ['<section class="work" id="work"', '<section class="section band-da
              '<section class="section owners" id="owners"', '<section class="section" id="local"', '<section class="section" id="faq"']:
     out = _drop(out, _pat)
 a, b = _block(out, '<div class="rv-stop tall" data-rv="0.22" data-id="devices">')
-out = out[:a] + '<div class="rv-stop fly" data-rv="0.22" data-id="devices"></div>' + out[b:]
+out = out[:a] + out[b:]
 for _id in ('faq', 'owners', 'local', 'compare', 'why-us', 'pricing'):
     out = out.replace(f'href="#{_id}"', 'href="#contact"')
 out = out.replace('href="#demos"', 'href="#showcase"').replace('href="#work"', 'href="#showcase"')
 out = out.replace('<h2>What Missing a Website Costs You</h2>', '<h2>Customers search before they visit. Be the one they find.</h2>')
+
+a, b = _block(out, '<div class="rv-stop tall" data-rv="0.96" data-id="horizon">')
+out = out[:a] + out[b:]
+# showcase: no pinned scroll space. Arrows and a slow autoplay flip the laptop and phone together.
+must("const sec=$('#showcase'); if(!sec) return;", "const sec=null; if(!sec) return;")
+out = out.replace('<div class="mac-progress"', '<div class="rvx-arrows mac-arrows"><button type="button" class="prev" aria-label="Previous">' + ARROW + '</button><button type="button" class="next" aria-label="Next">' + ARROW + '</button></div><div class="mac-progress"', 1)
+must('<script type="module" src="/preview/river/river.js"></script>', """<script>
+(function(){var sec=document.getElementById('showcase');if(!sec)return;var scr=[].slice.call(sec.querySelectorAll('.mbs')),ph=[].slice.call(sec.querySelectorAll('.mps')),dots=[].slice.call(sec.querySelectorAll('.mac-progress i')),i=0,t;
+function go(n){i=(n+scr.length)%scr.length;[scr,ph,dots].forEach(function(l){l.forEach(function(e,k){e.classList.toggle('on',k===i);});});}
+function stop(){clearInterval(t);}
+sec.querySelector('.mac-arrows .prev').addEventListener('click',function(){stop();go(i-1);});sec.querySelector('.mac-arrows .next').addEventListener('click',function(){stop();go(i+1);});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){if(!document.hidden)go(i+1);},5000);go(0);})();
+</script>
+<script type="module" src="/preview/river/river.js"></script>""")
 
 dest = ROOT / 'preview' / 'river' / 'index.html'
 dest.write_text(out)
