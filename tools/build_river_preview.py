@@ -272,7 +272,7 @@ _d = 0
 for _m in re.finditer(r'<(/?)div\b[^>]*>', out[_a:]):
     _d += -1 if _m.group(1) else 1
     if _d == 0:
-        _blk = out[_a:_a + _m.end()]; out = out[:_a] + out[_a + _m.end():]
+        _blk = out[_a:_a + _m.end()].replace('pr-terms reveal', 'pr-terms', 1); out = out[:_a] + out[_a + _m.end():]
         break
 _t = out.find('<div class="pz-toggle"')
 out = out[:_t] + _blk + '\n    ' + out[_t:]
