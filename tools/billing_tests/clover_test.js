@@ -74,6 +74,13 @@ ok('Asks Clover to print it in the kitchen',/print_event$/.test(pe.u)&&pe.b.orde
 ok('Logged as Pay at pickup',H.sheets['Restaurant Orders'].rows.at(-1)[17]==='Pay at pickup');
 ok('Pay at pickup is pickup only',(()=>{ clr(); const m2=H.mails.length; P({action:'rest_code',contact:'guest@example.com',agree:true,terms:T_V}); const v3=P({action:'rest_verify',contact:'guest@example.com',code:(H.mails[m2].subject.match(/\d{6}/)||[])[0]});
   return P(Object.assign({},base,{idem:idem(),mtoken:v3.mtoken,payAt:'pickup',mode:'delivery',addr:'1 Main St'})).error==='laterpickup'; })());
+ok('Delivery test switch off by default: delivery not offered',P({action:'rest_config'}).delivery===false);
+ok('Owner turns on test delivery',B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverDelTest:'yes'}).ok&&P({action:'rest_config'}).delivery===true);
+{ clr(); const m3=H.mails.length; P({action:'rest_code',contact:'guest@example.com',agree:true,terms:T_V}); const v4=P({action:'rest_verify',contact:'guest@example.com',code:(H.mails[m3].subject.match(/\d{6}/)||[])[0]});
+  const n1=RS.length; const D=P(Object.assign({},base,{idem:idem(),mtoken:v4.mtoken,payAt:'pickup',mode:'delivery',provider:'uber',addr:'123 Main St'}));
+  const dk=RS[n1], dl=RS[n1+1];
+  ok('Delivery test order goes to the register: DELIVERY title, address in note, delivery fee line, totals add up',D.ok&&D.later&&D.order.mode==='delivery'&&/DELIVERY - PAY ON DELIVERY/.test(dk.b.title)&&/123 Main St/.test(dk.b.note)&&dl.b.items.some(i=>i.name==='Delivery fee'&&i.price===Math.round(D.order.del*100))&&dl.b.items.reduce((a,x)=>a+x.price,0)===dk.b.total,JSON.stringify(D)+JSON.stringify(dk.b)); }
+ok('Turning it off removes delivery again',B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverDelTest:'no'}).ok&&P({action:'rest_config'}).delivery===false);
 ok('Back to test mode works',B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverMode:'sandbox'}).ok&&!P({action:'rest_config'}).live);
 
 R.forEach(x=>console.log((x.c?'PASS ':'FAIL ')+x.n+(x.c?'':'  '+x.i.slice(0,600))));

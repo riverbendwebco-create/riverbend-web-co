@@ -14230,8 +14230,8 @@ function tableOrder(C){
     const cardHost=h('div',{class:'tr-sqcard'});
     const pay=h('div',{class:'tr-pay'},h('div',{class:'tr-pay-h'},h('b',null,'Payment'),h('span',null,'Secured by '+POS+'')),
       LIVE.on&&LIVE.clover?h('div',{class:'tr-pay-box'},
-        LIVE.payLater&&LIVE.payNow?h('div',{class:'tr-tips'},h('div',null,...[['pickup','Pay at pickup'],['now','Pay now online']].map(([k,l])=>h('button',{type:'button',class:payAt()===k?'on':null,onclick:()=>{ S.payAt=k; save(); drawCart(); }},l)))):null,
-        h('p',null,payAt()==='pickup'?'Your order goes straight to the kitchen. Pay at the counter when you pick it up.':'After you tap Place order you pay on Clover’s secure checkout page (card, Apple Pay or Google Pay), then come right back here to track your order.'),LIVE.test?h('p',{class:'tr-testcard'},'Test mode: this is Clover’s sandbox. Use one of Clover’s test cards. Nothing is really charged.'):null)
+        LIVE.payLater&&LIVE.payNow?h('div',{class:'tr-tips'},h('div',null,...[['pickup',S.mode==='delivery'?'Pay on delivery':'Pay at pickup'],['now','Pay now online']].map(([k,l])=>h('button',{type:'button',class:payAt()===k?'on':null,onclick:()=>{ S.payAt=k; save(); drawCart(); }},l)))):null,
+        h('p',null,payAt()==='pickup'?(S.mode==='delivery'?'Your order goes straight to the kitchen. Pay when it arrives.':'Your order goes straight to the kitchen. Pay at the counter when you pick it up.'):'After you tap Place order you pay on Clover’s secure checkout page (card, Apple Pay or Google Pay), then come right back here to track your order.'),LIVE.test?h('p',{class:'tr-testcard'},'Test mode: this is Clover’s sandbox. Use one of Clover’s test cards. Nothing is really charged.'):null)
       :LIVE.on?h('div',{class:'tr-pay-box'},cardHost,LIVE.test?h('p',{class:'tr-testcard'},'Test mode: use card 4111 1111 1111 1111, any future date, CVV 111, ZIP 12345. Nothing is really charged.'):null)
       :h('div',{class:'tr-pay-box'},h('div',{class:'tr-card'},h('span',null,'Card number'),h('span',null,'MM / YY'),h('span',null,'CVV'),h('span',null,'ZIP')),
         h('p',null,'Demo: no card needed and nothing is charged. On the live site this is '+POS+'’s secure card form with Apple Pay and Google Pay.')));
@@ -14296,11 +14296,11 @@ function tableOrder(C){
     const r=await post({action:'rest_order',idem:liveIdem,name:info.name,phone:info.phone,email:info.email,notes:info.notes,mode:S.mode,provider:S.provider,addr:S.addr,
       payAt:payAt(),tip:Math.round(S.tip*100),reward:T.rw&&T.rw.amt?S.reward:'',mtoken:mtoken,items:S.cart.map(l=>({id:String(l.id).replace(/^c/,'m'),qty:l.qty}))});
     if(r.ok&&r.later){ liveIdem=''; const o=r.order;
-      S.orders.unshift({id:o.no,key:o.key,live:true,stage:1,at:Date.now(),mode:'pickup',provider:o.prov,addr:'',name:info.name,notes:info.notes,
-        lines:o.lines.map(l=>({name:l.name,qty:l.qty,price:l.price/100})),sub:o.sub,disc:o.disc,reward:o.reward,tax:o.tax,del:0,tip:o.tip,total:o.total,eta:o.eta,miles:0,pts:0,receipt:'',speed:1});
+      S.orders.unshift({id:o.no,key:o.key,live:true,stage:1,at:Date.now(),mode:o.mode,provider:o.prov,addr:o.addr,name:info.name,notes:info.notes,
+        lines:o.lines.map(l=>({name:l.name,qty:l.qty,price:l.price/100})),sub:o.sub,disc:o.disc,reward:o.reward,tax:o.tax,del:o.del,tip:o.tip,total:o.total,eta:o.eta,miles:o.miles,pts:0,receipt:'',speed:1});
       S.orders=S.orders.slice(0,10); S.cart=[]; S.reward=''; mtoken=''; S.lm=null; save();
       closeCart(); refresh(); openTrack(o.no);
-      toast('Order sent to the kitchen','Order #'+o.no+' is on its way to the kitchen. Pay '+trMoney(o.total)+' at the counter when you pick it up.',8000);
+      toast('Order sent to the kitchen','Order #'+o.no+' is on its way to the kitchen. Pay '+trMoney(o.total)+(o.mode==='delivery'?' when it arrives.':' at the counter when you pick it up.'),8000);
       return ''; }
     if(!r.ok||!r.redirect){
       if(r.error!=='network') liveIdem='';

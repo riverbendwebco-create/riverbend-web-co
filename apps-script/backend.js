@@ -1921,7 +1921,7 @@ var BILL_TIERS = {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-06c2';
+var BILL_VERSION = '2026-12-06c3';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -3927,7 +3927,7 @@ function rest_(d) {
 function restConfig_(S, c) {
   if (c.pos === 'clover') return { ok: true, v: REST_V, live: c.ready, test: c.env === 'sandbox', pos: 'clover', payNow: !!c.key, payLater: !!c.restKey, appId: '', locationId: '',
     tax: S.cfg.tax, prep: S.cfg.prep, menu: S.cfg.menu.map(function (m, i) { return { id: 'm' + i, name: m[1], price: m[2] / 100 }; }),
-    terms: REST_TERMS_V, delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes', sms: c.env === 'sandbox' };
+    terms: REST_TERMS_V, delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes' || (!!c.restKey && cloverDelTest_(S.id)), delTest: !!c.restKey && cloverDelTest_(S.id), sms: c.env === 'sandbox' };
   return { ok: true, v: REST_V, live: c.ready, test: c.env === 'sandbox', appId: c.ready ? c.app : '', locationId: c.ready ? c.loc : '',
     tax: S.cfg.tax, prep: S.cfg.prep, menu: S.cfg.menu.map(function (m, i) { return { id: 'm' + i, name: m[1], price: m[2] / 100 }; }),
     terms: REST_TERMS_V, delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes',
@@ -4086,6 +4086,7 @@ function restOrder_(S, c, d) {
    to Clover. Clover sends them back to the order page, which confirms the order and adds the points.
    Keys are entered by the owner on /restaurant and live in Script Properties (per restaurant, per environment). */
 function cloverKey_(id) { return String(id).replace(/[^a-z0-9]/gi, '_').toUpperCase().slice(0, 40); }
+function cloverDelTest_(id) { return PropertiesService.getScriptProperties().getProperty('REST_CLOVER_DELTEST_' + cloverKey_(id)) === 'yes'; }
 function cloverConn_(id) {
   var p = PropertiesService.getScriptProperties(), K = cloverKey_(id);
   var env = p.getProperty('REST_CLOVER_ENV_' + K) === 'production' ? 'production' : 'sandbox', E = env.toUpperCase();
@@ -4108,7 +4109,8 @@ function cloverRest_(c, method, path, body) {
 function restOrderClover_(S, c, d) {
   var later = d.payAt === 'pickup';
   if (!c.ready || (later ? !c.restKey : !c.key)) return { ok: false, error: 'notready' };
-  if (later && d.mode === 'delivery') return { ok: false, error: 'laterpickup' };
+  var delTest = later && d.mode === 'delivery' && cloverDelTest_(S.id);
+  if (later && d.mode === 'delivery' && !delTest) return { ok: false, error: 'laterpickup' };
   if (!/^[A-Za-z0-9\-]{16,64}$/.test(String(d.idem || ''))) return { ok: false, error: 'bad' };
   var name = String(d.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
   var phone = restContact_(d.phone), email = d.email ? restContact_(d.email) : null;
@@ -4116,7 +4118,7 @@ function restOrderClover_(S, c, d) {
   if (!phone || phone.kind !== 'phone') return { ok: false, error: 'phone' };
   if (d.email && (!email || email.kind !== 'email')) return { ok: false, error: 'email' };
   var notes = String(d.notes || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 140);
-  if (d.mode === 'delivery' && c.env !== 'sandbox' && PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') !== 'yes') return { ok: false, error: 'nodelivery' };
+  if (d.mode === 'delivery' && !delTest && c.env !== 'sandbox' && PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') !== 'yes') return { ok: false, error: 'nodelivery' };
   var cache = CacheService.getScriptCache(), done = cache.get('ro_' + d.idem);
   if (done) return JSON.parse(done);
   if (!restLimit_('order:' + phone.v, 6, 600) || !restLimit_('orderall', 120, 600)) return { ok: false, error: 'busy' };
@@ -4165,27 +4167,29 @@ function restOrderClover_(S, c, d) {
 /* Pay at pickup: the order goes straight onto the restaurant's Clover register (Orders app) as an open order with the
    real items and total; the customer pays at the counter. Needs the restaurant's REST API token with Orders read + write. */
 function restCloverLater_(S, c, d, T, member, no, key, name, phone, email, notes, items, cache) {
-  var title = ('WEB ORDER #' + no + ' - PAY AT PICKUP - ' + name).slice(0, 127);
-  var note = ('Web order #' + no + ' | PAY AT PICKUP | ' + name + ' ' + '(' + phone.v.slice(0, 3) + ') ' + phone.v.slice(3, 6) + '-' + phone.v.slice(6) + ' | Total due $' + (T.total / 100).toFixed(2) + (notes ? ' | ' + notes : '')).slice(0, 255);
+  var del = T.mode === 'delivery', how = del ? 'DELIVERY - PAY ON DELIVERY' : 'PAY AT PICKUP';
+  var title = ('WEB ORDER #' + no + ' - ' + how + ' - ' + name).slice(0, 127);
+  var note = ('Web order #' + no + ' | ' + how + (del ? ' to ' + String(d.addr).slice(0, 100) + ' (no driver booked yet)' : '') + ' | ' + name + ' ' + '(' + phone.v.slice(0, 3) + ') ' + phone.v.slice(3, 6) + '-' + phone.v.slice(6) + ' | Total due $' + (T.total / 100).toFixed(2) + (notes ? ' | ' + notes : '')).slice(0, 255);
   var mk = cloverRest_(c, 'post', '/orders', { state: 'open', title: title, note: note, total: T.total });
   if (!mk.ok || !mk.data.id) return { ok: false, error: 'clover', detail: mk.status + ' ' + mk.text };
   var oid = mk.data.id, li = [];
   T.lines.forEach(function (l) { for (var q = 0; q < l.qty; q++) li.push({ name: l.name, price: l.price }); });
   if (T.disc) li.push({ name: 'Reward: ' + T.rw.label, price: -T.disc });
   if (T.tax) li.push({ name: 'Sales tax ' + S.cfg.tax + '%', price: T.tax });
+  if (del && T.del) li.push({ name: 'Delivery fee', price: T.del });
   if (T.tip) li.push({ name: 'Tip', price: T.tip });
   var add = cloverRest_(c, 'post', '/orders/' + oid + '/bulk_line_items', { items: li });
   var pr = cloverRest_(c, 'post', '/print_event', { orderRef: { id: oid } });   // ask Clover to print it on their order printer (best effort)
-  var rec = { no: no, site: S.id, env: c.env, pos: 'clover', payAt: 'pickup', paid: false, at: new Date().toISOString(), mode: 'pickup', prov: T.prov, addr: '',
+  var rec = { no: no, site: S.id, env: c.env, pos: 'clover', payAt: del ? 'delivery' : 'pickup', paid: false, at: new Date().toISOString(), mode: T.mode, prov: T.prov, addr: del ? String(d.addr).slice(0, 120) : '',
     lines: T.lines.map(function (l) { return { name: l.name, qty: l.qty, price: l.price }; }), sub: T.sub, disc: T.disc, reward: T.rw && T.disc ? T.rw.label : '', rwPts: 0,
-    tax: T.tax, del: 0, tip: T.tip, total: T.total, pts: 0, member: member.id, eta: S.cfg.prep, miles: 0, order: oid, payment: '', session: '', receipt: '', printed: pr.ok, items: add.ok };
+    tax: T.tax, del: del ? T.del : 0, tip: T.tip, total: T.total, pts: 0, member: member.id, eta: del && T.q ? T.q[T.prov].eta : S.cfg.prep, miles: del && T.q ? T.q.miles : 0, order: oid, payment: '', session: '', receipt: '', printed: pr.ok, items: add.ok };
   var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS);
-  sh.appendRow([new Date(), S.cfg.name, rec.no, 'Pickup', '', restSafe_(name), '(' + phone.v.slice(0, 3) + ') ' + phone.v.slice(3, 6) + '-' + phone.v.slice(6), restSafe_(email ? email.v : ''),
-    restSafe_(rec.lines.map(function (l) { return l.qty + ' ' + l.name; }).join(', ')), rec.sub / 100, rec.disc ? -rec.disc / 100 : '', rec.tax / 100, 0, rec.tip / 100, rec.total / 100, 0,
-    'Clover order ' + oid, 'Pay at pickup' + (add.ok ? '' : ' (items not added: ' + add.status + ')') + (pr.ok ? '' : ' (not printed)'), '', c.env === 'production' ? 'Live' : 'Test', sha256Hex_('rk:' + key), JSON.stringify(rec)]);
+  sh.appendRow([new Date(), S.cfg.name, rec.no, del ? 'Delivery (test, no driver)' : 'Pickup', '', restSafe_(name), '(' + phone.v.slice(0, 3) + ') ' + phone.v.slice(3, 6) + '-' + phone.v.slice(6), restSafe_(email ? email.v : ''),
+    restSafe_(rec.lines.map(function (l) { return l.qty + ' ' + l.name; }).join(', ')), rec.sub / 100, rec.disc ? -rec.disc / 100 : '', rec.tax / 100, rec.del / 100, rec.tip / 100, rec.total / 100, 0,
+    'Clover order ' + oid, (del ? 'Pay on delivery' : 'Pay at pickup') + (add.ok ? '' : ' (items not added: ' + add.status + ')') + (pr.ok ? '' : ' (not printed)'), '', c.env === 'production' ? 'Live' : 'Test', sha256Hex_('rk:' + key), JSON.stringify(rec)]);
   CacheService.getScriptCache().remove('rs_' + sha256Hex_('rs:' + d.mtoken));
-  var out = { ok: true, later: true, order: { no: no, key: key, mode: 'pickup', prov: T.prov, addr: '', lines: rec.lines, sub: rec.sub / 100, disc: rec.disc / 100, reward: rec.reward,
-    tax: rec.tax / 100, del: 0, tip: rec.tip / 100, total: rec.total / 100, pts: 0, eta: rec.eta, miles: 0, receipt: '' }, member: restMemberView_(member) };
+  var out = { ok: true, later: true, order: { no: no, key: key, mode: rec.mode, prov: T.prov, addr: rec.addr, lines: rec.lines, sub: rec.sub / 100, disc: rec.disc / 100, reward: rec.reward,
+    tax: rec.tax / 100, del: rec.del / 100, tip: rec.tip / 100, total: rec.total / 100, pts: 0, eta: rec.eta, miles: rec.miles, receipt: '' }, member: restMemberView_(member) };
   cache.put('ro_' + d.idem, JSON.stringify(out), 900);
   return out;
 }
@@ -4258,7 +4262,7 @@ function restSettingsView_() {
   var pp = PropertiesService.getScriptProperties();
   out.clover = Object.keys(REST_SITES).filter(function (k) { return REST_SITES[k].pos === 'clover'; }).map(function (k) {
     var K = cloverKey_(k), c = cloverConn_(k), mid = function (E) { var m = pp.getProperty('REST_CLOVER_MID_' + K + '_' + E) || ''; return m ? m.slice(0, 4) + '...' + m.slice(-2) : ''; };
-    return { site: k, name: REST_SITES[k].name, env: c.env, sandbox: { connected: !!pp.getProperty('REST_CLOVER_KEY_' + K + '_SANDBOX'), mid: mid('SANDBOX') },
+    return { site: k, name: REST_SITES[k].name, env: c.env, delTest: cloverDelTest_(k), sandbox: { connected: !!pp.getProperty('REST_CLOVER_KEY_' + K + '_SANDBOX'), mid: mid('SANDBOX') },
       production: { connected: !!pp.getProperty('REST_CLOVER_KEY_' + K + '_PRODUCTION'), orders: !!pp.getProperty('REST_CLOVER_REST_' + K + '_PRODUCTION'), mid: mid('PRODUCTION') } };
   });
   return out;
@@ -4312,6 +4316,7 @@ function restSettings_(d, me) {
       if (!test.ok) return { ok: false, error: 'clover', detail: 'Clover said ' + test.status + (test.status === 401 ? ' (check the private key and that it is a Hosted Checkout token for this ' + (cenv === 'production' ? 'live' : 'sandbox') + ' merchant)' : '') + '. ' + test.text };
       p.setProperty('REST_CLOVER_MID_' + K + '_' + CE, mid); p.setProperty('REST_CLOVER_KEY_' + K + '_' + CE, ck);
     }
+    if (d.cloverDelTest === 'yes' || d.cloverDelTest === 'no') p.setProperty('REST_CLOVER_DELTEST_' + K, d.cloverDelTest);
     if (d.cloverMode === 'production') {
       if (String(d.confirmText || '') !== 'GO LIVE') return { ok: false, error: 'confirm' };
       if (!p.getProperty('REST_CLOVER_KEY_' + K + '_PRODUCTION') && !p.getProperty('REST_CLOVER_REST_' + K + '_PRODUCTION')) return { ok: false, error: 'notready' };
