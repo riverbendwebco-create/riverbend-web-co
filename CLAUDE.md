@@ -22,6 +22,7 @@ Key reminders:
 ## Owen's pull requests (auto-merge)
 - `.github/workflows/auto-merge-demos.yml` auto-approves and merges PRs from `oseffrood9681-web` when every changed file is under `demo/`, `tools/demo_template.js` or `tools/build_demo.py`. Draft PRs are skipped.
 - PRs that touch anything else (index.html, studio/, apps-script/, .github/) still need Kruz's approval. Keep it that way: backend.js runs as Kruz's Google account.
+- PRs from `therayally` (Ray, co-owner) auto-merge too (Kruz, Dec 7, 2026), unless they touch `apps-script/`, `.github/`, the live homepage `index.html`, or `billing/`, `pay/`, `login/`, `sales/`; those still need Kruz's approval. Moved files count by their old name too.
 - Demo data updates go in `demo/data/seeds.json` (fetched by backend.js, cached 5 min, each key runs once). New per-demo fields go under `x`. See DESIGN_TEAM.md. Do not put seed data back into backend.js.
 
 ## riverbendwebcoleads (/leads)
