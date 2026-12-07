@@ -198,11 +198,11 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B1220;color:#CBD5E1;font-size:.8rem;text-align:center;padding:8px 14px}
 .vp-flag a{color:#BFDBFE}
 .o2-foot{padding-bottom:70px}
-.vp-soc{position:absolute;top:24px;left:28px;z-index:3;display:flex;flex-direction:column;gap:10px}
+.vp-soc{display:flex;justify-content:center;gap:12px;margin-top:22px}
 .vp-s{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:3px;color:#fff;background:rgba(8,13,24,.25);transition:background .2s,border-color .2s}
 a.vp-s:hover{background:#1D4ED8;border-color:#1D4ED8}
 .vp-s svg{width:20px;height:20px}
-@media (max-width:700px){.vp-soc{top:16px;left:12px;gap:8px}.vp-s{width:34px;height:34px}.o2-hnav{padding-left:56px!important;padding-right:8px!important}.o2-hnav i{font-size:1.3rem!important}.vp-s svg{width:18px;height:18px}}
+@media (max-width:700px){.vp-soc{gap:10px;margin-top:18px}.vp-s{width:34px;height:34px}.vp-s svg{width:18px;height:18px}}
 .vp-herobg{background-image:url('/preview/vela/img/dubuque-hero.webp');background-position:center 62%!important}
 @media (max-width:700px){.vp-herobg{background-image:url('/preview/vela/img/dubuque-hero-m.webp?v=3');background-position:center 50%!important}}
 .o2-hero-shade{background:linear-gradient(180deg,rgba(8,13,24,.55) 0%,rgba(8,13,24,.25) 30%,rgba(8,13,24,.35) 62%,rgba(8,13,24,.82) 100%)!important}
@@ -258,12 +258,6 @@ a.vp-cbox:hover{border-color:#1D4ED8;transform:translateY(-3px);box-shadow:0 18p
 <section class="o2-hero" id="o2-top">
   <div class="o2-hero-bg vp-herobg"></div>
   <div class="o2-hero-shade"></div>
-  <!-- Social links: put each account URL in data-href. Icons are not clickable until a URL is set. -->
-  <div class="vp-soc" aria-label="Riverbend on social media">
-    <span class="vp-s" data-href="" aria-label="Riverbend Web Co. on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></span>
-    <span class="vp-s" data-href="" aria-label="Riverbend Web Co. on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.5a5.9 5.9 0 1 0 5 5.8V9.1a7.6 7.6 0 0 0 4.4 1.4V7.4a4.4 4.4 0 0 1-4.4-4.4z"/></svg></span>
-    <span class="vp-s" data-href="" aria-label="Riverbend Web Co. on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
-  </div>
   <nav class="o2-hnav" aria-label="Sections">
     <button type="button" data-go="o2-gal"><i>Our Work</i><small>Portfolio</small></button>
     <button type="button" data-go="o2-menu"><i>Plans</i><small>Pricing</small></button>
@@ -275,6 +269,12 @@ a.vp-cbox:hover{border-color:#1D4ED8;transform:translateY(-3px);box-shadow:0 18p
     <h1 class="vp-hname">Riverbend Web Co.</h1>
     <p class="o2-sub">Custom Websites · Dubuque, Iowa</p>
     <p class="o2-open">Veteran-owned. $0 down to start.</p>
+    <!-- Social links: put each account URL in data-href. Icons are not clickable until a URL is set. -->
+  <div class="vp-soc" aria-label="Riverbend on social media">
+    <span class="vp-s" data-href="" aria-label="Riverbend Web Co. on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></span>
+    <span class="vp-s" data-href="" aria-label="Riverbend Web Co. on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3h-3.1v12.3a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.5a5.9 5.9 0 1 0 5 5.8V9.1a7.6 7.6 0 0 0 4.4 1.4V7.4a4.4 4.4 0 0 1-4.4-4.4z"/></svg></span>
+    <span class="vp-s" data-href="" aria-label="Riverbend Web Co. on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
+  </div>
   </div>
 </section>
 
