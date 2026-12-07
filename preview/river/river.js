@@ -173,7 +173,7 @@ function slab(w, h, depth, r, mat) { const g = new THREE.ExtrudeGeometry(rrect(w
 const alu = new THREE.MeshPhysicalMaterial({ color: 0xe3e4e6, metalness: 1, roughness: 0.32, envMapIntensity: 1.0 });
 const darkAlu = new THREE.MeshPhysicalMaterial({ color: 0x3a3c40, metalness: 1, roughness: 0.28, envMapIntensity: 1.0 });
 const glass = new THREE.MeshPhysicalMaterial({ color: 0x050608, metalness: 0.2, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05 });
-const devices = new THREE.Group(); devScene.add(devices);
+const devices = new THREE.Group(); devices.visible = false; devScene.add(devices);   // device mockups are real frame images in the page now, not a 3D imitation
 const laptop = new THREE.Group();
 const base = slab(3.2, 2.2, 0.09, 0.12, alu); base.rotation.x = -Math.PI / 2; laptop.add(base);
 const kbTex = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 400; const g = c.getContext('2d');

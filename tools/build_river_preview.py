@@ -28,7 +28,7 @@ if not body:
     sys.exit('build_river_preview: no <body>')
 ctl = ('\n<canvas id="rvCanvas" aria-hidden="true"></canvas><div class="rv-veil" aria-hidden="true"></div>\n'
        '<div class="rv-ctl" role="group" aria-label="Page shortcuts">'
-       '<a class="rv-skip" href="#pricing">Skip to pricing</a>'
+       
        '<a class="rv-skip" href="#contact">Contact</a>'
        '<button type="button" id="rvToggle">Turn off 3D</button></div>\n')
 out = out[:body.end()] + ctl + out[body.end():]
@@ -57,10 +57,7 @@ WAVE = ('<svg class="rvx-wave" viewBox="0 0 120 60" aria-hidden="true"><path d="
         '<path d="M4 41c20-14 40-14 58 0s38 14 54 0" fill="none" stroke="#60a5fa" stroke-width="7" stroke-linecap="round"/>'
         '<path d="M4 52c20-14 40-14 58 0s38 14 54 0" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/></svg>')
 LOGO = '<a class="rvx-logo" href="#top" aria-label="Riverbend Web Co. home"><svg class="rw" viewBox="0 0 1115 562" aria-hidden="true"><use href="#rw-dark"/></svg><span>Riverbend Web Co.<small>Dubuque, Iowa</small></span></a>'
-NAV = ('<header class="rvx-nav"><div class="rvx-nav-in">' + LOGO + '<nav aria-label="Main"><a href="#top">Home</a>'
-  '<span class="rvx-dd"><button type="button" aria-haspopup="true">Services <i></i></button><span class="rvx-menu"><a href="#how">How it works</a><a href="#compare">Website vs. Facebook</a><a href="#demos">Demo styles</a><a href="#pricing">Packages</a></span></span>'
-  '<a href="#demos">Demo Styles</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#why-us">Cybersecurity</a>'
-  '<span class="rvx-dd"><button type="button" aria-haspopup="true">About <i></i></button><span class="rvx-menu"><a href="#owners">Meet the owners</a><a href="#local">Built in Dubuque</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></span></span>'
+NAV = ('<header class="rvx-nav"><div class="rvx-nav-in">' + LOGO + '<nav aria-label="Main"><a href="#showcase">Our Work</a><a href="#how">How It Works</a><a href="#reviews">Reviews</a>'
   '</nav><a class="rvx-navbtn" href="#contact">Get a Free Web Preview</a></div></header>\n')
 UNS = lambda i: f'https://images.unsplash.com/photo-{i}?auto=format&fit=crop&w=700&q=70'
 # Device mockups: every screen is a headless-Chrome capture at the device's real viewport
@@ -194,6 +191,21 @@ out = out[:a] + '<div class="mb"><div class="mb-lid"><span class="dv-mbp"><span 
 a, b = _block(out, '<div class="mp-screen">')
 out = out[:a] + '<div class="mp-screen">' + ''.join(
     f'<div class="mps{" on" if i == 0 else ""}" data-s="{i}"><span class="mp-sbs" style="--sb:{_top_color(img.replace(".webp", "-m.webp"))[0]};--fg:{_top_color(img.replace(".webp", "-m.webp"))[1]}">{sbsvg()}</span><img src="{img.replace(".webp", "-m.webp")}" alt="" width="786" height="1596" decoding="async"></div>' for i, (img, alt) in enumerate(SHOW)) + '</div>' + out[b:]
+
+# ---- compress: one hook, proof, how it works, one call to action. Pricing lives in the hero only. ----
+def _drop(html, pat, tag='section'):
+    a, b = _block(html, pat, tag)
+    return html[:a] + html[b:]
+for _pat in ['<section class="work" id="work"', '<section class="section band-dark wu" id="why-us"', '<section class="section bg-soft" id="compare"',
+             '<section class="section demos band-dark" id="demos"', '<section class="own-work"', '<section class="section pay-zero" id="pricing"',
+             '<section class="section owners" id="owners"', '<section class="section" id="local"', '<section class="section" id="faq"']:
+    out = _drop(out, _pat)
+a, b = _block(out, '<div class="rv-stop tall" data-rv="0.22" data-id="devices">')
+out = out[:a] + '<div class="rv-stop fly" data-rv="0.22" data-id="devices"></div>' + out[b:]
+for _id in ('faq', 'owners', 'local', 'compare', 'why-us', 'pricing'):
+    out = out.replace(f'href="#{_id}"', 'href="#contact"')
+out = out.replace('href="#demos"', 'href="#showcase"').replace('href="#work"', 'href="#showcase"')
+out = out.replace('<h2>What Missing a Website Costs You</h2>', '<h2>Customers search before they visit. Be the one they find.</h2>')
 
 dest = ROOT / 'preview' / 'river' / 'index.html'
 dest.write_text(out)
