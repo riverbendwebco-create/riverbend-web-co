@@ -84,15 +84,15 @@ a:hover>.rvx-circ{background:rgba(255,255,255,.16)}
 .rvx-lap:hover .dv-scr img{transform:scale(1.04)}
 
 /* ---------- iPhone (same build as the homepage showcase) ---------- */
-.dv-iph{position:relative;display:block;aspect-ratio:9/19.3;border-radius:15%/7%;padding:3.2%;background:linear-gradient(145deg,#4b5563,#0b0f17 40%,#1f2937);box-shadow:0 0 0 1.5px #9ca3af,0 30px 60px -20px rgba(0,0,0,.8)}
+.dv-iph{position:relative;display:block;aspect-ratio:9/19.3;border-radius:15%/7%;padding:1.9%;background:linear-gradient(145deg,#4b5563,#0b0f17 40%,#1f2937);box-shadow:0 0 0 1.5px #9ca3af,0 30px 60px -20px rgba(0,0,0,.8)}
 .dv-iph::before{content:"";position:absolute;right:-3px;top:24%;width:3px;height:12%;border-radius:2px;background:#4b5563}
-.dv-iscr{position:relative;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;border-radius:12.5%/5.8%;background:var(--sb,#000)}
-.dv-sb{position:relative;flex:none;display:block;height:0;padding-top:13%;background:var(--sb,#000)}
+.dv-iscr{position:relative;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;border-radius:13.5%/6.3%;background:var(--sb,#000)}
+.dv-sb{position:relative;flex:none;display:block;height:0;padding-top:9.5%;background:var(--sb,#000)}
 .dv-pg{position:relative;flex:1;display:block;overflow:hidden;background:var(--sb,#000)}
-.dv-pg img{display:block;width:100%;height:auto}
+.dv-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 .dv-iscr iframe{display:none;position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
 .phone-frame .dv-iscr iframe{display:block}.phone-frame .dv-pg img{visibility:hidden}
-.dv-island{position:absolute;z-index:1;top:28%;left:50%;width:34%;height:52%;transform:translateX(-50%);background:#000;border-radius:999px}
+.dv-island{position:absolute;z-index:1;top:30%;left:50%;width:31%;height:50%;transform:translateX(-50%);background:#000;border-radius:999px}
 
 /* ---------- cybersecurity: just the shield and the words ---------- */
 .rvx-sec{position:relative;display:flex;align-items:center;gap:clamp(16px,2vw,28px);color:#fff;text-decoration:none;padding-right:44px}
