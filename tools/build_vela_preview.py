@@ -88,6 +88,40 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B1220;color:#CBD5E1;font-size:.8rem;text-align:center;padding:8px 14px}
 .vp-flag a{color:#BFDBFE}
 .o2-foot{padding-bottom:70px}
+.vp-herobg{background-image:url('/preview/vela/img/dubuque-hero.webp');background-position:center 62%!important}
+@media (max-width:700px){.vp-herobg{background-image:url('/preview/vela/img/dubuque-hero-m.webp');background-position:center 55%!important}}
+.o2-hero-shade{background:linear-gradient(180deg,rgba(8,13,24,.55) 0%,rgba(8,13,24,.25) 30%,rgba(8,13,24,.35) 62%,rgba(8,13,24,.82) 100%)!important}
+.vp-faq{border-top:1px solid #E2E8F0}
+.vp-faq-list{max-width:900px;margin-left:auto;margin-right:auto}
+.vp-faq .fq{border-bottom:1px solid #E2E8F0}
+.vp-faq .fq:first-child{border-top:1px solid #E2E8F0}
+.vp-faq summary{list-style:none;display:flex;align-items:baseline;gap:22px;padding:24px 4px;cursor:pointer}
+.vp-faq summary::-webkit-details-marker{display:none}
+.vp-faq .fq-n{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:#1D4ED8;min-width:22px}
+.vp-faq .fq-q{flex:1;font-family:'Lora',Georgia,serif;font-size:1.22rem;color:#0F172A;line-height:1.4}
+.vp-faq .fq-ic{position:relative;width:14px;height:14px;flex:none;align-self:center}
+.vp-faq .fq-ic::before,.vp-faq .fq-ic::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:#0F172A;transition:transform .25s}
+.vp-faq .fq-ic::after{transform:rotate(90deg)}
+.vp-faq details[open] .fq-ic::after{transform:rotate(0)}
+.vp-faq details[open] .fq-q{color:#1D4ED8}
+.vp-faq .fq-a{padding:0 4px 26px 48px;color:#475569;line-height:1.75;font-size:1rem}
+.vp-faq .fq-a p+p,.vp-faq .fq-a ul{margin-top:10px}
+.vp-faq .fq-a ul{padding-left:18px}
+.vp-cgrid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:18px}
+.vp-cbox{position:relative;display:flex;flex-direction:column;gap:6px;padding:30px 28px;border:1px solid #E2E8F0;border-radius:3px;background:#fff;color:#0F172A;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+a.vp-cbox:hover{border-color:#1D4ED8;transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,23,42,.08)}
+.vp-ci{width:46px;height:46px;display:grid;place-items:center;border:1px solid #CBD5E1;border-radius:3px;color:#1D4ED8;margin-bottom:14px}
+.vp-ci svg{width:22px;height:22px}
+.vp-cbox small{font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#64748B}
+.vp-cbox b{font-family:'Lora',Georgia,serif;font-weight:500;font-size:1.55rem;line-height:1.2;word-break:break-word}
+.vp-cbox b.vp-em{font-size:1.22rem;word-break:normal;overflow-wrap:anywhere}
+.vp-cbox em{font-style:normal;color:#475569;font-size:.95rem}
+.vp-cdark{background:#0B1220;border-color:#0B1220;color:#fff}
+.vp-cdark .vp-ci{border-color:rgba(148,163,184,.35);color:#93C5FD}
+.vp-cdark small{color:#94A3B8}.vp-cdark em{color:#CBD5E1}
+.vp-cbtn{margin-top:16px;align-self:flex-start;background:#1D4ED8;color:#fff;border:0;border-radius:3px;padding:13px 20px;font:700 .72rem 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.vp-cbtn:hover{background:#1E40AF}
+@media (max-width:900px){.vp-cgrid{grid-template-columns:1fr}.vp-cbox b{font-size:1.35rem}.vp-faq .fq-q{font-size:1.08rem}.vp-faq summary{gap:14px;padding:20px 2px}.vp-faq .fq-a{padding-left:2px}}
 .vp-hlogo{display:block;width:clamp(150px,20vw,270px);height:auto;margin:0 auto 22px;filter:drop-shadow(0 8px 30px rgba(0,0,0,.45))}
 .vp-hname{font-family:'Lora',Georgia,serif;font-weight:500;font-size:clamp(2.5rem,6.6vw,5.6rem);letter-spacing:-.01em;line-height:1;color:#fff;margin:0;text-shadow:0 6px 40px rgba(0,0,0,.45)}
 .o2-sub{font-family:'Manrope',sans-serif!important;font-weight:600;font-size:clamp(.78rem,1.2vw,.95rem)!important;letter-spacing:.24em!important;color:#BFDBFE;margin-top:20px!important}
@@ -217,6 +251,7 @@ if('IntersectionObserver' in window){
 } else document.querySelectorAll('.rv').forEach(r=>r.classList.add('in'));
 
 /* Lead form: same backend as the homepage form (kind 'lead') */
+document.querySelectorAll('.vp-faq details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) document.querySelectorAll('.vp-faq details').forEach(o=>{ if(o!==d) o.open=false; }); }));
 const RB_FORM_URL='https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec';
 const form=$('#leadForm');
 form.addEventListener('submit',e=>{
@@ -237,13 +272,13 @@ form.addEventListener('submit',e=>{
   try{ if(sessionStorage.getItem('rbVelaIntro')) return; }catch(e){}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const box=el('div','os-intro'), pic=el('div','os-intro-pic'), txt=el('div','os-intro-txt');
-  pic.style.backgroundImage="url('/preview/river/scene/s1.webp')";
+  pic.style.backgroundImage="url('/preview/vela/img/'+(innerWidth<700?'dubuque-hero-m':'dubuque-hero')+'.webp')";
   txt.innerHTML='<svg class="vp-ilogo" viewBox="0 0 1115 562" aria-hidden="true"><use href="#rw-dark"/></svg>'; txt.append(el('span','os-eyebrow','Welcome to'),el('b',null,'Riverbend Web Co.'));
   box.append(pic,txt);
   const done=()=>{ if(box.classList.contains('out')) return; box.classList.add('out'); document.documentElement.classList.remove('os-lock'); setTimeout(()=>box.remove(),300); try{ sessionStorage.setItem('rbVelaIntro','1'); }catch(e){} };
   box.addEventListener('click',done); document.documentElement.classList.add('os-lock'); document.body.append(box);
   const im=new Image(); let go=false; const start=()=>{ if(go) return; go=true; box.classList.add('go'); setTimeout(done,1500); };
-  im.onload=start; im.onerror=done; im.src='/preview/river/scene/s1.webp'; setTimeout(()=>{ if(!go) done(); },1800);
+  im.onload=start; im.onerror=done; im.src='/preview/vela/img/'+(innerWidth<700?'dubuque-hero-m':'dubuque-hero')+'.webp'; setTimeout(()=>{ if(!go) done(); },1800);
 })();
 """
 
@@ -255,6 +290,12 @@ SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 SPRITE = (SPRITE.replace('fill="#3B82F6"', 'fill="#93C5FD"')
                 .replace('fill="#1E293B"', 'fill="#0F172A"').replace('fill="#0052CC"', 'fill="#1D4ED8"'))
 body = SPRITE + body
+# FAQ copied word for word from the live homepage at build time (legal wording must match)
+_fi = _hp.index('<section class="section" id="faq">'); _fj = _hp.index('</section>', _fi)
+_faq = re.findall(r'<details[^>]*>.*?</details>', _hp[_fi:_fj], re.S)
+_faq = [re.sub(r'<svg.*?</svg>', '', d, flags=re.S).replace('<details class="fq" open>', '<details class="fq">') for d in _faq]
+assert len(_faq) >= 10, 'FAQ not found in homepage_source.html'
+body = body.replace('<!--FAQ-->', ''.join(_faq))
 html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
