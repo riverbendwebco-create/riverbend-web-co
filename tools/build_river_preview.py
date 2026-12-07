@@ -93,30 +93,36 @@ SHIELD = ('<svg class="rvx-shield" viewBox="0 0 120 140" aria-hidden="true"><def
           '<rect x="42" y="64" width="36" height="30" rx="5" fill="#bfdbfe"/><path d="M48 64V54a12 12 0 0124 0v10" fill="none" stroke="#bfdbfe" stroke-width="5"/><circle cx="60" cy="77" r="4" fill="#1d4ed8"/><rect x="58" y="78" width="4" height="9" rx="2" fill="#1d4ed8"/></svg>')
 RACKS = '<span class="rvx-racks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
 
+import json
+ITEMS = [
+ ('Cypher', 'Client site', '/img/hero/cypher.webp', 'https://cypher-llc.com/', True),
+ ('G.H.O.S.T.', 'Client site', '/img/hero/ghost.webp', 'https://ghostplatform.ai/', True),
+ ('Chef Nerd AI', 'Client site', '/img/hero/chefnerd.webp', 'https://chefnerdai.com/', True),
+ ('TinyAppCode', 'Client site', '/img/hero/tinyapp.webp', 'https://tinyappcode.com/', True),
+ ('Restaurant', 'Demo style', '/img/hero/s-restaurant.webp', '/demo/?d=sample-restaurant', False),
+ ('Pub', 'Demo style', '/img/hero/s-bar.webp', '/demo/?d=sample-bar', False),
+ ('Contractor', 'Demo style', '/img/hero/s-trade.webp', '/demo/?d=sample-trade', False),
+ ('Lounge', 'Demo style', '/img/hero/s-lounge.webp', '/?preview=lounge', False)]
+def full(u): return u if u.startswith('http') else 'https://riverbendwebco.com' + u
+DATA = json.dumps([{'n': n, 'k': k, 'img': img, 'href': h, 'ext': e, 'live': shot(full(h)), 'phone': mshot(full(h))} for n, k, img, h, e in ITEMS]).replace("'", '&#39;')
+def tab(i, n): return '<button type="button" data-i="%d"%s>%s</button>' % (i, ' class="on"' if i == 0 else '', n)
+STAGE = ('<div class="rvx-stage" data-items=\'' + DATA + '\'>'
+  '<a class="rvx-devwrap" href="https://cypher-llc.com/" target="_blank" rel="noopener" aria-label="Open Cypher">'
+  + mbp('/img/hero/cypher.webp', 'Cypher website on a MacBook') + iph('/img/hero/cypher.webp', 'Cypher website on an iPhone') + '</a>'
+  '<div class="rvx-tabs"><span>Real sites we&rsquo;ve built</span>' + ''.join(tab(i, ITEMS[i][0]) for i in range(4)) + '</div>'
+  '<div class="rvx-tabs"><span>Explore demo styles</span>' + ''.join(tab(i, ITEMS[i][0]) for i in range(4, 8)) + '</div>'
+  '<p class="rvx-now"><b>Cypher</b> <span>Client site</span> <a href="https://cypher-llc.com/" target="_blank" rel="noopener">Visit site ' + ARROW + '</a></p></div>')
 HERO = ('<section class="hero hx rvh rvx" aria-labelledby="rvhTitle"><div class="rvx-in">'
   '<div class="rvx-copy"><p class="rvx-brand">Riverbend Web Co.</p><h1 id="rvhTitle">Websites that bring you <em>customers.</em></h1>'
   '<p class="rvx-sub">Custom websites for small businesses and companies.</p>'
   f'<p class="rvx-trust"><span>{I["star"]}Veteran-Owned</span><span>{I["shield"]}Built by Cybersecurity Experts</span><span>{I["rocket"]}Start for $0 down.</span></p>'
   f'<div class="rvx-ctas"><a href="#contact" class="rvx-btn gold">Get a Free Web Preview {ARROW}</a><a href="#demos" class="rvx-btn line">{I["play"]}See Live Demo Styles</a></div></div>'
-  f'<div class="rvx-panel rvx-demos"><a class="rvx-ph" href="#demos"><span><b>Explore Demo Styles</b><small>See how your business could look online.</small></span>{CIRC}</a><div class="rvx-laps">'
-  + demo('Restaurant', 'Restaurant', 'fork', '/img/hero/s-restaurant.webp', '/demo/?d=sample-restaurant')
-  + demo('Pub', 'Pub', 'beer', '/img/hero/s-bar.webp', '/demo/?d=sample-bar')
-  + demo('Contractor', 'Contractor', 'tools', '/img/hero/s-trade.webp', '/demo/?d=sample-trade')
-  + demo('Lounge', 'Lounge', 'glass', '/img/hero/s-lounge.webp', '/?preview=lounge') + '</div></div>'
-  f'<div class="rvx-panel rvx-work"><a class="rvx-ph" href="#work"><span><b>Real sites we&rsquo;ve built</b><small>Custom, high-performance websites for real businesses and products.</small></span>{CIRC}</a><div class="rvx-laps">'
-  + site('<svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M3 8c5-5 11-5 14 0s9 5 14 0M3 15c5-5 11-5 14 0s9 5 14 0" fill="none" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round"/></svg><b class="cy">CYPHER</b>', 'cube', 'Cypher', 'https://cypher-llc.com/', '/img/hero/cypher.webp')
-  + site(I['shield'] + '<b>G.H.O.S.T.</b>', 'shield', 'G.H.O.S.T.', 'https://ghostplatform.ai/', '/img/hero/ghost.webp')
-  + site(I['hat'] + '<b>Chef Nerd AI</b>', 'hat', 'Chef Nerd AI', 'https://chefnerdai.com/', '/img/hero/chefnerd.webp')
-  + site('<span class="cd">' + I['code'] + '</span><b>TinyAppCode</b>', 'code', 'TinyAppCode', 'https://tinyappcode.com/', '/img/hero/tinyapp.webp') + '</div></div>'
+  + STAGE +
   f'<a class="rvx-sec" href="#why-us">{SHIELD}<span class="rvx-sectx"><b>Cybersecurity <em>Built In</em></b><small>Professional websites designed with real security, not just a pretty design.</small>'
   f'<span class="rvx-checks"><span>{CHECK}Security-focused build practices</span><span>{CHECK}Threat protection &amp; monitoring</span><span>{CHECK}Performance, reliability, and peace of mind</span></span></span>{CIRC}</a>'
   f'<div class="rvx-panel rvx-price"><a class="rvx-ph" href="#pricing"><span><b>Simple, Transparent <em>Pricing</em></b><small>Professional websites with flexible packages. $0 down.</small></span>{CIRC}</a><div class="rvx-tiers">'
   + tier('leaf', 'Starter', 'Everything you need to get your business online.', 109) + tier('bigstar', 'Custom', 'Built for businesses ready to grow.', 179, True)
   + tier('layers', 'Premium', 'Our highest level of service, support, and optimization.', 349) + '</div></div>'
-  f'<div class="rvx-panel rvx-cta"><b>Ready to see what <em>your website</em> could look like?</b><small>Request a free, custom web preview for your business. No obligation.</small>'
-  f'<a href="#contact" class="rvx-btn gold">Get a Free Web Preview {ARROW}</a></div>'
-  + '<div class="rvx-mphone">' + mbp('/img/hero/ghost.webp', 'G.H.O.S.T. website on a MacBook Pro', shot('https://ghostplatform.ai/'))
-  + iph('/img/hero/tinyapp.webp', 'TinyAppCode website on an iPhone', mshot('https://tinyappcode.com/')) + '</div>'
   '</div></section>\n')
 
 a = out.index('<section class="hero hx">'); b = out.index('<section class="reviews" id="reviews"')
@@ -147,6 +153,20 @@ b.textContent=off?'Turn on 3D':'Turn off 3D';document.querySelectorAll('img[data
 (function(){var secs=[].slice.call(document.querySelectorAll('main>section:not(.hero)'));var root=document.documentElement;var t=0;
 function chk(){t=0;var mid=innerHeight/2,on=false;for(var i=0;i<secs.length;i++){var r=secs[i].getBoundingClientRect();if(r.top<mid-80&&r.bottom>mid+80){on=true;break;}}root.classList.toggle('rv-reading',on);}
 addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk);},{passive:true});addEventListener('resize',chk);chk();})();
+</script>
+<script>
+(function(){var st=document.querySelector('.rvx-stage');if(!st)return;var it=JSON.parse(st.dataset.items),i=0,user=false,timer;
+var lap=st.querySelector('.dv-scr img'),ph=st.querySelector('.dv-iscr img'),link=st.querySelector('.rvx-devwrap'),now=st.querySelector('.rvx-now'),btn=[].slice.call(st.querySelectorAll('.rvx-tabs button'));
+var ok={};function probe(u,phone,cb){if(ok[u]!==undefined)return cb(ok[u]);var t=new Image();t.referrerPolicy='no-referrer';t.onload=function(){ok[u]=t.naturalWidth>=(phone?380:1200)&&(!phone||t.naturalHeight>t.naturalWidth);cb(ok[u]);};t.onerror=function(){ok[u]=false;cb(false);};t.src=u;}
+function show(n){i=n;var d=it[n];lap.src=d.img;lap.alt=d.n+' website on a MacBook';st.classList.remove('has-phone');
+ probe(d.live,false,function(g){if(g&&i===n)lap.src=d.live;});
+ probe(d.phone,true,function(g){if(g&&i===n){ph.src=d.phone;ph.alt=d.n+' website on an iPhone';st.classList.add('has-phone');}});
+ link.href=d.href;link.target=d.ext?'_blank':'';link.setAttribute('aria-label','Open '+d.n);
+ now.innerHTML='<b>'+d.n+'</b> <span>'+d.k+'</span> <a href="'+d.href+'"'+(d.ext?' target="_blank" rel="noopener"':'')+'>'+(d.ext?'Visit site':'Open demo')+' &rarr;</a>';
+ btn.forEach(function(b){b.classList.toggle('on',+b.dataset.i===n);});}
+btn.forEach(function(b){b.addEventListener('click',function(){user=true;clearInterval(timer);show(+b.dataset.i);});});
+it.forEach(function(d){probe(d.live,false,function(){});probe(d.phone,true,function(){});});
+show(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){if(!user&&!document.hidden)show((i+1)%it.length);},4500);})();
 </script>
 <script type="module" src="/preview/river/river.js"></script>
 </body>''')
