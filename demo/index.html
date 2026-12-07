@@ -13973,7 +13973,7 @@ function tableOrder(C){
   const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
   /* Live mode: when the backend has Square connected for this restaurant, checkout, rewards and status are real
      (Square test account in test mode). Otherwise everything stays simulated in this browser. */
-  const LIVE={on:false,test:true,appId:'',loc:'',delivery:true,sms:true,clover:false};
+  const LIVE={on:false,test:true,appId:'',loc:'',delivery:true,sms:true,clover:false,payNow:false,payLater:false};
   const post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({site:slug},b))}).then(r=>r.json()).catch(()=>({ok:false,error:'network'}));
   const acct=()=>LIVE.on?(S.lm||null):(S.session&&S.accounts[S.session]?S.accounts[S.session]:null);
   const setMember=m=>{ S.lm=m?{pts:m.pts,label:m.phone||m.email,history:(m.hist||[]).map(x=>({when:x.d,what:x.t,pts:x.p}))}:null; };
@@ -14229,7 +14229,9 @@ function tableOrder(C){
     const err=h('p',{class:'tr-err','aria-live':'polite'});
     const cardHost=h('div',{class:'tr-sqcard'});
     const pay=h('div',{class:'tr-pay'},h('div',{class:'tr-pay-h'},h('b',null,'Payment'),h('span',null,'Secured by '+POS+'')),
-      LIVE.on&&LIVE.clover?h('div',{class:'tr-pay-box'},h('p',null,'After you tap Place order you pay on Clover’s secure checkout page (card, Apple Pay or Google Pay), then come right back here to track your order.'),LIVE.test?h('p',{class:'tr-testcard'},'Test mode: this is Clover’s sandbox. Use one of Clover’s test cards. Nothing is really charged.'):null)
+      LIVE.on&&LIVE.clover?h('div',{class:'tr-pay-box'},
+        LIVE.payLater&&LIVE.payNow?h('div',{class:'tr-tips'},h('div',null,...[['pickup','Pay at pickup'],['now','Pay now online']].map(([k,l])=>h('button',{type:'button',class:payAt()===k?'on':null,onclick:()=>{ S.payAt=k; save(); drawCart(); }},l)))):null,
+        h('p',null,payAt()==='pickup'?'Your order goes straight to the kitchen. Pay at the counter when you pick it up.':'After you tap Place order you pay on Clover’s secure checkout page (card, Apple Pay or Google Pay), then come right back here to track your order.'),LIVE.test?h('p',{class:'tr-testcard'},'Test mode: this is Clover’s sandbox. Use one of Clover’s test cards. Nothing is really charged.'):null)
       :LIVE.on?h('div',{class:'tr-pay-box'},cardHost,LIVE.test?h('p',{class:'tr-testcard'},'Test mode: use card 4111 1111 1111 1111, any future date, CVV 111, ZIP 12345. Nothing is really charged.'):null)
       :h('div',{class:'tr-pay-box'},h('div',{class:'tr-card'},h('span',null,'Card number'),h('span',null,'MM / YY'),h('span',null,'CVV'),h('span',null,'ZIP')),
         h('p',null,'Demo: no card needed and nothing is charged. On the live site this is '+POS+'’s secure card form with Apple Pay and Google Pay.')));
@@ -14286,12 +14288,20 @@ function tableOrder(C){
   /* ---------- Clover: price on our server, pay on Clover's hosted page, come back here ---------- */
   const errText=e=>({network:'Connection problem. Tap Place order again.',busy:'Too many orders from this number. Wait a few minutes and try again.',
     signin:'Your sign-in ended. Sign in again with a new code to place this order.',points:'Not enough points for that reward.',rewarditem:'Add the reward item to your order first.',address:'Add your delivery address.',
-    nodelivery:'Online delivery isn’t available yet. Choose pickup.',phone:'Add a 10-digit mobile number.',email:'Check your email address.',empty:'Your order is empty.',notready:'Online payments are not switched on yet.'}[e]||'Something went wrong and you were not charged. Try again.');
+    nodelivery:'Online delivery isn’t available yet. Choose pickup.',phone:'Add a 10-digit mobile number.',email:'Check your email address.',empty:'Your order is empty.',laterpickup:'Pay at pickup works for pickup orders. Switch to Pickup.',clover:'The restaurant’s system did not take the order. Call to order.',notready:'Online payments are not switched on yet.'}[e]||'Something went wrong and you were not charged. Try again.');
+  function payAt(){ return LIVE.payLater&&(!LIVE.payNow||(S.payAt||'pickup')==='pickup')?'pickup':'now'; }
   async function placeClover(){
     if(!liveIdem) liveIdem=('w'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g,'').slice(0,40);
     const T=totals();
     const r=await post({action:'rest_order',idem:liveIdem,name:info.name,phone:info.phone,email:info.email,notes:info.notes,mode:S.mode,provider:S.provider,addr:S.addr,
-      tip:Math.round(S.tip*100),reward:T.rw&&T.rw.amt?S.reward:'',mtoken:mtoken,items:S.cart.map(l=>({id:String(l.id).replace(/^c/,'m'),qty:l.qty}))});
+      payAt:payAt(),tip:Math.round(S.tip*100),reward:T.rw&&T.rw.amt?S.reward:'',mtoken:mtoken,items:S.cart.map(l=>({id:String(l.id).replace(/^c/,'m'),qty:l.qty}))});
+    if(r.ok&&r.later){ liveIdem=''; const o=r.order;
+      S.orders.unshift({id:o.no,key:o.key,live:true,stage:1,at:Date.now(),mode:'pickup',provider:o.prov,addr:'',name:info.name,notes:info.notes,
+        lines:o.lines.map(l=>({name:l.name,qty:l.qty,price:l.price/100})),sub:o.sub,disc:o.disc,reward:o.reward,tax:o.tax,del:0,tip:o.tip,total:o.total,eta:o.eta,miles:0,pts:0,receipt:'',speed:1});
+      S.orders=S.orders.slice(0,10); S.cart=[]; S.reward=''; mtoken=''; S.lm=null; save();
+      closeCart(); refresh(); openTrack(o.no);
+      toast('Order sent to the kitchen','Order #'+o.no+' is on its way to the kitchen. Pay '+trMoney(o.total)+' at the counter when you pick it up.',8000);
+      return ''; }
     if(!r.ok||!r.redirect){
       if(r.error!=='network') liveIdem='';
       if(r.error==='signin'){ mtoken=''; S.lm=null; S.reward=''; save(); setTimeout(()=>drawCart(),1500); }
@@ -14509,7 +14519,7 @@ function tableOrder(C){
   if(S.orders[0]&&Date.now()-S.orders[0].at<(S.orders[0].live?90:3)*60*1000) setTimeout(()=>openTrack(S.orders[0].id),200);
   if(!C.items.length||POS==='Clover') post({action:'rest_config'}).then(r=>{
     if(!r||!r.ok||!r.live) return;
-    Object.assign(LIVE,{on:true,test:!!r.test,appId:r.appId,loc:r.locationId,delivery:!!r.delivery,sms:!!r.sms,clover:r.pos==='clover'});
+    Object.assign(LIVE,{on:true,test:!!r.test,appId:r.appId,loc:r.locationId,delivery:!!r.delivery,sms:!!r.sms,clover:r.pos==='clover',payNow:!!r.payNow,payLater:!!r.payLater});
     (r.menu||[]).forEach(m=>{ const id=LIVE.clover?String(m.id).replace(/^m/,'c'):m.id, it=menu.find(x=>x.id===id); if(it&&typeof m.price==='number') it.price=m.price; });
     testBar.hidden=!LIVE.test; S.reward='';
     if(!LIVE.delivery&&S.mode==='delivery') S.mode='pickup';

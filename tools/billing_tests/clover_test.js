@@ -6,7 +6,10 @@ const hex=b=>crypto.createHash('sha256').update(b).digest('hex');
 H.props.AUTH_USERS=JSON.stringify({'kruz@x.com':{email:'kruz@x.com',name:'Kruz',role:'owner',status:'active',gen:1},'owen@x.com':{email:'owen@x.com',name:'Owen',role:'sales',status:'active',gen:1}});
 const tok=e=>{ const t=crypto.randomBytes(32).toString('hex'); H.props['AUTH_S_'+hex('s:'+t)]=JSON.stringify({e,g:1,x:Date.now()+36e5}); return t; };
 const K=tok('kruz@x.com'), O=tok('owen@x.com');
-const CL=[]; H.fetch=(u,o)=>{ if(!/clover\.com/.test(u)) return null; const b=JSON.parse(o.payload); CL.push({u,h:o.headers,b});
+const CL=[], RS=[]; H.fetch=(u,o)=>{ if(!/clover\.com/.test(u)) return null;
+  if(/\/v3\/merchants\//.test(u)){ RS.push({u,m:o.method,b:o.payload?JSON.parse(o.payload):null,h:o.headers}); const bad=/^bad/.test(o.headers.Authorization.slice(7)); const j=/\/orders$/.test(u)&&o.method==='post'?{id:'CLVORD1'}:{elements:[]};
+    return {getResponseCode:()=>bad?401:200,getContentText:()=>JSON.stringify(j)}; }
+  const b=JSON.parse(o.payload); CL.push({u,h:o.headers,b});
   const bad=/^bad/.test(o.headers.Authorization.slice(7)); const j=bad?{message:'Unauthorized'}:{href:'https://checkout.clover.com/pay/X'+CL.length,checkoutSessionId:'SESS'+CL.length};
   return {getResponseCode:()=>bad?401:200,getContentText:()=>JSON.stringify(j)}; };
 const site='kabob-boys-ordering';
@@ -55,6 +58,22 @@ let d2=P({action:'rest_clover_done',key:o.order.key,result:'ok'});
 ok('Coming back twice does not add points twice',d2.ok&&d2.paid&&d2.member===null);
 ok('Status after payment: in the kitchen',P({action:'rest_status',key:o.order.key}).stage===1);
 ok('The sign-in ends with the order',P(Object.assign({idem:idem(),mtoken:v.mtoken},base)).error==='signin');
+// Pay at pickup: order goes onto the register through the REST API
+ok('Without the Orders token, pay at pickup is off',P({action:'rest_config'}).payLater===false);
+ok('A bad Orders token is rejected',B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverSave:true,cloverKind:'rest',cloverTarget:'production',cloverMid:'ABCDEFGHJK123',cloverKey:'bad'+'y'.repeat(33)}).error==='clover');
+ok('A good Orders token is checked with a read and saved',B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverSave:true,cloverKind:'rest',cloverTarget:'production',cloverMid:'ABCDEFGHJK123',cloverKey:'resttok-'+'y'.repeat(30)}).ok&&RS.at(-1).m==='get'&&H.props.REST_CLOVER_REST_KABOB_BOYS_ORDERING_PRODUCTION);
+ok('Config now offers both',(x=>x.payLater&&x.payNow)(P({action:'rest_config'})));
+clr(); const m1=H.mails.length; P({action:'rest_code',contact:'guest@example.com',agree:true,terms:T_V}); const v2=P({action:'rest_verify',contact:'guest@example.com',code:(H.mails[m1].subject.match(/\d{6}/)||[])[0]});
+const n0=RS.length, c0=CL.length;
+let L=P(Object.assign({idem:idem(),mtoken:v2.mtoken,payAt:'pickup'},base));
+const mk=RS[n0], bl=RS[n0+1], pe=RS[n0+2];
+ok('Pay at pickup: no Clover payment page, order returned for tracking',L.ok&&L.later&&!L.redirect&&CL.length===c0,JSON.stringify(L));
+ok('Open order created on the register with title, note and the full total',mk.m==='post'&&/\/v3\/merchants\/ABCDEFGHJK123\/orders$/.test(mk.u)&&mk.b.state==='open'&&/PAY AT PICKUP/.test(mk.b.title)&&mk.b.total===Math.round(L.order.total*100)&&mk.h.Authorization==='Bearer resttok-'+'y'.repeat(30),JSON.stringify(mk));
+ok('Line items: 2 grill plates, 1 lassi, tax, tip (adds up to the total)',/orders\/CLVORD1\/bulk_line_items$/.test(bl.u)&&bl.b.items.length===5&&bl.b.items.reduce((a,x)=>a+x.price,0)===mk.b.total,JSON.stringify(bl.b));
+ok('Asks Clover to print it in the kitchen',/print_event$/.test(pe.u)&&pe.b.orderRef.id==='CLVORD1');
+ok('Logged as Pay at pickup',H.sheets['Restaurant Orders'].rows.at(-1)[17]==='Pay at pickup');
+ok('Pay at pickup is pickup only',(()=>{ clr(); const m2=H.mails.length; P({action:'rest_code',contact:'guest@example.com',agree:true,terms:T_V}); const v3=P({action:'rest_verify',contact:'guest@example.com',code:(H.mails[m2].subject.match(/\d{6}/)||[])[0]});
+  return P(Object.assign({},base,{idem:idem(),mtoken:v3.mtoken,payAt:'pickup',mode:'delivery',addr:'1 Main St'})).error==='laterpickup'; })());
 ok('Back to test mode works',B.studio_({action:'restaurant_settings',token:K,cloverSite:site,cloverMode:'sandbox'}).ok&&!P({action:'rest_config'}).live);
 
 R.forEach(x=>console.log((x.c?'PASS ':'FAIL ')+x.n+(x.c?'':'  '+x.i.slice(0,600))));

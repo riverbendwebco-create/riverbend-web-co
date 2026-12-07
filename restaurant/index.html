@@ -107,7 +107,9 @@ input:focus,select:focus{border-color:var(--blue)}
       <label for="clvTarget">Which key is this?</label>
       <select id="clvTarget"><option value="production">Production (live Clover account)</option><option value="sandbox">Sandbox (Clover developer test merchant)</option></select>
       <label for="clvMid">Merchant ID</label><input id="clvMid" type="text" autocomplete="off" placeholder="13 letters and numbers, from Clover > Account & Setup">
-      <label for="clvKey">Ecommerce private token (Hosted Checkout)</label><input id="clvKey" type="password" autocomplete="off" placeholder="Paste the private token">
+      <label for="clvKind">Which token?</label>
+      <select id="clvKind"><option value="hosted">Ecommerce private token (Hosted Checkout: pay online)</option><option value="rest">API token with Orders read + write (Pay at pickup: sends orders to the register)</option></select>
+      <label for="clvKey">Token</label><input id="clvKey" type="password" autocomplete="off" placeholder="Paste the private token">
       <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn primary" type="button" id="clvSave">Save and check key</button></div>
       <label for="clvGo">Switch this restaurant to live Clover payments: type GO LIVE</label>
       <div style="display:flex;gap:10px"><input id="clvGo" type="text" autocomplete="off" placeholder="GO LIVE"><button class="btn" type="button" id="clvGoBtn">Go live</button><button class="btn" type="button" id="clvTestBtn">Back to test</button></div>
@@ -158,7 +160,7 @@ function draw(){
   $('#courier').checked=!!s.courier;
   const cl=s.clover||[]; $('#clvCard').hidden=!cl.length;
   if(cl.length){ const sel=$('#clvSite'), cur=sel.value||cl[0].site; sel.replaceChildren(...cl.map(x=>el('option',{value:x.site},x.name))); sel.value=cur;
-    const x=cl.find(y=>y.site===cur)||cl[0], row=(k,l)=>el('div',null,el('b',null,l),x[k].connected?el('span',{class:'ok'},'Key connected · merchant '+x[k].mid):el('span',{class:'no'},'Not connected'));
+    const x=cl.find(y=>y.site===cur)||cl[0], row=(k,l)=>el('div',null,el('b',null,l),(x[k].connected||x[k].orders)?el('span',{class:'ok'},[x[k].connected?'Online pay':'',x[k].orders?'Pay at pickup':''].filter(Boolean).join(' + ')+' · merchant '+x[k].mid):el('span',{class:'no'},'Not connected'));
     $('#clvConn').replaceChildren(row('sandbox','Test (sandbox)'),row('production','Live'),el('div',null,el('b',null,'Using'),el('span',{class:x.env==='production'?'ok':'no'},x.env==='production'?'Live payments':'Test mode'))); }
 }
 async function mark(e,order,to,label){ const b=e.currentTarget; b.disabled=true; const r=await call({action:'restaurant_mark',order,to,env}); b.disabled=false;
@@ -176,7 +178,7 @@ async function clv(body){ const m=$('#clvMsg'); m.className='msg'; m.textContent
   const r=await call(Object.assign({action:'restaurant_settings',cloverSite:$('#clvSite').value},body));
   if(r.ok){ data.settings=r.settings; draw(); m.className='msg good'; m.textContent='Saved.'; $('#clvKey').value=''; $('#clvGo').value=''; return; }
   m.className='msg err'; m.textContent={cloverid:'That does not look like a Clover Merchant ID.',cloverkey:'That does not look like a Clover private token.',clover:r.detail||'Clover rejected the key.',confirm:'Type GO LIVE exactly to switch.',notready:'Save the live Merchant ID and private token first.'}[r.error]||('Could not save ('+(r.error||'error')+').'); }
-$('#clvSave').addEventListener('click',()=>clv({cloverSave:true,cloverTarget:$('#clvTarget').value,cloverMid:$('#clvMid').value.trim(),cloverKey:$('#clvKey').value.trim()}));
+$('#clvSave').addEventListener('click',()=>clv({cloverSave:true,cloverKind:$('#clvKind').value,cloverTarget:$('#clvTarget').value,cloverMid:$('#clvMid').value.trim(),cloverKey:$('#clvKey').value.trim()}));
 $('#clvGoBtn').addEventListener('click',()=>clv({cloverMode:'production',confirmText:$('#clvGo').value.trim()}));
 $('#clvTestBtn').addEventListener('click',()=>clv({cloverMode:'sandbox'}));
 $('#clvSite').addEventListener('change',draw);
