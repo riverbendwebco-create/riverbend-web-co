@@ -1,0 +1,51 @@
+/* River journey preview: the 3D river sits behind the page; content floats over it. */
+html:not(.rv-off) body{background:#0b1220}
+#rvCanvas{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.rv-ready #rvCanvas{opacity:1}
+.rv-off #rvCanvas,.rv-off .rv-stop,.rv-off .rv-ctl .rv-skip{display:none}
+html:not(.rv-off) .nav{position:sticky;z-index:60}
+
+/* hero: the overlook is the backdrop; keep the copy and buttons readable */
+html:not(.rv-off) .hero.hx{background:transparent!important;min-height:min(100vh,980px);display:flex;flex-direction:column}
+html:not(.rv-off) .hero.hx>.hx-wrap{flex:1;align-content:center;width:100%}
+html:not(.rv-off) .hero.hx .trust{width:100%}
+html:not(.rv-off) .hero.hx::before{display:none}
+html:not(.rv-off) .hero.hx .hero-glow,html:not(.rv-off) .hero.hx .hx-wall{display:none}
+html:not(.rv-off) .hero.hx .hx-wrap{position:relative;z-index:2;grid-template-columns:1fr;max-width:760px;margin:0 auto;text-align:center;justify-items:center}
+html:not(.rv-off) .hero.hx .hx-copy{position:relative;justify-self:center;text-align:center;max-width:720px}
+html:not(.rv-off) .hero.hx .hero-ctas{justify-content:center}
+html:not(.rv-off) .hero.hx .hx-copy::before{content:"";position:absolute;inset:-18% -30%;z-index:-1;background:radial-gradient(closest-side,rgba(6,11,24,.62),rgba(6,11,24,.34) 55%,transparent);pointer-events:none}
+html:not(.rv-off) .hero.hx .hx-stats{margin-left:auto;margin-right:auto}
+html:not(.rv-off) .hero.hx h1,html:not(.rv-off) .hero.hx .lead{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+
+/* sections float over the river like panels, with the river visible at the sides */
+html:not(.rv-off) main>section:not(.hero){position:relative;z-index:1;background-color:#fff;margin:0 clamp(0px,2.4vw,36px);border-radius:clamp(0px,1.8vw,24px);overflow:clip;box-shadow:0 50px 90px -50px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+html:not(.rv-off) main>section:not(.hero)+section:not(.hero){margin-top:clamp(0px,1.6vw,22px)}
+html:not(.rv-off) footer{position:relative;z-index:1}
+
+/* the open-river stops between sections */
+.rv-stop{position:relative;z-index:1;height:118vh;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.rv-stop.tall{height:150vh}
+.rv-cap{position:sticky;top:42vh;max-width:640px;padding:0 24px;text-align:center;color:#fff;pointer-events:auto}
+.rv-cap small{display:block;font:500 .74rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cbd5e1;margin-bottom:14px}
+.rv-cap h2{font:700 clamp(2rem,5.4vw,4rem)/1.02 var(--font-h);letter-spacing:-.035em;margin:0;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+.rv-cap p{margin:14px auto 0;max-width:480px;color:#e2e8f0;font-size:1.05rem;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.rv-cap .btn{margin-top:22px}
+.rv-stop[data-id="devices"]{align-items:flex-end;padding-bottom:8vh}
+.rv-stop[data-id="devices"] .rv-cap{position:relative;top:auto}
+.rv-stop[data-id="horizon"] .rv-cap{top:30vh}
+
+/* controls: skip ahead, turn the 3D off */
+.rv-ctl{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;gap:8px;transition:opacity .3s,transform .3s}
+.rv-ctl.hide{opacity:0;transform:translateY(8px);pointer-events:none}
+.rv-ctl a,.rv-ctl button{font:600 .78rem/1 var(--font-b);color:#e2e8f0;background:rgba(11,17,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(148,163,184,.22);border-radius:8px;padding:9px 12px;cursor:pointer;text-decoration:none}
+.rv-ctl a:hover,.rv-ctl button:hover{background:rgba(11,17,32,.92)}
+.rv-ctl a:focus-visible,.rv-ctl button:focus-visible{outline:2px solid #60A5FA;outline-offset:2px}
+.rv-tag{position:fixed;right:16px;bottom:16px;z-index:70;font:500 .7rem/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#cbd5e1;background:rgba(11,17,32,.72);border:1px solid rgba(148,163,184,.22);border-radius:6px;padding:7px 9px}
+
+@media (max-width:760px){
+  .rv-stop{height:96vh}.rv-stop.tall{height:128vh}
+  .rv-ctl{left:10px;bottom:84px}.rv-ctl a,.rv-ctl button{padding:8px 10px;font-size:.74rem}
+  .rv-tag{display:none}
+}
+@media (prefers-reduced-motion: reduce){ .rv-stop{height:70vh} #rvCanvas{transition:none} }

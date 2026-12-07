@@ -7,5 +7,6 @@ Disallow: /dd/
 Disallow: /dd-app/
 Disallow: /hero-preview/
 Disallow: /restaurant/
+Disallow: /preview/
 
 Sitemap: https://riverbendwebco.com/sitemap.xml
