@@ -70,29 +70,23 @@ a:hover>.rvx-circ{background:rgba(255,255,255,.16)}
 .rvx-lap b{display:inline-flex;align-items:center;gap:6px;margin-top:1vh;font:600 min(.86rem,1.75vh)/1 var(--font-b);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .rvx-lap b svg{color:#fbbf24;flex:none}.rvx-work .rvx-lap b svg{color:#e5e7eb}
 
-/* ---------- MacBook (same build as the homepage showcase) ---------- */
-.dv-mbp{position:relative;display:block;width:100%}
-.dv-lid{display:block;width:84%;margin:0 auto}
-.dv-bezel{position:relative;display:block;aspect-ratio:16/10.4;background:#0b0b0c;border-radius:2.6% 2.6% .9% .9%/4% 4% 1.4% 1.4%;padding:2.4% 2.2% 3.2%;box-shadow:0 0 0 1.5px #b8bbc1,0 0 0 3px #2b2d31,0 -1px 24px rgba(0,0,0,.35)}
-.dv-notch{position:absolute;top:.75%;left:50%;transform:translateX(-50%);width:1%;min-width:4px;aspect-ratio:1;border-radius:50%;background:#1d2733;box-shadow:inset 0 0 1px 1px #33475f;z-index:2}
-.dv-notch i{display:none}
-.dv-scr{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:3px;background:#111}
-.dv-scr img{display:block;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top center;transition:transform .5s}
-.dv-base{position:relative;display:block;height:clamp(5px,1.9%,18px);aspect-ratio:auto;padding-top:2.1%;height:0;width:100%;background:linear-gradient(#e2e4e7 0%,#c9ccd1 35%,#9fa3a9 100%);border-radius:2px 2px 16px 16px/2px 2px 100% 100%;box-shadow:0 26px 40px -16px rgba(0,0,0,.75)}
-.dv-base::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#8e9297,#eef0f2 8%,#f5f6f7 50%,#eef0f2 92%,#8e9297)}
-.dv-lip{position:absolute;top:0;left:50%;transform:translateX(-50%);width:16%;height:42%;background:linear-gradient(#a6aab0,#c9ccd1);border-radius:0 0 10px 10px}
-.rvx-lap:hover .dv-scr img{transform:scale(1.04)}
+/* ---------- Device frames: real proportions ----------
+   Every screen is a headless-Chrome capture at the device's own viewport (tools/capture_device_shots.py),
+   and each frame is built to the same aspect ratio, so nothing is cropped or stretched.
+   MacBook Pro 14": screen 1512 x 982, black bezel 20 on every side  -> lid 1552 x 1022
+   iPhone 15:       screen  393 x 852, black bezel 12 on every side  -> body 417 x 876 */
+.dv-mbp{position:relative;display:block;width:100%;aspect-ratio:1208/700}
+.dv-scr{position:absolute;left:11.258%;top:5.571%;width:77.394%;height:83.714%;overflow:hidden;background:#000;z-index:1;border-radius:0}
+.dv-scr img{display:block;width:100%;height:100%;object-fit:fill}
+.dv-frame{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
 
-/* ---------- iPhone (same build as the homepage showcase) ---------- */
-.dv-iph{position:relative;display:block;aspect-ratio:9/19.3;border-radius:15%/7%;padding:1.9%;background:linear-gradient(145deg,#4b5563,#0b0f17 40%,#1f2937);box-shadow:0 0 0 1.5px #9ca3af,0 30px 60px -20px rgba(0,0,0,.8)}
-.dv-iph::before{content:"";position:absolute;right:-3px;top:24%;width:3px;height:12%;border-radius:2px;background:#4b5563}
-.dv-iscr{position:relative;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;border-radius:13.5%/6.3%;background:var(--sb,#000)}
-.dv-sb{position:relative;flex:none;display:block;height:0;padding-top:9.5%;background:var(--sb,#000)}
+.dv-iph{position:relative;display:block;aspect-ratio:417/876;box-sizing:border-box;padding:0;background:#000;border-radius:16.1%/7.6%;box-shadow:0 0 0 1.5px #9ca3af,0 0 0 3px #2a2d33,0 30px 60px -20px rgba(0,0,0,.8)}
+.dv-iph::before{content:"";position:absolute;right:-4.5px;top:24%;width:3px;height:9%;border-radius:2px;background:#6b7280}
+.dv-iscr{position:absolute;inset:1.3699% 2.878%;display:flex;flex-direction:column;overflow:hidden;border-radius:14%/6.5%;background:var(--sb,#000);color:var(--fg,#fff)}
+.dv-sb{position:relative;flex:none;display:block;width:100%;height:0;padding-top:13.74%;background:var(--sb,#000)}
+.dv-sb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dv-pg{position:relative;flex:1;display:block;overflow:hidden;background:var(--sb,#000)}
 .dv-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.dv-iscr iframe{display:none;position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
-.phone-frame .dv-iscr iframe{display:block}.phone-frame .dv-pg img{visibility:hidden}
-.dv-island{position:absolute;z-index:1;top:30%;left:50%;width:31%;height:50%;transform:translateX(-50%);background:#000;border-radius:999px}
 
 /* ---------- cybersecurity: just the shield and the words ---------- */
 .rvx-sec{position:relative;display:flex;align-items:center;gap:clamp(16px,2vw,28px);color:#fff;text-decoration:none;padding-right:44px}
@@ -230,4 +224,107 @@ html:not(.rv-off) .story-visual{background:transparent!important;box-shadow:none
 /* screens inside device mockups keep their own (light) colors */
 html:not(.rv-off) :is(.story-phone,.mb-screen,.mphone,.iphone,.sp-screen,.mp-screen,.wk-shot,.mac-stage .float-card){--navy:#0F172A;--navy-2:#1E293B;--ink:#1E293B;--slate:#64748B;--slate-2:#94A3B8;--line:#E2E8F0;--mist:#F1F5F9;--white:#FFFFFF}
 html:not(.rv-off) main>section:not(.hero) :is(.story-phone,.mb-screen,.mphone,.mac-stage .float-card) :is(p,li,small,span,b,h1,h2,h3,h4,label){text-shadow:none}
-.rv-devs .dv-iph{--sb:#ffffff}
+
+
+/* ---------- #showcase and pinned story phone: same real proportions as the hero devices ---------- */
+.mphone{aspect-ratio:417/876;box-sizing:border-box;padding:2.878%;background:#000;border-radius:16.1%/7.6%;box-shadow:0 0 0 1.5px #9ca3af,0 0 0 3px #2a2d33,0 30px 60px -20px rgba(0,0,0,.6)}
+.mp-screen{border-radius:14%/6.5%;background:#000;font-size:inherit}
+.mp-island{display:none}
+.mps{flex-direction:column}
+.mp-sbs{position:relative;flex:none;display:block;width:100%;height:0;padding-top:13.74%;background:var(--sb,#000);color:var(--fg,#fff)}
+.mp-sbs svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mps img{flex:1;min-height:0;display:block;width:100%;object-fit:cover;object-position:top center}
+@media (max-width:760px){.mphone{border-radius:16.1%/7.6%;padding:2.878%}.mp-screen{border-radius:14%/6.5%}}
+.story-phone{aspect-ratio:417/876;box-sizing:border-box;padding:2.878%;background:#000;border-radius:16.1%/7.6%;box-shadow:0 0 0 1.5px #9ca3af,0 0 0 3px #2a2d33,0 40px 80px -24px rgba(15,23,42,.55)}
+.sp-screen{border-radius:14%/6.5%}
+
+/* bezel as inset (percent padding follows the parent's width, so it cannot size a phone) */
+.mphone,.story-phone{padding:0}
+.mp-screen,.sp-screen{position:absolute;inset:1.3699% 2.878%;width:auto;height:auto}
+@media (max-width:760px){.mphone{padding:0}}
+
+/* ---------- "What Missing a Website Costs You": readable stats, no dots, no pills ---------- */
+html:not(.rv-off) .wy-stat{display:inline-flex;align-self:flex-start;align-items:baseline;gap:3px;padding:6px 18px 8px 14px;margin-bottom:4px;color:#fbbf24;background:linear-gradient(90deg,rgba(5,9,18,.5),rgba(5,9,18,.18));border-left:3px solid #f59e0b}
+html:not(.rv-off) .wy-num{color:#fbbf24;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+html:not(.rv-off) .wy-pct{color:#fcd34d;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+html:not(.rv-off) .wy-vs{border-top:0;margin:20px 0 16px}
+html:not(.rv-off) .wy-vs p{padding:12px 14px;margin:0 0 8px;border-bottom:0;border-left:3px solid;background:rgba(5,9,18,.4);color:#f1f5f9}
+html:not(.rv-off) .wy-vs p::before{content:none}
+html:not(.rv-off) .wy-vs p span{font-family:var(--font-h,inherit);font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+html:not(.rv-off) .wy-vs .bad{border-left-color:#f87171}html:not(.rv-off) .wy-vs .bad span{color:#fca5a5}
+html:not(.rv-off) .wy-vs .good{border-left-color:#fbbf24}html:not(.rv-off) .wy-vs .good span{color:#fcd34d}
+html:not(.rv-off) .wy-src{color:#cbd5e1;font-family:var(--font-b,inherit);font-size:.74rem}
+
+/* ======================================================================
+   Riverbend UI rules (WEBSITE_BUILD_RULES.md section 4): tight corners, no pills,
+   no mono micro labels or dot bullets, distinctive type, no light tinted boxes.
+   ====================================================================== */
+:root{--font-h:'Barlow Condensed','Arial Narrow',Arial,sans-serif;--font-b:'Public Sans',Arial,sans-serif;--mono:var(--font-b);--radius:3px}
+body{font-family:var(--font-b)}
+h1,h2,h3,h4,.rvx-brand,.rvx-ph b,.rvx-tier b,.rvx-logo,.rvx-glow,.rvx-serif{letter-spacing:0}
+h1,h2,h3,h4{font-weight:700}
+h2{font-size:clamp(2rem,3.4vw,3rem)}
+/* corners: 3px everywhere, hardware (phone bodies) keeps its real shape */
+html body *,html body *::before,html body *::after{border-radius:3px!important}
+html body .dv-iph,html body .mphone,html body .story-phone{border-radius:16.1%/7.6%!important}
+html body .dv-iscr,html body .mp-screen,html body .sp-screen{border-radius:14%/6.5%!important}
+html body .dv-sb *,html body .mp-sbs *,html body .dv-iph::before,html body .sp-island,html body .mp-island{border-radius:revert!important}
+html body .dv-scr,html body .dv-scr img,html body .mbs img,html body .dv-frame{border-radius:0!important}
+/* labels and numbering: no mono, no letter-spaced caps, no dot bullets */
+.kicker,.sl-eyebrow,.lk-aud,.lk-n,.wk-n,.wk-cat,.wk-meta,.ss-num,.fq-n,.wu-n,.wu-count,.tr-lab,.hero-quote .kicker{font-family:var(--font-h)!important;text-transform:none!important;letter-spacing:.01em!important}
+.kicker{display:inline-block;font-size:1.05rem!important;font-weight:700;color:#fbbf24!important;border-left:3px solid #f59e0b;padding-left:10px;margin-bottom:10px}
+.kicker b{display:none}
+.lk-n,.wk-n,.fq-n,.ss-num{display:none!important}
+.lk-aud{font-size:.95rem!important;font-weight:600;color:#fcd34d!important;border-left:3px solid #f59e0b;padding-left:8px}
+.wk-cat,.wk-meta{font-size:.9rem!important;font-weight:600}
+.rvx-trust span+span{border-left-width:2px}
+/* hero: tabs and chips are square tabs with an underline, not capsules */
+.rvx-tabs button{border-radius:3px!important;padding:8px 12px}
+.rvx-tabs button.on{background:#f59e0b;color:#1f1300;border-color:#f59e0b}
+.rvx-btn,.rvx-navbtn,.rv-skip,#rvToggle{border-radius:3px!important}
+.rvx-tier i{border-radius:2px!important}
+/* no pale boxes on the river: translucent dark with a hairline */
+html:not(.rv-off) :is(.pcard,.dcard,.plan,.faq-item,.vs-fb,.vs-rw,.guar,.form-card,.wy-vis,.wk-shot,.pz-card,.pz-plan,.lk-card,.pill,.stat){background-color:rgba(8,12,22,.62)!important;border:1px solid rgba(255,255,255,.16)!important;color:#f1f5f9}
+html:not(.rv-off) .pcard .stat{background:none!important;border:0!important;border-left:3px solid #f59e0b!important;color:#fcd34d}
+
+/* showcase laptop: the official frame fades and grows in as you scroll (no CSS-built lid) */
+.mb-lid{width:82%;margin:0 auto;transform:scale(calc(.9 + var(--open,0)*.1));opacity:calc(.35 + var(--open,0)*.65);transform-style:flat}
+.mbs{position:absolute;inset:0}
+.mbs img{display:block;width:100%;height:100%;object-fit:fill}
+
+/* big numbers on the photo are yellow with a soft shadow, never dark blue */
+html:not(.rv-off) .rv-big{color:#fbbf24;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+html:not(.rv-off) :is(.wu-n,.wk-cat,.fq-q,.faq-cta){color:#fcd34d}
+html:not(.rv-off) .wu-n{font-family:var(--font-h);font-weight:700;font-size:1.3rem}
+
+/* ---------- buttons: one shape, one size, tight corners; no pills, no glow ---------- */
+html body :is(.btn,.rvx-btn,.rvx-navbtn,.wu-btn,.sl-btn,.rv-skip,#rvToggle){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:3px!important;font:700 .95rem/1 var(--font-b);letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:none!important;transform:none!important;transition:background .15s,color .15s,border-color .15s}
+html body :is(.btn-amber,.rvx-btn.gold,.rvx-navbtn,.wu-btn,.sl-btn:not(.ghost)){background:#f59e0b!important;border:2px solid #f59e0b!important;color:#1f1300!important}
+html body :is(.btn-amber,.rvx-btn.gold,.rvx-navbtn,.wu-btn,.sl-btn:not(.ghost)):hover{background:#fbbf24!important;border-color:#fbbf24!important}
+html body :is(.btn-outline,.btn-ghost,.rvx-btn.line,.rvx-btn.glowline,.sl-btn.ghost,.rv-skip,#rvToggle){background:rgba(5,9,18,.45)!important;border:2px solid rgba(255,255,255,.75)!important;color:#fff!important}
+html body :is(.btn-outline,.btn-ghost,.rvx-btn.line,.rvx-btn.glowline,.sl-btn.ghost,.rv-skip,#rvToggle):hover{background:rgba(255,255,255,.14)!important}
+html body .btn-sm{min-height:44px;padding:0 20px;font-size:.95rem}
+html body .rv-link{font-weight:700;color:#fcd34d;text-decoration:underline;text-underline-offset:4px}
+/* slide indicators over scrolling content: thin square bars, not dots or capsules */
+.mac-progress i{width:22px;height:3px;border-radius:0!important}.mac-progress i.on{width:22px;background:#f59e0b}
+
+/* carousel navigation: eight equal cells, a rule on top, plain text; the active one turns amber */
+.rvx-nav8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px;margin-top:14px;width:100%}
+.rvx-nav8 button{all:unset;box-sizing:border-box;display:block;height:40px;cursor:pointer;color:#e5e7eb;font:700 .95rem/1.2 var(--font-b)}
+.rvx-nav8 button i{display:block;height:3px;background:rgba(255,255,255,.35);margin-bottom:8px;border-radius:0!important}
+.rvx-nav8 button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvx-nav8 button.on{color:#fbbf24}.rvx-nav8 button.on i{background:#f59e0b}
+.rvx-nav8 button:hover{color:#fff}.rvx-nav8 button:focus-visible{outline:2px solid #fbbf24;outline-offset:3px}
+
+/* the phone always sits in front of the laptop */
+.dv-mbp{isolation:isolate}
+.dv-iph,.mphone{z-index:5}
+
+/* hero carousel: two square arrows flip the MacBook and iPhone together */
+.rvx-arrows{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.rvx-arrows button{box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(5,9,18,.5);border:2px solid rgba(255,255,255,.75);border-radius:3px!important}
+.rvx-arrows button:hover{background:#f59e0b;border-color:#f59e0b;color:#1f1300}
+.rvx-arrows .prev svg{transform:scaleX(-1)}
+.rvx-arrows button:focus-visible{outline:2px solid #fbbf24;outline-offset:3px}
+/* scroll showcase: the screens speak, no title per site */
+.mac-copy{display:none}

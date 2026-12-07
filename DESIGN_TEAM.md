@@ -52,4 +52,4 @@ about 20 KB. Always render it with `h()` (text nodes), and check links with
 - Never invent facts on a demo: no made-up reviews, awards, years or licenses.
 - Run `python3 tools/build_demo.py` after changing the template, and commit
   `demo/index.html`.
-- No em dashes, no emoji in the interface, no pill shapes, no beige.
+- No em dashes, no emoji in the interface, no pill shapes, no beige, no dot bullets or mono micro labels, tight 2 to 4px corners, no light tinted boxes, real device captures (see WEBSITE_BUILD_RULES.md section 4).

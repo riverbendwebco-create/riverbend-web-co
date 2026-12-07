@@ -28,8 +28,8 @@ const IW = 1672, IH = 941, VFOV = 42, F = (IH / 2) / Math.tan(THREE.MathUtils.de
 // yh: horizon row, zn: depth of the bottom row, fx: horizontal focus for tall screens (0..1), sun: sun position (px)
 // move: where the camera goes by the end of the scene [right, up, forward] in scene units, roll: banking
 const SC = [
-  { id: 1, yh: 296, zn: 170, fx: 0.6, sun: [1050, 283], move: [16, -34, 125], yaw: -0.05, roll: 0.03, p: [0, 0.15] },
-  { id: 2, yh: 252, zn: 110, fx: 0.6, sun: [1035, 240], move: [10, -18, 84], yaw: -0.06, roll: -0.03, p: [0.08, 0.37] },
+  { id: 1, yh: 296, zn: 170, fx: 0.6, sun: [1050, 283], move: [9, -20, 72], yaw: -0.03, roll: 0.02, p: [0, 0.15] },
+  { id: 2, yh: 252, zn: 110, fx: 0.6, sun: [1035, 240], move: [6, -10, 50], yaw: -0.035, roll: -0.02, p: [0.08, 0.37] },
   { id: 3, yh: 310, zn: 7,   fx: 0.52, sun: [870, 300], move: [0.2, -0.2, 4.2], yaw: 0.035, roll: 0.02, p: [0.29, 0.72] },
   { id: 4, yh: 296, zn: 7,   fx: 0.42, sun: [678, 283], move: [0.0, 0.1, 4.0], yaw: -0.015, roll: -0.015, p: [0.63, 1.0] }
 ];
