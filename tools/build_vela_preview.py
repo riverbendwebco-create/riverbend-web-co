@@ -214,18 +214,18 @@ const WORK=[
     const ph=el('div','vp-cf-img'); ph.style.backgroundImage="url('/img/hero/"+(img.includes('.')?img:img+'.webp')+"')"; a.append(ph); orb.append(a); cards.push({a,ph});
     a.addEventListener('click',e=>{ if(moved){ e.preventDefault(); return; } const d=wrap(i-pos); if(Math.abs(d)>.5){ e.preventDefault(); target=pos+d; hold(); } }); });
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pos=0, target=0, drag=null, moved=false, hover=false, vis=true, last=performance.now(), idle=0, front=-1, cw=400, base=250, stp=50;
+  let pos=0, target=0, drag=null, moved=false, hover=false, vis=true, last=performance.now(), idle=0, front=-1, HID=4.6, cw=400, base=250, stp=50;
   const now=$('#orbNow');
   function wrap(d){ d=((d%N)+N)%N; return d>N/2?d-N:d; }
   function hold(){ idle=-1.8; }
   function setFront(i){ if(i===front) return; front=i; const [,n,c,u]=WORK[i]; $('#orbName').textContent=n; $('#orbCat').textContent=c; now.href=u; if(ext(u)){ now.target='_blank'; now.rel='noopener'; } else { now.removeAttribute('target'); now.removeAttribute('rel'); } }
-  function size(){ const W=orb.clientWidth, mob=W<700; cw=mob?Math.round(W*.58):Math.round(Math.min(600,W*.42)); base=cw*(mob?.56:.64); stp=cw*(mob?.13:.16);
+  function size(){ const W=orb.clientWidth, mob=W<700; HID=mob?3:4.6; cw=mob?Math.round(W*.58):Math.round(Math.min(600,W*.42)); base=cw*(mob?.56:.64); stp=cw*(mob?.13:.16);
     cards.forEach(c=>{ c.a.style.width=cw+'px'; c.a.style.height=Math.round(cw*417/720)+'px'; c.a.style.marginLeft=(-cw/2)+'px'; c.a.style.marginTop=(-cw*417/1440)+'px'; }); }
   function frame(){
     cards.forEach((c,i)=>{ const d=wrap(i-pos), ad=Math.abs(d), cl=Math.max(-1,Math.min(1,d));
       const x=ad<1?d*base:Math.sign(d)*(base+(ad-1)*stp);
       c.a.style.transform='translate3d('+x.toFixed(2)+'px,0,'+(-Math.abs(cl)*220-ad*6).toFixed(2)+'px) rotateY('+(-cl*58).toFixed(3)+'deg)';
-      const z=String(200-Math.round(ad*10)), o=ad>4.6?'0':ad>3.6?(4.6-ad).toFixed(2):'1', pe=ad>3.6?'none':'auto', on=ad<.5;
+      const z=String(200-Math.round(ad*10)), o=ad>HID?'0':ad>HID-1?(HID-ad).toFixed(2):'1', pe=ad>HID-1?'none':'auto', on=ad<.5;
       if(c.z!==z){ c.z=z; c.a.style.zIndex=z; } if(c.o!==o){ c.o=o; c.a.style.opacity=o; } if(c.pe!==pe){ c.pe=pe; c.a.style.pointerEvents=pe; }
       if(c.on!==on){ c.on=on; c.a.tabIndex=on?0:-1; c.a.classList.toggle('on',on); }
     });
