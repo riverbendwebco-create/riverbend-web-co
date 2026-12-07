@@ -442,3 +442,8 @@ html body #why .pcard{border:0!important;background:transparent!important}
   .rvx-tier b{font-size:1.1rem}.rvx-tier strong{font-size:1.45rem}
   .rvx-tier i{font-size:.55rem;padding:4px 7px}
 }
+
+/* hero: the phone overlaps the MacBook's lower-right corner again; arrows stay centred under the MacBook */
+.rvx-devwrap{padding-right:8%}
+.rvx-devwrap .dv-iph{width:19%;right:0;bottom:-5%;z-index:6}
+.rvx-stage > .rvx-arrows{padding-right:8%}
