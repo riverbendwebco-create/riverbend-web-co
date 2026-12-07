@@ -115,21 +115,29 @@ a.vp-s:hover{background:#1D4ED8;border-color:#1D4ED8}
 .vp-faq .fq-a{padding:0 4px 26px 48px;color:#475569;line-height:1.75;font-size:1rem}
 .vp-faq .fq-a p+p,.vp-faq .fq-a ul{margin-top:10px}
 .vp-faq .fq-a ul{padding-left:18px}
-.vp-cgrid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:18px}
-.vp-cbox{position:relative;display:flex;flex-direction:column;gap:6px;padding:30px 28px;border:1px solid #E2E8F0;border-radius:3px;background:#fff;color:#0F172A;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
-a.vp-cbox:hover{border-color:#1D4ED8;transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,23,42,.08)}
-.vp-ci{width:46px;height:46px;display:grid;place-items:center;border:1px solid #CBD5E1;border-radius:3px;color:#1D4ED8;margin-bottom:14px}
-.vp-ci svg{width:22px;height:22px}
-.vp-cbox small{font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#64748B}
-.vp-cbox b{font-family:'Lora',Georgia,serif;font-weight:500;font-size:1.55rem;line-height:1.2;word-break:break-word}
-.vp-cbox b.vp-em{font-size:1.22rem;word-break:normal;overflow-wrap:anywhere}
-.vp-cbox em{font-style:normal;color:#475569;font-size:.95rem}
-.vp-cdark{background:#0B1220;border-color:#0B1220;color:#fff}
-.vp-cdark .vp-ci{border-color:rgba(148,163,184,.35);color:#93C5FD}
-.vp-cdark small{color:#94A3B8}.vp-cdark em{color:#CBD5E1}
-.vp-cbtn{margin-top:16px;align-self:flex-start;background:#1D4ED8;color:#fff;border:0;border-radius:3px;padding:13px 20px;font:700 .72rem 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
-.vp-cbtn:hover{background:#1E40AF}
-@media (max-width:900px){.vp-cgrid{grid-template-columns:1fr}.vp-cbox b{font-size:1.35rem}.vp-faq .fq-q{font-size:1.08rem}.vp-faq summary{gap:14px;padding:20px 2px}.vp-faq .fq-a{padding-left:2px}}
+.vp-cpanel{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid #E2E8F0;border-radius:3px;overflow:hidden}
+.vp-cl{background:#0B1220;color:#fff;padding:52px 48px;display:flex;flex-direction:column;justify-content:center}
+.vp-cl h3{font-family:'Lora',Georgia,serif;font-weight:500;font-size:clamp(1.9rem,2.6vw,2.4rem);line-height:1.2;margin:0 0 16px}
+.vp-cl p{color:#CBD5E1;line-height:1.75;max-width:440px}
+.vp-cl-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.vp-cbtn{display:inline-flex;align-items:center;justify-content:center;background:#1D4ED8;color:#fff;border:1px solid #1D4ED8;border-radius:3px;padding:14px 22px;font:700 .72rem 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.vp-cbtn:hover{background:#1E40AF;border-color:#1E40AF}
+.vp-cl-btns .vp-cbtn{min-width:250px}
+.vp-cbtn.ghost{background:transparent;border-color:rgba(255,255,255,.4)}
+.vp-cbtn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.vp-cr{background:#fff;padding:8px 44px}
+.vp-crow{position:relative;display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:6px 20px;padding:26px 0;border-bottom:1px solid #E2E8F0;color:#0F172A;text-decoration:none}
+.vp-crow:last-child{border-bottom:0}
+.vp-crow small{font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#64748B}
+.vp-crow b{font-family:'Lora',Georgia,serif;font-weight:500;font-size:1.3rem;overflow-wrap:anywhere}
+.vp-cr-note{grid-column:2;color:#64748B;font-size:.9rem;margin-top:-4px}
+.vp-cr-go{width:20px;height:20px;color:#94A3B8;transition:transform .2s,color .2s}
+a.vp-crow:hover b{color:#1D4ED8}
+a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
+.vp-soc-dk{justify-content:flex-start;margin:0}
+.vp-soc-dk .vp-s{border-color:#CBD5E1;color:#0F172A;background:#fff}
+.vp-soc-dk a.vp-s:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+@media (max-width:900px){.vp-cpanel{grid-template-columns:1fr}.vp-cl{padding:40px 26px}.vp-cr{padding:4px 24px}.vp-crow{grid-template-columns:1fr auto;padding:22px 0}.vp-crow small{grid-column:1/-1}.vp-crow b{font-size:1.15rem}.vp-cr-note{grid-column:1}.vp-cl-btns .vp-cbtn{flex:1 1 100%}.vp-faq .fq-q{font-size:1.08rem}.vp-faq summary{gap:14px;padding:20px 2px}.vp-faq .fq-a{padding-left:2px}}
 .vp-hlogo{display:block;width:clamp(150px,20vw,270px);height:auto;margin:0 auto 22px;filter:drop-shadow(0 8px 30px rgba(0,0,0,.45))}
 .vp-hname{font-family:'Lora',Georgia,serif;font-weight:500;font-size:clamp(2.5rem,6.6vw,5.6rem);letter-spacing:-.01em;line-height:1;color:#fff;margin:0;text-shadow:0 6px 40px rgba(0,0,0,.45)}
 .o2-sub{font-family:'Manrope',sans-serif!important;font-weight:600;font-size:clamp(.78rem,1.2vw,.95rem)!important;letter-spacing:.24em!important;color:#BFDBFE;margin-top:20px!important}
