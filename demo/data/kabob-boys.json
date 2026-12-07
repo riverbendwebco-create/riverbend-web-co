@@ -1,0 +1,426 @@
+{
+ "name": "Kabob Boys",
+ "variant": "kabobrefined",
+ "style": "lounge",
+ "category": "Pakistani & Mediterranean Grill",
+ "city": "Frederick, MD",
+ "address": "4 McCain Dr",
+ "phone": "(301) 969-4266",
+ "email": "Kabobboys@gmail.com",
+ "hours": [
+  "Closed",
+  "11am - 9pm",
+  "11am - 9pm",
+  "11am - 9pm",
+  "11am - 9pm",
+  "11am - 9pm",
+  "11am - 9pm"
+ ],
+ "tagline": "A Pakistani and Mediterranean grill in Frederick. Order ahead for pickup, or have it delivered.",
+ "about": "Kabob Boys is where Pakistani tradition meets Mediterranean freshness. We grind our spices fresh, pair them with premium local ingredients, and serve every guest a meal made with pride and hospitality.",
+ "items": [
+  {
+   "group": "From The Grill",
+   "name": "#1 Boneless Chicken Kabob",
+   "price": 15.75,
+   "desc": "Boneless chicken kebab hot off the grill on seasoned rice, with half naan, chana and a fresh salad.",
+   "photo": "https://cloverstatic.com/menu-assets/items/GTAWZZ7MCX3A8.jpeg?w=800&q=80"
+  },
+  {
+   "group": "From The Grill",
+   "name": "#2 Chicken Tikka",
+   "price": 15.75,
+   "desc": "Fire-grilled chicken thighs on rice, with half naan, chana and a crisp salad.",
+   "photo": "https://cloverstatic.com/menu-assets/items/7T4J7SQYCJ1V8.jpeg?w=800&q=80"
+  },
+  {
+   "group": "From The Grill",
+   "name": "#3 Ground Chicken Seekh Kabob",
+   "price": 15.25,
+   "desc": "Ground chicken with fresh herbs and warm spices, flame-grilled. Rice, half naan, chana and salad.",
+   "photo": "https://kabobboys.com/pluto-images/f4a9db5d-ac97-4255-85fc-55c6d9ab6ba7.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "From The Grill",
+   "name": "#5 Chicken Chapli Kabob",
+   "price": 15.25,
+   "desc": "Comes with rice, half naan, chana and salad.",
+   "photo": "https://cloverstatic.com/menu-assets/items/QJC63KRZ2NG0P.jpeg?w=800&q=80"
+  },
+  {
+   "group": "From The Grill",
+   "name": "#6 Beef Seekh Kabob (Kobideh)",
+   "price": 16.75,
+   "desc": "Ground beef and warm spices over the flame. Rice, half naan, chana and salad.",
+   "photo": "https://cloverstatic.com/menu-assets/items/RJPTNZWEN9THW.jpeg?w=800&q=80"
+  },
+  {
+   "group": "From The Grill",
+   "name": "#7 Beef Chapli Kabob",
+   "price": 16.75,
+   "desc": "Comes with rice, half naan, chana and salad.",
+   "photo": "https://cloverstatic.com/menu-assets/items/HW6FDM6V1JDBY.jpeg?w=800&q=80"
+  },
+  {
+   "group": "From The Grill",
+   "name": "#8 Lamb Shish Kabob",
+   "price": 20.75,
+   "desc": "Boneless lamb with grilled onions and tomatoes. Rice, chana, half naan and salad.",
+   "photo": "https://kabobboys.com/pluto-images/bfc40a4b-6472-47c3-9d17-b26012cb048f.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "From The Grill",
+   "name": "#9 Grilled Veggies",
+   "price": 13.75,
+   "desc": "Comes with rice, half naan, chana and salad.",
+   "photo": "https://kabobboys.com/pluto-images/a5a75337-3edf-4bc8-acdd-a5e7c7d341fe.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "House Specials",
+   "name": "Chicken Karahi (Boneless)",
+   "price": 29.75,
+   "desc": "Chicken, tomato, ginger, garlic and chile. Comes with rice or naan.",
+   "photo": "https://cloverstatic.com/menu-assets/items/B2ZXF5JVQC9SW.jpeg?w=800&q=80"
+  },
+  {
+   "group": "House Specials",
+   "name": "Butter Chicken",
+   "price": 17.75,
+   "desc": "Tender chicken in a creamy tomato sauce. Comes with rice or naan.",
+   "photo": "https://cloverstatic.com/menu-assets/items/E2HN931ZJKEE2.jpeg?w=800&q=80"
+  },
+  {
+   "group": "House Specials",
+   "name": "Kabob Karahi",
+   "price": 25.25,
+   "desc": "Char-grilled chicken seekh kabob in tomato karahi sauce. Comes with rice or naan.",
+   "photo": "https://kabobboys.com/pluto-images/956081cc-b961-4e63-8c8b-9f1a56dd1cdf.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "House Specials",
+   "name": "Beef Tawa Qeema",
+   "price": 24.25,
+   "desc": "Savory minced beef with peppers and herbs. Comes with rice or naan.",
+   "photo": "https://cloverstatic.com/menu-assets/items/G9PV52JVEAQEW.jpeg?w=800&q=80"
+  },
+  {
+   "group": "House Specials",
+   "name": "Chicken Tawa Qeema",
+   "price": 20.25,
+   "desc": "Minced chicken with peppers and spices. Comes with rice or naan.",
+   "photo": "https://cloverstatic.com/menu-assets/items/P8WFHRMRF99YM.jpeg?w=800&q=80"
+  },
+  {
+   "group": "House Specials",
+   "name": "Chicken Biryani",
+   "price": 14.25,
+   "desc": "Fragrant basmati biryani with tender chicken.",
+   "photo": "https://cloverstatic.com/menu-assets/items/AK458PBGPVW9A.jpeg?w=800&q=80"
+  },
+  {
+   "group": "House Specials",
+   "name": "Lamb Karahi",
+   "price": 39.75,
+   "desc": "Tender lamb, tomato, ginger and spices. Comes with rice or naan.",
+   "photo": "https://kabobboys.com/pluto-images/a67fec83-b611-4b2c-b178-3b167b42763f.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "House Specials",
+   "name": "Lamb Biryani",
+   "price": 17.75,
+   "desc": "Fragrant basmati biryani with tender lamb.",
+   "photo": "https://kabobboys.com/pluto-images/67b1a09f-c116-4d78-b575-448664c87cb4.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "House Specials",
+   "name": "Family Platter",
+   "price": 60.75,
+   "desc": "6 chicken kabob, 6 chicken tikka, 2 chicken seekh, 2 beef seekh, rice, 16 oz chana, 2 naans, salad, green sauce and tzatziki.",
+   "photo": "https://cloverstatic.com/menu-assets/items/EREC8J7VBNR42.jpeg?w=800&q=80"
+  },
+  {
+   "group": "House Specials",
+   "name": "Kabob Wraps",
+   "price": 12.0,
+   "desc": "Special naan with lettuce, tomato, onion, white sauce and harissa.",
+   "photo": "https://kabobboys.com/pluto-images/c42a8f04-df79-4bdd-9077-2b8953e2fcad.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Lunch Special",
+   "name": "Make A Plate",
+   "price": 12.0,
+   "desc": "Served 11am to 3pm. 2 entrees, 1 side and naan.",
+   "photo": "https://kabobboys.com/pluto-images/0188a2d6-8b73-4665-ad93-391fb73e14e7.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Lunch Special",
+   "name": "The Boys Chicken Over Rice",
+   "price": 11.75,
+   "desc": "Flame-grilled chicken over basmati rice with salad and house-made tzatziki.",
+   "photo": "https://kabobboys.com/pluto-images/07055f68-c49f-4fc5-a245-f7fcbd55414c.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Sides",
+   "name": "Chana (Chickpeas)",
+   "price": 5.0,
+   "desc": ""
+  },
+  {
+   "group": "Sides",
+   "name": "Samosa",
+   "price": 5.0,
+   "desc": "2 pieces",
+   "photo": "https://kabobboys.com/pluto-images/replatedMenuPhotoV2/plating-v2.40.2/SOIZ29d7RAHP/5EywMQsDDqZr-558055c63b42afc4.png?w=800&fit=cover"
+  },
+  {
+   "group": "Sides",
+   "name": "Samosa Chaat",
+   "price": 10.0,
+   "desc": "Crumbled samosas with spices and chutneys, topped with coriander.",
+   "photo": "https://kabobboys.com/pluto-images/uberEatsPhotoCoverage0426/SOIZ29d7RAHP/wD16vf9uWIdU-e6c749065983ac20.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Sides",
+   "name": "Regular Naan",
+   "price": 2.5,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/aefc5ecb-fedd-4028-b3b2-7ebdd3659d1e.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Sides",
+   "name": "Garlic Naan",
+   "price": 3.5,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/32f21717-d8fe-4253-b4fb-6efa5e076b76.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Sides",
+   "name": "Cheese Naan",
+   "price": 6.0,
+   "desc": "",
+   "photo": "https://cloverstatic.com/menu-assets/items/JE02YQVNTFJTY.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Sides",
+   "name": "Sesame Naan",
+   "price": 3.5,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/a02a4908-1440-48b4-b269-7c424edd5d79.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Sides",
+   "name": "Nutella Naan",
+   "price": 7.0,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/growth/8133d0cc-9601-450b-80b1-a98bc8e0df04.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Sides",
+   "name": "Chicken Qeema Naan",
+   "price": 7.0,
+   "desc": "",
+   "photo": "https://cloverstatic.com/menu-assets/items/XS34VR577WPKA.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Sides",
+   "name": "Beef Qeema Naan",
+   "price": 8.5,
+   "desc": "",
+   "photo": "https://cloverstatic.com/menu-assets/items/N8REQWDM11BA8.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Sides",
+   "name": "Boy's House Salad",
+   "price": 6.99,
+   "desc": "Lettuce, tomato, onion, cucumber and house dressing.",
+   "photo": "https://cloverstatic.com/menu-assets/items/4ZXZM6PJEQMRW.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Sides",
+   "name": "French Fries",
+   "price": 4.0,
+   "desc": "",
+   "photo": "https://cloverstatic.com/menu-assets/items/AXX8G9JERRJDW.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Sides",
+   "name": "Chicken Tenders & Fries",
+   "price": 10.0,
+   "desc": "",
+   "photo": "https://cloverstatic.com/menu-assets/items/5C82767DP7XSR.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Sides",
+   "name": "Rice",
+   "price": 5.0,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/96af0807-fc73-46bf-8f91-2e7dab18e599.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Add a Skewer",
+   "name": "Chicken Kabob",
+   "price": 8.0,
+   "desc": "White meat",
+   "photo": "https://cloverstatic.com/menu-assets/items/V9JFK1EV5N430.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Add a Skewer",
+   "name": "Chicken Tikka",
+   "price": 8.0,
+   "desc": "Boneless thigh",
+   "photo": "https://cloverstatic.com/menu-assets/items/FFGFV0Z3R8MT8.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Add a Skewer",
+   "name": "Chicken Seekh Kabob",
+   "price": 4.0,
+   "desc": "Ground meat",
+   "photo": "https://cloverstatic.com/menu-assets/items/3JY5QHEV0EW1E.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Add a Skewer",
+   "name": "Beef Seekh Kabob",
+   "price": 5.0,
+   "desc": "Ground meat",
+   "photo": "https://cloverstatic.com/menu-assets/items/DDG31YC05TDYT.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Add a Skewer",
+   "name": "Lamb Shish Kabob",
+   "price": 12.0,
+   "desc": "Boneless lamb",
+   "photo": "https://kabobboys.com/pluto-images/uberEatsPhotoCoverage0426/SOIZ29d7RAHP/y35d2QiblGdY-6f6b0fd26ab28aa5.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Add a Skewer",
+   "name": "Beef Chapli Kabob (EACH)",
+   "price": 5.0,
+   "desc": "Ground meat",
+   "photo": "https://cloverstatic.com/menu-assets/items/RHHG97NCNTDSE.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Add a Skewer",
+   "name": "Chicken Chapli Kabob",
+   "price": 5.0,
+   "desc": "Ground meat",
+   "photo": "https://cloverstatic.com/menu-assets/items/Q03FK3GRHX0WP.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Add a Skewer",
+   "name": "Chicken Cheese Kabob",
+   "price": 5.0,
+   "desc": "Ground meat with cheese inside"
+  },
+  {
+   "group": "Add a Skewer",
+   "name": "Grilled Veggie Kabob",
+   "price": 8.0,
+   "desc": "Tomatoes, onions, green peppers, zucchini and jalapenos",
+   "photo": "https://cloverstatic.com/menu-assets/items/YE623G3402M64.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Sauces",
+   "name": "Green Sauce (Spicy)",
+   "price": 1.0,
+   "desc": ""
+  },
+  {
+   "group": "Sauces",
+   "name": "Taziski Sauce",
+   "price": 1.0,
+   "desc": ""
+  },
+  {
+   "group": "Sauces",
+   "name": "Tamarind Sauce",
+   "price": 1.0,
+   "desc": ""
+  },
+  {
+   "group": "Sauces",
+   "name": "Harissa (Spicy)",
+   "price": 1.0,
+   "desc": ""
+  },
+  {
+   "group": "Desserts",
+   "name": "Baklava",
+   "price": 4.0,
+   "desc": "",
+   "photo": "https://cloverstatic.com/menu-assets/items/K1G5PA2V3GHFG.jpeg?w=800&q=80"
+  },
+  {
+   "group": "Desserts",
+   "name": "Gulab Jamun",
+   "price": 4.0,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/bd9c93c0-4f37-4974-bf98-ee7008f89044.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Drinks",
+   "name": "Mango Lassi",
+   "price": 5.0,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/20540c6e-4757-477f-b532-a1bcd5ace69b.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Drinks",
+   "name": "Sweet Lassi",
+   "price": 4.0,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/growth/2aae5ea3-87c0-419c-b026-c02bc920c609.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Drinks",
+   "name": "Salted Lassi",
+   "price": 4.0,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/growth/ba387003-4577-47d5-acc5-3e043dd37be7.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Drinks",
+   "name": "Can Soda",
+   "price": 2.0,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/growth/06b816ac-41d6-4c76-9aae-e679cac8ea53.png?w=800&fit=cover"
+  },
+  {
+   "group": "Drinks",
+   "name": "Water Bottle",
+   "price": 2.0,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/growth/d5aeed81-7625-44c3-8cfd-7c32a3d45b70.png?w=800&fit=cover"
+  },
+  {
+   "group": "Drinks",
+   "name": "Karak Chai",
+   "price": 3.5,
+   "desc": "",
+   "photo": "https://kabobboys.com/pluto-images/growth/3866b49e-8240-4faa-be07-b985ac3e9503.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Drinks",
+   "name": "Green Tea",
+   "price": 3.0,
+   "desc": ""
+  },
+  {
+   "group": "Drinks",
+   "name": "Moroccan Mint Tea",
+   "price": 3.5,
+   "desc": ""
+  },
+  {
+   "group": "Drinks",
+   "name": "Juice",
+   "price": 3.0,
+   "desc": ""
+  }
+ ],
+ "x": {
+  "brand": "Kabob Boys",
+  "storyH": "Pakistani tradition, Mediterranean freshness",
+  "orderHref": "/demo/?d=kabob-boys-ordering"
+ },
+ "heroUrl": "https://kabobboys.com/pluto-images/funnel/images/19db21e0-4f43-4336-9245-d0e4d67b1b14?w=2000"
+}
