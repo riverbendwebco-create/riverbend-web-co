@@ -96,3 +96,4 @@ node tools/billing_tests/outreach_test.js    # 20
 - Never invent facts on a prospect demo. Look through a prospect's real site (including image menus) before claiming something is missing.
 - Check real status instead of long fixed waits.
 - The repo is public: no secrets, passwords, keys or personal addresses in it.
+
