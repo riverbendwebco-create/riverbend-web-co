@@ -18,6 +18,7 @@ def must(old, new, count=1):
         sys.exit(f'build_river_preview: expected {count} of {old[:60]!r}, found {n}')
     out = out.replace(old, new)
 
+out = out.replace("frame-src 'none'", "frame-src 'self'")
 # head: noindex, preview stylesheet
 must('</head>', '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&display=swap">\n<link rel="stylesheet" href="/preview/river/river.css">\n</head>')
 
@@ -74,7 +75,8 @@ def mbp(img, alt, live='', keys=False):
             f'<span class="dv-base"><span class="dv-lip"></span></span></span>')
 def iph(img, alt, live=''):
     d = f' data-live="{live}" data-phone="1"' if live else ''
-    return (f'<span class="dv-iph"><span class="dv-iscr"><span class="dv-island"></span><img src="{img}" alt="{alt}"{d} decoding="async"></span></span>')
+    return (f'<span class="dv-iph"><span class="dv-iscr"><span class="dv-island"></span><img src="{img}" alt="{alt}"{d} decoding="async">'
+            f'<iframe tabindex="-1" aria-hidden="true" title=""></iframe></span></span>')
 def mac(img, alt, live=''):
     return mbp(img, alt, live)
 def _unused_mac(img, alt):
@@ -104,7 +106,7 @@ ITEMS = [
  ('Contractor', 'Demo style', '/img/hero/s-trade.webp', '/demo/?d=sample-trade', False),
  ('Lounge', 'Demo style', '/img/hero/s-lounge.webp', '/?preview=lounge', False)]
 def full(u): return u if u.startswith('http') else 'https://riverbendwebco.com' + u
-DATA = json.dumps([{'n': n, 'k': k, 'img': img, 'href': h, 'ext': e, 'live': shot(full(h)), 'phone': mshot(full(h))} for n, k, img, h, e in ITEMS]).replace("'", '&#39;')
+DATA = json.dumps([{'n': n, 'k': k, 'img': img, 'href': h, 'ext': e, 'live': shot(full(h)) if e else '', 'phone': mshot(full(h)) if e else '', 'frame': '' if e else h} for n, k, img, h, e in ITEMS]).replace("'", '&#39;')
 def tab(i, n): return '<button type="button" data-i="%d"%s>%s</button>' % (i, ' class="on"' if i == 0 else '', n)
 STAGE = ('<div class="rvx-stage" data-items=\'' + DATA + '\'>'
   '<a class="rvx-devwrap" href="https://cypher-llc.com/" target="_blank" rel="noopener" aria-label="Open Cypher">'
@@ -158,14 +160,18 @@ addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk);},{passi
 (function(){var st=document.querySelector('.rvx-stage');if(!st)return;var it=JSON.parse(st.dataset.items),i=0,user=false,timer;
 var lap=st.querySelector('.dv-scr img'),ph=st.querySelector('.dv-iscr img'),link=st.querySelector('.rvx-devwrap'),now=st.querySelector('.rvx-now'),btn=[].slice.call(st.querySelectorAll('.rvx-tabs button'));
 var ok={};function probe(u,phone,cb){if(ok[u]!==undefined)return cb(ok[u]);var t=new Image();t.referrerPolicy='no-referrer';t.onload=function(){ok[u]=t.naturalWidth>=(phone?380:1200)&&(!phone||t.naturalHeight>t.naturalWidth);cb(ok[u]);};t.onerror=function(){ok[u]=false;cb(false);};t.src=u;}
-function show(n){i=n;var d=it[n];lap.src=d.img;lap.alt=d.n+' website on a MacBook';st.classList.remove('has-phone');
- probe(d.live,false,function(g){if(g&&i===n)lap.src=d.live;});
- probe(d.phone,true,function(g){if(g&&i===n){ph.src=d.phone;ph.alt=d.n+' website on an iPhone';st.classList.add('has-phone');}});
+var fr=st.querySelector('.dv-iscr iframe');
+function fit(){var w=fr.parentNode.clientWidth;fr.style.transform='scale('+(w/390)+')';}
+addEventListener('resize',fit);
+function show(n){i=n;var d=it[n];lap.src=d.img;lap.alt=d.n+' website on a MacBook';st.classList.remove('has-phone','phone-frame');
+ if(d.live)probe(d.live,false,function(g){if(g&&i===n)lap.src=d.live;});
+ if(d.frame){fr.onload=function(){if(i===n){fit();st.classList.add('has-phone','phone-frame');}};if(fr.getAttribute('src')!==d.frame)fr.src=d.frame;else{fit();st.classList.add('has-phone','phone-frame');}}
+ else probe(d.phone,true,function(g){if(g&&i===n){ph.src=d.phone;ph.alt=d.n+' website on an iPhone';st.classList.add('has-phone');}});
  link.href=d.href;link.target=d.ext?'_blank':'';link.setAttribute('aria-label','Open '+d.n);
  now.innerHTML='<b>'+d.n+'</b> <span>'+d.k+'</span> <a href="'+d.href+'"'+(d.ext?' target="_blank" rel="noopener"':'')+'>'+(d.ext?'Visit site':'Open demo')+' &rarr;</a>';
  btn.forEach(function(b){b.classList.toggle('on',+b.dataset.i===n);});}
 btn.forEach(function(b){b.addEventListener('click',function(){user=true;clearInterval(timer);show(+b.dataset.i);});});
-it.forEach(function(d){probe(d.live,false,function(){});probe(d.phone,true,function(){});});
+it.forEach(function(d){if(d.live)probe(d.live,false,function(){});if(d.phone)probe(d.phone,true,function(){});});
 show(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){if(!user&&!document.hidden)show((i+1)%it.length);},4500);})();
 </script>
 <script type="module" src="/preview/river/river.js"></script>
