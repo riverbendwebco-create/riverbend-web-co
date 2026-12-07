@@ -70,9 +70,8 @@ def mshot(url):
     return 'https://s.wordpress.com/mshots/v1/' + quote(url, safe='') + '?w=390&h=844&vpw=390&vph=844'
 def mbp(img, alt, live='', keys=False):
     d = f' data-live="{live}"' if live else ''
-    deck = '<span class="dv-deck"><span class="dv-keys"></span><span class="dv-pad"></span></span>' if keys else ''
-    return (f'<span class="dv-mbp{" full" if keys else ""}"><span class="dv-lid"><span class="dv-scr"><span class="dv-notch"></span><img src="{img}" alt="{alt}"{d} decoding="async"></span></span>'
-            f'<span class="dv-base"><span class="dv-lip"></span></span>{deck}</span>')
+    return (f'<span class="dv-mbp"><span class="dv-lid"><span class="dv-bezel"><span class="dv-notch"><i></i></span><span class="dv-scr"><img src="{img}" alt="{alt}"{d} decoding="async"></span></span></span>'
+            f'<span class="dv-base"><span class="dv-lip"></span></span></span>')
 def iph(img, alt, live=''):
     d = f' data-live="{live}" data-phone="1"' if live else ''
     return (f'<span class="dv-iph"><span class="dv-iscr"><span class="dv-island"></span><img src="{img}" alt="{alt}"{d} decoding="async"></span></span>')
@@ -82,7 +81,7 @@ def _unused_mac(img, alt):
     return (f'<span class="mbp"><span class="mbp-lid"><span class="mbp-cam"></span><img src="{img}" alt="{alt}" loading="eager" decoding="async"></span>'
             f'<span class="mbp-base"><span class="mbp-lip"></span></span></span>')
 def demo(name, label, icon, img, href):
-    return f'<a class="rvx-lap" href="{href}">{mac(img, name + " demo website")}<b>{I[icon]}{label}</b></a>'
+    return f'<a class="rvx-lap" href="{href}">{mac(img, name + " demo website", shot("https://riverbendwebco.com" + href))}<b>{I[icon]}{label}</b></a>'
 def site(mark, icon, label, href, img=''):
     return f'<a class="rvx-lap" href="{href}" target="_blank" rel="noopener">{mac(img, label + " website", shot(href))}<b>{I[icon]}{label}</b></a>'
 def tier(icon, name, text, price, pop=False):
@@ -142,7 +141,7 @@ must('<section class="section contact" id="contact"', stop(0.96, 'horizon', '<di
 # script + 3D toggle
 must('</body>', '''<script>
 (function(){var b=document.getElementById('rvToggle');if(!b)return;var off=false;try{off=localStorage.getItem('rv3d')==='off'}catch(e){}
-b.textContent=off?'Turn on 3D':'Turn off 3D';document.querySelectorAll('img[data-live]').forEach(function(im){var t=new Image();t.referrerPolicy='no-referrer';t.onload=function(){var ph=im.dataset.phone;if(t.naturalWidth>=(ph?380:1200)&&(!ph||t.naturalHeight>t.naturalWidth))im.src=t.src;};t.src=im.dataset.live;});var c=b.parentNode,t=function(){c.classList.toggle('hide',scrollY<innerHeight*0.7)};addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){try{localStorage.setItem('rv3d',off?'on':'off')}catch(e){}location.reload();});})();
+b.textContent=off?'Turn on 3D':'Turn off 3D';document.querySelectorAll('img[data-live]').forEach(function(im){var t=new Image();t.referrerPolicy='no-referrer';t.onload=function(){var ph=im.dataset.phone;if(t.naturalWidth>=(ph?380:1200)&&(!ph||t.naturalHeight>t.naturalWidth))im.src=t.src;};t.src=im.dataset.live;});var c=b.parentNode,t=function(){c.classList.toggle('hide',scrollY<innerHeight*0.7);document.documentElement.classList.toggle('rv-scrolled',scrollY>40)};addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){try{localStorage.setItem('rv3d',off?'on':'off')}catch(e){}location.reload();});})();
 </script>
 <script>
 (function(){var secs=[].slice.call(document.querySelectorAll('main>section:not(.hero)'));var root=document.documentElement;var t=0;
