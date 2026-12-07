@@ -6,12 +6,8 @@
 #   tools/demo_template.js  (demo layouts)
 #   tools/build_demo.py     (demo builder)
 #   <name>-preview/**       (standalone, noindex website previews, e.g. expert-lawns-preview/)
-# A pull request from therayally (Ray) is approved and merged automatically unless it touches
-# one of these, which still need Kruz's approval:
-#   apps-script/**   (backend.js runs as Kruz's Google account; agreement.html is the legal text)
-#   .github/**       (these merge rules and the scheduled jobs)
-#   index.html       (the live homepage, including pricing and the service agreement)
-#   billing/** pay/** login/** sales/**   (payments, card forms, accounts)
+# A pull request from therayally (Ray, co-owner) is approved and merged automatically whatever it
+# changes (Kruz, Dec 7, 2026).
 # Anything else from Owen or Claude (index.html, studio/, apps-script/, this workflow) still needs
 # Kruz's approval, because apps-script/backend.js runs as Kruz's Google account.
 #
@@ -61,9 +57,8 @@ jobs:
           echo "Changed files:"
           echo "$files"
           if [ "$AUTHOR" = "therayally" ]; then
-            # Ray: everything except the backend, these workflows, the live homepage and the payment/account pages
-            other=$(printf '%s\n' "$files" | grep -E '^(apps-script/|\.github/|index\.html$|billing/|pay/|login/|sales/)' || true)
-            what="the backend, the GitHub workflows, the live homepage or the payment and account pages"
+            other=""   # Ray is a co-owner: every file is allowed
+            what=""
           else
             other=$(printf '%s\n' "$files" | grep -Ev '^(demo/.+|tools/demo_template\.js|tools/build_demo\.py|[a-z0-9-]+-preview/.+)$' || true)
             what="files outside the demo folders"
