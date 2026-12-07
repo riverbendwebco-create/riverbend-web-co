@@ -85,7 +85,7 @@ def site(mark, icon, label, href, img=''):
     return f'<a class="rvx-lap" href="{href}" target="_blank" rel="noopener">{mac(img, label + " website")}<b>{I[icon]}{label}</b></a>'
 def tier(icon, name, text, price, pop=False):
     return (f'<a class="rvx-tier{" pop" if pop else ""}" href="#pricing">{"<i>Most popular</i>" if pop else ""}<span class="rvx-ti">{I[icon]}</span><b>{name}</b><small>{text}</small>'
-            f'<strong>${price}<span>/mo</span></strong><em>$0 down</em></a>')
+            f'<strong>${price}<span>/mo</span></strong></a>')
 SHIELD = ('<svg class="rvx-shield" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="rvsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>'
           '<path d="M60 6l46 16v38c0 33-20 58-46 72C34 118 14 93 14 60V22z" fill="rgba(37,99,235,.22)" stroke="url(#rvsg)" stroke-width="4"/>'
           '<path d="M60 18l34 12v30c0 25-15 44-34 55C41 104 26 85 26 60V30z" fill="none" stroke="rgba(147,197,253,.45)" stroke-width="2"/>'
@@ -120,16 +120,15 @@ def tab(i, n): return '<button type="button" data-i="%d"%s>%s</button>' % (i, ' 
 STAGE = ('<div class="rvx-stage" data-items=\'' + DATA + '\'>'
   '<a class="rvx-devwrap" href="https://cypher-llc.com/" target="_blank" rel="noopener" aria-label="Open Cypher">'
   + mbp('/preview/river/devices/cypher.webp', 'Cypher website on a MacBook') + iph('/preview/river/devices/cypher-m.webp', 'Cypher website on an iPhone', *_top_color('/preview/river/devices/cypher-m.webp')) + '</a>'
-  '<div class="rvx-nav8" role="group" aria-label="Sites">' + ''.join('<button type="button" data-i="%d"%s><i></i><span>%s</span></button>' % (i, ' class="on"' if i == 0 else '', ITEMS[i][0]) for i in range(8)) + '</div>'
-  '<p class="rvx-now"><b>Cypher</b> <span>Client site</span> <a href="https://cypher-llc.com/" target="_blank" rel="noopener">Visit site ' + ARROW + '</a></p></div>')
+  '<div class="rvx-arrows"><button type="button" class="prev" aria-label="Previous site">' + ARROW + '</button><button type="button" class="next" aria-label="Next site">' + ARROW + '</button></div></div>')
 HERO = ('<section class="hero hx rvh rvx" aria-labelledby="rvhTitle"><div class="rvx-in">'
   '<div class="rvx-copy"><p class="rvx-brand">Riverbend Web Co.</p><h1 id="rvhTitle">Websites that bring you <em>customers.</em></h1>'
   '<p class="rvx-sub">Custom websites for small businesses and companies.</p>'
-  f'<p class="rvx-trust"><span>{I["star"]}Veteran-Owned</span><span>{I["shield"]}Built by Cybersecurity Experts</span><span>{I["rocket"]}Start for $0 down.</span></p>'
+  f'<p class="rvx-trust"><span>{I["star"]}Veteran-Owned</span><span>{I["shield"]}Built by Cybersecurity Experts</span></p>'
   f'<div class="rvx-ctas"><a href="#contact" class="rvx-btn gold">Get a Free Web Preview {ARROW}</a><a href="#demos" class="rvx-btn line">{I["play"]}See Live Demo Styles</a></div></div>'
   + STAGE +
-  f'<a class="rvx-sec" href="#why-us">{SHIELD}<span class="rvx-sectx"><b>Cybersecurity <em>Built In</em></b><small>Professional websites designed with real security, not just a pretty design.</small>'
-  f'<span class="rvx-checks"><span>{CHECK}Security-focused build practices</span><span>{CHECK}Threat protection &amp; monitoring</span><span>{CHECK}Performance, reliability, and peace of mind</span></span></span>{CIRC}</a>'
+  f'<a class="rvx-sec" href="#why-us">{SHIELD}<span class="rvx-sectx"><b>Cybersecurity <em>Built In</em></b><small>Security is part of every build: hardened, monitored and fast.</small>'
+  f'</span></span></span>{CIRC}</a>'
   f'<div class="rvx-panel rvx-price"><a class="rvx-ph" href="#pricing"><span><b>Simple, Transparent <em>Pricing</em></b><small>Professional websites with flexible packages. $0 down.</small></span>{CIRC}</a><div class="rvx-tiers">'
   + tier('leaf', 'Starter', 'Everything you need to get your business online.', 109) + tier('bigstar', 'Custom', 'Built for businesses ready to grow.', 179, True)
   + tier('layers', 'Premium', 'Our highest level of service, support, and optimization.', 349) + '</div></div>'
@@ -166,14 +165,13 @@ addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk);},{passi
 </script>
 <script>
 (function(){var st=document.querySelector('.rvx-stage');if(!st)return;var it=JSON.parse(st.dataset.items),i=0,user=false,timer;
-var lap=st.querySelector('.dv-scr img'),ph=st.querySelector('.dv-iscr img'),phn=st.querySelector('.dv-iph'),link=st.querySelector('.rvx-devwrap'),now=st.querySelector('.rvx-now'),btn=[].slice.call(st.querySelectorAll('.rvx-nav8 button'));
+var lap=st.querySelector('.dv-scr img'),ph=st.querySelector('.dv-iscr img'),phn=st.querySelector('.dv-iph'),link=st.querySelector('.rvx-devwrap'),pv=st.querySelector('.rvx-arrows .prev'),nx=st.querySelector('.rvx-arrows .next');
 var pre={};it.forEach(function(d){[d.img,d.phone].forEach(function(u){var m=new Image();m.src=u;pre[u]=m;});});function swap(el,u){var m=pre[u];(m.decode?m.decode():Promise.resolve()).then(function(){el.src=u;},function(){el.src=u;});}
 function show(n){i=n;var d=it[n];st.classList.add('has-phone');phn.style.setProperty('--sb',d.sb);phn.style.setProperty('--fg',d.fg);
  swap(lap,d.img);lap.alt=d.n+' website on a MacBook';swap(ph,d.phone);ph.alt=d.n+' website on an iPhone';
  link.href=d.href;link.target=d.ext?'_blank':'';link.setAttribute('aria-label','Open '+d.n);
- now.innerHTML='<b>'+d.n+'</b> <span>'+d.k+'</span> <a href="'+d.href+'"'+(d.ext?' target="_blank" rel="noopener"':'')+'>'+(d.ext?'Visit site':'Open demo')+' &rarr;</a>';
- btn.forEach(function(b){b.classList.toggle('on',+b.dataset.i===n);});}
-btn.forEach(function(b){b.addEventListener('click',function(){user=true;clearInterval(timer);show(+b.dataset.i);});});
+ }
+pv.addEventListener('click',function(){user=true;clearInterval(timer);show((i+it.length-1)%it.length);});nx.addEventListener('click',function(){user=true;clearInterval(timer);show((i+1)%it.length);});
 show(0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){if(!user&&!document.hidden)show((i+1)%it.length);},4500);})();
 </script>
 <script type="module" src="/preview/river/river.js"></script>
