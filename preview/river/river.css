@@ -448,3 +448,21 @@ html body #why .pcard{border:0!important;background:transparent!important}
 .rvx-devwrap .dv-iph{width:19%;right:0;bottom:-5%;z-index:6}
 .rvx-stage > .rvx-arrows{padding-right:8%}
 
+/* ---------- Demo Styles: photo cards on the river (owner mockup, Dec 7 2026) ----------
+   Owner asked for this look, so these cards get a warm glow; corners stay square (3px) per the owner. */
+#demos .section-head h2{font-family:'Playfair Display',Georgia,serif!important;font-style:italic;font-weight:600;font-size:clamp(2.2rem,4.2vw,3.6rem)!important;letter-spacing:-.01em!important;max-width:none!important;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+#demos .section-head{max-width:980px!important}
+#demos .section-head p{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+#demos .lk-grid{grid-template-columns:repeat(3,1fr)!important;gap:34px 30px!important;max-width:1240px;margin-inline:auto}
+#demos .lk{position:relative;opacity:1!important;transform:none!important}
+#demos .lk-img{aspect-ratio:16/10!important;border-radius:3px!important;border:1.5px solid rgba(255,226,180,.6);
+  box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 26px rgba(251,191,36,.32),0 22px 44px -18px rgba(0,0,0,.8)!important;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+#demos .lk:hover .lk-img,#demos .lk:focus-visible .lk-img{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 0 38px rgba(251,191,36,.55),0 30px 54px -18px rgba(0,0,0,.85)!important}
+#demos .lk-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,14,.82) 0%,rgba(6,8,14,.35) 45%,rgba(6,8,14,0) 72%);pointer-events:none}
+#demos .lk-mini{display:none!important}
+#demos .lk-meta{position:absolute;left:0;right:0;bottom:0;padding:0 26px 56px!important;z-index:2;pointer-events:none}
+#demos .lk-meta h3{font-family:'Playfair Display',Georgia,serif!important;font-style:italic;font-weight:600;font-size:clamp(1.5rem,2.1vw,2rem)!important;line-height:1.08!important;color:#fff!important;margin:0!important;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#demos .lk-meta :is(.lk-n,.lk-aud,p,ul){display:none!important}
+#demos .lk-open{z-index:2;left:26px!important;bottom:20px!important;font-size:1rem!important;font-weight:700!important;color:#fbbf24!important;opacity:1!important}
+@media (max-width:980px){#demos .lk-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:620px){#demos .lk-grid{grid-template-columns:1fr!important;gap:22px!important}#demos .lk-meta h3{font-size:1.7rem!important}}
