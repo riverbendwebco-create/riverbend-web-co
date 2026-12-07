@@ -78,6 +78,16 @@ def build(n, path):
         if sk.any() and not sk.all():
             top = int(np.argmax(~sk)); disp[:top, x] = disp[min(H - 1, top + 3), x]
     data = np.dstack([lmask, wm, (disp * 255).astype(np.uint8)])               # BGR order -> R=disp, G=water, B=land
+    # river centre line per row (for the light trail on the water): R = centre x, G = width (both / image width)
+    line = np.zeros((H, 4, 3), np.uint8); prev = None
+    for y in range(H - 1, -1, -1):
+        xs = np.where(water[y] > 0)[0]
+        if len(xs) > 3: cx, wd = xs.mean(), xs.max() - xs.min(); prev = (cx, wd)
+        elif prev: cx, wd = prev
+        else: cx, wd = W / 2, 0
+        line[y, :, 2] = int(cx / W * 255); line[y, :, 1] = int(min(wd, W) / W * 255)
+    line[..., 2] = cv2.GaussianBlur(line[..., 2], (1, 31), 0); line[..., 1] = cv2.GaussianBlur(line[..., 1], (1, 31), 0)
+    cv2.imwrite(str(OUT / f's{n}-line.png'), line)
     cv2.imwrite(str(OUT / f's{n}-data.png'), cv2.resize(data, (W // 2, H // 2), interpolation=cv2.INTER_AREA))
     # sky plate: paint the land out so parallax reveals sky behind the skyline, not a copy of the hills
     small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)

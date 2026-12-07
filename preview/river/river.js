@@ -60,7 +60,7 @@ const NOISE = `
   float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
   float fb(vec2 p){ float s=0., a=.5; for(int i=0;i<4;i++){ s+=a*n2(p); p*=2.07; a*=.5; } return s; }`;
 const landFS = `
-  uniform sampler2D tCol; uniform sampler2D tData; uniform float uTime; uniform float uFade; uniform float uYh; uniform vec2 uSun; uniform vec3 uMist; uniform float uSpeed;
+  uniform sampler2D tCol; uniform sampler2D tData; uniform float uTime; uniform float uFade; uniform float uYh; uniform vec2 uSun; uniform vec3 uMist; uniform float uSpeed; uniform sampler2D tLine; uniform float uTrail;
   varying vec2 vUv; varying float vDisp; varying vec3 vView;
   const float IW = ${IW}.0, IH = ${IH}.0;
   ${NOISE}
@@ -89,6 +89,19 @@ const landFS = `
     float spark = pow(n2(q*vec2(3.0,1.2)*3.0 - vec2(0.0,t*4.0)), 14.0) * smoothstep(0.45, 0.9, lum) * water;
     float path = exp(-pow((px.x - uSun.x)/ (60.0 + 260.0*near), 2.0)) * water;
     c += vec3(1.0,0.78,0.5) * spark * (0.6 + 1.6*path);
+    // a thin light trail riding the current, weaving down the middle of the river toward the camera
+    if(uTrail > 0.001 && water > 0.01){
+      vec2 ln = texture2D(tLine, vec2(0.5, 1.0 - clamp(uv.y, 0.0, 1.0))).rg;
+      float cx = ln.r*IW, hw = max(ln.g*IW*0.5, 3.0);
+      float wob = sin(px.y*0.012 + uTime*0.35)*0.32 + sin(px.y*0.031 - uTime*0.2)*0.1;
+      float dx = (px.x - (cx + wob*hw)) / (1.2 + 7.0*near*near + 0.01*hw);
+      float core = exp(-dx*dx);
+      float flow = fract(px.y*0.0045/(0.2+near) - uTime*0.55);
+      float dash = 0.35 + 0.65*smoothstep(0.0,0.5,flow)*smoothstep(1.0,0.6,flow);
+      float fadeFar = smoothstep(uYh+6.0, uYh+60.0, px.y);
+      c += vec3(0.35,0.62,1.0) * core * dash * fadeFar * water * uTrail * 1.3;
+      c += vec3(0.25,0.5,1.0) * exp(-dx*dx*0.08) * 0.12 * fadeFar * water * uTrail;
+    }
     // drifting mist in the valley, thickest around the horizon
     float mband = exp(-pow((px.y - uYh - 70.0)/110.0, 2.0)) * (1.0 - near);
     float m = smoothstep(0.42, 0.9, fb(px*vec2(0.004,0.012) + vec2(uTime*0.012, 0.0))) * mband;
@@ -114,6 +127,7 @@ function buildScene(cfg) {
   const res = MOBILE ? '-m' : '';
   const col = tex(`/preview/river/scene/s${cfg.id}${res}.webp`), dat = tex(`/preview/river/scene/s${cfg.id}-data.png`, false), sky = tex(`/preview/river/scene/s${cfg.id}-sky.webp`);
   dat.minFilter = THREE.LinearFilter; dat.generateMipmaps = false;
+  const lineT = tex(`/preview/river/scene/s${cfg.id}-line.png`, false); lineT.minFilter = THREE.LinearFilter; lineT.generateMipmaps = false;
   // sky plate, far away, oversized so parallax and screen shapes never show its edge
   const zs = ZFAR * 0.92, sw = IW / F * zs, sh = IH / F * zs;
   const skyMat = new THREE.ShaderMaterial({ uniforms: { tSky: { value: sky }, uTime: U.uTime, uFade: { value: 0 } }, transparent: true, depthWrite: false,
@@ -128,7 +142,7 @@ function buildScene(cfg) {
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setIndex(idx);
   const landMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: true,
     uniforms: { tCol: { value: col }, tData: { value: dat }, uTime: U.uTime, uFade: { value: 0 }, uYh: { value: cfg.yh }, uZn: { value: cfg.zn }, uF: { value: F },
-      uSun: { value: new THREE.Vector2(cfg.sun[0], cfg.sun[1]) }, uMist: { value: new THREE.Color(0xf2b27a) }, uSpeed: { value: 0 } },
+      uSun: { value: new THREE.Vector2(cfg.sun[0], cfg.sun[1]) }, uMist: { value: new THREE.Color(0xf2b27a) }, uSpeed: { value: 0 }, tLine: { value: lineT }, uTrail: { value: 0 } },
     vertexShader: landVS, fragmentShader: landFS });
   const land = new THREE.Mesh(geo, landMat); land.frustumCulled = false; land.renderOrder = 1; g.add(land);
   cfg.g = g; cfg.skyMat = skyMat; cfg.landMat = landMat; cfg.skyTex = sky;
@@ -145,7 +159,7 @@ const rim = new THREE.DirectionalLight(0x9ec5ff, 1.1); rim.position.set(-4, 2, -
 const shots = ['/img/hero/cypher.webp', '/img/hero/ghost.webp', '/img/hero/chefnerd.webp', '/img/hero/tinyapp.webp'].map(src => { const t = loader.load(src); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
 function rrect(w, h, r) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
 function slab(w, h, depth, r, mat) { const g = new THREE.ExtrudeGeometry(rrect(w, h, r), { depth, bevelEnabled: true, bevelThickness: depth * 0.25, bevelSize: Math.min(r * 0.4, depth * 0.4), bevelSegments: 4, curveSegments: 10 }); g.center(); return new THREE.Mesh(g, mat); }
-const alu = new THREE.MeshPhysicalMaterial({ color: 0x7d8087, metalness: 0.85, roughness: 0.34, envMapIntensity: 0.45 });
+const alu = new THREE.MeshPhysicalMaterial({ color: 0xb4b8bf, metalness: 0.8, roughness: 0.3, envMapIntensity: 0.3 });
 const darkAlu = new THREE.MeshPhysicalMaterial({ color: 0x2b2e33, metalness: 1, roughness: 0.35 });
 const glass = new THREE.MeshPhysicalMaterial({ color: 0x050608, metalness: 0.2, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05 });
 const devices = new THREE.Group(); devScene.add(devices);
@@ -163,7 +177,12 @@ const pGlass = new THREE.Mesh(new THREE.ShapeGeometry(rrect(0.76, 1.6, 0.12), 10
 const pTex = shots[3].clone(); pTex.repeat.set(0.42, 1); pTex.needsUpdate = true;
 const pScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 1.52), new THREE.MeshBasicMaterial({ map: pTex, toneMapped: false })); pScreen.position.z = 0.061; phone.add(pScreen);
 const island = new THREE.Mesh(new THREE.ShapeGeometry(rrect(0.2, 0.06, 0.03), 6), new THREE.MeshBasicMaterial({ color: 0x000000 })); island.position.set(0, 0.69, 0.063); phone.add(island);
-devices.add(laptop, phone);
+const ring = new THREE.Mesh(new THREE.RingGeometry(1.6, 2.6, 96), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { opacity: { value: 0 }, uTime: U.uTime },
+  vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec2 vP; uniform float opacity; uniform float uTime; void main(){ float r = length(vP); float a = exp(-pow((r-2.0)/0.12,2.))*0.9 + exp(-pow((r-2.0)/0.5,2.))*0.25; a *= 0.75 + 0.25*sin(atan(vP.y,vP.x)*3.0 + uTime*1.5); gl_FragColor = vec4(vec3(0.35,0.65,1.0)*a*opacity, a*opacity); }` }));
+ring.rotation.x = -Math.PI / 2; ring.scale.set(1.25, 0.7, 1); ring.position.set(0.4, -0.66, 0.1);
+Object.defineProperty(ring.material, 'opacity', { get() { return this.uniforms.opacity.value; }, set(v) { if (this.uniforms) this.uniforms.opacity.value = v; } });
+devices.add(laptop, phone, ring);
 const devCam = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
 // reflections on the metal and glass come from the sunset sky itself
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -280,6 +299,7 @@ function drawScenes(time, toTarget) {
     c.g.visible = true;
     c.landMat.uniforms.uFade.value = fadeIn; c.skyMat.uniforms.uFade.value = fadeIn;
     c.landMat.uniforms.uSpeed.value = Math.min(1, Math.abs(vel) * 18);
+    c.landMat.uniforms.uTrail.value = sstep(0.06, 0.16, cur) * (1 - sstep(0.8, 0.95, cur));
     placeCamera(c, i === 0 ? lp : lp, time);
     renderer.clearDepth();
     renderer.render(c.scene, camera);
@@ -290,7 +310,9 @@ function drawDevices(time) {
   if (dl < -0.05 || dl > 1.05) return;
   const e = sstep(0, 0.4, dl), x = 1 - sstep(0.65, 1, dl), wide = aspect > 1.1;
   devices.position.set(0, -0.35 - (1 - e) * 1.4 + (1 - x) * 1.0, -(wide ? 8.2 : 9.5));
-  devices.scale.setScalar((wide ? 1 : 0.66) * (0.86 + 0.14 * e) * e * x + 0.0001);
+  devices.scale.setScalar((wide ? 0.8 : 0.6) * (0.86 + 0.14 * e) * e * x + 0.0001);
+  devices.position.x = wide ? 0.75 : 0;
+  ring.material.opacity = 0.9 * e * x;
   laptop.position.set(wide ? -0.6 : 0, -0.6, 0); laptop.rotation.set(0.32 - 0.1 * e, (1 - e) * 1.2 - 0.3 + Math.sin(time * 0.4) * 0.03, 0);
   lid.rotation.x = 1.5 - 1.78 * sstep(0.1, 0.46, dl);
   phone.position.set(wide ? 2.3 : 1.1, 0.1 + Math.sin(time * 0.9) * 0.05, 1.2 - (1 - e) * 2.5); phone.rotation.set(0.05, -0.38 - (1 - e) * 0.9, 0.03);
@@ -306,7 +328,7 @@ function loop(now) {
   const prev = cur; cur += (target - cur) * (1 - Math.exp(-dt * (reduce ? 60 : 4.2))); vel = (cur - prev) / Math.max(dt, 0.001) * 0.016;
   const time = now / 1000; U.uTime.value = time;
   // the dive: the waterline rises over the screen, then falls away as we surface
-  const dive = sstep(P_SEC - 0.03, P_SEC - 0.008, cur) * (1 - sstep(P_SEC + 0.008, P_SEC + 0.03, cur));
+  const dive = 0 * sstep(P_SEC - 0.03, P_SEC - 0.008, cur) * (1 - sstep(P_SEC + 0.008, P_SEC + 0.03, cur));
   if (dive > 0.001) {
     drawScenes(time, mainRT);
     const dl = (cur - P_SEC + 0.03) / 0.06;
