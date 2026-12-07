@@ -42,6 +42,7 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .o2-grid figcaption{position:absolute;left:20px;right:20px;bottom:16px;z-index:1}
 .o2-grid figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:1.2rem}
 .o2-grid figcaption small{font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E9D6B8}
+.o2-trio{padding-top:90px}
 .vp-steps{padding-top:30px}
 .vp-steps figcaption{color:var(--rust)}
 .o2-form select{width:100%;background:transparent;border:0;border-bottom:1px solid #CDBBA3;color:var(--ink);padding:9px 2px;outline:none;font-family:var(--serif);font-size:1rem;-webkit-appearance:none;appearance:none;border-radius:0}
