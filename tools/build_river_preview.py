@@ -75,8 +75,8 @@ def mbp(img, alt, live='', keys=False):
             f'<span class="dv-base"><span class="dv-lip"></span></span></span>')
 def iph(img, alt, live=''):
     d = f' data-live="{live}" data-phone="1"' if live else ''
-    return (f'<span class="dv-iph"><span class="dv-iscr"><span class="dv-island"></span><img src="{img}" alt="{alt}"{d} decoding="async">'
-            f'<iframe tabindex="-1" aria-hidden="true" title=""></iframe></span></span>')
+    return (f'<span class="dv-iph"><span class="dv-iscr"><span class="dv-sb"><span class="dv-island"></span></span><span class="dv-pg"><img src="{img}" alt="{alt}"{d} decoding="async">'
+            f'<iframe tabindex="-1" aria-hidden="true" title=""></iframe></span></span></span>')
 def mac(img, alt, live=''):
     return mbp(img, alt, live)
 def _unused_mac(img, alt):
@@ -96,6 +96,7 @@ SHIELD = ('<svg class="rvx-shield" viewBox="0 0 120 140" aria-hidden="true"><def
 RACKS = '<span class="rvx-racks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
 
 import json
+SB = {'Cypher': '#05080a', 'G.H.O.S.T.': '#050505', 'Chef Nerd AI': '#0b1410', 'TinyAppCode': '#ffffff', 'Restaurant': '#0c0a08', 'Pub': '#0d0d0f', 'Contractor': '#ffffff', 'Lounge': '#0a0806'}
 ITEMS = [
  ('Cypher', 'Client site', '/img/hero/cypher.webp', 'https://cypher-llc.com/', True),
  ('G.H.O.S.T.', 'Client site', '/img/hero/ghost.webp', 'https://ghostplatform.ai/', True),
@@ -106,7 +107,7 @@ ITEMS = [
  ('Contractor', 'Demo style', '/img/hero/s-trade.webp', '/demo/?d=sample-trade', False),
  ('Lounge', 'Demo style', '/img/hero/s-lounge.webp', '/?preview=lounge', False)]
 def full(u): return u if u.startswith('http') else 'https://riverbendwebco.com' + u
-DATA = json.dumps([{'n': n, 'k': k, 'img': img, 'href': h, 'ext': e, 'live': shot(full(h)) if e else '', 'phone': mshot(full(h)) if e else '', 'frame': '' if e else h} for n, k, img, h, e in ITEMS]).replace("'", '&#39;')
+DATA = json.dumps([{'n': n, 'k': k, 'img': img, 'href': h, 'ext': e, 'live': shot(full(h)) if e else '', 'phone': mshot(full(h)) if e else '', 'frame': '' if e else h, 'sb': SB.get(n, '#000')} for n, k, img, h, e in ITEMS]).replace("'", '&#39;')
 def tab(i, n): return '<button type="button" data-i="%d"%s>%s</button>' % (i, ' class="on"' if i == 0 else '', n)
 STAGE = ('<div class="rvx-stage" data-items=\'' + DATA + '\'>'
   '<a class="rvx-devwrap" href="https://cypher-llc.com/" target="_blank" rel="noopener" aria-label="Open Cypher">'
@@ -160,10 +161,10 @@ addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(chk);},{passi
 (function(){var st=document.querySelector('.rvx-stage');if(!st)return;var it=JSON.parse(st.dataset.items),i=0,user=false,timer;
 var lap=st.querySelector('.dv-scr img'),ph=st.querySelector('.dv-iscr img'),link=st.querySelector('.rvx-devwrap'),now=st.querySelector('.rvx-now'),btn=[].slice.call(st.querySelectorAll('.rvx-tabs button'));
 var ok={};function probe(u,phone,cb){if(ok[u]!==undefined)return cb(ok[u]);var t=new Image();t.referrerPolicy='no-referrer';t.onload=function(){ok[u]=t.naturalWidth>=(phone?380:1200)&&(!phone||t.naturalHeight>t.naturalWidth);cb(ok[u]);};t.onerror=function(){ok[u]=false;cb(false);};t.src=u;}
-var fr=st.querySelector('.dv-iscr iframe');
+var fr=st.querySelector('.dv-iscr iframe'),phn=st.querySelector('.dv-iph');
 function fit(){var w=fr.parentNode.clientWidth;fr.style.transform='scale('+(w/390)+')';}
 addEventListener('resize',fit);
-function show(n){i=n;var d=it[n];lap.src=d.img;lap.alt=d.n+' website on a MacBook';st.classList.remove('has-phone','phone-frame');
+function show(n){i=n;var d=it[n];phn.style.setProperty('--sb',d.sb||'#000');lap.src=d.img;lap.alt=d.n+' website on a MacBook';st.classList.remove('has-phone','phone-frame');
  if(d.live)probe(d.live,false,function(g){if(g&&i===n)lap.src=d.live;});
  if(d.frame){fr.onload=function(){if(i===n){fit();st.classList.add('has-phone','phone-frame');}};if(fr.getAttribute('src')!==d.frame)fr.src=d.frame;else{fit();st.classList.add('has-phone','phone-frame');}}
  else probe(d.phone,true,function(g){if(g&&i===n){ph.src=d.phone;ph.alt=d.n+' website on an iPhone';st.classList.add('has-phone');}});
