@@ -113,7 +113,7 @@ a.vp-s:hover{background:#1D4ED8;border-color:#1D4ED8}
 .vp-herobg{background-image:url('/preview/vela/img/dubuque-hero.webp');background-position:center 62%!important}
 @media (max-width:700px){.vp-herobg{background-image:url('/preview/vela/img/dubuque-hero-m.webp?v=3');background-position:center 50%!important}}
 .o2-hero-shade{background:linear-gradient(180deg,rgba(8,13,24,.55) 0%,rgba(8,13,24,.25) 30%,rgba(8,13,24,.35) 62%,rgba(8,13,24,.82) 100%)!important}
-.vp-faq{border-top:1px solid #E2E8F0}
+.vp-faq{border-top:0}
 .vp-faq-list{max-width:900px;margin-left:auto;margin-right:auto}
 .vp-faq .fq{border-bottom:1px solid #E2E8F0}
 .vp-faq .fq:first-child{border-top:1px solid #E2E8F0}
