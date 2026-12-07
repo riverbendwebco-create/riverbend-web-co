@@ -148,9 +148,8 @@ must('<section class="reviews" id="reviews"', stop(0.09, 'descent', '', 'rv-stop
 must('<section class="mac-scroll" id="showcase"', stop(0.22, 'devices', '<div class="rv-work"><div class="rv-cap left"><h2 class="rvx-glow">Our Work</h2><p class="rvx-gsub">Real websites. Real results.</p><a class="rv-link" href="#work">See all our work ' + ARROW + '</a></div>'
      + '<div class="rv-devs">' + mbp('/preview/river/devices/ghost.webp', 'G.H.O.S.T. website on a MacBook Pro')
      + iph('/preview/river/devices/tinyapp-m.webp', 'TinyAppCode website on an iPhone', *_top_color('/preview/river/devices/tinyapp-m.webp')) + '</div></div>', 'rv-stop tall') + '<section class="mac-scroll" id="showcase"')
-must('<section class="section band-dark wu" id="why-us"', stop(0.42, 'security', '<div class="rv-cap right">' + SHIELD + '<div><h2 class="rvx-glow">Cybersecurity</h2><p class="rvx-gsub">Enterprise-grade protection<br>for your business.</p></div></div>', 'rv-stop tall') + '<section class="section band-dark wu" id="why-us"')
-must('<section class="section pay-zero" id="pricing"', stop(0.66, 'pricing', '<div class="rv-cap wide"><h2 class="rvx-glow sm">Pricing</h2><p class="rvx-gsub">Flexible packages for every business.</p><div class="rvx-gtiers">'
-     + gtier('Starter', 109) + gtier('Custom', 179, True) + gtier('Premium', 349) + '</div></div>', 'rv-stop tall') + '<section class="section pay-zero" id="pricing"')
+must('<section class="section band-dark wu" id="why-us"', stop(0.42, 'security', '', 'rv-stop fly') + '<section class="section band-dark wu" id="why-us"')
+must('<section class="section pay-zero" id="pricing"', stop(0.66, 'pricing', '', 'rv-stop fly') + '<section class="section pay-zero" id="pricing"')
 must('<section class="section contact" id="contact"', stop(0.96, 'horizon', '<div class="rv-cap"><h2 class="rvx-serif">Your Business.<br>Your Vision.<br>Our Expertise.</h2><a href="#contact" class="rvx-btn glowline">Start Your Project ' + ARROW + '</a></div>', 'rv-stop tall') + '<section class="section contact" id="contact"')
 
 # script + 3D toggle
