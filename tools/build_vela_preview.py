@@ -88,6 +88,11 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B1220;color:#CBD5E1;font-size:.8rem;text-align:center;padding:8px 14px}
 .vp-flag a{color:#BFDBFE}
 .o2-foot{padding-bottom:70px}
+.vp-soc{position:absolute;top:24px;left:28px;z-index:3;display:flex;flex-direction:column;gap:10px}
+.vp-s{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:3px;color:#fff;background:rgba(8,13,24,.25);transition:background .2s,border-color .2s}
+a.vp-s:hover{background:#1D4ED8;border-color:#1D4ED8}
+.vp-s svg{width:20px;height:20px}
+@media (max-width:700px){.vp-soc{top:16px;left:12px;gap:8px}.vp-s{width:34px;height:34px}.o2-hnav{padding-left:56px!important;padding-right:8px!important}.o2-hnav i{font-size:1.3rem!important}.vp-s svg{width:18px;height:18px}}
 .vp-herobg{background-image:url('/preview/vela/img/dubuque-hero.webp');background-position:center 62%!important}
 @media (max-width:700px){.vp-herobg{background-image:url('/preview/vela/img/dubuque-hero-m.webp?v=3');background-position:center 50%!important}}
 .o2-hero-shade{background:linear-gradient(180deg,rgba(8,13,24,.55) 0%,rgba(8,13,24,.25) 30%,rgba(8,13,24,.35) 62%,rgba(8,13,24,.82) 100%)!important}
@@ -252,6 +257,7 @@ if('IntersectionObserver' in window){
 
 /* Lead form: same backend as the homepage form (kind 'lead') */
 document.querySelectorAll('.vp-faq details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) document.querySelectorAll('.vp-faq details').forEach(o=>{ if(o!==d) o.open=false; }); }));
+document.querySelectorAll('.vp-s').forEach(sp=>{ const u=sp.dataset.href; if(!/^https:\/\//.test(u)) return; const a=document.createElement('a'); a.className=sp.className; a.href=u; a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label',sp.getAttribute('aria-label')); a.innerHTML=sp.innerHTML; sp.replaceWith(a); });
 const RB_FORM_URL='https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec';
 const form=$('#leadForm');
 form.addEventListener('submit',e=>{
