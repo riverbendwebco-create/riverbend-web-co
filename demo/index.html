@@ -5459,6 +5459,8 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 /* perks + family referral in one section (flyer version) */
 .rd-perkref .rd-perk-top{margin-bottom:22px}
 .rd-refbox{display:flex;align-items:center;gap:20px;margin-top:22px;padding:20px 22px;background:linear-gradient(120deg,#0033A0,#0A4BD1);color:#fff;border-radius:4px}
+/* computers: stacked like the phone version, as a centered card */
+@media (min-width:641px){.rd-refbox{flex-direction:column;align-items:flex-start;gap:12px;max-width:680px;margin:30px auto 0;padding:28px 30px}.rd-refbox .rd-refbox-i{display:none}.rd-refbox b{font-size:1.7rem}.rd-refbox p{font-size:1rem;margin-top:6px}.rd-refbox .rd-btn{margin-top:6px}}
 .rd-refbox-i{width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;background:#0B1220;color:#fff;border-radius:4px}
 .rd-refbox>div{flex:1}.rd-refbox b{display:block;font-family:var(--cd);font-weight:800;text-transform:uppercase;font-size:1.4rem;line-height:1.1}
 .rd-refbox p{margin:4px 0 0;color:rgba(255,255,255,.9);font-size:.92rem;line-height:1.5}
