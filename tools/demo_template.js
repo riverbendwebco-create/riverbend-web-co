@@ -5233,7 +5233,6 @@ function roadside(C){
       h('h1',{class:'rv'},'Roadside Help'),
       h('p',{class:'rd-flyer-sub rv'},'24/7 Membership'),
       h('p',{class:'rd-flyer-sub s2 rv'},X.area||'Serving the Tri-State Area: IA, IL, WI'),
-      h('p',{class:'rd-flyer-sub s2 rv'},'Towing, jump starts, lockouts and more'),
       h('div',{class:'rd-flyer-b rv'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans')))):
     h('section',{class:'rd-hero'+(heroBg?' bgpic':''),id:'top',style:heroBg?'--rdhero:'+cssUrl(heroBg):null},heroBg?h('div',{class:'rd-hero-bg',role:'img','aria-label':'D&D Wrecker Service tow trucks in front of the shop'}):null,h('div',{class:'rd-w rd-hero-in'},
     C.tel?h('a',{class:'rd-phone rv',href:C.tel},h('i',null,rdI('phone',16)),C.phoneTxt):null,
@@ -5344,7 +5343,7 @@ function roadside(C){
     h('div',{class:'rd-foot-b'},h('span',null,'© '+new Date().getFullYear()+' D&D Wrecker Roadside'),h('span',null,C.city||''))));
 
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
-  return h('div',{class:'rd'},nav,h('main',null,hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
+  return h('div',{class:'rd'},nav,h('main',null,hero,flyer?null:strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
 }
 /* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
 function rdDriver(C){

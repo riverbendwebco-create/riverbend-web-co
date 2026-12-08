@@ -5155,6 +5155,36 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
  .rd-perk a,.rd-perk span{min-height:32px}.rd-perk a{min-height:40px}
  .rd-svc-card .rd-btn,.rd-hot .rd-btn{height:46px}}
 @media (prefers-reduced-motion:reduce){.rd-hero-bg,.rd-hero-pic img,.rd-play i,.rd-perk{animation:none}}
+/* compact spacing for the flyer-hero version (D&D): less scrolling; on phones the plans and partner perks become swipe rows */
+.rd:has(.rd-hero.flyer) .rd-sec{padding:64px 0}
+.rd:has(.rd-hero.flyer) .rd-big{margin-bottom:32px}
+.rd:has(.rd-hero.flyer) .rd-center{margin-bottom:28px}
+.rd:has(.rd-hero.flyer) .rd-feats{padding:0 0 56px}
+.rd:has(.rd-hero.flyer) #rd-svc{padding-top:56px}
+.rd:has(.rd-hero.flyer) .rd-band{min-height:400px}.rd:has(.rd-hero.flyer) .rd-band h2{margin-bottom:24px}
+.rd:has(.rd-hero.flyer) .rd-portal{padding:64px 0}
+.rd:has(.rd-hero.flyer) .rd-refer{padding:34px 0}
+.rd:has(.rd-hero.flyer) .rd-foot-g{padding:32px 0}.rd:has(.rd-hero.flyer) .rd-foot{padding-bottom:84px}
+.rd:has(.rd-hero.flyer) .rd-perks{grid-template-columns:repeat(4,1fr);gap:12px}.rd:has(.rd-hero.flyer) .rd-perk{padding:18px}
+.rd:has(.rd-hero.flyer) .rd-band.side .rd-band-in{padding-top:40px;padding-bottom:40px}
+.rd:has(.rd-hero.flyer) .rd-req-l{padding-top:48px;padding-bottom:48px}
+.rd-hero.flyer .rd-flyer-c{padding:34px 20px 44px}.rd-hero.flyer h1{font-size:clamp(3.2rem,7vw,5.6rem)}.rd-flyer-sub{margin-top:12px}.rd-flyer-b{margin-top:22px}
+@media (max-width:640px){
+ .rd:has(.rd-hero.flyer) .rd-sec{padding:44px 0}
+ .rd:has(.rd-hero.flyer) #rd-svc{padding-top:40px}
+ .rd:has(.rd-hero.flyer) .rd-feats{padding:0 0 40px}
+ .rd:has(.rd-hero.flyer) .rd-band{min-height:340px}
+ .rd:has(.rd-hero.flyer) .rd-portal{padding:44px 0}
+ .rd:has(.rd-hero.flyer) .rd-phone-mock{display:none}
+ .rd:has(.rd-hero.flyer) .rd-req-p{display:none}
+ .rd:has(.rd-hero.flyer) .rd-req-l{padding:44px 18px}
+ .rd:has(.rd-hero.flyer) .rd-plans,.rd:has(.rd-hero.flyer) .rd-perks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;max-width:none;margin-left:-18px;margin-right:-18px;padding:4px 18px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .rd:has(.rd-hero.flyer) .rd-plans::-webkit-scrollbar,.rd:has(.rd-hero.flyer) .rd-perks::-webkit-scrollbar{display:none}
+ .rd:has(.rd-hero.flyer) .rd-plan{flex:0 0 86%;scroll-snap-align:center}
+ .rd:has(.rd-hero.flyer) .rd-perk{flex:0 0 74%;scroll-snap-align:start}
+ .rd:has(.rd-hero.flyer) .rd-foot-g{grid-template-columns:1fr 1fr;gap:22px 18px}.rd:has(.rd-hero.flyer) .rd-foot-g>:first-child{grid-column:1/-1}
+ .rd:has(.rd-hero.flyer) .rd-foot-g>:nth-child(2),.rd:has(.rd-hero.flyer) .rd-foot-g>:nth-child(4){display:none}
+ .rd-hero.flyer .rd-flyer-c{padding:28px 18px 36px}}
 /* ===== D&D member portal concept (?view=portal) ===== */
 body.t-pt{margin:0;background:#060B16;color:#E8EEF9;font-family:"DM Sans",Inter,system-ui,sans-serif}
 .pt{--b:#0A4BD1;--b2:#5B9BFF;--bd:#0033A0;--n:#060B16;--n2:#0D1526;--n3:#131E35;--ln:rgba(148,178,255,.14);--mut:#8FA3C7;--cd:"Barlow Semi Condensed","Arial Narrow",sans-serif;min-height:100vh;background:radial-gradient(900px 520px at 85% -10%,rgba(10,75,209,.35),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(0,51,160,.3),transparent 60%),#060B16}
