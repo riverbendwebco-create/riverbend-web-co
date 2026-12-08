@@ -11,6 +11,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let off = false; try { off = localStorage.getItem('rv3d') === 'off'; } catch (e) {}
 const Q = new URLSearchParams(location.search);
 function glOK() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+if (Q.has('embed')) off = true;
 if (!canvas || off || !glOK()) doc.classList.add('rv-off'); else start();
 
 function start() {

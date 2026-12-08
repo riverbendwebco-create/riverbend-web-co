@@ -1723,6 +1723,11 @@ html:not(.rv-off) #pricing .ct-cta .btn-outline{background:transparent!important
 @media (max-width:900px){.ct-list{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.ct{padding:24px 18px}.ct-list,.ct-grid,.ct-opts{grid-template-columns:1fr}}
 </style>
+<script>/* ?embed=1: show only the service agreement (opened from the homepage in a frame) */
+(function(){ try{ if(new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('rb-embed'); }catch(e){} })();</script>
+<style>html.rb-embed,html.rb-embed body{background:transparent!important}
+html.rb-embed body>*:not(#agreeModal){display:none!important}
+html.rb-embed .agree-modal{background:transparent!important;backdrop-filter:none!important}</style>
 </head>
 <body>
 
@@ -3762,9 +3767,11 @@ function rbReadFile(f){ return new Promise((res,rej)=>{ const r=new FileReader()
     ag.classList.add('open'); ag.scrollTop=0; document.body.style.overflow='hidden';
     setTimeout(()=>{sizeCanvas(); $('#agClose').focus();},30);
   }
-  function closeAgree(){ ag.classList.remove('open'); document.body.style.overflow=''; if(agLast) agLast.focus(); }
+  const EMBED=document.documentElement.classList.contains('rb-embed');
+  function closeAgree(){ ag.classList.remove('open'); document.body.style.overflow=''; if(EMBED){ try{ parent.postMessage({rb:'agree-close'},location.origin); }catch(_){} return; } if(agLast) agLast.focus(); }
   $$('[data-agree]').forEach(b=>b.addEventListener('click',()=>openAgree(b.dataset.agree||null)));
   $('#agClose').addEventListener('click',closeAgree);
+  if(EMBED){ let pk=null; try{ pk=new URLSearchParams(location.search).get('plan'); }catch(_){} openAgree(pk); }
   ag.addEventListener('click',e=>{ if(e.target===ag) closeAgree(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && ag.classList.contains('open')) closeAgree(); });
 
@@ -3843,8 +3850,8 @@ function rbReadFile(f){ return new Promise((res,rej)=>{ const r=new FileReader()
       try{ const blob=await (await fetch(img)).blob(); fd.append('Signature Image',blob,'signature.png'); }catch(_){}
       return fetch('https://formsubmit.co/ajax/riverbendwebco@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:fd}); })())
       .then(r=>r.ok?r.json():Promise.reject()).then(j=>{ if(!j||String(j.success)!=='true') throw 0; note.innerHTML='<svg class="ico" width="14" height="14" aria-hidden="true"><use href="#check"/></svg> A copy was sent to Riverbend Web Co.';
-        if(payUrl){ const pb=document.createElement('a'); pb.href=payUrl; pb.className='btn btn-amber btn-sm no-print'; pb.style.marginTop='10px'; pb.textContent='Continue to secure payment'; note.appendChild(document.createElement('br')); note.appendChild(document.createTextNode('Taking you to secure payment with Square...')); note.appendChild(document.createElement('br')); note.appendChild(pb);
-          setTimeout(()=>{ location.href=payUrl; },2500); } })
+        if(payUrl){ const pb=document.createElement('a'); pb.href=payUrl; if(EMBED) pb.target='_top'; pb.className='btn btn-amber btn-sm no-print'; pb.style.marginTop='10px'; pb.textContent='Continue to secure payment'; note.appendChild(document.createElement('br')); note.appendChild(document.createTextNode('Taking you to secure payment with Square...')); note.appendChild(document.createElement('br')); note.appendChild(pb);
+          setTimeout(()=>{ (EMBED?window.top:window).location.href=payUrl; },2500); } })
       .catch(()=>{ note.textContent='Couldn’t send a copy automatically. Please save it as a PDF and email it to riverbendwebco@gmail.com.'; });
   });
 

@@ -89,6 +89,42 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-flag{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0B1220;color:#CBD5E1;font-size:.8rem;text-align:center;padding:8px 14px}
 .vp-flag a{color:#BFDBFE}
 .o2-foot{padding-bottom:70px}
+.vp-price{background:#fff}
+.vp-ph{text-align:center;max-width:820px}
+.vp-ph .o2-label{padding-top:0}
+.vp-ph h2{font-family:'Lora',Georgia,serif;font-weight:600;font-size:clamp(2.3rem,5vw,4rem);letter-spacing:-.01em;color:#0B1220;margin:10px 0 14px;line-height:1.05}
+.vp-ph p{color:#334155;font-size:1.05rem;line-height:1.6;max-width:560px;margin:0 auto}
+.vp-tog{display:inline-flex;margin-top:30px;border:1.5px solid #0B1220}
+.vp-tog button{border:0;background:#fff;color:#0B1220;font:600 .95rem 'Manrope',sans-serif;padding:13px 26px;cursor:pointer}
+.vp-tog button.on{background:#0B1220;color:#fff}
+.vp-pcs{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:56px}
+.pc{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:30px 30px 32px;background:#fff;border:1.5px solid #0B1220;box-shadow:10px 10px 0 #E2E8F0}
+.pc.pc-hi{box-shadow:10px 10px 0 #1D4ED8}
+.pc h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:'Lora',Georgia,serif;font-weight:500;font-size:1.9rem;color:#0B1220;margin:0}
+.pc-badge{font:800 .68rem 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;background:#0B1220;color:#fff;padding:5px 8px}
+.pc-hi .pc-badge{background:#1D4ED8}
+.pc-d{color:#334155;font-size:.9rem;line-height:1.55;margin:10px 0 18px}
+.pc-price{display:flex;align-items:center;gap:12px}
+.pc-price b{font-family:'Lora',Georgia,serif;font-weight:700;font-size:3rem;line-height:1;color:#0B1220;letter-spacing:-.02em}
+.pc-price span{font-size:.78rem;font-weight:600;color:#334155;line-height:1.35}
+.pc-fine{font-size:.78rem;color:#64748B;line-height:1.45;margin:10px 0 20px}
+.vp-pcs .u{display:none}.vp-pcs.once .u{display:flex}.vp-pcs.once p.u{display:block}.vp-pcs.once .z{display:none}
+.pc-big{font-family:'Lora',Georgia,serif;font-weight:700;font-size:3rem;line-height:1;color:#0B1220;letter-spacing:-.02em;margin:6px 0 30px}
+.pc-btn{display:block;width:100%;background:#0B1220;color:#fff;border:1.5px solid #0B1220;font:700 .95rem 'Manrope',sans-serif;padding:14px 18px;cursor:pointer;transition:background .2s}
+.pc-btn:hover{background:#1D4ED8;border-color:#1D4ED8}
+.pc-btn.ghost{background:#fff;color:#0B1220}.pc-btn.ghost:hover{background:#0B1220;color:#fff;border-color:#0B1220}
+.pc ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start}
+.pc li{display:grid;grid-template-columns:16px 1fr;gap:10px;font-size:.88rem;line-height:1.45;color:#0F172A}
+.pc li svg{width:16px;height:16px;margin-top:2px;color:#1D4ED8}
+.pc-lead{display:block;font-size:.85rem;font-weight:700;color:#0F172A;margin-bottom:14px}
+.vp-pincl{text-align:center;color:#64748B;font-size:.9rem;line-height:1.7;max-width:820px;margin:48px auto 0!important}
+.vp-ag{position:fixed;inset:0;z-index:300;background:rgba(2,6,23,.78);backdrop-filter:blur(3px)}
+.vp-ag iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .25s}
+.vp-ag.ready iframe{opacity:1}
+.vp-ag-load{position:absolute;left:0;right:0;top:45%;text-align:center;color:#CBD5E1;font-weight:600}
+.vp-ag.ready .vp-ag-load{display:none}
+@media (max-width:1060px){.vp-pcs{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}}
+@media (max-width:600px){.vp-pcs{gap:26px;margin-top:40px}.pc{grid-template-columns:1fr;gap:20px;padding:24px 22px 26px;box-shadow:7px 7px 0 #E2E8F0}.pc.pc-hi{box-shadow:7px 7px 0 #1D4ED8}.pc h3{font-size:1.65rem}.pc-price b,.pc-big{font-size:2.6rem}.vp-tog{display:flex}.vp-tog button{flex:1;padding:12px 10px;font-size:.88rem}.pc-big{margin-bottom:22px}}
 .vp-about{border-bottom:1px solid #E2E8F0;padding:80px 0!important}
 .vp-ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .vp-ab-l .o2-label{padding-top:0;margin-bottom:12px}
@@ -194,51 +230,22 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
 
 JS = r"""
 const $=s=>document.querySelector(s);
-const PLANS={
- '$0 Down':{lead:'Monthly plans',note:'$0 down. 12-month minimum, then your plan drops to a lower care rate.',items:[
-  ['Starter','$149/mo','A professionally designed custom website, unlimited routine updates, secure hosting and maintenance, and business-hours support. Then $109/month care rate.'],
-  ['Custom','$249/mo','Everything in Starter plus enhanced custom design, expanded functionality, more personalized experiences and priority support. Then $179/month care rate.','Recommended'],
-  ['Premium','$379/mo','Everything in Custom plus premium development, advanced interactive design, 3D effects where they fit, and 24/7 priority support for website emergencies. Then $269/month care rate.'],
- ]},
- 'Pay Upfront & Save':{lead:'Upfront plans',note:'Pay the build upfront for a lower monthly. 6-month minimum, then month-to-month.',items:[
-  ['Starter','$799 + $79/mo','One-time development fee, then $79/month. Save $401 over 2 years vs. $0 down.'],
-  ['Custom','$1,499 + $119/mo','One-time development fee, then $119/month. Save $781 over 2 years vs. $0 down.','Recommended'],
-  ['Premium','$2,499 + $179/mo','One-time development fee, then $179/month, with 24/7 priority support for website emergencies. Save $981 over 2 years vs. $0 down.'],
- ]},
- 'Every Plan Includes':{lead:'Standard on every plan',note:'No per-page pricing. Pages are based on what your business actually needs.',items:[
-  ['Fully custom design','','Designed and developed from scratch, never a template.'],
-  ['Desktop and mobile','','Built to look right and load fast on every screen.'],
-  ['Secure managed hosting','','Hosting and SSL handled for you.'],
-  ['Unlimited routine updates','','Text us new hours, specials or photos any time.'],
-  ['Ongoing maintenance','','We keep the site current and running.'],
-  ['Security monitoring','','Watched by a team with a cybersecurity background.'],
-  ['Foundational SEO','','Set up to be found on Google Search.'],
-  ['Google Business Profile','','Setup assistance so you show on Google Maps.'],
- ]},
- 'Beyond Websites':{lead:'Custom technology',note:'Custom technology is quoted separately in a personalized written proposal.',items:[
-  ['Mobile apps','Quoted','iOS and Android applications built around how you work.'],
-  ['Customer portals','Quoted','Secure accounts, logins and customer or owner portals.'],
-  ['Dashboards and dispatch','Quoted','Owner dashboards and employee or dispatch management.'],
-  ['Payments and subscriptions','Quoted','Payment processing and subscription management.'],
-  ['Automation','Quoted','Automated text and email notifications and business workflows.'],
-  ['Integrations','Quoted','GPS and location features, custom APIs and secure databases.'],
- ]},
-};
-const tabs=$('#tabs'), panel=$('#panel');
 function el(t,c,txt){ const e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
-function show(k){
-  [...tabs.children].forEach(b=>{ const on=b.textContent===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
-  const P=PLANS[k]; panel.classList.remove('in');
-  const head=el('div','o2-panel-h'); head.append(el('i',null,P.lead),el('h3',null,k));
-  const list=el('div','o2-items');
-  P.items.forEach(([n,p,d,tag])=>{ const it=el('div','o2-it'+(p?'':' np')), top=el('div','o2-it-top'), b=el('b',null,n);
-    if(tag){ b.append(el('em',null,tag)); }
-    top.append(b); if(p){ top.append(el('span','o2-dots'),el('span',null,p)); } it.append(top,el('p',null,d)); list.append(it); });
-  panel.replaceChildren(head,list,el('p','vp-note',P.note));
-  requestAnimationFrame(()=>panel.classList.add('in'));
-}
-Object.keys(PLANS).forEach(k=>{ const b=el('button','o2-tab',k); b.type='button'; b.setAttribute('role','tab'); b.addEventListener('click',()=>{ show(k); if(tabs.scrollWidth>tabs.clientWidth) b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}); }); tabs.append(b); });
-show('$0 Down');
+/* Pricing: $0 down / upfront toggle */
+const pcs=$('#pcs');
+document.querySelectorAll('.vp-tog button').forEach(b=>b.addEventListener('click',()=>{ const once=b.dataset.pay==='once';
+  pcs.classList.toggle('once',once); document.querySelectorAll('.vp-tog button').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b?'true':'false'); }); }));
+/* Get started: open the Version 3.0 service agreement right here (same agreement as /signup/, shown in a frame) */
+const agw=$('#vpAg'); let agFrame=null, agFrom=null;
+function openSignup(plan){ agFrom=document.activeElement;
+  if(agFrame) agFrame.remove();
+  agFrame=document.createElement('iframe'); agFrame.title='Riverbend Web Co. service agreement';
+  agFrame.src='/signup/?embed=1&plan='+encodeURIComponent(plan); agFrame.addEventListener('load',()=>agw.classList.add('ready'));
+  agw.classList.remove('ready'); agw.hidden=false; agw.append(agFrame); document.documentElement.classList.add('os-lock'); }
+function closeSignup(){ agw.hidden=true; agw.classList.remove('ready'); if(agFrame){ agFrame.remove(); agFrame=null; } document.documentElement.classList.remove('os-lock'); if(agFrom) agFrom.focus(); }
+addEventListener('message',e=>{ if(e.origin===location.origin && e.data && e.data.rb==='agree-close') closeSignup(); });
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>openSignup(b.dataset.plan+(pcs.classList.contains('once')?'-once':'-zero'))));
+document.querySelectorAll('[data-talk]').forEach(b=>b.addEventListener('click',()=>{ const s=$('#fPlan'); if(s) s.value='Custom app or software'; document.getElementById('o2-res').scrollIntoView({behavior:'smooth',block:'start'}); }));
 
 const WORK=[
  ['cypher','Cypher, LLC','Client site · Defense and intelligence','https://cypher-llc.com'],
