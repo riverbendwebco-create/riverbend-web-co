@@ -5225,14 +5225,16 @@ function roadside(C){
 
   /* x.heroFlyer: the hero picture is a finished ad with its own lettering, so it is shown whole (never cropped or darkened) beside the headline on computers and above it on phones */
   const flyer=heroBg&&X.heroFlyer===true;
-  const hero=flyer?h('section',{class:'rd-hero bgpic flyer',id:'top',style:'--rdhero:'+cssUrl(heroBg)},h('div',{class:'rd-flyer-bg','aria-hidden':'true'}),h('div',{class:'rd-w rd-flyer-in'},
-    h('figure',{class:'rd-flyer-pic'},h('img',{src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})),
-    h('div',{class:'rd-flyer-txt'},
-      h('p',{class:'rd-flyer-kick rv'},'D&D Wrecker Service'),
-      h('h1',{class:'rv'},'Roadside Help ',h('br',{class:'rd-flyer-br'}),'24/7 Membership'),
-      X.area?h('p',{class:'rd-area rv'},X.area):null,
-      h('p',{class:'rd-lead rv'},'Towing, jump starts, lockouts, flat tires, fuel delivery and more from D&D Wrecker Service in '+(C.city||'Dubuque, IA')+'. Coverage starts immediately.'),
-      h('div',{class:'rd-hero-b rv'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans'))))):
+  const hero=flyer?h('section',{class:'rd-hero flyer',id:'top'},
+    h('div',{class:'rd-flyer-bg',role:'img','aria-label':'D&D Wrecker Service: light and heavy towing, accident recovery and roadside assistance in Dubuque, IA and Hazel Green, WI',style:'--rdhero:'+cssUrl(heroBg)}),
+    h('div',{class:'rd-flyer-shade'}),
+    h('div',{class:'rd-flyer-c'},
+      h('p',{class:'rd-flyer-kick'},'D&D Wrecker Service'),
+      h('h1',null,'Roadside Help'),
+      h('p',{class:'rd-flyer-sub'},'24/7 Membership'),
+      h('p',{class:'rd-flyer-sub s2'},X.area||'Serving the Tri-State Area: IA, IL, WI'),
+      h('p',{class:'rd-flyer-sub s2'},'Towing, jump starts, lockouts and more'),
+      h('div',{class:'rd-flyer-b'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans')))):
     h('section',{class:'rd-hero'+(heroBg?' bgpic':''),id:'top',style:heroBg?'--rdhero:'+cssUrl(heroBg):null},heroBg?h('div',{class:'rd-hero-bg',role:'img','aria-label':'D&D Wrecker Service tow trucks in front of the shop'}):null,h('div',{class:'rd-w rd-hero-in'},
     C.tel?h('a',{class:'rd-phone rv',href:C.tel},h('i',null,rdI('phone',16)),C.phoneTxt):null,
     h('h1',{class:'rv'},'Roadside help',h('br'),'24/7 membership'),

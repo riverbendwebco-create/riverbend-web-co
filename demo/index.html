@@ -5254,23 +5254,20 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 @media (max-width:640px){.rd-hero.bgpic{min-height:0;padding:calc(66px + 75vw - 22px) 0 60px}
  .rd-hero-bg{top:66px;bottom:auto;height:75vw;background-size:100% auto;background-position:center top}
  .rd-hero.bgpic::after{background:linear-gradient(180deg,rgba(8,12,22,0) 66px,rgba(8,12,22,0) calc(66px + 52vw),#0B1220 calc(66px + 75vw))}}
-/* flyer hero (x.heroFlyer): laid out like riverbendwebco.com (centered over a photo backdrop); the ad itself is shown whole, never cropped or darkened; headline in an outlaw biker blackletter (Pirata One) */
-.rd-hero.flyer{position:relative;isolation:isolate;display:block;min-height:0;padding:112px 0 76px;text-align:center;background:#060B16;overflow:hidden}
-.rd-flyer-bg{position:absolute;inset:-60px;z-index:-2;background:var(--rdhero) center/cover no-repeat;filter:blur(34px) saturate(1.2);opacity:.55;transform:scale(1.1)}
-.rd-hero.flyer::after{display:block;content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,11,22,.55) 0%,rgba(6,11,22,.35) 40%,rgba(6,11,22,.9) 100%)}
-.rd-flyer-in{display:flex;flex-direction:column;align-items:center;gap:30px}
-.rd-flyer-pic{margin:0;width:100%;max-width:clamp(440px,calc((100vh - 500px) * 1.333),760px)}
-.rd-flyer-pic img{display:block;width:100%;height:auto;aspect-ratio:1448/1086;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 90px -30px rgba(0,0,0,.9);animation:rdFly .9s ease-out both}
-@keyframes rdFly{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.rd-flyer-txt{display:flex;flex-direction:column;align-items:center}
-.rd-flyer-kick{margin:0 0 4px;font-family:var(--cd);font-weight:700;text-transform:uppercase;letter-spacing:.32em;font-size:.95rem;color:#c9d6ee}
-.rd-hero.flyer h1{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:clamp(3rem,5vw,4.6rem);line-height:.95;margin:6px 0 0;color:#fff;text-shadow:0 2px 0 #0A4BD1,0 6px 28px rgba(0,0,0,.6)}
-.rd-hero.flyer .rd-area{letter-spacing:.24em;margin-top:16px}
-.rd-hero.flyer .rd-lead{margin:18px auto 26px;max-width:600px}
-.rd-hero.flyer .rd-hero-b{justify-content:center}
-@media (max-width:640px){.rd-hero.flyer{padding:85px 0 52px}.rd-flyer-in{gap:22px}.rd-flyer-pic{margin:0 -18px;width:auto;max-width:none;align-self:stretch}.rd-flyer-pic img{border-radius:0;box-shadow:none}.rd-hero.flyer h1{font-size:clamp(2.8rem,14vw,3.8rem)}.rd-flyer-kick{font-size:.8rem;letter-spacing:.26em}}
-@media (min-width:900px){.rd-flyer-br{display:none}}
-@media (prefers-reduced-motion:reduce){.rd-flyer-pic img{animation:none}}
+/* flyer hero (x.heroFlyer): laid out like the riverbendwebco.com hero (full-screen photo, navy shade, centered name and small capital lines); headline in an outlaw biker blackletter (Pirata One) */
+.rd-hero.flyer{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:620px;max-height:1100px;padding:0;display:flex;align-items:center;justify-content:center;text-align:center;background:#060B16;color:#fff;overflow:hidden}
+.rd-flyer-bg{position:absolute;inset:-3%;z-index:-2;background:var(--rdhero) center/cover no-repeat;animation:rdDrift 18s ease-in-out infinite alternate}
+@keyframes rdDrift{from{transform:scale(1)}to{transform:scale(1.06)}}
+.rd-flyer-shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 52%,rgba(6,11,22,.55) 0%,rgba(6,11,22,0) 100%),linear-gradient(180deg,rgba(6,11,22,.78) 0%,rgba(6,11,22,.6) 34%,rgba(6,11,22,.66) 66%,rgba(6,11,22,.94) 100%)}
+.rd-flyer-c{padding:70px 20px 0;max-width:960px}
+.rd-flyer-kick{margin:0;font-family:var(--cd);font-weight:700;text-transform:uppercase;letter-spacing:.34em;font-size:clamp(.85rem,1.4vw,1.05rem);color:#fff}
+.rd-hero.flyer h1{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:clamp(3.6rem,10vw,8.4rem);line-height:.95;margin:10px 0 0;color:#fff;text-shadow:0 3px 0 #0A4BD1,0 8px 36px rgba(0,0,0,.65)}
+.rd-flyer-sub{margin:18px 0 0;font-family:var(--cd);font-weight:700;text-transform:uppercase;letter-spacing:.22em;font-size:clamp(.95rem,1.6vw,1.2rem);color:#fff}
+.rd-flyer-sub.s2{margin-top:6px}
+.rd-flyer-b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.rd-hero.flyer .rd-btn:not(.ghost){background:var(--y)}.rd-hero.flyer .rd-btn:not(.ghost):hover{background:var(--yd)}.rd-hero.flyer .rd-btn.ghost{color:#fff;border-color:#fff}.rd-hero.flyer .rd-btn.ghost:hover{background:#fff;color:#171717}
+@media (max-width:640px){.rd-flyer-c{padding-top:66px}.rd-flyer-kick{letter-spacing:.26em}.rd-flyer-sub{letter-spacing:.12em;font-size:.86rem}.rd-flyer-b{flex-direction:column;align-items:stretch;max-width:300px;margin-left:auto;margin-right:auto}}
+@media (prefers-reduced-motion:reduce){.rd-flyer-bg{animation:none}}
 .rd-strip{padding:56px 0 30px}.rd-strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .rd-tier{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 18px;border-bottom:3px solid var(--y);text-align:center}
 .rd-tier-i{width:74px;height:74px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:10px;transition:background .3s,transform .3s}.rd-tier:hover .rd-tier-i{background:var(--y);color:#fff;transform:translateY(-4px)}
@@ -13118,14 +13115,16 @@ function roadside(C){
 
   /* x.heroFlyer: the hero picture is a finished ad with its own lettering, so it is shown whole (never cropped or darkened) beside the headline on computers and above it on phones */
   const flyer=heroBg&&X.heroFlyer===true;
-  const hero=flyer?h('section',{class:'rd-hero bgpic flyer',id:'top',style:'--rdhero:'+cssUrl(heroBg)},h('div',{class:'rd-flyer-bg','aria-hidden':'true'}),h('div',{class:'rd-w rd-flyer-in'},
-    h('figure',{class:'rd-flyer-pic'},h('img',{src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})),
-    h('div',{class:'rd-flyer-txt'},
-      h('p',{class:'rd-flyer-kick rv'},'D&D Wrecker Service'),
-      h('h1',{class:'rv'},'Roadside Help ',h('br',{class:'rd-flyer-br'}),'24/7 Membership'),
-      X.area?h('p',{class:'rd-area rv'},X.area):null,
-      h('p',{class:'rd-lead rv'},'Towing, jump starts, lockouts, flat tires, fuel delivery and more from D&D Wrecker Service in '+(C.city||'Dubuque, IA')+'. Coverage starts immediately.'),
-      h('div',{class:'rd-hero-b rv'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans'))))):
+  const hero=flyer?h('section',{class:'rd-hero flyer',id:'top'},
+    h('div',{class:'rd-flyer-bg',role:'img','aria-label':'D&D Wrecker Service: light and heavy towing, accident recovery and roadside assistance in Dubuque, IA and Hazel Green, WI',style:'--rdhero:'+cssUrl(heroBg)}),
+    h('div',{class:'rd-flyer-shade'}),
+    h('div',{class:'rd-flyer-c'},
+      h('p',{class:'rd-flyer-kick'},'D&D Wrecker Service'),
+      h('h1',null,'Roadside Help'),
+      h('p',{class:'rd-flyer-sub'},'24/7 Membership'),
+      h('p',{class:'rd-flyer-sub s2'},X.area||'Serving the Tri-State Area: IA, IL, WI'),
+      h('p',{class:'rd-flyer-sub s2'},'Towing, jump starts, lockouts and more'),
+      h('div',{class:'rd-flyer-b'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans')))):
     h('section',{class:'rd-hero'+(heroBg?' bgpic':''),id:'top',style:heroBg?'--rdhero:'+cssUrl(heroBg):null},heroBg?h('div',{class:'rd-hero-bg',role:'img','aria-label':'D&D Wrecker Service tow trucks in front of the shop'}):null,h('div',{class:'rd-w rd-hero-in'},
     C.tel?h('a',{class:'rd-phone rv',href:C.tel},h('i',null,rdI('phone',16)),C.phoneTxt):null,
     h('h1',{class:'rv'},'Roadside help',h('br'),'24/7 membership'),
