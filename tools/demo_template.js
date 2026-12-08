@@ -5388,7 +5388,7 @@ function roadside(C){
 
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
   if(flyer){ foot.id='rd-req'; const hz=foot.querySelector('.rd-haz'); if(hz) hz.remove(); } /* no member portal or request sections on this version: Contact and Get Help jump to the footer phone numbers */
-  return h('div',{class:'rd'},nav,h('main',null,...(flyer?[hero,svcT,featSec,plansSecPC,perkRef,fleetSec,faqSec]:[hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req])),foot,mbar);
+  return h('div',{class:'rd'},nav,h('main',null,...(flyer?[hero,svcT,featSec,plansSecPC,perkRef,faqSec]:[hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req])),foot,mbar);
 }
 /* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
 function rdDriver(C){
