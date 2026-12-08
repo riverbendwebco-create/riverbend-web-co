@@ -6498,6 +6498,28 @@ body.t-rx{margin:0;background:#000}
 .rx-help-t{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.rx-help-t b{font-size:clamp(1rem,5vw,1.45rem);font-weight:800;letter-spacing:.01em;line-height:1.05;white-space:nowrap}.rx-help-t small{font-size:clamp(.62rem,3vw,.82rem);font-weight:700;letter-spacing:.04em;white-space:nowrap}
 .rx-help>svg:last-child{flex:none}
 .rx :focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* member portal concept: Create an account and Sign in screens */
+.rxj{padding:26px 20px 60px}
+.rxj-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.rxj-brand img{width:56px;height:56px;object-fit:contain;border-radius:4px;background:#fff;padding:3px}.rxj-brand b{font-size:1.1rem;font-weight:800}
+.rxj h1{font-size:1.9rem;font-weight:800;margin:0;letter-spacing:-.01em}
+.rxj-sub{color:var(--mu);margin:6px 0 20px;line-height:1.5}
+.rxj h2{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#9cc2ff;margin:24px 0 10px}
+.rxj-form{display:flex;flex-direction:column;gap:12px}
+.rxj-f{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--mu);font-weight:600;min-width:0}
+.rxj-f input{height:48px;border-radius:4px;border:1px solid var(--ln);background:var(--bx);color:#fff;padding:0 14px;font:500 1rem Inter,system-ui,sans-serif;width:100%;box-sizing:border-box}
+.rxj-f input:focus{outline:2px solid #0A4BD1;outline-offset:1px;border-color:#0A4BD1}
+.rxj-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rxj-3{display:grid;grid-template-columns:.8fr 1.6fr 1fr;gap:10px}
+.rxj-bill{display:flex;border:1px solid var(--ln);border-radius:4px;overflow:hidden}.rxj-bill button{flex:1;height:44px;border:0;background:var(--bx);color:#fff;font-weight:700;cursor:pointer}.rxj-bill button.on{background:#0A4BD1}
+.rxj-plans{display:grid;gap:8px}
+.rxj-plan{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;text-align:left;padding:14px;border:1px solid var(--ln);border-radius:4px;background:var(--bx);color:#fff;cursor:pointer}
+.rxj-plan.on{border-color:#0A4BD1;box-shadow:inset 0 0 0 1px #0A4BD1;background:#0d1a35}
+.rxj-plan span{display:flex;align-items:center;gap:8px}.rxj-plan b{font-size:1.05rem}.rxj-plan em{font-style:normal;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:#0A4BD1;padding:3px 6px;border-radius:2px}
+.rxj-plan strong{font-size:1.3rem;grid-row:span 2}.rxj-plan small{color:var(--mu);font-size:.75rem}
+.rxj-ck{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--mu);line-height:1.45;margin-top:6px}.rxj-ck input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:#0A4BD1}
+.rxj-btn{height:52px;border:0;border-radius:4px;background:#0A4BD1;color:#fff;font:800 1rem Inter,system-ui,sans-serif;cursor:pointer;margin-top:6px}.rxj-btn:hover{background:#0033A0}
+.rxj-err{color:#ff8a8a;font-size:.88rem;margin:0;min-height:1.2em}
+.rxj-alt{text-align:center;color:var(--mu);margin:4px 0 0}.rxj-alt a{color:#9cc2ff;font-weight:700}
+.rxj-note{font-size:.75rem;color:#6b6b73;text-align:center;line-height:1.5;margin:6px 0 0}
 @media (min-width:600px){body.t-rx{background:#000}.rx{border-left:1px solid #1a1a1d;border-right:1px solid #1a1a1d}}
 @media (max-width:360px){.rx-quick button{font-size:.66rem}.rx-card-id b{font-size:1.1rem}}
 @media (prefers-reduced-motion:reduce){.rx-page,.rx .dd-osm-me::after,.rx-prog .next i{animation:none}}

@@ -5377,7 +5377,7 @@ function roadside(C){
     pic('req')?h('div',{class:'rd-req-p',style:'--rdbg:'+cssUrl(pic('req',1400))},h('img',{src:pic('req',1400),alt:'D&D Wrecker Service logo',loading:'lazy'})):null);
 
   const foot=h('footer',{class:'rd-foot'},h('div',{class:'rd-haz'}),h('div',{class:'rd-w'},
-    h('div',{class:'rd-foot-top'},C.tel?h('a',{class:'rd-foot-ph',href:C.tel},h('i',null,rdI('phone',26)),C.phoneTxt):null,h('div',{class:'rd-foot-locs'},(Array.isArray(X.locs)&&X.locs.length?X.locs:[[C.city||'Dubuque, IA',C.phoneTxt]]).map(l=>h('div',{class:'rd-foot-ad'},h('small',null,rdI('pin',14),String(l[0]||'')),telOf(l[1])?h('a',{href:telOf(l[1])},String(l[1])):null)))),
+    h('div',{class:'rd-foot-top'},C.tel&&X.heroFlyer!==true?h('a',{class:'rd-foot-ph',href:C.tel},h('i',null,rdI('phone',26)),C.phoneTxt):null,h('div',{class:'rd-foot-locs'},(Array.isArray(X.locs)&&X.locs.length?X.locs:[[C.city||'Dubuque, IA',C.phoneTxt]]).map(l=>h('div',{class:'rd-foot-ad'},h('small',null,rdI('pin',14),String(l[0]||'')),telOf(l[1])?h('a',{href:telOf(l[1])},String(l[1])):null)))),
     h('div',{class:'rd-foot-g'},
       h('div',null,h('a',{class:'rd-brand',href:'#top'},logo?h('span',{class:'rd-logo'},h('img',{src:logo,alt:''})):null,h('b',null,'D&D Roadside')),h('p',null,'Roadside membership from D&D Wrecker Service, serving Iowa, Illinois and Wisconsin. Help is one call or one tap away.')),
       h('div',null,h('h4',null,'Explore'),h('ul',null,[['rd-svc','Services'],['rd-plans','Plans'],['rd-perks','Perks'],['rd-faq','FAQ']].map(([id,t])=>h('li',null,h('button',{type:'button',onclick:()=>scrollTo(id)},t))))),
@@ -5997,7 +5997,47 @@ function rdPortal(C){
       return h('div',{class:'rx-page'},head('Past Requests'),mine.length?h('section',{class:'rx-box rx-list'},...mine.map(r=>h('button',{type:'button',onclick:()=>{ if(/^(new|assigned|enroute|arrived)$/.test(r.status)) go('track'); }},ic(r.svc==='other'?'dots':r.svc,22),h('span',null,svcName(r.svc),h('small',null,fmtS(r.t)+' \u00b7 '+r.loc)),h('em',null,STAT[r.status])))):h('p',{class:'rx-fine left'},'No requests yet.')); }
   };
 
-  if(qs.get('screen')==='join'||qs.get('screen')==='login'){ document.body.className='t-rx'; history.replaceState(null,'',dq+'&view=portal'); }
+  /* Create an account / Sign in screens for the member portal concept. Demo only: nothing is sent or charged; the details stay on this device. */
+  if(qs.get('screen')==='join'||qs.get('screen')==='login'){
+    document.body.className='t-rx'; document.title=(C.name||'D&D')+' | '+(qs.get('screen')==='join'?'Create your account':'Sign in');
+    const fld=(label,name,type,auto,req)=>h('label',{class:'rxj-f'},h('span',null,label),h('input',{name,type:type||'text',autocomplete:auto||'off',required:req!==false}));
+    const note=h('p',{class:'rxj-note'},'Demo: no real account is created and nothing is charged. What you type stays on this device.');
+    const brand=h('div',{class:'rxj-brand'},CL?h('img',{src:CL,alt:''}):null,h('b',null,String(X.appName||'D&D Roadside')));
+    if(qs.get('screen')==='login'){
+      const err=h('p',{class:'rxj-err'});
+      const f=h('form',{class:'rxj-form',onsubmit:e=>{ e.preventDefault(); const em=f.email.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ err.textContent='Enter the email you signed up with.'; return; } if(f.password.value.length<6){ err.textContent='Enter your password.'; return; } location.href=dq+'&view=portal'; }},
+        fld('Email','email','email','email'),fld('Password','password','password','current-password'),err,
+        h('button',{type:'submit',class:'rxj-btn'},'Sign in'),
+        h('p',{class:'rxj-alt'},'New here? ',h('a',{href:dq+'&view=portal&screen=join'},'Create an account')),note);
+      return h('div',{class:'rx rxj'},brand,h('h1',null,'Welcome back'),h('p',{class:'rxj-sub'},'Sign in to request help, see your card and use your perks.'),f);
+    }
+    let pick=(plans.some(p=>p.name===qs.get('plan'))?qs.get('plan'):defPlan), yr=false;
+    const planBox=h('div',{class:'rxj-plans'});
+    const drawPlans=()=>planBox.replaceChildren(...plans.map(p=>h('button',{type:'button',class:'rxj-plan'+(p.name===pick?' on':''),onclick:()=>{ pick=p.name; drawPlans(); }},
+      h('span',null,h('b',null,p.name),p.rec?h('em',null,'Most popular'):null),h('strong',null,'$'+(yr?(p.yr||p.yrMo):p.mo)),h('small',null,yr?'per year':'per month'))));
+    const bill=h('div',{class:'rxj-bill'},['Monthly','Annual, 1 month free'].map((t,i)=>h('button',{type:'button',class:i?null:'on',onclick:e=>{ yr=!!i; [...bill.children].forEach(b=>b.classList.toggle('on',b===e.currentTarget)); drawPlans(); }},t)));
+    drawPlans();
+    const err=h('p',{class:'rxj-err'});
+    const f=h('form',{class:'rxj-form',onsubmit:e=>{ e.preventDefault(); err.textContent='';
+        const v=k=>String(f[k].value||'').trim(), digits=v('phone').replace(/\D/g,'');
+        if(!v('first')||!v('last')) return err.textContent='Enter your first and last name.';
+        if(digits.length<10) return err.textContent='Enter a 10-digit mobile number.';
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return err.textContent='Enter a valid email.';
+        if(f.password.value.length<8) return err.textContent='Use a password with at least 8 characters.';
+        if(!f.agree.checked) return err.textContent='Please agree to the membership terms.';
+        const d10=digits.slice(-10), now=Date.now();
+        S={v:1,first:v('first'),name:v('first')+' '+v('last'),phone:'('+d10.slice(0,3)+') '+d10.slice(3,6)+'-'+d10.slice(6),email:v('email'),plan:pick,bill:yr?'annual':'monthly',since:now,renew:now+(yr?365:30)*864e5,
+          vehicles:v('make')?[{id:1,year:v('year'),make:v('make'),color:v('color'),plate:'',primary:true}]:[],cards:[]};
+        saveS(); try{ localStorage.removeItem(QK); }catch(_){} location.href=dq+'&view=portal'; }},
+      h('h2',null,'1. Pick your plan'),bill,planBox,
+      h('h2',null,'2. Your details'),h('div',{class:'rxj-2'},fld('First name','first','text','given-name'),fld('Last name','last','text','family-name')),
+      fld('Mobile phone','phone','tel','tel'),fld('Email','email','email','email'),fld('Create a password','password','password','new-password'),
+      h('h2',null,'3. Your vehicle'),h('div',{class:'rxj-3'},fld('Year','year','text','off',false),fld('Make and model','make','text','off',false),fld('Color','color','text','off',false)),
+      h('label',{class:'rxj-ck'},h('input',{type:'checkbox',name:'agree'}),h('span',null,'I agree to the D&D Roadside membership terms. My plan renews automatically until I cancel.')),
+      err,h('button',{type:'submit',class:'rxj-btn'},'Create my account'),
+      h('p',{class:'rxj-alt'},'Already a member? ',h('a',{href:dq+'&view=portal&screen=login'},'Sign in')),note);
+    return h('div',{class:'rx rxj'},brand,h('h1',null,'Create your account'),h('p',{class:'rxj-sub'},'Join in about a minute. Coverage starts as soon as you sign up.'),f);
+  }
   const TABS=[['home','home','Home'],['card','card','Card'],['perks','tag','Discounts'],['account','user','Account']];
   const tabs=h('nav',{class:'rx-tabs','aria-label':'Member menu'},TABS.map(([k,i,t])=>{ const b=h('button',{type:'button',onclick:()=>tab(k)},ic(i,22),h('span',null,t)); navBtns[k]=b; return b; }));
   const ribbon=h('div',{class:'rx-ribbon'},h('span',null,'D&D member portal \u00b7 sample account'),h('span',null,h('a',{href:dq+'&view=admin'},'Owner'),h('a',{href:dq},'Website')));
