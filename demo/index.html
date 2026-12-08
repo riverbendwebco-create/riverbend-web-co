@@ -8091,11 +8091,13 @@ const jump=(id,label,cls)=>h('button',{type:'button',class:cls||null,onclick:()=
 
 function fail(t,m){ root.replaceChildren(h('div',{class:'state'},h('div',null,h('h1',{text:t}),h('p',{text:m})))); }
 const slug=new URLSearchParams(location.search).get('d')||'';
+/* clients with their own folder keep their data there */
+const DATA_HOME={'d-and-d-wrecker-roadside-0f84a':'/dd/data.json'};
 if(!/^[a-z0-9-]{3,80}$/.test(slug)){ fail('Preview not found','Check the link and try again.'); return; }
 const fromApi=s=>fetch(API+'?action=demo&slug='+encodeURIComponent(s)).then(r=>r.json()).then(r=>r&&r.ok?r.demo:null);
 const CLK='rbCloud:'+slug; let clBuilt='';
 try{ const c=localStorage.getItem(CLK); if(c){ const cd=JSON.parse(c); if(cd&&cd.variant==='cloud'){ clAge({name:cd.name||''}); build(cd); clBuilt=c; } } }catch(e){}
-fetch('data/'+slug+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(local=>{
+fetch((DATA_HOME[slug]||('data/'+slug+'.json')),{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(local=>{
   if(!local) return fromApi(slug);
   if(!local.base||!/^[a-z0-9-]{3,80}$/.test(local.base)) return local;
   return fromApi(local.base).then(b=>Object.assign({},b||{},local));
@@ -13261,8 +13263,8 @@ function rdI(k,size){ const s=document.createElementNS('http://www.w3.org/2000/s
   (RD_I[k]||[]).forEach(d=>{ const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); s.append(p); }); return s; }
 function roadside(C){
   const X=C.x, dq='?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||''), join=dq+'&view=portal&screen=join', site=dq+'&view=portal&screen=login';
-  const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
-  const P=X.pics||{}, pic=(k,w)=>/^img\/[a-z0-9._-]+$/.test(P[k]||'')?P[k]:/^[0-9]{10,13}-[0-9a-f]{12}$/.test(P[k]||'')?'https://images.unsplash.com/photo-'+P[k]+'?auto=format&fit=crop&w='+(w||1400)+'&q=72':'';
+  const logo=/^(?:img|\/dd\/img)\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
+  const P=X.pics||{}, pic=(k,w)=>/^(?:img|\/dd\/img)\/[a-z0-9._-]+$/.test(P[k]||'')?P[k]:/^[0-9]{10,13}-[0-9a-f]{12}$/.test(P[k]||'')?'https://images.unsplash.com/photo-'+P[k]+'?auto=format&fit=crop&w='+(w||1400)+'&q=72':'';
   if(!document.getElementById('rdFonts')){ document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700'+(X.heroFlyer===true?'&family=Pirata+One':'')+'&display=swap'})); }
   const ext=(href,txt,cls,arrow)=>h('a',/^https?:/.test(href)?{class:cls,href,target:'_blank',rel:'noopener'}:{class:cls,href},txt,arrow?rdI('ne',16):null);
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]);
@@ -13274,7 +13276,7 @@ function roadside(C){
   const kick=t=>h('p',{class:'rd-kick'},t);
   const tow=Math.max(...plans.map(p=>{ const m=(p.feat||[]).map(f=>f[0]).join(' ').match(/up to (\d+) miles/i); return m?+m[1]:0; }),0);
 
-  const heroBg=/^img\//.test(P.hero||'')?pic('hero',2000):'';
+  const heroBg=/^(?:img|\/dd\/img)\//.test(P.hero||'')?pic('hero',2000):'';
   const nav=h('header',{class:'rd-nav'+(heroBg?' dk':'')},h('div',{class:'rd-w rd-nav-in'},
     h('a',{class:'rd-brand',href:'#top',onclick:e=>{e.preventDefault();scrollTo('top');}},logo?h('span',{class:'rd-logo'},h('img',{src:logo,alt:C.name+' logo'})):rdI('tow',26),h('b',null,'D&D Roadside')),
     h('nav',{class:'rd-links','aria-label':'Sections'},[['rd-svc','Services'],['rd-plans','Plans'],['rd-perks','Perks'],['rd-faq','FAQ'],['rd-req','Contact']].map(([id,t])=>h('button',{type:'button',onclick:()=>scrollTo(id)},t))),
@@ -13285,7 +13287,7 @@ function roadside(C){
   const hero=flyer?h('section',{class:'rd-hero flyer',id:'top'},
     h('nav',{class:'rd-hnav','aria-label':'Jump to a section'},[['rd-svc','Services','What we do'],['rd-plans','Plans','Pricing'],['rd-perks','Perks','Local partners'],['rd-req','Get Help','Contact']].map(([id,t,sm])=>h('button',{type:'button',onclick:()=>scrollTo(id)},h('i',null,t),h('small',null,sm)))),
     h('div',{class:'rd-flyer-stage',style:'--rdhero:'+cssUrl(heroBg)},
-      /^img\/[a-z0-9._-]+$/.test(P.heroWide||'')?h('picture',{class:'rd-flyer-pic2'},h('source',{media:'(min-width:641px)',srcset:P.heroWide}),h('img',{class:'rd-flyer-img',src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})):h('img',{class:'rd-flyer-img',src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})),
+      /^(?:img|\/dd\/img)\/[a-z0-9._-]+$/.test(P.heroWide||'')?h('picture',{class:'rd-flyer-pic2'},h('source',{media:'(min-width:641px)',srcset:P.heroWide}),h('img',{class:'rd-flyer-img',src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})):h('img',{class:'rd-flyer-img',src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})),
     h('div',{class:'rd-flyer-c'},
       h('h1',{class:'rv'},'Roadside Help ',h('br',{class:'rd-h1br'}),'App Portal'),
       h('p',{class:'rd-flyer-sub rv'},'24/7 Membership'),
@@ -13297,7 +13299,7 @@ function roadside(C){
     X.area?h('p',{class:'rd-area rv'},X.area):null,
     h('p',{class:'rd-lead rv'},'Towing, jump starts, lockouts, flat tires, fuel delivery and more from D&D Wrecker Service in '+(C.city||'Dubuque, IA')+'. Coverage starts immediately.'),
     h('div',{class:'rd-hero-b rv'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans'))),
-    pic('hero')&&!heroBg?h('div',{class:'rd-w'},h('div',{class:'rd-hero-pic rv'+(/^img\//.test(P.hero||'')?' own':'')},h('img',{src:pic('hero',2000),alt:/^img\//.test(P.hero||'')?'D&D Wrecker Service logo and tow trucks at the shop':'Tow truck loading a vehicle',loading:'eager'}))):null);
+    pic('hero')&&!heroBg?h('div',{class:'rd-w'},h('div',{class:'rd-hero-pic rv'+(/^(?:img|\/dd\/img)\//.test(P.hero||'')?' own':'')},h('img',{src:pic('hero',2000),alt:/^(?:img|\/dd\/img)\//.test(P.hero||'')?'D&D Wrecker Service logo and tow trucks at the shop':'Tow truck loading a vehicle',loading:'eager'}))):null);
 
   const strip=h('section',{class:'rd-strip'},h('div',{class:'rd-w rd-strip-in'},plans.map((p,i)=>h('button',{type:'button',class:'rd-tier rv'+(i?' d'+i:''),onclick:()=>scrollTo('rd-plans')},
     h('span',{class:'rd-tier-i'},rdI(i===0?'shield':i===1?'star':'crown',34)),h('b',null,p.name),h('span',null,'$'+p.mo+' / month'))),
@@ -13320,7 +13322,7 @@ function roadside(C){
   const feats=[['phone','24/7 hotline','Prefer to talk? Dispatchers are standing by day and night.'],['bolt','Coverage starts now','Sign up and you are covered immediately. Upgrade anytime.'],['tow','Free tows included','A free tow every 3 or 6 months, depending on your plan.'],['tag','Local member perks','Discounts at '+perks.length+' partner businesses around the Tri-State.']];
   const featSec=h('section',{class:'rd-feats'},h('div',{class:'rd-w rd-feats-in'},feats.map((f,i)=>h('div',{class:'rd-feat rv'+(i?' d'+i:'')},h('span',null,X.heroFlyer===true?rdF(f[0],38):rdI(f[0],40)),h('b',null,f[1]),h('p',null,f[2])))));
 
-  const side=/^img\/[a-z0-9._-]+$/.test(P.bandSide||'')?P.bandSide:'';
+  const side=/^(?:img|\/dd\/img)\/[a-z0-9._-]+$/.test(P.bandSide||'')?P.bandSide:'';
   const band=h('section',{class:'rd-band'+(side?' side':'')},pic('band')?h('img',{class:'rd-band-bg',src:pic('band',2200),alt:'D&D Wrecker Service tow trucks at the shop',loading:'lazy'}):null,h('div',{class:'rd-w rd-band-in'},
     h('div',null,h('h2',{class:'rv'},'Roadside help',h('br'),'when you need it'),
     C.tel?h('a',{class:'rd-play rv',href:C.tel},h('i',null,rdI('phone',26)),h('span',null,'Call the 24/7 Roadside Hotline',h('b',null,C.phoneTxt))):null),
@@ -13335,7 +13337,7 @@ function roadside(C){
 
 
   const F=X.fleet&&typeof X.fleet==='object'?X.fleet:null;
-  const okLocal=v=>/^img\/[a-z0-9._-]+$/.test(v||'');
+  const okLocal=v=>/^(?:img|\/dd\/img)\/[a-z0-9._-]+$/.test(v||'');
   const fleetSec=F?h('section',{class:'rd-sec rd-fleet'},h('div',{class:'rd-w rd-fleet-in'},
     h('div',{class:'rd-fleet-t rv'},kick(F.kick||''),h('h2',{class:'rd-h2'},F.title||''),h('p',null,F.text||''),
       h('div',{class:'rd-duty'},(F.duty||[]).map(t=>h('span',null,rdI('tow',18),t))),
@@ -13435,7 +13437,7 @@ function roadside(C){
 /* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
 function rdDriver(C){
   const X=C.x, d=new URLSearchParams(location.search).get('d')||'', KEY='ddAdmin:'+d, QKEY='ddQueue:'+d, who=(new URLSearchParams(location.search).get('who')||'').toLowerCase();
-  const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'', CL=/^img\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
+  const logo=/^(?:img|\/dd\/img)\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'', CL=/^(?:img|\/dd\/img)\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]), svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||(k==='other'?'Something else':k);
   if(!document.getElementById('rdFonts')) document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap'}));
   const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -13494,13 +13496,13 @@ Object.assign(RD_I,{
 });
 function rdAdmin(C){
   const X=C.x, dq='?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||'');
-  const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
-  const CL=/^img\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
+  const logo=/^(?:img|\/dd\/img)\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
+  const CL=/^(?:img|\/dd\/img)\//.test((X.pics||{}).cardLogo||'')?X.pics.cardLogo:logo;
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]);
   const svcName=k=>((svcs.find(s=>s[0]===k)||[])[1])||(k==='other'?'Something else':k);
   if(!document.getElementById('rdFonts')) document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=DM+Sans:wght@400;500;700&display=swap'}));
   const KEY='ddAdmin:'+(new URLSearchParams(location.search).get('d')||''), QKEY='ddQueue:'+(new URLSearchParams(location.search).get('d')||'');
-  const TRB=/^img\//.test((X.pics||{}).bandSide||'')?X.pics.bandSide:'', TR77=/^img\//.test((X.pics||{}).cardTruck||'')?X.pics.cardTruck:'', TRP=/^img\//.test((X.pics||{}).hero||'')?X.pics.hero:'';
+  const TRB=/^(?:img|\/dd\/img)\//.test((X.pics||{}).bandSide||'')?X.pics.bandSide:'', TR77=/^(?:img|\/dd\/img)\//.test((X.pics||{}).cardTruck||'')?X.pics.cardTruck:'', TRP=/^(?:img|\/dd\/img)\//.test((X.pics||{}).hero||'')?X.pics.hero:'';
   const ago=t=>{ const m=Math.round((Date.now()-t)/6e4); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' d ago'; };
   const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const day=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
@@ -13628,7 +13630,7 @@ function rdAdmin(C){
           r.status==='new'?h('button',{type:'button',class:'ro-go',onclick:()=>openAssign(r)},'Dispatch'):rbadge(r.status)); };
       const link=(ic,t,k)=>h('button',{type:'button',onclick:()=>go(k)},h('span',{class:'ro-li-i'},rdI(ic,20)),h('span',null,t),rdI('chev',18));
       return h('div',{class:'ad-page ro'},
-        h('section',{class:'ro-hero'},TRP||((X.pics||{}).appHero)?h('img',{src:/^img\//.test((X.pics||{}).appHero||'')?X.pics.appHero:TRP,alt:'D&D Wrecker Service trucks',loading:'eager'}):null,
+        h('section',{class:'ro-hero'},TRP||((X.pics||{}).appHero)?h('img',{src:/^(?:img|\/dd\/img)\//.test((X.pics||{}).appHero||'')?X.pics.appHero:TRP,alt:'D&D Wrecker Service trucks',loading:'eager'}):null,
           h('div',{class:'ro-hero-in'},h('p',null,hi+','),h('h1',null,'D&D Owner'),h('p',{class:'ro-ok'},h('i',null,rdI('check',13)),waiting.length?waiting.length+' waiting for a driver':open.length?open.length+' calls in progress':'All calls handled'))),
         h('button',{type:'button',class:'ro-new',onclick:()=>openNewReq()},h('span',{class:'ro-new-i'},rdI('phone',26)),h('span',{class:'ro-new-t'},h('b',null,'NEW REQUEST'),h('small',null,'PHONE CALL · DISPATCH A DRIVER')),rdI('chev',22)),
         h('div',{class:'ro-stats'},
@@ -13781,8 +13783,8 @@ Object.assign(RD_I,{other:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M9.5 9a2.5 2
 Object.assign(RD_I,{menu:['M4 7h16','M4 12h16','M4 17h16'],info:['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z','M12 11v5','M12 8h.01'],cross:['M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14z','M12 2v3','M12 19v3','M2 12h3','M19 12h3','M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],chat:['M4 5h16v11H9l-5 4z'],receipt:['M6 3h12v18l-3-2-3 2-3-2-3 2z','M9 8h6','M9 12h6'],dots:['M5 12h.01','M12 12h.01','M19 12h.01'],send:['M22 2 11 13','M22 2l-7 20-4-9-9-4z'],idcard:['M3 6h18v12H3z','M7 10h4','M7 14h3','M14 10h3v4h-3z']});
 function rdPortal(C){
   const X=C.x, qs=new URLSearchParams(location.search), D=qs.get('d')||'', dq='?d='+encodeURIComponent(D), QK='ddQueue:'+D, VK='ddMember:'+D;
-  const img=k=>/^img\/[a-z0-9._-]+$/.test((X.pics||{})[k]||'')?X.pics[k]:'';
-  const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'', CL=img('cardLogo')||logo, T77=img('cardTruck'), TRUCK=img('bandSide');
+  const img=k=>/^(?:img|\/dd\/img)\/[a-z0-9._-]+$/.test((X.pics||{})[k]||'')?X.pics[k]:'';
+  const logo=/^(?:img|\/dd\/img)\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'', CL=img('cardLogo')||logo, T77=img('cardTruck'), TRUCK=img('bandSide');
   if(img('appIcon')){ const hd=document.head, put=(tag,at)=>{ const e=document.createElement(tag); for(const k in at) e.setAttribute(k,at[k]); hd.appendChild(e); };
     hd.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(e=>e.remove());
     put('link',{rel:'apple-touch-icon',sizes:'180x180',href:img('appIcon')}); put('link',{rel:'icon',type:'image/png',href:img('appIcon')});

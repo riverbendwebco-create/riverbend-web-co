@@ -38,6 +38,11 @@ Key reminders:
 - PRs from `therayally` (Ray, co-owner) auto-merge whatever they change (Kruz, Dec 7, 2026). Exception GitHub enforces: the Actions token cannot merge a PR that edits `.github/workflows/`, so those wait for a manual merge.
 - Demo data updates go in `demo/data/seeds.json` (fetched by backend.js, cached 5 min, each key runs once). New per-demo fields go under `x`. See DESIGN_TEAM.md. Do not put seed data back into backend.js.
 
+## D&D Wrecker Roadside (dd/)
+- Client folder `dd/` holds everything for D&D: link pages (`dd/`, `dd/app/`, `dd/owner/`), `dd/data.json`, `dd/code/site.js` + `site.css`, `dd/img/`. See dd/README.md.
+- `tools/build_demo.py` inserts dd/code into demo/index.html; rebuild after editing. Old `/dd-app` and `/dd-owner` links stay as copies.
+- dd/ is outside Owen's auto-merge paths, so his PRs touching it need Kruz's approval.
+
 ## riverbendwebcoleads (/leads)
 - Chat-only lead finder at riverbendwebco.com/leads. Same login as the Studio. Page: `leads/index.html`; backend: the `leads_*` actions at the bottom of `apps-script/backend.js`.
 - Default data is FREE (the owner does not want to pay): OpenStreetMap via public Overpass servers (cached 24 h) plus a DuckDuckGo search to find websites the map is missing (cached 7 days). Do not add paid services or ask for a card.

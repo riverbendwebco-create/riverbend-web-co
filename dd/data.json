@@ -7,7 +7,7 @@
  "phone": "(563) 580-3447",
  "website": "https://ddroadside.com/",
  "x": {
-  "logo": "img/dd-roadside-logo.png",
+  "logo": "/dd/img/roadside-logo.png",
   "join": "https://ddroadside.com/register",
   "site": "https://ddroadside.com/login",
   "services": [
@@ -207,20 +207,20 @@
    ]
   ],
   "pics": {
-   "hero": "img/dd-hero-flyer.webp",
-   "band": "img/dd-yard.jpg",
-   "req": "img/dd-logo-sky.jpg",
-   "svc": "img/dd-logo-sky.jpg",
-   "plansBg": "img/dd-semi.jpg",
-   "bandSide": "img/dd-wrecker-blue.webp",
-   "cardTruck": "img/dd-wrecker-77.webp",
-   "cardLogo": "img/dd-logo-cut.webp",
-   "appHero": "img/dd-hero-bridge-glow.webp",
-   "memberCard": "img/dd-member-card-carbon.webp",
-   "appIcon": "img/dd-app-icon-v2.png",
-   "cardFlowS": "img/dd-card-flow-s.png",
-   "cardFlowB": "img/dd-card-flow-b.png",
-   "heroWide": "img/dd-hero-wide.webp"
+   "hero": "/dd/img/hero-flyer.webp",
+   "band": "/dd/img/yard.jpg",
+   "req": "/dd/img/logo-sky.jpg",
+   "svc": "/dd/img/logo-sky.jpg",
+   "plansBg": "/dd/img/semi.jpg",
+   "bandSide": "/dd/img/wrecker-blue.webp",
+   "cardTruck": "/dd/img/wrecker-77.webp",
+   "cardLogo": "/dd/img/logo-cut.webp",
+   "appHero": "/dd/img/hero-bridge-glow.webp",
+   "memberCard": "/dd/img/member-card-carbon.webp",
+   "appIcon": "/dd/img/app-icon-v2.png",
+   "cardFlowS": "/dd/img/card-flow-s.png",
+   "cardFlowB": "/dd/img/card-flow-b.png",
+   "heroWide": "/dd/img/hero-wide.webp"
   },
   "faq": [
    [
@@ -283,15 +283,15 @@
    ],
    "tiles": [
     [
-     "img/dd-semi.jpg",
+     "/dd/img/semi.jpg",
      "D&D semi tractor with an American flag"
     ],
     [
-     "img/dd-flyer-tow-it-all.jpg",
+     "/dd/img/flyer-tow-it-all.jpg",
      "Heavy to small, we tow it all: D&D service flyer"
     ],
     [
-     "img/dd-flyer-heavy-duty.jpg",
+     "/dd/img/flyer-heavy-duty.jpg",
      "Heavy duty towing you can trust: D&D flyer"
     ]
    ],
