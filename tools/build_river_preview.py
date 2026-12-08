@@ -301,5 +301,6 @@ dest.write_text(GEN + out.replace('<!--RV-NOINDEX-->', '<meta name="robots" cont
 # Since Dec 7, 2026 the live homepage (index.html) is the Vela design (tools/build_vela_preview.py).
 # This full page (pricing cards, service agreement signing, chat, sample pop-ups) lives at /signup/.
 live = ROOT / 'signup' / 'index.html'; live.parent.mkdir(exist_ok=True)
-live.write_text(GEN + out.replace('<!--RV-NOINDEX-->', '<meta name="robots" content="noindex,follow">'))
+import sys as _s; _s.path.insert(0, str(ROOT / 'tools')); import gtm
+live.write_text(GEN + gtm.add(out.replace('<!--RV-NOINDEX-->', '<meta name="robots" content="noindex,follow">')))
 print('built', dest.relative_to(ROOT), 'and', live.relative_to(ROOT), f'{len(out)//1024} KB')
