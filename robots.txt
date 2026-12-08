@@ -5,6 +5,7 @@ Disallow: /leads/
 Disallow: /concept/
 Disallow: /dd/
 Disallow: /dd-app/
+Disallow: /dd-owner/
 Disallow: /hero-preview/
 Disallow: /restaurant/
 Disallow: /preview/
