@@ -5162,33 +5162,35 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-hnav button:hover{opacity:.72}
 .rd-hnav i{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-style:normal;font-size:2.1rem;line-height:1}
 .rd-hnav small{font-family:var(--cd);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c9d6ee}
-/* pricing cards matching riverbendwebco.com */
+/* pricing cards: same layout idea as riverbendwebco.com, in D&D's own type and colors */
 .rd-pcsec{background:#fff}
 .rd-pch{text-align:center;max-width:760px;margin:0 auto}
-.rd-pch h2{font-family:'Lora',Georgia,serif;font-weight:600;text-transform:none;font-size:clamp(2rem,3.6vw,3rem);letter-spacing:-.01em;color:#0B1220;margin:8px 0 10px;line-height:1.1}
-.rd-pch p{color:#334155;font-size:1rem;line-height:1.6;max-width:560px;margin:0 auto}
-.rd-ptog{display:inline-flex;margin-top:24px;border:1.5px solid #0B1220}
-.rd-ptog button{border:0;background:#fff;color:#0B1220;font:600 .9rem "DM Sans",sans-serif;padding:11px 22px;cursor:pointer}
-.rd-ptog button.on{background:#0B1220;color:#fff}
-.rd-pcs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:40px auto 0;max-width:1020px}
-.rd-pc{position:relative;display:flex;flex-direction:column;padding:22px 20px;background:#fff;border:1.5px solid #0B1220;box-shadow:6px 6px 0 #E2E8F0;text-align:left}
-.rd-pc.hi{box-shadow:6px 6px 0 #1D4ED8}
+.rd-pch h2{font-size:clamp(2.2rem,4.2vw,3.6rem);color:#171717;margin:0 0 10px}
+.rd-pch p{color:var(--mut);font-size:1rem;line-height:1.6;max-width:560px;margin:0 auto}
+.rd-ptog{display:inline-flex;margin-top:22px;border:2px solid #171717;border-radius:4px;overflow:hidden}
+.rd-ptog button{border:0;background:#fff;color:#171717;font-family:var(--cd);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.95rem;padding:10px 20px;cursor:pointer}
+.rd-ptog button.on{background:#0A4BD1;color:#fff}
+.rd-pcs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:36px auto 0;max-width:1040px;align-items:start}
+.rd-pc{position:relative;display:flex;flex-direction:column;padding:0 20px 22px;background:#fff;border:2px solid #171717;border-radius:4px;overflow:hidden;text-align:left;box-shadow:0 18px 40px -28px rgba(11,18,32,.45)}
+.rd-pc.hi{border-color:#0A4BD1;box-shadow:0 22px 50px -26px rgba(10,75,209,.55)}
 .rd-pc-l{display:flex;flex-direction:column}
-.rd-pc h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'Lora',Georgia,serif;font-weight:500;text-transform:none;letter-spacing:0;font-size:1.35rem;color:#0B1220;margin:0;line-height:1.2}
-.rd-pc-badge{font:800 .6rem "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;background:#1D4ED8;color:#fff;padding:4px 7px}
-.rd-pc-d{color:#475569;font-size:.82rem;line-height:1.5;margin:6px 0 14px}
-.rd-pc-price{display:flex;align-items:center;gap:8px}
-.rd-pc-price b{font-family:'Lora',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#0B1220;letter-spacing:-.02em}
-.rd-pc-price span{font-size:.7rem;font-weight:600;color:#334155;line-height:1.3}
-.rd-pc-fine{font-size:.72rem;color:#64748B;line-height:1.4;margin:8px 0 14px;min-height:3em}
-.rd-pc-then{display:block;font-size:.92rem;font-weight:800;color:#0B1220;margin-bottom:3px}
+.rd-pc h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -20px 14px;padding:13px 20px;background:#171717;color:#fff;font-size:1.5rem;letter-spacing:.02em}
+.rd-pc.hi h3{background:#0A4BD1}
+.rd-pc-badge{font-family:var(--cd);font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-style:normal;background:#fff;color:#0A4BD1;padding:4px 8px;border-radius:2px}
+.rd-pc-d{color:var(--mut);font-size:.82rem;line-height:1.5;margin:0 0 10px;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.rd-pc-price{display:flex;align-items:flex-end;gap:8px}
+.rd-pc-price b{font-family:var(--cd);font-weight:800;font-size:2.9rem;line-height:.9;color:#171717;letter-spacing:-.01em}
+.rd-pc-price span{font-size:.72rem;font-weight:700;color:var(--mut);line-height:1.3;padding-bottom:3px}
+.rd-pc-fine{font-size:.74rem;color:#8A8A8A;line-height:1.4;margin:8px 0 14px;min-height:3em}
+.rd-pc-then{display:block;font-family:var(--cd);font-size:1.05rem;font-weight:800;text-transform:uppercase;color:#0A4BD1;margin-bottom:3px}
 .rd-pcs .u{display:none}.rd-pcs.yr .u{display:flex}.rd-pcs.yr p.u{display:block}.rd-pcs.yr .z{display:none}
-.rd-pc-btn{display:block;width:100%;text-align:center;text-decoration:none;background:#0B1220;color:#fff;border:1.5px solid #0B1220;font:700 .85rem "DM Sans",sans-serif;padding:11px 14px;transition:background .2s}
-.rd-pc-btn:hover{background:#1D4ED8;border-color:#1D4ED8}
-.rd-pc ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #E2E8F0;display:grid;gap:8px}
-.rd-pc li{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:.8rem;line-height:1.4;color:#0F172A}
-.rd-pc li svg{width:14px;height:14px;margin-top:2px;color:#1D4ED8}
-.rd-pc li small{display:block;color:#64748B;font-size:.72rem}
+.rd-pc-btn{display:block;width:100%;text-align:center;text-decoration:none;background:#0A4BD1;color:#fff;border-radius:4px;font-family:var(--cd);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1rem;padding:12px 14px;transition:background .2s}
+.rd-pc-btn:hover{background:#0033A0}
+.rd-pc:not(.hi) .rd-pc-btn{background:#171717}.rd-pc:not(.hi) .rd-pc-btn:hover{background:#0A4BD1}
+.rd-pc ul{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:2px dashed #E2E2E2;display:grid;gap:8px}
+.rd-pc li{display:grid;grid-template-columns:16px 1fr;gap:8px;font-size:.84rem;line-height:1.4;color:#171717}
+.rd-pc li svg{width:16px;height:16px;margin-top:1px;color:#0A4BD1}
+.rd-pc li small{display:block;color:#8A8A8A;font-size:.74rem}
 .rd-swipe{display:none}
 @media (max-width:1020px){.rd-pcs{grid-template-columns:repeat(2,1fr);max-width:720px}}
 @media (max-width:640px){.rd-hnav{gap:0;padding:12px 4px 0}.rd-hnav button{padding:6px 2px}.rd-hnav i{font-size:1.35rem}.rd-hnav small{font-size:.54rem;letter-spacing:.08em}
