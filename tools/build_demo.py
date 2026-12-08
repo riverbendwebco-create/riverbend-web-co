@@ -5007,6 +5007,20 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 @media (max-width:640px){.rd-hero.bgpic{min-height:0;padding:calc(66px + 75vw - 22px) 0 60px}
  .rd-hero-bg{top:66px;bottom:auto;height:75vw;background-size:100% auto;background-position:center top}
  .rd-hero.bgpic::after{background:linear-gradient(180deg,rgba(8,12,22,0) 66px,rgba(8,12,22,0) calc(66px + 52vw),#0B1220 calc(66px + 75vw))}}
+/* flyer hero (x.heroFlyer): the ad is shown whole, never cropped or darkened */
+.rd-hero.flyer{display:block;min-height:0;padding:128px 0 84px;text-align:left;background:radial-gradient(90% 70% at 78% 40%,#13306b 0%,#0B1220 62%,#060B16 100%)}
+.rd-hero.flyer::after{display:none}
+.rd-flyer-in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,4vw,64px);align-items:center}
+.rd-flyer-pic{margin:0;order:2}
+.rd-flyer-pic img{display:block;width:100%;height:auto;aspect-ratio:1448/1086;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.85);animation:rdFly .9s ease-out both}
+@keyframes rdFly{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rd-flyer-txt{display:flex;flex-direction:column;align-items:flex-start}
+.rd-hero.flyer h1{font-size:clamp(3rem,5.4vw,5.8rem);line-height:.9}
+.rd-hero.flyer .rd-lead{margin-left:0;margin-right:0;max-width:520px}
+.rd-hero.flyer .rd-hero-b{justify-content:flex-start}
+@media (max-width:1020px){.rd-hero.flyer{padding-top:112px;text-align:center}.rd-flyer-in{grid-template-columns:1fr;gap:34px}.rd-flyer-pic{order:0;max-width:760px;width:100%;margin:0 auto}.rd-flyer-txt{align-items:center}.rd-hero.flyer .rd-lead{margin-left:auto;margin-right:auto}.rd-hero.flyer .rd-hero-b{justify-content:center}}
+@media (max-width:640px){.rd-hero.flyer{padding:85px 0 56px}.rd-flyer-in{gap:26px}.rd-flyer-pic{margin:0 -18px;width:auto;max-width:none}.rd-flyer-pic img{border-radius:0;box-shadow:none}.rd-hero.flyer h1{font-size:clamp(2.7rem,13vw,3.6rem)}}
+@media (prefers-reduced-motion:reduce){.rd-flyer-pic img{animation:none}}
 .rd-strip{padding:56px 0 30px}.rd-strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .rd-tier{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 18px;border-bottom:3px solid var(--y);text-align:center}
 .rd-tier-i{width:74px;height:74px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:10px;transition:background .3s,transform .3s}.rd-tier:hover .rd-tier-i{background:var(--y);color:#fff;transform:translateY(-4px)}
