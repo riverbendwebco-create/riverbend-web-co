@@ -5020,7 +5020,7 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-flyer-sub.s2{margin-top:6px}
 .rd-flyer-b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .rd-hero.flyer .rd-btn:not(.ghost){background:var(--y)}.rd-hero.flyer .rd-btn:not(.ghost):hover{background:var(--yd)}.rd-hero.flyer .rd-btn.ghost{color:#fff;border-color:#fff}.rd-hero.flyer .rd-btn.ghost:hover{background:#fff;color:#171717}
-@media (max-width:640px){.rd-flyer-stage{height:auto;min-height:0;padding-top:85px;display:block}.rd-flyer-stage::before{display:none}.rd-flyer-img{width:100%;max-height:none}
+@media (max-width:640px){.rd-hero.flyer .rd-flyer-stage{height:auto;min-height:0;padding-top:0;display:block}.rd-flyer-stage::before{display:none}.rd-flyer-img{width:100%;max-height:none}
  .rd-flyer-c{padding:40px 18px 56px}.rd-flyer-kick{letter-spacing:.26em}.rd-flyer-sub{letter-spacing:.12em;font-size:.86rem}.rd-flyer-b{flex-direction:column;align-items:stretch;max-width:300px;margin-left:auto;margin-right:auto}}
 @media (prefers-reduced-motion:reduce){.rd-flyer-img{animation:none}}
 .rd-strip{padding:56px 0 30px}.rd-strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -5156,8 +5156,10 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
  .rd-svc-card .rd-btn,.rd-hot .rd-btn{height:46px}}
 @media (prefers-reduced-motion:reduce){.rd-hero-bg,.rd-hero-pic img,.rd-play i,.rd-perk{animation:none}}
 /* section picker in the hero, like the riverbendwebco.com hero buttons */
-.rd-hnav{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:0 auto;padding:14px 20px 0}
-@media (min-width:641px){.rd-hero.flyer .rd-flyer-stage{height:calc(100vh - 66px - 96px);height:calc(100svh - 66px - 96px);min-height:440px}}
+.rd-hnav{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:0 auto;padding:92px 20px 10px}
+.rd-hero.flyer .rd-flyer-stage{padding-top:0}
+.rd:has(.rd-hero.flyer) .rd-links{display:none}
+@media (min-width:641px){.rd-hero.flyer .rd-flyer-stage{height:calc(100vh - 66px - 172px);height:calc(100svh - 66px - 172px);min-height:420px}}
 .rd-hnav button{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;cursor:pointer;transition:opacity .2s}
 .rd-hnav button:hover{opacity:.72}
 .rd-hnav i{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-style:normal;font-size:2.1rem;line-height:1}
@@ -5193,7 +5195,7 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-pc li small{display:block;color:#8A8A8A;font-size:.74rem}
 .rd-swipe{display:none}
 @media (max-width:1020px){.rd-pcs{grid-template-columns:repeat(2,1fr);max-width:720px}}
-@media (max-width:640px){.rd-hnav{gap:0;padding:12px 4px 0}.rd-hnav button{padding:6px 2px}.rd-hnav i{font-size:1.35rem}.rd-hnav small{font-size:.54rem;letter-spacing:.08em}
+@media (max-width:640px){.rd-hnav{gap:0;padding:89px 4px 8px}.rd-hnav button{padding:6px 2px}.rd-hnav i{font-size:1.35rem}.rd-hnav small{font-size:.54rem;letter-spacing:.08em}
  .rd-ptog{display:flex}.rd-ptog button{flex:1;padding:11px 8px;font-size:.85rem}
  .rd-pcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -18px 0;padding:0 18px 14px;max-width:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rd-pcs::-webkit-scrollbar{display:none}
  .rd-pc{flex:0 0 78%;scroll-snap-align:center}
