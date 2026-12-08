@@ -5196,6 +5196,14 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
  .rd-pcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -18px 0;padding:0 18px 14px;max-width:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rd-pcs::-webkit-scrollbar{display:none}
  .rd-pc{flex:0 0 78%;scroll-snap-align:center}
  .rd-swipe{display:block;text-align:center;margin:6px 0 0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}}
+/* compact service tiles (flyer version) */
+.rd-tiles8{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px auto 0;max-width:1100px}
+.rd-t8{display:flex;flex-direction:column;gap:4px;padding:16px;border:1.5px solid #0B1220;background:#fff;color:#0B1220;text-decoration:none;text-align:left;transition:background .2s,color .2s}
+.rd-t8:hover{background:#0B1220;color:#fff}.rd-t8:hover small{color:#C9D6EE}
+.rd-t8 span{width:40px;height:40px;display:grid;place-items:center;background:#0A4BD1;color:#fff;margin-bottom:6px}
+.rd-t8 b{font-family:var(--cd);font-weight:800;text-transform:uppercase;font-size:1.15rem;line-height:1.1}
+.rd-t8 small{color:#475569;font-size:.8rem;line-height:1.35}
+@media (max-width:640px){.rd-tiles8{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.rd-t8{padding:12px;gap:2px}.rd-t8 span{width:32px;height:32px;margin-bottom:4px}.rd-t8 span svg{width:20px;height:20px}.rd-t8 b{font-size:1rem}.rd-t8 small{font-size:.72rem}}
 /* compact spacing for the flyer-hero version (D&D): less scrolling; on phones the plans and partner perks become swipe rows */
 .rd:has(.rd-hero.flyer) .rd-sec{padding:64px 0}
 .rd:has(.rd-hero.flyer) .rd-big{margin-bottom:32px}
@@ -5209,6 +5217,13 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd:has(.rd-hero.flyer) .rd-perks{grid-template-columns:repeat(4,1fr);gap:12px}.rd:has(.rd-hero.flyer) .rd-perk{padding:18px}
 .rd:has(.rd-hero.flyer) .rd-band.side .rd-band-in{padding-top:40px;padding-bottom:40px}
 .rd:has(.rd-hero.flyer) .rd-req-l{padding-top:48px;padding-bottom:48px}
+.rd:has(.rd-hero.flyer) .rd-q>button{padding:16px 4px}
+.rd:has(.rd-hero.flyer) .rd-foot-top{padding:40px 0 30px}
+.rd:has(.rd-hero.flyer) .rd-steps{margin:22px 0;gap:12px}.rd:has(.rd-hero.flyer) .rd-steps li{padding-bottom:12px}
+.rd:has(.rd-hero.flyer) .rd-perk{padding:14px;gap:4px}
+@media (min-width:900px){.rd:has(.rd-hero.flyer) .rd-qs{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}.rd:has(.rd-hero.flyer) .rd-faq{max-width:1180px}}
+.rd:has(.rd-hero.flyer) .rd-perk>span{display:none}
+.rd:has(.rd-hero.flyer) .rd-portal{padding:48px 0}
 .rd-hero.flyer .rd-flyer-c{padding:34px 20px 44px}.rd-hero.flyer h1{font-size:clamp(3.2rem,7vw,5.6rem)}.rd-flyer-sub{margin-top:12px}.rd-flyer-b{margin-top:22px}
 @media (max-width:640px){
  .rd:has(.rd-hero.flyer) .rd-sec{padding:44px 0}
@@ -5226,6 +5241,13 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
  .rd:has(.rd-hero.flyer) .rd-perk{flex:0 0 74%;scroll-snap-align:start}
  .rd:has(.rd-hero.flyer) .rd-foot-g{grid-template-columns:1fr 1fr;gap:22px 18px}.rd:has(.rd-hero.flyer) .rd-foot-g>:first-child{grid-column:1/-1}
  .rd:has(.rd-hero.flyer) .rd-foot-g>:nth-child(2),.rd:has(.rd-hero.flyer) .rd-foot-g>:nth-child(4){display:none}
+ .rd:has(.rd-hero.flyer) .rd-feats-in{grid-template-columns:repeat(4,1fr);gap:6px}.rd:has(.rd-hero.flyer) .rd-feat p{display:none}.rd:has(.rd-hero.flyer) .rd-feat b{font-size:.78rem;line-height:1.15}
+ .rd:has(.rd-hero.flyer) .rd-fleet-l,.rd:has(.rd-hero.flyer) .rd-fleet-t>p.rd-fleet-tag{display:none}
+ .rd:has(.rd-hero.flyer) .rd-refer{padding:28px 0}.rd:has(.rd-hero.flyer) .rd-refer-i{display:none}.rd:has(.rd-hero.flyer) .rd-refer-in{gap:14px}
+ .rd:has(.rd-hero.flyer) .rd-portal-t ul{display:none}
+ .rd:has(.rd-hero.flyer) .rd-steps{margin:20px 0;gap:10px}.rd:has(.rd-hero.flyer) .rd-steps li{padding-bottom:10px}.rd:has(.rd-hero.flyer) .rd-steps small{display:none}
+ .rd:has(.rd-hero.flyer) .rd-q>button{padding:16px 4px}
+ .rd:has(.rd-hero.flyer) .rd-foot-top{padding:32px 0 26px}.rd:has(.rd-hero.flyer) .rd-foot-g>:first-child p{display:none}
  .rd-hero.flyer .rd-flyer-c{padding:28px 18px 36px}}
 /* ===== D&D member portal concept (?view=portal) ===== */
 body.t-pt{margin:0;background:#060B16;color:#E8EEF9;font-family:"DM Sans",Inter,system-ui,sans-serif}

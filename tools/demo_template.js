@@ -5254,6 +5254,10 @@ function roadside(C){
   const svc=h('section',{class:'rd-sec',id:'rd-svc'},h('div',{class:'rd-w'},
     h('h2',{class:'rd-big rv'},'Roadside services with towing, jump starts, lockouts and fuel delivery'),
     h('div',{class:'rd-svc-g'},h('div',{class:'rd-rows rv'},rows),h('div',{class:'rv d1'},shot))));
+  /* flyer version: compact service tiles (4 across on computers, 2 on phones) instead of the tall list */
+  const svcT=h('section',{class:'rd-sec rd-svct',id:'rd-svc'},h('div',{class:'rd-w'},
+    h('div',{class:'rd-pch'},kick('What we do'),h('h2',null,'Roadside services')),
+    h('div',{class:'rd-tiles8'},svcs.map(s=>h(C.tel?'a':'div',C.tel?{class:'rd-t8',href:C.tel,'aria-label':s[1]+': call '+C.phoneTxt}:{class:'rd-t8'},h('span',null,rdI(s[0],26)),h('b',null,s[1]),h('small',null,s[2]))))));
   const io=new IntersectionObserver(es=>es.forEach(e=>{ clearInterval(timer); if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>sel((cur+1)%svcs.length),3800); }),{threshold:.3}); io.observe(svc);
 
   const feats=[['phone','24/7 hotline','Prefer to talk? Dispatchers are standing by day and night.'],['bolt','Coverage starts now','Sign up and you are covered immediately. Upgrade anytime.'],['tow','Free tows included','A free tow every 3 or 6 months, depending on your plan.'],['tag','Local member perks','Discounts at '+perks.length+' partner businesses around the Tri-State.']];
@@ -5360,7 +5364,7 @@ function roadside(C){
     h('div',{class:'rd-foot-b'},h('span',null,'© '+new Date().getFullYear()+' D&D Wrecker Roadside'),h('span',null,C.city||''))));
 
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
-  return h('div',{class:'rd'},nav,h('main',null,...(flyer?[hero,svc,featSec,plansSecPC,fleetSec,perkSec,refer,portalSec,req,faqSec]:[hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req])),foot,mbar);
+  return h('div',{class:'rd'},nav,h('main',null,...(flyer?[hero,svcT,featSec,plansSecPC,fleetSec,perkSec,refer,portalSec,req,faqSec]:[hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req])),foot,mbar);
 }
 /* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
 function rdDriver(C){
