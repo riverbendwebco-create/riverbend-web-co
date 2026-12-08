@@ -531,7 +531,7 @@ function renderCards(){
         el('button',{class:'btn btn-primary btn-sm',type:'button',onclick:()=>openDemo(d.slug)},svgUse('i-ext'),document.createTextNode('Open demo')),
         el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>edit(d.slug)},document.createTextNode('Edit')),
         el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>copyLink(d.slug)},svgUse('i-link'),document.createTextNode('Copy link')),
-        el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>window.open(demoUrl(d.slug)+'&view=marketing','_blank','noopener')},svgUse('i-ext'),document.createTextNode('Marketing')),
+        el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>window.open(freshUrl(d.slug)+'&view=marketing','_blank','noopener')},svgUse('i-ext'),document.createTextNode('Marketing')),
         el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>openUpdates(d)},document.createTextNode('Current update'+(d.updates&&d.updates.n?' ('+d.updates.n+')':'')))),
       d.updates&&d.updates.n?el('div',{class:'dc-upd',text:'Latest: '+d.updates.name+' ('+d.updates.role+'), '+fmtWhen(d.updates.t)}):null,
       el('div',{class:'dc-status',role:'group','aria-label':'Set status for '+(d.name||'this demo')},
@@ -586,7 +586,9 @@ $('#backBtn').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsave
 $('#newBtn').addEventListener('click',()=>loadEditor(blank()));
 
 const demoUrl=slug=>location.origin+'/demo/?d='+encodeURIComponent(slug);
-function openDemo(slug){ window.open(demoUrl(slug),'_blank','noopener'); }
+/* open with a fresh ?v= so phones never show an older saved copy of the demo page */
+const freshUrl=slug=>demoUrl(slug)+'&v='+Date.now().toString(36);
+function openDemo(slug){ window.open(freshUrl(slug),'_blank','noopener'); }
 async function copyLink(slug){ try{ await navigator.clipboard.writeText(demoUrl(slug)); toast('Demo link copied'); }catch(_){ prompt('Copy this link:',demoUrl(slug)); } }
 
 /* ---------- Editor ---------- */
