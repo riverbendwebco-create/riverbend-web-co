@@ -5407,14 +5407,8 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-hero.flyer .rd-flyer-stage{padding-top:0}
 .rd:has(.rd-hero.flyer) .rd-links{display:none}
 @media (min-width:900px){.rd-h1br{display:none}}
-/* computers: the four section buttons sit inside the top bar, so the whole flyer fits the first screen as large as possible (never cropped) */
-@media (min-width:1000px){
- .rd-hero.flyer .rd-hnav{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:45;height:76px;padding:0;width:min(560px,46vw);align-items:center;gap:0}
- .rd-hero.flyer .rd-hnav i{font-size:1.45rem}.rd-hero.flyer .rd-hnav small{font-size:.6rem;letter-spacing:.16em}
- .rd-hero.flyer{position:relative}
- .rd-hero.flyer .rd-flyer-stage{height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:480px;padding-top:85px;display:flex}
- .rd-hero.flyer .rd-flyer-stage::before{filter:blur(40px) brightness(.4) saturate(1.1)}}
-@media (min-width:641px) and (max-width:999px){.rd-hero.flyer .rd-flyer-stage{height:auto;min-height:0;display:block}.rd-hero.flyer .rd-flyer-stage::before{display:none}.rd-hero.flyer .rd-flyer-img{width:100%;max-height:none}}
+/* computers: the flyer spans the full width, edge to edge, like on phones (never cropped) */
+@media (min-width:641px){.rd-hero.flyer .rd-flyer-stage{height:auto;min-height:0;display:block}.rd-hero.flyer .rd-flyer-stage::before{display:none}.rd-hero.flyer .rd-flyer-img{width:100%;max-width:none;max-height:none}}
 .rd-hnav button{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;cursor:pointer;transition:opacity .2s}
 .rd-hnav button:hover{opacity:.72}
 .rd-hnav i{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-style:normal;font-size:2.1rem;line-height:1}
