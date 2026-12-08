@@ -122,7 +122,11 @@ a.vp-drow:hover .vp-cr-go{transform:translate(2px,-2px)}
 .vp-soc-l .vp-s{width:38px;height:38px}
 @media (max-width:860px){.o2-res{padding:80px 0!important}.vp-drow{grid-template-columns:1fr auto}.vp-drow small{grid-column:1/-1}.vp-drow span{grid-column:1}.vp-drow b{font-size:1.1rem}}
 .o2-sub{color:#fff!important}
-.vp-sub2{margin-top:8px!important}
+.vp-sub2{margin-top:6px!important}
+.o2-hero-c .o2-sub{margin-top:14px!important}.o2-hero-c .vp-sub2{margin-top:6px!important}
+.o2-hero-c .o2-open{margin-top:12px!important}
+.o2-hero-c .vp-soc{margin-top:16px!important}
+.vp-hname{margin-top:0!important}.vp-hlogo{margin-bottom:14px!important}
 .o2-open{color:#fff!important;opacity:1!important}
 @media (min-width:701px){.o2-hero{height:78vh!important;min-height:560px!important;max-height:820px}}
 .vp-soc{display:flex;justify-content:center;gap:12px;margin-top:22px}
