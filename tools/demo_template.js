@@ -5360,7 +5360,7 @@ function roadside(C){
     h('div',{class:'rd-foot-b'},h('span',null,'© '+new Date().getFullYear()+' D&D Wrecker Roadside'),h('span',null,C.city||''))));
 
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
-  return h('div',{class:'rd'},nav,h('main',null,hero,flyer?null:strip,svc,flyer?null:featSec,flyer?null:band,flyer?null:about,fleetSec,flyer?plansSecPC:plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
+  return h('div',{class:'rd'},nav,h('main',null,...(flyer?[hero,svc,featSec,plansSecPC,fleetSec,perkSec,refer,portalSec,req,faqSec]:[hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req])),foot,mbar);
 }
 /* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
 function rdDriver(C){

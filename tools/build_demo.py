@@ -5200,7 +5200,7 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd:has(.rd-hero.flyer) .rd-sec{padding:64px 0}
 .rd:has(.rd-hero.flyer) .rd-big{margin-bottom:32px}
 .rd:has(.rd-hero.flyer) .rd-center{margin-bottom:28px}
-.rd:has(.rd-hero.flyer) .rd-feats{padding:0 0 56px}
+.rd:has(.rd-hero.flyer) .rd-feats{padding:0 0 48px}
 .rd:has(.rd-hero.flyer) #rd-svc{padding-top:56px}
 .rd:has(.rd-hero.flyer) .rd-band{min-height:400px}.rd:has(.rd-hero.flyer) .rd-band h2{margin-bottom:24px}
 .rd:has(.rd-hero.flyer) .rd-portal{padding:64px 0}
@@ -5214,6 +5214,7 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
  .rd:has(.rd-hero.flyer) .rd-sec{padding:44px 0}
  .rd:has(.rd-hero.flyer) #rd-svc{padding-top:40px}
  .rd:has(.rd-hero.flyer) .rd-feats{padding:0 0 40px}
+ .rd:has(.rd-hero.flyer) .rd-feats-in{gap:20px 14px}.rd:has(.rd-hero.flyer) .rd-feat span{width:40px;height:40px;margin-bottom:6px}.rd:has(.rd-hero.flyer) .rd-feat span svg{width:28px;height:28px}.rd:has(.rd-hero.flyer) .rd-feat b{font-size:1.05rem;margin-bottom:4px}.rd:has(.rd-hero.flyer) .rd-feat p{font-size:.8rem;line-height:1.45}
  .rd:has(.rd-hero.flyer) .rd-band{min-height:340px}
  .rd:has(.rd-hero.flyer) .rd-portal{padding:44px 0}
  .rd:has(.rd-hero.flyer) .rd-phone-mock{display:none}
