@@ -5155,6 +5155,47 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
  .rd-perk a,.rd-perk span{min-height:32px}.rd-perk a{min-height:40px}
  .rd-svc-card .rd-btn,.rd-hot .rd-btn{height:46px}}
 @media (prefers-reduced-motion:reduce){.rd-hero-bg,.rd-hero-pic img,.rd-play i,.rd-perk{animation:none}}
+/* section picker in the hero, like the riverbendwebco.com hero buttons */
+.rd-hnav{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:0 auto;padding:14px 20px 0}
+@media (min-width:641px){.rd-hero.flyer .rd-flyer-stage{height:calc(100vh - 66px - 96px);height:calc(100svh - 66px - 96px);min-height:440px}}
+.rd-hnav button{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;cursor:pointer;transition:opacity .2s}
+.rd-hnav button:hover{opacity:.72}
+.rd-hnav i{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-style:normal;font-size:2.1rem;line-height:1}
+.rd-hnav small{font-family:var(--cd);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c9d6ee}
+/* pricing cards matching riverbendwebco.com */
+.rd-pcsec{background:#fff}
+.rd-pch{text-align:center;max-width:760px;margin:0 auto}
+.rd-pch h2{font-family:'Lora',Georgia,serif;font-weight:600;text-transform:none;font-size:clamp(2rem,3.6vw,3rem);letter-spacing:-.01em;color:#0B1220;margin:8px 0 10px;line-height:1.1}
+.rd-pch p{color:#334155;font-size:1rem;line-height:1.6;max-width:560px;margin:0 auto}
+.rd-ptog{display:inline-flex;margin-top:24px;border:1.5px solid #0B1220}
+.rd-ptog button{border:0;background:#fff;color:#0B1220;font:600 .9rem "DM Sans",sans-serif;padding:11px 22px;cursor:pointer}
+.rd-ptog button.on{background:#0B1220;color:#fff}
+.rd-pcs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:40px auto 0;max-width:1020px}
+.rd-pc{position:relative;display:flex;flex-direction:column;padding:22px 20px;background:#fff;border:1.5px solid #0B1220;box-shadow:6px 6px 0 #E2E8F0;text-align:left}
+.rd-pc.hi{box-shadow:6px 6px 0 #1D4ED8}
+.rd-pc-l{display:flex;flex-direction:column}
+.rd-pc h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'Lora',Georgia,serif;font-weight:500;text-transform:none;letter-spacing:0;font-size:1.35rem;color:#0B1220;margin:0;line-height:1.2}
+.rd-pc-badge{font:800 .6rem "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;background:#1D4ED8;color:#fff;padding:4px 7px}
+.rd-pc-d{color:#475569;font-size:.82rem;line-height:1.5;margin:6px 0 14px}
+.rd-pc-price{display:flex;align-items:center;gap:8px}
+.rd-pc-price b{font-family:'Lora',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#0B1220;letter-spacing:-.02em}
+.rd-pc-price span{font-size:.7rem;font-weight:600;color:#334155;line-height:1.3}
+.rd-pc-fine{font-size:.72rem;color:#64748B;line-height:1.4;margin:8px 0 14px;min-height:3em}
+.rd-pc-then{display:block;font-size:.92rem;font-weight:800;color:#0B1220;margin-bottom:3px}
+.rd-pcs .u{display:none}.rd-pcs.yr .u{display:flex}.rd-pcs.yr p.u{display:block}.rd-pcs.yr .z{display:none}
+.rd-pc-btn{display:block;width:100%;text-align:center;text-decoration:none;background:#0B1220;color:#fff;border:1.5px solid #0B1220;font:700 .85rem "DM Sans",sans-serif;padding:11px 14px;transition:background .2s}
+.rd-pc-btn:hover{background:#1D4ED8;border-color:#1D4ED8}
+.rd-pc ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #E2E8F0;display:grid;gap:8px}
+.rd-pc li{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:.8rem;line-height:1.4;color:#0F172A}
+.rd-pc li svg{width:14px;height:14px;margin-top:2px;color:#1D4ED8}
+.rd-pc li small{display:block;color:#64748B;font-size:.72rem}
+.rd-swipe{display:none}
+@media (max-width:1020px){.rd-pcs{grid-template-columns:repeat(2,1fr);max-width:720px}}
+@media (max-width:640px){.rd-hnav{gap:0;padding:12px 4px 0}.rd-hnav button{padding:6px 2px}.rd-hnav i{font-size:1.35rem}.rd-hnav small{font-size:.54rem;letter-spacing:.08em}
+ .rd-ptog{display:flex}.rd-ptog button{flex:1;padding:11px 8px;font-size:.85rem}
+ .rd-pcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -18px 0;padding:0 18px 14px;max-width:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rd-pcs::-webkit-scrollbar{display:none}
+ .rd-pc{flex:0 0 78%;scroll-snap-align:center}
+ .rd-swipe{display:block;text-align:center;margin:6px 0 0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}}
 /* compact spacing for the flyer-hero version (D&D): less scrolling; on phones the plans and partner perks become swipe rows */
 .rd:has(.rd-hero.flyer) .rd-sec{padding:64px 0}
 .rd:has(.rd-hero.flyer) .rd-big{margin-bottom:32px}

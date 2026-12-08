@@ -5206,7 +5206,7 @@ function roadside(C){
   const X=C.x, dq='?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||''), join=dq+'&view=portal&screen=join', site=dq+'&view=portal&screen=login';
   const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
   const P=X.pics||{}, pic=(k,w)=>/^img\/[a-z0-9._-]+$/.test(P[k]||'')?P[k]:/^[0-9]{10,13}-[0-9a-f]{12}$/.test(P[k]||'')?'https://images.unsplash.com/photo-'+P[k]+'?auto=format&fit=crop&w='+(w||1400)+'&q=72':'';
-  if(!document.getElementById('rdFonts')){ document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700'+(X.heroFlyer===true?'&family=Pirata+One':'')+'&display=swap'})); }
+  if(!document.getElementById('rdFonts')){ document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700'+(X.heroFlyer===true?'&family=Pirata+One&family=Lora:wght@500;600;700':'')+'&display=swap'})); }
   const ext=(href,txt,cls,arrow)=>h('a',/^https?:/.test(href)?{class:cls,href,target:'_blank',rel:'noopener'}:{class:cls,href},txt,arrow?rdI('ne',16):null);
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]);
   const plans=(X.plans||[]).filter(p=>p&&p.name);
@@ -5228,12 +5228,12 @@ function roadside(C){
   const hero=flyer?h('section',{class:'rd-hero flyer',id:'top'},
     h('div',{class:'rd-flyer-stage',style:'--rdhero:'+cssUrl(heroBg)},
       h('img',{class:'rd-flyer-img',src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})),
+    h('nav',{class:'rd-hnav','aria-label':'Jump to a section'},[['rd-svc','Services','What we do'],['rd-plans','Plans','Pricing'],['rd-perks','Perks','Local partners'],['rd-req','Get Help','Contact']].map(([id,t,sm])=>h('button',{type:'button',onclick:()=>scrollTo(id)},h('i',null,t),h('small',null,sm)))),
     h('div',{class:'rd-flyer-c'},
-      h('p',{class:'rd-flyer-kick rv'},'D&D Wrecker Service'),
       h('h1',{class:'rv'},'Roadside Help'),
       h('p',{class:'rd-flyer-sub rv'},'24/7 Membership'),
       h('p',{class:'rd-flyer-sub s2 rv'},X.area||'Serving the Tri-State Area: IA, IL, WI'),
-      h('div',{class:'rd-flyer-b rv'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans')))):
+      h('div',{class:'rd-flyer-b rv'},ext(join,'Become a member','rd-btn',true)))):
     h('section',{class:'rd-hero'+(heroBg?' bgpic':''),id:'top',style:heroBg?'--rdhero:'+cssUrl(heroBg):null},heroBg?h('div',{class:'rd-hero-bg',role:'img','aria-label':'D&D Wrecker Service tow trucks in front of the shop'}):null,h('div',{class:'rd-w rd-hero-in'},
     C.tel?h('a',{class:'rd-phone rv',href:C.tel},h('i',null,rdI('phone',16)),C.phoneTxt):null,
     h('h1',{class:'rv'},'Roadside help',h('br'),'24/7 membership'),
@@ -5292,6 +5292,23 @@ function roadside(C){
     ext(join+'&plan='+encodeURIComponent(p.name),'Get started','rd-btn full',true))));
   const tg=(a,label)=>h('button',{type:'button',class:'rd-tg'+(a===annual?' on':''),'aria-pressed':String(a===annual),onclick:e=>{ annual=a; [...e.currentTarget.parentNode.children].forEach(b=>{ const on=b===e.currentTarget; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); renderPlans(); }},label);
   renderPlans();
+  /* flyer version: pricing cards built like the riverbendwebco.com cards (square, outlined, offset shadow, Monthly / Annual toggle, swipe row on phones) */
+  const ck=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('aria-hidden','true'); const q=document.createElementNS('http://www.w3.org/2000/svg','path'); q.setAttribute('d','M5 12.5l4.2 4.2L19 7'); q.setAttribute('fill','none'); q.setAttribute('stroke','currentColor'); q.setAttribute('stroke-width','2.2'); q.setAttribute('stroke-linecap','square'); v.append(q); return v; };
+  const pcs=h('div',{class:'rd-pcs'},plans.map(p=>h('article',{class:'rd-pc'+(p.rec?' hi':'')},
+    h('div',{class:'rd-pc-l'},
+      h('h3',null,p.name,p.rec?h('em',{class:'rd-pc-badge'},'Most popular'):null),
+      h('p',{class:'rd-pc-d'},p.sub||''),
+      h('div',{class:'rd-pc-price z'},h('b',null,'$'+p.mo),h('span',null,'per month',h('br'),'billed monthly')),
+      h('p',{class:'rd-pc-fine z'},'Includes 5.5% sales tax'),
+      h('div',{class:'rd-pc-price u'},h('b',null,'$'+(p.yr||p.yrMo)),h('span',null,'per year',h('br'),'1 month free')),
+      h('p',{class:'rd-pc-fine u'},h('strong',{class:'rd-pc-then'},'Works out to $'+p.yrMo+'/month'),'Includes 5.5% sales tax'),
+      ext(join+'&plan='+encodeURIComponent(p.name),'Get started','rd-pc-btn')),
+    h('ul',null,(p.feat||[]).map(f=>h('li',null,ck(),h('span',null,f[0],f[1]?h('small',null,f[1]):null)))))));
+  const ptg=(a,label)=>h('button',{type:'button',class:a?null:'on','aria-pressed':String(!a),onclick:e=>{ pcs.classList.toggle('yr',a); [...e.currentTarget.parentNode.children].forEach(b=>{ const on=b===e.currentTarget; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); }},label);
+  const plansSecPC=h('section',{class:'rd-sec rd-pcsec',id:'rd-plans'},h('div',{class:'rd-w'},
+    h('div',{class:'rd-pch'},kick('Membership pricing'),h('h2',null,'Simple & flexible plans'),h('p',null,'Every plan auto-renews and coverage starts immediately. Pay monthly, or pay for the year and get a month free.'),
+      h('div',{class:'rd-ptog',role:'group','aria-label':'Billing period'},ptg(false,'Monthly'),ptg(true,'Annual, 1 month free'))),
+    pcs,h('p',{class:'rd-swipe'},'Swipe to see all plans')));
   const plansSec=h('section',{class:'rd-sec rd-pricing'+(pic('plansBg')?' photo':''),id:'rd-plans',style:pic('plansBg')?'--rdbg:'+cssUrl(pic('plansBg')):null},h('div',{class:'rd-w'},
     h('div',{class:'rd-price-h'},h('div',{class:'rv'},kick('Membership pricing'),h('h2',{class:'rd-h2'},'Flexible plans for roadside help and towing'),h('p',null,'Every plan auto-renews and coverage starts immediately. Pay by card or PayPal, monthly or yearly.')),
       h('div',{class:'rd-toggle rv d1',role:'group','aria-label':'Billing period'},tg(false,'Monthly'),tg(true,'Annual · 1 month free'))),
@@ -5324,7 +5341,7 @@ function roadside(C){
       h('div',{class:'rd-pm-hot'},rdI('phone',14),'24/7 Hotline')))));
   const faqSec=faq.length?h('section',{class:'rd-sec',id:'rd-faq'},h('div',{class:'rd-w rd-faq'},
     h('div',{class:'rd-center rv'},kick('Useful information'),h('h2',{class:'rd-h2'},'Frequently asked questions')),
-    h('div',{class:'rd-qs rv'},faq.map((f,i)=>{ const it=h('div',{class:'rd-q'+(i?'':' open')},h('button',{type:'button','aria-expanded':String(!i),onclick:()=>{ const o=!it.classList.contains('open'); it.classList.toggle('open',o); it.firstChild.setAttribute('aria-expanded',String(o)); }},h('span',null,f[0]),h('i',null,rdI('plus',14))),h('div',{class:'rd-a'},h('div',null,h('p',null,f[1])))); return it; })))):null;
+    h('div',{class:'rd-qs rv'},faq.map((f,i)=>{ const op=!i&&!flyer, it=h('div',{class:'rd-q'+(op?' open':'')},h('button',{type:'button','aria-expanded':String(op),onclick:()=>{ const o=!it.classList.contains('open'); it.classList.toggle('open',o); it.firstChild.setAttribute('aria-expanded',String(o)); }},h('span',null,f[0]),h('i',null,rdI('plus',14))),h('div',{class:'rd-a'},h('div',null,h('p',null,f[1])))); return it; })))):null;
 
   const req=h('section',{class:'rd-req',id:'rd-req'},h('div',{class:'rd-req-l'},h('div',{class:'rd-req-in rv'},
     h('h2',{class:'rd-h2'},'Request roadside help online'),
@@ -5343,7 +5360,7 @@ function roadside(C){
     h('div',{class:'rd-foot-b'},h('span',null,'© '+new Date().getFullYear()+' D&D Wrecker Roadside'),h('span',null,C.city||''))));
 
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
-  return h('div',{class:'rd'},nav,h('main',null,hero,flyer?null:strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
+  return h('div',{class:'rd'},nav,h('main',null,hero,flyer?null:strip,svc,flyer?null:featSec,flyer?null:band,flyer?null:about,fleetSec,flyer?plansSecPC:plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
 }
 /* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
 function rdDriver(C){

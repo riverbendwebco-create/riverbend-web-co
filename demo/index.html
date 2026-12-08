@@ -5402,6 +5402,47 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
  .rd-perk a,.rd-perk span{min-height:32px}.rd-perk a{min-height:40px}
  .rd-svc-card .rd-btn,.rd-hot .rd-btn{height:46px}}
 @media (prefers-reduced-motion:reduce){.rd-hero-bg,.rd-hero-pic img,.rd-play i,.rd-perk{animation:none}}
+/* section picker in the hero, like the riverbendwebco.com hero buttons */
+.rd-hnav{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:0 auto;padding:14px 20px 0}
+@media (min-width:641px){.rd-hero.flyer .rd-flyer-stage{height:calc(100vh - 66px - 96px);height:calc(100svh - 66px - 96px);min-height:440px}}
+.rd-hnav button{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;cursor:pointer;transition:opacity .2s}
+.rd-hnav button:hover{opacity:.72}
+.rd-hnav i{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-style:normal;font-size:2.1rem;line-height:1}
+.rd-hnav small{font-family:var(--cd);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c9d6ee}
+/* pricing cards matching riverbendwebco.com */
+.rd-pcsec{background:#fff}
+.rd-pch{text-align:center;max-width:760px;margin:0 auto}
+.rd-pch h2{font-family:'Lora',Georgia,serif;font-weight:600;text-transform:none;font-size:clamp(2rem,3.6vw,3rem);letter-spacing:-.01em;color:#0B1220;margin:8px 0 10px;line-height:1.1}
+.rd-pch p{color:#334155;font-size:1rem;line-height:1.6;max-width:560px;margin:0 auto}
+.rd-ptog{display:inline-flex;margin-top:24px;border:1.5px solid #0B1220}
+.rd-ptog button{border:0;background:#fff;color:#0B1220;font:600 .9rem "DM Sans",sans-serif;padding:11px 22px;cursor:pointer}
+.rd-ptog button.on{background:#0B1220;color:#fff}
+.rd-pcs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:40px auto 0;max-width:1020px}
+.rd-pc{position:relative;display:flex;flex-direction:column;padding:22px 20px;background:#fff;border:1.5px solid #0B1220;box-shadow:6px 6px 0 #E2E8F0;text-align:left}
+.rd-pc.hi{box-shadow:6px 6px 0 #1D4ED8}
+.rd-pc-l{display:flex;flex-direction:column}
+.rd-pc h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'Lora',Georgia,serif;font-weight:500;text-transform:none;letter-spacing:0;font-size:1.35rem;color:#0B1220;margin:0;line-height:1.2}
+.rd-pc-badge{font:800 .6rem "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;background:#1D4ED8;color:#fff;padding:4px 7px}
+.rd-pc-d{color:#475569;font-size:.82rem;line-height:1.5;margin:6px 0 14px}
+.rd-pc-price{display:flex;align-items:center;gap:8px}
+.rd-pc-price b{font-family:'Lora',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#0B1220;letter-spacing:-.02em}
+.rd-pc-price span{font-size:.7rem;font-weight:600;color:#334155;line-height:1.3}
+.rd-pc-fine{font-size:.72rem;color:#64748B;line-height:1.4;margin:8px 0 14px;min-height:3em}
+.rd-pc-then{display:block;font-size:.92rem;font-weight:800;color:#0B1220;margin-bottom:3px}
+.rd-pcs .u{display:none}.rd-pcs.yr .u{display:flex}.rd-pcs.yr p.u{display:block}.rd-pcs.yr .z{display:none}
+.rd-pc-btn{display:block;width:100%;text-align:center;text-decoration:none;background:#0B1220;color:#fff;border:1.5px solid #0B1220;font:700 .85rem "DM Sans",sans-serif;padding:11px 14px;transition:background .2s}
+.rd-pc-btn:hover{background:#1D4ED8;border-color:#1D4ED8}
+.rd-pc ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #E2E8F0;display:grid;gap:8px}
+.rd-pc li{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:.8rem;line-height:1.4;color:#0F172A}
+.rd-pc li svg{width:14px;height:14px;margin-top:2px;color:#1D4ED8}
+.rd-pc li small{display:block;color:#64748B;font-size:.72rem}
+.rd-swipe{display:none}
+@media (max-width:1020px){.rd-pcs{grid-template-columns:repeat(2,1fr);max-width:720px}}
+@media (max-width:640px){.rd-hnav{gap:0;padding:12px 4px 0}.rd-hnav button{padding:6px 2px}.rd-hnav i{font-size:1.35rem}.rd-hnav small{font-size:.54rem;letter-spacing:.08em}
+ .rd-ptog{display:flex}.rd-ptog button{flex:1;padding:11px 8px;font-size:.85rem}
+ .rd-pcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -18px 0;padding:0 18px 14px;max-width:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rd-pcs::-webkit-scrollbar{display:none}
+ .rd-pc{flex:0 0 78%;scroll-snap-align:center}
+ .rd-swipe{display:block;text-align:center;margin:6px 0 0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}}
 /* compact spacing for the flyer-hero version (D&D): less scrolling; on phones the plans and partner perks become swipe rows */
 .rd:has(.rd-hero.flyer) .rd-sec{padding:64px 0}
 .rd:has(.rd-hero.flyer) .rd-big{margin-bottom:32px}
@@ -13128,7 +13169,7 @@ function roadside(C){
   const X=C.x, dq='?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||''), join=dq+'&view=portal&screen=join', site=dq+'&view=portal&screen=login';
   const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
   const P=X.pics||{}, pic=(k,w)=>/^img\/[a-z0-9._-]+$/.test(P[k]||'')?P[k]:/^[0-9]{10,13}-[0-9a-f]{12}$/.test(P[k]||'')?'https://images.unsplash.com/photo-'+P[k]+'?auto=format&fit=crop&w='+(w||1400)+'&q=72':'';
-  if(!document.getElementById('rdFonts')){ document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700'+(X.heroFlyer===true?'&family=Pirata+One':'')+'&display=swap'})); }
+  if(!document.getElementById('rdFonts')){ document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700'+(X.heroFlyer===true?'&family=Pirata+One&family=Lora:wght@500;600;700':'')+'&display=swap'})); }
   const ext=(href,txt,cls,arrow)=>h('a',/^https?:/.test(href)?{class:cls,href,target:'_blank',rel:'noopener'}:{class:cls,href},txt,arrow?rdI('ne',16):null);
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]);
   const plans=(X.plans||[]).filter(p=>p&&p.name);
@@ -13150,12 +13191,12 @@ function roadside(C){
   const hero=flyer?h('section',{class:'rd-hero flyer',id:'top'},
     h('div',{class:'rd-flyer-stage',style:'--rdhero:'+cssUrl(heroBg)},
       h('img',{class:'rd-flyer-img',src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})),
+    h('nav',{class:'rd-hnav','aria-label':'Jump to a section'},[['rd-svc','Services','What we do'],['rd-plans','Plans','Pricing'],['rd-perks','Perks','Local partners'],['rd-req','Get Help','Contact']].map(([id,t,sm])=>h('button',{type:'button',onclick:()=>scrollTo(id)},h('i',null,t),h('small',null,sm)))),
     h('div',{class:'rd-flyer-c'},
-      h('p',{class:'rd-flyer-kick rv'},'D&D Wrecker Service'),
       h('h1',{class:'rv'},'Roadside Help'),
       h('p',{class:'rd-flyer-sub rv'},'24/7 Membership'),
       h('p',{class:'rd-flyer-sub s2 rv'},X.area||'Serving the Tri-State Area: IA, IL, WI'),
-      h('div',{class:'rd-flyer-b rv'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans')))):
+      h('div',{class:'rd-flyer-b rv'},ext(join,'Become a member','rd-btn',true)))):
     h('section',{class:'rd-hero'+(heroBg?' bgpic':''),id:'top',style:heroBg?'--rdhero:'+cssUrl(heroBg):null},heroBg?h('div',{class:'rd-hero-bg',role:'img','aria-label':'D&D Wrecker Service tow trucks in front of the shop'}):null,h('div',{class:'rd-w rd-hero-in'},
     C.tel?h('a',{class:'rd-phone rv',href:C.tel},h('i',null,rdI('phone',16)),C.phoneTxt):null,
     h('h1',{class:'rv'},'Roadside help',h('br'),'24/7 membership'),
@@ -13214,6 +13255,23 @@ function roadside(C){
     ext(join+'&plan='+encodeURIComponent(p.name),'Get started','rd-btn full',true))));
   const tg=(a,label)=>h('button',{type:'button',class:'rd-tg'+(a===annual?' on':''),'aria-pressed':String(a===annual),onclick:e=>{ annual=a; [...e.currentTarget.parentNode.children].forEach(b=>{ const on=b===e.currentTarget; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); renderPlans(); }},label);
   renderPlans();
+  /* flyer version: pricing cards built like the riverbendwebco.com cards (square, outlined, offset shadow, Monthly / Annual toggle, swipe row on phones) */
+  const ck=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('aria-hidden','true'); const q=document.createElementNS('http://www.w3.org/2000/svg','path'); q.setAttribute('d','M5 12.5l4.2 4.2L19 7'); q.setAttribute('fill','none'); q.setAttribute('stroke','currentColor'); q.setAttribute('stroke-width','2.2'); q.setAttribute('stroke-linecap','square'); v.append(q); return v; };
+  const pcs=h('div',{class:'rd-pcs'},plans.map(p=>h('article',{class:'rd-pc'+(p.rec?' hi':'')},
+    h('div',{class:'rd-pc-l'},
+      h('h3',null,p.name,p.rec?h('em',{class:'rd-pc-badge'},'Most popular'):null),
+      h('p',{class:'rd-pc-d'},p.sub||''),
+      h('div',{class:'rd-pc-price z'},h('b',null,'$'+p.mo),h('span',null,'per month',h('br'),'billed monthly')),
+      h('p',{class:'rd-pc-fine z'},'Includes 5.5% sales tax'),
+      h('div',{class:'rd-pc-price u'},h('b',null,'$'+(p.yr||p.yrMo)),h('span',null,'per year',h('br'),'1 month free')),
+      h('p',{class:'rd-pc-fine u'},h('strong',{class:'rd-pc-then'},'Works out to $'+p.yrMo+'/month'),'Includes 5.5% sales tax'),
+      ext(join+'&plan='+encodeURIComponent(p.name),'Get started','rd-pc-btn')),
+    h('ul',null,(p.feat||[]).map(f=>h('li',null,ck(),h('span',null,f[0],f[1]?h('small',null,f[1]):null)))))));
+  const ptg=(a,label)=>h('button',{type:'button',class:a?null:'on','aria-pressed':String(!a),onclick:e=>{ pcs.classList.toggle('yr',a); [...e.currentTarget.parentNode.children].forEach(b=>{ const on=b===e.currentTarget; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); }); }},label);
+  const plansSecPC=h('section',{class:'rd-sec rd-pcsec',id:'rd-plans'},h('div',{class:'rd-w'},
+    h('div',{class:'rd-pch'},kick('Membership pricing'),h('h2',null,'Simple & flexible plans'),h('p',null,'Every plan auto-renews and coverage starts immediately. Pay monthly, or pay for the year and get a month free.'),
+      h('div',{class:'rd-ptog',role:'group','aria-label':'Billing period'},ptg(false,'Monthly'),ptg(true,'Annual, 1 month free'))),
+    pcs,h('p',{class:'rd-swipe'},'Swipe to see all plans')));
   const plansSec=h('section',{class:'rd-sec rd-pricing'+(pic('plansBg')?' photo':''),id:'rd-plans',style:pic('plansBg')?'--rdbg:'+cssUrl(pic('plansBg')):null},h('div',{class:'rd-w'},
     h('div',{class:'rd-price-h'},h('div',{class:'rv'},kick('Membership pricing'),h('h2',{class:'rd-h2'},'Flexible plans for roadside help and towing'),h('p',null,'Every plan auto-renews and coverage starts immediately. Pay by card or PayPal, monthly or yearly.')),
       h('div',{class:'rd-toggle rv d1',role:'group','aria-label':'Billing period'},tg(false,'Monthly'),tg(true,'Annual · 1 month free'))),
@@ -13246,7 +13304,7 @@ function roadside(C){
       h('div',{class:'rd-pm-hot'},rdI('phone',14),'24/7 Hotline')))));
   const faqSec=faq.length?h('section',{class:'rd-sec',id:'rd-faq'},h('div',{class:'rd-w rd-faq'},
     h('div',{class:'rd-center rv'},kick('Useful information'),h('h2',{class:'rd-h2'},'Frequently asked questions')),
-    h('div',{class:'rd-qs rv'},faq.map((f,i)=>{ const it=h('div',{class:'rd-q'+(i?'':' open')},h('button',{type:'button','aria-expanded':String(!i),onclick:()=>{ const o=!it.classList.contains('open'); it.classList.toggle('open',o); it.firstChild.setAttribute('aria-expanded',String(o)); }},h('span',null,f[0]),h('i',null,rdI('plus',14))),h('div',{class:'rd-a'},h('div',null,h('p',null,f[1])))); return it; })))):null;
+    h('div',{class:'rd-qs rv'},faq.map((f,i)=>{ const op=!i&&!flyer, it=h('div',{class:'rd-q'+(op?' open':'')},h('button',{type:'button','aria-expanded':String(op),onclick:()=>{ const o=!it.classList.contains('open'); it.classList.toggle('open',o); it.firstChild.setAttribute('aria-expanded',String(o)); }},h('span',null,f[0]),h('i',null,rdI('plus',14))),h('div',{class:'rd-a'},h('div',null,h('p',null,f[1])))); return it; })))):null;
 
   const req=h('section',{class:'rd-req',id:'rd-req'},h('div',{class:'rd-req-l'},h('div',{class:'rd-req-in rv'},
     h('h2',{class:'rd-h2'},'Request roadside help online'),
@@ -13265,7 +13323,7 @@ function roadside(C){
     h('div',{class:'rd-foot-b'},h('span',null,'© '+new Date().getFullYear()+' D&D Wrecker Roadside'),h('span',null,C.city||''))));
 
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
-  return h('div',{class:'rd'},nav,h('main',null,hero,flyer?null:strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
+  return h('div',{class:'rd'},nav,h('main',null,hero,flyer?null:strip,svc,flyer?null:featSec,flyer?null:band,flyer?null:about,fleetSec,flyer?plansSecPC:plansSec,perkSec,refer,portalSec,faqSec,req),foot,mbar);
 }
 /* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
 function rdDriver(C){
