@@ -9,9 +9,9 @@ jobs:
           cat > s.js <<'JS'
           const {chromium}=require('playwright');
           (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});
-          await p.goto('https://riverbendwebco.com/demo/?d=d-and-d-wrecker-roadside-0f84a&v='+Date.now(),{waitUntil:'networkidle'});
+          await p.goto('https://riverbendwebco.com/demo/?d=d-and-d-wrecker-roadside-0f84a&v='+Date.now(),{waitUntil:'load',timeout:60000});
           await p.evaluate(()=>document.fonts.ready);await p.addStyleTag({content:'.rv,.rv-in{opacity:1!important;transform:none!important}.rb-bar{display:none!important}'});
-          await p.waitForTimeout(1500);await p.screenshot({path:'shots/1-hero.png'});
+          await p.waitForTimeout(4000);await p.screenshot({path:'shots/1-hero.png'});
           const sec=async(sel,n)=>{const e=await p.$(sel);if(!e)return;await e.scrollIntoViewIfNeeded();await p.evaluate(s=>{const el=document.querySelector(s);scrollTo(0,el.getBoundingClientRect().top+scrollY-80)},sel);await p.waitForTimeout(900);await p.screenshot({path:'shots/'+n+'.png'});};
           await sec('#rd-svc','2-services');await sec('#rd-plans','3-pricing');await sec('#rd-perks','4-perks');await sec('#rd-faq','5-faq');
           await p.evaluate(()=>scrollTo(0,document.body.scrollHeight));await p.waitForTimeout(900);await p.screenshot({path:'shots/6-footer.png'});
