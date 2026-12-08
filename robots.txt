@@ -16,5 +16,6 @@ Allow: /preview/river/scene/
 Allow: /preview/river/devices/
 Allow: /preview/vela/img/
 Disallow: /tools/
+Disallow: /marketing/
 
 Sitemap: https://riverbendwebco.com/sitemap.xml
