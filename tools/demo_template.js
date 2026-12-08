@@ -5200,6 +5200,20 @@ const RD_I={
  plus:['M12 5v14','M5 12h14'],
  bolt:['M13 2 4 14h7l-1 8 9-12h-7z'],
  crown:['M3 7l4.5 4L12 5l4.5 6L21 7l-2 12H5z']};
+/* filled, detailed icons for the D&D service tiles and icon row (flyer version) */
+const RD_F={
+ tow:'<rect x="2" y="19" width="28" height="2.6" rx="1"/><path d="M19 19v-8h5.6l4.6 5.2V19zM21 13v3.2h5.8L24 13z"/><rect x="8" y="14.6" width="10.4" height="4.4"/><path d="M8.6 14.6 3.2 6.8l1.7-1.1 5.6 8.9z"/><path d="M3.9 6.6v6.2" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M3.9 12.8a1.7 1.7 0 1 0 1.8 1.7" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M8 20a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 1 0 8 20zm0 2.1a1.1 1.1 0 1 1 0 2.2a1.1 1.1 0 1 1 0-2.2zM24.5 20a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4zm0 2.1a1.1 1.1 0 1 1 0 2.2a1.1 1.1 0 1 1 0-2.2z"/>',
+ jump:'<path d="M7.5 7h4.5v3H7.5zM20 7h4.5v3H20z"/><path d="M4 10h24v17H4zM17.6 12.6 11.4 20h4.1l-1.2 5.3 6.4-7.6h-4.2z"/>',
+ tire:'<path d="M16 3a13 13 0 1 0 0 26a13 13 0 1 0 0-26zm0 5.2a7.8 7.8 0 1 1 0 15.6a7.8 7.8 0 1 1 0-15.6z"/><circle cx="16" cy="16" r="11.2" fill="none" stroke="var(--rdic,#0A4BD1)" stroke-width="1.5" stroke-dasharray="2.2 2.2"/><path d="M16 10.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11zm0 3.8a1.7 1.7 0 1 1 0 3.4a1.7 1.7 0 1 1 0-3.4z"/><path d="M16 10.5v2.6M16 18.9v2.6M10.5 16h2.6M18.9 16h2.6" stroke="var(--rdic,#0A4BD1)" stroke-width="1.2"/>',
+ key:'<path d="M9.5 6a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0-15zm-2.3 5.3a2.2 2.2 0 1 1 0 4.4a2.2 2.2 0 1 1 0-4.4z"/><path d="M16.2 11.5H30v4.2h-2.6v3.4h-3.2v-3.4h-2v2.4H19v-2.4h-2.8z"/>',
+ fuel:'<path d="M4.5 4.5h13.5v21.5H4.5zM7.5 7.5v6.5h7.5V7.5z"/><rect x="2.5" y="25.5" width="17.5" height="3" rx="1"/><path d="M18 12.5h2.8a2 2 0 0 1 2 2v8.2a2.1 2.1 0 0 0 4.2 0V11.2l-3.4-3.6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ winch:'<rect x="8" y="1.5" width="16" height="7" rx="1.5"/><path d="M11 3.5v3M14 3.5v3M18 3.5v3M21 3.5v3" stroke="var(--rdic,#0A4BD1)" stroke-width="1.2"/><path d="M16 8v7.5" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M16 15.5v6.2a4.6 4.6 0 1 1-4.6-4.6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9.2 15.2l3.8 1.4-3 2.6z"/>',
+ warn:'<path d="M6.3 14.5 9 8h14l2.7 6.5H28v9h-2.8V27h-4v-3.5H10.8V27h-4v-3.5H4v-9zM9.3 13.6h13.4L21 9.6H11zM6.8 17v2.4h4V17zM21.2 17v2.4h4V17z"/><path d="M3 3l3.2 3.2M29 3l-3.2 3.2M16 1.5v3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',
+ batt:'<path d="M7.5 7h4.5v3H7.5zM20 7h4.5v3H20z"/><path d="M4 10h24v17H4zM8.3 17.4v2.4h2.4v2.4h2.4v-2.4h2.4v-2.4h-2.4V15h-2.4v2.4zM18 17.4v2.4h6.6v-2.4z"/>',
+ phone:'<path d="M9.4 14.6c1.9 3.7 4.9 6.7 8.6 8.6l2.9-2.9c.4-.4.9-.5 1.3-.3 1.4.5 3 .8 4.6.8.7 0 1.3.6 1.3 1.3v4.6c0 .7-.6 1.3-1.3 1.3C14.6 28 4 17.4 4 5.3 4 4.6 4.6 4 5.3 4h4.6c.7 0 1.3.6 1.3 1.3 0 1.6.3 3.2.8 4.6.1.5 0 1-.3 1.3z"/>',
+ bolt:'<path d="M18 2 5 18.5h9.2L12.8 30 27 12.6h-9.3z"/>',
+ tag:'<path d="M3.5 3.5h11.6l13 13a2.6 2.6 0 0 1 0 3.7l-8 8a2.6 2.6 0 0 1-3.7 0l-13-13zM9.6 7.4a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4z"/>'};
+function rdF(k,size){ if(!RD_F[k]) return rdI(k,size); const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 32 32'); s.setAttribute('width',size||26); s.setAttribute('height',size||26); s.setAttribute('aria-hidden','true'); s.setAttribute('fill','currentColor'); s.setAttribute('fill-rule','evenodd'); s.innerHTML=RD_F[k]; return s; }
 function rdI(k,size){ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('width',size||22); s.setAttribute('height',size||22); s.setAttribute('aria-hidden','true'); s.setAttribute('fill','none'); s.setAttribute('stroke','currentColor'); s.setAttribute('stroke-width','1.9'); s.setAttribute('stroke-linecap','round'); s.setAttribute('stroke-linejoin','round');
   (RD_I[k]||[]).forEach(d=>{ const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); s.append(p); }); return s; }
 function roadside(C){
@@ -5221,7 +5235,7 @@ function roadside(C){
   const nav=h('header',{class:'rd-nav'+(heroBg?' dk':'')},h('div',{class:'rd-w rd-nav-in'},
     h('a',{class:'rd-brand',href:'#top',onclick:e=>{e.preventDefault();scrollTo('top');}},logo?h('span',{class:'rd-logo'},h('img',{src:logo,alt:C.name+' logo'})):rdI('tow',26),h('b',null,'D&D Roadside')),
     h('nav',{class:'rd-links','aria-label':'Sections'},[['rd-svc','Services'],['rd-plans','Plans'],['rd-perks','Perks'],['rd-faq','FAQ'],['rd-req','Contact']].map(([id,t])=>h('button',{type:'button',onclick:()=>scrollTo(id)},t))),
-    h('div',{class:'rd-nav-cta'},ext(site,h('span',null,rdI('user',17),'Sign in'),'rd-login'),ext(join,'Join now','rd-btn y'))));
+    h('div',{class:'rd-nav-cta'},ext(site,h('span',null,rdI('user',17),'Sign in'),'rd-login'),X.heroFlyer===true&&C.fb?h('a',{class:'rd-btn y rd-follow',href:C.fb,target:'_blank',rel:'noopener'},rdI('fb',18),'Follow us'):ext(join,'Join now','rd-btn y'))));
 
   /* x.heroFlyer: the hero picture is a finished ad with its own lettering, so it is shown whole (never cropped or darkened) beside the headline on computers and above it on phones */
   const flyer=heroBg&&X.heroFlyer===true;
@@ -5257,11 +5271,11 @@ function roadside(C){
   /* flyer version: compact service tiles (4 across on computers, 2 on phones) instead of the tall list */
   const svcT=h('section',{class:'rd-sec rd-svct',id:'rd-svc'},h('div',{class:'rd-w'},
     h('div',{class:'rd-pch'},kick('What we do'),h('h2',null,'Roadside services')),
-    h('div',{class:'rd-tiles8'},svcs.map(s=>h(C.tel?'a':'div',C.tel?{class:'rd-t8',href:C.tel,'aria-label':s[1]+': call '+C.phoneTxt}:{class:'rd-t8'},h('span',null,rdI(s[0],26)),h('b',null,s[1]),h('small',null,s[2]))))));
+    h('div',{class:'rd-tiles8'},svcs.map(s=>h(C.tel?'a':'div',C.tel?{class:'rd-t8',href:C.tel,'aria-label':s[1]+': call '+C.phoneTxt}:{class:'rd-t8'},h('span',null,rdF(s[0],28)),h('b',null,s[1]),h('small',null,s[2]))))));
   const io=new IntersectionObserver(es=>es.forEach(e=>{ clearInterval(timer); if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion: reduce)').matches) timer=setInterval(()=>sel((cur+1)%svcs.length),3800); }),{threshold:.3}); io.observe(svc);
 
   const feats=[['phone','24/7 hotline','Prefer to talk? Dispatchers are standing by day and night.'],['bolt','Coverage starts now','Sign up and you are covered immediately. Upgrade anytime.'],['tow','Free tows included','A free tow every 3 or 6 months, depending on your plan.'],['tag','Local member perks','Discounts at '+perks.length+' partner businesses around the Tri-State.']];
-  const featSec=h('section',{class:'rd-feats'},h('div',{class:'rd-w rd-feats-in'},feats.map((f,i)=>h('div',{class:'rd-feat rv'+(i?' d'+i:'')},h('span',null,rdI(f[0],40)),h('b',null,f[1]),h('p',null,f[2])))));
+  const featSec=h('section',{class:'rd-feats'},h('div',{class:'rd-w rd-feats-in'},feats.map((f,i)=>h('div',{class:'rd-feat rv'+(i?' d'+i:'')},h('span',null,X.heroFlyer===true?rdF(f[0],38):rdI(f[0],40)),h('b',null,f[1]),h('p',null,f[2])))));
 
   const side=/^img\/[a-z0-9._-]+$/.test(P.bandSide||'')?P.bandSide:'';
   const band=h('section',{class:'rd-band'+(side?' side':'')},pic('band')?h('img',{class:'rd-band-bg',src:pic('band',2200),alt:'D&D Wrecker Service tow trucks at the shop',loading:'lazy'}):null,h('div',{class:'rd-w rd-band-in'},
@@ -5372,7 +5386,7 @@ function roadside(C){
     h('div',{class:'rd-foot-b'},h('span',null,'© '+new Date().getFullYear()+' D&D Wrecker Roadside'),h('span',null,C.city||''))));
 
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
-  if(flyer) foot.id='rd-req'; /* no member portal or request sections on this version: Contact and Get Help jump to the footer phone numbers */
+  if(flyer){ foot.id='rd-req'; const hz=foot.querySelector('.rd-haz'); if(hz) hz.remove(); } /* no member portal or request sections on this version: Contact and Get Help jump to the footer phone numbers */
   return h('div',{class:'rd'},nav,h('main',null,...(flyer?[hero,svcT,featSec,plansSecPC,perkRef,fleetSec,faqSec]:[hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req])),foot,mbar);
 }
 /* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
