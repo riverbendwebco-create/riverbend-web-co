@@ -1,9 +1,14 @@
 name: diag-live
-on: push
+on:
+  push:
+    branches: [diag-live]
+permissions:
+  contents: write
 jobs:
   d:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
           npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
           cat > s.js <<'JS'
@@ -18,5 +23,6 @@ jobs:
           await b.close();})();
           JS
           mkdir -p shots && node s.js
-      - uses: actions/upload-artifact@v4
-        with: {name: shots, path: shots}
+      - run: |
+          git config user.email a@b; git config user.name shots
+          git add shots && git commit -qm "shots [skip ci]" && git push -q origin HEAD:diag-shots -f
