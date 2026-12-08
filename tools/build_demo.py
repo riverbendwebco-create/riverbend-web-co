@@ -7602,5 +7602,11 @@ html = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
+# Hearth platform hosts a site may load ordering from (script, frame and API). Set per build: HEARTH_HOSTS="https://order.kabobboys.com https://*.example.com"
+import os
+_hh = os.environ.get('HEARTH_HOSTS', '').strip()
+if _hh:
+    html = html.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' " + _hh, 1).replace("connect-src 'self'", "connect-src 'self' " + _hh, 1)
+    html = html.replace("frame-src ", "frame-src " + _hh + " ", 1)
 (root / 'demo' / 'index.html').write_text(html)
 print('built demo/index.html', len(html)//1024, 'KB')
