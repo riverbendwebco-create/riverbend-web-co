@@ -5007,19 +5007,22 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 @media (max-width:640px){.rd-hero.bgpic{min-height:0;padding:calc(66px + 75vw - 22px) 0 60px}
  .rd-hero-bg{top:66px;bottom:auto;height:75vw;background-size:100% auto;background-position:center top}
  .rd-hero.bgpic::after{background:linear-gradient(180deg,rgba(8,12,22,0) 66px,rgba(8,12,22,0) calc(66px + 52vw),#0B1220 calc(66px + 75vw))}}
-/* flyer hero (x.heroFlyer): the ad is shown whole, never cropped or darkened */
-.rd-hero.flyer{display:block;min-height:0;padding:128px 0 84px;text-align:left;background:radial-gradient(90% 70% at 78% 40%,#13306b 0%,#0B1220 62%,#060B16 100%)}
-.rd-hero.flyer::after{display:none}
-.rd-flyer-in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,4vw,64px);align-items:center}
-.rd-flyer-pic{margin:0;order:2}
-.rd-flyer-pic img{display:block;width:100%;height:auto;aspect-ratio:1448/1086;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.85);animation:rdFly .9s ease-out both}
+/* flyer hero (x.heroFlyer): laid out like riverbendwebco.com (centered over a photo backdrop); the ad itself is shown whole, never cropped or darkened; headline in an outlaw biker blackletter (Pirata One) */
+.rd-hero.flyer{position:relative;isolation:isolate;display:block;min-height:0;padding:112px 0 76px;text-align:center;background:#060B16;overflow:hidden}
+.rd-flyer-bg{position:absolute;inset:-60px;z-index:-2;background:var(--rdhero) center/cover no-repeat;filter:blur(34px) saturate(1.2);opacity:.55;transform:scale(1.1)}
+.rd-hero.flyer::after{display:block;content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,11,22,.55) 0%,rgba(6,11,22,.35) 40%,rgba(6,11,22,.9) 100%)}
+.rd-flyer-in{display:flex;flex-direction:column;align-items:center;gap:30px}
+.rd-flyer-pic{margin:0;width:100%;max-width:clamp(440px,calc((100vh - 500px) * 1.333),760px)}
+.rd-flyer-pic img{display:block;width:100%;height:auto;aspect-ratio:1448/1086;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 90px -30px rgba(0,0,0,.9);animation:rdFly .9s ease-out both}
 @keyframes rdFly{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.rd-flyer-txt{display:flex;flex-direction:column;align-items:flex-start}
-.rd-hero.flyer h1{font-size:clamp(3rem,5.4vw,5.8rem);line-height:.9}
-.rd-hero.flyer .rd-lead{margin-left:0;margin-right:0;max-width:520px}
-.rd-hero.flyer .rd-hero-b{justify-content:flex-start}
-@media (max-width:1020px){.rd-hero.flyer{padding-top:112px;text-align:center}.rd-flyer-in{grid-template-columns:1fr;gap:34px}.rd-flyer-pic{order:0;max-width:760px;width:100%;margin:0 auto}.rd-flyer-txt{align-items:center}.rd-hero.flyer .rd-lead{margin-left:auto;margin-right:auto}.rd-hero.flyer .rd-hero-b{justify-content:center}}
-@media (max-width:640px){.rd-hero.flyer{padding:85px 0 56px}.rd-flyer-in{gap:26px}.rd-flyer-pic{margin:0 -18px;width:auto;max-width:none}.rd-flyer-pic img{border-radius:0;box-shadow:none}.rd-hero.flyer h1{font-size:clamp(2.7rem,13vw,3.6rem)}}
+.rd-flyer-txt{display:flex;flex-direction:column;align-items:center}
+.rd-flyer-kick{margin:0 0 4px;font-family:var(--cd);font-weight:700;text-transform:uppercase;letter-spacing:.32em;font-size:.95rem;color:#c9d6ee}
+.rd-hero.flyer h1{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:clamp(3rem,5vw,4.6rem);line-height:.95;margin:6px 0 0;color:#fff;text-shadow:0 2px 0 #0A4BD1,0 6px 28px rgba(0,0,0,.6)}
+.rd-hero.flyer .rd-area{letter-spacing:.24em;margin-top:16px}
+.rd-hero.flyer .rd-lead{margin:18px auto 26px;max-width:600px}
+.rd-hero.flyer .rd-hero-b{justify-content:center}
+@media (max-width:640px){.rd-hero.flyer{padding:85px 0 52px}.rd-flyer-in{gap:22px}.rd-flyer-pic{margin:0 -18px;width:auto;max-width:none;align-self:stretch}.rd-flyer-pic img{border-radius:0;box-shadow:none}.rd-hero.flyer h1{font-size:clamp(2.8rem,14vw,3.8rem)}.rd-flyer-kick{font-size:.8rem;letter-spacing:.26em}}
+@media (min-width:900px){.rd-flyer-br{display:none}}
 @media (prefers-reduced-motion:reduce){.rd-flyer-pic img{animation:none}}
 .rd-strip{padding:56px 0 30px}.rd-strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .rd-tier{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 18px;border-bottom:3px solid var(--y);text-align:center}

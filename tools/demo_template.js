@@ -5206,7 +5206,7 @@ function roadside(C){
   const X=C.x, dq='?d='+encodeURIComponent(new URLSearchParams(location.search).get('d')||''), join=dq+'&view=portal&screen=join', site=dq+'&view=portal&screen=login';
   const logo=/^img\/[a-z0-9._-]+$/.test(X.logo||'')?X.logo:'';
   const P=X.pics||{}, pic=(k,w)=>/^img\/[a-z0-9._-]+$/.test(P[k]||'')?P[k]:/^[0-9]{10,13}-[0-9a-f]{12}$/.test(P[k]||'')?'https://images.unsplash.com/photo-'+P[k]+'?auto=format&fit=crop&w='+(w||1400)+'&q=72':'';
-  if(!document.getElementById('rdFonts')){ document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap'})); }
+  if(!document.getElementById('rdFonts')){ document.head.append(h('link',{id:'rdFonts',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700'+(X.heroFlyer===true?'&family=Pirata+One':'')+'&display=swap'})); }
   const ext=(href,txt,cls,arrow)=>h('a',/^https?:/.test(href)?{class:cls,href,target:'_blank',rel:'noopener'}:{class:cls,href},txt,arrow?rdI('ne',16):null);
   const svcs=(X.services||[]).filter(s=>Array.isArray(s)&&RD_I[s[0]]);
   const plans=(X.plans||[]).filter(p=>p&&p.name);
@@ -5225,11 +5225,11 @@ function roadside(C){
 
   /* x.heroFlyer: the hero picture is a finished ad with its own lettering, so it is shown whole (never cropped or darkened) beside the headline on computers and above it on phones */
   const flyer=heroBg&&X.heroFlyer===true;
-  const hero=flyer?h('section',{class:'rd-hero bgpic flyer',id:'top'},h('div',{class:'rd-w rd-flyer-in'},
+  const hero=flyer?h('section',{class:'rd-hero bgpic flyer',id:'top',style:'--rdhero:'+cssUrl(heroBg)},h('div',{class:'rd-flyer-bg','aria-hidden':'true'}),h('div',{class:'rd-w rd-flyer-in'},
     h('figure',{class:'rd-flyer-pic'},h('img',{src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})),
     h('div',{class:'rd-flyer-txt'},
-      C.tel?h('a',{class:'rd-phone rv',href:C.tel},h('i',null,rdI('phone',16)),C.phoneTxt):null,
-      h('h1',{class:'rv'},'Roadside help',h('br'),'24/7 membership'),
+      h('p',{class:'rd-flyer-kick rv'},'D&D Wrecker Service'),
+      h('h1',{class:'rv'},'Roadside Help ',h('br',{class:'rd-flyer-br'}),'24/7 Membership'),
       X.area?h('p',{class:'rd-area rv'},X.area):null,
       h('p',{class:'rd-lead rv'},'Towing, jump starts, lockouts, flat tires, fuel delivery and more from D&D Wrecker Service in '+(C.city||'Dubuque, IA')+'. Coverage starts immediately.'),
       h('div',{class:'rd-hero-b rv'},ext(join,'Become a member','rd-btn',true),h('button',{type:'button',class:'rd-btn ghost',onclick:()=>scrollTo('rd-plans')},'See plans'))))):
