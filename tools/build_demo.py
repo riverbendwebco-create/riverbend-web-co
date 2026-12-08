@@ -5007,20 +5007,22 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 @media (max-width:640px){.rd-hero.bgpic{min-height:0;padding:calc(66px + 75vw - 22px) 0 60px}
  .rd-hero-bg{top:66px;bottom:auto;height:75vw;background-size:100% auto;background-position:center top}
  .rd-hero.bgpic::after{background:linear-gradient(180deg,rgba(8,12,22,0) 66px,rgba(8,12,22,0) calc(66px + 52vw),#0B1220 calc(66px + 75vw))}}
-/* flyer hero (x.heroFlyer): laid out like the riverbendwebco.com hero (full-screen photo, navy shade, centered name and small capital lines); headline in an outlaw biker blackletter (Pirata One) */
-.rd-hero.flyer{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:620px;max-height:1100px;padding:0;display:flex;align-items:center;justify-content:center;text-align:center;background:#060B16;color:#fff;overflow:hidden}
-.rd-flyer-bg{position:absolute;inset:-3%;z-index:-2;background:var(--rdhero) center/cover no-repeat;animation:rdDrift 18s ease-in-out infinite alternate}
-@keyframes rdDrift{from{transform:scale(1)}to{transform:scale(1.06)}}
-.rd-flyer-shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 52%,rgba(6,11,22,.55) 0%,rgba(6,11,22,0) 100%),linear-gradient(180deg,rgba(6,11,22,.78) 0%,rgba(6,11,22,.6) 34%,rgba(6,11,22,.66) 66%,rgba(6,11,22,.94) 100%)}
-.rd-flyer-c{padding:70px 20px 0;max-width:960px}
+/* flyer hero (x.heroFlyer): the whole flyer fills the first screen (66px left for the demo preview bar) (never cropped, never shaded), then a clean centered name block like the riverbendwebco.com hero; headline in an outlaw biker blackletter (Pirata One) */
+.rd-hero.flyer{position:relative;padding:0;min-height:0;display:block;text-align:center;background:#060B16;color:#fff;overflow:hidden}
+.rd-flyer-stage{position:relative;isolation:isolate;height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:520px;padding-top:85px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#060B16}
+.rd-flyer-stage::before{content:"";position:absolute;inset:-40px;z-index:-1;background:var(--rdhero) center/cover no-repeat;filter:blur(30px) brightness(.55) saturate(1.15)}
+.rd-flyer-img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:1448/1086;object-fit:contain;animation:rdFly .9s ease-out both}
+@keyframes rdFly{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+.rd-flyer-c{padding:64px 20px 72px;max-width:960px;margin:0 auto}
 .rd-flyer-kick{margin:0;font-family:var(--cd);font-weight:700;text-transform:uppercase;letter-spacing:.34em;font-size:clamp(.85rem,1.4vw,1.05rem);color:#fff}
-.rd-hero.flyer h1{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:clamp(3.6rem,10vw,8.4rem);line-height:.95;margin:10px 0 0;color:#fff;text-shadow:0 3px 0 #0A4BD1,0 8px 36px rgba(0,0,0,.65)}
+.rd-hero.flyer h1{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:clamp(3.6rem,9vw,7.6rem);line-height:.95;margin:10px 0 0;color:#fff;text-shadow:0 3px 0 #0A4BD1,0 8px 36px rgba(0,0,0,.65)}
 .rd-flyer-sub{margin:18px 0 0;font-family:var(--cd);font-weight:700;text-transform:uppercase;letter-spacing:.22em;font-size:clamp(.95rem,1.6vw,1.2rem);color:#fff}
 .rd-flyer-sub.s2{margin-top:6px}
 .rd-flyer-b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .rd-hero.flyer .rd-btn:not(.ghost){background:var(--y)}.rd-hero.flyer .rd-btn:not(.ghost):hover{background:var(--yd)}.rd-hero.flyer .rd-btn.ghost{color:#fff;border-color:#fff}.rd-hero.flyer .rd-btn.ghost:hover{background:#fff;color:#171717}
-@media (max-width:640px){.rd-flyer-c{padding-top:66px}.rd-flyer-kick{letter-spacing:.26em}.rd-flyer-sub{letter-spacing:.12em;font-size:.86rem}.rd-flyer-b{flex-direction:column;align-items:stretch;max-width:300px;margin-left:auto;margin-right:auto}}
-@media (prefers-reduced-motion:reduce){.rd-flyer-bg{animation:none}}
+@media (max-width:640px){.rd-flyer-stage{height:auto;min-height:0;padding-top:85px;display:block}.rd-flyer-stage::before{display:none}.rd-flyer-img{width:100%;max-height:none}
+ .rd-flyer-c{padding:40px 18px 56px}.rd-flyer-kick{letter-spacing:.26em}.rd-flyer-sub{letter-spacing:.12em;font-size:.86rem}.rd-flyer-b{flex-direction:column;align-items:stretch;max-width:300px;margin-left:auto;margin-right:auto}}
+@media (prefers-reduced-motion:reduce){.rd-flyer-img{animation:none}}
 .rd-strip{padding:56px 0 30px}.rd-strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .rd-tier{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 18px;border-bottom:3px solid var(--y);text-align:center}
 .rd-tier-i{width:74px;height:74px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:10px;transition:background .3s,transform .3s}.rd-tier:hover .rd-tier-i{background:var(--y);color:#fff;transform:translateY(-4px)}
