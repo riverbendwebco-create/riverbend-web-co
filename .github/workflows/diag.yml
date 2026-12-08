@@ -7,5 +7,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in dd dd-app dd-owner; do echo "== $u"; curl -s "https://riverbendwebco.com/$u/?x=$RANDOM" | grep -o 'og:image" content="[^"]*'; done
-          for i in dd-og-site dd-og-portal dd-og-owner; do echo "$i $(curl -s -o /dev/null -w '%{http_code} %{content_type}' https://riverbendwebco.com/demo/img/$i.jpg?v=2)"; done
+          curl -s -D - -o /dev/null "https://riverbendwebco.com/demo/?d=d-and-d-wrecker-roadside-0f84a&v=$RANDOM" | grep -i "^last-modified"
