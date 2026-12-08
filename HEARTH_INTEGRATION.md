@@ -29,6 +29,15 @@ Do not use a third-party form tool or a plain `mailto:`. Put `data-hearth-form` 
 ```
 Kinds: `catering`, `contact`, `reservation`, `job`, `newsletter`. The inquiry lands in the restaurant's Inbox, and the person becomes a guest. **They are only opted in to marketing when the `optin` box is ticked.** Never pre-tick it.
 
+## If the site has a Content-Security-Policy
+Allow the restaurant's Hearth address in `script-src`, `connect-src` and `frame-src`, or the Order panel will not load. (Riverbend demos: build with `HEARTH_HOSTS="https://order.restaurant.com"`.)
+
+## Sites that build themselves in the browser
+The Super admin check reads the page the server sends, so it cannot see buttons that JavaScript adds later. Open the live site with `?hearth-audit=1` on the end of the address and Hearth shows the same checklist from inside the browser.
+
+## Keeping your own menu layout
+Mark each price `<span data-hearth-price="Garlic Naan">$3.00</span>` inside a `data-hearth-item` row. Prices and sold-out state then follow the owner's changes automatically.
+
 ## Never do
 - Hard-code the Hearth public key into the page (the script finds it itself).
 - Copy menu prices into images or PDFs as the only menu.
