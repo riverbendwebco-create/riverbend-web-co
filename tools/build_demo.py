@@ -5224,6 +5224,9 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-follow:hover{opacity:.8}
 .rd-nav.sc .rd-follow{color:#171717}
 @media (max-width:640px){.rd-follow{height:38px;padding:0 2px;gap:8px;font-size:.78rem;letter-spacing:.06em}.rd-follow i{width:28px;height:28px}}
+.rd-flyer-pic2{display:contents}
+/* computers: the wide hero image made for this layout fills the width edge to edge, never cropped */
+@media (min-width:641px){.rd-hero.flyer .rd-flyer-stage:has(.rd-flyer-pic2){height:auto;min-height:0;display:block}.rd-hero.flyer .rd-flyer-stage:has(.rd-flyer-pic2)::before{display:none}.rd-flyer-pic2 .rd-flyer-img{width:100%;max-width:none;max-height:none;aspect-ratio:2560/1100}}
 /* compact spacing for the flyer-hero version (D&D): less scrolling; on phones the plans and partner perks become swipe rows */
 .rd:has(.rd-hero.flyer) .rd-sec{padding:64px 0}
 .rd:has(.rd-hero.flyer) .rd-big{margin-bottom:32px}

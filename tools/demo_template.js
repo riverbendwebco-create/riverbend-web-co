@@ -5243,7 +5243,7 @@ function roadside(C){
   const hero=flyer?h('section',{class:'rd-hero flyer',id:'top'},
     h('nav',{class:'rd-hnav','aria-label':'Jump to a section'},[['rd-svc','Services','What we do'],['rd-plans','Plans','Pricing'],['rd-perks','Perks','Local partners'],['rd-req','Get Help','Contact']].map(([id,t,sm])=>h('button',{type:'button',onclick:()=>scrollTo(id)},h('i',null,t),h('small',null,sm)))),
     h('div',{class:'rd-flyer-stage',style:'--rdhero:'+cssUrl(heroBg)},
-      h('img',{class:'rd-flyer-img',src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})),
+      /^img\/[a-z0-9._-]+$/.test(P.heroWide||'')?h('picture',{class:'rd-flyer-pic2'},h('source',{media:'(min-width:641px)',srcset:P.heroWide}),h('img',{class:'rd-flyer-img',src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})):h('img',{class:'rd-flyer-img',src:heroBg,alt:'D&D Wrecker Service: light and heavy towing, accident recovery, roadside assistance. Dubuque, IA 563-580-3447, Hazel Green, WI 608-727-4665',width:1448,height:1086,fetchpriority:'high'})),
     h('div',{class:'rd-flyer-c'},
       h('h1',{class:'rv'},'Roadside Help ',h('br',{class:'rd-h1br'}),'App Portal'),
       h('p',{class:'rd-flyer-sub rv'},'24/7 Membership'),
