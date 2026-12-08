@@ -5329,6 +5329,14 @@ function roadside(C){
       h('div',{class:'rd-chips rv d1',role:'group','aria-label':'Filter partners'},['All'].concat(cats).map((c,i)=>h('button',{type:'button',class:i?null:'on',onclick:e=>{ cat=i?c:''; [...e.currentTarget.parentNode.children].forEach(b=>b.classList.toggle('on',b===e.currentTarget)); renderPerks(); }},c)))),
     list));
 
+  /* flyer version: partner perks and the family referral in one section */
+  const perkRef=h('section',{class:'rd-sec rd-perksec rd-perkref',id:'rd-perks'},h('div',{class:'rd-w'},
+    h('div',{class:'rd-perk-top'},h('div',null,kick('Member perks'),h('h2',{class:'rd-h2'},'Save at '+perks.length+' local partners')),
+      h('div',{class:'rd-chips',role:'group','aria-label':'Filter partners'},['All'].concat(cats).map((c,i)=>h('button',{type:'button',class:i?null:'on',onclick:e=>{ cat=i?c:''; [...e.currentTarget.parentNode.children].forEach(b=>b.classList.toggle('on',b===e.currentTarget)); renderPerks(); }},c)))),
+    list,
+    h('div',{class:'rd-refbox'},h('span',{class:'rd-refbox-i'},rdI('gift',26)),
+      h('div',null,h('b',null,'Cover the whole family'),h('p',null,'Refer a family member and they get 25% off every month for as long as they stay subscribed. Every member gets a referral code, link and QR code to share.')),
+      ext(join,'Join and share','rd-btn',true))));
   const refer=h('section',{class:'rd-refer'},h('div',{class:'rd-w rd-refer-in rv'},h('span',{class:'rd-refer-i'},rdI('gift',40)),
     h('div',null,h('h2',null,'Cover the whole family'),h('p',null,'Refer a family member and they get 25% off every month for as long as they stay subscribed. Every member gets a referral code, link and QR code to share.')),
     ext(join,'Join and share','rd-btn',true)));
@@ -5365,7 +5373,7 @@ function roadside(C){
 
   const mbar=h('div',{class:'rd-mbar'},C.tel?h('a',{href:C.tel,class:'rd-btn'},rdI('phone',17),'Call'):null,ext(join,'Join now','rd-btn y'));
   if(flyer) foot.id='rd-req'; /* no member portal or request sections on this version: Contact and Get Help jump to the footer phone numbers */
-  return h('div',{class:'rd'},nav,h('main',null,...(flyer?[hero,svcT,featSec,plansSecPC,fleetSec,perkSec,refer,faqSec]:[hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req])),foot,mbar);
+  return h('div',{class:'rd'},nav,h('main',null,...(flyer?[hero,svcT,featSec,plansSecPC,perkRef,fleetSec,faqSec]:[hero,strip,svc,featSec,band,about,fleetSec,plansSec,perkSec,refer,portalSec,faqSec,req])),foot,mbar);
 }
 /* ---------- D&D driver screen (?view=driver&who=name): no login in the concept, private link per driver ---------- */
 function rdDriver(C){

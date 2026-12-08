@@ -5204,6 +5204,16 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-t8 b{font-family:var(--cd);font-weight:800;text-transform:uppercase;font-size:1.15rem;line-height:1.1}
 .rd-t8 small{color:#475569;font-size:.8rem;line-height:1.35}
 @media (max-width:640px){.rd-tiles8{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.rd-t8{padding:12px;gap:2px}.rd-t8 span{width:32px;height:32px;margin-bottom:4px}.rd-t8 span svg{width:20px;height:20px}.rd-t8 b{font-size:1rem}.rd-t8 small{font-size:.72rem}}
+/* perks + family referral in one section (flyer version) */
+.rd-perkref .rd-perk-top{margin-bottom:22px}
+.rd-refbox{display:flex;align-items:center;gap:20px;margin-top:22px;padding:20px 22px;background:linear-gradient(120deg,#0033A0,#0A4BD1);color:#fff;border-radius:4px}
+.rd-refbox-i{width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;background:#0B1220;color:#fff;border-radius:4px}
+.rd-refbox>div{flex:1}.rd-refbox b{display:block;font-family:var(--cd);font-weight:800;text-transform:uppercase;font-size:1.4rem;line-height:1.1}
+.rd-refbox p{margin:4px 0 0;color:rgba(255,255,255,.9);font-size:.92rem;line-height:1.5}
+.rd-refbox .rd-btn{background:#fff;color:#171717;flex:0 0 auto}
+@media (max-width:640px){.rd-perkref .rd-perk-top{margin-bottom:16px;gap:12px}.rd-perkref .rd-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}.rd-perkref .rd-chips::-webkit-scrollbar{display:none}.rd-perkref .rd-chips button{flex:0 0 auto;font-size:.8rem;padding:6px 11px}
+ .rd-perkref .rd-perks{align-items:flex-start}.rd-perkref .rd-perk{padding:12px 14px;gap:2px}.rd-perkref .rd-perk-h{margin-bottom:2px}.rd-perkref .rd-perk-h em{font-size:1.05rem}.rd-perkref .rd-perk a{min-height:32px}
+ .rd-refbox{flex-wrap:wrap;gap:12px;padding:16px;margin-top:14px}.rd-refbox-i{display:none}.rd-refbox b{font-size:1.2rem}.rd-refbox p{font-size:.84rem}.rd-refbox .rd-btn{width:100%;justify-content:center}}
 /* compact spacing for the flyer-hero version (D&D): less scrolling; on phones the plans and partner perks become swipe rows */
 .rd:has(.rd-hero.flyer) .rd-sec{padding:64px 0}
 .rd:has(.rd-hero.flyer) .rd-big{margin-bottom:32px}
