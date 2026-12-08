@@ -2,9 +2,14 @@
 Never add it to /billing, /pay, /login, /studio, /sales, /leads, /outreach, /restaurant or /demo (card entry,
 passwords and owner tools must not load third-party scripts). Used by build_vela_preview.py and build_river_preview.py."""
 GTM_ID = 'GTM-586R8JJ6'
+GA_ID = 'G-LD4QPGHTE9'   # Google Analytics 4 property for riverbendwebco.com, sent straight from the page (not through GTM:
+                         # do not also add a GA4 tag inside Tag Manager, or every visit is counted twice)
 SNIPPET = ('<script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>\n'
+           '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
            '<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n'
-           "  gtag('js', new Date());\n</script>\n") % GTM_ID
+           "  gtag('js', new Date());\n"
+           "  if (!/[?&]embed=/.test(location.search)) gtag('config', '%s'); // the agreement window inside the homepage is not a separate visit\n"
+           '</script>\n') % (GTM_ID, GA_ID, GA_ID)
 CSP_ADD = {'script-src': 'https://www.googletagmanager.com https://*.googletagmanager.com',
            'img-src': 'https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com',
            'connect-src': 'https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com',
