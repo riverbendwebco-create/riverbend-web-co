@@ -5159,6 +5159,7 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-hnav{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:0 auto;padding:92px 20px 10px}
 .rd-hero.flyer .rd-flyer-stage{padding-top:0}
 .rd:has(.rd-hero.flyer) .rd-links{display:none}
+@media (min-width:900px){.rd-h1br{display:none}}
 @media (min-width:641px){.rd-hero.flyer .rd-flyer-stage{height:calc(100vh - 66px - 172px);height:calc(100svh - 66px - 172px);min-height:420px}}
 .rd-hnav button{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;cursor:pointer;transition:opacity .2s}
 .rd-hnav button:hover{opacity:.72}
