@@ -5236,7 +5236,7 @@ function roadside(C){
   const nav=h('header',{class:'rd-nav'+(heroBg?' dk':'')},h('div',{class:'rd-w rd-nav-in'},
     h('a',{class:'rd-brand',href:'#top',onclick:e=>{e.preventDefault();scrollTo('top');}},logo?h('span',{class:'rd-logo'},h('img',{src:logo,alt:C.name+' logo'})):rdI('tow',26),h('b',null,'D&D Roadside')),
     h('nav',{class:'rd-links','aria-label':'Sections'},[['rd-svc','Services'],['rd-plans','Plans'],['rd-perks','Perks'],['rd-faq','FAQ'],['rd-req','Contact']].map(([id,t])=>h('button',{type:'button',onclick:()=>scrollTo(id)},t))),
-    h('div',{class:'rd-nav-cta'},ext(site,h('span',null,rdI('user',17),'Sign in'),'rd-login'),X.heroFlyer===true&&C.fb?h('a',{class:'rd-btn y rd-follow',href:C.fb,target:'_blank',rel:'noopener'},rdI('fb',18),'Follow us'):ext(join,'Join now','rd-btn y'))));
+    h('div',{class:'rd-nav-cta'},ext(site,h('span',null,rdI('user',17),'Sign in'),'rd-login'),X.heroFlyer===true&&C.fb?h('a',{class:'rd-follow',href:C.fb,target:'_blank',rel:'noopener','aria-label':'Follow D&D on Facebook'},(()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('aria-hidden','true'); v.innerHTML='<path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/>'; return h('i',null,v); })(),h('span',null,'Follow us')):ext(join,'Join now','rd-btn y'))));
 
   /* x.heroFlyer: the hero picture is a finished ad with its own lettering, so it is shown whole (never cropped or darkened) beside the headline on computers and above it on phones */
   const flyer=heroBg&&X.heroFlyer===true;
