@@ -6515,6 +6515,15 @@ body.t-rx{margin:0;background:#000}
 .rxj-plan.on{border-color:#0A4BD1;box-shadow:inset 0 0 0 1px #0A4BD1;background:#0d1a35}
 .rxj-plan span{display:flex;align-items:center;gap:8px}.rxj-plan b{font-size:1.05rem}.rxj-plan em{font-style:normal;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:#0A4BD1;padding:3px 6px;border-radius:2px}
 .rxj-plan strong{font-size:1.3rem;grid-row:span 2}.rxj-plan small{color:var(--mu);font-size:.75rem}
+.rxj-sum{border:1px solid var(--ln);border-radius:4px;background:var(--bx);padding:12px 14px;display:grid;gap:6px}
+.rxj-sum div{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--mu)}.rxj-sum div:nth-child(2){color:#fff;font-weight:800;font-size:1rem;border-top:1px solid var(--ln);padding-top:8px}.rxj-sum b{color:#fff}.rxj-sum small{color:#6b6b73;font-size:.74rem}
+.rxj-card{display:block}
+.rxj-sq{border:1px solid var(--ln);border-radius:4px;background:#0d0d0f;opacity:.75}
+.rxj-sq-r{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-bottom:1px solid var(--ln)}.rxj-sq-r span{font-size:.68rem;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.rxj-sq-r i{font-style:normal;color:#55555c;font-family:"Roboto Mono",monospace}
+.rxj-sq-g{display:grid;grid-template-columns:1fr 1fr 1fr}.rxj-sq-g .rxj-sq-r{border-bottom:0;border-right:1px solid var(--ln)}.rxj-sq-g .rxj-sq-r:last-child{border-right:0}
+.rxj-sqn{display:flex;gap:6px;align-items:flex-start;font-size:.78rem;color:var(--mu);line-height:1.45;margin:8px 0}.rxj-sqn svg{flex:0 0 auto;margin-top:2px}
+.rxj-btn2{width:100%;height:46px;border:1px solid #0A4BD1;border-radius:4px;background:transparent;color:#9cc2ff;font:700 .95rem Inter,system-ui,sans-serif;cursor:pointer}.rxj-btn2:hover{background:#0d1a35}
+.rxj-card-on{display:flex;align-items:center;gap:12px;border:1px solid #0A4BD1;border-radius:4px;background:#0d1a35;padding:12px 14px}.rxj-card-on span{flex:1;display:flex;flex-direction:column}.rxj-card-on small{color:var(--mu)}.rxj-card-on button{background:none;border:0;color:#9cc2ff;font-weight:700;cursor:pointer}
 .rxj-ck{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--mu);line-height:1.45;margin-top:6px}.rxj-ck input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:#0A4BD1}
 .rxj-btn{height:52px;border:0;border-radius:4px;background:#0A4BD1;color:#fff;font:800 1rem Inter,system-ui,sans-serif;cursor:pointer;margin-top:6px}.rxj-btn:hover{background:#0033A0}
 .rxj-err{color:#ff8a8a;font-size:.88rem;margin:0;min-height:1.2em}

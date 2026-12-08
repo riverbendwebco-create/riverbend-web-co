@@ -5192,6 +5192,7 @@ const RD_I={
  gift:['M3 8h18v4H3z','M5 12v9h14v-9','M12 8v13','M12 8c-2-3-6-3-6-.5S12 8 12 8zm0 0c2-3 6-3 6-.5S12 8 12 8z'],
  tag:['M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z','M7.5 7.5h.01'],
  card:['M2 5h20v14H2z','M2 10h20'],
+ lock:['M5 11h14v10H5z','M8 11V7a4 4 0 0 1 8 0v4'],
  home:['M3 11 12 3l9 8','M5 10v10h14V10'],
  user:['M20 21a8 8 0 0 0-16 0','M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z'],
  star:['M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z'],
@@ -6013,10 +6014,21 @@ function rdPortal(C){
     }
     let pick=(plans.some(p=>p.name===qs.get('plan'))?qs.get('plan'):defPlan), yr=false;
     const planBox=h('div',{class:'rxj-plans'});
-    const drawPlans=()=>planBox.replaceChildren(...plans.map(p=>h('button',{type:'button',class:'rxj-plan'+(p.name===pick?' on':''),onclick:()=>{ pick=p.name; drawPlans(); }},
-      h('span',null,h('b',null,p.name),p.rec?h('em',null,'Most popular'):null),h('strong',null,'$'+(yr?(p.yr||p.yrMo):p.mo)),h('small',null,yr?'per year':'per month'))));
+    const sumBox=h('div',{class:'rxj-sum'}), payBtn=h('button',{type:'submit',class:'rxj-btn'},'Create my account');
+    const due=()=>{ const p=plans.find(q=>q.name===pick)||plans[0]||{}; return yr?(p.yr||p.yrMo):p.mo; };
+    const drawSum=()=>{ const p=plans.find(q=>q.name===pick)||plans[0]||{}; sumBox.replaceChildren(h('div',null,h('span',null,p.name+' plan, '+(yr?'billed yearly':'billed monthly')),h('b',null,'$'+due())),h('div',null,h('span',null,'Due today'),h('b',null,'$'+due())),h('small',null,'Includes 5.5% sales tax. Renews '+(yr?'every year':'every month')+' until you cancel.')); payBtn.textContent='Create account and pay $'+due(); };
+    const drawPlans=()=>{ drawSum(); planBox.replaceChildren(...plans.map(p=>h('button',{type:'button',class:'rxj-plan'+(p.name===pick?' on':''),onclick:()=>{ pick=p.name; drawPlans(); }},
+      h('span',null,h('b',null,p.name),p.rec?h('em',null,'Most popular'):null),h('strong',null,'$'+(yr?(p.yr||p.yrMo):p.mo)),h('small',null,yr?'per year':'per month')))); };
     const bill=h('div',{class:'rxj-bill'},['Monthly','Annual, 1 month free'].map((t,i)=>h('button',{type:'button',class:i?null:'on',onclick:e=>{ yr=!!i; [...bill.children].forEach(b=>b.classList.toggle('on',b===e.currentTarget)); drawPlans(); }},t)));
     drawPlans();
+    let card=null;
+    const cardBox=h('div',{class:'rxj-card'});
+    const drawCard=()=>cardBox.replaceChildren(card?h('div',{class:'rxj-card-on'},ic('card',22),h('span',null,h('b',null,card.brand+' ending in '+card.last4),h('small',null,'Expires '+card.exp)),h('button',{type:'button',onclick:()=>{ card=null; drawCard(); }},'Remove')):
+      h('div',null,h('div',{class:'rxj-sq'},h('div',{class:'rxj-sq-r'},h('span',null,'Card number'),h('i',null,'1234 1234 1234 1234')),h('div',{class:'rxj-sq-g'},h('div',{class:'rxj-sq-r'},h('span',null,'MM/YY'),h('i',null,'MM/YY')),h('div',{class:'rxj-sq-r'},h('span',null,'CVV'),h('i',null,'CVV')),h('div',{class:'rxj-sq-r'},h('span',null,'ZIP'),h('i',null,'ZIP')))),
+        h('p',{class:'rxj-sqn'},ic('lock',14),'Payments are processed securely by Square. Your card number never touches D&D\u2019s website.'),
+        h('button',{type:'button',class:'rxj-btn2',onclick:()=>{ card={brand:'Visa',last4:'4242',exp:'12/29'}; drawCard(); const er=cardBox.closest('form')&&cardBox.closest('form').querySelector('.rxj-err'); if(er) er.textContent=''; }},'Use the demo card (Visa 4242)'),
+        h('p',{class:'rxj-note'},'Card entry goes live when D&D\u2019s Square account is connected. In this demo, use the sample card.')));
+    drawCard();
     const err=h('p',{class:'rxj-err'});
     const f=h('form',{class:'rxj-form',onsubmit:e=>{ e.preventDefault(); err.textContent='';
         const v=k=>String(f[k].value||'').trim(), digits=v('phone').replace(/\D/g,'');
@@ -6024,17 +6036,19 @@ function rdPortal(C){
         if(digits.length<10) return err.textContent='Enter a 10-digit mobile number.';
         if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return err.textContent='Enter a valid email.';
         if(f.password.value.length<8) return err.textContent='Use a password with at least 8 characters.';
+        if(!card) return err.textContent='Add a card to finish signing up.';
         if(!f.agree.checked) return err.textContent='Please agree to the membership terms.';
         const d10=digits.slice(-10), now=Date.now();
         S={v:1,first:v('first'),name:v('first')+' '+v('last'),phone:'('+d10.slice(0,3)+') '+d10.slice(3,6)+'-'+d10.slice(6),email:v('email'),plan:pick,bill:yr?'annual':'monthly',since:now,renew:now+(yr?365:30)*864e5,
-          vehicles:v('make')?[{id:1,year:v('year'),make:v('make'),color:v('color'),plate:'',primary:true}]:[],cards:[]};
+          vehicles:v('make')?[{id:1,year:v('year'),make:v('make'),color:v('color'),plate:'',primary:true}]:[],cards:[Object.assign({id:1,def:true},card)]};
         saveS(); try{ localStorage.removeItem(QK); }catch(_){} location.href=dq+'&view=portal'; }},
       h('h2',null,'1. Pick your plan'),bill,planBox,
       h('h2',null,'2. Your details'),h('div',{class:'rxj-2'},fld('First name','first','text','given-name'),fld('Last name','last','text','family-name')),
       fld('Mobile phone','phone','tel','tel'),fld('Email','email','email','email'),fld('Create a password','password','password','new-password'),
       h('h2',null,'3. Your vehicle'),h('div',{class:'rxj-3'},fld('Year','year','text','off',false),fld('Make and model','make','text','off',false),fld('Color','color','text','off',false)),
+      h('h2',null,'4. Payment'),sumBox,cardBox,
       h('label',{class:'rxj-ck'},h('input',{type:'checkbox',name:'agree'}),h('span',null,'I agree to the D&D Roadside membership terms. My plan renews automatically until I cancel.')),
-      err,h('button',{type:'submit',class:'rxj-btn'},'Create my account'),
+      err,payBtn,
       h('p',{class:'rxj-alt'},'Already a member? ',h('a',{href:dq+'&view=portal&screen=login'},'Sign in')),note);
     return h('div',{class:'rx rxj'},brand,h('h1',null,'Create your account'),h('p',{class:'rxj-sub'},'Join in about a minute. Coverage starts as soon as you sign up.'),f);
   }
