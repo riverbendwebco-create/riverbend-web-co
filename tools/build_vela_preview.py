@@ -119,6 +119,7 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .pc li svg{width:14px;height:14px;margin-top:2px;color:#1D4ED8}
 .vp-pincl{text-align:center;color:#64748B;font-size:.85rem;line-height:1.6;max-width:760px;margin:32px auto 0!important}
 .vp-swipe{display:none}
+.pc-save{display:block;font-style:normal;font-weight:800;font-size:.78rem;color:#1D4ED8;letter-spacing:.02em;margin-bottom:3px}
 .vp-ag{position:fixed;inset:0;z-index:300;background:rgba(2,6,23,.78);backdrop-filter:blur(3px)}
 .vp-ag iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .25s}
 .vp-ag.ready iframe{opacity:1}

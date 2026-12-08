@@ -37,12 +37,13 @@ function doPost(e) {
     // Custom app / portal / software inquiry: notification only. Never creates an agreement or a charge;
     // an owner reviews the project and sends a personalized proposal.
     if (kind === 'custom') return json_(customInquiry_(f));
-    // Agreement 3.0: the plan text is written by the server from its price book, never taken from the page.
-    if (kind === 'agreement' && billBookForVersion_(unesc_(f['Agreement Version'] || '')) === 'v3') {
+    // Agreement 3.x: the plan text is written by the server from its price book, never taken from the page.
+    var agBook = kind === 'agreement' ? billBookForVersion_(unesc_(f['Agreement Version'] || '')) : '';
+    if (billNewBook_(agBook)) {
       var pk3 = billPlanKey_(unesc_(f['Plan Key'] || ''));
       if (!pk3) return json_({ ok: false, error: 'plan' });
-      f['Plan'] = billPlanText_('v3', pk3.tier, pk3.pay);
-      f['Agreement Version'] = '3.0';
+      f['Plan'] = billPlanText_(agBook, pk3.tier, pk3.pay);
+      f['Agreement Version'] = BILL_BOOKS[agBook].agreement;
     }
 
     var file = decodeFile_(data.file, kind === 'agreement' ? 'signature' : 'logo', f['Business Name'] || f['Business']);
@@ -60,7 +61,7 @@ function doPost(e) {
     if (kind === 'agreement') { try { pdf = agreementPdf_(f, file); } catch (ep) { console.error(ep); } }
     var mail = kind === 'agreement' ? agreementEmail_(f, file, driveUrl, sheetUrl, bill) : leadEmail_(f, file, driveUrl, sheetUrl);
     var reply = /@/.test(f['Phone or Email'] || f['Email'] || '') ? (f['Phone or Email'] || f['Email']) : '';
-    var opts = { to: OWNER_EMAIL, subject: (kind === 'agreement' && f['Agreement Version'] === '3.0' && !billV3Live_() ? '[NEW-PRICING PREVIEW, sandbox] ' : '') + mail.subject, htmlBody: mail.html, body: mail.text, name: 'Riverbend Website' };
+    var opts = { to: OWNER_EMAIL, subject: (kind === 'agreement' && billNewBook_(agBook) && !billBookLive_(agBook) ? '[NEW-PRICING PREVIEW, sandbox] ' : '') + mail.subject, htmlBody: mail.html, body: mail.text, name: 'Riverbend Website' };
     if (reply && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(reply)) opts.replyTo = reply;
     if (file) {
       opts.attachments = [file.blob];
@@ -1964,16 +1965,29 @@ var BILL_BOOKS = {
     tiers: {
       starter: { n: 'Starter', zero: 14900, after: 10900, care: 7900, once: 79900 },
       custom: { n: 'Custom', zero: 24900, after: 17900, care: 11900, once: 149900 },
-      premium: { n: 'Premium', zero: 37900, after: 26900, care: 17900, once: 249900 } } }
+      premium: { n: 'Premium', zero: 37900, after: 26900, care: 17900, once: 249900 } } },
+  /* Agreement 3.1 (Dec 8, 2026): no care rate; $0 down stays at the same rate after the 12-month minimum. */
+  v4: { agreement: '3.1', consent: 'Recurring Payment Authorization, Version 3.1', fee: 'development fee',
+    commit: { zero: 12, once: 6 },
+    tiers: {
+      starter: { n: 'Starter', zero: 24900, care: 14900, once: 99900 },
+      custom: { n: 'Custom', zero: 39900, care: 24900, once: 149900 },
+      premium: { n: 'Premium', zero: 49900, care: 29900, once: 199900 } } }
 };
 var BILL_TIERS = BILL_BOOKS.v2.tiers; // legacy name: Agreement 2.1 prices
 /* New pricing (Agreement 3.0) goes live only after the owner approves it: set PRICING_V3_LIVE = true in the
    same push that publishes the new homepage. Until then a Version 3.0 signature (from the /preview/pricing/
    page) creates a SANDBOX test account: emails go only to Riverbend and nothing real is charged. */
 var PRICING_V3_LIVE = true;
+/* Agreement 3.1 (BILL_BOOKS.v4) for new signups: set PRICING_V31_LIVE = true in the same push that publishes the 3.1 pages.
+   Until then a Version 3.1 signature creates a SANDBOX test account (emails only to Riverbend, nothing real charged). */
+var PRICING_V31_LIVE = false;
 function billV3Live_() { return PRICING_V3_LIVE === true; }
-function billActiveBook_() { return billV3Live_() ? 'v3' : 'v2'; }
-function billBookForVersion_(v) { return String(v || '').trim() === '3.0' ? 'v3' : 'v2'; }
+function billV31Live_() { return PRICING_V31_LIVE === true; }
+function billActiveBook_() { return billV31Live_() ? 'v4' : billV3Live_() ? 'v3' : 'v2'; }
+function billBookForVersion_(v) { v = String(v || '').trim(); return v === '3.1' ? 'v4' : v === '3.0' ? 'v3' : 'v2'; }
+function billNewBook_(book) { return book === 'v3' || book === 'v4'; }      // 3.x books: development fee, upfront minimum, server-written plan text
+function billBookLive_(book) { return book === 'v4' ? billV31Live_() : book === 'v3' ? billV3Live_() : true; }
 function billBook_(a) { return BILL_BOOKS[(a && a.book) || 'v2'] || BILL_BOOKS.v2; }
 function billT_(a) { return billBook_(a).tiers[a.tier]; }
 function billCommit_(a) { return billBook_(a).commit[a.pay] || 0; }
@@ -1982,7 +1996,7 @@ function billCommit_(a) { return billBook_(a).commit[a.pay] || 0; }
 function billFirstFull_(a) { return !a.launch ? '' : a.launch.slice(8) === '01' ? period_(a.launch) : period_(firstNext_(a.launch)); }
 function billPeriodIndex_(a, per) { var f = billFirstFull_(a); if (!f) return -1; return (+per.slice(0, 4) - +f.slice(0, 4)) * 12 + (+per.slice(5, 7) - +f.slice(5, 7)); }
 function billRate_(a, per) { if (!a.after || !a.launch || !per) return a.monthly; return billPeriodIndex_(a, per) >= billCommit_(a) ? a.after : a.monthly; }
-function billOptName_(a) { return a.pay === 'zero' ? '$0 Down' : (a.book === 'v3' ? 'Pay Upfront & Save' : 'Pay Upfront'); }
+function billOptName_(a) { return a.pay === 'zero' ? '$0 Down' : (billNewBook_(a.book) ? 'Pay Upfront & Save' : 'Pay Upfront'); }
 /* Plan text recorded on the agreement, built on the server from the price book (never from the page). */
 function billPlanText_(book, tier, pay) {
   var B = BILL_BOOKS[book], T = B.tiers[tier];
@@ -1992,7 +2006,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-07live3';
+var BILL_VERSION = '2026-12-08v31pre';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -2128,7 +2142,7 @@ function billCreateFromAgreement_(f, signer) {
   if (!pk) return null;
   var book = billBookForVersion_(unesc_(f['Agreement Version'] || ''));
   var T = BILL_BOOKS[book].tiers[pk.tier];
-  var preview = book === 'v3' && !billV3Live_(); // Version 3.0 before owner approval: sandbox test account only
+  var preview = billNewBook_(book) && !billBookLive_(book); // a new agreement version before owner approval: sandbox test account only
   var key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48);
   var a = {
     id: 'rb' + Utilities.getUuid().replace(/-/g, '').slice(0, 10),
@@ -2151,7 +2165,7 @@ function billPayUrl_(key) { return 'https://' + SITE + '/pay/#' + key; }
 function billFindCharge_(a, key) { return (a.charges || []).filter(function (c) { return c.key === key; })[0] || null; }
 function billDesc_(a, ch) {
   var T = billT_(a);
-  var what = { setup: a.book === 'v3' ? 'Website development fee' : 'Website setup fee', prorated: 'Prorated launch payment', full: 'Monthly website service', final: 'Final prorated monthly service', balance: 'Balance' }[ch.kind] || 'Payment';
+  var what = { setup: billNewBook_(a.book) ? 'Website development fee' : 'Website setup fee', prorated: 'Prorated launch payment', full: 'Monthly website service', final: 'Final prorated monthly service', balance: 'Balance' }[ch.kind] || 'Payment';
   return 'Riverbend Web Co. ' + T.n + ': ' + what + (ch.period ? ' (' + ch.period + ')' : '');
 }
 /* Charges the saved card. Returns the charge. Square's idempotency key is tied to the
@@ -2301,7 +2315,7 @@ function payConsent21_(a) {
   return 'I authorize Outlaw Nightfall LLC, an Iowa limited liability company doing business as Riverbend Web Co. (“Riverbend”), to save this card securely with Square and to charge it automatically for: ' + (a.setupPaid ? '' : 'the ' + usdC_(a.setup) + ' setup fee today; ') + 'the prorated launch payment when my website goes live (or ' + mo + ' if it launches on the 1st); ' + mo + ' on the 1st of each month through Square’s recurring billing, month-to-month; and, if I give notice to cancel, the final prorated month.' + retry + ' Missed monthly payments and additional work are not charged automatically; Riverbend will send me an invoice. Automatic payments continue until my service ends under the agreement’s cancellation terms, and I can cancel with 30 days’ written notice as the agreement describes.';
 }
 function payConsent_(a) {
-  if (a.book !== 'v3') return payConsent21_(a);
+  if (!billNewBook_(a.book)) return payConsent21_(a);
   // Recurring Payment Authorization, Version 3.0 (DRAFT until the owner approves Agreement 3.0). Keep in sync with Agreement 3.0, Section 7.
   var mo = usdC_(a.monthly), n = billCommit_(a), retry = ' If the launch payment or the final prorated payment fails, Riverbend may retry the same amount up to two more times within 5 days of its due date, and stops once it is paid.';
   var who = 'I authorize Outlaw Nightfall LLC, an Iowa limited liability company doing business as Riverbend Web Co. (“Riverbend”), to save this card securely with Square and to charge it automatically for: ';
@@ -2923,19 +2937,22 @@ var CAT_NEW = [
 var CAT_OLD = /^(Essentials Plan|Essentials Website Setup|Growth Plan|Partner Plan)\b/i;
 /* Agreement 3.0 items (used once the owner switches new signups to the new pricing, PRICING_V3 = live).
    Different names from the 2.1 items, so the old ones are hidden (never deleted) and past sales keep their history. */
-function catNewV3_() {
-  var B = BILL_BOOKS.v3, out = [];
+function catNewV3_(book) {
+  book = book || 'v3';
+  var B = BILL_BOOKS[book], out = [], sfx = function (c) { return book === 'v3' ? '' : ' ' + usdC_(c).replace('.00', ''); };
   ['starter', 'custom', 'premium'].forEach(function (t) {
     var T = B.tiers[t], d = function (c) { return usdC_(c).replace('.00', ''); };
-    out.push([T.n + ' Website - $0 Down Monthly', T.zero, T.n + ', $0 down: monthly payment (' + d(T.zero) + '), 12-month minimum. Normally billed automatically on the 1st; use only for a same-day or manual monthly payment.']);
-    out.push([T.n + ' Website - $0 Down Care Rate Monthly', T.after, T.n + ', $0 down after the 12-month minimum: monthly care rate (' + d(T.after) + '). Normally billed automatically on the 1st.']);
-    out.push([T.n + ' Website - Pay Upfront & Save Development Fee', T.once, T.n + ', pay upfront & save: one-time development fee (' + d(T.once) + '). Then ' + d(T.care) + '/mo, 6-month minimum.']);
-    out.push([T.n + ' Website - Pay Upfront & Save Monthly', T.care, T.n + ', pay upfront & save: monthly service (' + d(T.care) + '). Normally billed automatically on the 1st.']);
+    out.push([T.n + ' Website - $0 Down Monthly' + sfx(T.zero), T.zero, T.n + ', $0 down: monthly payment (' + d(T.zero) + '), 12-month minimum. Normally billed automatically on the 1st; use only for a same-day or manual monthly payment.']);
+    if (T.after) out.push([T.n + ' Website - $0 Down Care Rate Monthly', T.after, T.n + ', $0 down after the 12-month minimum: monthly care rate (' + d(T.after) + '). Normally billed automatically on the 1st.']);
+    out.push([T.n + ' Website - Pay Upfront & Save Development Fee' + sfx(T.once), T.once, T.n + ', pay upfront & save: one-time development fee (' + d(T.once) + '). Then ' + d(T.care) + '/mo, 6-month minimum.']);
+    out.push([T.n + ' Website - Pay Upfront & Save Monthly' + sfx(T.care), T.care, T.n + ', pay upfront & save: monthly service (' + d(T.care) + '). Normally billed automatically on the 1st.']);
   });
   return out;
 }
-function catNew_() { return billActiveBook_() === 'v3' ? catNewV3_() : CAT_NEW; }
-function catOld_() { return billActiveBook_() === 'v3' ? /^(Essentials Plan|Essentials Website Setup|Growth Plan|Partner Plan\b|(Starter|Custom|Premium) Website \((\$0 Down|Pay Upfront)\) - )/i : CAT_OLD; }
+function catNew_() { var b = billActiveBook_(); return billNewBook_(b) ? catNewV3_(b) : CAT_NEW; }
+/* 3.1 items carry their price in the name, so the 3.0 items (same wording, no price) are hidden, never deleted. */
+var CAT_OLD_V3 = /^(Essentials Plan|Essentials Website Setup|Growth Plan|Partner Plan\b|(Starter|Custom|Premium) Website \((\$0 Down|Pay Upfront)\) - |(Starter|Custom|Premium) Website - (\$0 Down Monthly|\$0 Down Care Rate Monthly|Pay Upfront & Save Development Fee|Pay Upfront & Save Monthly)$)/i;
+function catOld_() { if (billActiveBook_() === 'v4') return CAT_OLD_V3; return billActiveBook_() === 'v3' ? /^(Essentials Plan|Essentials Website Setup|Growth Plan|Partner Plan\b|(Starter|Custom|Premium) Website \((\$0 Down|Pay Upfront)\) - )/i : CAT_OLD; }
 var CAT_PRICE = [[/^Marketing: QR Menu and Table Tents/i, 7500], [/^Marketing: Email or Text Club/i, 4900], [/^Marketing: Google Business Profile/i, 9900], [/^Marketing: Online Ordering or Reservations Setup/i, 15000]];
 function billCatalog_(apply) {
   var env = 'production';
@@ -3086,7 +3103,7 @@ function payPos_(a) {
   a.posStarted = new Date().toISOString(); billLog_(a, 'Opened the Square app to charge ' + usdC_(due) + '.'); billSave_(a);
   var T = billT_(a);
   return { ok: true, pos: { clientId: SQ_APP_IDS.production, customerId: cust, amount: due, locationId: sqLocation_('production'), callback: POS_CALLBACK,
-    note: (a.flags.postest ? 'TEST $1 ' : '') + T.n + ' Website (' + billOptName_(a) + ') - ' + (a.pay === 'once' && !a.setupPaid ? (a.book === 'v3' ? 'Development Fee' : 'Setup Fee') : 'Past-due balance') + ' - ' + a.business } };
+    note: (a.flags.postest ? 'TEST $1 ' : '') + T.n + ' Website (' + billOptName_(a) + ') - ' + (a.pay === 'once' && !a.setupPaid ? (billNewBook_(a.book) ? 'Development Fee' : 'Setup Fee') : 'Past-due balance') + ' - ' + a.business } };
 }
 function payPosDone_(a) {
   var lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) return { ok: false, error: 'busy' };
@@ -3120,8 +3137,9 @@ function billPosTest_() {
    payment option: MONTHLY, STATIC price, billed on the 1st, no Square proration (we charge the
    exact prorated launch amount ourselves and start the subscription on the next 1st). */
 var SUB_KEYS = ['starter-zero', 'starter-once', 'custom-zero', 'custom-once', 'premium-zero', 'premium-once',
-  'v3:starter-zero', 'v3:starter-once', 'v3:custom-zero', 'v3:custom-once', 'v3:premium-zero', 'v3:premium-once'];
-function subKeyInfo_(key) { var m = String(key).match(/^(?:(v3):)?(starter|custom|premium)-(zero|once)$/), book = (m && m[1]) || 'v2', B = BILL_BOOKS[book], T = B.tiers[m[2]];
+  'v3:starter-zero', 'v3:starter-once', 'v3:custom-zero', 'v3:custom-once', 'v3:premium-zero', 'v3:premium-once',
+  'v4:starter-zero', 'v4:starter-once', 'v4:custom-zero', 'v4:custom-once', 'v4:premium-zero', 'v4:premium-once'];
+function subKeyInfo_(key) { var m = String(key).match(/^(?:(v3|v4):)?(starter|custom|premium)-(zero|once)$/), book = (m && m[1]) || 'v2', B = BILL_BOOKS[book], T = B.tiers[m[2]];
   var after = m[3] === 'zero' && T.after ? T.after : 0;
   return { book: book, tier: m[2], pay: m[3], T: T, amount: m[3] === 'zero' ? T.zero : T.care, after: after, periods: after ? B.commit.zero : 0 }; }
 /* Square phases: one MONTHLY STATIC phase, or (v3 $0 down) 12 periods at the monthly rate then the care rate. */
@@ -3130,7 +3148,7 @@ function subPhases_(k) {
   if (k.after) { ph[0].periods = k.periods; ph.push({ cadence: 'MONTHLY', ordinal: 1, pricing: { type: 'STATIC', price_money: { amount: k.after, currency: 'USD' } } }); }
   return ph;
 }
-function subKey_(a) { return (a.book === 'v3' ? 'v3:' : '') + a.tier + '-' + a.pay; }
+function subKey_(a) { return (billNewBook_(a.book) ? a.book + ':' : '') + a.tier + '-' + a.pay; }
 function billPlans_(env) {
   var P = PropertiesService.getScriptProperties(), k = 'SQUARE_PLANS_' + env.toUpperCase();
   var have = {}; try { have = JSON.parse(P.getProperty(k) || '{}'); } catch (e) { have = {}; }
@@ -3146,7 +3164,7 @@ function billPlans_(env) {
     if (have[key]) return;
     var k = subKeyInfo_(key), T = k.T, amt = k.amount;
     objs.push({ type: 'SUBSCRIPTION_PLAN_VARIATION', id: '#rbvar' + i, subscription_plan_variation_data: {
-      name: k.book === 'v3' ? T.n + ' Website - ' + (k.pay === 'zero' ? '$0 Down' : 'Pay Upfront & Save') + ' Monthly ' + usdC_(amt).replace('.00', '') : T.n + ' Website (' + (k.pay === 'zero' ? '$0 Down' : 'Pay Upfront') + ') - Monthly', subscription_plan_id: plan, monthly_billing_anchor_date: 1, can_prorate: false,
+      name: billNewBook_(k.book) ? T.n + ' Website - ' + (k.pay === 'zero' ? '$0 Down' : 'Pay Upfront & Save') + ' Monthly ' + usdC_(amt).replace('.00', '') : T.n + ' Website (' + (k.pay === 'zero' ? '$0 Down' : 'Pay Upfront') + ') - Monthly', subscription_plan_id: plan, monthly_billing_anchor_date: 1, can_prorate: false,
       phases: subPhases_(k) } });
   });
   var b = sq_('post', '/v2/catalog/batch-upsert', { idempotency_key: Utilities.getUuid(), batches: [{ objects: objs }] }, env);
@@ -3227,7 +3245,7 @@ function billSubSync_(a, today) {
    The agreement wording lives in apps-script/agreement.html (same text as the website and the
    lawyer PDF). We fill in the client's plan, details, scope and signature and convert to PDF. */
 var AGREEMENT_URL = 'https://' + SITE + '/apps-script/agreement.html';           // Version 2.1
-var AGREEMENT_URLS = { '2.1': AGREEMENT_URL, '3.0': 'https://' + SITE + '/apps-script/agreement-3.0.html' };
+var AGREEMENT_URLS = { '2.1': AGREEMENT_URL, '3.0': 'https://' + SITE + '/apps-script/agreement-3.0.html', '3.1': 'https://' + SITE + '/apps-script/agreement-3.1.html' };
 function agreementTemplate_(ver) {
   ver = AGREEMENT_URLS[ver] ? ver : '2.1';
   var c = CacheService.getScriptCache(), ck = 'rb_agreement_tpl' + (ver === '2.1' ? '' : '_' + ver), t = c.get(ck);
@@ -3249,7 +3267,7 @@ function agreementPdf_(f, file) {
   var e = function (k) { return String(f[k] || ''); }; // already HTML-escaped by clean_
   var row = function (k, v) { return v ? '<tr><td>' + k + '</td><td>' + v + '</td></tr>' : ''; };
   var pk = billPlanKey_(unesc_(e('Plan Key')));
-  var ver = billBookForVersion_(unesc_(e('Agreement Version'))) === 'v3' ? '3.0' : '2.1', book = ver === '3.0' ? 'v3' : 'v2';
+  var book = billBookForVersion_(unesc_(e('Agreement Version'))), ver = BILL_BOOKS[book].agreement;
   var sched = pk ? agreementSchedule_(book, pk) : 'Not selected';
   var scope = Object.keys(f).filter(function (k) { return /^Scope: /.test(k) && f[k]; }).map(function (k) { return row(k.replace(/^Scope: /, ''), e(k)); }).join('');
   var sigImg = file && file.blob && /^image\/(png|jpeg)$/.test(file.blob.getContentType()) ? '<img src="data:' + file.blob.getContentType() + ';base64,' + Utilities.base64Encode(file.blob.getBytes()) + '" alt="Signature">' : '';
@@ -3268,9 +3286,9 @@ function agreementPdf_(f, file) {
 function agreementToClient_(f, pdf) {
   var to = unesc_(String(f['Email'] || '')), biz = unesc_(String(f['Business'] || ''));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)) return;
-  var v3 = billBookForVersion_(unesc_(String(f['Agreement Version'] || ''))) === 'v3';
-  var test = /^test\b/i.test(biz) || (v3 && !billV3Live_()); // new-pricing preview signatures never reach a client
-  MailApp.sendEmail({ to: test ? OWNER_EMAIL : to, subject: (test ? '[TEST' + (v3 && !billV3Live_() ? ', NEW-PRICING PREVIEW' : '') + ' to ' + to + '] ' : '') + 'Your signed Riverbend Web Co. Client Service Agreement (Version ' + (billBookForVersion_(unesc_(String(f['Agreement Version'] || ''))) === 'v3' ? '3.0' : '2.1') + ')', name: 'Riverbend Web Co.', replyTo: OWNER_EMAIL,
+  var agb = billBookForVersion_(unesc_(String(f['Agreement Version'] || ''))), pv = billNewBook_(agb) && !billBookLive_(agb);
+  var test = /^test\b/i.test(biz) || pv; // new-pricing preview signatures never reach a client
+  MailApp.sendEmail({ to: test ? OWNER_EMAIL : to, subject: (test ? '[TEST' + (pv ? ', NEW-PRICING PREVIEW' : '') + ' to ' + to + '] ' : '') + 'Your signed Riverbend Web Co. Client Service Agreement (Version ' + BILL_BOOKS[agb].agreement + ')', name: 'Riverbend Web Co.', replyTo: OWNER_EMAIL,
     body: 'Hi ' + first_(unesc_(String(f['Owner'] || ''))) + ',\n\nThank you for choosing Riverbend Web Co. Your signed service agreement is attached as a PDF for your records.\n\nPlan: ' + unesc_(String(f['Plan'] || '')) + '\nSigned: ' + unesc_(String(f['Signed'] || '')) + '\n\nQuestions? Call or text (608) 306-0135 or reply to this email.\n\nRiverbend Web Co.\nRiverbend Web Co. is a DBA of Outlaw Nightfall LLC, an Iowa limited liability company.\nDubuque, Iowa',
     attachments: [pdf] });
 }

@@ -1,0 +1,63 @@
+{
+ "billing": "All recurring monthly payments are billed on the 1st of each month. When the website goes live, Riverbend charges a prorated amount for the rest of that calendar month, counting the launch day: monthly price ÷ days in that month × days remaining (including launch day), rounded to the nearest cent. Regular full monthly payments begin on the 1st of the following month. If the website launches on the 1st, the full monthly amount is charged that day instead, and there is no separate prorated charge.",
+ "example": "Example: a Starter $0-down client whose website launches on November 16 pays $249 ÷ 30 × 15 = $124.50 on November 16, then $249 on December 1 and on the 1st of every month after through the 12th full payment.",
+ "zeroCommit": "$0 down: Nothing is charged at signing or at checkout; Client saves a card at checkout for future payments. The 12-month minimum commitment is 12 full monthly payments. If the website launches on any day other than the 1st, the prorated launch charge covers only the rest of that month and is not one of the 12; the 12 full monthly payments are charged on the 1st of each month beginning the 1st after launch. If the website launches on the 1st, the full monthly payment charged that day is the first of the 12. After the 12th full payment, service continues automatically month-to-month at the same rate until Client cancels with 30 days’ written notice.",
+ "upCommit": "Pay upfront & save: The one-time development fee is charged at checkout, when Client saves a card on Square’s secure payment page immediately after signing. Development does not begin until it is paid. At launch, Riverbend charges the prorated monthly service fee (or the full monthly fee if the website launches on the 1st), and regular monthly billing begins on the following 1st. The 6-month minimum commitment is 6 full monthly payments, counted the same way: if the website launches on any day other than the 1st, the prorated launch charge is not one of the 6; if it launches on the 1st, the full monthly payment charged that day is the first of the 6. After the 6th full payment, service continues automatically month-to-month at the same rate until Client cancels with 30 days’ written notice.",
+ "partial": "How a partial launch month affects the minimum commitment: the prorated launch charge is in addition to the full monthly payments, so after a mid-month launch the minimum commitment runs through the 12th (or 6th) 1st after launch. For example, a website that launches on March 10 pays a prorated charge for March 10 to 31, then 12 full payments from April 1 through March 1 of the next year ($0 down) or 6 full payments from April 1 through September 1 (pay upfront & save).",
+ "savingsNote": "Savings compare 12 months of monthly payments: paying upfront lowers the monthly rate for as long as service continues. Including the development fee, paying upfront also costs less over the first 12 months of full payments (Starter $201, Custom $301, Premium $401 less). Rates as listed, unchanged.",
+ "included": "Every package includes: fully custom website design and development, with pages based on the agreed business requirements (no per-page pricing); desktop and mobile optimization; secure managed hosting and SSL; unlimited routine website updates; ongoing maintenance; website security monitoring; foundational SEO setup; and Google Business Profile setup assistance.",
+ "onboarding": "Setup and onboarding: discovery call and planning; custom design built around Client’s brand; writing help and photo editing; mobile, speed and SEO setup; Google Business Profile setup; domain, hosting and SSL setup; testing, launch and a walkthrough.",
+ "customTech": "Custom mobile apps, customer or owner portals, dashboards and other custom software are not part of these website packages. They are quoted separately in a personalized written proposal and are covered only by an agreement Client signs for that project.",
+ "routine": "Routine updates are changes to existing website content, such as business hours, photos, text, contact information, menus, existing services, events and other existing content. Every package includes unlimited routine updates: there is no monthly limit and no per-update charge. Significant expansions, entirely new software systems, substantial redevelopment, or functionality outside the agreed package and project scope are discussed with Client and quoted in writing first, and nothing is charged for them unless Client approves the quote.",
+ "ownUp": "Pay upfront & save: Client owns the custom website deliverables once the development fee is paid in full.",
+ "ownZero": "$0 down: Client owns the custom website deliverables once all 12 required full monthly payments and any prorated launch charge have been paid.",
+ "canZero": "$0 down: Client commits to 12 full monthly payments. If Client cancels before they are complete, the full monthly payments remaining in the commitment become due as an early-cancellation balance. Riverbend sends Client a written statement and an invoice for that balance; it is not charged to the saved card automatically. The custom website deliverables transfer once it is paid. After the 12th full payment, Client may cancel anytime with 30 days’ written notice.",
+ "canUp": "Pay upfront & save: Client commits to 6 full monthly payments. If Client cancels before they are complete, the full monthly payments remaining in the commitment become due as an early-cancellation balance. Riverbend sends Client a written statement and an invoice for that balance; it is not charged to the saved card automatically. After the 6th full payment, Client may cancel anytime with 30 days’ written notice.",
+ "canAfter": "After the minimum commitment (either option): Billing continues only through the 30-day notice period: the final monthly charge, prorated through the date the cancellation takes effect, is charged automatically on the 1st of that month, and nothing is charged for any period after that. If a monthly payment already collected covers days after the date the cancellation takes effect (for example, because the notice was recorded late), Riverbend refunds the part of that payment covering those days, calculated by the day, to the card within 5 business days.",
+ "pay1": "Immediately after signing, Client is taken to Square’s secure checkout to save a credit or debit card for automatic payments (and, for pay-upfront clients, to pay the development fee). Development does not begin until this is complete. Riverbend never sees or stores full card numbers. Before saving the card, Client is shown the amounts, the payment schedule, the minimum commitment, the automatic renewal terms and the cancellation process, and must check a separate payment authorization.",
+ "pay2": "Charged automatically to the saved card: (a) for pay-upfront clients, the development fee at checkout; (b) the prorated launch charge, or the full monthly fee for a launch on the 1st, when Riverbend activates billing at launch; (c) the monthly fee on the 1st of each month, collected through Square’s recurring billing; (d) after a cancellation notice, the final prorated month; and (e) if a charge in (b) or (d) fails, up to two automatic retries of the same amount within 5 days of its due date, as described below. Not charged automatically: a missed monthly payment (Client pays it on the secure invoice link Square sends), work quoted in writing, and any early-cancellation balance. Riverbend sends an invoice for these, and Client pays them by invoice.",
+ "refunds": "Development fee refunds (pay upfront & save): full refund if Client cancels before Riverbend begins design work; 50% refund if Client cancels after design work begins but before the first preview is delivered; after the first preview is delivered, the development fee is non-refundable because the custom work has been completed. If Riverbend cannot deliver the website, the development fee is refunded in full. Monthly service fees are not charged for periods after cancellation takes effect; if one was already collected, the part covering days after that date is refunded to the card within 5 business days, as described in Section 6.",
+ "checkbox": "I’m authorized to sign for this business. I have read and agree to this agreement (Version 3.1), including the package, payment schedule, minimum commitment and automatic monthly billing on the 1st, and I confirm the project details I entered (Riverbend will confirm the full project scope with me in writing before development begins). I agree to sign and receive this agreement electronically. On the next screen I will save a card with Square and authorize the automatic payments listed there; if I save a card in person instead, I authorize the same automatic payments described in Section 7.",
+ "termRow30": "Riverbend may begin termination after written notice and an opportunity to resolve the balance, consistent with this agreement and applicable law. Any remaining balance on a minimum commitment is handled under the cancellation terms.",
+ "tiers": {
+  "starter": {
+   "n": "Starter",
+   "zero": 249,
+   "care": 149,
+   "once": 999,
+   "after": 0,
+   "save": 1200,
+   "year1": 201,
+   "upd": "Unlimited routine website updates, completed within 3 business days, with standard business-hours support.",
+   "features": "A professionally designed custom website.",
+   "big": "New features, redesigns and larger work are quoted in writing at $65 per hour, and nothing is charged for them unless Client approves the quote before work begins.",
+   "extra": "Starter includes unlimited routine updates, standard business-hours support, foundational SEO setup and Google Business Profile setup assistance."
+  },
+  "custom": {
+   "n": "Custom",
+   "zero": 399,
+   "care": 249,
+   "once": 1499,
+   "after": 0,
+   "save": 1800,
+   "year1": 301,
+   "upd": "Unlimited routine website updates, completed within 2 business days, with priority business-hours support.",
+   "features": "Everything in Starter, plus enhanced custom design, expanded website functionality and more personalized user experiences.",
+   "big": "Custom includes select new features such as forms, galleries, booking, menus and integrations. Major redesigns and other new functionality are quoted in writing, and nothing is charged for them unless Client approves the quote before work begins.",
+   "extra": "Custom adds ongoing SEO and local search optimization, Google Business Profile assistance, analytics and a quarterly performance review."
+  },
+  "premium": {
+   "n": "Premium",
+   "zero": 499,
+   "care": 299,
+   "once": 1999,
+   "after": 0,
+   "save": 2400,
+   "year1": 401,
+   "upd": "Unlimited routine website updates, completed within 1 business day. 24/7 priority support for critical website emergencies: emergencies (site down, security problems, broken forms or booking) receive priority attention around the clock; routine changes and non-emergency requests follow the normal update schedule. Response times are targets, not guaranteed instant fixes.",
+   "features": "Everything in Custom, plus premium custom website development, advanced interactive design, 3D animations and visual effects where appropriate, and advanced website functionality.",
+   "big": "Premium includes major redesigns, custom features and new functionality within the agreed package and project scope, planned and scheduled with Client.",
+   "extra": "Premium adds advanced ongoing SEO management, monthly performance reports, a monthly strategy consultation and a dedicated account contact."
+  }
+ }
+}
