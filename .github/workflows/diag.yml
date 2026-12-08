@@ -1,0 +1,11 @@
+name: diag-live
+on: push
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://riverbendwebco.com/demo/?d=d-and-d-wrecker-roadside-0f84a&v=$RANDOM" "https://riverbendwebco.com/demo/data/d-and-d-wrecker-roadside-0f84a.json?v=$RANDOM" "https://riverbendwebco.com/studio/?v=$RANDOM"; do
+            echo "== $u"; curl -s -D - -o body "$u" | grep -i -E "^HTTP|cache|age:|etag|last-modified|cf-|x-render"
+            echo "bytes $(wc -c < body)"; for m in rd-tiles8 rd-hnav rd-flyer-stage plansSecPC heroFlyer freshUrl; do echo "$m: $(grep -c "$m" body)"; done
+          done
