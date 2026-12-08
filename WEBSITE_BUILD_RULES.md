@@ -134,7 +134,7 @@ These apply to every new design, demo and preview.
 - **Buttons are consistent.** Every "Choose plan" or primary call-to-action button in a set uses the same brand blue. The featured plan must still be readable, never a white card on a dark page.
 - **Device mockups look real.** Match the homepage showcase: silver MacBook frame with a small camera notch, dark iPhone with a thin bezel. Screens are filled edge to edge with a sharp, real screenshot or live page (no blurry thumbnails, no empty bands, no backgrounds peeking through behind the phone).
 - **Every demo link must load.** Open each demo before pushing; one broken demo (like the contractor demo crash) is a lost sale.
-- **Always real pricing** ($149 / $249 / $379 for $0 down, from the pricing table below). Never placeholder prices, even in a concept or preview.
+- **Always real pricing** ($249 / $399 / $499 for $0 down, from the pricing table below). Never placeholder prices, even in a concept or preview.
 
 ### Full-screen and immersive pages (river preview style)
 For pages built on one continuous background (for example the 3D river preview at `/preview/river/`). These rules replace "Page rhythm" above on those pages only.
@@ -158,22 +158,24 @@ For pages built on one continuous background (for example the 3D river preview a
 
 ---
 
-## 6. Riverbend pricing (current: Agreement 3.0, live since Dec 7, 2026)
+## 6. Riverbend pricing (current: Agreement 3.1, live since Dec 8, 2026)
 
-Clients who signed Agreement 2.1 (before Dec 7, 2026) keep their old prices and terms forever (backend price book v2). Everything below is for new signups.
+Clients keep the prices and terms they signed forever: Agreement 2.1 (book v2, before Dec 7, 2026), Agreement 3.0 (book v3, Dec 7 to 8, 2026: $149/$249/$379 then a care rate). Everything below is for new signups (book v4).
 
 Every package has two ways to pay. Pricing section: "Every package includes" strip (9 benefits), "$0 Down / Pay Upfront & Save" toggle ($0 Down selected by default), three cards (Custom = Recommended, Premium = 24/7 support card), a $0 Down vs Pay Upfront & Save terms box, the "Need More Than a Website?" custom technology section with its inquiry form, and expandable explainers. No per-page pricing anywhere.
 
-| Package | $0 down (12-month minimum) | Then care rate (month-to-month) | Pay upfront & save (6-month minimum) | Upfront saves over 24 months |
-|---|---|---|---|---|
-| Starter | $149/mo | $109/mo | $799 development fee + $79/mo | $401 |
-| Custom (recommended) | $249/mo | $179/mo | $1,499 development fee + $119/mo | $781 |
-| Premium | $379/mo | $269/mo | $2,499 development fee + $179/mo | $981 |
+| Package | $0 down (12-month minimum, then month-to-month at the same rate) | Pay upfront & save (6-month minimum) | Upfront saves |
+|---|---|---|---|
+| Starter | $249/mo | $999 development fee + $149/mo | $1,200 a year |
+| Custom (recommended) | $399/mo | $1,499 development fee + $249/mo | $1,800 a year |
+| Premium | $499/mo | $1,999 development fee + $299/mo | $2,400 a year |
+
+Upfront also costs less in the first year once the development fee is counted (Starter $201, Custom $301, Premium $401 less). Prices were checked against Dubuque and Platteville web designers on Dec 8, 2026 (local builds about $800 to $3,000+, hosting and care $25 to $200+/mo).
 
 - Every package includes: fully custom design and development, pages based on agreed business requirements, desktop and mobile optimization, secure managed hosting and SSL, unlimited routine website updates, ongoing maintenance, website security monitoring, foundational SEO setup, Google Business Profile setup assistance.
 - Packages: Starter (professional custom site, standard business-hours support, updates within 3 business days), Custom (enhanced design, expanded functionality, personalized experiences, priority business-hours support, updates within 2 business days), Premium (premium development, advanced interactive design, 3D animations and visual effects where appropriate, advanced functionality, 24/7 priority support for critical emergencies, updates within 1 business day).
 - Routine updates are unlimited, with no monthly limit or per-update fee: changes to existing content (hours, photos, text, contact info, menus, existing services, events). Bigger work (new systems, redevelopment, features outside the package) is quoted in writing and approved first; Starter larger work $65/hour quoted first.
-- Care rate: after the 12th full $0-down payment the monthly rate drops automatically (Square plan phase 2); the client gets one email. Same features and support.
+- No care rate in 3.1: $0 down stays at the same monthly rate after the 12-month minimum (3.0 clients keep their care-rate step).
 - Ownership: $0 down = after all 12 required full payments and any prorated launch charge; pay upfront & save = once the development fee is paid.
 - Cancellation: during either minimum (12 or 6 full payments), the remaining payments are invoiced as an early-cancellation balance (never charged to the card automatically). After the minimum, 30 days' written notice, final month prorated to the effective date.
 - Premium 24/7: critical emergencies get priority attention around the clock; routine changes follow the normal business-hours schedule. Never advertise guaranteed instant fixes.
@@ -193,7 +195,7 @@ Every package has two ways to pay. Pricing section: "Every package includes" str
 **Main call to action:** "Request Free Web Preview" (no "10-minute chat" wording anywhere).
 
 - Add-ons: photo shoot $150 to $300, logo $150 to $250, QR menu and table tents $75, online ordering or reservations setup $150, email or text club $49/mo, Google Business Profile management only $99/mo.
-- Market context: $0-down managed website plans commonly run about $149 to $599/mo; Google Business Profile management alone commonly runs $125 to $400/mo. Riverbend sits at the friendly low end on purpose. Do not compete with Wix on price; sell "done for you."
+- Market context: $0-down managed website plans commonly run about $149 to $599/mo; Google Business Profile management alone commonly runs $125 to $400/mo. Riverbend sits in the middle of the local market; the upfront build fees are at or below local build prices. Do not compete with Wix on price; sell "done for you."
 - Whenever pricing changes, update **every** place it appears: pricing cards, terms strip, FAQ, service agreement (plan cards, summary boxes, term text, ownership text), chat assistant answers, and the hero or guarantee wording.
 
 ---

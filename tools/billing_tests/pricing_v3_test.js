@@ -116,7 +116,7 @@ const V3={starter:[14900,7900,79900,10900],custom:[24900,11900,149900,17900],pre
 }
 
 /* 6. In-person Square items follow the approved pricing only */
-{ const {B}=load(); B.setV3Live(false);
+{ const {B}=load(); B.setV31Live(false); B.setV3Live(false);
   ok('Before approval the Square item library stays at 2.1',B.catNew_()[0][1]===10900);
   B.setV3Live(true); const n=B.catNew_();
   ok('After approval: 12 new items, $0 down / care rate / development fee / monthly',n.length===12&&n[0][1]===14900&&n[1][1]===10900&&n[2][1]===79900&&n[3][1]===7900&&/Care Rate/.test(n[1][0])&&/Development Fee/.test(n[2][0]));

@@ -7,7 +7,7 @@ B.setFake((m,path,body,env)=>{ if(path.startsWith('/v2/catalog/list')) return {o
 ok('Needs the live key first',B.billing_({action:'billing_catalog'}).error==='notoken');
 H.props.SQUARE_TOKEN_PRODUCTION='x';
 const pv=B.billing_({action:'billing_catalog',apply:false});
-ok('Preview: 12 new Agreement 3.0 items (live pricing)',pv.plan.add.length===12&&pv.plan.add.some(x=>/Care Rate Monthly \$109\.00/.test(x)),JSON.stringify(pv.plan));
+ok('Preview: 9 new Agreement 3.1 items (live pricing, price in the name, no care rate)',pv.plan.add.length===9&&pv.plan.add.some(x=>/^Starter Website - \$0 Down Monthly \$249 \$249\.00$/.test(x))&&!pv.plan.add.some(x=>/Care Rate/.test(x)),JSON.stringify(pv.plan));
 ok('Preview: hides the 4 old plans',pv.plan.hide.length===4&&pv.plan.hide.every(n=>/Essentials|Growth|Partner/.test(n)));
 ok('Preview: QR $60 to $75 and Email club $25 to $49',pv.plan.price.length===2);
 ok('Preview changes nothing',sent===null);
