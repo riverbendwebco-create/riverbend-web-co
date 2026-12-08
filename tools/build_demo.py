@@ -5160,7 +5160,8 @@ body.t-rd{background:#fff;font-family:"DM Sans",Inter,system-ui,sans-serif;color
 .rd-hero.flyer .rd-flyer-stage{padding-top:0}
 .rd:has(.rd-hero.flyer) .rd-links{display:none}
 @media (min-width:900px){.rd-h1br{display:none}}
-@media (min-width:641px){.rd-hero.flyer .rd-flyer-stage{height:calc(100vh - 66px - 172px);height:calc(100svh - 66px - 172px);min-height:420px}}
+/* computers: the flyer spans the full width, edge to edge, like on phones (never cropped) */
+@media (min-width:641px){.rd-hero.flyer .rd-flyer-stage{height:auto;min-height:0;display:block}.rd-hero.flyer .rd-flyer-stage::before{display:none}.rd-hero.flyer .rd-flyer-img{width:100%;max-width:none;max-height:none}}
 .rd-hnav button{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;cursor:pointer;transition:opacity .2s}
 .rd-hnav button:hover{opacity:.72}
 .rd-hnav i{font-family:"Pirata One","UnifrakturCook","Old English Text MT",serif;font-style:normal;font-size:2.1rem;line-height:1}
