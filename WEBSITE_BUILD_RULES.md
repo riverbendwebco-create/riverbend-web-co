@@ -264,3 +264,6 @@ Every package has two ways to pay. Pricing section: "Every package includes" str
 - Data lives in the Apps Script backend (`apps-script/Code.gs`, Demo Studio section): Demos tab in the Riverbend Leads sheet, images in Drive. Password is the `ADMIN_PASSWORD` script property, compared server-side; sessions are 6-hour tokens.
 - Private fields (contact, notes, status) never leave the admin. Demo pages render all text with `textContent`, never `innerHTML`.
 - Demo pages must not invent facts: no fake reviews, awards, years in business or licenses. Only show what was entered.
+
+## Hearth platform integration (required on every customer website)
+Every restaurant website we build must plug into the Hearth platform (orders, POS, loyalty, the app, text/email/push marketing, guest data). **Before design starts and before launch, follow `HEARTH_INTEGRATION.md`.** Short version: load `sdk/embed.js` from the restaurant's Hearth address, every Order button uses `data-hearth-order`, forms use `data-hearth-form`, the menu comes from `data-hearth-menu` or the SDK (never typed prices), link "Get the app" to the Hearth `/store/` page, serve over HTTPS. Run "Check this website" in the Hearth Super admin and clear every required item before launch. A site that skips this breaks ordering, the POS and marketing for that customer.
