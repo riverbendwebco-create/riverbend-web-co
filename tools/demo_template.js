@@ -7087,6 +7087,10 @@ function kabobRefined(C){
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const money=n=>'$'+Number(n).toFixed(2);
   const ORDER=(C.x&&C.x.orderHref)||'/demo/?d=kabob-boys-ordering';
+  /* Hearth platform: when the restaurant's Hearth address is known, every Order button opens real ordering there, and prices stay live. */
+  const HEARTH=((C.x&&C.x.hearth)||new URLSearchParams(location.search).get('hearth')||'').replace(/\/$/,'');
+  if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.appendChild(s); }
+  const ob=(cls,...kids)=>HEARTH?h('button',{type:'button',class:cls,'data-hearth-order':'',onclick:()=>{ if(!window.HearthEmbed) location.href=ORDER; }},...kids):h('a',{class:cls,href:ORDER},...kids);
   if(!document.getElementById('kr-fonts')){ const l=document.createElement('link'); l.id='kr-fonts'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:wght@400;500;600;700&display=swap'; document.head.append(l); }
   const svg=(d,s)=>{ const e=document.createElementNS('http://www.w3.org/2000/svg','svg'); e.setAttribute('viewBox','0 0 24 24'); e.setAttribute('width',s||18); e.setAttribute('height',s||18); e.setAttribute('fill','none'); e.setAttribute('stroke','currentColor'); e.setAttribute('stroke-width','1.8'); e.setAttribute('stroke-linecap','round'); e.setAttribute('stroke-linejoin','round'); e.setAttribute('aria-hidden','true'); e.innerHTML=d; return e; };
   const IC={arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/>'};
@@ -7099,12 +7103,12 @@ function kabobRefined(C){
   /* nav */
   const burger=h('button',{type:'button',class:'kr-burger','aria-label':'Open menu','aria-expanded':'false'},svg(IC.menu,22));
   const links=[['kr-menu','Menu'],['kr-catering','Catering'],['kr-visit','Visit']];
-  const drawer=h('div',{class:'kr-drawer',hidden:true},links.map(([id,t])=>h('button',{type:'button',onclick:()=>{ drawer.hidden=true; burger.setAttribute('aria-expanded','false'); go(id); }},t)),h('a',{class:'kr-btn',href:ORDER},'Order online'));
+  const drawer=h('div',{class:'kr-drawer',hidden:true},links.map(([id,t])=>h('button',{type:'button',onclick:()=>{ drawer.hidden=true; burger.setAttribute('aria-expanded','false'); go(id); }},t)),ob('kr-btn','Order online'));
   burger.addEventListener('click',()=>{ drawer.hidden=!drawer.hidden; burger.setAttribute('aria-expanded',drawer.hidden?'false':'true'); });
   const nav=h('header',{class:'kr-nav'},h('div',{class:'kr-wrap kr-nav-in'},
     h('button',{type:'button',class:'kr-logo',onclick:()=>window.scrollTo({top:0,behavior:RM?'auto':'smooth'})},brand),
     h('nav',{class:'kr-links','aria-label':'Main'},links.map(([id,t])=>h('button',{type:'button',onclick:()=>go(id)},t))),
-    h('a',{class:'kr-btn kr-nav-cta',href:ORDER},'Order online'),burger),drawer);
+    ob('kr-btn kr-nav-cta','Order online'),burger),drawer);
 
   /* hero */
   const heroPic=((C.items.find(i=>/chicken tikka/i.test(i.name))||C.items.find(i=>i.photo)||{}).photo||'').replace(/w=\d+/,'w=1600'); const heroBg=h('div',{class:'kr-hero-bg','aria-hidden':'true'}); bg(heroBg,heroPic||C.hero,'linear-gradient(180deg,rgba(14,12,10,.55) 0%,rgba(14,12,10,.35) 38%,rgba(14,12,10,.92) 100%)');
@@ -7112,7 +7116,7 @@ function kabobRefined(C){
     h('p',{class:'kr-eyebrow'},C.city||'Frederick, Maryland'),
     h('h1',null,'Flame-grilled kabobs,',h('br'),h('em',null,'fresh-baked naan.')),
     h('p',{class:'kr-lead'},C.tag||''),
-    h('div',{class:'kr-cta'},h('a',{class:'kr-btn',href:ORDER},'Order online',svg(IC.arrow,18)),h('button',{type:'button',class:'kr-btn line',onclick:()=>go('kr-menu')},'See the menu')),
+    h('div',{class:'kr-cta'},ob('kr-btn','Order online',svg(IC.arrow,18)),h('button',{type:'button',class:'kr-btn line',onclick:()=>go('kr-menu')},'See the menu')),
     h('div',{class:'kr-facts'},
       h('div',null,h('b',null,open?'Open today':'Today'),h('span',null,C.today||'See hours')),
       C.tel?h('a',{href:C.tel},h('b',null,'Call'),h('span',null,C.phoneTxt)):null,
@@ -7120,7 +7124,7 @@ function kabobRefined(C){
 
   /* signatures */
   const dish=i=>h('article',{class:'kr-dish rv'},h('div',{class:'kr-dish-ph',style:'background-image:url("'+C.itemPic(i)+'")',role:'img','aria-label':i.name}),
-    h('div',{class:'kr-dish-t'},h('h3',null,i.name.replace(/^#\d+\s*/,'')),h('span',null,money(i.price))),h('p',null,short(i.desc||'',92)));
+    h('div',{class:'kr-dish-t'},h('h3',null,i.name.replace(/^#\d+\s*/,'')),h('span',{'data-hearth-price':i.name},money(i.price))),h('p',null,short(i.desc||'',92)));
   const sigSec=sig.length?h('section',{class:'kr-sec',id:'kr-signature'},h('div',{class:'kr-wrap'},
     h('div',{class:'kr-head rv'},h('h2',null,'From the grill'),h('p',null,'Cooked over open flame, served on seasoned rice with fresh naan, chana and salad.')),
     h('div',{class:'kr-dishes'},sig.map(dish)))):null;
@@ -7129,8 +7133,8 @@ function kabobRefined(C){
   const gnav=h('div',{class:'kr-gnav'},h('div',{class:'kr-wrap'},G.names.map(n=>h('button',{type:'button',onclick:()=>go('kr-g-'+n.replace(/\W+/g,'-'))},n))));
   const menu=h('section',{class:'kr-sec kr-menu',id:'kr-menu'},h('div',{class:'kr-wrap'},h('div',{class:'kr-head rv'},h('h2',null,'The menu'),h('p',null,'Prepared fresh to order. Ask us about spice level, any plate can be made mild.'))),gnav,
     h('div',{class:'kr-wrap'},G.names.map(n=>h('div',{class:'kr-group rv',id:'kr-g-'+n.replace(/\W+/g,'-')},h('h3',null,n),
-      h('ul',null,G.map[n].map(i=>h('li',null,h('div',{class:'kr-row'},h('span',{class:'kr-name'},i.name),h('i',{'aria-hidden':'true'}),h('span',{class:'kr-price'},money(i.price))),i.desc?h('p',null,short(i.desc,150)):null)))))),
-    h('div',{class:'kr-cta kr-center'},h('a',{class:'kr-btn',href:ORDER},'Order online',svg(IC.arrow,18))));
+      h('ul',null,G.map[n].map(i=>h('li',{'data-hearth-item':''},h('div',{class:'kr-row'},h('span',{class:'kr-name'},i.name),h('i',{'aria-hidden':'true'}),h('span',{class:'kr-price','data-hearth-price':i.name},money(i.price))),i.desc?h('p',null,short(i.desc,150)):null)))))),
+    h('div',{class:'kr-cta kr-center'},ob('kr-btn','Order online',svg(IC.arrow,18))));
 
   /* story */
   const about=h('section',{class:'kr-sec kr-story'},h('div',{class:'kr-wrap kr-story-in'},
@@ -7147,7 +7151,7 @@ function kabobRefined(C){
     h('div',{class:'rv'},h('h2',null,'Visit us'),h('p',{class:'kr-addr'},[C.addr,C.city].filter(Boolean).join(', ')),
       h('div',{class:'kr-cta'},C.maps?h('a',{class:'kr-btn',href:C.maps,target:'_blank',rel:'noopener'},svg(IC.pin,18),'Get directions'):null,C.tel?h('a',{class:'kr-btn line',href:C.tel},C.phoneTxt):null)),
     h('div',{class:'kr-hours rv'},h('h3',null,'Hours'),hoursRows(C))));
-  const foot=h('footer',{class:'kr-foot'},h('div',{class:'kr-wrap'},h('span',null,'© '+new Date().getFullYear()+' '+brand),h('span',null,'Halal. Frederick, Maryland.')));
+  const foot=h('footer',{class:'kr-foot'},h('div',{class:'kr-wrap'},h('span',null,'© '+new Date().getFullYear()+' '+brand),h('span',null,'Halal. Frederick, Maryland.'),HEARTH?h('a',{href:HEARTH+'/store/'},'Get the app and rewards'):null));
 
   const page=h('div',{class:'kr'},nav,h('main',null,hero,sigSec,menu,about,cat,visit),foot);
   const onScroll=()=>nav.classList.toggle('solid',scrollY>40); addEventListener('scroll',onScroll,{passive:true}); onScroll();
