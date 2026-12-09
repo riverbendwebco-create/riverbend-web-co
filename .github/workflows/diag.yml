@@ -8,7 +8,7 @@ jobs:
     steps:
       - run: |
           for i in $(seq 1 30); do
-            n=$(curl -s "https://riverbendwebco.com/book/?v=$RANDOM" | grep -c 'id="back" href="/#o2-menu"' || true)
+            n=$(curl -s "https://riverbendwebco.com/?v=$RANDOM" | grep -c '274-4238' || true)
             [ "$n" -gt 0 ] && break; sleep 10
           done
-          echo "LIVE $n"
+          echo "LIVE $n OLD $(curl -s "https://riverbendwebco.com/?v=$RANDOM" | grep -c '271-4238' || true)"
