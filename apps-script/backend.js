@@ -28,6 +28,7 @@ function doPost(e) {
     if (data.action) return json_(studio_(data)); // Demo Studio (password protected)
     if (data._honey) return json_({ ok: true }); // bot trap: pretend success
     if (!throttle_()) return json_({ ok: false, error: 'busy' });
+    if (data.kind === 'booking') return json_(bookCall_(data.fields || {})); // /book/ page: pick a date and time
 
     var kind = data.kind === 'agreement' ? 'agreement' : data.kind === 'custom' ? 'custom' : 'lead';
     var f = clean_(data.fields || {});
@@ -82,7 +83,8 @@ function doPost(e) {
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.action === 'version') return json_({ ok: true, billing: BILL_VERSION, restaurant: REST_V });
+  if (p.action === 'version') return json_({ ok: true, billing: BILL_VERSION, restaurant: REST_V, book: BOOK_V });
+  if (p.action === 'book_taken') { try { return json_(bookTaken_()); } catch (eb) { console.error(eb); return json_({ ok: false, error: 'server' }); } }
   if (p.action === 'unsub') { try { return json_(outUnsub_(String(p.t || ''))); } catch (eu) { console.error(eu); return json_({ ok: false, error: 'server' }); } }
   if (p.action === 'demo_view') { try { return json_(demoView_(String(p.slug || ''), String(p.dev || ''))); } catch (ev) { console.error(ev); return json_({ ok: false }); } }
   if (p.action === 'demo') {
@@ -4506,3 +4508,109 @@ function restMark_(d) {
   CacheService.getScriptCache().remove('rst_' + d.order);
   return { ok: true, state: to };
 }
+
+/* ===================== BOOKINGS (/book/) =====================
+   "Get started" on a plan opens riverbendwebco.com/book/: the visitor picks any date and time
+   (open 24/7, 30-minute slots) and leaves a name, business and an email or phone number.
+   Saved to the "Bookings" tab of the Riverbend Leads sheet, emailed to the owner with a calendar
+   file, and confirmed to the visitor by email when they gave one. A slot is taken once; set a
+   row's Status to "Canceled" to free it. No agreement, no charge. */
+var BOOK_V = '2026-12-09a';
+var BOOK_HEAD = ['Submitted', 'Call time (Central)', 'Name', 'Business', 'Email', 'Phone', 'Plan', 'Their time zone', 'Their local time', 'Status', 'Slot (UTC)'];
+var BOOK_PLANS = { starter: 'Starter', custom: 'Custom', premium: 'Premium' };
+
+function bookPlanText_(k) {
+  var pk = billPlanKey_(k);
+  if (!pk) return 'Not sure yet';
+  return BOOK_PLANS[pk.tier] + (pk.pay === 'zero' ? ', $0 down' : ', pay upfront and save');
+}
+function bookSheet_() {
+  var ss = ss_(), sh = ss.getSheetByName('Bookings');
+  if (!sh) {
+    sh = ss.insertSheet('Bookings'); sh.appendRow(BOOK_HEAD); sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, BOOK_HEAD.length).setFontWeight('bold').setBackground('#0F172A').setFontColor('#FFFFFF');
+  }
+  return sh;
+}
+function bookTakenList_() {
+  var sh = ss_().getSheetByName('Bookings');
+  if (!sh || sh.getLastRow() < 2) return [];
+  var now = Date.now();
+  return sh.getRange(2, 1, sh.getLastRow() - 1, BOOK_HEAD.length).getValues().filter(function (r) {
+    return !/cancel/i.test(String(r[9])) && new Date(String(r[10])).getTime() > now;
+  }).map(function (r) { return String(r[10]); });
+}
+function bookTaken_() {
+  var c = CacheService.getScriptCache(), hit = c.get('book_taken');
+  if (hit) return { ok: true, taken: JSON.parse(hit) };
+  var list = bookTakenList_();
+  c.put('book_taken', JSON.stringify(list), 120);
+  return { ok: true, taken: list };
+}
+function bookIcs_(d, title, desc) {
+  var f = function (x) { return Utilities.formatDate(x, 'UTC', "yyyyMMdd'T'HHmmss'Z'"); };
+  var e = function (t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); };
+  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Riverbend Web Co.//Booking//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    'UID:' + Utilities.getUuid() + '@riverbendwebco.com', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(d), 'DTEND:' + f(new Date(d.getTime() + 30 * 60000)),
+    'SUMMARY:' + e(title), 'DESCRIPTION:' + e(desc), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  return Utilities.newBlob(ics, 'text/calendar', 'riverbend-booking.ics');
+}
+function bookCall_(raw) {
+  var f = clean_(raw), un = unesc_;
+  var name = un(f['Name'] || '').slice(0, 120), biz = un(f['Business'] || '').slice(0, 120), reach = un(f['Email or Phone'] || '').trim();
+  if (!name || !biz || !reach) return { ok: false, error: 'missing' };
+  var email = /@/.test(reach) ? reach : '', digits = email ? '' : reach.replace(/\D/g, '');
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, error: 'email' };
+  if (!email && !(digits.length === 10 || (digits.length === 11 && digits[0] === '1'))) return { ok: false, error: 'phone' };
+  var iso = String(raw['Slot'] || ''), d = new Date(iso);
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:00(\.000)?Z$/.test(iso) || isNaN(d.getTime()) || d.getUTCMinutes() % 30) return { ok: false, error: 'slot' };
+  var now = Date.now();
+  if (d.getTime() < now + 10 * 60000 || d.getTime() > now + 95 * 86400000) return { ok: false, error: 'slot' };
+  iso = d.toISOString();
+  var tz = String(raw['Time Zone'] || ''); if (!/^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$/.test(tz)) tz = '';
+  var plan = bookPlanText_(un(f['Plan'] || ''));
+  var central = Utilities.formatDate(d, 'America/Chicago', "EEEE, MMMM d, yyyy 'at' h:mm a z");
+  var local = central;
+  if (tz) { try { local = Utilities.formatDate(d, tz, "EEEE, MMMM d, yyyy 'at' h:mm a z"); } catch (et) { tz = ''; } }
+  var safe = function (v) { v = String(v || ''); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return { ok: false, error: 'busy' };
+  try {
+    if (bookTakenList_().indexOf(iso) >= 0) return { ok: false, error: 'taken' };
+    bookSheet_().appendRow([new Date(), central, safe(name), safe(biz), safe(email), digits ? safe(reach) : '', plan, tz || 'Not given', local, 'Booked', iso]);
+    SpreadsheetApp.flush();
+    CacheService.getScriptCache().remove('book_taken');
+  } finally { lock.releaseLock(); }
+  var h = esc_, actions = [];
+  if (email) actions.push(btn_('mailto:' + email + '?subject=' + encodeURIComponent('Your Riverbend Web Co. booking'), 'Email ' + h(first_(name)), true));
+  if (digits) { var t10 = digits.slice(-10); actions.push(btn_('tel:+1' + t10, 'Call ' + h(first_(name)), true)); actions.push(btn_('sms:+1' + t10, 'Text', false)); }
+  actions.push(btn_(ss_().getUrl() + '#gid=' + bookSheet_().getSheetId(), 'Open bookings', false));
+  var rows = [['Call time', h(central)], ['Their time', tz && local !== central ? h(local) : ''], ['Name', h(name)], ['Business', h(biz)], [email ? 'Email' : 'Phone', h(reach)], ['Plan', h(plan)]];
+  var html = layout_({ label: 'New booking', title: h(biz), sub: h(name) + ' &middot; booked ' + now_(), actions: actions, rows: rows,
+    steps: ['Add the attached calendar file so the time is on your calendar.', 'Reach out at the booked time by ' + (email ? 'email or video call' : 'phone') + '.', 'Walk them through the plan, then send the service agreement.'] });
+  var ics = bookIcs_(d, 'Riverbend call: ' + biz + ' (' + name + ')', name + '\n' + biz + '\n' + reach + '\nPlan: ' + plan);
+  var opts = { to: OWNER_EMAIL, subject: 'New booking: ' + biz + ', ' + Utilities.formatDate(d, 'America/Chicago', "EEE MMM d, h:mm a z"), htmlBody: html,
+    body: 'New booking\n\n' + plain_([['Call time', central], ['Their time', tz && local !== central ? local : ''], ['Name', name], ['Business', biz], [email ? 'Email' : 'Phone', reach], ['Plan', plan]]),
+    name: 'Riverbend Web Co.', attachments: [ics] };
+  if (email) opts.replyTo = email;
+  MailApp.sendEmail(opts);
+  if (email) {
+    try {
+      var chtml = '<!doctype html><html><body style="margin:0;padding:24px 12px;background:#FFFFFF;font-family:Georgia,serif;color:#0F172A">' +
+        '<div style="max-width:560px;margin:0 auto;border:1px solid #E2E8F0;border-radius:4px">' +
+        '<div style="background:#0F172A;color:#FFFFFF;padding:18px 26px;font-size:17px;font-weight:700">Riverbend <span style="color:#60A5FA">Web Co.</span></div>' +
+        '<div style="padding:28px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6">' +
+        '<p style="margin:0 0 14px">Hi ' + h(first_(name)) + ',</p>' +
+        '<p style="margin:0 0 14px">Thanks for booking a time with Riverbend Web Co. You are all set for:</p>' +
+        '<p style="margin:0 0 14px;font-size:18px;font-weight:700;color:#0052CC">' + h(local) + '</p>' +
+        '<p style="margin:0 0 14px">We will reach out then to go over your plan (' + h(plan) + ') and get the website for ' + h(biz) + ' started. The attached calendar file adds it to your calendar.</p>' +
+        '<p style="margin:0 0 14px">Need a different time? Just reply to this email.</p>' +
+        '<p style="margin:0">Riverbend Web Co.<br>Dubuque, Iowa</p></div></div></body></html>';
+      MailApp.sendEmail({ to: email, subject: 'You are booked with Riverbend Web Co.', htmlBody: chtml,
+        body: 'Hi ' + first_(name) + ',\n\nThanks for booking a time with Riverbend Web Co. You are all set for:\n\n' + local + '\n\nWe will reach out then to go over your plan (' + plan + ') and get the website for ' + biz + ' started. The attached calendar file adds it to your calendar.\n\nNeed a different time? Just reply to this email.\n\nRiverbend Web Co.\nDubuque, Iowa',
+        name: 'Riverbend Web Co.', replyTo: OWNER_EMAIL, attachments: [bookIcs_(d, 'Riverbend Web Co. call', 'Your call with Riverbend Web Co. about the website for ' + biz + '.')] });
+    } catch (ec) { console.error(ec); }
+  }
+  return { ok: true, when: local };
+}
+

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book a time | Riverbend Web Co.</title>
+<meta name="description" content="Pick any date and time to get your Riverbend Web Co. website started.">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F172A;--ink2:#1E293B;--blue:#0052CC;--sky:#60A5FA;--line:#E2E8F0;--mut:#64748B;--hd:'Lora',Georgia,serif;--bd:'Manrope',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--bd);color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.top{background:var(--ink);color:#fff}
+.top-in{max-width:1120px;margin:0 auto;padding:0 28px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:1.02rem;letter-spacing:.01em}
+.brand svg{height:34px;width:auto}
+.top a.back{font-weight:600;font-size:.92rem;text-decoration:none;color:#CBD5E1;border-bottom:1px solid rgba(203,213,225,.35);padding-bottom:2px}
+.top a.back:hover{color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:56px 28px 90px;display:grid;grid-template-columns:340px 1fr;gap:64px;align-items:start}
+.intro h1{font-family:var(--hd);font-weight:500;font-size:2.6rem;line-height:1.08;letter-spacing:-.01em}
+.intro>p{color:#334155;margin-top:16px;font-size:1.02rem}
+.plan{margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.plan label{display:block;font-weight:700;font-size:.9rem;margin-bottom:8px}
+.plan .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.next{margin-top:28px;list-style:none;display:grid;gap:16px}
+.next li{display:grid;grid-template-columns:14px 1fr;gap:14px;font-size:.96rem;color:#334155}
+.next li::before{content:"";width:10px;height:10px;background:var(--blue);margin-top:7px}
+.next b{color:var(--ink)}
+.open{margin-top:30px;display:flex;align-items:center;gap:12px;font-weight:700}
+.open svg{flex:none;color:var(--blue)}
+.card{border:1px solid var(--line);border-radius:4px;background:#fff}
+.step{padding:30px 34px;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step h2{font-family:var(--hd);font-weight:500;font-size:1.5rem;display:flex;align-items:baseline;gap:12px}
+.step h2 span{font-family:var(--bd);font-weight:800;font-size:.95rem;color:var(--blue)}
+.step .note{color:var(--mut);font-size:.9rem;margin-top:4px}
+/* calendar */
+.cal{margin-top:20px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-h b{font-size:1.05rem;font-weight:800}
+.cal-h div{display:flex;gap:6px}
+.nav-b{width:40px;height:40px;border:1px solid var(--line);border-radius:4px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.nav-b:hover:not(:disabled){border-color:var(--ink)}
+.nav-b:disabled{opacity:.35;cursor:default}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{text-align:center;font-weight:700;font-size:.8rem;color:var(--mut);padding:4px 0}
+.day{height:48px;border:1px solid var(--line);border-radius:4px;background:#fff;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.day:hover:not(:disabled){border-color:var(--blue)}
+.day:disabled{border-color:transparent;color:#CBD5E1;cursor:default}
+.day.today{box-shadow:inset 0 -3px 0 var(--sky)}
+.day.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:none}
+.day.blank{visibility:hidden}
+/* times */
+.times-empty{margin-top:18px;color:var(--mut)}
+.tgroup{margin-top:20px}
+.tgroup h3{font-size:.95rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.tgroup h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{height:44px;border:1px solid var(--line);border-radius:4px;background:#fff;font-weight:700;font-size:.92rem;cursor:pointer}
+.slot:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.slot:disabled{color:#CBD5E1;text-decoration:line-through;cursor:default}
+.slot.on{background:var(--blue);border-color:var(--blue);color:#fff}
+/* form */
+.fields{margin-top:20px;display:grid;gap:16px}
+.f label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.f input,.f select,.plan select{width:100%;height:48px;border:1px solid #CBD5E1;border-radius:4px;padding:0 14px;background:#fff;font-size:1rem}
+.f input:focus,.f select:focus,.plan select:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+.f small{display:block;color:var(--mut);font-size:.82rem;margin-top:5px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sum{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-weight:700;display:flex;align-items:center;gap:12px;min-height:24px}
+.sum svg{flex:none;color:var(--blue)}
+.sum.empty{color:var(--mut);font-weight:500}
+.go{margin-top:18px;width:100%;height:52px;border:0;border-radius:4px;background:var(--blue);color:#fff;font-weight:800;font-size:1.02rem;cursor:pointer}
+.go:hover{background:#0047B3}
+.go:disabled{background:#94A3B8;cursor:default}
+.err{margin-top:12px;color:#B91C1C;font-weight:700;font-size:.92rem}
+.fine{margin-top:12px;color:var(--mut);font-size:.82rem}
+/* done */
+.done{padding:56px 40px;text-align:center}
+.done .ck{width:56px;height:56px;margin:0 auto 22px;background:var(--blue);color:#fff;display:grid;place-items:center;border-radius:4px}
+.done h2{font-family:var(--hd);font-weight:500;font-size:2.1rem}
+.done .when{margin-top:14px;font-size:1.25rem;font-weight:800;color:var(--blue)}
+.done p{margin:14px auto 0;max-width:460px;color:#334155}
+.done .acts{margin-top:28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:4px;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:#fff;font-size:.95rem}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.foot{background:var(--ink);color:#94A3B8;font-size:.85rem}
+.foot div{max-width:1120px;margin:0 auto;padding:22px 28px}
+@media (max-width:900px){
+ .wrap{grid-template-columns:1fr;gap:34px;padding:34px 18px 70px}
+ .intro h1{font-size:2.1rem}
+ .step{padding:24px 18px}
+ .tgrid{grid-template-columns:repeat(3,1fr)}
+ .day{height:44px}
+ .days{gap:4px}
+ .top-in{padding:0 18px;height:64px}
+ .brand span{display:none}
+}
+@media (max-width:360px){.tgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!--RW_LOGOS-->
+<header class="top"><div class="top-in">
+  <a class="brand" href="/"><svg viewBox="0 0 1115 562" role="img" aria-label="Riverbend Web Co. logo"><use href="#rw-light"/></svg><span>Riverbend Web Co.</span></a>
+  <a class="back" href="/signup/#pricing">Back to plans</a>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Book a time to get started</h1>
+    <p>Pick any day and time that works for you. We will reach out right then to go over your plan, answer your questions and get your website started.</p>
+    <div class="plan">
+      <label for="planTier">Your plan</label>
+      <div class="row">
+        <select id="planTier" aria-label="Plan">
+          <option value="starter">Starter</option>
+          <option value="custom">Custom</option>
+          <option value="premium">Premium</option>
+          <option value="">Not sure yet</option>
+        </select>
+        <select id="planPay" aria-label="Payment option">
+          <option value="zero">$0 down</option>
+          <option value="once">Pay upfront and save</option>
+        </select>
+      </div>
+    </div>
+    <ul class="next">
+      <li><span><b>Pick a time.</b> Any date, any hour.</span></li>
+      <li><span><b>We reach out.</b> At the time you chose, by the email or phone number you leave.</span></li>
+      <li><span><b>Get started.</b> We walk you through the plan and the service agreement. Nothing is charged by booking.</span></li>
+    </ul>
+    <div class="open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open 7 days a week, 24 hours a day</div>
+  </section>
+
+  <section class="card" id="card">
+    <form id="bk" novalidate>
+      <div class="step">
+        <h2><span>1</span>Pick a date</h2>
+        <div class="cal">
+          <div class="cal-h"><b id="mon"></b><div>
+            <button type="button" class="nav-b" id="prev" aria-label="Previous month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" class="nav-b" id="nxt" aria-label="Next month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div></div>
+          <div class="days" id="days" role="grid" aria-label="Choose a date"></div>
+        </div>
+      </div>
+      <div class="step">
+        <h2><span>2</span>Pick a time</h2>
+        <p class="note" id="tzNote"></p>
+        <div id="times"><p class="times-empty">Choose a date first.</p></div>
+      </div>
+      <div class="step">
+        <h2><span>3</span>Your details</h2>
+        <div class="fields">
+          <div class="f"><label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="120" required></div>
+          <div class="f"><label for="bz">Business name</label><input id="bz" autocomplete="organization" maxlength="120" required></div>
+          <div class="f"><label for="ct">Email or phone number</label><input id="ct" autocomplete="email" inputmode="email" maxlength="120" required><small>We will use this to reach you at your booked time.</small></div>
+          <div class="hp" aria-hidden="true"><label for="hpf">Leave blank</label><input id="hpf" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <div class="sum empty" id="sum">Pick a date and time above.</div>
+        <button type="submit" class="go" id="go">Book my time</button>
+        <p class="err" id="err" role="alert" hidden></p>
+        <p class="fine">Booking is free. You are not signing anything or being charged.</p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot"><div>Riverbend Web Co. is a DBA of Outlaw Nightfall LLC, Dubuque, Iowa.</div></footer>
+
+<script>
+(function(){
+const API='https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec';
+const $=s=>document.querySelector(s);
+const tz=(()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){ return ''; } })();
+const tzName=(()=>{ try{ return new Intl.DateTimeFormat('en-US',{timeZoneName:'long'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName').value; }catch(e){ return 'your time zone'; } })();
+$('#tzNote').textContent='Times are shown in '+tzName+'.';
+
+/* plan from the link: ?plan=custom-zero */
+const pk=(new URLSearchParams(location.search).get('plan')||'').match(/^(starter|custom|premium)-(zero|once)$/);
+if(pk){ $('#planTier').value=pk[1]; $('#planPay').value=pk[2]; }
+const syncPay=()=>{ $('#planPay').hidden=!$('#planTier').value; };
+$('#planTier').addEventListener('change',syncPay); syncPay();
+const planKey=()=>$('#planTier').value?$('#planTier').value+'-'+$('#planPay').value:'';
+
+/* calendar: today through 90 days out */
+const MAXD=90, today=new Date(); today.setHours(0,0,0,0);
+const last=new Date(today); last.setDate(last.getDate()+MAXD);
+let view=new Date(today.getFullYear(),today.getMonth(),1), pick=null, slot=null, taken=new Set();
+const same=(a,b)=>a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+function drawCal(){
+  $('#mon').textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  $('#prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  $('#nxt').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last;
+  const g=$('#days'); g.replaceChildren();
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>{ const e=document.createElement('div'); e.className='dow'; e.textContent=d; g.append(e); });
+  for(let i=0;i<view.getDay();i++){ const e=document.createElement('div'); e.className='day blank'; g.append(e); }
+  const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let i=1;i<=n;i++){
+    const d=new Date(view.getFullYear(),view.getMonth(),i), b=document.createElement('button');
+    b.type='button'; b.className='day'+(same(d,today)?' today':'')+(same(d,pick)?' on':''); b.textContent=i;
+    b.setAttribute('aria-label',d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}));
+    b.disabled=d<today||d>last||!slotsFor(d).some(s=>!s.off);
+    b.addEventListener('click',()=>{ pick=d; if(slot&&!same(slot,d)) slot=null; drawCal(); drawTimes(); summary();
+      if(matchMedia('(max-width:900px)').matches) $('#times').scrollIntoView({behavior:'smooth',block:'start'}); });
+    g.append(b);
+  }
+}
+$('#prev').addEventListener('click',()=>{ view=new Date(view.getFullYear(),view.getMonth()-1,1); drawCal(); });
+$('#nxt').addEventListener('click',()=>{ view=new Date(view.getFullYear(),view.getMonth()+1,1); drawCal(); });
+
+/* every 30 minutes, all day; earliest is 30 minutes from now */
+function slotsFor(d){
+  const out=[], soon=Date.now()+30*60000;
+  for(let m=0;m<1440;m+=30){ const t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m); if(t.getDate()!==d.getDate()) continue;
+    out.push({t,off:t.getTime()<soon||taken.has(t.toISOString())}); }
+  return out;
+}
+const GROUPS=[['Morning',6,12],['Afternoon',12,17],['Evening',17,24],['Overnight',0,6]];
+function drawTimes(){
+  const box=$('#times'); box.replaceChildren();
+  if(!pick){ const p=document.createElement('p'); p.className='times-empty'; p.textContent='Choose a date first.'; box.append(p); return; }
+  const all=slotsFor(pick);
+  GROUPS.forEach(([name,a,z])=>{
+    const list=all.filter(s=>s.t.getHours()>=a&&s.t.getHours()<z); if(!list.length||list.every(s=>s.off)) return;
+    const w=document.createElement('div'); w.className='tgroup'; const h=document.createElement('h3'); h.textContent=name; const g=document.createElement('div'); g.className='tgrid';
+    list.forEach(s=>{ const b=document.createElement('button'); b.type='button'; b.className='slot'+(slot&&slot.getTime()===s.t.getTime()?' on':'');
+      b.textContent=s.t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); b.disabled=s.off;
+      b.addEventListener('click',()=>{ slot=s.t; drawTimes(); summary(); }); g.append(b); });
+    w.append(h,g); box.append(w);
+  });
+}
+const fmt=t=>t.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+function summary(){
+  const s=$('#sum');
+  if(!slot){ s.className='sum empty'; s.textContent=pick?'Now pick a time.':'Pick a date and time above.'; return; }
+  s.className='sum'; s.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  s.append(document.createTextNode(fmt(slot)));
+}
+
+/* times other people already booked */
+function loadTaken(){
+  return fetch(API+'?action=book_taken',{cache:'no-store'}).then(r=>r.json()).then(j=>{ if(j&&j.ok&&Array.isArray(j.taken)) taken=new Set(j.taken); }).catch(()=>{})
+    .then(()=>{ if(slot&&taken.has(slot.toISOString())) slot=null; drawCal(); drawTimes(); summary(); });
+}
+
+/* send */
+const err=m=>{ const e=$('#err'); e.textContent=m; e.hidden=!m; };
+$('#ct').addEventListener('input',e=>{ const v=e.target.value; e.target.setAttribute('inputmode',/^[\d\s()+.-]+$/.test(v)&&v?'tel':'email'); });
+$('#bk').addEventListener('submit',e=>{
+  e.preventDefault(); err('');
+  const nm=$('#nm').value.trim(), bz=$('#bz').value.trim(), ct=$('#ct').value.trim(), dg=ct.replace(/\D/g,'');
+  if(!slot) return err('Pick a date and a time first.');
+  if(!nm) return (err('Add your name.'),$('#nm').focus());
+  if(!bz) return (err('Add your business name.'),$('#bz').focus());
+  const isEm=/@/.test(ct);
+  if(isEm?!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ct):!(dg.length===10||(dg.length===11&&dg[0]==='1'))) return (err('Enter a valid email or a 10-digit phone number.'),$('#ct').focus());
+  if(slot.getTime()<Date.now()+10*60000){ slot=null; drawTimes(); summary(); return err('That time just passed. Pick another one.'); }
+  const go=$('#go'); go.disabled=true; go.textContent='Booking...';
+  const body={kind:'booking',fields:{'Name':nm,'Business':bz,'Email or Phone':ct,'Plan':planKey(),'Slot':slot.toISOString(),'Time Zone':tz}};
+  if($('#hpf').value) body._honey=1;
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json()).then(j=>{
+    if(j&&j.ok) return done(nm,bz,ct,isEm);
+    if(j&&j.error==='taken'){ taken.add(slot.toISOString()); slot=null; drawCal(); drawTimes(); summary(); throw new Error('Someone just booked that time. Please pick another one.'); }
+    throw new Error(j&&j.error==='busy'?'We are getting a lot of bookings right now. Try again in a minute.':'That did not go through. Check your details and try again.');
+  }).catch(x=>{ err(x&&x.message&&!/fetch|json|network/i.test(x.message)?x.message:'That did not go through. Check your connection and try again.'); go.disabled=false; go.textContent='Book my time'; });
+});
+
+function done(nm,bz,ct,isEm){
+  const c=$('#card'); c.replaceChildren(); const d=document.createElement('div'); d.className='done';
+  d.innerHTML='<div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2></h2><div class="when"></div><p class="msg"></p><div class="acts"><a class="btn pri" id="ics" href="#" download="riverbend-booking.ics">Add to my calendar</a><a class="btn" href="/">Back to home</a></div>';
+  d.querySelector('h2').textContent='You are booked, '+nm.split(' ')[0]+'.';
+  d.querySelector('.when').textContent=fmt(slot);
+  d.querySelector('.msg').textContent='We will reach out at that time '+(isEm?'at '+ct:'by phone at '+(()=>{ const d=ct.replace(/\D/g,'').slice(-10); return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6); })())+' to get the website for '+bz+' started.'+(isEm?' A confirmation is on its way to your inbox.':'');
+  const z=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Riverbend Web Co.//Booking//EN','BEGIN:VEVENT','UID:'+Date.now()+'@riverbendwebco.com','DTSTAMP:'+z(new Date()),'DTSTART:'+z(slot),'DTEND:'+z(new Date(slot.getTime()+30*60000)),'SUMMARY:Riverbend Web Co. call','DESCRIPTION:Your call with Riverbend Web Co. about your new website.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  d.querySelector('#ics').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  c.append(d); c.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+drawCal(); drawTimes(); loadTaken();
+})();
+</script>
+</body>
+</html>

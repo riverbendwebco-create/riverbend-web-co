@@ -247,7 +247,7 @@ function openSignup(plan){ agFrom=document.activeElement;
   agw.classList.remove('ready'); agw.hidden=false; agw.append(agFrame); document.documentElement.classList.add('os-lock'); }
 function closeSignup(){ agw.hidden=true; agw.classList.remove('ready'); if(agFrame){ agFrame.remove(); agFrame=null; } document.documentElement.classList.remove('os-lock'); if(agFrom) agFrom.focus(); }
 addEventListener('message',e=>{ if(e.origin===location.origin && e.data && e.data.rb==='agree-close') closeSignup(); });
-document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>openSignup(b.dataset.plan+(pcs.classList.contains('once')?'-once':'-zero'))));
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{ location.href='/book/?plan='+b.dataset.plan+(pcs.classList.contains('once')?'-once':'-zero'); }));
 document.querySelectorAll('[data-talk]').forEach(b=>b.addEventListener('click',()=>{ const s=$('#fPlan'); if(s) s.value='Custom app or software'; document.getElementById('o2-res').scrollIntoView({behavior:'smooth',block:'start'}); }));
 
 const WORK=[

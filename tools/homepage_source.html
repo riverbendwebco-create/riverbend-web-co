@@ -3418,7 +3418,7 @@ function rbReadFile(f){ return new Promise((res,rej)=>{ const r=new FileReader()
     function runAction(a){
       if(a[1]==='go'){ close(); const t=document.querySelector(a[2]); if(t) window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'}); }
       else if(a[1]==='demo'){ close(); const c=document.querySelector('[data-demo="'+a[2]+'"]'); if(c) c.click(); }
-      else if(a[1]==='agree'){ close(); const b=document.querySelector('[data-agree="'+a[2]+'"]'); if(b) b.click(); }
+      else if(a[1]==='agree'){ close(); if(a[2]&&!document.documentElement.classList.contains('rb-embed')){ location.href='/book/?plan='+encodeURIComponent(a[2]); return; } const b=document.querySelector('[data-agree="'+a[2]+'"]'); if(b) b.click(); }
     }
     function typing(){ const r=row('bot'); r.innerHTML=av()+'<div class="rba-typing"><i></i><i></i><i></i></div>'; log.appendChild(r); log.scrollTop=log.scrollHeight; return r; }
     // ---- abuse limits: length cap, control-char strip, rate limit, per-session cap
@@ -3769,7 +3769,8 @@ function rbReadFile(f){ return new Promise((res,rej)=>{ const r=new FileReader()
   }
   const EMBED=document.documentElement.classList.contains('rb-embed');
   function closeAgree(){ ag.classList.remove('open'); document.body.style.overflow=''; if(EMBED){ try{ parent.postMessage({rb:'agree-close'},location.origin); }catch(_){} return; } if(agLast) agLast.focus(); }
-  $$('[data-agree]').forEach(b=>b.addEventListener('click',()=>openAgree(b.dataset.agree||null)));
+  /* Choosing a plan opens the booking page (/book/); the agreement itself stays one click away ("View & Sign", and in the /sales embed). */
+  $$('[data-agree]').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.tierBtn&&!EMBED){ location.href='/book/?plan='+encodeURIComponent(b.dataset.agree||''); return; } openAgree(b.dataset.agree||null); }));
   $('#agClose').addEventListener('click',closeAgree);
   if(EMBED){ let pk=null; try{ pk=new URLSearchParams(location.search).get('plan'); }catch(_){} openAgree(pk); }
   ag.addEventListener('click',e=>{ if(e.target===ag) closeAgree(); });
