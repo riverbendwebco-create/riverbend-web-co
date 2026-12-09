@@ -219,7 +219,8 @@
    "memberCard": "/dd/img/member-card-carbon.webp",
    "appIcon": "/dd/img/app-icon-v2.png",
    "cardFlowS": "/dd/img/card-flow-s.png",
-   "cardFlowB": "/dd/img/card-flow-b.png"
+   "cardFlowB": "/dd/img/card-flow-b.png",
+   "heroWide": "/dd/img/hero-wide.webp"
   },
   "faq": [
    [
