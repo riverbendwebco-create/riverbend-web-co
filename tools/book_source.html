@@ -111,7 +111,7 @@ a{color:inherit}
 <!--RW_LOGOS-->
 <header class="top"><div class="top-in">
   <a class="brand" href="/"><svg viewBox="0 0 1115 562" role="img" aria-label="Riverbend Web Co. logo"><use href="#rw-light"/></svg><span>Riverbend Web Co.</span></a>
-  <a class="back" href="/signup/#pricing">Back to plans</a>
+  <a class="back" id="back" href="/#o2-menu">Back to plans</a>
 </div></header>
 
 <main class="wrap">
@@ -181,6 +181,8 @@ a{color:inherit}
 (function(){
 const API='https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec';
 const $=s=>document.querySelector(s);
+/* Back to plans: return to the page they came from (homepage or sign-up page), else the homepage plans */
+try{ const r=document.referrer?new URL(document.referrer):null; if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1) $('#back').addEventListener('click',e=>{ e.preventDefault(); history.back(); }); }catch(e){}
 const tz=(()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){ return ''; } })();
 const tzName=(()=>{ try{ return new Intl.DateTimeFormat('en-US',{timeZoneName:'long'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName').value; }catch(e){ return 'your time zone'; } })();
 $('#tzNote').textContent='Times are shown in '+tzName+'.';
