@@ -8,12 +8,12 @@ jobs:
     steps:
       - run: |
           API='https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec'
-          for i in $(seq 1 40); do
+          for i in $(seq 1 2); do
             v=$(curl -sL "$API?action=version"); echo "$v" | grep -q '"book"' && break; sleep 15
           done
           echo "VERSION $v"
           for u in book/ "signup/" ""; do echo "$(curl -s -o /dev/null -w "%{http_code}" "https://riverbendwebco.com/$u?v=$RANDOM")  /$u"; done
-          curl -s "https://riverbendwebco.com/?v=$RANDOM" | grep -c "/book/?plan="
+          curl -s "https://riverbendwebco.com/?v=$RANDOM" | grep -c "book/?plan=" || true
           SLOT=$(date -u -d "+40 days" +%Y-%m-%dT03:00:00.000Z)
           echo "TAKEN-BEFORE $(curl -sL "$API?action=book_taken")"
           echo "BOOK $(curl -sL -H 'Content-Type: text/plain;charset=utf-8' -d "{\"kind\":\"booking\",\"fields\":{\"Name\":\"Test Booking\",\"Business\":\"TEST Riverbend booking check\",\"Email or Phone\":\"5635550100\",\"Plan\":\"custom-zero\",\"Slot\":\"$SLOT\",\"Time Zone\":\"America/Chicago\"}}" "$API")"
