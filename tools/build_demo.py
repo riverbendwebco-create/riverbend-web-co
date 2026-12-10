@@ -783,7 +783,7 @@ body.t-bl{background:#0a0a0a}
 .kc-line{position:absolute;left:0;right:0;top:var(--e,0px);height:26px;margin-top:-13px;z-index:7;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.92) 42%,rgba(110,200,244,.95) 52%,rgba(255,255,255,.55) 62%,rgba(255,255,255,0));transition:opacity .2s}
 .kc-fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9}
 .kc-wsh.washing .kc-line{opacity:1}.kc-wsh.washed .kc-film,.kc-wsh.washed .kc-line{display:none}
-.kc-film.intro{clip-path:inset(0 0 0 0)}.kc-line.intro{display:none}
+.kc-wsh:not(.kc-hero) .kc-film,.kc-wsh:not(.kc-hero) .kc-line{display:none!important}.kc-film.intro{clip-path:inset(0 0 0 0)}.kc-line.intro{display:none}
 /* hero */
 .kc-hero{background:linear-gradient(180deg,var(--ice2),#fff);overflow:hidden}.kc-hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
 .kc-badge{display:inline-block;background:var(--ice);color:var(--blue);font:700 .82rem var(--bf);letter-spacing:.04em;padding:7px 12px;border-radius:8px;margin-bottom:18px}
