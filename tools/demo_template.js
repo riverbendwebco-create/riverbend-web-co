@@ -44,7 +44,7 @@ const todayIx=()=>(new Date().getDay()+6)%7;
 function sentences(t){ return String(t||'').split(/(?<=[.!?])\s+/).filter(Boolean); }
 function short(t,n){ t=String(t||''); if(t.length<=n) return t; const s=sentences(t); let o=''; for(const x of s){ if((o+' '+x).trim().length>n) break; o=(o+' '+x).trim(); } return o||t.slice(0,n).replace(/\s+\S*$/,'')+'…'; }
 function groups(items,fallback){ const g=[],m={}; items.forEach(i=>{ const k=i.group||fallback; if(!m[k]){m[k]=[];g.push(k);} m[k].push(i); }); return {names:g,map:m}; }
-function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.osl-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
+function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.ct-nav,.osl-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
 const jump=(id,label,cls)=>h('button',{type:'button',class:cls||null,onclick:()=>scrollTo(id)},label);
 
 function fail(t,m){ root.replaceChildren(h('div',{class:'state'},h('div',null,h('h1',{text:t}),h('p',{text:m})))); }
@@ -114,6 +114,7 @@ function build(d){
   C.venue=i=>{ const v=C.own.concat(STOCK.western.pool.map(U)); return v[i%v.length]; };
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
+  if(C.variant==='coffeetree'){ document.body.className='t-ct'; const pg=coffeetree(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='oldschool'){ document.body.className='t-osl'; const pg=oldschool(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='sunshine'){ document.body.className='t-sn'; const pg=sunshine(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='rollin'){ document.body.className='t-ri'; const cat=new URLSearchParams(location.search).get('view')==='catering'; const pg=cat?rollinCatering(C):rollin(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); if(cat){ document.title="Catering | "+(C.name||''); scrollTo(0,0); } else if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView(),60); } return; }
@@ -2885,6 +2886,83 @@ function oldschool(C){
   const foot=h('footer',{class:'osl-foot'},wrap(h('b',null,name),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',{class:'osl-dis'},'Class dismissed. See you again soon.'),h('em',null,'© '+new Date().getFullYear()+' '+name)));
 
   return h('div',{class:'demo osl on'},nav,hero,strip,menu,builder,fry,room,rv,visit,said,foot);
+}
+
+function coffeetree(C){
+  const x=C.x||{}, name=C.name||'The Coffee Tree', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const go=id=>()=>scrollTo(id);
+  const wrap=(...k)=>h('div',{class:'ct-wrap'},k);
+  const okP=u=>/^\/demo\/img\/coffeetree\/[a-z0-9._-]+$/i.test(u||'')?u:'';
+  const seal=okP(x.seal)||'/demo/img/coffeetree/seal.png';
+  const PH=(x.photos&&typeof x.photos==='object')?x.photos:{};
+  const callBtn=(cls,label)=>C.tel?h('a',{class:'ct-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
+  const openNow=C.today&&!/closed/i.test(C.today);
+  const G=groups(C.items,'Menu');
+  const notes=(x.groupNotes&&typeof x.groupNotes==='object')?x.groupNotes:{};
+  const band=(n,t)=>h('div',{class:'ct-band'},h('span',null,n),h('h2',null,t));
+
+  /* nav */
+  const links=[G.names.length?['ct-menu','Menu']:null,['ct-about','About'],['ct-visit','Visit']].filter(Boolean);
+  const nav=h('header',{class:'ct-nav'},wrap(h('div',{class:'ct-nav-in'},
+    h('a',{class:'ct-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('img',{src:seal,alt:'',width:'44',height:'44'}),h('span',null,name)),
+    h('nav',{class:'ct-links','aria-label':'Sections'},links.map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    callBtn('ct-btn-k ct-btn-sm','Call'))));
+
+  /* hero: a big printed-menu title and a framed "today" card */
+  const heads=String(x.headline||'Coffee, breakfast|and a good seat.').split('|');
+  const card=h('aside',{class:'ct-card'},
+    h('img',{class:'ct-seal',src:seal,alt:name+', family owned'}),
+    h('div',{class:'ct-card-b'},
+      h('p',{class:'ct-open'},openNow?'Open today':'Closed today'),
+      C.today?h('b',{class:'ct-hrs'},C.today.replace(/\s*-\s*/,' to ')):null,
+      addrTxt?h('p',{class:'ct-ad'},addrTxt):null,
+      C.tel?h('a',{class:'ct-ph',href:C.tel},C.phoneTxt):null));
+  const hero=h('section',{class:'ct-hero'},wrap(h('div',{class:'ct-hero-in'},
+    h('div',{class:'ct-hero-t'},
+      h('p',{class:'ct-eye'},'Family owned  /  '+(C.city||'Lancaster, WI')),
+      h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('em',null,heads[1]):null),
+      h('p',{class:'ct-lead'},C.tag||'A cozy, family-owned coffee shop with espresso drinks, all-day breakfast, paninis and fresh baked goods.'),
+      h('div',{class:'ct-cta'},(G.names.length?h('button',{type:'button',class:'ct-btn ct-btn-k',onclick:go('ct-menu')},'See the menu'):null),callBtn('ct-btn-o'))),
+    card)));
+  const strip=h('div',{class:'ct-strip'},wrap(h('ul',null,[['Breakfast all day','Burritos and sammies from open to close'],['Family owned','Downtown Lancaster'],['Vegan options','On the food menu']].map(([a,b])=>h('li',null,h('b',null,a),h('span',null,b))))));
+
+  /* menu: boxed like their printed menu */
+  const sizeCells=d=>{ const m=String(d||'').split('|').map(s=>s.trim()).map(s=>/^(\d+)\s*oz\s+(\$[\d.]+)$/i.exec(s)); return m.length&&m.every(Boolean)?m.map(r=>[r[1]+' oz',r[2]]):null; };
+  const entry=i=>{
+    const sz=sizeCells(i.desc);
+    if(sz) return h('li',{class:'ct-it ct-sz'},h('b',{class:'ct-nm'},i.name),h('div',{class:'ct-sizes'},sz.map(([a,p])=>h('span',null,h('i',null,a),p))));
+    if(!i.price) return h('li',{class:'ct-it ct-opt'},h('b',{class:'ct-nm'},i.name),h('span',{class:'ct-ds'},i.desc));
+    return h('li',{class:'ct-it'},h('div',{class:'ct-row'},h('b',{class:'ct-nm'},i.name),h('span',{class:'ct-pr'},i.price)),i.desc?h('p',{class:'ct-ds'},i.desc):null);
+  };
+  const box=g=>{ const its=G.map[g]; const head=its.find(i=>/^build your own/i.test(i.name)&&i.price); const rest=head?its.filter(i=>i!==head):its;
+    return h('section',{class:'ct-box'+(head?' ct-box-byo':'')},h('h3',null,g,head?h('em',null,head.price):null),(notes[g]||(head&&head.desc))?h('p',{class:'ct-note'},notes[g]||head.desc):null,h('ul',null,rest.map(entry))); };
+  const menu=G.names.length?h('section',{class:'ct-sec ct-menu',id:'ct-menu'},wrap(
+    band('01','The menu'),
+    h('div',{class:'ct-boxes'},G.names.map(box)),
+    h('p',{class:'ct-fine'},x.menuNote||'Menu shown is from printed copies. Specials change, and prices and items may have changed, so call to confirm.'))):null;
+
+  /* about */
+  const A=Array.isArray(x.about3)&&x.about3.length?x.about3:[['Family owned','A local, family-run coffee shop in downtown Lancaster.'],['Antique teacups and plants','A cozy, eclectic room, a good spot for breakfast, a meeting, studying or just relaxing.'],['Vegan-friendly','A vegan burrito and an Impossible burger panini on the food menu.']];
+  const about=h('section',{class:'ct-sec ct-aboutsec',id:'ct-about'},wrap(
+    band('02',x.aboutTitle||'Come in and stay a while'),
+    h('div',{class:'ct-ab'},
+      h('p',{class:'ct-big'},C.about||'The Coffee Tree is a cozy, family-owned coffee shop in downtown Lancaster, Wisconsin, serving espresso drinks, breakfast all day, paninis and fresh baked goods.'),
+      h('ul',{class:'ct-pts'},A.map(([t,p])=>h('li',null,h('h3',null,t),h('p',null,p)))))));
+
+  /* real reviews only */
+  const revs=C.reviews.slice(0,3);
+  const rv=revs.length?h('section',{class:'ct-sec ct-rvsec'},wrap(band('03','What guests say'),h('div',{class:'ct-rvs'},revs.map(r=>h('figure',{class:'ct-rv'},h('blockquote',null,short(r.text,220)),h('figcaption',null,r.name))),h('p',{class:'ct-fine'},'Reviews from Google.')))):null;
+
+  /* visit */
+  const hrs=C.hasHours?h('div',{class:'ct-hrsbox'},h('h3',null,'Hours'),h('div',null,DAYS.map((d,i)=>{ const v=C.hours[i]; const cl=!v||/closed/i.test(v); return h('div',{class:'ct-sr'+(i===todayIx()?' today':'')},h('span',null,d),h('b',null,cl?'Closed':v)); })),h('p',{class:'ct-fine2'},'Hours as listed online. Call to confirm.')):null;
+  const info=h('div',{class:'ct-info'},
+    C.tel?h('a',{class:'ct-phone',href:C.tel},C.phoneTxt):null,
+    addrTxt?h('p',{class:'ct-addr'},addrTxt):null,
+    h('div',{class:'ct-cta'},callBtn('ct-btn-k'),C.maps?h('a',{class:'ct-btn ct-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
+    C.fb?h('p',{class:'ct-fb'},h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Find us on Facebook')):null);
+  const visit=h('section',{class:'ct-sec ct-visit',id:'ct-visit'},wrap(band('0'+(rv?4:3),'Visit'),h('div',{class:'ct-2c'+(hrs?'':' solo')},info,hrs)));
+  const foot=h('footer',{class:'ct-foot'},wrap(h('img',{src:seal,alt:'',width:'56',height:'56'}),h('div',null,h('b',null,name),h('span',null,[addrTxt,C.phoneTxt].filter(Boolean).join('  /  '))),h('em',null,'© '+new Date().getFullYear()+' '+name)));
+  return h('div',{class:'demo ct on'},nav,hero,strip,menu,about,rv,visit,foot);
 }
 
 /* ===================== EXPERT LAWNS (bubble look, season scene) ===================== */
