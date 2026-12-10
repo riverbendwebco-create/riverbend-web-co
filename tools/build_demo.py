@@ -827,7 +827,12 @@ body.t-bl{background:#0a0a0a}
 .kc-hrs div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14)}.kc-hrs div.today{color:var(--aqua);font-weight:800}.kc-hrs .kc-note{color:#9FB7CA}
 .kc-foot{background:var(--navy);color:#B7CCDD;padding:28px 0}.kc-foot .kc-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.kc-foot b{color:#fff;font-family:var(--hf)}.kc-foot a{color:#fff}.kc-foot em{margin-left:auto;font-style:normal;font-size:.85rem}.kc-foot .kc-logo{width:30px;height:30px}
 @media (max-width:980px){.kc-hero-g,.kc-pickrow,.kc-2c{grid-template-columns:1fr}.kc-cards{grid-template-columns:1fr 1fr}.kc-said{grid-template-columns:1fr 1fr}.kc-steps{grid-template-columns:1fr}.kc-stats{grid-template-columns:1fr 1fr}.kc-stat:nth-child(3){border-left:0}.kc-links{display:none}.kc-nav-r{margin-left:auto}.kc-req{position:static}.kc-hero-g{padding-top:40px;padding-bottom:48px;gap:30px}}
-@media (max-width:600px){.kc-cards,.kc-said,.kc-opts{grid-template-columns:1fr}.kc-sec{padding:60px 0}.kc-top .kc-wrap a{display:none}.kc-brand i{display:none}.kc-wrap{padding:0 18px}.kc-box{padding:24px 20px}}
+/* Key City wordmark, set after the printed ad: blue serif "Key City" over italic "Power Wash & Home Maintenance" */
+.kc-brand b{font:400 1.7rem/1 'Rozha One',Georgia,serif;color:#2A5CAA;letter-spacing:.01em}
+.kc-brand i{font:italic 500 .86rem/1.15 'Fraunces',Georgia,serif;color:#16304A;letter-spacing:0;text-transform:none;margin-top:3px}
+.kc-brand span{line-height:1.05}
+.kc-foot b{font-family:'Rozha One',Georgia,serif;font-weight:400}
+@media (max-width:600px){.kc-cards,.kc-said,.kc-opts{grid-template-columns:1fr}.kc-sec{padding:60px 0}.kc-top .kc-wrap a{display:none}.kc-brand b{font-size:1.35rem}.kc-brand i{font-size:.66rem}.kc-wrap{padding:0 18px}.kc-box{padding:24px 20px}}
 @media (prefers-reduced-motion:reduce){.kc-film,.kc-line{display:none!important}.kc-bar2{animation:none!important}}
 /* ===== Marketing: upfront price callout + Key City theme ===== */
 .mo-alt{margin-top:12px;padding:10px 14px;border:2px solid #0F172A;border-radius:6px;background:#F1F5F9;text-align:left;white-space:normal;max-width:290px;margin-left:auto}
