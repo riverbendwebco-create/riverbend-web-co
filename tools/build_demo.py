@@ -1532,6 +1532,9 @@ body.t-pc{background:#fff}
 
 
 /* La Casa De Pancho: drinks tab icons */
+.pc-drinks{padding-top:30px}
+.pc-drinks .pc-head{margin-bottom:18px}
+
 .pc-gh{padding-right:60px;min-height:48px}
 .pc-gh-i{position:absolute;right:0;top:-6px;width:48px;height:48px}.pc-gh-i svg{width:48px;height:48px;display:block}
 .pc-grp:nth-of-type(odd) .pc-gh-i{transform:rotate(-8deg)}.pc-grp:nth-of-type(even) .pc-gh-i{transform:rotate(8deg)}

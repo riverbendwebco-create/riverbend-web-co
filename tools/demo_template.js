@@ -2965,12 +2965,12 @@ function pancho(C){
   const gn=(Array.isArray(x.gn)?x.gn:[]).filter(t=>typeof t==='string').map(t=>t.split('|'));
   const groupsAll=gn.map((g,i)=>{ const k='g'+String(i+1).padStart(2,'0'); const its=(Array.isArray(x[k])?x[k]:[]).filter(t=>typeof t==='string').map(t=>{ const a=t.split('|'); return {n:a[0],p:a[1],d:a[2]||''}; }); return {name:g[0],note:g[1]||'',items:its}; });
   const byName={}; groupsAll.forEach(g=>{ byName[g.name]=g; });
-  const TABS=[['Lunch and combos',['Lunch Menu','Small Combos','Large Combos']],['Appetizers',['Appetizers']],['Burritos and enchiladas',['Burritos','Enchiladas']],['Favorites and carnes',['Favorites','Carnes']],['Fajitas and pollo',['Fajitas','Pollo']],['Seafood',['Seafood']],['Eggs, burgers and salads',['Egg Dishes','Burgers','Soup and Salads']],['Kids, sides and drinks',['Kids','Sides','Beverages']],['Drinks and bar',['Drink Specials','Margaritas','Cocktails','Coffee Drinks','Imported Beer','Domestic Beer','Draft Beer','Wine','Desserts']]].map(([t,ns])=>[t,ns.map(n=>byName[n]).filter(Boolean)]).filter(t=>t[1].length);
+  const TABS=[['Lunch and combos',['Lunch Menu','Small Combos','Large Combos']],['Appetizers',['Appetizers']],['Burritos and enchiladas',['Burritos','Enchiladas']],['Favorites and carnes',['Favorites','Carnes']],['Fajitas and pollo',['Fajitas','Pollo']],['Seafood',['Seafood']],['Eggs, burgers and salads',['Egg Dishes','Burgers','Soup and Salads']],['Kids, sides and drinks',['Kids','Sides','Beverages']]].map(([t,ns])=>[t,ns.map(n=>byName[n]).filter(Boolean)]).filter(t=>t[1].length);
   const money=v=>{ const n=parseFloat(v); return isFinite(n)?'$'+n.toFixed(2):''; };
 
   const nav=h('header',{class:'pc-nav'},wrap(h('div',{class:'pc-nav-in'},
     h('a',{class:'pc-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'La Casa'),h('span',null,'De Pancho')),
-    h('nav',{class:'pc-links','aria-label':'Sections'},[TABS.length?['pc-menu','Menu']:null,['pc-places','Two towns'],['pc-visit','Visit']].filter(Boolean).map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    h('nav',{class:'pc-links','aria-label':'Sections'},[TABS.length?['pc-menu','Menu']:null,['pc-drinks','Drinks'],['pc-places','Two towns'],['pc-visit','Visit']].filter(Boolean).map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
     orderUrl?h('a',{class:'pc-btn pc-btn-y pc-btn-sm',href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup'):callBtn('pc-btn-y pc-btn-sm','Call'))));
 
   const heads=String(x.headline||'Mexican food,|margaritas and a|good long lunch.').split('|');
@@ -2997,9 +2997,15 @@ function pancho(C){
     tabsEl.replaceChildren(...TABS.map(([t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},t)));
     body.replaceChildren(...TABS[cur][1].map(g=>h('div',{class:'pc-grp'},h('div',{class:'pc-gh'},pcGi(g.name),h('h3',null,g.name),g.note&&!/#/.test(g.note)?h('span',null,g.note):null),
       h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'pc-it'},h('b',null,String(i.n).replace(/^(?:L)?#\d+\s+/,'')),h('i',{class:'pc-dots'}),h('em',null,money(i.p))),i.d?h('p',null,i.d):null))))));
-    if(TABS[cur][0]==='Drinks and bar'){ body.prepend(pcArt(['margarita','beer','cocktail','wine','coffee','bottle','lime','margarita'],'pc-drk-row')); body.append(pcArt(['lime','bottle','coffee','wine','cocktail','beer','margarita','lime'],'pc-drk-row pc-drk-b')); }
   };
   paint();
+  const DRK=['Drink Specials', 'Margaritas', 'Cocktails', 'Coffee Drinks', 'Imported Beer', 'Domestic Beer', 'Draft Beer', 'Wine', 'Desserts'].map(n=>byName[n]).filter(Boolean);
+  const drinks=DRK.length?h('section',{class:'pc-sec pc-drinks',id:'pc-drinks'},wrap(
+    h('div',{class:'pc-head'},h('p',null,'Bebidas'),h('h2',null,'Drinks and bar'),h('span',null,'Margaritas, cocktails, coffee drinks, beer and wine. Prices may change.')),
+    pcArt(['margarita','beer','cocktail','wine','coffee','bottle','lime','margarita'],'pc-drk-row'),
+    h('div',{class:'pc-mbody'},DRK.map(g=>h('div',{class:'pc-grp'},h('div',{class:'pc-gh'},pcGi(g.name),h('h3',null,g.name),g.note&&!/#/.test(g.note)?h('span',null,g.note):null),
+      h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'pc-it'},h('b',null,i.n),i.p?h('i',{class:'pc-dots'}):null,i.p?h('em',null,money(i.p)):null),i.d?h('p',null,i.d):null)))))),
+    pcArt(['lime','bottle','coffee','wine','cocktail','beer','margarita','lime'],'pc-drk-row pc-drk-b'))):null;
   const menu=TABS.length?h('section',{class:'pc-sec',id:'pc-menu'},wrap(
     h('div',{class:'pc-head pc-menu-head'},h('p',null,'La carta'),h('h2',null,'The menu'),h('span',null,'Ask about the daily lunch and drink specials. Prices may change.'),pcArt(['taco','chili','margarita'],'pc-menu-art')),
     tabsEl,body,pcFiesta(),
@@ -3018,7 +3024,7 @@ function pancho(C){
       h('div',{class:'pc-cta'},callBtn('pc-btn-r'),orderUrl?h('a',{class:'pc-btn pc-btn-k',href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup'):null,C.maps?h('a',{class:'pc-btn pc-btn-k',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'pc-btn pc-btn-k',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
     h('div',{class:'pc-vr'},h('h3',null,'Hours'),hrs))));
   const foot=h('footer',{class:'pc-foot'},h('div',{class:'pc-tile pc-tile-f','aria-hidden':'true'}),wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
-  return h('div',{class:'pc'},nav,hero,strip,pcGallery(),menu,places,visit,pcReviews(),foot);
+  return h('div',{class:'pc'},nav,hero,strip,pcGallery(),menu,drinks,places,visit,pcReviews(),foot);
 }
 
 function monks(C){
