@@ -1523,11 +1523,11 @@ body.t-pc{background:#fff}
 /* La Casa De Pancho: skinny photo slideshow above the menu */
 .pc-gal{overflow:hidden;margin:34px 0 0;padding:0 0 6px}
 .pc-gal-track{display:flex;gap:14px;width:max-content;will-change:transform}
-.pc-gal-it{margin:0;flex:none;width:290px;height:200px;border-radius:16px;overflow:hidden;background:#F1E6F5}
+.pc-gal-it{margin:0;flex:none;width:340px;height:280px;border-radius:16px;overflow:hidden;background:#F1E6F5}
 .pc-gal-it img{width:100%;height:100%;object-fit:cover;display:block;animation:pcZoom 6.4s ease-in-out infinite alternate}
 .pc-gal-it:nth-child(2n) img{animation-delay:-2s}.pc-gal-it:nth-child(3n) img{animation-delay:-4s}
 @keyframes pcZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
-@media(max-width:860px){.pc-gal{margin-top:22px}.pc-gal-it{width:230px;height:160px}.pc-gal-track{gap:10px}}
+@media(max-width:860px){.pc-gal{margin-top:22px}.pc-gal-it{width:270px;height:220px}.pc-gal-track{gap:10px}}
 @media(prefers-reduced-motion:reduce){.pc-gal{overflow-x:auto}.pc-gal-it img{animation:none}}
 
 
