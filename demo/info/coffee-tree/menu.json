@@ -1,0 +1,262 @@
+{
+ "note": "Transcribed from the 4 menu photos the user supplied on Dec 9, 2026 (MenuPix photos uploaded Dec 2022 plus a current Specials card). Prices may have changed. Specials rotate. The shop's seal reads 'The Coffee Tree, Family Owned'.",
+ "sizes": [
+  "12oz",
+  "16oz",
+  "20oz"
+ ],
+ "groups": [
+  {
+   "name": "Espresso Drinks",
+   "items": [
+    {
+     "name": "Americano",
+     "sizes": {
+      "12oz": 3.35,
+      "16oz": 3.75,
+      "20oz": 4.0
+     }
+    },
+    {
+     "name": "Cappuccino",
+     "sizes": {
+      "12oz": 6.0,
+      "16oz": 6.25,
+      "20oz": 6.5
+     }
+    },
+    {
+     "name": "Classic Latte",
+     "sizes": {
+      "12oz": 6.0,
+      "16oz": 6.25,
+      "20oz": 6.5
+     }
+    },
+    {
+     "name": "Espresso",
+     "desc": "Double",
+     "price": 2.5
+    },
+    {
+     "name": "Macchiato",
+     "sizes": {
+      "12oz": 6.0,
+      "16oz": 6.25,
+      "20oz": 6.5
+     }
+    },
+    {
+     "name": "Mayan Latte",
+     "sizes": {
+      "12oz": 6.5,
+      "16oz": 6.75,
+      "20oz": 7.25
+     }
+    },
+    {
+     "name": "Mocha Latte",
+     "sizes": {
+      "12oz": 6.5,
+      "16oz": 6.75,
+      "20oz": 7.25
+     }
+    }
+   ]
+  },
+  {
+   "name": "Non Espresso Drinks",
+   "items": [
+    {
+     "name": "Cold Brew",
+     "sizes": {
+      "12oz": 4.0,
+      "16oz": 4.25,
+      "20oz": 4.65
+     }
+    },
+    {
+     "name": "Drip Coffee",
+     "sizes": {
+      "12oz": 2.0,
+      "16oz": 2.25,
+      "20oz": 2.5
+     }
+    },
+    {
+     "name": "Iced Coffee",
+     "sizes": {
+      "12oz": 3.75,
+      "16oz": 4.0,
+      "20oz": 4.25
+     }
+    }
+   ]
+  },
+  {
+   "name": "Specials",
+   "note": "Rotating. This card is a snapshot.",
+   "items": [
+    {
+     "name": "Creme Brulee Latte",
+     "sizes": {
+      "12oz": 6.5,
+      "16oz": 6.75,
+      "20oz": 7.0
+     }
+    },
+    {
+     "name": "Cinnamon Rolls",
+     "price": 2.5
+    },
+    {
+     "name": "Danishes",
+     "price": 3.5
+    },
+    {
+     "name": "Scotcharoos",
+     "price": 2.0
+    },
+    {
+     "name": "Creamy Chicken and Wild Rice Soup",
+     "price": 5.5
+    }
+   ]
+  },
+  {
+   "name": "Breakfast",
+   "note": "Served all day",
+   "items": [
+    {
+     "name": "Bacon Burrito",
+     "desc": "Bacon, eggs, mozzarella, in a tomato basil tortilla",
+     "price": 7.5
+    },
+    {
+     "name": "Chorizo Burrito",
+     "desc": "Chorizo, eggs, pepperjack, in a tomato basil tortilla",
+     "price": 7.5
+    },
+    {
+     "name": "Sausage Burrito",
+     "desc": "Sausage, eggs, cheddar, in a tomato basil tortilla",
+     "price": 7.5
+    },
+    {
+     "name": "Vegan Burrito",
+     "desc": "Tofu, mushrooms, onions, spinach, in a tomato basil tortilla",
+     "price": 7.5
+    },
+    {
+     "name": "Big Ole Burrito",
+     "desc": "Eggs, cheese, hashbrowns, and a choice of bacon, sausage, chorizo, or veggies in a tomato basil tortilla",
+     "price": 9.0
+    },
+    {
+     "name": "Hammy Sammy",
+     "desc": "Ham, cheddar, and egg, choice of bread",
+     "price": 7.5
+    },
+    {
+     "name": "Egg Sammy",
+     "desc": "Egg, feta cheese, and tomato, choice of bread",
+     "price": 7.5
+    }
+   ]
+  },
+  {
+   "name": "Paninis",
+   "items": [
+    {
+     "name": "Turkey Guac",
+     "desc": "Turkey, guacamole, mayo, spinach and roasted red peppers",
+     "price": 10.0
+    },
+    {
+     "name": "The Veg",
+     "desc": "Hummus, spinach, roasted red peppers, mushrooms, tomato and provolone",
+     "price": 9.0
+    },
+    {
+     "name": "Ham, Apple, Cheddar",
+     "desc": "Topped with mayo and mustard",
+     "price": 9.0
+    },
+    {
+     "name": "B.S.T.",
+     "desc": "Bacon, spinach, tomato and mayo",
+     "price": 9.0
+    },
+    {
+     "name": "Impossible Burger",
+     "desc": "Provolone, mushrooms, onions, spinach, tomato, pickles, sriracha aioli",
+     "price": 12.5
+    },
+    {
+     "name": "Double Roast Beef",
+     "desc": "Provolone, spinach, tomato, mayo, pickles",
+     "price": 15.0
+    }
+   ]
+  },
+  {
+   "name": "Build Your Own",
+   "price": 9.0,
+   "note": "Choose your bread, protein, cheese, veggies and sauce. Can be made as a sandwich or a wrap.",
+   "options": {
+    "Bread": [
+     "White",
+     "Whole Grain",
+     "Sourdough",
+     "Flatbread*",
+     "Gluten Free*",
+     "Tomato Basil Tortilla"
+    ],
+    "Protein": [
+     "Ham",
+     "Turkey",
+     "Roast Beef",
+     "Egg",
+     "Tofu",
+     "Bacon*",
+     "Impossible Meat*"
+    ],
+    "Cheese": [
+     "Mozzarella",
+     "Provolone",
+     "Cheddar",
+     "Pepper Jack",
+     "Feta*",
+     "Goat*"
+    ],
+    "Veggies": [
+     "Spinach",
+     "Kale",
+     "Tomatoes",
+     "Sauteed Onions",
+     "Pickles",
+     "Sauteed Mushrooms",
+     "Red Bell Peppers"
+    ],
+    "Sauce": [
+     "Mayo",
+     "Mustard",
+     "Sriracha Aioli",
+     "Hummus",
+     "Guacamole*"
+    ]
+   },
+   "extras": {
+    "Extra Cheese": 0.75,
+    "Feta or Goat Cheese": 0.5,
+    "Extra Meat": 2.0,
+    "Bacon": 1.25,
+    "Guacamole": 1.0,
+    "Impossible Meat": 2.5,
+    "Gluten Free Bread": 2.5,
+    "Flatbread": 2.0
+   },
+   "extrasNote": "Items marked * are extra-charge options."
+  }
+ ]
+}
