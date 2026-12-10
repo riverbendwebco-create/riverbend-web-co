@@ -2890,6 +2890,15 @@ function oldschool(C){
   return h('div',{class:'demo osl on'},nav,hero,strip,menu,builder,fry,room,rv,visit,said,foot);
 }
 
+const PC_SVG={
+taco:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 44a26 26 0 0 1 52 0z" fill="#F4B400"/><path d="M6 44a26 26 0 0 1 52 0" fill="none" stroke="#D9780A" stroke-width="3"/><path d="M12 36q4-6 8 0t8 0 8 0 8 0 8 0" fill="none" stroke="#3E9B3E" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="31" r="4" fill="#E4570F"/><circle cx="38" cy="29" r="4" fill="#E4570F"/><path d="M16 42h32" stroke="#FFE08A" stroke-width="4" stroke-linecap="round"/></svg>',
+chili:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 14c6-8 16-6 18 2 8 4 14 18 6 34-4 8-14 8-22-2-8-10-10-24-2-34z" fill="#E4570F"/><path d="M20 14c-2-4 0-8 4-9" fill="none" stroke="#3E9B3E" stroke-width="5" stroke-linecap="round"/><path d="M30 24c6 6 8 16 4 24" fill="none" stroke="#FFB38A" stroke-width="3" stroke-linecap="round"/></svg>',
+margarita:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12h44L35 36v16h10v4H19v-4h10V36z" fill="#CFF0E6" stroke="#5B34A0" stroke-width="3" stroke-linejoin="round"/><path d="M13 17h38l-9 11H22z" fill="#7BCF5B"/><path d="M8 11h48" stroke="#fff" stroke-width="4" stroke-dasharray="2 3" stroke-linecap="round"/><circle cx="50" cy="12" r="8" fill="#7BCF5B" stroke="#3E9B3E" stroke-width="2"/><path d="M50 4v16M42 12h16" stroke="#3E9B3E" stroke-width="1.5"/></svg>',
+avocado:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 0 14 14 14 24 4 6 8 10 8 18 0 10-9 16-22 16S10 56 10 46c0-8 4-12 8-18C18 18 22 4 32 4z" fill="#3E7A2C"/><path d="M32 10c7 0 10 11 10 20 3 5 7 8 7 15 0 8-7 12-17 12S15 53 15 45c0-7 4-10 7-15 0-9 3-20 10-20z" fill="#C8E36B"/><circle cx="32" cy="42" r="9" fill="#8A4B1E"/><circle cx="29" cy="39" r="2.5" fill="#B9733A"/></svg>',
+corn:'<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="34" cy="30" rx="12" ry="24" transform="rotate(25 34 30)" fill="#F4B400"/><g fill="#FFD95A"><circle cx="28" cy="18" r="3"/><circle cx="36" cy="16" r="3"/><circle cx="32" cy="26" r="3"/><circle cx="40" cy="24" r="3"/><circle cx="28" cy="34" r="3"/><circle cx="36" cy="34" r="3"/><circle cx="44" cy="32" r="3"/><circle cx="34" cy="42" r="3"/></g><path d="M12 58c4-20 12-26 24-26-2 14-10 24-24 26z" fill="#3E9B3E"/><path d="M8 50c6-12 14-16 22-16-2 10-8 16-22 16z" fill="#5CB85C"/></svg>',
+orange:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#E4570F"/><circle cx="32" cy="32" r="22" fill="#FFF3E0"/><g fill="#FFA040"><path d="M32 32L32 12a20 20 0 0 1 14 6z"/><path d="M32 32L48 20a20 20 0 0 1 4 16z"/><path d="M32 32l18 6a20 20 0 0 1-12 12z"/><path d="M32 32l6 18a20 20 0 0 1-16 0z"/><path d="M32 32L26 50a20 20 0 0 1-12-12z"/><path d="M32 32L14 36a20 20 0 0 1 4-16z"/><path d="M32 32L18 18a20 20 0 0 1 14-6z" opacity=".0"/></g></svg>'};
+function pcArt(keys,cls){ const d=h('div',{class:cls,'aria-hidden':'true'}); d.innerHTML=keys.map(k=>PC_SVG[k]).join(''); return d; }
+function pcFiesta(){ const d=h('div',{class:'pc-fiesta','aria-hidden':'true'}); d.innerHTML=['chili','taco','margarita','avocado','corn','orange','chili'].map(k=>PC_SVG[k]).join('<i></i>').replace(/<i><\/i>/g,'<i></i>'); return d; }
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -2938,8 +2947,8 @@ function pancho(C){
   };
   paint();
   const menu=TABS.length?h('section',{class:'pc-sec',id:'pc-menu'},wrap(
-    h('div',{class:'pc-head'},h('p',null,'La carta'),h('h2',null,'The menu'),h('span',null,'Ask about the daily lunch and drink specials. Prices may change.')),
-    tabsEl,body,
+    h('div',{class:'pc-head pc-menu-head'},h('p',null,'La carta'),h('h2',null,'The menu'),h('span',null,'Ask about the daily lunch and drink specials. Prices may change.'),pcArt(['taco','chili','margarita'],'pc-menu-art')),
+    tabsEl,body,pcFiesta(),
     orderUrl?h('p',{class:'pc-ord'},'Want it to go? ',h('a',{href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup online'),'.'):null)):null;
 
   const places=h('section',{class:'pc-sec pc-sec-p',id:'pc-places'},wrap(
