@@ -1585,6 +1585,32 @@ body.t-mn{background:#1B120C}
  .mn-cols-b>*:first-child{border-right:0;padding-right:0;padding-bottom:6px;border-bottom:3px solid #CFE6D8;margin-bottom:12px}
  .mn-bt3{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}.mn-bt3 span{font-size:1.6rem;line-height:1;overflow-wrap:anywhere}.mn-bt3 b{font-size:2.2rem;padding:0 8px}.mn-tbl li{grid-template-columns:1fr 3rem 3rem 3rem;font-size:1.35rem}
  }
+/* ===== Monk's marketing theme: chalkboard green cover, dark wood page, gold type ===== */
+.mk-monks{font-family:'Crimson Pro',Georgia,serif;background:#1B120C;color:#F1F0E8;font-size:1.08rem}
+.mk-monks .mp-bar{background:#140D08;border-bottom:3px solid #9A3F2C}
+.mk-monks .mp-brand{color:#E0B04A;font-family:'Cinzel',Georgia,serif;font-weight:700;letter-spacing:.06em}
+.mk-monks .mp-back{color:#E0B04A;font-weight:600}
+.mk-monks .mp-cover{background:#2C4A3E;border:12px solid #4A3020;border-radius:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);padding:56px 0 52px}
+.mk-monks h1,.mk-monks h3,.mk-monks .mp-label,.mk-monks .mo-price b{font-family:'Cinzel',Georgia,serif;font-weight:700}
+.mk-monks .mp-cover h1{color:#F1F0E8}.mk-monks .mp-eyebrow{font-family:'Amatic SC','Arial Narrow',sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:.14em;text-transform:uppercase;color:#F3E08A}
+.mk-monks .mp-cover p{color:#DCEBE1}.mk-monks .mp-meta dt{color:#CFE6D8}.mk-monks .mp-meta a{color:#F3E08A}
+.mk-monks .mp-meta,.mk-monks .mp-meta div{border-color:rgba(207,230,216,.3)}
+.mk-monks .mp-pick{border-color:rgba(207,230,216,.4);border-radius:0}.mk-monks .mp-pick li{border-color:rgba(207,230,216,.25)}
+.mk-monks .mp-label{color:#F1F0E8;border-top:3px solid #9A3F2C;font-size:1.7rem;padding-top:14px}
+.mk-monks .mp-label span,.mk-monks .mo-num{font-family:'Amatic SC','Arial Narrow',sans-serif;font-weight:700;font-size:1.6rem;color:#E0B04A;letter-spacing:.1em}
+.mk-monks .mp-sub{color:#B9AE9F}
+.mk-monks .mo-list{border-top:0}
+.mk-monks .mo-item{background:#2A1B12;border:2px solid #3A2618;border-left:10px solid #9A3F2C;border-radius:0;margin-bottom:14px;padding:30px 24px}
+.mk-monks .mo-item:nth-child(3n+2){border-left-color:#2C4A3E}.mk-monks .mo-item:nth-child(3n+3){border-left-color:#E0B04A}
+.mk-monks .mo-body h3{color:#F1F0E8}.mk-monks .mo-what{color:#DDD5C7;font-size:1.15rem}
+.mk-monks .mo-price b{color:#E0B04A}.mk-monks .mo-price span,.mk-monks .mo-price small{color:#B9AE9F}
+.mk-monks .mo-opt em{font-family:'Amatic SC','Arial Narrow',sans-serif;font-weight:700;font-size:1.25rem;color:#F3E08A;opacity:1}
+.mk-monks .mo-opt+.mo-opt{border-top-color:rgba(224,176,74,.35)}
+.mk-monks .mo-more li{color:#E4DED2}.mk-monks .mo-more li::before{background:#E0B04A;border-radius:0}
+.mk-monks .mo-badge{border-color:#E0B04A;color:#E0B04A;font-family:'Amatic SC','Arial Narrow',sans-serif;font-size:1.05rem;letter-spacing:.1em}
+.mk-monks .mo-alt{background:#2C4A3E;border:2px solid #4A3020;border-radius:0}.mk-monks .mo-alt em{color:#F3E08A}.mk-monks .mo-alt strong{color:#F1F0E8}
+.mk-monks .mo-ex{background:#120B07;border:2px solid #3A2618;border-left:6px solid #E0B04A;border-radius:0}.mk-monks .mo-ex span{color:#E0B04A}.mk-monks .mo-ex p{color:#F1F0E8}
+.mk-monks .mp-fine{color:#B9AE9F}
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
@@ -13759,7 +13785,7 @@ function bbMkArt(){
   return h('figure',{class:'mp-photo mp-bbfig'},art,cap);
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
-function mkIsService(C){ if(['oldschool','coffeetree'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
+function mkIsService(C){ if(['oldschool','coffeetree','monks'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
   if(['realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={
