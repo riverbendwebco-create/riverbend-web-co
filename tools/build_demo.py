@@ -1609,6 +1609,20 @@ body.t-pc{background:#fff}
 
 .mo-deal .mo-was{display:block;font-size:.95rem;opacity:.75;text-decoration:line-through;text-decoration-thickness:2px;margin:4px 0 2px}
 .mo-deal .mo-sv{display:block;margin-top:10px;font-size:1.05rem}
+/* Becwar marketing theme */
+.mk-becwar{font-family:'Manrope',system-ui,sans-serif;background:#fff;color:#10222B}
+.mk-becwar .mp-bar{background:#fff;border-bottom:1px solid #D9E0E3}.mk-becwar .mp-brand{color:#10222B;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:1.6rem}.mk-becwar .mp-back{color:#0F5F66;font-weight:800}
+.mk-becwar .mp-cover{background:#10222B;border-radius:4px;border-bottom:5px solid #C25B33}.mk-becwar .mp-cover h1,.mk-becwar h3,.mk-becwar .mp-label,.mk-becwar .mo-price b{font-family:'Instrument Serif','Times New Roman',serif;font-weight:400}
+.mk-becwar .mp-cover h1{color:#fff}.mk-becwar .mp-eyebrow{color:#E58A5F;font-weight:800;letter-spacing:.2em}.mk-becwar .mp-cover p{color:#C9D6DB}.mk-becwar .mp-meta dt{color:#8FA5AE}
+.mk-becwar .mp-label{border-top:3px solid #0F5F66;color:#10222B;font-size:1.7rem}.mk-becwar .mp-label span,.mk-becwar .mo-num{color:#C25B33;font-weight:800}
+.mk-becwar .mo-list{border-top:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:14px}.mk-becwar .mo-item *{min-width:0;overflow-wrap:anywhere}.mk-becwar .mo-item{background:#fff;border:1px solid #D9E0E3;border-radius:4px;padding:26px 28px;box-shadow:8px 8px 0 #0F5F66}
+.mk-becwar .mo-body h3{color:#10222B}.mk-becwar .mo-what,.mk-becwar .mo-more li{color:#566872}.mk-becwar .mo-more li::before{background:#C25B33;border-radius:0}.mk-becwar .mo-price b{color:#0F5F66}.mk-becwar .mo-price span{color:#566872}
+.mk-becwar .mo-badge{background:#0F5F66;color:#fff;border-radius:3px}
+.mk-becwar .mo-has2 .mo-opt{border:1px solid #D9E0E3;border-radius:4px;background:#F1F4F5}.mk-becwar .mo-has2 .mo-opt:nth-child(2){border:2px solid #0F5F66;background:#fff}
+.mk-becwar .mo-opt em{color:#A8481F;font-weight:800}.mk-becwar .mo-deal .mo-was{color:#566872;text-decoration-color:#C25B33}.mk-becwar .mo-deal .mo-sv{color:#0F5F66}
+.mk-becwar .mo-alt{background:#F1F4F5;border:1.5px solid #0F5F66;border-radius:4px}.mk-becwar .mo-alt em{color:#0F5F66}.mk-becwar .mo-alt strong{color:#10222B}
+.mk-becwar .mo-ex{background:#F1F4F5;border-left:4px solid #C25B33;border-radius:0}.mk-becwar .mo-ex span{color:#A8481F}.mk-becwar .mp-fine{color:#566872}
+@media (max-width:700px){.mk-becwar .mo-item{padding:22px 18px;box-shadow:none;border-left:5px solid #0F5F66}}
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
