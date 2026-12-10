@@ -1101,6 +1101,14 @@ body.t-osl{background:#fff}
 .osl-band{gap:12px;margin-bottom:34px}.osl-band h2{white-space:normal}.osl-band i{display:none}
 .osl-step{grid-template-columns:40px 1fr;gap:12px}.osl-step>b{font-size:2.4rem}.osl-ticket{box-shadow:6px 6px 0 var(--gold);padding:20px}
 .osl-gal{grid-template-columns:1fr 1fr}.osl-ph-tall img{min-height:0}.osl-foot em{margin-left:0}.osl-btn{padding:15px 18px}.osl-ph-hero{margin-right:10px}}
+
+.osl-school{display:inline-flex;flex-direction:column;gap:6px;border-left:6px solid var(--gold);padding:4px 0 4px 16px;margin:0 0 24px}
+.osl-school b{font:800 clamp(1.15rem,2.2vw,1.55rem)/1.1 var(--hf);text-transform:uppercase;letter-spacing:.08em;color:#fff}
+.osl-school span{font-size:.98rem;color:#E8DDD3}
+.osl-plaque{position:absolute;z-index:2;left:-14px;top:24px;background:var(--gold);color:#1B1608;padding:12px 18px 11px;border:3px solid var(--wood);box-shadow:5px 5px 0 var(--wood);text-align:center}
+.osl-plaque b{display:block;font:800 .72rem/1 var(--bf);letter-spacing:.24em;text-transform:uppercase}
+.osl-plaque span{display:block;font:800 1.45rem/1.05 var(--hf);text-transform:uppercase;letter-spacing:.04em;margin-top:5px}
+@media (max-width:620px){.osl-plaque{left:-6px;top:14px;padding:9px 13px}.osl-plaque span{font-size:1.1rem}}
 @media (prefers-reduced-motion:reduce){.osl-btn,.osl-chip{transition:none}}
 /* marketing tab theme */
 .mk-oldschool{font-family:'Work Sans',system-ui,sans-serif;background:#fff;color:#1B1612}

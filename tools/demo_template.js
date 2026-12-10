@@ -2799,10 +2799,10 @@ function oldschool(C){
 
   /* hero */
   const heads=String(x.headline||'Class is|in session.').split('|');
-  const heroFig=okPh(PH.building)?h('figure',{class:'osl-ph osl-ph-hero'},h('img',{src:okPh(PH.building),alt:'The Old School Saloon: a white two-story schoolhouse with a red roof and a wood balcony over the entrance',decoding:'async'}),h('figcaption',null,'The restored schoolhouse, '+(C.addr||'311 Provost Ave'))):null;
+  const heroFig=okPh(PH.building)?h('figure',{class:'osl-ph osl-ph-hero'},h('img',{src:okPh(PH.building),alt:'The Old School Saloon: a white two-story schoolhouse with a red roof and a wood balcony over the entrance',decoding:'async'}),h('figcaption',null,'The restored schoolhouse, '+(C.addr||'311 Provost Ave')),h('div',{class:'osl-plaque'},h('b',null,'Restored'),h('span',null,'Schoolhouse'))):null;
   const hero=h('section',{class:'osl-hero'+(heroFig?'':' osl-hero-solo')},wrap(h('div',{class:'osl-hero-in'},
     h('div',{class:'osl-hero-t'},
-      h('p',{class:'osl-eyebrow'},(C.city||'Scales Mound, IL')+'  /  Bar & grill'),
+      h('p',{class:'osl-eyebrow'},(C.city||'Scales Mound, IL')+'  /  Bar & grill'),h('p',{class:'osl-school'},h('b',null,'A restored schoolhouse'),h('span',null,'Burgers, pizza and drinks in a real school building')),
       h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('em',null,heads[1]):null),
       h('p',{class:'osl-lead'},C.tag||'A bar and grill in a restored schoolhouse. Burgers, homemade pizza and friendly service.'),
       h('div',{class:'osl-cta'},callBtn('osl-btn-y'),(G.names.length||P)?h('button',{type:'button',class:'osl-btn osl-btn-l',onclick:go('osl-menu')},'See the menu'):null),
