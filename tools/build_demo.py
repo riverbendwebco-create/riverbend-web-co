@@ -1252,6 +1252,13 @@ body.t-ct{background:#fff}
 .mk-coffeetree .mo-ex{border:2px solid #111;border-left:6px solid #C8502A}
 .mk-coffeetree .mo-item:nth-child(4n+1){border-left-color:#1E6F6A}.mk-coffeetree .mo-item:nth-child(4n+2){border-left-color:#C8502A}.mk-coffeetree .mo-item:nth-child(4n+3){border-left-color:#F2B632}.mk-coffeetree .mo-item:nth-child(4n+4){border-left-color:#2E5A3A}
 .mk-coffeetree .mp-label{border-top-color:#111}.mk-coffeetree .mp-bar{border-bottom-width:7px}
+.mo-two{white-space:normal;width:260px;max-width:100%}
+.mo-opt{text-align:right}
+.mo-opt+.mo-opt{margin-top:18px;padding-top:16px;border-top:1px solid rgba(128,128,128,.35)}
+.mo-opt em{display:block;font-style:normal;font-family:'Work Sans',system-ui,sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.mo-opt small{display:block;white-space:normal;font-size:.82rem;line-height:1.4;margin-top:5px;opacity:.8;max-width:250px;margin-left:auto}
+.mo-opt b{font-size:2rem!important}
+.mo-badge{display:inline-block;vertical-align:middle;margin-left:12px;padding:3px 8px;border-radius:2px;border:1.5px solid currentColor;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:'Work Sans',system-ui,sans-serif}
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
