@@ -143,5 +143,80 @@
         }
       }
     }
+  },
+  {
+    "key": "oldschool-layout-2",
+    "slug": "the-old-school-saloon-65dba",
+    "patch": true,
+    "data": {
+      "x": {
+        "headline": "Class is|in session.",
+        "menuLead": "Burgers, sides and homemade pizza.",
+        "groupNotes": {
+          "Burgers and sandwiches": "Add fries to any sandwich for just $2.00."
+        },
+        "pizza": {
+          "title": "16\" pizza",
+          "base": [
+            {
+              "name": "Homemade Cheese Pizza",
+              "thin": 13,
+              "thick": 15
+            },
+            {
+              "name": "Taco Pizza",
+              "thin": 19.5,
+              "thick": 21.5
+            }
+          ],
+          "adds": [
+            {
+              "p": 1.25,
+              "list": [
+                "Onions",
+                "Mushrooms",
+                "Green Peppers",
+                "Black Olives",
+                "Green Olives"
+              ]
+            },
+            {
+              "p": 1.5,
+              "list": [
+                "Pepperoni",
+                "Sausage",
+                "Canadian Bacon"
+              ]
+            },
+            {
+              "p": 3,
+              "list": [
+                "Bacon"
+              ]
+            }
+          ]
+        },
+        "photos": {
+          "building": "/demo/img/osaloon/building.jpg",
+          "bar": "/demo/img/osaloon/bar.jpg",
+          "brick": "/demo/img/osaloon/brick.jpg"
+        },
+        "about3": [
+          [
+            "Brick, wood and tall windows",
+            "A restored schoolhouse with exposed brick walls, arched windows, hardwood floors and a custom-built bar."
+          ],
+          [
+            "Walk in",
+            "Limited seating and no reservations, so come on in and grab a seat."
+          ],
+          [
+            "Dine in or take out",
+            "Eat at the bar or take it with you."
+          ]
+        ],
+        "aboutTitle": "A restored schoolhouse."
+      }
+    }
   }
 ]

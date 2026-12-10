@@ -2802,33 +2802,11 @@ function oldschool(C){
   const icn=(k,sz)=>raw('<svg class="osl-ic" viewBox="0 0 24 24" width="'+(sz||22)+'" height="'+(sz||22)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>');
   const rule=()=>h('div',{class:'osl-rule','aria-hidden':'true'});
 
-  /* illustration: a two-story schoolhouse with upstairs balconies, drawn from listing details (not a photo) */
-  const bricks='<pattern id="oslbr" width="30" height="15" patternUnits="userSpaceOnUse"><rect width="30" height="15" fill="#9C4333"/><path d="M0 .5H30M0 7.5H30M0 .5V7.5M15 7.5V15M0 15H30" stroke="#7B3125" stroke-width="1.3" fill="none"/></pattern>';
-  const win=(wx,wy,w,hh,lit)=>'<g><rect x="'+(wx-3)+'" y="'+(wy-3)+'" width="'+(w+6)+'" height="'+(hh+6)+'" fill="#EDEFE9"/><rect x="'+wx+'" y="'+wy+'" width="'+w+'" height="'+hh+'" fill="'+(lit?'#F4C766':'#2B4A52')+'"/><path d="M'+(wx+w/2)+' '+wy+'V'+(wy+hh)+'M'+wx+' '+(wy+hh*.42)+'H'+(wx+w)+'" stroke="#EDEFE9" stroke-width="2.4"/></g>';
-  const balc=bx=>'<g><rect x="'+bx+'" y="150" width="58" height="52" fill="#F4C766"/><rect x="'+(bx-3)+'" y="147" width="64" height="58" fill="none" stroke="#EDEFE9" stroke-width="4"/><path d="M'+(bx+29)+' 150v52" stroke="#EDEFE9" stroke-width="2.4"/><rect x="'+(bx-12)+'" y="203" width="82" height="7" fill="#3A3F44"/><path d="M'+(bx-8)+' 203V184M'+(bx+3)+' 203V184M'+(bx+14)+' 203V184M'+(bx+25)+' 203V184M'+(bx+36)+' 203V184M'+(bx+47)+' 203V184M'+(bx+58)+' 203V184M'+(bx+66)+' 203V184" stroke="#3A3F44" stroke-width="2.4"/><rect x="'+(bx-12)+'" y="182" width="82" height="3.5" fill="#3A3F44"/></g>';
-  const art=raw('<svg class="osl-art" viewBox="0 0 480 420" role="img" aria-label="Illustration of a two-story brick schoolhouse with upstairs balconies"><defs>'+bricks
-    +'<linearGradient id="oslsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17323B"/><stop offset=".65" stop-color="#355B63"/><stop offset="1" stop-color="#C98B47"/></linearGradient>'
-    +'<radialGradient id="oslglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F4C766" stop-opacity=".4"/><stop offset="1" stop-color="#F4C766" stop-opacity="0"/></radialGradient></defs>'
-    +'<rect width="480" height="420" fill="url(#oslsky)"/>'
-    +'<circle cx="240" cy="270" r="230" fill="url(#oslglow)"/>'
-    +'<g fill="#EDEFE9" opacity=".8"><circle cx="52" cy="46" r="1.6"/><circle cx="118" cy="82" r="1.3"/><circle cx="420" cy="52" r="1.8"/><circle cx="446" cy="116" r="1.3"/><circle cx="352" cy="28" r="1.4"/></g>'
-    /* trees */
-    +'<g fill="#1F3B2F"><ellipse cx="36" cy="300" rx="34" ry="62"/><ellipse cx="452" cy="296" rx="34" ry="66"/></g><g fill="#2A4D3C"><ellipse cx="44" cy="318" rx="26" ry="48"/><ellipse cx="444" cy="314" rx="26" ry="50"/></g>'
-    /* building */
-    +'<rect x="70" y="118" width="340" height="250" fill="url(#oslbr)"/>'
-    +'<path d="M62 122L240 62 418 122z" fill="#56606A" stroke="#2F353B" stroke-width="2"/><rect x="62" y="118" width="356" height="9" fill="#EDEFE9"/>'
-    +'<rect x="70" y="356" width="340" height="12" fill="#7B3125"/>'
-    +balc(110)+balc(312)
-    +win(204,158,32,46,true)+win(244,158,32,46,true)
-    +win(92,262,40,62,true)+win(152,262,40,62,true)+win(288,262,40,62,true)+win(348,262,40,62,true)
-    +'<rect x="158" y="232" width="164" height="26" fill="#1F3B33" stroke="#EDEFE9" stroke-width="2.4"/><text x="240" y="250" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="12" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#EDEFE9">OLD SCHOOL SALOON</text>'
-    +'<rect x="212" y="272" width="56" height="96" fill="#4A2F1E"/><path d="M240 272v96" stroke="#2F1D12" stroke-width="2.4"/><rect x="218" y="280" width="18" height="30" fill="#F4C766" opacity=".8"/><rect x="244" y="280" width="18" height="30" fill="#F4C766" opacity=".8"/><circle cx="234" cy="330" r="2.3" fill="#E8B33A"/><circle cx="246" cy="330" r="2.3" fill="#E8B33A"/>'
-    +'<rect x="196" y="368" width="88" height="7" fill="#9AA3A8"/><rect x="186" y="375" width="108" height="7" fill="#868F94"/>'
-    /* ground, walk, sign */
-    +'<rect x="0" y="382" width="480" height="38" fill="#22372C"/><path d="M170 382h140l22 38H148z" fill="#6E767A" opacity=".55"/>'
-    +'<g><path d="M372 382l14-44 14 44" fill="none" stroke="#EDEFE9" stroke-width="3"/><rect x="368" y="338" width="36" height="34" fill="#1F3B33" stroke="#EDEFE9" stroke-width="2"/><text x="386" y="353" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="7" fill="#F4C766">BURGERS</text><text x="386" y="364" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="7" fill="#EDEFE9">PIZZA</text></g>'
-    +'<g stroke="#2B2F33" stroke-width="3"><path d="M96 382V330M96 330h10"/></g><circle cx="108" cy="332" r="5" fill="#F4C766"/><circle cx="108" cy="332" r="14" fill="url(#oslglow)"/>'
-    +'</svg>');
+  /* real photos supplied for this demo (stored in /demo/img/osaloon/) */
+  const PH=(x.photos&&typeof x.photos==='object')?x.photos:{};
+  const okPh=u=>/^\/demo\/img\/osaloon\/[a-z0-9._-]+$/i.test(u||'')?u:'';
+  const fig=(k,cap,alt,cls)=>okPh(PH[k])?h('figure',{class:'osl-ph'+(cls?' '+cls:'')},h('img',{src:okPh(PH[k]),alt:alt,loading:'lazy',decoding:'async'}),h('figcaption',null,cap)):null;
+  const heroFig=okPh(PH.building)?h('figure',{class:'osl-ph osl-ph-hero'},h('img',{src:okPh(PH.building),alt:'The Old School Saloon: a white two-story schoolhouse with a red roof and a wood balcony over the entrance',decoding:'async'}),h('figcaption',null,'The restored schoolhouse at '+(C.addr||'311 Provost Ave'))):null;
 
   /* nav */
   const links=[C.items.length||P?['osl-menu','Menu']:null,P?['osl-pizza','Build a pizza']:null,['osl-about','The room'],['osl-visit','Visit']].filter(Boolean);
@@ -2840,7 +2818,7 @@ function oldschool(C){
 
   /* hero: chalkboard */
   const heads=String(x.headline||'Class is|in session.').split('|');
-  const hero=h('section',{class:'osl-hero'},wrap(h('div',{class:'osl-hero-in'},
+  const hero=h('section',{class:'osl-hero'+(heroFig?'':' osl-hero-solo')},wrap(h('div',{class:'osl-hero-in'},
     h('div',{class:'osl-hero-t'},
       h('span',{class:'osl-eyebrow'},(C.city||'Scales Mound, IL')+' · Bar & grill'),
       h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('span',null,heads[1]):null),
@@ -2848,7 +2826,7 @@ function oldschool(C){
       h('div',{class:'osl-cta'},callBtn('osl-btn-y'),(C.items.length||P)?h('button',{type:'button',class:'osl-btn osl-btn-l',onclick:go('osl-menu')},'See the menu'):null),
       h('ul',{class:'osl-facts'},[['brick','Restored schoolhouse'],['pizza','Homemade pizza'],['bag','Dine in or take out']].map(([k,t])=>h('li',null,icn(k,20),t))),
       C.today?h('p',{class:'osl-now'},h('i',{class:openNow?'on':''}),openNow?'Open today · '+C.today:'Closed today'):(C.hasHours?null:h('p',{class:'osl-now'},h('i'),'Call for hours'))),
-    h('div',{class:'osl-hero-a'},art))));
+    heroFig?h('div',{class:'osl-hero-a'},heroFig):null)));
 
   /* menu: chalkboard in a wood frame */
   const mrow=i=>h('li',{class:'osl-it'},h('div',{class:'osl-row'},h('span',{class:'osl-nm'},i.name),h('span',{class:'osl-dots'}),i.price?h('span',{class:'osl-pr'},i.price):null),i.desc?h('p',{class:'osl-ds'},i.desc):null);
@@ -2908,7 +2886,9 @@ function oldschool(C){
   const A=Array.isArray(x.about3)&&x.about3.length?x.about3:[['Brick and hardwood','A restored schoolhouse with exposed brick walls, hardwood floors and a custom-built bar.'],['Walk in','Limited seating and no reservations, so come on in and grab a seat.'],['Dine in or take out','Eat at the bar or take it with you.']];
   const about=h('section',{class:'osl-sec osl-brick',id:'osl-about'},wrap(
     h('div',{class:'osl-head osl-head-w'},rule(),h('span',null,'03 / The room'),h('h2',null,x.aboutTitle||'A restored schoolhouse.'),h('p',null,C.about||'The Old School Saloon is a bar and grill in a restored schoolhouse in Scales Mound. Friendly service, generous plates and a laid-back room.')),
-    h('div',{class:'osl-subj'},A.map(([t,p],i)=>h('div',{class:'osl-card'},h('div',{class:'osl-ci'},icn(['brick','door','bag','clock'][i%4],24)),h('h3',null,t),h('p',null,p))))));
+    h('div',{class:'osl-room'},
+      h('div',{class:'osl-subj'},A.map(([t,p],i)=>h('div',{class:'osl-card'},h('div',{class:'osl-ci'},icn(['brick','door','bag','clock'][i%4],24)),h('div',null,h('h3',null,t),h('p',null,p))))),
+      (PH.bar||PH.brick)?h('div',{class:'osl-gal'},fig('bar','The bar and dining room','The long wood bar with barrel-style stools, pendant lights and string lights','osl-ph-tall'),fig('brick','Exposed brick and arched windows','The brick wall with arched windows and the Old School Saloon sign','osl-ph-sq')):null)));
 
   /* reviews, only when the studio has real ones */
   const revs=C.reviews.slice(0,3);
