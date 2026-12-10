@@ -3023,7 +3023,7 @@ function chakra(C){
     h('a',{class:'ck-btn pri sm',href:'#ck-book',onclick:go('ck-book')},'Book')));
   /* ---------- hero (centered, aura behind) ---------- */
   const aura=(()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','-100 -100 200 200'); s.setAttribute('class','ck-aura'); s.setAttribute('role','img'); s.setAttribute('aria-label','Seven glowing chakra colors in rings around a center point');
-    s.innerHTML='<defs><radialGradient id="ckg"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#B7A6FF" stop-opacity=".5"/><stop offset="1" stop-color="#7C6CFF" stop-opacity="0"/></radialGradient></defs><circle r="30" fill="url(#ckg)"/>'+CK_CH.slice().reverse().map((c,i)=>'<circle class="ck-ring r'+i+'" r="'+(26+i*10)+'" fill="none" stroke="'+c.c+'" stroke-width="'+(1.2+i*.12)+'" stroke-dasharray="'+(i%2?'2 7':'40 14')+'" opacity=".85"/>').join(''); return s; })();
+    s.innerHTML='<defs><radialGradient id="ckg"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#B7A6FF" stop-opacity=".5"/><stop offset="1" stop-color="#7C6CFF" stop-opacity="0"/></radialGradient></defs><circle r="30" fill="url(#ckg)"/>'+CK_CH.slice().reverse().map((c,i)=>'<circle class="ck-ring r'+i+'" r="'+(26+i*10)+'" fill="none" stroke="#A9A0E8" stroke-width="'+(1.2+i*.12)+'" stroke-dasharray="'+(i%2?'2 7':'40 14')+'" opacity=".5"/>').join(''); return s; })();
   const hero=h('section',{class:'ck-hero',id:'ck-top','aria-labelledby':'ck-h1'},
     h('div',{class:'ck-glow g1','aria-hidden':'true'}),h('div',{class:'ck-glow g2','aria-hidden':'true'}),h('div',{class:'ck-auraw','aria-hidden':'false'},aura),
     h('div',{class:'ck-wrap ck-hero-c'},
