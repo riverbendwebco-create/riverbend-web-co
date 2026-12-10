@@ -58,6 +58,9 @@ P({action:'rest_quote',addr:'123 Main St, Frederick, MD'});
 ok('Same address is answered from the 5 minute cache (one Uber call)',UB.filter(x=>/delivery_quotes$/.test(x.u||'')).length===1);
 P({action:'rest_quote',addr:'1814a Poolside Lane, Frederick md 21701'});
 ok('A house number with a letter (1814a) and a lowercase state is accepted and sent as typed',UB.filter(x=>/delivery_quotes$/.test(x.u||'')).at(-1).b.dropoff_address==='1814a Poolside Lane, Frederick md 21701');
+for(const [typed,sent] of [['123 Main St Urbana MD','123 Main St Urbana MD'],['4 Oak Ln, Hagerstown, Maryland','4 Oak Ln, Hagerstown, Maryland'],['77 Bay Dr, Ocean City','77 Bay Dr, Ocean City, MD'],['12-B Pine Rd 20877','12-B Pine Rd 20877'],['500 Lee Hwy, Arlington, VA','500 Lee Hwy, Arlington, VA'],['  900   Park   Ave ,  Baltimore ,  md  21201 ','900 Park Ave , Baltimore , md 21201']]){
+  P({action:'rest_quote',addr:typed}); ok('Address accepted and sent to Uber: '+typed,UB.filter(x=>/delivery_quotes$/.test(x.u||'')).at(-1).b.dropoff_address===sent,JSON.stringify(UB.filter(x=>/delivery_quotes$/.test(x.u||'')).at(-1).b)); }
+ok('No city anywhere is refused: street only, street + state only, street + 3 words',['55 Oak Ave','55 Oak Ave, MD','55 Oak MD'].every(a=>P({action:'rest_quote',addr:a}).error==='needcity'));
 P({action:'rest_quote',addr:'9 Elm St, Salisbury'});
 ok('A city with no state gets Maryland added',UB.filter(x=>/delivery_quotes$/.test(x.u||'')).at(-1).b.dropoff_address==='9 Elm St, Salisbury, MD');
 P({action:'rest_quote',addr:'55 Oak Ave, Urbana, MD 21704'});

@@ -4036,16 +4036,20 @@ function uberApi_(method, path, body) {
   if (code === 401) CacheService.getScriptCache().remove('ub_tok');
   return { ok: code >= 200 && code < 300, status: code, data: j, text: String(txt).slice(0, 300) };
 }
-/* The drop-off can be anywhere Uber delivers (Maryland and beyond). A bare "123 Main St" is ambiguous, so the customer must
-   give a city or a ZIP (needcity). A city with no state gets Maryland added; an address with a ZIP or a state is sent as typed. */
-function uberCityOk_(addr) { var p = addr.split(','); return /\b\d{5}\b/.test(addr) || (p.length >= 2 && !/^[A-Za-z]{2}$/.test(p[1].trim())); }
+/* The drop-off can be anywhere Uber delivers (Maryland and beyond; Uber decides the radius). A bare "123 Main St" is ambiguous, so
+   the customer must give a city or a ZIP (needcity). With a ZIP or a state the address is sent exactly as typed; a city with no
+   state gets Maryland added. Commas, case and "1814a" style house numbers are all fine. */
+var UBER_STATES = 'AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|Maryland|Virginia|West Virginia|Delaware|Pennsylvania|District of Columbia';
+var UBER_STATE_END = new RegExp('(?:^|[\\s,])(?:' + UBER_STATES + ')\\s*$', 'i');
+function uberCityOk_(addr) {
+  if (/\b\d{5}\b/.test(addr)) return true;
+  var rest = addr.replace(UBER_STATE_END, '').replace(/[,\s]+$/, ''), parts = rest.split(',');
+  return (parts.length >= 2 && parts[1].trim().length > 0) || rest.split(/\s+/).length >= 4;
+}
 function uberDropoff_(S, addr) {
   addr = String(addr || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
   if (!/\d[\dA-Za-z\-\/]*\s+\S+/.test(addr)) return '';
-  if (!/\b\d{5}\b/.test(addr)) {
-    var last = addr.slice(addr.lastIndexOf(',') + 1).trim();
-    if (!/(\b[A-Za-z]{2}|maryland|virginia|delaware|pennsylvania|west virginia|district of columbia)$/i.test(last) || last === addr) addr += ', ' + (S.cfg.state || 'MD');
-  }
+  if (!/\b\d{5}\b/.test(addr) && !UBER_STATE_END.test(addr)) addr += ', ' + (S.cfg.state || 'MD');
   return addr;
 }
 /* Real Uber Direct quote for the restaurant -> address. Same address = same answer for 5 minutes (page and order agree). */
