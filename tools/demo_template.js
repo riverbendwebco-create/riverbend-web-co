@@ -5539,7 +5539,7 @@ function marketing(C){
   const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const ovr=(k,id)=>{ const o=C.x[k]; return o&&typeof o==='object'&&typeof o[id]==='string'?o[id]:''; };
   const offer=(m,ix,kind)=>{ const ov=C.x.mkIdeas&&typeof C.x.mkIdeas==='object'?C.x.mkIdeas[m.id]:''; const idea=(typeof ov==='string'&&ov)||m.idea(C);
-    return h('article',{class:'mo-item mo-'+kind},
+    return h('article',{class:'mo-item mo-'+kind+(m.opts?' mo-has2':'')},
       h('div',{class:'mo-num'},String(ix+1).padStart(2,'0')),
       h('div',{class:'mo-body'},
         h('h3',null,ovr('mkName',m.id)||m.name,m.badge?h('span',{class:'mo-badge'},m.badge):null),

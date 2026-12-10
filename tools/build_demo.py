@@ -1258,6 +1258,14 @@ body.t-ct{background:#fff}
 .mo-opt em{display:block;font-style:normal;font-family:'Work Sans',system-ui,sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
 .mo-opt small{display:block;white-space:normal;font-size:.82rem;line-height:1.4;margin-top:5px;opacity:.8;max-width:250px;margin-left:auto}
 .mo-opt b{font-size:2rem!important}
+/* Plan cards: the $0 down and pay-upfront options sit side by side under the plan */
+.mo-item.mo-has2{grid-template-columns:56px 1fr}
+.mo-has2 .mo-price.mo-two{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;width:auto;max-width:none;padding-top:4px;text-align:left}
+.mo-has2 .mo-opt{text-align:left;padding:18px 20px;border:2px solid rgba(128,128,128,.4);border-radius:6px;margin:0;min-width:0}
+.mo-has2 .mo-opt+.mo-opt{margin-top:0;padding-top:18px;border-top:2px solid rgba(128,128,128,.4)}
+.mo-has2 .mo-opt small{max-width:none;margin-left:0}
+.mo-has2 .mo-price.mo-two,.mo-has2 .mo-opt,.mo-has2 .mo-opt span,.mo-has2 .mo-opt b{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:700px){.mo-item.mo-has2{grid-template-columns:1fr}.mo-has2 .mo-price.mo-two{gap:10px}.mo-has2 .mo-opt{padding:12px 12px 14px}.mo-has2 .mo-opt b{font-size:1.45rem!important}.mo-has2 .mo-opt em{font-size:.66rem;letter-spacing:.05em}.mo-has2 .mo-opt span{font-size:.82rem}.mo-has2 .mo-opt small{font-size:.74rem}}
 .mo-badge{display:inline-block;vertical-align:middle;margin-left:12px;padding:3px 8px;border-radius:2px;border:1.5px solid currentColor;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:'Work Sans',system-ui,sans-serif}
 /* ===== Monk's Kaffee Pub (chalkboard green, brick, gold leaf, dark plank wood) ===== */
 body.t-mn{background:#1B120C}
@@ -1586,7 +1594,7 @@ body.t-pc{background:#fff}
 .mk-pancho .mo-body h3{color:#16162B}.mk-pancho .mo-what{color:#3B4054}
 .mk-pancho .mo-price b{color:#A3185F}.mk-pancho .mo-price span,.mk-pancho .mo-price small{color:#555B6E}
 .mk-pancho .mo-opt em{font-weight:800;color:#C25A0A;font-style:normal;letter-spacing:.06em;text-transform:uppercase;opacity:1}
-.mk-pancho .mo-opt+.mo-opt{border-top-color:#E1D5EC}
+.mk-pancho .mo-opt+.mo-opt{border-top-color:#E1D5EC}.mk-pancho .mo-has2 .mo-opt{border-color:#E1D5EC;border-radius:14px}.mk-pancho .mo-has2 .mo-opt:nth-child(2){border-color:#5B34A0}
 .mk-pancho .mo-more li{color:#2A2E42}.mk-pancho .mo-more li::before{background:#E4570F;border-radius:2px;transform:rotate(45deg)}
 .mk-pancho .mo-badge{border:2px solid #F4B400;color:#A3185F;border-radius:10px;font-weight:800;letter-spacing:.06em}
 .mk-pancho .mo-alt{background:#5B34A0;border:0;border-radius:14px}.mk-pancho .mo-alt em{color:#FFC93C}.mk-pancho .mo-alt strong{color:#fff}
