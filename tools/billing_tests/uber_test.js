@@ -71,8 +71,8 @@ ubUndeliverable=true; ok('Undeliverable address says so',P({action:'rest_quote',
 // order: fee is Uber's quote, provider forced to Uber
 const o=P(Object.assign({idem:idem(),mtoken:v.mtoken},base)), cb=CL.at(-1).b.shoppingCart.lineItems;
 ok('Order goes to Clover checkout',o.ok&&/checkout\.clover\.com/.test(o.redirect),JSON.stringify(o));
-ok('Delivery fee line is Uber\'s real $8.99 (even though DoorDash was asked for)',cb.some(i=>i.name==='Delivery fee (Uber Eats)'&&i.price===899)&&!cb.some(i=>/DoorDash/.test(i.name)),JSON.stringify(cb));
-ok('Order note names Uber and the address',/DELIVERY via Uber Eats to 123 Main St/.test(cb[0].note),cb[0].note);
+ok('Delivery fee line is Uber\'s real $8.99 (even though DoorDash was asked for)',cb.some(i=>i.name==='Delivery fee'&&i.price===899)&&!cb.some(i=>/DoorDash/.test(i.name)),JSON.stringify(cb));
+ok('Order note is short and plain (DELIVERY), no address in the Clover note',/DELIVERY/.test(cb[0].note)&&!/Main St/.test(cb[0].note),cb[0].note);
 v=login(); ubUndeliverable=true; clrq();
 function clrq(){ Object.keys(H.cache).filter(k=>/^uq_/.test(k)).forEach(k=>delete H.cache[k]); }
 ok('An address Uber cannot reach stops the order before payment',P(Object.assign({idem:idem(),mtoken:v.mtoken},base,{addr:'9 Far Rd, Nowhere, AK 99999'})).error==='undeliverable'); ubUndeliverable=false;
