@@ -3016,7 +3016,7 @@ function chakra(C){
   const go=id=>e=>{ e.preventDefault(); scrollTo(id); };
   const call=(cls,label)=>C.tel?h('a',{class:'ck-btn '+cls,href:C.tel},ico('phone',16,''),label||('Call '+C.phoneTxt)):null;
   const mark=()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 28 28'); s.setAttribute('class','ck-mark'); s.setAttribute('aria-hidden','true'); s.innerHTML=CK_CH.map((c,i)=>'<rect x="'+(i*4)+'" y="'+(i%2?8:4)+'" width="3" height="'+(i%2?12:20)+'" rx="1.5" fill="'+c.c+'"/>').join(''); return s; };
-  const links=[['ck-read','Readings'],['ck-quiz','Find yours'],['ck-chakra','Chakras'],['ck-faq','FAQ'],['ck-visit','Visit']];
+  const links=[['ck-read','Readings'],['ck-book','Book'],['ck-quiz','Find yours'],['ck-visit','Visit'],['ck-about','About']];
   const nav=h('header',{class:'ck-nav'},h('div',{class:'ck-nav-in'},
     h('a',{class:'ck-brand',href:'#ck-top',onclick:go('ck-top'),'aria-label':name+' home'},mark(),h('span',{class:'ck-wm'},h('b',null,'Psychic Chakra'),h('i',null,'Center · '+cityShort))),
     h('nav',{class:'ck-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1]))),
@@ -3078,7 +3078,7 @@ function chakra(C){
       h('div',{class:'ck-opts'},q.o.map(o=>h('button',{type:'button',onclick:()=>{ picks[qi]=o[1]; qi++; drawQ(); const f=qbox.querySelector('button'); if(f&&qi<Q.length) f.focus({preventScroll:true}); }},o[0]))),
       qi>0?h('button',{type:'button',class:'ck-back',onclick:()=>{ qi--; picks.length=qi; drawQ(); }},'← Back'):null); };
   drawQ();
-  const secQuiz=h('section',{class:'ck-sec alt',id:'ck-quiz','aria-labelledby':'ck-h-quiz'},h('div',{class:'ck-wrap ck-split'},
+  const secQuiz=h('section',{class:'ck-sec',id:'ck-quiz','aria-labelledby':'ck-h-quiz'},h('div',{class:'ck-wrap ck-split'},
     h('div',{class:'ck-stick'},h('p',{class:'ck-kick'},'Find your reading'),h('h2',{id:'ck-h-quiz',class:'rv'},'Not sure which one? ',h('em',null,'Answer four questions.')),h('p',{class:'ck-sub rv'},'It takes about a minute, and nothing you pick is saved or sent anywhere.')),
     h('div',{class:'ck-glass ck-quiz rv'},qbox)));
   /* ---------- chakra guide: color spectrum bar ---------- */
@@ -3086,7 +3086,7 @@ function chakra(C){
   const paint=()=>{ const c=CK_CH[cur]; panel.style.setProperty('--cc',c.c); panel.replaceChildren(h('div',{class:'ck-cdisc','aria-hidden':'true'}),h('div',null,h('p',{class:'ck-kick',style:'color:'+c.c},'Chakra '+(cur+1)+' of 7'),h('h3',null,c.n+' chakra: ',h('em',null,c.t)),h('p',null,c.d))); [...spec.children].forEach((b,i)=>{ b.setAttribute('aria-selected',String(i===cur)); b.tabIndex=i===cur?0:-1; }); };
   CK_CH.forEach((c,i)=>spec.append(h('button',{type:'button',role:'tab','aria-selected':'false',style:'--cc:'+c.c,onclick:()=>{ cur=i; paint(); },onkeydown:e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ cur=(cur+(e.key==='ArrowRight'?1:6))%7; paint(); spec.children[cur].focus(); } }},h('span',null,c.n))));
   paint();
-  const secCh=h('section',{class:'ck-sec',id:'ck-chakra','aria-labelledby':'ck-h-ch'},h('div',{class:'ck-wrap'},
+  const secCh=h('section',{class:'ck-sec alt',id:'ck-chakra','aria-labelledby':'ck-h-ch'},h('div',{class:'ck-wrap'},
     h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Chakra guide'),h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap a color to see what it is linked to. This is spiritual guidance and not medical advice.')),
     spec,panel));
   /* ---------- booking by text ---------- */
@@ -3128,18 +3128,18 @@ function chakra(C){
     h('figure',{class:'ck-glass ck-quote rv'},h('blockquote',null,'A client of Rose for years says the readings have improved her life.'),h('figcaption',null,'Nancy Welsch, longtime client'),h('small',null,'Paraphrased from the testimonial on the current website.')),
     h('div',{class:'ck-soc'},[C.ig?h('a',{class:'ck-btn gh sm',href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null,x.tiktok?h('a',{class:'ck-btn gh sm',href:x.tiktok,target:'_blank',rel:'noopener'},'TikTok'):null])));
   /* ---------- faq: card grid ---------- */
-  const secFaq=h('section',{class:'ck-sec alt',id:'ck-faq','aria-labelledby':'ck-h-faq'},h('div',{class:'ck-wrap'},
+  const secFaq=h('section',{class:'ck-sec',id:'ck-faq','aria-labelledby':'ck-h-faq'},h('div',{class:'ck-wrap'},
     h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Questions'),h('h2',{id:'ck-h-faq',class:'rv'},'Good to know ',h('em',null,'before you visit.'))),
     h('div',{class:'ck-faq'},faq.map(q=>h('details',{class:'ck-q ck-glass'},h('summary',null,q[0]),h('p',null,q[1]))))));
   /* ---------- visit: day strip ---------- */
   const today=todayIx();
-  const secVisit=h('section',{class:'ck-sec',id:'ck-visit','aria-labelledby':'ck-h-visit'},h('div',{class:'ck-wrap'},
+  const secVisit=h('section',{class:'ck-sec alt',id:'ck-visit','aria-labelledby':'ck-h-visit'},h('div',{class:'ck-wrap'},
     h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Visit'),h('h2',{id:'ck-h-visit',class:'rv'},'Find us on ',h('em',null,'Locust Street.'))),
     h('div',{class:'ck-days rv',role:'list','aria-label':'Opening hours'},DAYS.map((d,i)=>h('div',{class:'ck-day'+(i===today?' now':''),role:'listitem'},h('b',null,d.slice(0,3)),h('span',null,C.hours[i]||'Closed'),i===today?h('em',null,'Today'):null))),
     h('div',{class:'ck-glass ck-where rv'},h('address',null,h('b',null,name),h('span',null,C.addr+', '+C.city+' 52001')),
       h('div',{class:'ck-cta'},call('pri sm','Call '+C.phoneTxt),C.maps?h('a',{class:'ck-btn gh sm',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null,C.email?h('a',{class:'ck-btn gh sm',href:'mailto:'+C.email},'Email'):null))));
   const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap'},h('b',null,name),h('span',null,addrTxt+' · '+C.phoneTxt),h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
-  return h('div',{class:'ck'},nav,h('main',null,hero,secRead,secQuiz,secCh,secBook,secAbout,secFaq,secVisit),foot);
+  return h('div',{class:'ck'},nav,h('main',null,hero,secRead,secBook,secQuiz,secVisit,secAbout,secCh,secFaq),foot);
 }
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
