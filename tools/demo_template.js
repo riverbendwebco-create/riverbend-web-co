@@ -2780,81 +2780,55 @@ function oldschool(C){
   const go=id=>()=>scrollTo(id);
   const money=n=>'$'+Number(n).toFixed(2);
   const wrap=(...k)=>h('div',{class:'osl-wrap'},k);
-  const callBtn=(cls,label)=>C.tel?h('a',{class:'osl-btn '+cls,href:C.tel},ico('phone',18,''),label||('Call '+C.phoneTxt)):null;
+  const callBtn=(cls,label)=>C.tel?h('a',{class:'osl-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
   const openNow=C.today&&!/closed/i.test(C.today);
   const P=(x.pizza&&typeof x.pizza==='object')?x.pizza:null;
   const G=groups(C.items,'Menu');
   const notes=(x.groupNotes&&typeof x.groupNotes==='object')?x.groupNotes:{};
-
-  /* small static icons used around the page */
-  const IC={
-    pencil:'<path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/>',
-    brick:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/>',
-    door:'<path d="M6 21V8a6 6 0 0 1 12 0v13M4 21h16M12 8v13"/>',
-    bag:'<path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/>',
-    burger:'<path d="M4 11a8 6 0 0 1 16 0H4zM3 14h18M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>',
-    fries:'<path d="M6 10l1.5 10h9L18 10H6zM8 10V4M11 10V3M14 10V4M17 10V5"/>',
-    pizza:'<path d="M3 7a16 16 0 0 1 18 0l-9 14L3 7z"/><circle cx="10" cy="10" r="1.2"/><circle cx="14" cy="11" r="1.2"/><circle cx="12" cy="15" r="1.2"/>',
-    fish:'<path d="M3 12c4-6 11-6 15 0-4 6-11 6-15 0zM18 12l3-3v6l-3-3z"/><circle cx="8" cy="11" r=".8"/>',
-    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4l2-2zM10 21h4"/>',
-    ruler:'<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v4M10 8v3M14 8v4M18 8v3"/>'};
-  const icn=(k,sz)=>raw('<svg class="osl-ic" viewBox="0 0 24 24" width="'+(sz||22)+'" height="'+(sz||22)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>');
-  const rule=()=>h('div',{class:'osl-rule','aria-hidden':'true'});
-
-  /* real photos supplied for this demo (stored in /demo/img/osaloon/) */
   const PH=(x.photos&&typeof x.photos==='object')?x.photos:{};
   const okPh=u=>/^\/demo\/img\/osaloon\/[a-z0-9._-]+$/i.test(u||'')?u:'';
   const fig=(k,cap,alt,cls)=>okPh(PH[k])?h('figure',{class:'osl-ph'+(cls?' '+cls:'')},h('img',{src:okPh(PH[k]),alt:alt,loading:'lazy',decoding:'async'}),h('figcaption',null,cap)):null;
-  const heroFig=okPh(PH.building)?h('figure',{class:'osl-ph osl-ph-hero'},h('img',{src:okPh(PH.building),alt:'The Old School Saloon: a white two-story schoolhouse with a red roof and a wood balcony over the entrance',decoding:'async'}),h('figcaption',null,'The restored schoolhouse at '+(C.addr||'311 Provost Ave'))):null;
+  const band=(n,t,cls)=>h('div',{class:'osl-band'+(cls?' '+cls:'')},h('span',null,n),h('h2',null,t),h('i',null));
 
   /* nav */
-  const links=[C.items.length||P?['osl-menu','Menu']:null,P?['osl-pizza','Build a pizza']:null,['osl-about','The room'],['osl-visit','Visit']].filter(Boolean);
-  const mark=raw('<svg class="osl-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#A5402F"/><path d="M20 9c-5 0-7.5 4.6-7.5 9.8V24h15v-5.2C27.5 13.6 25 9 20 9z" fill="#F7C65A"/><rect x="11" y="25" width="18" height="3.4" rx="1.7" fill="#F7C65A"/><circle cx="20" cy="31.5" r="2.4" fill="#F7C65A"/></svg>');
+  const links=[(G.names.length||P)?['osl-menu','Menu']:null,P?['osl-pizza','Build a pizza']:null,['osl-room','The room'],['osl-visit','Visit']].filter(Boolean);
   const nav=h('header',{class:'osl-nav'},wrap(h('div',{class:'osl-nav-in'},
-    h('a',{class:'osl-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},mark,h('span',null,name)),
+    h('a',{class:'osl-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('b',null),h('span',null,name)),
     h('nav',{class:'osl-links','aria-label':'Sections'},links.map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
     callBtn('osl-btn-sm','Call'))));
 
-  /* hero: chalkboard */
+  /* hero */
   const heads=String(x.headline||'Class is|in session.').split('|');
+  const heroFig=okPh(PH.building)?h('figure',{class:'osl-ph osl-ph-hero'},h('img',{src:okPh(PH.building),alt:'The Old School Saloon: a white two-story schoolhouse with a red roof and a wood balcony over the entrance',decoding:'async'}),h('figcaption',null,'The restored schoolhouse, '+(C.addr||'311 Provost Ave'))):null;
   const hero=h('section',{class:'osl-hero'+(heroFig?'':' osl-hero-solo')},wrap(h('div',{class:'osl-hero-in'},
     h('div',{class:'osl-hero-t'},
-      h('span',{class:'osl-eyebrow'},(C.city||'Scales Mound, IL')+' · Bar & grill'),
-      h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('span',null,heads[1]):null),
-      h('p',{class:'osl-lead'},C.tag||'A bar and grill in a restored schoolhouse. Burgers, homemade pizza and cold drinks with friendly service.'),
-      h('div',{class:'osl-cta'},callBtn('osl-btn-y'),(C.items.length||P)?h('button',{type:'button',class:'osl-btn osl-btn-l',onclick:go('osl-menu')},'See the menu'):null),
-      h('ul',{class:'osl-facts'},[['brick','Restored schoolhouse'],['pizza','Homemade pizza'],['bag','Dine in or take out']].map(([k,t])=>h('li',null,icn(k,20),t))),
-      C.today?h('p',{class:'osl-now'},h('i',{class:openNow?'on':''}),openNow?'Open today · '+C.today:'Closed today'):(C.hasHours?null:h('p',{class:'osl-now'},h('i'),'Call for hours'))),
+      h('p',{class:'osl-eyebrow'},(C.city||'Scales Mound, IL')+'  /  Bar & grill'),
+      h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('em',null,heads[1]):null),
+      h('p',{class:'osl-lead'},C.tag||'A bar and grill in a restored schoolhouse. Burgers, homemade pizza and friendly service.'),
+      h('div',{class:'osl-cta'},callBtn('osl-btn-y'),(G.names.length||P)?h('button',{type:'button',class:'osl-btn osl-btn-l',onclick:go('osl-menu')},'See the menu'):null),
+      C.today?h('p',{class:'osl-now'},h('i',{class:openNow?'on':''}),openNow?'Open today  '+C.today:'Closed today'):null),
     heroFig?h('div',{class:'osl-hero-a'},heroFig):null)));
+  const strip=h('div',{class:'osl-strip'},wrap(h('ul',null,[['Restored schoolhouse','311 Provost Ave'],['Homemade pizza','Thin or thick crust'],['Dine in or take out','No reservations']].map(([a,b])=>h('li',null,h('b',null,a),h('span',null,b))))));
 
-  /* menu: chalkboard in a wood frame */
-  const mrow=i=>h('li',{class:'osl-it'},h('div',{class:'osl-row'},h('span',{class:'osl-nm'},i.name),h('span',{class:'osl-dots'}),i.price?h('span',{class:'osl-pr'},i.price):null),i.desc?h('p',{class:'osl-ds'},i.desc):null);
-  const gcol=g=>h('div',{class:'osl-col'},h('h3',null,icn(/side|snack/i.test(g)?'fries':'burger',22),g),notes[g]?h('p',{class:'osl-note'},notes[g]):null,h('ul',{class:'osl-list'},G.map[g].map(mrow)));
-  const pizzaCol=P?h('div',{class:'osl-col osl-pz'},h('h3',null,icn('pizza',22),P.title||'16" pizza'),
+  /* menu: printed columns on brick */
+  const mrow=i=>h('li',{class:'osl-it'},h('div',{class:'osl-row'},h('span',{class:'osl-nm'},i.name),i.price?h('span',{class:'osl-pr'},i.price):null),i.desc?h('p',{class:'osl-ds'},i.desc):null);
+  const gcol=g=>h('div',{class:'osl-col'},h('h3',null,g),notes[g]?h('p',{class:'osl-note'},notes[g]):null,h('ul',{class:'osl-list'},G.map[g].map(mrow)));
+  const pizzaCol=P?h('div',{class:'osl-col osl-pz'},h('h3',null,P.title||'16" pizza'),
     h('div',{class:'osl-pzh'},h('span'),h('b',null,'Thin'),h('b',null,'Thick')),
     (P.base||[]).map(b=>h('div',{class:'osl-pzr'},h('span',null,b.name),h('b',null,money(b.thin)),h('b',null,money(b.thick)))),
     h('div',{class:'osl-adds'},(P.adds||[]).map(a=>h('p',null,h('b',null,'Add '+money(a.p)),' '+a.list.join(', '))))):null;
   const cols=G.names.map(g=>g==='Pizza'?null:gcol(g)).filter(Boolean);
-  const menu=(G.names.length||P)?h('section',{class:'osl-sec',id:'osl-menu'},wrap(
-    h('div',{class:'osl-head'},rule(),h('span',null,'01 / Menu'),h('h2',null,'The menu'),h('p',null,x.menuLead||'Burgers, sides and homemade pizza.')),
-    h('div',{class:'osl-board'},h('div',{class:'osl-board-in'},cols,pizzaCol)),
+  const menu=(G.names.length||P)?h('section',{class:'osl-sec osl-menu',id:'osl-menu'},wrap(
+    band('01','The menu','osl-band-w'),
+    h('div',{class:'osl-cols'},cols,pizzaCol),
     h('p',{class:'osl-fine'},x.menuNote||'Menu shown is from a printed copy. Prices and items may have changed, so call to confirm.'))):null;
 
-  /* pizza builder: notebook paper */
+  /* pizza builder: order ticket */
   let builder=null;
   if(P&&P.base&&P.base.length){
     const st={pz:0,crust:'thin',tops:new Set()};
     const tops=[]; (P.adds||[]).forEach(a=>a.list.forEach(t=>tops.push({t,p:a.p})));
-    const out=h('div',{class:'osl-rcpt'}), say=h('p',{class:'osl-say'}), pv=h('div',{class:'osl-pv'});
-    const pizzaSvg=(crust,names,taco)=>{ const T={Onions:['#F1EEF3','ring'],Mushrooms:['#C9B79A','blob'],'Green Peppers':['#5F9E4B','arc'],'Black Olives':['#2A2A2E','ring'],'Green Olives':['#8A9A3B','dot'],Pepperoni:['#B5312A','dot'],Sausage:['#8A5A3C','blob'],'Canadian Bacon':['#E39A92','dot'],Bacon:['#C0584A','strip']};
-      const rnd=seed=>()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
-      let g='<circle cx="110" cy="110" r="102" fill="#C98A3E"/><circle cx="110" cy="110" r="'+(crust==='thick'?86:94)+'" fill="#E9B44C"/><circle cx="110" cy="110" r="'+(crust==='thick'?80:88)+'" fill="#F2C75E"/>';
-      const at=q=>{ const a=q()*6.283, d=Math.sqrt(q())*68; return [110+Math.cos(a)*d,110+Math.sin(a)*d]; };
-      if(taco){ const q=rnd(7); for(let k=0;k<26;k++){ const [cx,cy]=at(q); g+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.4" fill="'+(k%3?'#8A5A3C':'#C0392B')+'"/>'; } for(let k=0;k<16;k++){ const [cx,cy]=at(q); g+='<path d="M'+cx.toFixed(1)+' '+cy.toFixed(1)+'l5 3" stroke="#6FA85A" stroke-width="2.4" stroke-linecap="round"/>'; } }
-      names.forEach((n,ix)=>{ const t=T[n]; if(!t) return; const q=rnd(31+ix*17+n.length*5); for(let k=0;k<9;k++){ const [cx,cy]=at(q); const X=cx.toFixed(1), Y=cy.toFixed(1);
-        g+=t[1]==='ring'?'<circle cx="'+X+'" cy="'+Y+'" r="5" fill="none" stroke="'+t[0]+'" stroke-width="2.6"/>':t[1]==='arc'?'<path d="M'+(cx-6).toFixed(1)+' '+Y+'a6 6 0 0 1 12 0" fill="none" stroke="'+t[0]+'" stroke-width="3" stroke-linecap="round"/>':t[1]==='strip'?'<rect x="'+(cx-7).toFixed(1)+'" y="'+(cy-2).toFixed(1)+'" width="14" height="4" rx="1" fill="'+t[0]+'"/>':'<circle cx="'+X+'" cy="'+Y+'" r="'+(t[1]==='blob'?5.5:6.2)+'" fill="'+t[0]+'"/>'; } });
-      return '<svg viewBox="0 0 220 220" role="img" aria-label="Illustration of your pizza">'+g+'</svg>'; };
+    const out=h('div',{class:'osl-rcpt'}), say=h('p',{class:'osl-say'});
     const chip=(label,on,fn,dis)=>h('button',{type:'button',class:'osl-chip'+(on?' on':''),'aria-pressed':on?'true':'false',disabled:dis?'':null,onclick:fn},label);
     const pzBox=h('div',{class:'osl-chips'}), crBox=h('div',{class:'osl-chips'}), tpBox=h('div',{class:'osl-chips'}), tpNote=h('p',{class:'osl-tn'});
     const draw=()=>{
@@ -2865,48 +2839,45 @@ function oldschool(C){
       tpNote.textContent=isCheese?'Toppings are added to the cheese pizza at the prices on the menu.':'Toppings are priced on the menu for the cheese pizza. Ask when you order if you want to add some to a taco pizza.';
       const base=b[st.crust], chosen=tops.filter(o=>st.tops.has(o.t)), tot=base+chosen.reduce((s,o)=>s+o.p,0);
       const row=(a,c,cls)=>h('div',{class:'osl-rl'+(cls?' '+cls:'')},h('span',null,a),h('b',null,c));
-      pv.innerHTML=pizzaSvg(st.crust,[...st.tops],!isCheese);
       out.replaceChildren(row('16" '+b.name+', '+st.crust,money(base)),...chosen.map(o=>row('+ '+o.t,money(o.p))),row('Total',money(tot),'t'));
       say.textContent='“One 16-inch '+st.crust+' crust '+b.name.toLowerCase().replace(/^homemade /,'')+(chosen.length?' with '+chosen.map(o=>o.t.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1'):'')+', please.”';
     };
     draw();
-    builder=h('section',{class:'osl-sec osl-sec-paper',id:'osl-pizza'},wrap(
-      h('div',{class:'osl-head'},rule(),h('span',null,'02 / Pizza'),h('h2',null,'Build your pizza'),h('p',null,'Pick a crust and toppings to see the price from the menu, then call it in.')),
-      h('div',{class:'osl-paper'},h('div',{class:'osl-paper-in'},
-        h('div',{class:'osl-qs'},h('div',{class:'osl-q'},h('h3',null,'Pizza'),pzBox),
-        h('div',{class:'osl-q'},h('h3',null,'Crust'),crBox),
-        h('div',{class:'osl-q'},h('h3',null,'Toppings'),tpBox,tpNote)),
-        h('div',{class:'osl-ans'},pv,h('h3',null,'Your order'),out,say,h('div',{class:'osl-cta'},callBtn('osl-btn-r','Call to order '+(C.phoneTxt||''))),h('p',{class:'osl-fine2'},'Prices are from the menu above and do not include tax. Call to confirm.'))))));
+    const step=(n,t,...k)=>h('div',{class:'osl-step'},h('b',null,n),h('div',null,h('h3',null,t),k));
+    builder=h('section',{class:'osl-sec osl-pizza',id:'osl-pizza'},wrap(
+      band('02','Build your pizza'),
+      h('div',{class:'osl-form'},
+        h('div',{class:'osl-steps'},step('1','Pick a pizza',pzBox),step('2','Pick a crust',crBox),step('3','Add toppings',tpBox,tpNote)),
+        h('aside',{class:'osl-ticket'},h('h3',null,'Your order'),out,say,callBtn('osl-btn-r','Call to order '+(C.phoneTxt||'')),h('p',{class:'osl-fine2'},'Prices come from the menu above and do not include tax. Call to confirm.')))));
   }
 
-  /* Friday fish fry */
-  const fry=x.fish!==false?h('section',{class:'osl-fry'},wrap(h('div',{class:'osl-fry-in'},icn('fish',28),h('b',null,'Every Friday'),h('span',null,x.fish&&x.fish.text||'Friday fish fry: cod and shrimp, plus a fish and shrimp combo. Call for details.'),callBtn('osl-btn-d','Call')))):null;
+  /* friday */
+  const fry=x.fish!==false?h('section',{class:'osl-fry'},wrap(h('div',{class:'osl-fry-in'},h('h2',null,'Friday fish fry'),h('p',null,(x.fish&&x.fish.text)||'Cod and shrimp, plus a fish and shrimp combo. Call for details.'),callBtn('osl-btn-d','Call')))):null;
 
-  /* about */
-  const A=Array.isArray(x.about3)&&x.about3.length?x.about3:[['Brick and hardwood','A restored schoolhouse with exposed brick walls, hardwood floors and a custom-built bar.'],['Walk in','Limited seating and no reservations, so come on in and grab a seat.'],['Dine in or take out','Eat at the bar or take it with you.']];
-  const about=h('section',{class:'osl-sec osl-brick',id:'osl-about'},wrap(
-    h('div',{class:'osl-head osl-head-w'},rule(),h('span',null,'03 / The room'),h('h2',null,x.aboutTitle||'A restored schoolhouse.'),h('p',null,C.about||'The Old School Saloon is a bar and grill in a restored schoolhouse in Scales Mound. Friendly service, generous plates and a laid-back room.')),
+  /* the room */
+  const A=Array.isArray(x.about3)&&x.about3.length?x.about3:[['Brick, wood and tall windows','A restored schoolhouse with exposed brick walls, hardwood floors and a custom-built bar.'],['Walk in','Limited seating and no reservations, so come on in and grab a seat.'],['Dine in or take out','Eat at the bar or take it with you.']];
+  const room=h('section',{class:'osl-sec osl-roomsec',id:'osl-room'},wrap(
+    band('03',x.aboutTitle||'The room','osl-band-w'),
     h('div',{class:'osl-room'},
-      h('div',{class:'osl-subj'},A.map(([t,p],i)=>h('div',{class:'osl-card'},h('div',{class:'osl-ci'},icn(['brick','door','bag','clock'][i%4],24)),h('div',null,h('h3',null,t),h('p',null,p))))),
-      (PH.bar||PH.brick)?h('div',{class:'osl-gal'},fig('bar','The bar and dining room','The long wood bar with barrel-style stools, pendant lights and string lights','osl-ph-tall'),fig('brick','Exposed brick and arched windows','The brick wall with arched windows and the Old School Saloon sign','osl-ph-sq')):null)));
+      (PH.bar||PH.brick)?h('div',{class:'osl-gal'},fig('bar','The bar and dining room','The long wood bar with barrel-style stools, pendant lights and string lights','osl-ph-tall'),fig('brick','Exposed brick and arched windows','The brick wall with arched windows and the Old School Saloon sign','osl-ph-sq')):null,
+      h('div',{class:'osl-rt'},h('p',{class:'osl-big'},C.about||'The Old School Saloon is a bar and grill in a restored schoolhouse in Scales Mound. Friendly service, generous plates and a laid-back room.'),
+        h('ol',{class:'osl-nl'},A.map(([t,p],i)=>h('li',null,h('b',null,String(i+1).padStart(2,'0')),h('div',null,h('h3',null,t),h('p',null,p)))))))));
 
   /* reviews, only when the studio has real ones */
   const revs=C.reviews.slice(0,3);
-  const rv=revs.length?h('section',{class:'osl-sec',id:'osl-rv'},wrap(h('div',{class:'osl-head'},rule(),h('span',null,'04 / Reviews'),h('h2',null,'What guests say'),h('p',null,'Reviews from Google.')),
-    h('div',{class:'osl-rvs'},revs.map(r=>h('figure',{class:'osl-rv'},h('blockquote',null,'“'+short(r.text,220)+'”'),h('figcaption',null,r.name)))))):null;
+  const rv=revs.length?h('section',{class:'osl-sec',id:'osl-rv'},wrap(band('04','What guests say'),h('div',{class:'osl-rvs'},revs.map(r=>h('figure',{class:'osl-rv'},h('blockquote',null,short(r.text,220)),h('figcaption',null,r.name))),h('p',{class:'osl-fine'},'Reviews from Google.')))):null;
 
   /* visit */
-  const hrs=C.hasHours?h('div',{class:'osl-paper osl-hrs'},h('div',{class:'osl-paper-in'},h('h3',null,icn('clock',20),'Hours'),h('p',{class:'osl-sub'},'Hours as listed online. Call to confirm.'),
-    h('div',{class:'osl-sch'},DAYS.map((d,i)=>{ const v=C.hours[i]; const cl=!v||/closed/i.test(v); return h('div',{class:'osl-sr'+(i===todayIx()?' today':'')+(cl?' off':'')},h('span',null,d),h('b',null,cl?'Closed':v)); })))):null;
-  const info=h('div',{class:'osl-info'},h('h3',null,'Find us'),
-    addrTxt?h('p',{class:'osl-l'},ico('pin',18,''),h('span',null,addrTxt)):null,
-    C.tel?h('p',{class:'osl-l'},ico('phone',18,''),h('a',{href:C.tel},C.phoneTxt)):null,
-    h('div',{class:'osl-cta'},callBtn('osl-btn-y'),C.maps?h('a',{class:'osl-btn osl-btn-l',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
-    C.fb?h('p',{class:'osl-l'},h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Find us on Facebook')):null);
-  const visit=h('section',{class:'osl-sec osl-visit',id:'osl-visit'},wrap(h('div',{class:'osl-head osl-head-w'},rule(),h('span',null,'05 / Visit'),h('h2',null,'Hours and location')),h('div',{class:'osl-2c'},hrs,info)));
+  const hrs=C.hasHours?h('div',{class:'osl-hrs'},h('h3',null,'Hours'),h('div',{class:'osl-sch'},DAYS.map((d,i)=>{ const v=C.hours[i]; const cl=!v||/closed/i.test(v); return h('div',{class:'osl-sr'+(i===todayIx()?' today':'')+(cl?' off':'')},h('span',null,d),h('b',null,cl?'Closed':v)); })),h('p',{class:'osl-fine'},'Hours as listed online. Call to confirm.')):null;
+  const info=h('div',{class:'osl-info'},
+    C.tel?h('a',{class:'osl-phone',href:C.tel},C.phoneTxt):null,
+    addrTxt?h('p',{class:'osl-addr'},addrTxt):null,
+    h('div',{class:'osl-cta'},callBtn('osl-btn-r'),C.maps?h('a',{class:'osl-btn osl-btn-k',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
+    C.fb?h('p',{class:'osl-fb'},h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Find us on Facebook')):null);
+  const visit=h('section',{class:'osl-sec osl-visit',id:'osl-visit'},wrap(band('0'+(rv?5:4),'Visit'),h('div',{class:'osl-2c'+(hrs?'':' solo')},info,hrs)));
   const foot=h('footer',{class:'osl-foot'},wrap(h('b',null,name),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',{class:'osl-dis'},'Class dismissed. See you again soon.'),h('em',null,'© '+new Date().getFullYear()+' '+name)));
 
-  return h('div',{class:'demo osl on'},nav,hero,menu,builder,fry,about,rv,visit,foot);
+  return h('div',{class:'demo osl on'},nav,hero,strip,menu,builder,fry,room,rv,visit,foot);
 }
 
 /* ===================== EXPERT LAWNS (bubble look, season scene) ===================== */
