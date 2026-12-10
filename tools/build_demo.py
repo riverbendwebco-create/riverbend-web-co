@@ -1725,6 +1725,24 @@ body.t-pc{background:#fff}
 .mk-becwar .mo-alt{background:#F1F4F5;border:1.5px solid #0F5F66;border-radius:4px}.mk-becwar .mo-alt em{color:#0F5F66}.mk-becwar .mo-alt strong{color:#10222B}
 .mk-becwar .mo-ex{background:#F1F4F5;border-left:4px solid #C25B33;border-radius:0}.mk-becwar .mo-ex span{color:#A8481F}.mk-becwar .mp-fine{color:#566872}
 @media (max-width:700px){.mk-becwar .mo-item{padding:22px 18px;box-shadow:none;border-left:5px solid #0F5F66}}
+/* Psychic Chakra Center marketing theme */
+body.t-mk:has(.mk-chakra){background:#0A0914}
+.mk-chakra{font-family:'Manrope',system-ui,sans-serif;background:#0A0914;color:#F4F2FF;min-height:100vh}
+.mk-chakra .mp-bar{background:rgba(14,12,32,.9);border-bottom:1px solid rgba(255,255,255,.13)}.mk-chakra .mp-brand{color:#fff;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:1.6rem}.mk-chakra .mp-back{color:#C8BEFF;font-weight:800}
+.mk-chakra .mp-cover{background:radial-gradient(120% 120% at 50% 0%,#1B1540 0,#0E0C20 70%);border-radius:6px;border:1px solid rgba(255,255,255,.12);border-bottom:4px solid #6A52DB}.mk-chakra .mp-cover::before,.mk-chakra .mp-cover::after{display:none}
+.mk-chakra .mp-cover h1,.mk-chakra h3,.mk-chakra .mp-label,.mk-chakra .mo-price b{font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;color:#fff}
+.mk-chakra .mp-eyebrow{color:#38D9C8;font-weight:800;letter-spacing:.2em}.mk-chakra .mp-cover p{color:#C9C5E8}.mk-chakra .mp-meta dt{color:#9C97C8}.mk-chakra .mp-meta dd,.mk-chakra .mp-meta a{color:#fff}.mk-chakra .mp-meta,.mk-chakra .mp-meta div{border-color:rgba(255,255,255,.14)}
+.mk-chakra .mp-label{border-top:2px solid #6A52DB;color:#fff;font-size:1.7rem}.mk-chakra .mp-label span,.mk-chakra .mo-num{color:#38D9C8;font-weight:800}.mk-chakra .mp-sub{color:#B8B3DE}
+.mk-chakra .mo-list{border-top:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px}
+.mk-chakra .mo-item{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:26px 28px;box-shadow:none}
+.mk-chakra .mo-item *{min-width:0;overflow-wrap:anywhere}
+.mk-chakra .mo-body h3{color:#fff}.mk-chakra .mo-what,.mk-chakra .mo-more li{color:#B8B3DE}.mk-chakra .mo-more li::before{background:#8A5BC8;border-radius:0}.mk-chakra .mo-price b{color:#fff}.mk-chakra .mo-price span,.mk-chakra .mo-price small{color:#B8B3DE}
+.mk-chakra .mo-badge{background:#6A52DB;color:#fff;border-radius:4px}
+.mk-chakra .mo-has2 .mo-opt{border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.04)}.mk-chakra .mo-has2 .mo-opt:nth-child(2){border:2px solid #8A5BC8;background:rgba(106,82,219,.14)}
+.mk-chakra .mo-opt em{color:#38D9C8;font-weight:800}.mk-chakra .mo-deal .mo-was{color:#9C97C8;text-decoration-color:#E58AA8}.mk-chakra .mo-deal .mo-sv{color:#38D9C8}
+.mk-chakra .mo-alt{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.2);border-radius:10px}.mk-chakra .mo-alt em{color:#38D9C8}.mk-chakra .mo-alt strong{color:#fff}
+.mk-chakra .mo-ex{background:rgba(255,255,255,.04);border-left:3px solid #8A5BC8;border-radius:0 10px 10px 0}.mk-chakra .mo-ex span{color:#C8BEFF}.mk-chakra .mo-ex p{color:#D8D4F2}.mk-chakra .mp-fine{color:#9C97C8}
+@media (max-width:700px){.mk-chakra .mo-item{padding:22px 18px}}
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
