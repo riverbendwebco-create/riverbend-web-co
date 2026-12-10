@@ -1543,6 +1543,25 @@ body.t-pc{background:#fff}
 .pc-drk-b{margin:34px 0 0}
 @media(max-width:860px){.pc-drk-row svg{width:34px;height:34px}.pc-drk-row svg:nth-child(n+7){display:none}.pc-gh-i,.pc-gh-i svg{width:38px;height:38px}.pc-gh{padding-right:48px}}
 
+
+/* La Casa De Pancho: collapsible menu groups */
+.pc-grp+.pc-grp{margin-top:12px}.pc-grp{margin:0}.pc-grp:first-child{margin-top:0}
+.pc-gb{width:100%;display:flex;align-items:center;gap:14px;text-align:left;min-height:64px;padding:10px 18px;border:2px solid #E1D5EC;border-radius:16px;background:#fff;color:var(--ink);cursor:pointer}
+.pc-gb:hover{border-color:var(--red)}
+.pc-gb[aria-expanded="true"]{border-color:var(--red);background:#fff}
+.pc-gb .pc-gh-i{position:static;width:38px;height:38px;flex:none}.pc-gb .pc-gh-i svg{width:38px;height:38px}
+.pc-gt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.pc-gt h3{font-size:1.5rem;color:var(--red)}.pc-gt small{color:var(--mut);font-size:.9rem}
+.pc-grp:nth-of-type(3n+2) .pc-gt h3{color:var(--teal)}.pc-grp:nth-of-type(3n) .pc-gt h3{color:var(--blue)}
+.pc-gn{flex:none;color:var(--mut);font-weight:700;font-size:.9rem}
+.pc-gc{flex:none;width:12px;height:12px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s;margin:0 4px 0 2px}
+.pc-gb[aria-expanded="true"] .pc-gc{transform:rotate(-135deg) translate(-2px,-2px)}
+.pc-gp{padding:10px 6px 6px}.pc-gp[hidden]{display:none}
+.pc-gp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.pc-gp li{padding:7px 0}.pc-gp li p{margin:1px 0 0;font-size:.9rem;line-height:1.4}
+.pc-drinks .pc-drk-row{margin-bottom:18px}.pc-drk-b{margin-top:24px}
+@media(max-width:860px){.pc-gp ul{grid-template-columns:1fr}.pc-gb{min-height:60px;padding:10px 14px;gap:10px}.pc-gt h3{font-size:1.3rem}.pc-gn{font-size:.8rem}.pc-gb .pc-gh-i,.pc-gb .pc-gh-i svg{width:32px;height:32px}}
+
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
