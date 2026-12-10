@@ -5436,7 +5436,8 @@ function tableOrder(C){
   const modeRow=h('div',{class:'tr-mode',role:'group','aria-label':'Pickup or delivery'},
     ['delivery','pickup'].map(m=>{ const b=h('button',{type:'button'},icon(m==='delivery'?I.car:I.store,18),m==='delivery'?'Delivery':'Pickup'); b.addEventListener('click',()=>{ S.mode=m; save(); refresh(); }); modeBtns[m]=b; return b; }));
   const addrIn=h('input',{type:'text',class:'tr-addr',placeholder:'Street address, city, ZIP',value:S.addr,autocomplete:'street-address','aria-label':'Delivery address'});
-  const cityOk=a=>/\b\d{5}\b/.test(a)||(a.split(',').length>=2&&!/^[A-Za-z]{2}$/.test(a.split(',')[1].trim()));
+  const ST_END=/(?:^|[\s,])(?:AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|Maryland|Virginia|West Virginia|Delaware|Pennsylvania|District of Columbia)\s*$/i;
+  const cityOk=a=>{ if(/\b\d{5}\b/.test(a)) return true; const rest=a.replace(ST_END,'').replace(/[,\s]+$/,''), p=rest.split(','); return (p.length>=2&&p[1].trim().length>0)||rest.split(/\s+/).length>=4; };
   function fetchQuote(){
     if(!LIVE.uber||S.mode!=='delivery') return;
     const a=S.addr.trim(); if(!/\d[\dA-Za-z\-\/]*\s+\S+/.test(a)||!cityOk(a)||(LQ&&LQ.addr===a)) return;
