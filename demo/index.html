@@ -14217,6 +14217,18 @@ function marketing(C){
           h('div',{class:'mk-pl-h'},h('div',null,picks.indexOf(p.id)>=0?h('span',{class:'mk-tag'},'In the recommended plan'):null,h('h3',null,p.t),typeof p.w==='string'&&p.w?h('p',null,V3TXT(p.w)):null),price?h('b',{class:'mk-pl-p'},price):null),
           h('div',{class:'mk-pl-g'},col('What we do',L(V3TXT(p.d)),'do'),col('A sample month',L(V3TXT(p.m)),'month'),col('Real examples',L(p.e),'ex'))); })),
       typeof C.x.mkPlayNote==='string'&&C.x.mkPlayNote?h('p',{class:'mk-play-n'},C.x.mkPlayNote):null); };
+  const secWeb=()=>webs.length?h('section',null,
+        h('div',{class:'mp-label'},h('span',null,num()),'Website plans'),
+        h('p',{class:'mp-sub'},'Hosting, security and a real person handling updates come with every plan. Choose one.'),
+        h('div',{class:'mo-list'},webs.map((m,i)=>offer(m,i,'plan')))):null;
+  const secSoc=()=>h('section',null,
+        h('div',{class:'mp-label'},h('span',null,num()),'Social media management'),
+        h('p',{class:'mp-sub'},'Monthly plans. Choose one.'),
+        h('div',{class:'mo-list'},plans.map((m,i)=>offer(m,i,'plan'))));
+  const secAdd=()=>h('section',null,
+        h('div',{class:'mp-label'},h('span',null,num()),'Add-ons'),
+        h('p',{class:'mp-sub'},'Add any of these to a plan.'),
+        h('div',{class:'mo-list'},adds.map((m,i)=>offer(m,i,'add'))));
   return h('div',{class:'mp'+(/^[a-z]{3,20}$/.test(C.variant||'')?' mk-'+C.variant:'')},
     h('header',{class:'mp-bar'},h('div',{class:'mp-in'},
       h('span',{class:'mp-brand'},'Riverbend Web Co.'),
@@ -14239,18 +14251,7 @@ function marketing(C){
       okUrl(C.x.mkPhoto)?h('figure',{class:'mp-photo'},bg(h('div',{class:'ph'}),okUrl(C.x.mkPhoto)),typeof C.x.mkCap==='string'&&C.x.mkCap?h('figcaption',null,C.x.mkCap):null):null)),
     h('main',{class:'mp-in mo'},
       playSec(),
-      webs.length?h('section',null,
-        h('div',{class:'mp-label'},h('span',null,num()),'Website plans'),
-        h('p',{class:'mp-sub'},'Hosting, security and a real person handling updates come with every plan. Choose one.'),
-        h('div',{class:'mo-list'},webs.map((m,i)=>offer(m,i,'plan')))):null,
-      h('section',null,
-        h('div',{class:'mp-label'},h('span',null,num()),'Social media management'),
-        h('p',{class:'mp-sub'},'Monthly plans. Choose one.'),
-        h('div',{class:'mo-list'},plans.map((m,i)=>offer(m,i,'plan')))),
-      h('section',null,
-        h('div',{class:'mp-label'},h('span',null,num()),'Add-ons'),
-        h('p',{class:'mp-sub'},'Add any of these to a plan.'),
-        h('div',{class:'mo-list'},adds.map((m,i)=>offer(m,i,'add')))),
+      (C.x.mkSocLast?[secWeb,secAdd,secSoc]:[secWeb,secSoc,secAdd]).map(f=>f()),
       h('p',{class:'mp-fine mo-fine'},'Every website plan includes a fully custom design, desktop and mobile optimization, secure hosting and SSL, unlimited routine updates, ongoing maintenance, security monitoring, foundational SEO and Google Business Profile setup assistance. Prices are for Riverbend Web Co. services. Marketing plans and add-ons can be added to any website plan. Every term is in the service agreement.')));
 }
 function mapBox(label,href,fill){
