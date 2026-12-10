@@ -44,7 +44,7 @@ const todayIx=()=>(new Date().getDay()+6)%7;
 function sentences(t){ return String(t||'').split(/(?<=[.!?])\s+/).filter(Boolean); }
 function short(t,n){ t=String(t||''); if(t.length<=n) return t; const s=sentences(t); let o=''; for(const x of s){ if((o+' '+x).trim().length>n) break; o=(o+' '+x).trim(); } return o||t.slice(0,n).replace(/\s+\S*$/,'')+'…'; }
 function groups(items,fallback){ const g=[],m={}; items.forEach(i=>{ const k=i.group||fallback; if(!m[k]){m[k]=[];g.push(k);} m[k].push(i); }); return {names:g,map:m}; }
-function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.ct-nav,.mn-nav,.osl-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
+function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.ct-nav,.mn-nav,.pc-nav,.osl-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
 const jump=(id,label,cls)=>h('button',{type:'button',class:cls||null,onclick:()=>scrollTo(id)},label);
 
 function fail(t,m){ root.replaceChildren(h('div',{class:'state'},h('div',null,h('h1',{text:t}),h('p',{text:m})))); }
@@ -114,6 +114,7 @@ function build(d){
   C.venue=i=>{ const v=C.own.concat(STOCK.western.pool.map(U)); return v[i%v.length]; };
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
+  if(C.variant==='pancho'){ document.body.className='t-pc'; const pg=pancho(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='monks'){ document.body.className='t-mn'; const pg=monks(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='coffeetree'){ document.body.className='t-ct'; const pg=coffeetree(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='oldschool'){ document.body.className='t-osl'; const pg=oldschool(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -2889,6 +2890,74 @@ function oldschool(C){
   return h('div',{class:'demo osl on'},nav,hero,strip,menu,builder,fry,room,rv,visit,said,foot);
 }
 
+function pancho(C){
+  const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const go=id=>()=>scrollTo(id);
+  const wrap=(...k)=>h('div',{class:'pc-wrap'},k);
+  const okP=u=>/^\/demo\/img\/pancho\/[a-z0-9._-]+$/i.test(u||'')?u:'';
+  const P=(x.photos&&typeof x.photos==='object')?x.photos:{};
+  const orderUrl=/^https:\/\/[a-z0-9.-]*softecorders\.com(\/[^\s"'<>]*)?$/i.test(x.order||'')?x.order:'';
+  const callBtn=(cls,label)=>C.tel?h('a',{class:'pc-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
+  const openNow=C.today&&!/closed/i.test(C.today);
+  /* menu is stored as flat strings: x.gn lists "Group|note", x.g01.. hold "name|price|desc" */
+  const gn=(Array.isArray(x.gn)?x.gn:[]).filter(t=>typeof t==='string').map(t=>t.split('|'));
+  const groupsAll=gn.map((g,i)=>{ const k='g'+String(i+1).padStart(2,'0'); const its=(Array.isArray(x[k])?x[k]:[]).filter(t=>typeof t==='string').map(t=>{ const a=t.split('|'); return {n:a[0],p:a[1],d:a[2]||''}; }); return {name:g[0],note:g[1]||'',items:its}; });
+  const byName={}; groupsAll.forEach(g=>{ byName[g.name]=g; });
+  const TABS=[['Lunch and combos',['Lunch Menu','Small Combos','Large Combos']],['Appetizers',['Appetizers']],['Burritos and enchiladas',['Burritos','Enchiladas']],['Favorites and carnes',['Favorites','Carnes']],['Fajitas and pollo',['Fajitas','Pollo']],['Seafood',['Seafood']],['Eggs, burgers and salads',['Egg Dishes','Burgers','Soup and Salads']],['Kids, sides and drinks',['Kids','Sides','Beverages']]].map(([t,ns])=>[t,ns.map(n=>byName[n]).filter(Boolean)]).filter(t=>t[1].length);
+  const money=v=>{ const n=parseFloat(v); return isFinite(n)?'$'+n.toFixed(2):''; };
+
+  const nav=h('header',{class:'pc-nav'},wrap(h('div',{class:'pc-nav-in'},
+    h('a',{class:'pc-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'La Casa'),h('span',null,'De Pancho')),
+    h('nav',{class:'pc-links','aria-label':'Sections'},[TABS.length?['pc-menu','Menu']:null,['pc-places','Two towns'],['pc-visit','Visit']].filter(Boolean).map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    orderUrl?h('a',{class:'pc-btn pc-btn-y pc-btn-sm',href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup'):callBtn('pc-btn-y pc-btn-sm','Call'))));
+
+  const heads=String(x.headline||'Mexican food,|margaritas and a|good long lunch.').split('|');
+  const lunch=byName['Lunch Menu'];
+  const hero=h('section',{class:'pc-hero'},h('div',{class:'pc-flags','aria-hidden':'true'}),wrap(h('div',{class:'pc-hero-in'},
+    h('div',{class:'pc-hero-t'},
+      h('p',{class:'pc-eye'},'Downtown '+((C.city||'Bellevue, IA').split(',')[0])+'  /  Mexican restaurant and bar'),
+      h('h1',null,heads.map((l,i)=>[i?h('br'):null,i===heads.length-1?h('em',null,l):l])),
+      h('p',{class:'pc-lead'},C.tag||'Chips and salsa for the table, a very popular cheese dip, sizzling fajitas, seafood, burritos and a full bar.'),
+      h('div',{class:'pc-cta'},orderUrl?h('a',{class:'pc-btn pc-btn-y',href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup'):null,TABS.length?h('button',{type:'button',class:'pc-btn pc-btn-w',onclick:go('pc-menu')},'See the menu'):null)),
+    h('aside',{class:'pc-card'},
+      h('p',{class:'pc-card-k'},openNow?'Open today':'Closed today'),
+      C.today?h('b',{class:'pc-card-h'},C.today.replace(/\s*-\s*/,' to ')):null,
+      h('div',{class:'pc-tile','aria-hidden':'true'}),
+      lunch?h('p',{class:'pc-card-l'},'Daily lunch plates from ',h('b',null,money(Math.min.apply(null,lunch.items.map(i=>parseFloat(i.p)).filter(isFinite))))):null,
+      addrTxt?h('p',{class:'pc-card-a'},addrTxt):null,
+      C.tel?h('a',{class:'pc-card-p',href:C.tel},C.phoneTxt):null))));
+
+  const strip=h('div',{class:'pc-strip'},wrap(h('ul',null,[['Chips and salsa','Brought to every table'],['Cheese dip','A guest favorite'],['Full bar','Margaritas and daily drink specials'],['Dine in or pickup','Order ahead online']].map(([a,b])=>h('li',null,h('b',null,a),h('span',null,b))))));
+
+  /* menu with tabs */
+  let cur=0; const body=h('div',{class:'pc-mbody'}), tabsEl=h('div',{class:'pc-tabs',role:'tablist'});
+  const paint=()=>{
+    tabsEl.replaceChildren(...TABS.map(([t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},t)));
+    body.replaceChildren(...TABS[cur][1].map(g=>h('div',{class:'pc-grp'},h('div',{class:'pc-gh'},h('h3',null,g.name),g.note?h('span',null,g.note):null),
+      h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'pc-it'},h('b',null,i.n),h('i',{class:'pc-dots'}),h('em',null,money(i.p))),i.d?h('p',null,i.d):null))))));
+  };
+  paint();
+  const menu=TABS.length?h('section',{class:'pc-sec',id:'pc-menu'},wrap(
+    h('div',{class:'pc-head'},h('p',null,'La carta'),h('h2',null,'The menu'),h('span',null,'Ask about the daily lunch and drink specials. Prices may change.')),
+    tabsEl,body,
+    orderUrl?h('p',{class:'pc-ord'},'Want it to go? ',h('a',{href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup online'),'.'):null)):null;
+
+  const places=h('section',{class:'pc-sec pc-sec-p',id:'pc-places'},wrap(
+    h('div',{class:'pc-head'},h('p',null,'Dos pueblos'),h('h2',null,'One menu, two river towns')),
+    h('div',{class:'pc-two'},
+      h('div',{class:'pc-loc pc-loc-a'},h('h3',null,'Bellevue'),h('p',null,'118 N Riverview St, Bellevue, IA 52031'),h('a',{href:'tel:+15638724000'},'(563) 872-4000')),
+      h('div',{class:'pc-loc pc-loc-b'},h('h3',null,'Maquoketa'),h('p',null,'100 N Main St, Maquoketa, IA 52060'),h('a',{href:'tel:+15637480018'},'(563) 748-0018')))));
+
+  const hrs=C.hasHours?h('div',{class:'pc-hours'},DAYS.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to ')))) ):null;
+  const visit=h('section',{class:'pc-sec pc-visit',id:'pc-visit'},wrap(h('div',{class:'pc-visit-in'},
+    h('div',null,h('div',{class:'pc-head'},h('p',null,'Ven a vernos'),h('h2',null,'Come hungry')),
+      h('p',{class:'pc-addr'},addrTxt),
+      h('div',{class:'pc-cta'},callBtn('pc-btn-r'),orderUrl?h('a',{class:'pc-btn pc-btn-k',href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup'):null,C.maps?h('a',{class:'pc-btn pc-btn-k',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'pc-btn pc-btn-k',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
+    h('div',{class:'pc-vr'},h('h3',null,'Hours'),hrs))));
+  const foot=h('footer',{class:'pc-foot'},h('div',{class:'pc-tile pc-tile-f','aria-hidden':'true'}),wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
+  return h('div',{class:'pc'},nav,hero,strip,menu,places,visit,foot);
+}
+
 function monks(C){
   const x=C.x||{}, name=C.name||"Monk's Kaffee Pub", addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -5379,7 +5448,7 @@ function bbMkArt(){
   return h('figure',{class:'mp-photo mp-bbfig'},art,cap);
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
-function mkIsService(C){ if(['oldschool','coffeetree','monks'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
+function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
   if(['realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={

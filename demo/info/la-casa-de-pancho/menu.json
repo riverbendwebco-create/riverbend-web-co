@@ -3,7 +3,7 @@
  "groups": [
   {
    "name": "Lunch Menu",
-   "note": "Served weekdays-style lunch plates, numbered L#1 to L#26 on the ordering page",
+   "note": "Numbered L#1 to L#26 on the ordering page",
    "items": [
     {
      "name": "L#1 One Enchilada Blanca",

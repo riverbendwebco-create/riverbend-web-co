@@ -1366,6 +1366,61 @@ body.t-mn{background:#1B120C}
 .mk-monks .mo-alt{background:#2C4A3E;border:2px solid #4A3020;border-radius:0}.mk-monks .mo-alt em{color:#F3E08A}.mk-monks .mo-alt strong{color:#F1F0E8}
 .mk-monks .mo-ex{background:#120B07;border:2px solid #3A2618;border-left:6px solid #E0B04A;border-radius:0}.mk-monks .mo-ex span{color:#E0B04A}.mk-monks .mo-ex p{color:#F1F0E8}
 .mk-monks .mp-fine{color:#B9AE9F}
+/* ===== La Casa De Pancho (festive: chile red, marigold, teal, talavera blue, paper flags) ===== */
+body.t-pc{background:#fff}
+.pc{--red:#B3262B;--redD:#8E1D21;--gold:#F4B400;--teal:#0E6B6B;--tealD:#0A4F4F;--blue:#1F4E9C;--pink:#E4457B;--ink:#16162B;--mut:#555B6E;font-family:'Mulish','Nunito Sans',system-ui,sans-serif;color:var(--ink);line-height:1.55}
+.pc *{box-sizing:border-box}.pc h1,.pc h2,.pc h3{margin:0;font-weight:400;font-family:'Rozha One',Georgia,serif}
+.pc-wrap{max-width:1160px;margin:0 auto;padding:0 24px}.pc button{font:inherit;cursor:pointer}
+.pc-nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:4px solid var(--red)}
+.pc-nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.pc-brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink)}
+.pc-brand b{font-family:'Rozha One',Georgia,serif;font-weight:400;font-size:1.55rem;color:var(--red)}.pc-brand span{font-family:'Rozha One',Georgia,serif;font-size:1.05rem;color:var(--teal)}
+.pc-links{display:flex;gap:4px}.pc-links button{background:none;border:0;padding:8px 12px;font-weight:700;color:var(--ink)}.pc-links button:hover{color:var(--red)}
+.pc-btn{display:inline-block;padding:13px 22px;border-radius:3px;font-weight:800;font-size:.98rem;text-decoration:none;border:2px solid transparent;letter-spacing:.02em}
+.pc-btn-y{background:var(--gold);color:#16162B;border-color:var(--gold)}.pc-btn-w{background:none;color:#fff;border-color:#fff}.pc-btn-r{background:var(--red);color:#fff;border-color:var(--red)}.pc-btn-k{background:none;color:var(--ink);border-color:var(--ink)}.pc-btn-sm{padding:9px 16px}
+.pc-hero{position:relative;background:var(--red);color:#fff;padding:0 0 76px;border-bottom:6px solid var(--gold)}
+.pc-flags{height:52px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='48' viewBox='0 0 224 48'%3E%3Cpath d='M0 5h224' stroke='%23111' stroke-width='1.5'/%3E%3Cpath fill='%23C22B2E' fill-rule='evenodd' d='M3 6h50v36l-8.3-8-8.4 8-8.3-8-8.3 8-8.4-8-8.3 8z M28 13a5 5 0 1 0 .01 0z M28 23l5 5-5 5-5-5z M13 15l3 4-3 4-3-4z M43 15l3 4-3 4-3-4z'/%3E%3Cpath fill='%23F4B400' fill-rule='evenodd' d='M59 6h50v36l-8.3-8-8.4 8-8.3-8-8.3 8-8.4-8-8.3 8z M84 13a5 5 0 1 0 .01 0z M84 23l5 5-5 5-5-5z M69 15l3 4-3 4-3-4z M99 15l3 4-3 4-3-4z'/%3E%3Cpath fill='%230E7C7B' fill-rule='evenodd' d='M115 6h50v36l-8.3-8-8.4 8-8.3-8-8.3 8-8.4-8-8.3 8z M140 13a5 5 0 1 0 .01 0z M140 23l5 5-5 5-5-5z M125 15l3 4-3 4-3-4z M155 15l3 4-3 4-3-4z'/%3E%3Cpath fill='%23E4457B' fill-rule='evenodd' d='M171 6h50v36l-8.3-8-8.4 8-8.3-8-8.3 8-8.4-8-8.3 8z M196 13a5 5 0 1 0 .01 0z M196 23l5 5-5 5-5-5z M181 15l3 4-3 4-3-4z M211 15l3 4-3 4-3-4z'/%3E%3C/svg%3E") repeat-x;background-position:0 0;background-size:224px 48px}
+.pc-hero-in{display:grid;grid-template-columns:1.2fr 1fr;gap:52px;align-items:center;padding-top:48px}
+.pc-eye{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--gold);margin:0 0 14px}
+.pc h1{font-size:clamp(2.5rem,5.4vw,4.2rem);line-height:1.06}.pc h1 em{font-style:normal;color:var(--gold)}
+.pc-lead{font-size:1.15rem;max-width:30em;margin:20px 0 28px;color:#FFE9E4}
+.pc-cta{display:flex;flex-wrap:wrap;gap:12px}
+.pc-card{background:#fff;color:var(--ink);border:5px solid var(--gold);outline:3px solid var(--ink);outline-offset:-12px;padding:34px 30px 30px;box-shadow:10px 10px 0 var(--redD)}
+.pc-card-k{margin:0;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--teal)}
+.pc-card-h{display:block;font-family:'Rozha One',Georgia,serif;font-weight:400;font-size:2rem;margin:4px 0 16px;color:var(--red)}
+.pc-tile{height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%231F4E9C'/%3E%3Cpath d='M14 3l11 11-11 11L3 14z' fill='%23fff'/%3E%3Cpath d='M14 8l6 6-6 6-6-6z' fill='%23F4B400'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23C22B2E'/%3E%3C/svg%3E") repeat-x;background-size:28px 14px;margin:0 0 16px}
+.pc-card-l{margin:0 0 8px}.pc-card-l b{color:var(--red);font-size:1.15rem}.pc-card-a{margin:0 0 4px;color:var(--mut)}
+.pc-card-p{font-weight:800;color:var(--ink);font-size:1.15rem;text-decoration:none}
+.pc-strip{background:var(--teal);color:#fff}.pc-strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.pc-strip li{padding:22px 20px;border-left:2px solid rgba(255,255,255,.25)}.pc-strip li:first-child{border-left:0;padding-left:0}
+.pc-strip b{display:block;font-family:'Rozha One',Georgia,serif;font-weight:400;font-size:1.2rem}.pc-strip span{display:block;color:#CFEDEA;font-size:.95rem}
+.pc-sec{padding:84px 0}
+.pc-head{margin-bottom:30px}.pc-head p{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:var(--pink);margin:0 0 6px}
+.pc-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;color:var(--ink)}.pc-head span{display:block;margin-top:10px;color:var(--mut)}
+.pc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;padding-bottom:18px;border-bottom:4px solid var(--ink)}
+.pc-tabs button{padding:10px 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:800;border-radius:3px}
+.pc-tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.pc-tabs button:nth-child(4n+2).on{background:var(--teal);border-color:var(--teal)}.pc-tabs button:nth-child(4n+3).on{background:var(--blue);border-color:var(--blue)}.pc-tabs button:nth-child(4n).on{background:#C98A00;border-color:#C98A00}
+.pc-grp+.pc-grp{margin-top:38px}
+.pc-gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;background:var(--ink);color:#fff;padding:10px 18px;border-left:10px solid var(--gold)}
+.pc-gh h3{font-size:1.45rem}.pc-gh span{color:#C9CBE0;font-size:.92rem}
+.pc-grp ul{list-style:none;margin:0;padding:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.pc-grp li{padding:13px 0;border-bottom:1px solid #E3E4EE}
+.pc-it{display:flex;align-items:baseline;gap:10px}.pc-it b{font-weight:800;font-size:1.05rem}.pc-dots{flex:1;border-bottom:2px dotted #B7B9CB;min-width:16px;transform:translateY(-4px)}.pc-it em{font-style:normal;font-weight:800;color:var(--red);white-space:nowrap}
+.pc-grp li p{margin:3px 0 0;color:var(--mut);font-size:.95rem;max-width:34em}
+.pc-ord{margin:30px 0 0;font-weight:700}.pc-ord a{color:var(--red)}
+.pc-sec-p{background:var(--blue);color:#fff}.pc-sec-p .pc-head h2{color:#fff}.pc-sec-p .pc-head p{color:var(--gold)}
+.pc-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pc-loc{padding:30px;background:#fff;color:var(--ink);border-top:10px solid var(--red)}.pc-loc-b{border-top-color:var(--gold)}
+.pc-loc h3{font-size:1.7rem;margin-bottom:8px}.pc-loc p{margin:0 0 8px;color:var(--mut)}.pc-loc a{font-weight:800;color:var(--red);text-decoration:none;font-size:1.1rem}
+.pc-visit{background:var(--gold)}.pc-visit .pc-head p{color:var(--redD)}
+.pc-visit-in{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}.pc-addr{font-size:1.2rem;font-weight:700;margin:0 0 20px}
+.pc-vr{background:#fff;padding:26px 28px;border:3px solid var(--ink)}.pc-vr h3{font-size:1.5rem;margin-bottom:8px}
+.pc-hours div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #E3E4EE}.pc-hours .today{font-weight:800;color:var(--red)}
+.pc-foot{background:var(--ink);color:#C9CBE0;font-size:.92rem}.pc-tile-f{margin:0}.pc-foot .pc-wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}.pc-foot a{color:var(--gold)}
+@media(max-width:860px){.pc-hero-in,.pc-visit-in,.pc-two{grid-template-columns:1fr}.pc-hero-in{gap:36px;padding-top:34px}.pc-hero{padding-bottom:52px}
+ .pc-links{display:none}.pc-sec{padding:58px 0}.pc-strip ul{grid-template-columns:1fr 1fr}.pc-strip li{border-left:0;border-top:2px solid rgba(255,255,255,.2);padding:16px 12px}.pc-strip li:nth-child(-n+2){border-top:0}
+ .pc-grp ul{grid-template-columns:1fr}.pc-tabs button{padding:9px 12px;font-size:.92rem}.pc-brand b{font-size:1.3rem}.pc-brand span{font-size:.9rem}}
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
@@ -6510,7 +6565,7 @@ html = f'''<!DOCTYPE html>
 <title>Website Preview | Riverbend Web Co.</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Amatic+SC:wght@400;700&family=Cinzel:wght@500;700&family=Crimson+Pro:wght@400;600;700&family=Pacifico&family=Work+Sans:wght@400;600;700;800&family=Archivo:wght@400;600;800&family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&family=Bebas+Neue&family=Bitter:wght@500;700;800&family=Rye&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Allura&family=Fraunces:ital,wght@1,400;1,500&family=Rubik:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Outfit:wght@200;300;400;500;600&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Rozha+One&family=Mulish:wght@400;700;800&family=Amatic+SC:wght@400;700&family=Cinzel:wght@500;700&family=Crimson+Pro:wght@400;600;700&family=Pacifico&family=Work+Sans:wght@400;600;700;800&family=Archivo:wght@400;600;800&family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&family=Bebas+Neue&family=Bitter:wght@500;700;800&family=Rye&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Allura&family=Fraunces:ital,wght@1,400;1,500&family=Rubik:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Outfit:wght@200;300;400;500;600&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <!-- Generated by tools/build_demo.py from the demo designs in tools/homepage_source.html. Do not edit by hand. -->
 <style>
 {demo_css}
