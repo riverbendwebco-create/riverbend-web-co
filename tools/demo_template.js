@@ -2612,7 +2612,7 @@ const KC_SURF=[
 const KC_EXTRA=[['leaf','Leaf removal'],['seal','Sealing'],['repair','Repairs and upkeep']];
 
 function kcWash(C){
-  const x=C.x||{}, name=C.name||'Key City Powerwash & Maintenance', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const x=C.x||{}, name=C.name||'Key City Power Wash & Home Maintenance', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const digits=(C.phone||'').replace(/\D/g,'').slice(-10);
   const smsHref=body=>digits.length===10?'sms:+1'+digits+(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body):'';
   const st=bwStatus(C), heads=String(x.headline||'Dirt doesn’t|stand a chance.').split('|');
@@ -2628,7 +2628,7 @@ function kcWash(C){
   /* top + nav */
   const top=h('div',{class:'kc-top'},wrap(st?h('span',{class:'kc-st'},h('i',{class:'kc-dot'+(st.open?' on':'')}),h('b',null,st.text),' '+st.sub):h('span',null,'Family-owned pressure washing in Dubuque, Iowa'),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
   const nav=h('header',{class:'kc-nav'},h('div',{class:'kc-wrap kc-nav-in'},
-    h('a',{class:'kc-brand',href:'#',onclick:e=>{ e.preventDefault(); scrollTo('kc-top'); }},kcDrop('kc-logo'),h('span',null,h('b',null,'Key City'),h('i',null,'Powerwash & Maintenance'))),
+    h('a',{class:'kc-brand',href:'#',onclick:e=>{ e.preventDefault(); scrollTo('kc-top'); }},kcDrop('kc-logo'),h('span',null,h('b',null,'Key City'),h('i',null,'Power Wash & Home Maintenance'))),
     h('nav',{class:'kc-links'},[['kc-svc','Services'],['kc-wash','Estimate'],['kc-work','Our work'],['kc-why','Why us'],['kc-visit','Contact']].map(([id,l])=>h('button',{type:'button',onclick:go(id)},l))),
     h('div',{class:'kc-nav-r'},callBtn('solid sm','Call us'))));
 
@@ -2673,7 +2673,7 @@ function kcWash(C){
   const tip=h('div',{class:'kc-tip'},h('span',{class:'kc-cam'},kcIcon('M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z')),h('div',null,tipT,h('small',null,'Totally optional. They just help the crew quote faster.')));
   let optsEl;
   const estText=h('a',{class:'kc-go',href:'#',onclick:e=>{ if(!sel.length){ e.preventDefault(); tipT.textContent='Select at least one service first.'; tip.classList.add('warn'); } }},'Done: text my request',ico('arrow',20,'')), estCall=callBtn('kc-callw','Or call '+C.phoneTxt);
-  const estMsg=()=>{ const a=sel.filter(id=>O(id).surf).map(id=>O(id).noun), e=sel.filter(id=>!O(id).surf).map(id=>O(id).noun); let m='Hi Key City Powerwash, I would like a free estimate'; if(a.length) m+=' for my '+a.join(', ')+(e.length?', plus '+e.join(', '):''); else if(e.length) m+=' for '+e.join(', '); return m+'. (Add photos and measurements here if you have them.) Thank you!'; };
+  const estMsg=()=>{ const a=sel.filter(id=>O(id).surf).map(id=>O(id).noun), e=sel.filter(id=>!O(id).surf).map(id=>O(id).noun); let m='Hi Key City Power Wash, I would like a free estimate'; if(a.length) m+=' for my '+a.join(', ')+(e.length?', plus '+e.join(', '):''); else if(e.length) m+=' for '+e.join(', '); return m+'. (Add photos and measurements here if you have them.) Thank you!'; };
   const opts=OPT.map(o=>h('button',{type:'button',class:'kc-opt','aria-pressed':'false',onclick:()=>toggle(o.id)},h('span',{class:'kc-oi'},kcIcon(o.ic)),h('span',{class:'kc-ot'},h('b',null,o.label),h('i',null,KC_DESC[o.id])),h('span',{class:'kc-oc','aria-hidden':'true'},kcSvg('0 0 24 24','<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>','kc-ckm'))));
   optsEl=h('div',{class:'kc-opts'},opts);
   const req=h('aside',{class:'kc-req'},h('div',{class:'kc-req-h'},h('span',null,'Your request'),cnt),listEl,tip,estText,estCall);
