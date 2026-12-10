@@ -114,6 +114,7 @@ function build(d){
   C.venue=i=>{ const v=C.own.concat(STOCK.western.pool.map(U)); return v[i%v.length]; };
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
+  if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='pancho'){ document.body.className='t-pc'; const pg=pancho(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='monks'){ document.body.className='t-mn'; const pg=monks(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='coffeetree'){ document.body.className='t-ct'; const pg=coffeetree(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -2960,6 +2961,130 @@ function pcGroup(g,open,money){
   btn.onclick=()=>{ const o=btn.getAttribute('aria-expanded')!=='true'; btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; };
   return h('div',{class:'pc-grp'},btn,panel);
 }
+/* ===== Psychic Chakra Center: modern dark layout with full on-page SEO ===== */
+const CK_SVC=[
+  {id:'medium',n:'Medium Reading',p:155,big:1,d:'Aims to connect you with loved ones who have passed, or with spirit guides, offering messages, closure and a sense of healing and new purpose.'},
+  {id:'crystal',n:'Psychic Reading with Crystal Wands',p:95,big:1,d:'An intuitive reading paired with crystals such as amethyst, quartz and rose quartz, to help clarify messages and offer guidance on personal, emotional or spiritual matters.'},
+  {id:'tarot',n:'Tarot Card Reading',p:75,d:'A symbolic card deck used to look at past, present and possible future events, for guidance, self-reflection and emotional insight.'},
+  {id:'palm',n:'Palm Reading',p:65,d:'Looks at personality traits, strengths and life path, with insight into career, relationships, health and personal growth.'},
+  {id:'energy',n:'Energy Healing and Chakra Balancing',p:0,d:'Sessions that work with your energy centers for calm and balance. Call to ask about pricing and how long a session takes.'}];
+const CK_CH=[
+  {n:'Root',c:'#F0524F',t:'Grounding and stability',d:'In chakra tradition, the root chakra sits at the base of the spine and relates to safety, stability and feeling at home in your life. People often explore it when things feel uncertain or unsettled.'},
+  {n:'Sacral',c:'#FF8A3D',t:'Creativity and emotion',d:'The sacral chakra, just below the navel, is linked to creativity, pleasure and how we feel and move through emotions. People often explore it when they feel stuck or creatively drained.'},
+  {n:'Solar Plexus',c:'#F5C451',t:'Confidence and will',d:'Found in the upper belly, the solar plexus chakra is tied to confidence, motivation and personal power. People often explore it when making decisions or building self-trust.'},
+  {n:'Heart',c:'#43D18B',t:'Love and compassion',d:'At the center of the chest, the heart chakra is linked to love, compassion and connection, including how you relate to yourself. People often explore it around relationships and healing.'},
+  {n:'Throat',c:'#3BB7F0',t:'Voice and honesty',d:'The throat chakra relates to communication and speaking your truth. People often explore it when they have trouble saying what they need or feel unheard.'},
+  {n:'Third Eye',c:'#7C6CFF',t:'Intuition and insight',d:'Between the brows, the third eye chakra is linked to intuition, imagination and insight. It is the center many people associate with psychic readings and inner guidance.'},
+  {n:'Crown',c:'#C26BFF',t:'Spiritual connection',d:'At the top of the head, the crown chakra is tied to spiritual awareness and a sense of connection to something larger than yourself. People often explore it around purpose and meaning.'}];
+function ckSeo(C,faq,svc){
+  const name=C.name||'Psychic Chakra Center', city=C.city||'Dubuque, IA', cityShort=city.split(',')[0];
+  const title=name+' | Psychic Readings and Energy Healing in '+city;
+  const desc=name+' offers palm, tarot, crystal wand and medium readings plus energy healing and chakra balancing at '+(C.addr||'')+' in downtown '+cityShort+'. Open every day. Call '+C.phoneTxt+' to book.';
+  document.title=title;
+  const meta=(attr,key,val)=>{ let m=document.head.querySelector('meta['+attr+'="'+key+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(attr,key); document.head.append(m); } m.setAttribute('content',val); };
+  meta('name','description',desc); meta('property','og:title',title); meta('property','og:description',desc); meta('property','og:type','website'); meta('property','og:site_name',name); meta('property','og:locale','en_US');
+  meta('name','twitter:card','summary'); meta('name','twitter:title',title); meta('name','twitter:description',desc); meta('name','geo.region','US-IA'); meta('name','geo.placename',cityShort);
+  const url=location.origin+location.pathname+location.search.replace(/&?v=[^&]*/,'').replace(/^\?&/,'?');
+  let can=document.head.querySelector('link[rel=canonical]'); if(!can){ can=document.createElement('link'); can.rel='canonical'; document.head.append(can); } can.href=url;
+  meta('property','og:url',url);
+  const hrs=[]; C.hours.forEach((t,i)=>{ const r=bwRange(t); if(r) hrs.push({'@type':'OpeningHoursSpecification',dayOfWeek:DAYS[i],opens:String(Math.floor(r[0]/60)).padStart(2,'0')+':'+String(r[0]%60).padStart(2,'0'),closes:String(Math.floor(r[1]/60)).padStart(2,'0')+':'+String(r[1]%60).padStart(2,'0')}); });
+  const lat=parseFloat(C.x.lat), lng=parseFloat(C.x.lng);
+  const biz={'@type':['LocalBusiness','ProfessionalService'],'@id':url+'#business',name,description:desc,url,telephone:C.tel?C.tel.replace('tel:',''):undefined,email:C.email||undefined,priceRange:'$65-$155',areaServed:{'@type':'City',name:cityShort+', Iowa'},
+    address:{'@type':'PostalAddress',streetAddress:C.addr,addressLocality:cityShort,addressRegion:'IA',postalCode:String(C.x.zip||'52001'),addressCountry:'US'},
+    geo:(isFinite(lat)&&isFinite(lng))?{'@type':'GeoCoordinates',latitude:lat,longitude:lng}:undefined,
+    openingHoursSpecification:hrs.length?hrs:undefined,sameAs:[C.ig,C.x.tiktok].filter(Boolean),
+    hasOfferCatalog:{'@type':'OfferCatalog',name:'Psychic readings and energy healing',itemListElement:svc.map(s=>({'@type':'Offer',itemOffered:{'@type':'Service',name:s.n,description:s.d,areaServed:cityShort+', Iowa'},price:s.p?String(s.p):undefined,priceCurrency:s.p?'USD':undefined}))}};
+  const ld={'@context':'https://schema.org','@graph':[biz,{'@type':'FAQPage',mainEntity:faq.map(q=>({'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}}))},{'@type':'WebSite',name,url}]};
+  let s=document.getElementById('ck-ld'); if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id='ck-ld'; document.head.append(s); }
+  s.textContent=JSON.stringify(ld);
+}
+function chakra(C){
+  const name=C.name||'Psychic Chakra Center', x=C.x, cityShort=(C.city||'Dubuque, IA').split(',')[0];
+  const money=n=>'$'+n;
+  const st=bwStatus(C), addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const svc=CK_SVC;
+  const faq=[
+    ['Where is '+name+' in '+cityShort+'?',name+' is at '+addrTxt+', in downtown '+cityShort+'.'],
+    ['What are your hours?','We are open every day, '+(C.hours[0]||'9am - 9pm')+'. Call '+C.phoneTxt+' to book an appointment.'],
+    ['How do I book a reading?','Call '+C.phoneTxt+(C.email?' or email '+C.email:'')+' to make an appointment.'],
+    ['How much does a psychic reading cost in '+cityShort+'?','Palm readings are $65, tarot card readings are $75, psychic readings with crystal wands are $95 and medium readings are $155. Call for pricing on energy healing and chakra balancing.'],
+    ['What is a medium reading?',CK_SVC[0].d],
+    ['What is a tarot card reading?',CK_SVC[2].d],
+    ['What is chakra balancing?','In spiritual tradition, chakras are seven energy centers in the body, and chakra balancing is a practice that works with them for calm, focus and well-being. It is spiritual guidance, not medical advice. Call to ask about sessions.']];
+  ckSeo(C,faq,svc);
+  const go=(id)=>e=>{ e.preventDefault(); scrollTo(id); };
+  const call=(cls,label)=>C.tel?h('a',{class:'ck-btn '+cls,href:C.tel},ico('phone',16,''),label||('Call '+C.phoneTxt)):null;
+  const mark=()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 28 28'); s.setAttribute('class','ck-mark'); s.setAttribute('aria-hidden','true'); s.innerHTML=CK_CH.map((c,i)=>'<rect x="'+(i*4)+'" y="'+(i%2?8:4)+'" width="3" height="'+(i%2?12:20)+'" rx="1.5" fill="'+c.c+'"/>').join(''); return s; };
+  const links=[['ck-read','Readings'],['ck-chakra','Chakras'],['ck-about','About'],['ck-faq','FAQ'],['ck-visit','Visit']];
+  const nav=h('header',{class:'ck-nav'},h('div',{class:'ck-wrap ck-nav-in'},
+    h('a',{class:'ck-brand',href:'#ck-top',onclick:go('ck-top'),'aria-label':name+' home'},mark(),h('span',{class:'ck-wm'},h('b',null,'Psychic Chakra'),h('i',null,'Center · '+cityShort))),
+    h('nav',{class:'ck-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1]))),
+    call('pri sm','Call')));
+  /* hero */
+  const aura=(()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','-100 -100 200 200'); s.setAttribute('class','ck-aura'); s.setAttribute('role','img'); s.setAttribute('aria-label','Seven glowing chakra colors in rings around a center point');
+    s.innerHTML='<defs><radialGradient id="ckg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#B7A6FF" stop-opacity=".55"/><stop offset="1" stop-color="#7C6CFF" stop-opacity="0"/></radialGradient></defs><circle r="30" fill="url(#ckg)"/>'+CK_CH.slice().reverse().map((c,i)=>'<circle class="ck-ring r'+i+'" r="'+(26+i*10)+'" fill="none" stroke="'+c.c+'" stroke-width="'+(1.2+i*.12)+'" stroke-dasharray="'+(i%2?'2 7':'40 14')+'" opacity=".85"/>').join('')+CK_CH.map((c,i)=>{ const a=i*Math.PI*2/7-Math.PI/2; return '<circle cx="'+Math.cos(a)*(26+(6-i)*10).toFixed(1)+'" cy="'+Math.sin(a)*(26+(6-i)*10).toFixed(1)+'" r="3.2" fill="'+c.c+'"/>'; }).join(''); return s; })();
+  const hero=h('section',{class:'ck-hero',id:'ck-top','aria-labelledby':'ck-h1'},
+    h('div',{class:'ck-glow g1','aria-hidden':'true'}),h('div',{class:'ck-glow g2','aria-hidden':'true'}),h('div',{class:'ck-glow g3','aria-hidden':'true'}),
+    h('div',{class:'ck-wrap ck-hero-g'},
+      h('div',{class:'ck-hero-t'},
+        h('p',{class:'ck-kick'},'Psychic readings · Energy healing · '+(C.city||'Dubuque, IA')),
+        h('h1',{id:'ck-h1'},'Psychic readings and energy healing in downtown ',h('em',null,cityShort+'.')),
+        h('p',{class:'ck-lead'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing. Open every day at '+addrTxt+'.'),
+        h('div',{class:'ck-cta'},call('pri'),h('a',{class:'ck-btn gh',href:'#ck-read',onclick:go('ck-read')},'See readings and prices')),
+        h('ul',{class:'ck-facts'},
+          h('li',null,h('b',null,'Open daily'),' '+(C.hours[0]||'9am - 9pm')),
+          h('li',null,h('b',null,'Downtown'),' '+(C.addr||'')),
+          h('li',null,h('b',null,'From $65'),' palm readings'))),
+      h('div',{class:'ck-hero-v'},aura,
+        st?h('div',{class:'ck-glass ck-stat'},h('i',{class:'ck-dot'+(st.open?' on':'')}),h('div',null,h('b',null,st.text),h('span',null,st.sub))):null)));
+  /* readings bento */
+  const bento=h('section',{class:'ck-sec',id:'ck-read','aria-labelledby':'ck-h-read'},h('div',{class:'ck-wrap'},
+    h('p',{class:'ck-kick'},'Readings and prices'),
+    h('h2',{id:'ck-h-read',class:'rv'},'Pick the reading that fits ',h('em',null,'your question.')),
+    h('p',{class:'ck-sub rv'},'Every reading is personal. Call to book, and ask Rose which one is right for what you are going through.'),
+    h('div',{class:'ck-bento'},svc.map((s,i)=>h('article',{class:'ck-card rv s-'+s.id+(s.big?' big':''),style:'--sw:'+CK_CH[[0,5,4,3,6][i]].c},
+      h('span',{class:'ck-swatch','aria-hidden':'true',style:'background:'+CK_CH[[0,5,4,3,6][i]].c}),
+      h('h3',null,s.n),
+      h('p',null,s.d),
+      h('div',{class:'ck-price'},s.p?h('b',null,money(s.p)):h('b',{class:'ask'},'Ask for pricing'),s.p?h('span',null,'per reading'):null),
+      C.tel?h('a',{class:'ck-link',href:C.tel,'aria-label':'Call to book '+s.n},'Call to book'):null)))));
+  /* chakra guide */
+  let cur=5; const panel=h('div',{class:'ck-panel',role:'tabpanel','aria-live':'polite'}); const tabs=h('div',{class:'ck-tabs',role:'tablist','aria-label':'The seven chakras'});
+  const paint=()=>{ const c=CK_CH[cur]; panel.style.setProperty('--cc',c.c); panel.replaceChildren(h('p',{class:'ck-kick',style:'color:'+c.c},'Chakra '+(cur+1)+' of 7'),h('h3',null,c.n+' chakra: ',h('em',null,c.t)),h('p',null,c.d)); [...tabs.children].forEach((b,i)=>{ b.setAttribute('aria-selected',String(i===cur)); b.tabIndex=i===cur?0:-1; }); };
+  CK_CH.forEach((c,i)=>tabs.append(h('button',{type:'button',role:'tab','aria-selected':'false',onclick:()=>{ cur=i; paint(); },onkeydown:e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ cur=(cur+(e.key==='ArrowRight'?1:6))%7; paint(); tabs.children[cur].focus(); } }},h('i',{style:'background:'+c.c},''),h('span',null,c.n))));
+  paint();
+  const chak=h('section',{class:'ck-sec alt',id:'ck-chakra','aria-labelledby':'ck-h-ch'},h('div',{class:'ck-wrap'},
+    h('p',{class:'ck-kick'},'Chakra guide'),
+    h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),
+    h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap one to see what it is linked to. This is spiritual guidance and not medical advice.'),
+    h('div',{class:'ck-chwrap rv'},tabs,panel)));
+  /* about */
+  const about=h('section',{class:'ck-sec',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-ab'},
+    h('div',null,
+      h('p',{class:'ck-kick'},'About'),
+      h('h2',{id:'ck-h-ab',class:'rv'},'A place in ',cityShort,' for ',h('em',null,'peace and clarity.')),
+      h('p',{class:'ck-sub rv'},'Rose is dedicated to helping clients find peace, happiness and well-being through personalized readings and energy healing. '+name+' is a well-regarded place in '+cityShort+' for accurate psychic readings and energy healing.'),
+      h('div',{class:'ck-soc'},[C.ig?h('a',{class:'ck-btn gh sm',href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null,x.tiktok?h('a',{class:'ck-btn gh sm',href:x.tiktok,target:'_blank',rel:'noopener'},'TikTok'):null])),
+    h('figure',{class:'ck-glass ck-quote rv'},h('blockquote',null,'A client of Rose for years says the readings have improved her life.'),h('figcaption',null,'Nancy Welsch, longtime client'),h('small',null,'Paraphrased from the testimonial on the current website.'))));
+  /* faq */
+  const faqs=h('section',{class:'ck-sec alt',id:'ck-faq','aria-labelledby':'ck-h-faq'},h('div',{class:'ck-wrap ck-faqw'},
+    h('div',null,h('p',{class:'ck-kick'},'Questions'),h('h2',{id:'ck-h-faq',class:'rv'},'Good to know ',h('em',null,'before you visit.'))),
+    h('div',{class:'ck-faq'},faq.map((q,i)=>h('details',{class:'ck-q',open:i===0?'':null},h('summary',null,q[0]),h('p',null,q[1]))))));
+  /* visit */
+  const today=todayIx();
+  const visit=h('section',{class:'ck-sec',id:'ck-visit','aria-labelledby':'ck-h-visit'},h('div',{class:'ck-wrap'},
+    h('p',{class:'ck-kick'},'Visit'),
+    h('h2',{id:'ck-h-visit',class:'rv'},'Find us on ',h('em',null,'Locust Street.')),
+    h('div',{class:'ck-vis'},
+      h('div',{class:'ck-glass ck-info rv'},
+        h('address',null,h('b',null,name),h('span',null,C.addr),h('span',null,C.city+' 52001')),
+        C.tel?h('a',{class:'ck-big',href:C.tel},C.phoneTxt):null,
+        C.email?h('a',{class:'ck-mail',href:'mailto:'+C.email},C.email):null,
+        h('div',{class:'ck-cta'},call('pri sm','Call now'),C.maps?h('a',{class:'ck-btn gh sm',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)),
+      h('div',{class:'ck-glass ck-hrs rv'},h('h3',null,'Hours'),h('table',null,h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===today?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed')))))))));
+  const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap'},h('b',null,name),h('span',null,addrTxt+' · '+C.phoneTxt),h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
+  return h('div',{class:'ck'},nav,h('main',null,hero,bento,chak,about,faqs,visit),foot);
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -5522,7 +5647,7 @@ function bbMkArt(){
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
 function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
-  if(['realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
+  if(['chakra','realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={
   club:{name:'Email or text list for reminders and deals',what:'Customers sign up on your site, and we send your seasonal reminders, deals and news to them for you.',more:['A sign-up form on your website, plus a QR code for your counter, truck or invoices','We write and send your reminders, deals and news to everyone on the list','Text or email, whichever your customers prefer','Opt-in only, with an easy way to unsubscribe','A monthly count of how many people have joined'],idea:'A reminder text before your busy season, with a link to book or call.'},

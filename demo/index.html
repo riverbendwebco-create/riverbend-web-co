@@ -783,6 +783,75 @@ a.cl-perk:hover div>span{color:#fff}
 .story-b .pub-actions{margin-top:22px;align-items:center}
 .story-b .socials{display:flex;gap:8px}
 .story-b .socials a{width:44px;height:44px;border:1px solid #3a3a40;border-radius:10px;color:#D6D3D1}
+/* ===== Psychic Chakra Center (modern dark) ===== */
+body.t-ck{background:#0A0914}
+.ck{--bg:#0A0914;--bg2:#100E24;--ink:#F4F2FF;--mu:#B8B3DE;--v:#8B6CFF;--m:#F05BA3;--c:#38D9C8;--g:#F5C451;--ln:rgba(255,255,255,.13);--hf:'Instrument Serif','Times New Roman',serif;--bf:'Manrope',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:var(--bg);line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
+.ck *{box-sizing:border-box}.ck a{color:inherit}
+.ck-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.ck :focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.ck-nav{position:sticky;top:0;z-index:40;background:rgba(10,9,20,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--ln)}
+.ck-nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:11px;padding-bottom:11px}
+.ck-brand{display:flex;align-items:center;gap:11px;text-decoration:none}.ck-mark{width:30px;height:30px;flex:none}
+.ck-wm{display:flex;flex-direction:column;line-height:1}.ck-wm b{font:400 1.55rem var(--hf);letter-spacing:.01em}.ck-wm i{font:800 .58rem var(--bf);font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);margin-top:4px}
+.ck-links{display:flex;gap:2px}.ck-links a{text-decoration:none;font-weight:700;font-size:.88rem;color:var(--mu);padding:10px 13px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}.ck-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.ck-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 24px;border-radius:12px;font:800 .95rem var(--bf);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s}
+.ck-btn svg{width:16px;height:16px}
+.ck-btn.pri{background:linear-gradient(120deg,#7C5CFF,#E0559C);color:#fff;box-shadow:0 10px 30px rgba(124,92,255,.38)}.ck-btn.pri:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(224,85,156,.42)}
+.ck-btn.gh{border-color:rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.04)}.ck-btn.gh:hover{background:rgba(255,255,255,.12)}
+.ck-btn.sm{min-height:44px;padding:9px 18px;font-size:.88rem}
+.ck-kick{font:800 .74rem var(--bf);letter-spacing:.22em;text-transform:uppercase;color:var(--c);margin:0 0 14px}
+.ck h1,.ck h2,.ck h3{font-family:var(--hf);font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.02}
+.ck em{font-style:italic;background:linear-gradient(100deg,#B7A6FF,#F58CC0 55%,#FFC37A);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.06em}
+.ck-hero{position:relative;overflow:hidden;padding:76px 0 92px;isolation:isolate;background:radial-gradient(120% 80% at 70% 0%,#1A1440 0,var(--bg) 62%)}
+.ck-glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:ckf 16s ease-in-out infinite alternate}
+.ck-glow.g1{width:520px;height:520px;background:#6C4DFF;left:-120px;top:-80px}.ck-glow.g2{width:460px;height:460px;background:#E0559C;right:-100px;top:120px;animation-delay:-5s;opacity:.38}.ck-glow.g3{width:380px;height:380px;background:#25C9B8;left:35%;bottom:-200px;animation-delay:-9s;opacity:.28}
+@keyframes ckf{to{transform:translate3d(60px,40px,0) scale(1.12)}}
+.ck-hero-g{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.ck-hero-g>*{min-width:0}
+.ck-hero h1{font-size:clamp(2.8rem,6.8vw,5.6rem);margin:0 0 20px}
+.ck-lead{font-size:1.14rem;color:var(--mu);max-width:540px;margin:0}
+.ck-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ck-facts{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,auto);gap:12px 30px;justify-content:start;font-size:.9rem;color:var(--mu)}.ck-facts b{display:block;color:#fff;font-size:.95rem}
+.ck-hero-v{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ck-aura{width:min(420px,100%);height:auto;filter:drop-shadow(0 0 40px rgba(124,92,255,.5))}
+.ck-ring{transform-origin:center;animation:cks 60s linear infinite}.ck-ring.r1,.ck-ring.r3,.ck-ring.r5{animation-direction:reverse;animation-duration:80s}
+@keyframes cks{to{transform:rotate(360deg)}}
+.ck-glass{background:rgba(255,255,255,.055);border:1px solid var(--ln);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ck-stat{display:flex;align-items:center;gap:12px;padding:12px 18px}.ck-stat b{display:block;font-size:.95rem}.ck-stat span{font-size:.82rem;color:var(--mu)}
+.ck-dot{width:11px;height:11px;border-radius:50%;background:#F5C451;box-shadow:0 0 0 4px rgba(245,196,81,.2)}.ck-dot.on{background:#43D18B;box-shadow:0 0 0 4px rgba(67,209,139,.22)}
+.ck-sec{padding:92px 0;position:relative}.ck-sec.alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.ck-sec h2{font-size:clamp(2.2rem,4.6vw,3.6rem);max-width:760px}
+.ck-sub{color:var(--mu);max-width:640px;font-size:1.05rem;margin:16px 0 0}
+.ck-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:44px}
+.ck-card{grid-column:span 2;position:relative;display:flex;flex-direction:column;padding:28px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid var(--ln);overflow:hidden;transition:transform .22s,border-color .22s}
+.ck-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}.ck-card.big{grid-column:span 3;padding:34px}
+.ck-card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--sw,#8B6CFF);opacity:.16;filter:blur(30px);pointer-events:none}
+.ck-swatch{width:34px;height:6px;border-radius:3px;margin-bottom:22px;display:block}
+.ck-card h3{font-size:1.75rem;margin-bottom:10px}.ck-card.big h3{font-size:2.15rem}
+.ck-card p{color:var(--mu);margin:0 0 22px;font-size:.98rem}
+.ck-price{margin-top:auto;display:flex;align-items:baseline;gap:8px}.ck-price b{font:400 2.7rem/1 var(--hf)}.ck-price b.ask{font:800 1rem var(--bf);color:var(--c)}.ck-price span{color:var(--mu);font-size:.85rem}
+.ck-link{margin-top:16px;font-weight:800;font-size:.9rem;text-decoration:none;color:#fff;display:inline-flex;align-items:center;min-height:44px}.ck-link::after{content:"\2192";margin-left:8px;transition:transform .2s}.ck-link:hover::after{transform:translateX(5px)}
+.ck-chwrap{margin-top:40px;display:grid;grid-template-columns:260px 1fr;gap:20px}
+.ck-tabs{display:grid;gap:8px;align-content:start}
+.ck-tabs button{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 16px;text-align:left;font:700 .95rem var(--bf);color:var(--mu);background:rgba(255,255,255,.04);border:1px solid var(--ln);border-radius:12px;cursor:pointer;transition:background .18s,color .18s}
+.ck-tabs button i{width:14px;height:14px;border-radius:50%;flex:none}
+.ck-tabs button:hover{color:#fff;background:rgba(255,255,255,.09)}.ck-tabs button[aria-selected=true]{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+.ck-panel{--cc:#7C6CFF;position:relative;padding:38px;border-radius:20px;border:1px solid var(--ln);background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--cc) 30%,transparent),transparent 60%),rgba(255,255,255,.035);min-height:260px;overflow:hidden}
+.ck-panel h3{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:14px}.ck-panel p:last-child{color:#D8D4F2;font-size:1.08rem;max-width:560px;margin:0}
+.ck-ab{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}.ck-ab>*{min-width:0}
+.ck-soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.ck-quote{margin:0;padding:34px}.ck-quote blockquote{margin:0 0 18px;font:400 1.9rem/1.2 var(--hf)}.ck-quote figcaption{font-weight:800}.ck-quote small{display:block;color:var(--mu);margin-top:6px}
+.ck-faqw{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}.ck-faqw>*{min-width:0}
+.ck-q{border-bottom:1px solid var(--ln)}.ck-q summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:800;font-size:1.02rem;position:relative;min-height:44px}.ck-q summary::-webkit-details-marker{display:none}
+.ck-q summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:1.6rem;font-weight:400;color:var(--c);transition:transform .2s}.ck-q[open] summary::after{transform:rotate(45deg)}
+.ck-q p{margin:0 0 22px;color:var(--mu);max-width:600px}
+.ck-vis{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}.ck-vis>*{min-width:0}
+.ck-info,.ck-hrs{padding:32px}.ck-info address{font-style:normal;display:grid;gap:3px;margin-bottom:18px}.ck-info address b{font:400 1.9rem var(--hf)}.ck-info address span{color:var(--mu)}
+.ck-big{display:block;font:400 2.4rem/1.1 var(--hf);text-decoration:none;margin-bottom:6px}.ck-mail{color:var(--mu);overflow-wrap:anywhere}
+.ck-hrs h3{font-size:1.9rem;margin-bottom:14px}.ck-hrs table{width:100%;border-collapse:collapse}.ck-hrs th,.ck-hrs td{padding:10px 0;border-bottom:1px solid var(--ln);text-align:left;font-size:.95rem}.ck-hrs th{font-weight:700;color:var(--mu)}.ck-hrs td{text-align:right}.ck-hrs tr.now th,.ck-hrs tr.now td{color:#fff;font-weight:800}.ck-hrs tr.now td::before{content:"Today \00B7 ";color:var(--c)}
+.ck-foot{border-top:1px solid var(--ln);padding:36px 0 30px;color:var(--mu);font-size:.9rem}.ck-foot .ck-wrap{display:grid;gap:6px}.ck-foot b{color:#fff;font:400 1.5rem var(--hf)}.ck-foot small{max-width:640px}
+@media (max-width:900px){.ck-links{display:none}.ck-hero-g,.ck-ab,.ck-faqw,.ck-vis,.ck-chwrap{grid-template-columns:minmax(0,1fr)}.ck-hero-v{order:-1}.ck-aura{width:min(280px,70vw)}.ck-card,.ck-card.big{grid-column:1/-1}.ck-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ck-sec{padding:64px 0}.ck-hero{padding:44px 0 64px}.ck-facts{grid-template-columns:1fr}}
+@media (max-width:520px){.ck-wrap{padding:0 18px}.ck-panel,.ck-info,.ck-hrs,.ck-quote{padding:24px 20px}.ck-cta .ck-btn{width:100%}.ck-wm b{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){.ck-glow,.ck-ring{animation:none}}
 /* ===== Becwar (tile showroom) ===== */
 body.t-bw{background:#fff}
 .bw{--ink:#10222B;--tl:#0F5F66;--cu:#C25B33;--cu2:#A8481F;--mu:#566872;--ln:#D9E0E3;--sf:#F1F4F5;--hf:'Instrument Serif','Times New Roman',serif;--bf:'Manrope',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;font-weight:500;line-height:1.6}
@@ -8777,6 +8846,7 @@ function build(d){
   C.venue=i=>{ const v=C.own.concat(STOCK.western.pool.map(U)); return v[i%v.length]; };
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
+  if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='pancho'){ document.body.className='t-pc'; const pg=pancho(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='monks'){ document.body.className='t-mn'; const pg=monks(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='coffeetree'){ document.body.className='t-ct'; const pg=coffeetree(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -11623,6 +11693,130 @@ function pcGroup(g,open,money){
   btn.onclick=()=>{ const o=btn.getAttribute('aria-expanded')!=='true'; btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; };
   return h('div',{class:'pc-grp'},btn,panel);
 }
+/* ===== Psychic Chakra Center: modern dark layout with full on-page SEO ===== */
+const CK_SVC=[
+  {id:'medium',n:'Medium Reading',p:155,big:1,d:'Aims to connect you with loved ones who have passed, or with spirit guides, offering messages, closure and a sense of healing and new purpose.'},
+  {id:'crystal',n:'Psychic Reading with Crystal Wands',p:95,big:1,d:'An intuitive reading paired with crystals such as amethyst, quartz and rose quartz, to help clarify messages and offer guidance on personal, emotional or spiritual matters.'},
+  {id:'tarot',n:'Tarot Card Reading',p:75,d:'A symbolic card deck used to look at past, present and possible future events, for guidance, self-reflection and emotional insight.'},
+  {id:'palm',n:'Palm Reading',p:65,d:'Looks at personality traits, strengths and life path, with insight into career, relationships, health and personal growth.'},
+  {id:'energy',n:'Energy Healing and Chakra Balancing',p:0,d:'Sessions that work with your energy centers for calm and balance. Call to ask about pricing and how long a session takes.'}];
+const CK_CH=[
+  {n:'Root',c:'#F0524F',t:'Grounding and stability',d:'In chakra tradition, the root chakra sits at the base of the spine and relates to safety, stability and feeling at home in your life. People often explore it when things feel uncertain or unsettled.'},
+  {n:'Sacral',c:'#FF8A3D',t:'Creativity and emotion',d:'The sacral chakra, just below the navel, is linked to creativity, pleasure and how we feel and move through emotions. People often explore it when they feel stuck or creatively drained.'},
+  {n:'Solar Plexus',c:'#F5C451',t:'Confidence and will',d:'Found in the upper belly, the solar plexus chakra is tied to confidence, motivation and personal power. People often explore it when making decisions or building self-trust.'},
+  {n:'Heart',c:'#43D18B',t:'Love and compassion',d:'At the center of the chest, the heart chakra is linked to love, compassion and connection, including how you relate to yourself. People often explore it around relationships and healing.'},
+  {n:'Throat',c:'#3BB7F0',t:'Voice and honesty',d:'The throat chakra relates to communication and speaking your truth. People often explore it when they have trouble saying what they need or feel unheard.'},
+  {n:'Third Eye',c:'#7C6CFF',t:'Intuition and insight',d:'Between the brows, the third eye chakra is linked to intuition, imagination and insight. It is the center many people associate with psychic readings and inner guidance.'},
+  {n:'Crown',c:'#C26BFF',t:'Spiritual connection',d:'At the top of the head, the crown chakra is tied to spiritual awareness and a sense of connection to something larger than yourself. People often explore it around purpose and meaning.'}];
+function ckSeo(C,faq,svc){
+  const name=C.name||'Psychic Chakra Center', city=C.city||'Dubuque, IA', cityShort=city.split(',')[0];
+  const title=name+' | Psychic Readings and Energy Healing in '+city;
+  const desc=name+' offers palm, tarot, crystal wand and medium readings plus energy healing and chakra balancing at '+(C.addr||'')+' in downtown '+cityShort+'. Open every day. Call '+C.phoneTxt+' to book.';
+  document.title=title;
+  const meta=(attr,key,val)=>{ let m=document.head.querySelector('meta['+attr+'="'+key+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(attr,key); document.head.append(m); } m.setAttribute('content',val); };
+  meta('name','description',desc); meta('property','og:title',title); meta('property','og:description',desc); meta('property','og:type','website'); meta('property','og:site_name',name); meta('property','og:locale','en_US');
+  meta('name','twitter:card','summary'); meta('name','twitter:title',title); meta('name','twitter:description',desc); meta('name','geo.region','US-IA'); meta('name','geo.placename',cityShort);
+  const url=location.origin+location.pathname+location.search.replace(/&?v=[^&]*/,'').replace(/^\?&/,'?');
+  let can=document.head.querySelector('link[rel=canonical]'); if(!can){ can=document.createElement('link'); can.rel='canonical'; document.head.append(can); } can.href=url;
+  meta('property','og:url',url);
+  const hrs=[]; C.hours.forEach((t,i)=>{ const r=bwRange(t); if(r) hrs.push({'@type':'OpeningHoursSpecification',dayOfWeek:DAYS[i],opens:String(Math.floor(r[0]/60)).padStart(2,'0')+':'+String(r[0]%60).padStart(2,'0'),closes:String(Math.floor(r[1]/60)).padStart(2,'0')+':'+String(r[1]%60).padStart(2,'0')}); });
+  const lat=parseFloat(C.x.lat), lng=parseFloat(C.x.lng);
+  const biz={'@type':['LocalBusiness','ProfessionalService'],'@id':url+'#business',name,description:desc,url,telephone:C.tel?C.tel.replace('tel:',''):undefined,email:C.email||undefined,priceRange:'$65-$155',areaServed:{'@type':'City',name:cityShort+', Iowa'},
+    address:{'@type':'PostalAddress',streetAddress:C.addr,addressLocality:cityShort,addressRegion:'IA',postalCode:String(C.x.zip||'52001'),addressCountry:'US'},
+    geo:(isFinite(lat)&&isFinite(lng))?{'@type':'GeoCoordinates',latitude:lat,longitude:lng}:undefined,
+    openingHoursSpecification:hrs.length?hrs:undefined,sameAs:[C.ig,C.x.tiktok].filter(Boolean),
+    hasOfferCatalog:{'@type':'OfferCatalog',name:'Psychic readings and energy healing',itemListElement:svc.map(s=>({'@type':'Offer',itemOffered:{'@type':'Service',name:s.n,description:s.d,areaServed:cityShort+', Iowa'},price:s.p?String(s.p):undefined,priceCurrency:s.p?'USD':undefined}))}};
+  const ld={'@context':'https://schema.org','@graph':[biz,{'@type':'FAQPage',mainEntity:faq.map(q=>({'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}}))},{'@type':'WebSite',name,url}]};
+  let s=document.getElementById('ck-ld'); if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id='ck-ld'; document.head.append(s); }
+  s.textContent=JSON.stringify(ld);
+}
+function chakra(C){
+  const name=C.name||'Psychic Chakra Center', x=C.x, cityShort=(C.city||'Dubuque, IA').split(',')[0];
+  const money=n=>'$'+n;
+  const st=bwStatus(C), addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const svc=CK_SVC;
+  const faq=[
+    ['Where is '+name+' in '+cityShort+'?',name+' is at '+addrTxt+', in downtown '+cityShort+'.'],
+    ['What are your hours?','We are open every day, '+(C.hours[0]||'9am - 9pm')+'. Call '+C.phoneTxt+' to book an appointment.'],
+    ['How do I book a reading?','Call '+C.phoneTxt+(C.email?' or email '+C.email:'')+' to make an appointment.'],
+    ['How much does a psychic reading cost in '+cityShort+'?','Palm readings are $65, tarot card readings are $75, psychic readings with crystal wands are $95 and medium readings are $155. Call for pricing on energy healing and chakra balancing.'],
+    ['What is a medium reading?',CK_SVC[0].d],
+    ['What is a tarot card reading?',CK_SVC[2].d],
+    ['What is chakra balancing?','In spiritual tradition, chakras are seven energy centers in the body, and chakra balancing is a practice that works with them for calm, focus and well-being. It is spiritual guidance, not medical advice. Call to ask about sessions.']];
+  ckSeo(C,faq,svc);
+  const go=(id)=>e=>{ e.preventDefault(); scrollTo(id); };
+  const call=(cls,label)=>C.tel?h('a',{class:'ck-btn '+cls,href:C.tel},ico('phone',16,''),label||('Call '+C.phoneTxt)):null;
+  const mark=()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 28 28'); s.setAttribute('class','ck-mark'); s.setAttribute('aria-hidden','true'); s.innerHTML=CK_CH.map((c,i)=>'<rect x="'+(i*4)+'" y="'+(i%2?8:4)+'" width="3" height="'+(i%2?12:20)+'" rx="1.5" fill="'+c.c+'"/>').join(''); return s; };
+  const links=[['ck-read','Readings'],['ck-chakra','Chakras'],['ck-about','About'],['ck-faq','FAQ'],['ck-visit','Visit']];
+  const nav=h('header',{class:'ck-nav'},h('div',{class:'ck-wrap ck-nav-in'},
+    h('a',{class:'ck-brand',href:'#ck-top',onclick:go('ck-top'),'aria-label':name+' home'},mark(),h('span',{class:'ck-wm'},h('b',null,'Psychic Chakra'),h('i',null,'Center · '+cityShort))),
+    h('nav',{class:'ck-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1]))),
+    call('pri sm','Call')));
+  /* hero */
+  const aura=(()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','-100 -100 200 200'); s.setAttribute('class','ck-aura'); s.setAttribute('role','img'); s.setAttribute('aria-label','Seven glowing chakra colors in rings around a center point');
+    s.innerHTML='<defs><radialGradient id="ckg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#B7A6FF" stop-opacity=".55"/><stop offset="1" stop-color="#7C6CFF" stop-opacity="0"/></radialGradient></defs><circle r="30" fill="url(#ckg)"/>'+CK_CH.slice().reverse().map((c,i)=>'<circle class="ck-ring r'+i+'" r="'+(26+i*10)+'" fill="none" stroke="'+c.c+'" stroke-width="'+(1.2+i*.12)+'" stroke-dasharray="'+(i%2?'2 7':'40 14')+'" opacity=".85"/>').join('')+CK_CH.map((c,i)=>{ const a=i*Math.PI*2/7-Math.PI/2; return '<circle cx="'+Math.cos(a)*(26+(6-i)*10).toFixed(1)+'" cy="'+Math.sin(a)*(26+(6-i)*10).toFixed(1)+'" r="3.2" fill="'+c.c+'"/>'; }).join(''); return s; })();
+  const hero=h('section',{class:'ck-hero',id:'ck-top','aria-labelledby':'ck-h1'},
+    h('div',{class:'ck-glow g1','aria-hidden':'true'}),h('div',{class:'ck-glow g2','aria-hidden':'true'}),h('div',{class:'ck-glow g3','aria-hidden':'true'}),
+    h('div',{class:'ck-wrap ck-hero-g'},
+      h('div',{class:'ck-hero-t'},
+        h('p',{class:'ck-kick'},'Psychic readings · Energy healing · '+(C.city||'Dubuque, IA')),
+        h('h1',{id:'ck-h1'},'Psychic readings and energy healing in downtown ',h('em',null,cityShort+'.')),
+        h('p',{class:'ck-lead'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing. Open every day at '+addrTxt+'.'),
+        h('div',{class:'ck-cta'},call('pri'),h('a',{class:'ck-btn gh',href:'#ck-read',onclick:go('ck-read')},'See readings and prices')),
+        h('ul',{class:'ck-facts'},
+          h('li',null,h('b',null,'Open daily'),' '+(C.hours[0]||'9am - 9pm')),
+          h('li',null,h('b',null,'Downtown'),' '+(C.addr||'')),
+          h('li',null,h('b',null,'From $65'),' palm readings'))),
+      h('div',{class:'ck-hero-v'},aura,
+        st?h('div',{class:'ck-glass ck-stat'},h('i',{class:'ck-dot'+(st.open?' on':'')}),h('div',null,h('b',null,st.text),h('span',null,st.sub))):null)));
+  /* readings bento */
+  const bento=h('section',{class:'ck-sec',id:'ck-read','aria-labelledby':'ck-h-read'},h('div',{class:'ck-wrap'},
+    h('p',{class:'ck-kick'},'Readings and prices'),
+    h('h2',{id:'ck-h-read',class:'rv'},'Pick the reading that fits ',h('em',null,'your question.')),
+    h('p',{class:'ck-sub rv'},'Every reading is personal. Call to book, and ask Rose which one is right for what you are going through.'),
+    h('div',{class:'ck-bento'},svc.map((s,i)=>h('article',{class:'ck-card rv s-'+s.id+(s.big?' big':''),style:'--sw:'+CK_CH[[0,5,4,3,6][i]].c},
+      h('span',{class:'ck-swatch','aria-hidden':'true',style:'background:'+CK_CH[[0,5,4,3,6][i]].c}),
+      h('h3',null,s.n),
+      h('p',null,s.d),
+      h('div',{class:'ck-price'},s.p?h('b',null,money(s.p)):h('b',{class:'ask'},'Ask for pricing'),s.p?h('span',null,'per reading'):null),
+      C.tel?h('a',{class:'ck-link',href:C.tel,'aria-label':'Call to book '+s.n},'Call to book'):null)))));
+  /* chakra guide */
+  let cur=5; const panel=h('div',{class:'ck-panel',role:'tabpanel','aria-live':'polite'}); const tabs=h('div',{class:'ck-tabs',role:'tablist','aria-label':'The seven chakras'});
+  const paint=()=>{ const c=CK_CH[cur]; panel.style.setProperty('--cc',c.c); panel.replaceChildren(h('p',{class:'ck-kick',style:'color:'+c.c},'Chakra '+(cur+1)+' of 7'),h('h3',null,c.n+' chakra: ',h('em',null,c.t)),h('p',null,c.d)); [...tabs.children].forEach((b,i)=>{ b.setAttribute('aria-selected',String(i===cur)); b.tabIndex=i===cur?0:-1; }); };
+  CK_CH.forEach((c,i)=>tabs.append(h('button',{type:'button',role:'tab','aria-selected':'false',onclick:()=>{ cur=i; paint(); },onkeydown:e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ cur=(cur+(e.key==='ArrowRight'?1:6))%7; paint(); tabs.children[cur].focus(); } }},h('i',{style:'background:'+c.c},''),h('span',null,c.n))));
+  paint();
+  const chak=h('section',{class:'ck-sec alt',id:'ck-chakra','aria-labelledby':'ck-h-ch'},h('div',{class:'ck-wrap'},
+    h('p',{class:'ck-kick'},'Chakra guide'),
+    h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),
+    h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap one to see what it is linked to. This is spiritual guidance and not medical advice.'),
+    h('div',{class:'ck-chwrap rv'},tabs,panel)));
+  /* about */
+  const about=h('section',{class:'ck-sec',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-ab'},
+    h('div',null,
+      h('p',{class:'ck-kick'},'About'),
+      h('h2',{id:'ck-h-ab',class:'rv'},'A place in ',cityShort,' for ',h('em',null,'peace and clarity.')),
+      h('p',{class:'ck-sub rv'},'Rose is dedicated to helping clients find peace, happiness and well-being through personalized readings and energy healing. '+name+' is a well-regarded place in '+cityShort+' for accurate psychic readings and energy healing.'),
+      h('div',{class:'ck-soc'},[C.ig?h('a',{class:'ck-btn gh sm',href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null,x.tiktok?h('a',{class:'ck-btn gh sm',href:x.tiktok,target:'_blank',rel:'noopener'},'TikTok'):null])),
+    h('figure',{class:'ck-glass ck-quote rv'},h('blockquote',null,'A client of Rose for years says the readings have improved her life.'),h('figcaption',null,'Nancy Welsch, longtime client'),h('small',null,'Paraphrased from the testimonial on the current website.'))));
+  /* faq */
+  const faqs=h('section',{class:'ck-sec alt',id:'ck-faq','aria-labelledby':'ck-h-faq'},h('div',{class:'ck-wrap ck-faqw'},
+    h('div',null,h('p',{class:'ck-kick'},'Questions'),h('h2',{id:'ck-h-faq',class:'rv'},'Good to know ',h('em',null,'before you visit.'))),
+    h('div',{class:'ck-faq'},faq.map((q,i)=>h('details',{class:'ck-q',open:i===0?'':null},h('summary',null,q[0]),h('p',null,q[1]))))));
+  /* visit */
+  const today=todayIx();
+  const visit=h('section',{class:'ck-sec',id:'ck-visit','aria-labelledby':'ck-h-visit'},h('div',{class:'ck-wrap'},
+    h('p',{class:'ck-kick'},'Visit'),
+    h('h2',{id:'ck-h-visit',class:'rv'},'Find us on ',h('em',null,'Locust Street.')),
+    h('div',{class:'ck-vis'},
+      h('div',{class:'ck-glass ck-info rv'},
+        h('address',null,h('b',null,name),h('span',null,C.addr),h('span',null,C.city+' 52001')),
+        C.tel?h('a',{class:'ck-big',href:C.tel},C.phoneTxt):null,
+        C.email?h('a',{class:'ck-mail',href:'mailto:'+C.email},C.email):null,
+        h('div',{class:'ck-cta'},call('pri sm','Call now'),C.maps?h('a',{class:'ck-btn gh sm',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)),
+      h('div',{class:'ck-glass ck-hrs rv'},h('h3',null,'Hours'),h('table',null,h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===today?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed')))))))));
+  const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap'},h('b',null,name),h('span',null,addrTxt+' · '+C.phoneTxt),h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
+  return h('div',{class:'ck'},nav,h('main',null,hero,bento,chak,about,faqs,visit),foot);
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -14185,7 +14379,7 @@ function bbMkArt(){
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
 function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
-  if(['realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
+  if(['chakra','realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={
   club:{name:'Email or text list for reminders and deals',what:'Customers sign up on your site, and we send your seasonal reminders, deals and news to them for you.',more:['A sign-up form on your website, plus a QR code for your counter, truck or invoices','We write and send your reminders, deals and news to everyone on the list','Text or email, whichever your customers prefer','Opt-in only, with an easy way to unsubscribe','A monthly count of how many people have joined'],idea:'A reminder text before your busy season, with a link to book or call.'},
