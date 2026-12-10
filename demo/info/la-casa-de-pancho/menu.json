@@ -1,0 +1,1037 @@
+{
+ "note": "Transcribed from the Bellevue online ordering page (lacasadepancho-bellevue.softecorders.com), December 2026. Test items on that page were left out. Prices may change.",
+ "groups": [
+  {
+   "name": "Lunch Menu",
+   "note": "Served weekdays-style lunch plates, numbered L#1 to L#26 on the ordering page",
+   "items": [
+    {
+     "name": "L#1 One Enchilada Blanca",
+     "price": 7.5,
+     "desc": ""
+    },
+    {
+     "name": "L#2 One Enchilada Verde",
+     "price": 7.5,
+     "desc": ""
+    },
+    {
+     "name": "L#3 One Enchilada Mole",
+     "price": 7.5,
+     "desc": ""
+    },
+    {
+     "name": "L#4 One Chile Relleno (cheese only)",
+     "price": 6.95,
+     "desc": ""
+    },
+    {
+     "name": "L#5 One Chalupa",
+     "price": 6.95,
+     "desc": ""
+    },
+    {
+     "name": "L#6 One Burrito",
+     "price": 6.95,
+     "desc": ""
+    },
+    {
+     "name": "L#7 One Chimichanga (with deluxe)",
+     "price": 8.5,
+     "desc": ""
+    },
+    {
+     "name": "L#8 Two Enchiladas",
+     "price": 8.95,
+     "desc": ""
+    },
+    {
+     "name": "L#9 Two Tacos",
+     "price": 7.5,
+     "desc": ""
+    },
+    {
+     "name": "L#10 One Enchilada, One Taco",
+     "price": 7.95,
+     "desc": ""
+    },
+    {
+     "name": "L#11 One Enchilada, One Tostada",
+     "price": 8.5,
+     "desc": ""
+    },
+    {
+     "name": "L#12 One Enchilada, One Tamal",
+     "price": 8.5,
+     "desc": ""
+    },
+    {
+     "name": "L#13 Two Taquitos Fritos (with deluxe)",
+     "price": 8.5,
+     "desc": ""
+    },
+    {
+     "name": "L#14 Burrito Verde (chunks of pork)",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "L#15 Burrito Colorado (chunks of beef)",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "L#16 Casa de Pancho Burrito (with deluxe)",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "L#17 Taco Salad (with sour cream)",
+     "price": 8.95,
+     "desc": ""
+    },
+    {
+     "name": "L#18 Veggie Burrito (with deluxe)",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "L#19 Veggie Fajita (with deluxe)",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "L#20 Fajita Taco Salad (with deluxe, no side)",
+     "price": 11.75,
+     "desc": ""
+    },
+    {
+     "name": "L#21 Fajita Burrito (with deluxe)",
+     "price": 11.75,
+     "desc": ""
+    },
+    {
+     "name": "L#22 Fajita Quesadilla (with deluxe)",
+     "price": 11.75,
+     "desc": ""
+    },
+    {
+     "name": "L#23 Fajitas (with deluxe)",
+     "price": 11.75,
+     "desc": ""
+    },
+    {
+     "name": "L#24 Arroz con Pollo (no beans)",
+     "price": 11.75,
+     "desc": ""
+    },
+    {
+     "name": "L#25 Pollo con Crema",
+     "price": 11.75,
+     "desc": ""
+    },
+    {
+     "name": "L#26 Pollo en Mole",
+     "price": 11.75,
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "Small Combos",
+   "note": "#1 to #7",
+   "items": [
+    {
+     "name": "#1 One Tamale",
+     "price": 7.75,
+     "desc": ""
+    },
+    {
+     "name": "#2 One Chile Relleno",
+     "price": 6.95,
+     "desc": ""
+    },
+    {
+     "name": "#3 One Chalupa",
+     "price": 7.95,
+     "desc": ""
+    },
+    {
+     "name": "#4 One Chimichanga (with deluxe)",
+     "price": 8.95,
+     "desc": ""
+    },
+    {
+     "name": "#5 One Enchilada, One Taco",
+     "price": 8.95,
+     "desc": ""
+    },
+    {
+     "name": "#6 One Enchilada, One Tamale",
+     "price": 8.95,
+     "desc": ""
+    },
+    {
+     "name": "#7 One Enchilada, One Tostada",
+     "price": 8.95,
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "Large Combos",
+   "note": "#8 to #21",
+   "items": [
+    {
+     "name": "#8 Three Enchiladas",
+     "price": 11.95,
+     "desc": ""
+    },
+    {
+     "name": "#9 Three Tacos",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "#10 Two Enchiladas, One Taco",
+     "price": 10.95,
+     "desc": ""
+    },
+    {
+     "name": "#11 One Enchilada, One Taco, One Tostada",
+     "price": 10.95,
+     "desc": ""
+    },
+    {
+     "name": "#12 One Enchilada, One Taco, One Tamal",
+     "price": 10.95,
+     "desc": ""
+    },
+    {
+     "name": "#13 Two Chiles Rellenos (cheese only)",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "#14 Two Tamales",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "#15 One Burrito, One Enchilada",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "#16 One Burrito, One Chile Relleno",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "#17 One Chalupa, One Enchilada",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "#18 One Chalupa, One Tamal",
+     "price": 9.95,
+     "desc": ""
+    },
+    {
+     "name": "#19 Two Burritos",
+     "price": 10.95,
+     "desc": ""
+    },
+    {
+     "name": "#20 Two Chimichangas (with deluxe)",
+     "price": 11.95,
+     "desc": ""
+    },
+    {
+     "name": "#21 One Chimichanga, One Chile Relleno (with deluxe)",
+     "price": 10.95,
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "Appetizers",
+   "note": "",
+   "items": [
+    {
+     "name": "Cheese Dip",
+     "price": 5.5,
+     "desc": ""
+    },
+    {
+     "name": "Cheese Crispy",
+     "price": 6.95,
+     "desc": "Deep-fried flour tortilla with melted cheese"
+    },
+    {
+     "name": "Choriqueso",
+     "price": 7.5,
+     "desc": ""
+    },
+    {
+     "name": "Small Nachos Casa de Pancho",
+     "price": 9.95,
+     "desc": "Chips with melted cheese and beans, chicken, ground beef or shredded beef, onions, tomatoes, sour cream and guacamole"
+    },
+    {
+     "name": "Large Nachos Casa de Pancho",
+     "price": 11.95,
+     "desc": "Same as the small, larger size"
+    },
+    {
+     "name": "Small Meat Nachos",
+     "price": 8.95,
+     "desc": "Chips with melted cheese and chicken, ground beef or shredded beef"
+    },
+    {
+     "name": "Large Meat Nachos",
+     "price": 9.95,
+     "desc": "Same as the small, larger size"
+    },
+    {
+     "name": "Pancho Appetizer",
+     "price": 10.95,
+     "desc": "Chicken taquitos, hot wings and jalapeno poppers"
+    },
+    {
+     "name": "Fajita Nachos",
+     "price": 15.95,
+     "desc": "Chips with beans, chicken or steak fajita, cheese, tomato, green onion, sour cream and guacamole"
+    },
+    {
+     "name": "Asada Nachos",
+     "price": 15.95,
+     "desc": "Chips with beans, grilled skirt steak or chicken, cheese, pico de gallo, sour cream and guacamole"
+    },
+    {
+     "name": "Potato Skins",
+     "price": 11.95,
+     "desc": "Eight skins with beans, cheeses, your choice of meat, green onion and tomato, with sour cream"
+    },
+    {
+     "name": "Quesadilla",
+     "price": 9.95,
+     "desc": "Flour tortilla with melted cheese, onions and tomatoes, with sour cream and guacamole"
+    },
+    {
+     "name": "Chicken Taquitos",
+     "price": 10.95,
+     "desc": "Fried flour tortillas filled with chicken, on lettuce with sour cream and guacamole"
+    },
+    {
+     "name": "Jalapenos Poppers (8 pieces)",
+     "price": 8.95,
+     "desc": "Hollowed jalapenos stuffed with cheese and spices"
+    },
+    {
+     "name": "Mexican Pizza",
+     "price": 10.95,
+     "desc": "Fried flour tortilla with cheese, beans, ground beef, green onions and tomatoes, with sour cream and guacamole"
+    },
+    {
+     "name": "Nacho Fries",
+     "price": 9.95,
+     "desc": "French fries with ground beef, cheese, sour cream, guacamole, tomato and green onion"
+    },
+    {
+     "name": "Hot Wings",
+     "price": 10.95,
+     "desc": "Eight wings, traditional or habanero"
+    },
+    {
+     "name": "Casa de Pancho Camarones",
+     "price": 13.95,
+     "desc": "Butter-sauteed shrimp with mushrooms, garlic and spices, on lettuce with sour cream and avocado"
+    },
+    {
+     "name": "Fajita Quesadilla",
+     "price": 15.95,
+     "desc": "Flour tortilla with cheese and chicken or steak fajita, tomato, green onion, sour cream and guacamole"
+    },
+    {
+     "name": "Asada Quesadilla",
+     "price": 15.95,
+     "desc": "Flour tortilla with cheese and grilled skirt steak or chicken, pico de gallo, sour cream and guacamole"
+    },
+    {
+     "name": "Seafood Quesadilla",
+     "price": 12.95,
+     "desc": "Flour tortilla with cheese and baby shrimp or imitation crab, tomatoes, green onions, sour cream and guacamole"
+    },
+    {
+     "name": "Fundido Chorizo",
+     "price": 10.95,
+     "desc": "Asadero and Oaxaca cheese in a hot skillet with your choice of meat, with tortillas"
+    },
+    {
+     "name": "Fundido Shrimp",
+     "price": 12.95,
+     "desc": "The same cheese blend with sauteed shrimp, tomato and onion"
+    }
+   ]
+  },
+  {
+   "name": "Burritos",
+   "note": "",
+   "items": [
+    {
+     "name": "Burrito",
+     "price": 9.95,
+     "desc": "Rice and beans, burrito sauce and melted cheese, your choice of meat"
+    },
+    {
+     "name": "Pancho Burrito",
+     "price": 11.95,
+     "desc": "Rice, beans and shredded beef, chicken or ground beef, burrito sauce and cheese, lettuce, tomatoes, guacamole, sour cream and Parmesan"
+    },
+    {
+     "name": "Fajita Burrito",
+     "price": 15.95,
+     "desc": "Flour tortilla with bell peppers, onions, tomatoes and steak or chicken, cheese, sour cream and guacamole, with rice and beans"
+    },
+    {
+     "name": "Asada Burrito",
+     "price": 15.95,
+     "desc": "Flour tortilla with rice, beans and skirt steak or chicken, cheese, sour cream, guacamole and pico de gallo"
+    },
+    {
+     "name": "Veggie Burrito",
+     "price": 12.95,
+     "desc": "Whole beans, onion, bell pepper and rice, sour cream, guacamole, tomatoes, lettuce and cheese"
+    },
+    {
+     "name": "Chimirrito",
+     "price": 13.95,
+     "desc": "Deep-fried flour tortilla with pico de gallo, cheese, rice, beans and your choice of meat, cheese sauce, tomato, green onion, sour cream and guacamole"
+    }
+   ]
+  },
+  {
+   "name": "Burgers",
+   "note": "",
+   "items": [
+    {
+     "name": "Hamburger",
+     "price": 7.95,
+     "desc": "With french fries, lettuce, tomatoes and mayonnaise"
+    },
+    {
+     "name": "Pancho Burger",
+     "price": 11.95,
+     "desc": "Double cheeseburger with bacon, avocado, lettuce, tomatoes, mayonnaise and french fries"
+    }
+   ]
+  },
+  {
+   "name": "Carnes",
+   "note": "",
+   "items": [
+    {
+     "name": "Steak Ranchero",
+     "price": 18.95,
+     "desc": "Charbroiled T-bone with grilled onions, mushrooms and bell peppers, with sour cream and guacamole"
+    },
+    {
+     "name": "Chile Verde",
+     "price": 14.95,
+     "desc": "Chunks of pork in green tomatillo sauce"
+    },
+    {
+     "name": "Chile Colorado",
+     "price": 14.95,
+     "desc": "Chunks of beef in a mild chile sauce"
+    },
+    {
+     "name": "Molcajete",
+     "price": 19.95,
+     "desc": "Mushrooms in a special red sauce, topped with onion and Monterrey Jack and cheddar"
+    },
+    {
+     "name": "Carnitas de Res",
+     "price": 14.95,
+     "desc": "Steak strips with bell peppers and onions, with guacamole"
+    },
+    {
+     "name": "Pork Carnitas",
+     "price": 14.95,
+     "desc": "Braised pork with guacamole and pico de gallo"
+    },
+    {
+     "name": "Carne Asada",
+     "price": 16.95,
+     "desc": "Grilled skirt steak with sour cream, guacamole and pico de gallo"
+    },
+    {
+     "name": "Carne Adobada",
+     "price": 15.95,
+     "desc": "Pan-fried pork in a pineapple marinade, with sauteed onions, pico de gallo and guacamole"
+    },
+    {
+     "name": "Casa de Pancho Plate",
+     "price": 20.95,
+     "desc": "Grilled chicken, carne asada and shrimp, with sour cream and guacamole"
+    },
+    {
+     "name": "Steak Pico de Gallo",
+     "price": 14.95,
+     "desc": "Steak strips with sauteed pico de gallo, with sour cream and guacamole"
+    },
+    {
+     "name": "Steak Mexicano",
+     "price": 14.95,
+     "desc": "Steak strips in a special red sauce with mushrooms and onions"
+    },
+    {
+     "name": "La Tampiquena",
+     "price": 19.95,
+     "desc": "Charcoal skirt steak with onions, mushrooms, bell peppers, baby shrimp and cheese"
+    }
+   ]
+  },
+  {
+   "name": "Enchiladas",
+   "note": "",
+   "items": [
+    {
+     "name": "One Enchilada",
+     "price": 6.95,
+     "desc": "Cheese, chicken, ground beef or shredded beef, enchilada sauce and melted cheese"
+    },
+    {
+     "name": "Two Enchiladas",
+     "price": 8.95,
+     "desc": "Same choices as above, two enchiladas"
+    },
+    {
+     "name": "Enchiladas con Mole",
+     "price": 10.95,
+     "desc": "Two corn tortillas with chicken in sweet mole sauce"
+    },
+    {
+     "name": "Enchiladas con Queso",
+     "price": 10.95,
+     "desc": ""
+    },
+    {
+     "name": "Enchiladas Verdes",
+     "price": 10.95,
+     "desc": "Two corn tortillas with chile verde pork in green sauce"
+    },
+    {
+     "name": "Enchiladas a la Crema",
+     "price": 10.95,
+     "desc": "Two corn tortillas with chicken, ground beef or shredded beef in a three-cheese cream sauce"
+    },
+    {
+     "name": "Seafood Enchiladas",
+     "price": 12.95,
+     "desc": "Baby shrimp or imitation crab, enchilada sauce, cheese, sour cream, olives and avocado"
+    },
+    {
+     "name": "Sunrise Enchiladas",
+     "price": 11.95,
+     "desc": "Chicken, ground beef or shredded beef, enchilada sauce and two over-easy eggs"
+    }
+   ]
+  },
+  {
+   "name": "Egg Dishes",
+   "note": "",
+   "items": [
+    {
+     "name": "Huevos Rancheros",
+     "price": 9.95,
+     "desc": "Over-easy eggs on a corn tortilla with melted cheese and Spanish sauce"
+    },
+    {
+     "name": "Chilaquiles",
+     "price": 10.95,
+     "desc": "Tortilla chips in red sauce with Parmesan, sour cream and two over-easy eggs"
+    },
+    {
+     "name": "Huevos con Chorizo",
+     "price": 11.95,
+     "desc": "Scrambled eggs with Mexican sausage, tomatoes, onions and tortillas"
+    },
+    {
+     "name": "Spanish Omelette",
+     "price": 12.95,
+     "desc": "Mushrooms, onion, bell pepper and tomatoes, with melted cheese and red sauce"
+    },
+    {
+     "name": "Machaca",
+     "price": 10.95,
+     "desc": "Shredded beef cooked with eggs and onion"
+    }
+   ]
+  },
+  {
+   "name": "Favorites",
+   "note": "",
+   "items": [
+    {
+     "name": "Flautas",
+     "price": 10.95,
+     "desc": "Crispy flour tortilla with shredded beef or chicken, sour cream and guacamole"
+    },
+    {
+     "name": "Sopitos",
+     "price": 10.95,
+     "desc": "Homemade masa shells with beans, shredded beef or chicken, lettuce, tomatoes, guacamole, sour cream and Parmesan"
+    },
+    {
+     "name": "Taquitos Fritos",
+     "price": 10.95,
+     "desc": "Corn tortillas rolled around shredded beef or chicken, fried, with lettuce, tomatoes, sour cream, guacamole and Parmesan"
+    },
+    {
+     "name": "Tacos al Carbon",
+     "price": 16.95,
+     "desc": "Steak or chicken roasted in salsa on corn tortillas, with guacamole and pico de gallo"
+    },
+    {
+     "name": "Tacos al Pastor",
+     "price": 14.95,
+     "desc": "Marinated pork with onion and cilantro on soft corn tortillas, with guacamole"
+    },
+    {
+     "name": "Tacos de Birria",
+     "price": 15.95,
+     "desc": "Beef in adobo marinade with onion and cilantro on corn tortillas, with consome"
+    },
+    {
+     "name": "Quesa-Birria",
+     "price": 15.95,
+     "desc": "Flour tortilla with melted cheese and beef in adobo marinade, with consome, no rice and beans"
+    }
+   ]
+  },
+  {
+   "name": "Fajitas",
+   "note": "Served sizzling on a hot skillet with onions and peppers, sour cream and guacamole",
+   "items": [
+    {
+     "name": "Veggie Fajitas",
+     "price": 15.95,
+     "desc": ""
+    },
+    {
+     "name": "Chicken Fajitas",
+     "price": 15.95,
+     "desc": ""
+    },
+    {
+     "name": "Steak Fajitas",
+     "price": 15.95,
+     "desc": ""
+    },
+    {
+     "name": "Shrimp Fajitas",
+     "price": 16.95,
+     "desc": ""
+    },
+    {
+     "name": "Casa de Pancho Fajitas",
+     "price": 20.95,
+     "desc": "Chicken, steak and shrimp"
+    },
+    {
+     "name": "Fajitas del Mar",
+     "price": 19.95,
+     "desc": "Shrimp, scallops and imitation crab"
+    },
+    {
+     "name": "Carne Adobada Fajitas",
+     "price": 16.95,
+     "desc": "Pork in pineapple marinade"
+    },
+    {
+     "name": "Carne Asada Fajitas",
+     "price": 17.95,
+     "desc": ""
+    },
+    {
+     "name": "Fajita Mix",
+     "price": 15.95,
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "Pollo",
+   "note": "",
+   "items": [
+    {
+     "name": "Mango Chicken",
+     "price": 14.95,
+     "desc": "Boneless chicken with peppers and onions in mango sauce"
+    },
+    {
+     "name": "Pollo Chipotle",
+     "price": 14.95,
+     "desc": "Chicken breast strips with poblano peppers in chipotle sauce"
+    },
+    {
+     "name": "Pollo a la Crema",
+     "price": 14.95,
+     "desc": "Boneless chicken in three-cheese cream sauce"
+    },
+    {
+     "name": "Pollo Jalisco",
+     "price": 14.95,
+     "desc": "Chicken and mushrooms in cream-wine sauce with onion and tomato"
+    },
+    {
+     "name": "Pollo en Mole",
+     "price": 14.95,
+     "desc": "Boneless chicken in sweet mole sauce"
+    },
+    {
+     "name": "Plato de la Costa",
+     "price": 18.95,
+     "desc": "Chicken, shrimp and imitation crab with wine, onion and cilantro"
+    },
+    {
+     "name": "Carnitas de Pollo",
+     "price": 14.95,
+     "desc": "Chicken with peppers, onions and tomatoes, with sour cream and guacamole"
+    },
+    {
+     "name": "Chori-Pollo",
+     "price": 17.95,
+     "desc": "Chicken and chorizo in cheese dip"
+    },
+    {
+     "name": "Arroz con Pollo",
+     "price": 14.95,
+     "desc": "Chicken in a special sauce with tomatoes, onions and mushrooms"
+    },
+    {
+     "name": "Pollo con Queso",
+     "price": 15.94,
+     "desc": "Chicken over rice with cheese dip, no beans. Price as listed, 15.94 may be a typo"
+    },
+    {
+     "name": "Pollo Ranchero",
+     "price": 15.95,
+     "desc": "Grilled chicken with ranchero sauce, rice, beans, guacamole, sour cream and grilled veggies"
+    }
+   ]
+  },
+  {
+   "name": "Seafood",
+   "note": "",
+   "items": [
+    {
+     "name": "Camarones al Mojo de Ajo",
+     "price": 15.95,
+     "desc": "Shrimp and mushrooms in garlic-butter sauce"
+    },
+    {
+     "name": "Camarones a la Diabla",
+     "price": 15.95,
+     "desc": "Shrimp and mushrooms in spicy hot sauce"
+    },
+    {
+     "name": "Camarones Chipotle",
+     "price": 15.95,
+     "desc": "Shrimp, mushrooms and poblano in chipotle cream sauce"
+    },
+    {
+     "name": "Camarones con Crema",
+     "price": 15.95,
+     "desc": "Shrimp and mushrooms in three-cheese cream sauce"
+    },
+    {
+     "name": "Coctel de Camaron",
+     "price": 14.95,
+     "desc": "Shrimp in its juice with pico de gallo and avocado, no rice and beans"
+    },
+    {
+     "name": "Breaded Shrimp",
+     "price": 13.95,
+     "desc": "Fried breaded shrimp with a side salad and fries, or rice and beans"
+    },
+    {
+     "name": "Seafood Chimichanga",
+     "price": 12.95,
+     "desc": "Fried flour tortilla with baby shrimp and red sauce"
+    },
+    {
+     "name": "Camarones Apretalados",
+     "price": 16.95,
+     "desc": "Bacon-wrapped shrimp in garlic-butter with cheese"
+    },
+    {
+     "name": "Arroz con Camarones",
+     "price": 15.95,
+     "desc": "Shrimp, onions and mushrooms over rice with cheese, no beans"
+    },
+    {
+     "name": "Camarones Jalisco",
+     "price": 15.95,
+     "desc": "Butterfly prawns and mushrooms in cream-wine sauce"
+    },
+    {
+     "name": "Tacos de Pescado",
+     "price": 14.95,
+     "desc": "Pan-fried tilapia in garlic-butter with pico de gallo and lettuce"
+    },
+    {
+     "name": "Shrimp Tacos",
+     "price": 15.95,
+     "desc": "Sauteed shrimp with peppers and onion, chipotle ranch, rice and salad"
+    },
+    {
+     "name": "Cancun Plate",
+     "price": 16.95,
+     "desc": "Scallops, shrimp and mushrooms in crushed chile garlic-butter"
+    },
+    {
+     "name": "Combo Camarones",
+     "price": 18.95,
+     "desc": "Apretalados, al Mojo de Ajo and a la Diabla shrimp"
+    },
+    {
+     "name": "Cajun Shrimp Tacos",
+     "price": 15.95,
+     "desc": "Shrimp with onion, pepper, pineapple and cabbage"
+    }
+   ]
+  },
+  {
+   "name": "Soup and Salads",
+   "note": "",
+   "items": [
+    {
+     "name": "Chicken Tortilla Soup",
+     "price": 10.95,
+     "desc": "Grilled chicken, pico de gallo, avocado, cheese and tortilla chips"
+    },
+    {
+     "name": "Green Salad",
+     "price": 3.95,
+     "desc": "Lettuce, mixed greens, tomatoes and cheese"
+    },
+    {
+     "name": "Fajita Taco Salad",
+     "price": 14.95,
+     "desc": "Tortilla bowl with fajita chicken or steak"
+    },
+    {
+     "name": "Taco Salad",
+     "price": 9.95,
+     "desc": "Tortilla bowl with chicken or beef"
+    },
+    {
+     "name": "Grilled Salad",
+     "price": 14.95,
+     "desc": "Mixed greens, olives, avocado and grilled chicken or steak"
+    },
+    {
+     "name": "Shrimp Salad",
+     "price": 10.95,
+     "desc": "Mixed greens with baby shrimp"
+    },
+    {
+     "name": "Apretalado Salad",
+     "price": 15.95,
+     "desc": "Greens, cheese, olives, avocado and bacon-wrapped shrimp"
+    },
+    {
+     "name": "Asada Salad",
+     "price": 15.95,
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "Sides",
+   "note": "",
+   "items": [
+    {
+     "name": "Side Enchilada",
+     "price": 3.5,
+     "desc": ""
+    },
+    {
+     "name": "Side Taco",
+     "price": 2.75,
+     "desc": ""
+    },
+    {
+     "name": "Side Tostada",
+     "price": 3.5,
+     "desc": ""
+    },
+    {
+     "name": "Side Chalupa",
+     "price": 4.5,
+     "desc": ""
+    },
+    {
+     "name": "Side Chimichanga",
+     "price": 3.75,
+     "desc": ""
+    },
+    {
+     "name": "Side Chile Relleno (cheese only)",
+     "price": 4.95,
+     "desc": ""
+    },
+    {
+     "name": "Side Pork Tamale",
+     "price": 3.75,
+     "desc": ""
+    },
+    {
+     "name": "Side Burrito",
+     "price": 3.95,
+     "desc": ""
+    },
+    {
+     "name": "Side Rice",
+     "price": 3.95,
+     "desc": ""
+    },
+    {
+     "name": "Side Beans",
+     "price": 3.95,
+     "desc": ""
+    },
+    {
+     "name": "Side French Fries",
+     "price": 3.95,
+     "desc": ""
+    },
+    {
+     "name": "Side Shredded Cheese",
+     "price": 2.0,
+     "desc": ""
+    },
+    {
+     "name": "Side Grilled Veggies",
+     "price": 4.5,
+     "desc": "Mushrooms, bell peppers and onion"
+    },
+    {
+     "name": "Side Deluxe",
+     "price": 3.5,
+     "desc": ""
+    },
+    {
+     "name": "Side Guacamole",
+     "price": 3.95,
+     "desc": ""
+    },
+    {
+     "name": "Side Sour Cream",
+     "price": 1.95,
+     "desc": ""
+    },
+    {
+     "name": "Side Pico de Gallo",
+     "price": 2.0,
+     "desc": ""
+    },
+    {
+     "name": "Side Fried Jalapeno",
+     "price": 2.5,
+     "desc": ""
+    },
+    {
+     "name": "Side Chiles Jalapenos (1)",
+     "price": 1.0,
+     "desc": ""
+    },
+    {
+     "name": "Side Tortillas (4)",
+     "price": 2.0,
+     "desc": ""
+    },
+    {
+     "name": "Dip on Top, 1 piece",
+     "price": 1.75,
+     "desc": ""
+    },
+    {
+     "name": "Dip on Top, 2 pieces",
+     "price": 3.5,
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "Kids",
+   "note": "All kids items are one price",
+   "items": [
+    {
+     "name": "Kids Taco",
+     "price": 5.95,
+     "desc": ""
+    },
+    {
+     "name": "Kids Burrito",
+     "price": 5.95,
+     "desc": ""
+    },
+    {
+     "name": "Kids Enchilada",
+     "price": 5.95,
+     "desc": ""
+    },
+    {
+     "name": "Kids Quesadilla",
+     "price": 5.95,
+     "desc": ""
+    },
+    {
+     "name": "Kids Chicken Nuggets",
+     "price": 5.95,
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "name": "Beverages",
+   "note": "",
+   "items": [
+    {
+     "name": "Soft Drink",
+     "price": 3.0,
+     "desc": ""
+    },
+    {
+     "name": "Jarrito",
+     "price": 3.5,
+     "desc": ""
+    },
+    {
+     "name": "Mexican Coca-Cola",
+     "price": 3.5,
+     "desc": ""
+    },
+    {
+     "name": "Horchata",
+     "price": 3.5,
+     "desc": ""
+    },
+    {
+     "name": "Iced Tea",
+     "price": 2.75,
+     "desc": ""
+    },
+    {
+     "name": "Milk",
+     "price": 1.9,
+     "desc": ""
+    }
+   ]
+  }
+ ]
+}
