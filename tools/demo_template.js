@@ -5387,7 +5387,7 @@ function tableOrder(C){
 
   /* ---------- quotes and totals ---------- */
   function quotes(){
-    if(!/\d+\s+\S+/.test(S.addr)) return null;
+    if(!/\d[\dA-Za-z\-\/]*\s+\S+/.test(S.addr)) return null;
     if(LIVE.uber){ const L=LQ; return L&&L.ok&&L.addr===S.addr.trim()?{miles:0,uber:{fee:L.fee,eta:L.eta}}:null; }
     const miles=1.2+(trHash(S.addr.toLowerCase().replace(/\s+/g,' ').trim())%470)/100;
     const base=Math.min(10.99,6.99+Math.max(0,miles-1.5)*0.9);
@@ -5439,7 +5439,7 @@ function tableOrder(C){
   const cityOk=a=>/\b\d{5}\b/.test(a)||(a.split(',').length>=2&&!/^[A-Za-z]{2}$/.test(a.split(',')[1].trim()));
   function fetchQuote(){
     if(!LIVE.uber||S.mode!=='delivery') return;
-    const a=S.addr.trim(); if(!/\d+\s+\S+/.test(a)||!cityOk(a)||(LQ&&LQ.addr===a)) return;
+    const a=S.addr.trim(); if(!/\d[\dA-Za-z\-\/]*\s+\S+/.test(a)||!cityOk(a)||(LQ&&LQ.addr===a)) return;
     clearTimeout(lqT); lqT=setTimeout(async()=>{ const r=await post({action:'rest_quote',addr:a}); if(a!==S.addr.trim()) return; LQ=r&&r.ok?{ok:true,addr:a,fee:r.fee,eta:r.eta,at:Date.now()}:{ok:false,addr:a,at:Date.now()}; refresh(); },700);
   }
   setInterval(()=>{ if(LIVE.uber&&LQ&&Date.now()-LQ.at>200000){ LQ=null; fetchQuote(); refresh(); } },30000);
@@ -5452,7 +5452,7 @@ function tableOrder(C){
     put(provBox,h('p',{class:'tr-provs-h'},'Choose who delivers'),
       Object.keys(TR_PROV).filter(k=>!LIVE.uber||k==='uber').map(k=>{ const pv=TR_PROV[k], q=Q&&Q[k], on=S.provider===k;
         const b=h('button',{type:'button',role:'radio','aria-checked':on?'true':'false',class:'tr-prov'+(on?' on':''),style:'--pc:'+pv.color},
-          h('span',{class:'tr-prov-dot'}),h('span',{class:'tr-prov-n'},h('b',null,pv.name),h('small',null,q?(q.eta+'–'+(q.eta+8)+' min'):(LIVE.uber&&LQ&&LQ.addr===S.addr.trim()&&!LQ.ok?'Not available at this address':LIVE.uber&&/\d+\s+\S+/.test(S.addr)&&!cityOk(S.addr.trim())?'Add your city and ZIP':LIVE.uber&&/\d+\s+\S+/.test(S.addr)?'Getting your fee...':LIVE.uber?'Street, city and ZIP for a fee':'Enter your address for a quote'))),
+          h('span',{class:'tr-prov-dot'}),h('span',{class:'tr-prov-n'},h('b',null,pv.name),h('small',null,q?(q.eta+'–'+(q.eta+8)+' min'):(LIVE.uber&&LQ&&LQ.addr===S.addr.trim()&&!LQ.ok?'Not available at this address':LIVE.uber&&/\d[\dA-Za-z\-\/]*\s+\S+/.test(S.addr)&&!cityOk(S.addr.trim())?'Add your city and ZIP':LIVE.uber&&/\d[\dA-Za-z\-\/]*\s+\S+/.test(S.addr)?'Getting your fee...':LIVE.uber?'Street, city and ZIP for a fee':'Enter your address for a quote'))),
           h('span',{class:'tr-prov-p'},q?trMoney(q.fee):''),h('span',{class:'tr-prov-ck'},on?icon(I.check,14):null));
         b.addEventListener('click',()=>{ S.provider=k; save(); refresh(); }); return b; }));
     put(pickupBox,icon(I.clock,18),h('span',null,h('b',null,'Ready in about 20 minutes'),' at '+brand+', '+town+'. We’ll text you when it’s ready.'));

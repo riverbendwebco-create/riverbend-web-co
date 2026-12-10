@@ -3999,7 +3999,7 @@ function restHash_(s) { var x = 2166136261; Array.from(String(s)).forEach(functi
 /* Same quote the page shows. Live courier pricing replaces this when DoorDash Drive / Uber Direct keys are added. */
 function restQuote_(addr) {
   addr = String(addr || '').slice(0, 120);
-  if (!/\d+\s+\S+/.test(addr)) return null;
+  if (!/\d[\dA-Za-z\-\/]*\s+\S+/.test(addr)) return null;
   var miles = 1.2 + (restHash_(addr.toLowerCase().replace(/\s+/g, ' ').trim()) % 470) / 100;
   var base = Math.min(10.99, 6.99 + Math.max(0, miles - 1.5) * 0.9);
   var r = function (f) { f = Math.floor(f) + 0.99; return Math.min(10.99, Math.max(6.49, f)); };
@@ -4041,7 +4041,7 @@ function uberApi_(method, path, body) {
 function uberCityOk_(addr) { var p = addr.split(','); return /\b\d{5}\b/.test(addr) || (p.length >= 2 && !/^[A-Za-z]{2}$/.test(p[1].trim())); }
 function uberDropoff_(S, addr) {
   addr = String(addr || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
-  if (!/\d+\s+\S+/.test(addr)) return '';
+  if (!/\d[\dA-Za-z\-\/]*\s+\S+/.test(addr)) return '';
   if (!/\b\d{5}\b/.test(addr)) {
     var last = addr.slice(addr.lastIndexOf(',') + 1).trim();
     if (!/(\b[A-Za-z]{2}|maryland|virginia|delaware|pennsylvania|west virginia|district of columbia)$/i.test(last) || last === addr) addr += ', ' + (S.cfg.state || 'MD');
