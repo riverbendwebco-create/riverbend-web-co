@@ -689,7 +689,7 @@ body.t-kl{background:#fff}
 .kl-grp summary span{font:800 1.3rem var(--hf)}.kl-grp summary small{color:var(--mu);font-weight:700}
 .kl-grp summary::after{content:"+";position:absolute;right:2px;top:12px;font-size:1.7rem;font-weight:400;color:var(--red)}.kl-grp[open] summary::after{content:"\2212"}
 .kl-gnote{margin:0 0 12px;color:var(--mu);font-size:.93rem;max-width:720px}
-.kl-items{list-style:none;padding:0;margin:0 0 22px;columns:3;column-gap:30px}.kl-items li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--ln);font-weight:700;font-size:.97rem}
+.kl-items{list-style:none;padding:0;margin:0 0 22px;columns:2;column-gap:44px}.kl-items li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--ln);font-size:.97rem}.kl-in{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.kl-in b{font-weight:700}.kl-in em{font-style:normal;font-weight:800;color:var(--red);white-space:nowrap}.kl-items li small{display:block;color:var(--mu);font-size:.85rem;margin-top:2px;font-weight:400}.kl-pnote{margin:0 0 18px;color:var(--mu);font-size:.9rem;font-weight:700}
 /* catering */
 .kl-catg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .kl-card{padding:26px;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(255,255,255,.04)}.kl-card .kl-n{display:block;font:800 .9rem var(--bf);color:var(--blue);margin-bottom:10px}.kl-card h3{font-size:1.45rem;margin-bottom:10px}.kl-card p{margin:0;color:#D3CCC8;font-size:.97rem}
@@ -706,7 +706,7 @@ body.t-kl{background:#fff}
 .kl-addr{font-style:normal;display:grid;gap:2px;margin:18px 0 8px}.kl-addr b{font:800 1.5rem var(--hf)}.kl-addr span{color:var(--mu)}.kl-bigtel{display:inline-block;font:800 2rem var(--hf);color:var(--red);text-decoration:none;margin-top:4px}
 .kl-visit h3,.kl-sec h3{font-size:1.6rem}.kl-hrs{width:100%;border-collapse:collapse;margin-top:10px}.kl-hrs th,.kl-hrs td{padding:12px 0;border-bottom:1px solid var(--ln);text-align:left;font-size:1rem}.kl-hrs td{text-align:right;font-weight:700}.kl-hrs tr.now th,.kl-hrs tr.now td{color:var(--red);font-weight:800}.kl-hrs tr.now td::before{content:"Today \00B7 "}
 .kl-foot{background:var(--ink);color:#D3CCC8;font-size:.9rem}.kl-foot .kl-wrap{display:grid;gap:5px;padding-top:34px;padding-bottom:30px}.kl-foot b{color:#fff;font:800 1.4rem var(--hf)}
-@media (max-width:960px){.kl-links{display:none}.kl-hero-g,.kl-two{grid-template-columns:minmax(0,1fr);gap:34px}.kl-qgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.kl-catg{grid-template-columns:minmax(0,1fr)}.kl-items{columns:2}.kl-sec{padding:60px 0}.kl-hero{padding:48px 0 56px}.kl-board li{grid-template-columns:96px 1fr}.kl-board em{display:none}}
+@media (max-width:960px){.kl-links{display:none}.kl-hero-g,.kl-two{grid-template-columns:minmax(0,1fr);gap:34px}.kl-qgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.kl-catg{grid-template-columns:minmax(0,1fr)}.kl-items{columns:1}.kl-sec{padding:60px 0}.kl-hero{padding:48px 0 56px}.kl-board li{grid-template-columns:96px 1fr}.kl-board em{display:none}}
 @media (max-width:560px){.kl-wrap{padding:0 18px}.kl-items{columns:1}.kl-qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kl-cta .kl-btn{width:100%}.kl-today,.kl-box{padding:22px 18px}.kl-board li{grid-template-columns:minmax(0,1fr);gap:2px}.kl-brand b{font-size:1.6rem}.kl-tabs{gap:2px 18px}}
 /* ===== Becwar (tile showroom) ===== */
 body.t-bw{background:#fff}
