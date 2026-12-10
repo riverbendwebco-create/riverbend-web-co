@@ -2899,6 +2899,34 @@ corn:'<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="34" cy="30" rx="1
 orange:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#E4570F"/><circle cx="32" cy="32" r="22" fill="#FFF3E0"/><g fill="#FFA040"><path d="M32 32L32 12a20 20 0 0 1 14 6z"/><path d="M32 32L48 20a20 20 0 0 1 4 16z"/><path d="M32 32l18 6a20 20 0 0 1-12 12z"/><path d="M32 32l6 18a20 20 0 0 1-16 0z"/><path d="M32 32L26 50a20 20 0 0 1-12-12z"/><path d="M32 32L14 36a20 20 0 0 1 4-16z"/><path d="M32 32L18 18a20 20 0 0 1 14-6z" opacity=".0"/></g></svg>'};
 function pcArt(keys,cls){ const d=h('div',{class:cls,'aria-hidden':'true'}); d.innerHTML=keys.map(k=>PC_SVG[k]).join(''); return d; }
 function pcFiesta(){ const d=h('div',{class:'pc-fiesta','aria-hidden':'true'}); d.innerHTML=['chili','taco','margarita','avocado','corn','orange','chili'].map(k=>PC_SVG[k]).join('<i></i>').replace(/<i><\/i>/g,'<i></i>'); return d; }
+function pcReviews(){
+  const S=[['Tender meat, big flavor','Guests keep coming back to the fajitas and the tender, well seasoned meat.','taco'],
+   ['A hot seafood chimichanga','The seafood chimichanga gets called out for arriving hot and loaded.','chili'],
+   ['Burritos worth a return trip','One first time guest called the burrito large and full of flavor, and plans to come back.','avocado'],
+   ['Friendly, attentive service','Several reviewers say the staff is friendly and keeps an eye on the table.','orange'],
+   ['A welcoming owner','Reviewers mention an owner who makes you feel welcome.','corn'],
+   ['Free chips and salsa, daily drink specials','Chips and salsa come out free, and there are drink specials every day.','margarita'],
+   ['A table by the river','The downtown Bellevue riverside spot gets a nod from guests.','chili']];
+  let cur=0,timer=null,paused=false;
+  const track=h('div',{class:'pc-rv-track'},S.map(x=>{ const li=h('div',{class:'pc-rv-slide'}); li.innerHTML=PC_SVG[x[2]]; li.appendChild(h('h3',null,x[0])); li.appendChild(h('p',null,x[1])); return li; }));
+  const dots=S.map((_,i)=>h('button',{type:'button',class:'pc-rv-dot','aria-label':'Show review theme '+(i+1),onclick:()=>{go(i);}}));
+  const go=i=>{ cur=(i+S.length)%S.length; track.style.transform='translateX(-'+(cur*100)+'%)'; dots.forEach((d,k)=>d.classList.toggle('on',k===cur)); };
+  const prev=h('button',{type:'button',class:'pc-rv-ar','aria-label':'Previous',onclick:()=>go(cur-1)},'\u2039');
+  const next=h('button',{type:'button',class:'pc-rv-ar','aria-label':'Next',onclick:()=>go(cur+1)},'\u203A');
+  const sec=h('section',{class:'pc-sec pc-rv',id:'pc-reviews'},h('div',{class:'pc-wrap'},
+    h('div',{class:'pc-head'},h('p',null,'Lo que dicen'),h('h2',null,'Guests love it here'),h('span',null,'4.5 out of 5 on Restaurantji (94 reviews) and on Yelp (16 reviews). Themes from public reviews, in our own words.')),
+    h('div',{class:'pc-rv-row'},prev,h('div',{class:'pc-rv-view','aria-live':'off'},track),next),
+    h('div',{class:'pc-rv-dots'},dots),
+    h('p',{class:'pc-rv-src'},'Read them on ',h('a',{href:'https://www.restaurantji.com/ia/bellevue/',target:'_blank',rel:'noopener'},'Restaurantji'),' and ',h('a',{href:'https://startpage.mapquest.com/us/iowa/la-casa-de-pancho-431035452',target:'_blank',rel:'noopener'},'Yelp via MapQuest'),'.')));
+  go(0);
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    ['mouseenter','focusin','touchstart'].forEach(e=>sec.addEventListener(e,()=>{paused=true;}));
+    ['mouseleave','focusout','touchend'].forEach(e=>sec.addEventListener(e,()=>{paused=false;}));
+    timer=setInterval(()=>{ if(!sec.isConnected){clearInterval(timer);return;} if(!paused)go(cur+1); },4500);
+  }
+  return sec;
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -2964,7 +2992,7 @@ function pancho(C){
       h('div',{class:'pc-cta'},callBtn('pc-btn-r'),orderUrl?h('a',{class:'pc-btn pc-btn-k',href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup'):null,C.maps?h('a',{class:'pc-btn pc-btn-k',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'pc-btn pc-btn-k',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
     h('div',{class:'pc-vr'},h('h3',null,'Hours'),hrs))));
   const foot=h('footer',{class:'pc-foot'},h('div',{class:'pc-tile pc-tile-f','aria-hidden':'true'}),wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
-  return h('div',{class:'pc'},nav,hero,strip,menu,places,visit,foot);
+  return h('div',{class:'pc'},nav,hero,strip,menu,places,visit,pcReviews(),foot);
 }
 
 function monks(C){
