@@ -1421,6 +1421,43 @@ body.t-pc{background:#fff}
 @media(max-width:860px){.pc-hero-in,.pc-visit-in,.pc-two{grid-template-columns:1fr}.pc-hero-in{gap:36px;padding-top:34px}.pc-hero{padding-bottom:52px}
  .pc-links{display:none}.pc-sec{padding:58px 0}.pc-strip ul{grid-template-columns:1fr 1fr}.pc-strip li{border-left:0;border-top:2px solid rgba(255,255,255,.2);padding:16px 12px}.pc-strip li:nth-child(-n+2){border-top:0}
  .pc-grp ul{grid-template-columns:1fr}.pc-tabs button{padding:9px 12px;font-size:.92rem}.pc-brand b{font-size:1.3rem}.pc-brand span{font-size:.9rem}}
+
+/* La Casa De Pancho: open, less boxy pass */
+.pc-nav{border-bottom:1px solid #E7E7EF}
+.pc-hero{border-bottom:0;padding-bottom:92px;position:relative}
+.pc-hero::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 30V15Q20 0 40 15T80 15T120 15T160 15V30Z'/%3E%3C/svg%3E") repeat-x;background-size:160px 30px}
+.pc-card{background:none;border:0;outline:0;box-shadow:none;padding:6px 0 6px 34px;border-left:3px solid var(--gold);color:#fff}
+.pc-card-k{color:var(--gold)}.pc-card-h{color:#fff;font-size:2.4rem}.pc-card-l,.pc-card-a{color:#FFE9E4}.pc-card-l b{color:var(--gold)}.pc-card-p{color:#fff;border-bottom:2px solid var(--gold)}
+.pc-tile{height:12px;background-size:24px 12px;max-width:240px}
+.pc-strip{background:none;color:var(--ink);padding:10px 0 0}.pc-strip ul{gap:36px}
+.pc-strip li{border:0!important;padding:18px 0 0!important;position:relative}.pc-strip li::before{content:'';position:absolute;top:0;left:0;width:44px;height:5px;background:var(--red)}
+.pc-strip li:nth-child(2)::before{background:var(--gold)}.pc-strip li:nth-child(3)::before{background:var(--teal)}.pc-strip li:nth-child(4)::before{background:var(--pink)}
+.pc-strip b{color:var(--ink)}.pc-strip span{color:var(--mut)}
+.pc-tabs{border-bottom:0;padding-bottom:6px;gap:4px 26px;margin-bottom:34px}
+.pc-tabs button{border:0;background:none;border-radius:0;padding:8px 0;color:var(--mut);border-bottom:4px solid transparent;font-weight:700}
+.pc-tabs button:hover{color:var(--ink)}
+.pc-tabs button.on,.pc-tabs button:nth-child(n).on{background:none;color:var(--ink);border-bottom-color:var(--red)}
+.pc-tabs button:nth-child(4n+2).on{border-bottom-color:var(--teal)}.pc-tabs button:nth-child(4n+3).on{border-bottom-color:var(--blue)}.pc-tabs button:nth-child(4n).on{border-bottom-color:var(--gold)}
+.pc-gh{background:none;color:var(--ink);padding:0 0 12px;border-left:0;position:relative}
+.pc-gh::after{content:'';position:absolute;left:0;bottom:0;width:120px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%231F4E9C'/%3E%3Cpath d='M14 3l11 11-11 11L3 14z' fill='%23fff'/%3E%3Cpath d='M14 8l6 6-6 6-6-6z' fill='%23F4B400'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23C22B2E'/%3E%3C/svg%3E") repeat-x;background-size:20px 10px}
+.pc-gh h3{font-size:1.9rem;color:var(--red)}.pc-gh span{color:var(--mut)}
+.pc-grp:nth-of-type(3n+2) .pc-gh h3{color:var(--teal)}.pc-grp:nth-of-type(3n) .pc-gh h3{color:var(--blue)}
+.pc-grp ul{padding-top:14px}.pc-grp li{border-bottom:0;padding:9px 0}
+.pc-dots{border-bottom:2px dotted #CBCDDC}
+.pc-sec-p{position:relative;padding-top:110px;padding-bottom:104px}
+.pc-sec-p::before,.pc-visit::before{content:'';position:absolute;left:0;right:0;top:-29px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath fill='%231F4E9C' d='M0 30V15Q20 0 40 15T80 15T120 15T160 15V30Z'/%3E%3C/svg%3E") repeat-x;background-size:160px 30px}
+.pc-sec-p::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath fill='%23F4B400' d='M0 30V15Q20 0 40 15T80 15T120 15T160 15V30Z'/%3E%3C/svg%3E") repeat-x;background-size:160px 30px;transform:scaleY(1)}
+.pc-sec-p{margin-bottom:0}.pc-visit{position:relative;padding-top:96px}
+.pc-visit::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath fill='%23F4B400' d='M0 30V15Q20 0 40 15T80 15T120 15T160 15V30Z'/%3E%3C/svg%3E") repeat-x;background-size:160px 30px}
+.pc-sec-p::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath fill='%23F4B400' d='M0 30V15Q20 0 40 15T80 15T120 15T160 15V30Z'/%3E%3C/svg%3E") repeat-x}
+.pc-sec-p::after{display:none}
+.pc-two{gap:56px}
+.pc-loc{background:none;color:#fff;border-top:0;padding:0 0 0 26px;border-left:4px solid var(--red)}.pc-loc-b{border-top:0;border-left-color:var(--gold)}
+.pc-loc p{color:#D8E4F7}.pc-loc a{color:var(--gold)}
+.pc-vr{background:none;border:0;padding:0}.pc-vr h3{font-size:1.9rem;color:var(--redD)}
+.pc-hours div{border-bottom:1px solid rgba(22,22,43,.25)}.pc-hours .today{color:var(--redD)}
+.pc-btn{border-radius:3px}.pc-tile-f{max-width:none;margin:0}
+@media(max-width:860px){.pc-card{padding-left:22px}.pc-strip ul{gap:12px 24px}.pc-strip li{padding-top:14px!important}.pc-sec-p{padding-top:90px}.pc-visit{padding-top:80px}.pc-tabs{gap:2px 18px}}
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
