@@ -2894,21 +2894,22 @@ function coffeetree(C){
   const wrap=(...k)=>h('div',{class:'ct-wrap'},k);
   const okP=u=>/^\/demo\/img\/coffeetree\/[a-z0-9._-]+$/i.test(u||'')?u:'';
   const seal=okP(x.seal)||'/demo/img/coffeetree/seal.png';
-  const PH=(x.photos&&typeof x.photos==='object')?x.photos:{};
   const callBtn=(cls,label)=>C.tel?h('a',{class:'ct-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
   const openNow=C.today&&!/closed/i.test(C.today);
   const G=groups(C.items,'Menu');
   const notes=(x.groupNotes&&typeof x.groupNotes==='object')?x.groupNotes:{};
-  const band=(n,t)=>h('div',{class:'ct-band'},h('span',null,n),h('h2',null,t));
+  const band=(n,t,cls)=>h('div',{class:'ct-band'+(cls?' '+cls:'')},h('span',null,n),h('h2',null,t));
+  const sizeCells=d=>{ const m=String(d||'').split('|').map(s=>s.trim()).map(s=>/^(\d+)\s*oz\s+\$([\d.]+)$/i.exec(s)); return m.length&&m.every(Boolean)?m.map(r=>[r[1]+' oz',Number(r[2])]):null; };
 
   /* nav */
-  const links=[G.names.length?['ct-menu','Menu']:null,['ct-about','About'],['ct-visit','Visit']].filter(Boolean);
+  const hasDrinks=[].concat(...G.names.map(g=>G.map[g])).some(i=>sizeCells(i.desc));
+  const links=[G.names.length?['ct-menu','Menu']:null,hasDrinks?['ct-drink','Build a drink']:null,['ct-about','About'],['ct-visit','Visit']].filter(Boolean);
   const nav=h('header',{class:'ct-nav'},wrap(h('div',{class:'ct-nav-in'},
     h('a',{class:'ct-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('img',{src:seal,alt:'',width:'44',height:'44'}),h('span',null,name)),
     h('nav',{class:'ct-links','aria-label':'Sections'},links.map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
-    callBtn('ct-btn-k ct-btn-sm','Call'))));
+    callBtn('ct-btn-y ct-btn-sm','Call'))));
 
-  /* hero: a big printed-menu title and a framed "today" card */
+  /* hero */
   const heads=String(x.headline||'Coffee, breakfast|and a good seat.').split('|');
   const card=h('aside',{class:'ct-card'},
     h('img',{class:'ct-seal',src:seal,alt:name+', family owned'}),
@@ -2922,47 +2923,102 @@ function coffeetree(C){
       h('p',{class:'ct-eye'},'Family owned  /  '+(C.city||'Lancaster, WI')),
       h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('em',null,heads[1]):null),
       h('p',{class:'ct-lead'},C.tag||'A cozy, family-owned coffee shop with espresso drinks, all-day breakfast, paninis and fresh baked goods.'),
-      h('div',{class:'ct-cta'},(G.names.length?h('button',{type:'button',class:'ct-btn ct-btn-k',onclick:go('ct-menu')},'See the menu'):null),callBtn('ct-btn-o'))),
+      h('div',{class:'ct-cta'},(G.names.length?h('button',{type:'button',class:'ct-btn ct-btn-y',onclick:go('ct-menu')},'See the menu'):null),hasDrinks?h('button',{type:'button',class:'ct-btn ct-btn-w',onclick:go('ct-drink')},'Build a drink'):null)),
     card)));
-  const strip=h('div',{class:'ct-strip'},wrap(h('ul',null,[['Breakfast all day','Burritos and sammies from open to close'],['Family owned','Downtown Lancaster'],['Vegan options','On the food menu']].map(([a,b])=>h('li',null,h('b',null,a),h('span',null,b))))));
+  const strip=h('div',{class:'ct-strip'},wrap(h('ul',null,[['Breakfast all day','Burritos and sammies from open to close'],['Family owned','Downtown '+((C.city||'Lancaster').split(',')[0])],['Vegan options','On the food menu']].map(([a,b])=>h('li',null,h('b',null,a),h('span',null,b))))));
 
-  /* menu: boxed like their printed menu */
-  const sizeCells=d=>{ const m=String(d||'').split('|').map(s=>s.trim()).map(s=>/^(\d+)\s*oz\s+(\$[\d.]+)$/i.exec(s)); return m.length&&m.every(Boolean)?m.map(r=>[r[1]+' oz',r[2]]):null; };
-  const entry=i=>{
-    const sz=sizeCells(i.desc);
-    if(sz) return h('li',{class:'ct-it ct-sz'},h('b',{class:'ct-nm'},i.name),h('div',{class:'ct-sizes'},sz.map(([a,p])=>h('span',null,h('i',null,a),p))));
-    if(!i.price) return h('li',{class:'ct-it ct-opt'},h('b',{class:'ct-nm'},i.name),h('span',{class:'ct-ds'},i.desc));
-    return h('li',{class:'ct-it'},h('div',{class:'ct-row'},h('b',{class:'ct-nm'},i.name),h('span',{class:'ct-pr'},i.price)),i.desc?h('p',{class:'ct-ds'},i.desc):null);
+  /* menu: compact boxed cards with a colored header, like their printed menu */
+  const PAL=[[/^espresso/i,'#6B3F26','#fff'],[/non\s*espresso/i,'#1E6F6A','#fff'],[/special/i,'#C8502A','#fff'],[/breakfast/i,'#F2B632','#111'],[/panini/i,'#2E5A3A','#fff'],[/build/i,'#6E3B6B','#fff']];
+  const FALL=['#6B3F26','#1E6F6A','#C8502A','#2E5A3A','#6E3B6B','#F2B632'];
+  const pal=(g,i)=>{ const p=PAL.find(r=>r[0].test(g)); return p?[p[1],p[2]]:[FALL[i%FALL.length],FALL[i%FALL.length]==='#F2B632'?'#111':'#fff']; };
+  const legend=()=>h('li',{class:'ct-lg'},h('span'),h('i',null,'12 oz'),h('i',null,'16 oz'),h('i',null,'20 oz'));
+  const m2=n=>Number(n).toFixed(2);
+  const box=(g,gi)=>{
+    const its=G.map[g]; const head=its.find(i=>/^build your own/i.test(i.name)&&i.price); const rest=head?its.filter(i=>i!==head):its;
+    const [bg,fg]=pal(g,gi); let prev=false; const rows=[];
+    rest.forEach(i=>{
+      const sz=sizeCells(i.desc);
+      if(sz){ if(!prev) rows.push(legend()); rows.push(h('li',{class:'ct-it ct-sz'},h('b',{class:'ct-nm'},i.name),sz.map(([a,p])=>h('span',{class:'ct-p3'},m2(p))))); prev=true; return; }
+      prev=false;
+      if(!i.price){ rows.push(h('li',{class:'ct-it ct-opt'},h('b',null,i.name),h('span',null,i.desc))); return; }
+      rows.push(h('li',{class:'ct-it'},h('div',{class:'ct-row'},h('b',{class:'ct-nm'},i.name),h('span',{class:'ct-pr'},i.price)),i.desc?h('p',{class:'ct-ds'},i.desc):null));
+    });
+    const sub=notes[g]||(head&&head.desc);
+    return h('section',{class:'ct-box'},h('h3',{style:'background:'+bg+';color:'+fg},h('span',null,g),head?h('em',null,head.price):null),sub?h('p',{class:'ct-note',style:'color:'+(bg==='#F2B632'?'#7A5200':bg)},sub):null,h('ul',null,rows));
   };
-  const box=g=>{ const its=G.map[g]; const head=its.find(i=>/^build your own/i.test(i.name)&&i.price); const rest=head?its.filter(i=>i!==head):its;
-    return h('section',{class:'ct-box'+(head?' ct-box-byo':'')},h('h3',null,g,head?h('em',null,head.price):null),(notes[g]||(head&&head.desc))?h('p',{class:'ct-note'},notes[g]||head.desc):null,h('ul',null,rest.map(entry))); };
   const menu=G.names.length?h('section',{class:'ct-sec ct-menu',id:'ct-menu'},wrap(
     band('01','The menu'),
     h('div',{class:'ct-boxes'},G.names.map(box)),
     h('p',{class:'ct-fine'},x.menuNote||'Menu shown is from printed copies. Specials change, and prices and items may have changed, so call to confirm.'))):null;
 
+  /* build a drink: a clear glass that fills with what you pick */
+  let drink=null;
+  const dr=[]; G.names.forEach(g=>G.map[g].forEach(i=>{ const sz=sizeCells(i.desc); if(sz) dr.push({n:i.name,sz}); else if(/^espresso$/i.test(i.name)&&i.price) dr.push({n:i.name,sz:null,one:Number(String(i.price).replace(/[^\d.]/g,'')),note:i.desc}); }));
+  if(dr.length){
+    const REC=[[/cold brew/i,{ice:1,L:[['#2E1A0E',.8]]}],[/iced coffee/i,{ice:1,L:[['#4A2B17',.8]]}],[/drip/i,{L:[['#2A170C',.86],['#6B4423',.03]]}],[/americano/i,{L:[['#33190C',.84],['#A8743C',.04]]}],[/^espresso$/i,{small:1,L:[['#2A150A',.24],['#B07A3E',.04]]}],[/cappuccino/i,{L:[['#3A1F10',.2],['#E6D3BC',.3],['#F7F2EB',.32]]}],[/macchiato/i,{L:[['#3A1F10',.62],['#F4EDE3',.1]]}],[/mayan|mocha/i,{L:[['#2E150B',.2],['#8A5A3A',.5],['#F4EDE3',.1]]}],[/br[uû]l/i,{L:[['#3A1F10',.2],['#E7BE72',.52],['#F5E2B5',.1]]}],[/latte/i,{L:[['#3A1F10',.18],['#E2CBAE',.58],['#F7F2EB',.08]]}]];
+    const recOf=n=>(REC.find(r=>r[0].test(n))||[0,{L:[['#2A170C',.8]]}])[1];
+    const isMilk=n=>/cappuccino|latte|macchiato|mocha|mayan|br[uû]l/i.test(n);
+    const SC=[[.9,.8],[.95,.9],[1,1]];
+    const st={d:0,s:1,milk:0};
+    const cup=()=>{
+      const D=dr[st.d], rc=recOf(D.n), sc=rc.small?[.62,.56]:SC[Math.min(st.s,2)];
+      let y=236, lay='';
+      rc.L.forEach(([c,f])=>{ const ht=f*200; y-=ht; lay+='<rect x="30" y="'+y.toFixed(1)+'" width="140" height="'+(ht+.6).toFixed(1)+'" fill="'+c+'"/>'; });
+      if(isMilk(D.n)&&st.milk===1) lay+='<rect x="30" y="'+(y-0).toFixed(1)+'" width="140" height="3" fill="#CDB892"/>';
+      let ice=''; if(rc.ice){ [[62,y+8,-10],[104,y+4,8],[82,y+36,6],[120,y+40,-8],[66,y+70,10]].forEach(([cx,cy,r])=>{ ice+='<rect x="'+(cx-17)+'" y="'+cy+'" width="34" height="32" rx="6" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" transform="rotate('+r+' '+cx+' '+(cy+16)+')"/>'; }); }
+      const steam=rc.ice?'':'<g fill="none" stroke="#9AA3A0" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"><path d="M80 28c-7-8 7-14 0-24"/><path d="M104 28c-7-8 7-14 0-24"/><path d="M128 28c-7-8 7-14 0-24"/></g>';
+      const P='M42 36L158 36L146 226Q145 236 135 236L65 236Q55 236 54 226Z';
+      return '<svg viewBox="0 0 200 262" role="img" aria-label="A clear cup showing your drink" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="242" rx="'+(70*sc[0]).toFixed(0)+'" ry="8" fill="#111" fill-opacity=".14"/><g transform="translate(100 236) scale('+sc[0]+' '+sc[1]+') translate(-100 -236)"><defs><clipPath id="ctc"><path d="'+P+'"/></clipPath></defs><path d="'+P+'" fill="#fff" fill-opacity=".5"/><g clip-path="url(#ctc)">'+lay+ice+'</g><path d="M50 44L58 214" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" fill="none"/><path d="'+P+'" fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 36L162 36" stroke="#111" stroke-width="5" stroke-linecap="round"/>'+steam+'</g></svg>';
+    };
+    const cupBox=h('div',{class:'ct-cup'}), out=h('div',{class:'ct-rcpt'}), say=h('p',{class:'ct-say'});
+    const dBox=h('div',{class:'ct-chips'}), sBox=h('div',{class:'ct-chips'}), mBox=h('div',{class:'ct-chips'}), mNote=h('p',{class:'ct-tn'}), sRow=h('div',{class:'ct-step'}), mRow=h('div',{class:'ct-step'});
+    const chip=(label,on,fn)=>h('button',{type:'button',class:'ct-chip'+(on?' on':''),'aria-pressed':on?'true':'false',onclick:fn},label);
+    const draw=()=>{
+      const D=dr[st.d], milk=isMilk(D.n);
+      if(!D.sz) st.s=0; if(D.sz&&st.s>=D.sz.length) st.s=D.sz.length-1;
+      dBox.replaceChildren(...dr.map((d,i)=>chip(d.n,st.d===i,()=>{ st.d=i; draw(); })));
+      sRow.style.display=D.sz?'':'none';
+      if(D.sz) sBox.replaceChildren(...D.sz.map(([a,p],i)=>chip(a+'  $'+m2(p),st.s===i,()=>{ st.s=i; draw(); })));
+      mRow.style.display=milk?'':'none';
+      mBox.replaceChildren(...['Regular milk','Plant milk'].map((t,i)=>chip(t,st.milk===i,()=>{ st.milk=i; draw(); })));
+      mNote.textContent='Plant milk is available for coffee drinks. Ask about any extra charge when you order.';
+      cupBox.innerHTML=cup();
+      const size=D.sz?D.sz[st.s][0]:(D.note||''), price=D.sz?D.sz[st.s][1]:D.one;
+      const row=(a,c,cls)=>h('div',{class:'ct-rl'+(cls?' '+cls:'')},h('span',null,a),h('b',null,c));
+      out.replaceChildren(...[row((D.sz?size+' ':'')+D.n+(D.sz?'':(size?', '+size.toLowerCase():'')),'$'+m2(price)),milk?row(st.milk?'Plant milk':'Regular milk','ask'):null,row('Total','$'+m2(price),'t')].filter(Boolean));
+      say.textContent='“One '+(D.sz?size+' ':'')+D.n.toLowerCase().replace(/^espresso$/,'double espresso')+(milk&&st.milk?' with plant milk':'')+', please.”';
+    };
+    draw();
+    const step=(el,n,t,...k)=>{ el.append(h('b',null,n),h('div',null,h('h3',null,t),k)); return el; };
+    step(sRow,'2','Pick a size',sBox); step(mRow,'3','Pick a milk',mBox,mNote);
+    drink=h('section',{class:'ct-sec ct-drink',id:'ct-drink'},wrap(
+      band('02','Build your drink','ct-band-w'),
+      h('div',{class:'ct-form'},
+        h('div',{class:'ct-steps'},h('div',{class:'ct-step'},h('b',null,'1'),h('div',null,h('h3',null,'Pick a drink'),dBox)),sRow,mRow),
+        h('aside',{class:'ct-ticket'},cupBox,h('h3',null,'Your drink'),out,say,callBtn('ct-btn-k','Call to order '+(C.phoneTxt||'')),h('p',{class:'ct-fine2'},'Sizes and prices come from the menu above and do not include tax.')))));
+  }
+
   /* about */
   const A=Array.isArray(x.about3)&&x.about3.length?x.about3:[['Family owned','A local, family-run coffee shop in downtown Lancaster.'],['Antique teacups and plants','A cozy, eclectic room, a good spot for breakfast, a meeting, studying or just relaxing.'],['Vegan-friendly','A vegan burrito and an Impossible burger panini on the food menu.']];
   const about=h('section',{class:'ct-sec ct-aboutsec',id:'ct-about'},wrap(
-    band('02',x.aboutTitle||'Come in and stay a while'),
+    band(drink?'03':'02',x.aboutTitle||'Come in and stay a while','ct-band-w'),
     h('div',{class:'ct-ab'},
       h('p',{class:'ct-big'},C.about||'The Coffee Tree is a cozy, family-owned coffee shop in downtown Lancaster, Wisconsin, serving espresso drinks, breakfast all day, paninis and fresh baked goods.'),
       h('ul',{class:'ct-pts'},A.map(([t,p])=>h('li',null,h('h3',null,t),h('p',null,p)))))));
-
-  /* real reviews only */
+  const n0=drink?3:2;
   const revs=C.reviews.slice(0,3);
-  const rv=revs.length?h('section',{class:'ct-sec ct-rvsec'},wrap(band('03','What guests say'),h('div',{class:'ct-rvs'},revs.map(r=>h('figure',{class:'ct-rv'},h('blockquote',null,short(r.text,220)),h('figcaption',null,r.name))),h('p',{class:'ct-fine'},'Reviews from Google.')))):null;
+  const rv=revs.length?h('section',{class:'ct-sec ct-rvsec'},wrap(band('0'+(n0+1),'What guests say'),h('div',{class:'ct-rvs'},revs.map(r=>h('figure',{class:'ct-rv'},h('blockquote',null,short(r.text,220)),h('figcaption',null,r.name))),h('p',{class:'ct-fine'},'Reviews from Google.')))):null;
 
   /* visit */
-  const hrs=C.hasHours?h('div',{class:'ct-hrsbox'},h('h3',null,'Hours'),h('div',null,DAYS.map((d,i)=>{ const v=C.hours[i]; const cl=!v||/closed/i.test(v); return h('div',{class:'ct-sr'+(i===todayIx()?' today':'')},h('span',null,d),h('b',null,cl?'Closed':v)); })),h('p',{class:'ct-fine2'},'Hours as listed online. Call to confirm.')):null;
+  const hrs=C.hasHours?h('div',{class:'ct-hrsbox'},h('h3',null,'Hours'),h('div',{class:'ct-hl'},DAYS.map((d,i)=>{ const v=C.hours[i]; const cl=!v||/closed/i.test(v); return h('div',{class:'ct-sr'+(i===todayIx()?' today':'')},h('span',null,d),h('b',null,cl?'Closed':v)); })),h('p',{class:'ct-fine2'},'Hours as listed online. Call to confirm.')):null;
   const info=h('div',{class:'ct-info'},
     C.tel?h('a',{class:'ct-phone',href:C.tel},C.phoneTxt):null,
     addrTxt?h('p',{class:'ct-addr'},addrTxt):null,
     h('div',{class:'ct-cta'},callBtn('ct-btn-k'),C.maps?h('a',{class:'ct-btn ct-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
     C.fb?h('p',{class:'ct-fb'},h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Find us on Facebook')):null);
-  const visit=h('section',{class:'ct-sec ct-visit',id:'ct-visit'},wrap(band('0'+(rv?4:3),'Visit'),h('div',{class:'ct-2c'+(hrs?'':' solo')},info,hrs)));
+  const visit=h('section',{class:'ct-sec ct-visit',id:'ct-visit'},wrap(band('0'+(n0+(rv?2:1)),'Visit'),h('div',{class:'ct-2c'+(hrs?'':' solo')},info,hrs)));
   const foot=h('footer',{class:'ct-foot'},wrap(h('img',{src:seal,alt:'',width:'56',height:'56'}),h('div',null,h('b',null,name),h('span',null,[addrTxt,C.phoneTxt].filter(Boolean).join('  /  '))),h('em',null,'© '+new Date().getFullYear()+' '+name)));
-  return h('div',{class:'demo ct on'},nav,hero,strip,menu,about,rv,visit,foot);
+  return h('div',{class:'demo ct on'},nav,hero,strip,menu,drink,about,rv,visit,foot);
 }
 
 /* ===================== EXPERT LAWNS (bubble look, season scene) ===================== */
