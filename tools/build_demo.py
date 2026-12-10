@@ -1458,6 +1458,24 @@ body.t-pc{background:#fff}
 .pc-hours div{border-bottom:1px solid rgba(22,22,43,.25)}.pc-hours .today{color:var(--redD)}
 .pc-btn{border-radius:3px}.pc-tile-f{max-width:none;margin:0}
 @media(max-width:860px){.pc-card{padding-left:22px}.pc-strip ul{gap:12px 24px}.pc-strip li{padding-top:14px!important}.pc-sec-p{padding-top:90px}.pc-visit{padding-top:80px}.pc-tabs{gap:2px 18px}}
+
+/* La Casa De Pancho: rounded, touch-friendly controls */
+.pc-btn{border-radius:14px;min-height:52px;padding:14px 26px;display:inline-flex;align-items:center;justify-content:center;font-size:1.02rem;border-width:2px}
+.pc-btn-sm{min-height:44px;padding:10px 20px;border-radius:12px}
+.pc-btn-k{border-color:rgba(22,22,43,.55)}
+.pc-links button{border-radius:12px;padding:12px 16px;min-height:44px}.pc-links button:hover{background:rgba(179,38,43,.08)}
+.pc-tabs{gap:10px}
+.pc-tabs button,.pc-tabs button:nth-child(n){border:2px solid #D2D4E4;border-radius:14px;padding:12px 18px;min-height:46px;background:#fff;color:var(--ink);font-weight:800}
+.pc-tabs button:hover{border-color:var(--ink)}
+.pc-tabs button.on,.pc-tabs button:nth-child(n).on{background:var(--red);border-color:var(--red);color:#fff}
+.pc-tabs button:nth-child(4n+2).on{background:var(--teal);border-color:var(--teal)}.pc-tabs button:nth-child(4n+3).on{background:var(--blue);border-color:var(--blue)}.pc-tabs button:nth-child(4n).on{background:#C98A00;border-color:#C98A00}
+.pc-ord a{display:inline-block;padding:10px 18px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:800}
+.pc-loc a,.pc-card-p{display:inline-flex;align-items:center;min-height:44px}
+.pc-card-p{border-bottom:0;padding:10px 18px;border-radius:12px;background:var(--gold);color:var(--ink)}
+.pc-loc a{padding:8px 18px;border-radius:12px;background:var(--gold);color:var(--ink);margin-top:6px}
+.pc-foot a{padding:8px 4px}
+.pc-strip li::before{border-radius:3px}
+@media(max-width:860px){.pc-btn{width:100%}.pc-cta{width:100%}.pc-nav .pc-btn{width:auto}.pc-tabs button,.pc-tabs button:nth-child(n){padding:12px 14px}}
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}

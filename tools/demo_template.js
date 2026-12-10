@@ -2933,8 +2933,8 @@ function pancho(C){
   let cur=0; const body=h('div',{class:'pc-mbody'}), tabsEl=h('div',{class:'pc-tabs',role:'tablist'});
   const paint=()=>{
     tabsEl.replaceChildren(...TABS.map(([t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},t)));
-    body.replaceChildren(...TABS[cur][1].map(g=>h('div',{class:'pc-grp'},h('div',{class:'pc-gh'},h('h3',null,g.name),g.note?h('span',null,g.note):null),
-      h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'pc-it'},h('b',null,i.n),h('i',{class:'pc-dots'}),h('em',null,money(i.p))),i.d?h('p',null,i.d):null))))));
+    body.replaceChildren(...TABS[cur][1].map(g=>h('div',{class:'pc-grp'},h('div',{class:'pc-gh'},h('h3',null,g.name),g.note&&!/#/.test(g.note)?h('span',null,g.note):null),
+      h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'pc-it'},h('b',null,String(i.n).replace(/^(?:L)?#\d+\s+/,'')),h('i',{class:'pc-dots'}),h('em',null,money(i.p))),i.d?h('p',null,i.d):null))))));
   };
   paint();
   const menu=TABS.length?h('section',{class:'pc-sec',id:'pc-menu'},wrap(
