@@ -4924,7 +4924,6 @@ function sunshine(C){
   const notes=A('notes').filter(n=>typeof n==='string').slice(0,8);
   const rating=C.x.rating&&typeof C.x.rating==='object'?C.x.rating:null;
   const order=okUrl(C.x.orderUrl);
-  const west=C.x.west&&typeof C.x.west==='object'&&S(C.x.west.n)?C.x.west:null;
   const st=snStatus(C);
   const call=(cls,label)=>C.tel?h('a',{class:'sn-btn '+cls,href:C.tel},snIc('phone',18,'sn-bi'),label||'Call '+C.phoneTxt):null;
   const orderBtn=(cls,label)=>order?h('a',{class:'sn-btn '+cls,href:order,target:'_blank',rel:'noopener'},snIc('bag',18,'sn-bi'),label||'Order for delivery'):null;
@@ -4994,15 +4993,14 @@ function sunshine(C){
   const grpBox=h('details',{class:'sn-grp2'},h('summary',null,snIc('star',20),h('span',null,h('b',null,'Coming with a group of 6 or more?'),h('small',null,'Teams, birthdays, reunions and church groups. Give us a heads-up.')),h('i',{class:'sn-grp-plus','aria-hidden':'true'},'+')),
     h('div',{class:'sn-grp-in'},gForm,gDone));
 
-  /* --- map with both locations --- */
+  /* --- map: the downtown location only --- */
   const locs=[{n:S(C.x.mainLabel)||'Downtown',t:name,a:[C.addr,C.city].filter(Boolean).join(', '),h:C.daysOpen===7&&C.hours.every(x=>x===C.hours[0])?'Every day, '+C.hours[0]:'',p:C.phoneTxt,tel:C.tel,extra:S(C.x.corner)}];
-  if(west) locs.push({n:'West',t:S(west.n),a:S(west.a),h:S(west.h),p:S(west.p),tel:S(west.p)?'tel:+1'+S(west.p).replace(/\D/g,'').slice(-10):'',extra:''});
   const mapFrame=h('iframe',{title:'Map',referrerpolicy:'no-referrer-when-downgrade'});
   const mapInfo=h('div',{class:'sn-map-info'}), mapTabs=h('div',{class:'sn-map-tabs',role:'tablist'});
   const showLoc=i=>{ const L=locs[i]; mapTabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i?'true':'false'));
     mapFrame.src='https://www.google.com/maps?q='+encodeURIComponent(L.t+', '+L.a)+'&output=embed';
-    mapInfo.replaceChildren(h('h3',null,L.t),h('p',null,snIc('pin',18),L.a),L.extra?h('p',{class:'sn-note'},L.extra):null,L.h?h('p',null,snIc('clock',18),L.h):null,L.p?h('p',null,snIc('phone',18),h('a',{href:L.tel},L.p)):null,
-      h('a',{class:'sn-btn blue sm',href:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(L.t+', '+L.a),target:'_blank',rel:'noopener'},snIc('pin',16,'sn-bi'),'Directions')); };
+    mapInfo.replaceChildren(...[h('h3',null,L.t),h('p',null,snIc('pin',18),L.a),L.extra?h('p',{class:'sn-note'},L.extra):null,L.h?h('p',null,snIc('clock',18),L.h):null,L.p?h('p',null,snIc('phone',18),h('a',{href:L.tel},L.p)):null,
+      h('a',{class:'sn-btn blue sm',href:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(L.t+', '+L.a),target:'_blank',rel:'noopener'},snIc('pin',16,'sn-bi'),'Directions')].filter(Boolean)); };
   locs.forEach((L,i)=>mapTabs.append(h('button',{type:'button',role:'tab',onclick:()=>showLoc(i)},L.n)));
   showLoc(0);
   const mapBox=h('div',{class:'sn-map rv'},h('div',{class:'sn-map-side'},locs.length>1?h('small',{class:'sn-map-k'},'Two locations, one warm welcome'):null,locs.length>1?mapTabs:null,mapInfo),h('div',{class:'sn-map-f'},mapFrame));
