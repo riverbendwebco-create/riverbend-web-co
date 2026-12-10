@@ -56,6 +56,8 @@ ok('Quote API gives Uber\'s real fee in dollars and the drive time',q.ok&&q.fee=
 ok('Quote asks Uber from the restaurant address to the typed drop-off',qd[0].b.pickup_address==='4 McCain Dr, Frederick, MD'&&qd[0].b.dropoff_address==='123 Main St, Frederick, MD'&&qd[0].h.Authorization==='Bearer UBTOK',JSON.stringify(qd[0]));
 P({action:'rest_quote',addr:'123 Main St, Frederick, MD'});
 ok('Same address is answered from the 5 minute cache (one Uber call)',UB.filter(x=>/delivery_quotes$/.test(x.u||'')).length===1);
+P({action:'rest_quote',addr:'1814a Poolside Lane, Frederick md 21701'});
+ok('A house number with a letter (1814a) and a lowercase state is accepted and sent as typed',UB.filter(x=>/delivery_quotes$/.test(x.u||'')).at(-1).b.dropoff_address==='1814a Poolside Lane, Frederick md 21701');
 P({action:'rest_quote',addr:'9 Elm St, Salisbury'});
 ok('A city with no state gets Maryland added',UB.filter(x=>/delivery_quotes$/.test(x.u||'')).at(-1).b.dropoff_address==='9 Elm St, Salisbury, MD');
 P({action:'rest_quote',addr:'55 Oak Ave, Urbana, MD 21704'});
