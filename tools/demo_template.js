@@ -2952,6 +2952,14 @@ function pcGallery(){
   }
   return sec;
 }
+function pcGroup(g,open,money){
+  const note=g.note&&!/#/.test(g.note)?g.note:'';
+  const panel=h('div',{class:'pc-gp'},h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'pc-it'},h('b',null,String(i.n).replace(/^(?:L)?#\d+\s+/,'')),i.p?h('i',{class:'pc-dots'}):null,i.p?h('em',null,money(i.p)):null),i.d?h('p',null,i.d):null))));
+  const btn=h('button',{type:'button',class:'pc-gb','aria-expanded':open?'true':'false'},pcGi(g.name),h('span',{class:'pc-gt'},h('h3',null,g.name),note?h('small',null,note):null),h('span',{class:'pc-gn'},g.items.length+(g.items.length===1?' item':' items')),h('span',{class:'pc-gc','aria-hidden':'true'}));
+  panel.hidden=!open;
+  btn.onclick=()=>{ const o=btn.getAttribute('aria-expanded')!=='true'; btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; };
+  return h('div',{class:'pc-grp'},btn,panel);
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -2995,16 +3003,14 @@ function pancho(C){
   let cur=0; const body=h('div',{class:'pc-mbody'}), tabsEl=h('div',{class:'pc-tabs',role:'tablist'});
   const paint=()=>{
     tabsEl.replaceChildren(...TABS.map(([t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},t)));
-    body.replaceChildren(...TABS[cur][1].map(g=>h('div',{class:'pc-grp'},h('div',{class:'pc-gh'},pcGi(g.name),h('h3',null,g.name),g.note&&!/#/.test(g.note)?h('span',null,g.note):null),
-      h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'pc-it'},h('b',null,String(i.n).replace(/^(?:L)?#\d+\s+/,'')),h('i',{class:'pc-dots'}),h('em',null,money(i.p))),i.d?h('p',null,i.d):null))))));
+    body.replaceChildren(...TABS[cur][1].map((g,gi)=>pcGroup(g,gi===0&&g.items.length<=14,money)));
   };
   paint();
   const DRK=['Drink Specials', 'Margaritas', 'Cocktails', 'Coffee Drinks', 'Imported Beer', 'Domestic Beer', 'Draft Beer', 'Wine', 'Desserts'].map(n=>byName[n]).filter(Boolean);
   const drinks=DRK.length?h('section',{class:'pc-sec pc-drinks',id:'pc-drinks'},wrap(
     h('div',{class:'pc-head'},h('p',null,'Bebidas'),h('h2',null,'Drinks and bar'),h('span',null,'Margaritas, cocktails, coffee drinks, beer and wine. Prices may change.')),
     pcArt(['margarita','beer','cocktail','wine','coffee','bottle','lime','margarita'],'pc-drk-row'),
-    h('div',{class:'pc-mbody'},DRK.map(g=>h('div',{class:'pc-grp'},h('div',{class:'pc-gh'},pcGi(g.name),h('h3',null,g.name),g.note&&!/#/.test(g.note)?h('span',null,g.note):null),
-      h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'pc-it'},h('b',null,i.n),i.p?h('i',{class:'pc-dots'}):null,i.p?h('em',null,money(i.p)):null),i.d?h('p',null,i.d):null)))))),
+    h('div',{class:'pc-mbody'},DRK.map((g,gi)=>pcGroup(g,gi<2&&g.items.length<=14,money))),
     pcArt(['lime','bottle','coffee','wine','cocktail','beer','margarita','lime'],'pc-drk-row pc-drk-b'))):null;
   const menu=TABS.length?h('section',{class:'pc-sec',id:'pc-menu'},wrap(
     h('div',{class:'pc-head pc-menu-head'},h('p',null,'La carta'),h('h2',null,'The menu'),h('span',null,'Ask about the daily lunch and drink specials. Prices may change.'),pcArt(['taco','chili','margarita'],'pc-menu-art')),
