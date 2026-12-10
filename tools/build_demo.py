@@ -1490,6 +1490,27 @@ body.t-pc{background:#fff}
 .pc-fiesta svg{width:62px;height:62px;flex:none}.pc-fiesta svg:nth-child(odd){transform:rotate(-7deg)}.pc-fiesta svg:nth-child(even){transform:rotate(8deg)}
 .pc-fiesta i{flex:1;height:0;border-top:3px dotted #D8C6E8}
 @media(max-width:860px){.pc-menu-art{display:none}.pc-fiesta svg{width:44px;height:44px}.pc-fiesta svg:nth-child(n+5){display:none}}
+
+/* La Casa De Pancho: reviews slideshow */
+.pc-rv{background:#1479AD;color:#fff;padding:76px 0 80px}
+.pc-rv .pc-head h2{color:#fff}.pc-rv .pc-head p{color:#FFC93C}.pc-rv .pc-head span{color:#E3F3FB}
+.pc-rv-row{display:flex;align-items:center;gap:14px}
+.pc-rv-view{flex:1;overflow:hidden;min-width:0}
+.pc-rv-track{display:flex;transition:transform .7s ease}
+.pc-rv-slide{flex:0 0 100%;min-width:0;text-align:center;padding:10px 12px 4px}
+.pc-rv-slide svg{width:84px;height:84px;display:block;margin:0 auto 12px}
+.pc-rv-slide h3{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.15;color:#fff}
+.pc-rv-slide p{max-width:34em;margin:12px auto 0;font-size:1.12rem;color:#E3F3FB}
+.pc-rv-ar{flex:none;width:52px;height:52px;border-radius:14px;border:2px solid #fff;background:none;color:#fff;font-size:2rem;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 4px}
+.pc-rv-ar:hover{background:#fff;color:#1479AD}
+.pc-rv-dots{display:flex;justify-content:center;gap:4px;margin-top:22px;flex-wrap:wrap}
+.pc-rv-dot{width:44px;height:44px;border:0;background:none;position:relative;padding:0}
+.pc-rv-dot::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(255,255,255,.45)}
+.pc-rv-dot.on::after{background:#FFC93C;width:16px;height:16px;margin:-8px 0 0 -8px}
+.pc-rv-src{text-align:center;margin:10px 0 0;font-size:.95rem;color:#E3F3FB}.pc-rv-src a{color:#FFC93C;font-weight:800}
+@media(max-width:860px){.pc-rv{padding:56px 0}.pc-rv-ar{width:44px;height:44px;font-size:1.6rem}.pc-rv-row{gap:6px}.pc-rv-slide svg{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){.pc-rv-track{transition:none}}
+
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
