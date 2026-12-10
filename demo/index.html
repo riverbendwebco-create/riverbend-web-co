@@ -1775,6 +1775,16 @@ body.t-pc{background:#fff}
 @media(max-width:860px){.pc-gal{margin-top:22px}.pc-gal-it{width:230px;height:160px}.pc-gal-track{gap:10px}}
 @media(prefers-reduced-motion:reduce){.pc-gal{overflow-x:auto}.pc-gal-it img{animation:none}}
 
+
+/* La Casa De Pancho: drinks tab icons */
+.pc-gh{padding-right:60px;min-height:48px}
+.pc-gh-i{position:absolute;right:0;top:-6px;width:48px;height:48px}.pc-gh-i svg{width:48px;height:48px;display:block}
+.pc-grp:nth-of-type(odd) .pc-gh-i{transform:rotate(-8deg)}.pc-grp:nth-of-type(even) .pc-gh-i{transform:rotate(8deg)}
+.pc-drk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 26px;pointer-events:none}
+.pc-drk-row svg{width:46px;height:46px;flex:none}.pc-drk-row svg:nth-child(odd){transform:rotate(-9deg)}.pc-drk-row svg:nth-child(even){transform:rotate(9deg) translateY(6px)}
+.pc-drk-b{margin:34px 0 0}
+@media(max-width:860px){.pc-drk-row svg{width:34px;height:34px}.pc-drk-row svg:nth-child(n+7){display:none}.pc-gh-i,.pc-gh-i svg{width:38px;height:38px}.pc-gh{padding-right:48px}}
+
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
@@ -11466,7 +11476,15 @@ chili:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 14c6-8 16-6 18 2
 margarita:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12h44L35 36v16h10v4H19v-4h10V36z" fill="#CFF0E6" stroke="#5B34A0" stroke-width="3" stroke-linejoin="round"/><path d="M13 17h38l-9 11H22z" fill="#7BCF5B"/><path d="M8 11h48" stroke="#fff" stroke-width="4" stroke-dasharray="2 3" stroke-linecap="round"/><circle cx="50" cy="12" r="8" fill="#7BCF5B" stroke="#3E9B3E" stroke-width="2"/><path d="M50 4v16M42 12h16" stroke="#3E9B3E" stroke-width="1.5"/></svg>',
 avocado:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 0 14 14 14 24 4 6 8 10 8 18 0 10-9 16-22 16S10 56 10 46c0-8 4-12 8-18C18 18 22 4 32 4z" fill="#3E7A2C"/><path d="M32 10c7 0 10 11 10 20 3 5 7 8 7 15 0 8-7 12-17 12S15 53 15 45c0-7 4-10 7-15 0-9 3-20 10-20z" fill="#C8E36B"/><circle cx="32" cy="42" r="9" fill="#8A4B1E"/><circle cx="29" cy="39" r="2.5" fill="#B9733A"/></svg>',
 corn:'<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="34" cy="30" rx="12" ry="24" transform="rotate(25 34 30)" fill="#F4B400"/><g fill="#FFD95A"><circle cx="28" cy="18" r="3"/><circle cx="36" cy="16" r="3"/><circle cx="32" cy="26" r="3"/><circle cx="40" cy="24" r="3"/><circle cx="28" cy="34" r="3"/><circle cx="36" cy="34" r="3"/><circle cx="44" cy="32" r="3"/><circle cx="34" cy="42" r="3"/></g><path d="M12 58c4-20 12-26 24-26-2 14-10 24-24 26z" fill="#3E9B3E"/><path d="M8 50c6-12 14-16 22-16-2 10-8 16-22 16z" fill="#5CB85C"/></svg>',
+beer:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18h30v36a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#F4B400"/><path d="M44 24h6a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-6" fill="none" stroke="#D9780A" stroke-width="5"/><path d="M21 26v26M29 26v26M37 26v26" stroke="#FFE08A" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M12 20a6 6 0 0 1 4-8 7 7 0 0 1 12-3 7 7 0 0 1 12 3 6 6 0 0 1 6 8z" fill="#fff" stroke="#D8C6E8" stroke-width="2"/></svg>',
+wine:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24c1 16-3 30-12 30S19 22 20 6z" fill="#F6E9FA" stroke="#5B34A0" stroke-width="3" stroke-linejoin="round"/><path d="M21 20h22c-1 10-5 16-11 16S22 30 21 20z" fill="#A3185F"/><path d="M32 36v18M22 56h20" stroke="#5B34A0" stroke-width="4" stroke-linecap="round"/></svg>',
+coffee:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26h34v16a14 14 0 0 1-14 14h-6A14 14 0 0 1 10 42z" fill="#fff" stroke="#5B34A0" stroke-width="3"/><path d="M44 30h4a7 7 0 0 1 0 14h-5" fill="none" stroke="#5B34A0" stroke-width="3"/><ellipse cx="27" cy="26" rx="17" ry="4" fill="#8A4B1E"/><path d="M20 18c-3-4 3-6 0-10M30 18c-3-4 3-6 0-10M40 18c-3-4 3-6 0-10" fill="none" stroke="#B9A6D6" stroke-width="3" stroke-linecap="round"/></svg>',
+cocktail:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 10h32c0 10-8 16-8 24s8 10 8 16H16c0-6 8-8 8-16S16 20 16 10z" fill="#FF8FB8" stroke="#A3185F" stroke-width="3" stroke-linejoin="round"/><path d="M40 4l8 16" stroke="#E4570F" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="12" r="5" fill="#E4457B" stroke="#7A1048" stroke-width="2"/><path d="M12 56h40" stroke="#A3185F" stroke-width="4" stroke-linecap="round"/></svg>',
+bottle:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M27 4h10v14l7 10v30a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3V28l7-10z" fill="#E0A21B" stroke="#8A5A00" stroke-width="2"/><rect x="22" y="34" width="20" height="14" rx="2" fill="#fff"/><path d="M25 41h14" stroke="#1479AD" stroke-width="3" stroke-linecap="round"/><path d="M27 4h10" stroke="#8A5A00" stroke-width="4"/></svg>',
+lime:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#3E9B3E"/><circle cx="32" cy="32" r="22" fill="#E6F6C8"/><g stroke="#7BCF5B" stroke-width="3" stroke-linecap="round"><path d="M32 12v40M12 32h40M18 18l28 28M46 18L18 46"/></g><circle cx="32" cy="32" r="4" fill="#E6F6C8"/></svg>',
 orange:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#E4570F"/><circle cx="32" cy="32" r="22" fill="#FFF3E0"/><g fill="#FFA040"><path d="M32 32L32 12a20 20 0 0 1 14 6z"/><path d="M32 32L48 20a20 20 0 0 1 4 16z"/><path d="M32 32l18 6a20 20 0 0 1-12 12z"/><path d="M32 32l6 18a20 20 0 0 1-16 0z"/><path d="M32 32L26 50a20 20 0 0 1-12-12z"/><path d="M32 32L14 36a20 20 0 0 1 4-16z"/><path d="M32 32L18 18a20 20 0 0 1 14-6z" opacity=".0"/></g></svg>'};
+const PC_GI={'Drink Specials':'lime','Margaritas':'margarita','Cocktails':'cocktail','Coffee Drinks':'coffee','Imported Beer':'bottle','Domestic Beer':'beer','Draft Beer':'beer','Wine':'wine','Desserts':'orange'};
+function pcGi(n){ const k=PC_GI[n]; if(!k)return null; const i=h('span',{class:'pc-gh-i','aria-hidden':'true'}); i.innerHTML=PC_SVG[k]; return i; }
 function pcArt(keys,cls){ const d=h('div',{class:cls,'aria-hidden':'true'}); d.innerHTML=keys.map(k=>PC_SVG[k]).join(''); return d; }
 function pcFiesta(){ const d=h('div',{class:'pc-fiesta','aria-hidden':'true'}); d.innerHTML=['chili','taco','margarita','avocado','corn','orange','chili'].map(k=>PC_SVG[k]).join('<i></i>').replace(/<i><\/i>/g,'<i></i>'); return d; }
 function pcReviews(){
@@ -11527,7 +11545,7 @@ function pancho(C){
   const gn=(Array.isArray(x.gn)?x.gn:[]).filter(t=>typeof t==='string').map(t=>t.split('|'));
   const groupsAll=gn.map((g,i)=>{ const k='g'+String(i+1).padStart(2,'0'); const its=(Array.isArray(x[k])?x[k]:[]).filter(t=>typeof t==='string').map(t=>{ const a=t.split('|'); return {n:a[0],p:a[1],d:a[2]||''}; }); return {name:g[0],note:g[1]||'',items:its}; });
   const byName={}; groupsAll.forEach(g=>{ byName[g.name]=g; });
-  const TABS=[['Lunch and combos',['Lunch Menu','Small Combos','Large Combos']],['Appetizers',['Appetizers']],['Burritos and enchiladas',['Burritos','Enchiladas']],['Favorites and carnes',['Favorites','Carnes']],['Fajitas and pollo',['Fajitas','Pollo']],['Seafood',['Seafood']],['Eggs, burgers and salads',['Egg Dishes','Burgers','Soup and Salads']],['Kids, sides and drinks',['Kids','Sides','Beverages']]].map(([t,ns])=>[t,ns.map(n=>byName[n]).filter(Boolean)]).filter(t=>t[1].length);
+  const TABS=[['Lunch and combos',['Lunch Menu','Small Combos','Large Combos']],['Appetizers',['Appetizers']],['Burritos and enchiladas',['Burritos','Enchiladas']],['Favorites and carnes',['Favorites','Carnes']],['Fajitas and pollo',['Fajitas','Pollo']],['Seafood',['Seafood']],['Eggs, burgers and salads',['Egg Dishes','Burgers','Soup and Salads']],['Kids, sides and drinks',['Kids','Sides','Beverages']],['Drinks and bar',['Drink Specials','Margaritas','Cocktails','Coffee Drinks','Imported Beer','Domestic Beer','Draft Beer','Wine','Desserts']]].map(([t,ns])=>[t,ns.map(n=>byName[n]).filter(Boolean)]).filter(t=>t[1].length);
   const money=v=>{ const n=parseFloat(v); return isFinite(n)?'$'+n.toFixed(2):''; };
 
   const nav=h('header',{class:'pc-nav'},wrap(h('div',{class:'pc-nav-in'},
@@ -11557,8 +11575,9 @@ function pancho(C){
   let cur=0; const body=h('div',{class:'pc-mbody'}), tabsEl=h('div',{class:'pc-tabs',role:'tablist'});
   const paint=()=>{
     tabsEl.replaceChildren(...TABS.map(([t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},t)));
-    body.replaceChildren(...TABS[cur][1].map(g=>h('div',{class:'pc-grp'},h('div',{class:'pc-gh'},h('h3',null,g.name),g.note&&!/#/.test(g.note)?h('span',null,g.note):null),
+    body.replaceChildren(...TABS[cur][1].map(g=>h('div',{class:'pc-grp'},h('div',{class:'pc-gh'},pcGi(g.name),h('h3',null,g.name),g.note&&!/#/.test(g.note)?h('span',null,g.note):null),
       h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'pc-it'},h('b',null,String(i.n).replace(/^(?:L)?#\d+\s+/,'')),h('i',{class:'pc-dots'}),h('em',null,money(i.p))),i.d?h('p',null,i.d):null))))));
+    if(TABS[cur][0]==='Drinks and bar'){ body.prepend(pcArt(['margarita','beer','cocktail','wine','coffee','bottle','lime','margarita'],'pc-drk-row')); body.append(pcArt(['lime','bottle','coffee','wine','cocktail','beer','margarita','lime'],'pc-drk-row pc-drk-b')); }
   };
   paint();
   const menu=TABS.length?h('section',{class:'pc-sec',id:'pc-menu'},wrap(

@@ -1530,6 +1530,16 @@ body.t-pc{background:#fff}
 @media(max-width:860px){.pc-gal{margin-top:22px}.pc-gal-it{width:230px;height:160px}.pc-gal-track{gap:10px}}
 @media(prefers-reduced-motion:reduce){.pc-gal{overflow-x:auto}.pc-gal-it img{animation:none}}
 
+
+/* La Casa De Pancho: drinks tab icons */
+.pc-gh{padding-right:60px;min-height:48px}
+.pc-gh-i{position:absolute;right:0;top:-6px;width:48px;height:48px}.pc-gh-i svg{width:48px;height:48px;display:block}
+.pc-grp:nth-of-type(odd) .pc-gh-i{transform:rotate(-8deg)}.pc-grp:nth-of-type(even) .pc-gh-i{transform:rotate(8deg)}
+.pc-drk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 26px;pointer-events:none}
+.pc-drk-row svg{width:46px;height:46px;flex:none}.pc-drk-row svg:nth-child(odd){transform:rotate(-9deg)}.pc-drk-row svg:nth-child(even){transform:rotate(9deg) translateY(6px)}
+.pc-drk-b{margin:34px 0 0}
+@media(max-width:860px){.pc-drk-row svg{width:34px;height:34px}.pc-drk-row svg:nth-child(n+7){display:none}.pc-gh-i,.pc-gh-i svg{width:38px;height:38px}.pc-gh{padding-right:48px}}
+
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
