@@ -1509,6 +1509,14 @@ body.t-pc{background:#fff}
 .pc-rv-dot.on::after{background:#FFC93C;width:16px;height:16px;margin:-8px 0 0 -8px}
 .pc-rv-src{text-align:center;margin:10px 0 0;font-size:.95rem;color:#E3F3FB}.pc-rv-src a{color:#FFC93C;font-weight:800}
 @media(max-width:860px){.pc-rv{padding:56px 0}.pc-rv-ar{width:44px;height:44px;font-size:1.6rem}.pc-rv-row{gap:6px}.pc-rv-slide svg{width:64px;height:64px}}
+
+.pc-rv-card{margin:0 auto;max-width:640px;border:3px solid #fff;border-radius:18px;padding:24px 28px 28px;text-align:left;background:rgba(7,40,62,.28);position:relative}
+.pc-rv-top{display:flex;align-items:center;gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:2px solid rgba(255,255,255,.35)}
+.pc-rv-ic svg{width:48px;height:48px;margin:0;display:block}
+.pc-rv-who b{display:block;font-size:1.1rem;color:#FFC93C}.pc-rv-who small{display:block;color:#E3F3FB;font-size:.9rem}
+.pc-rv-card h3{font-size:clamp(1.4rem,2.8vw,1.9rem)}.pc-rv-card p{margin:10px 0 0;font-size:1.08rem;max-width:none;text-align:left}
+.pc-rv-slide{padding:8px 4px}
+@media(max-width:860px){.pc-rv-card{padding:18px 18px 22px}}
 @media(prefers-reduced-motion:reduce){.pc-rv-track{transition:none}}
 
 /* ===== Zephyr (windows & doors) ===== */

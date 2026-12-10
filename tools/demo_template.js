@@ -2900,15 +2900,15 @@ orange:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="2
 function pcArt(keys,cls){ const d=h('div',{class:cls,'aria-hidden':'true'}); d.innerHTML=keys.map(k=>PC_SVG[k]).join(''); return d; }
 function pcFiesta(){ const d=h('div',{class:'pc-fiesta','aria-hidden':'true'}); d.innerHTML=['chili','taco','margarita','avocado','corn','orange','chili'].map(k=>PC_SVG[k]).join('<i></i>').replace(/<i><\/i>/g,'<i></i>'); return d; }
 function pcReviews(){
-  const S=[['Tender meat, big flavor','Guests keep coming back to the fajitas and the tender, well seasoned meat.','taco'],
-   ['A hot seafood chimichanga','The seafood chimichanga gets called out for arriving hot and loaded.','chili'],
-   ['Burritos worth a return trip','One first time guest called the burrito large and full of flavor, and plans to come back.','avocado'],
-   ['Friendly, attentive service','Several reviewers say the staff is friendly and keeps an eye on the table.','orange'],
-   ['A welcoming owner','Reviewers mention an owner who makes you feel welcome.','corn'],
-   ['Free chips and salsa, daily drink specials','Chips and salsa come out free, and there are drink specials every day.','margarita'],
-   ['A table by the river','The downtown Bellevue riverside spot gets a nod from guests.','chili']];
+  const S=[['Tender meat, big flavor','Guests keep coming back to the fajitas and the tender, well seasoned meat.','taco','Yelp'],
+   ['A hot seafood chimichanga','The seafood chimichanga gets called out for arriving hot and loaded.','chili','Yelp'],
+   ['Burritos worth a return trip','One first time guest called the burrito large and full of flavor, and plans to come back.','avocado','Restaurantji'],
+   ['Friendly, attentive service','Several reviewers say the staff is friendly and keeps an eye on the table.','orange','Yelp'],
+   ['A welcoming owner','Reviewers mention an owner who makes you feel welcome.','corn','Yelp'],
+   ['Free chips and salsa, daily drink specials','Chips and salsa come out free, and there are drink specials every day.','margarita','Yelp'],
+   ['A table by the river','The downtown Bellevue riverside spot gets a nod from guests.','chili','Yelp']];
   let cur=0,timer=null,paused=false;
-  const track=h('div',{class:'pc-rv-track'},S.map(x=>{ const li=h('div',{class:'pc-rv-slide'}); li.innerHTML=PC_SVG[x[2]]; li.appendChild(h('h3',null,x[0])); li.appendChild(h('p',null,x[1])); return li; }));
+  const track=h('div',{class:'pc-rv-track'},S.map(x=>{ const card=h('figure',{class:'pc-rv-card'}); const top=h('div',{class:'pc-rv-top'}); const ic=h('span',{class:'pc-rv-ic'}); ic.innerHTML=PC_SVG[x[2]]; top.appendChild(ic); top.appendChild(h('div',{class:'pc-rv-who'},h('b',null,x[3]+' reviewer'),h('small',null,'Guest review on '+x[3]))); card.appendChild(top); card.appendChild(h('h3',null,x[0])); card.appendChild(h('p',null,x[1])); return h('div',{class:'pc-rv-slide'},card); }));
   const dots=S.map((_,i)=>h('button',{type:'button',class:'pc-rv-dot','aria-label':'Show review theme '+(i+1),onclick:()=>{go(i);}}));
   const go=i=>{ cur=(i+S.length)%S.length; track.style.transform='translateX(-'+(cur*100)+'%)'; dots.forEach((d,k)=>d.classList.toggle('on',k===cur)); };
   const prev=h('button',{type:'button',class:'pc-rv-ar','aria-label':'Previous',onclick:()=>go(cur-1)},'\u2039');
