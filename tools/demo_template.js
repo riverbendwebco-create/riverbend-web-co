@@ -115,6 +115,7 @@ function build(d){
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='kalmes'){ document.body.className='t-kl'; const pg=kalmes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='pancho'){ document.body.className='t-pc'; const pg=pancho(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='monks'){ document.body.className='t-mn'; const pg=monks(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='coffeetree'){ document.body.className='t-ct'; const pg=coffeetree(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -3141,6 +3142,141 @@ function chakra(C){
   const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap'},h('b',null,name),h('span',null,addrTxt+' · '+C.phoneTxt),h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
   return h('div',{class:'ck'},nav,h('main',null,hero,secRead,secBook,secQuiz,secVisit,secAbout,secCh,secFaq),foot);
 }
+/* ===== Kalmes Restaurant & Catering: small-town family restaurant, Luxembourg heritage ===== */
+const KL_IC={breakfast:'<path d="M4 9h12v5a5 5 0 01-5 5H9a5 5 0 01-5-5V9z"/><path d="M16 10h2a2 2 0 010 4h-2"/><path d="M8 3v3M12 3v3"/>',lunch:'<path d="M4 11a8 8 0 0116 0z"/><path d="M3 15h18"/><path d="M5 15c0 3 2 4 4 4h6c2 0 4-1 4-4"/>',dinner:'<path d="M6 3v7a2 2 0 002 2v9M10 3v7a2 2 0 01-2 2M16 3c-2 2-3 5-3 8h3v10"/>',specials:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',catering:'<path d="M5 17a7 7 0 0114 0"/><path d="M3 20h18M4 17h16"/><path d="M12 10V8M10.5 8h3"/>',kids:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.5 3 4 3s3-1 4-3M9 9.5v.5M15 9.5v.5"/>',dessert:'<path d="M7 11l5 10 5-10z"/><path d="M7 11a5 5 0 1110 0"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const KL_SPEC=[['Tuesday','Broasted chicken (4 pieces) with mashed potatoes and gravy'],['Wednesday','Ribeye steak (8 oz.), tender and grilled'],['Thursday','Ham steak, or hamburger steak and onions'],['Friday','Prime rib (small or large), or catfish, or cod'],['Saturday','Prime rib (small or large), or BBQ ribs'],['Sunday','The Sunday buffet, from 4:30pm to close']];
+const KL_MENU={
+ breakfast:[['Breakfast',['Breakfast #1','Breakfast #2','Breakfast #3','Breakfast #4','Breakfast #5','Breakfast #6','Breakfast #7','Breakfast #8','Breakfast #9','Breakfast #10','Breakfast #11','Breakfast #12'],'Ask your server what comes with each numbered breakfast.'],['Beverages',['Coffee, regular or decaf'],'']],
+ meals:[['Appetizers',['Bone-In Buffalo Wings','Boneless Buffalo Wings','Chicken Livers','Chicken Planks','Jalapeno Poppers','Munchies (Large)','Munchies Combo','Soft Pretzel'],'Extra sauces (ranch, Franks, sweet chili, salsa) are 49 cents.'],
+ ['Kalmes Classics: Classic Luxembourg Traditional Dinners',['Luxembourg Ground Steak','Pork Sausage Sandwich','Wiener Schnitzel Veal'],''],
+ ['Steaks',['Filet Mignon (8 oz.)','Iowa Open-Range Bison Steak (12 oz.)','Prime Rib (Large)','Prime Rib (Small)','Ribeye (10 oz.)','Ribeye (14 oz.)','Top Sirloin (10 oz.)','Hamburger Steak (12 oz.)','Luxembourg Ground Steak','Ham Steak','Chicken & Ribeye','Ribs & Ribeye','Steak & Shrimp','Prime Rib Sandwich','Ribeye Steak Sandwich'],'Served with the salad bar and a choice of potato. Sauteed onions add 79 cents, sauteed mushrooms 99 cents. Charbroiled available.'],
+ ['Pork and Poultry',['BBQ Ribs','Chicken & Shrimp','Chicken Cordon Bleu','Chicken Livers','Chicken Monterrey','Chicken Planks',"Helen's Broasted Chicken (Half)","Helen's Broasted Chicken (Quarter)",'Pork Chops','Ham Steak','Pork Sausage Sandwich','Ribs & Chicken','Ribs & Shrimp'],'Served with the salad bar and a choice of potato.'],
+ ['Sea Worthy',['Bite Size Shrimp','Boiled Shrimp','Breaded Shrimp','Catfish','Chicken & Shrimp','Cod','Grilled Shrimp','Scallops','Seafood Platter','Ribs & Shrimp','Steak & Shrimp'],'Served with the salad bar and a choice of potato. Fish comes with tartar sauce and lemon. Extra drawn butter 99 cents.'],
+ ['Sandwiches',['Bacon Cheeseburger','Bison Burger (1/2 lb)','Bison Burger (1/4 lb)','BLT','Cheeseburger','Chicken Breast Sandwich','Chicken Club','Egg Sandwich','Fish Sandwich','Grilled Cheese','Ham Sandwich','Ham Sandwich (Cheese)','Hamburger','Hot Dog','Jalapeno Burger','Mushroom Swiss Burger','Olive Burger','Patty Melt','Pizza Burger','Pork Sausage Patty','Pork Tenderloin','Reuben','Taco','Windy Whopper (1/3 lb)','Windy Whopper (1/2 lb)'],'Make it a basket (coleslaw and fries) for 2.99. Add the salad bar for 5.99. Cheese: American, Swiss or Pepper Jack.'],
+ ['Pizza',['Ham & Sauerkraut (12 in. and 9 in.)','House Specialty (12 in. and 9 in.)','Single Topping (12 in. and 9 in.)','Taco (12 in. and 9 in.)'],'Extra toppings are 69 cents on 9 in. and 89 cents on 12 in. pizzas.'],
+ ['Soups and Salads',['Chef’s Salad','Chicken Salad','Salad Bar','Side Salad','Soup of the Day (Bowl)','Soup of the Day (Cup)','Taco Salad','Tossed Salad'],'Dressings: bleu cheese, 1000 Island, ranch and western. Some salads are seasonal.']],
+ kids:[['Kids menu',['Chicken Planks (Kids)','Fish (Kids)','Fish Sandwich (Kids)','Grilled Cheese (Kids)','Ham Sandwich (Kids)','Hamburger (Kids)','Hot Dog (Kids)','Pizza Burger (Kids)','Prime Rib (Kids)','Ribeye (Kids)','Salad Bar (Kids)'],'']],
+ dessert:[['Treats and dessert',['Apple Tart','Chocolate Bundt Cake','Cone (Large)','Cone (Small)','Ice Cream Drinks','Malt','Sundae (Large)','Sundae (Small)'],'']]};
+const KL_CAT=[['Pick Two Meats','Chicken, chicken breast with white Jardine sauce, roast beef, roast pork, turkey or ham. With hot vegetable, potatoes, gravy, coleslaw, buttered dinner roll, coffee and milk.'],['Swiss Steak and Ham','With hot vegetable, potatoes, gravy, coleslaw, buttered dinner roll, coffee and milk.'],['Sandwiches, Choose Two','Turkey and dressing, ham, hot beef, roast pork, brats, hamburger, chicken breast or hot dogs. With relishes, chips, potato salad, baked beans and coffee.'],['12 oz. Prime Rib or Ribeye','With baked potato (butter and sour cream), hot vegetable, coleslaw and buttered dinner roll.'],['Stuffed Pork Chop','With hot vegetable, potatoes, coleslaw, buttered dinner roll, coffee and milk.']];
+const KL_STORY=[['Early 1850s','Peter Kalmes starts a bar in St. Donatus, a Luxembourg village, first across the street.'],['1933','Theodore and Stella Kalmes buy the property and build a small bar and gas station.'],['1942','A grocery store and living quarters are added.'],['1956','Windy and Helen Kalmes buy the business.'],['1982','A dining room opens.'],['1988','The restaurant is remodeled.'],['1995','The Luxembourg Dining Room is added and the original dining room is expanded. Both rooms display vintage photos of Luxembourg and local families of Luxembourg origin.']];
+function klSeo(C,faq,cityShort){
+  const name=C.name||'Kalmes Restaurant & Catering';
+  const title=name+' | St. Donatus, Iowa | Family Restaurant, Catering and Banquet Room';
+  const desc=name+' serves breakfast, lunch and dinner with daily specials, steaks, broasted chicken and fish at 100 N. Main Street in St. Donatus, Iowa. Catering for groups of any size and a banquet room for up to 80. Family owned for more than 160 years. Call '+C.phoneTxt+'.';
+  document.title=title;
+  const meta=(a,k,v)=>{ let m=document.head.querySelector('meta['+a+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(a,k); document.head.append(m); } m.setAttribute('content',v); };
+  meta('name','description',desc); meta('property','og:title',title); meta('property','og:description',desc); meta('property','og:type','restaurant'); meta('property','og:site_name',name); meta('property','og:locale','en_US');
+  meta('name','twitter:card','summary'); meta('name','twitter:title',title); meta('name','twitter:description',desc); meta('name','geo.region','US-IA'); meta('name','geo.placename','St. Donatus');
+  const url=location.origin+location.pathname+location.search.replace(/&?v=[^&]*/,'').replace(/^\?&/,'?');
+  let can=document.head.querySelector('link[rel=canonical]'); if(!can){ can=document.createElement('link'); can.rel='canonical'; document.head.append(can); } can.href=url; meta('property','og:url',url);
+  const hrs=[]; C.hours.forEach((t,i)=>{ const r=bwRange(t); if(r) hrs.push({'@type':'OpeningHoursSpecification',dayOfWeek:DAYS[i],opens:String(Math.floor(r[0]/60)).padStart(2,'0')+':'+String(r[0]%60).padStart(2,'0'),closes:String(Math.floor(r[1]/60)).padStart(2,'0')+':'+String(r[1]%60).padStart(2,'0')}); });
+  const sections=[['Breakfast',KL_MENU.breakfast[0][1]]].concat(KL_MENU.meals.map(g=>[g[0],g[1]]),[['Kids menu',KL_MENU.kids[0][1]],['Treats and dessert',KL_MENU.dessert[0][1]]]);
+  const biz={'@type':['Restaurant','CateringService'],'@id':url+'#business',name,description:desc,url,telephone:C.tel?C.tel.replace('tel:',''):undefined,
+    address:{'@type':'PostalAddress',streetAddress:C.addr,addressLocality:'St. Donatus',addressRegion:'IA',postalCode:String(C.x.zip||'52071'),addressCountry:'US'},
+    servesCuisine:['American','Luxembourgish','Steakhouse'],acceptsReservations:'True',areaServed:[{'@type':'City',name:'St. Donatus, Iowa'},{'@type':'AdministrativeArea',name:'Jackson County, Iowa'}],
+    openingHoursSpecification:hrs.length?hrs:undefined,
+    hasMenu:{'@type':'Menu',name:'Menu',hasMenuSection:sections.map(s=>({'@type':'MenuSection',name:s[0],hasMenuItem:s[1].map(n=>({'@type':'MenuItem',name:n}))}))},
+    makesOffer:[{'@type':'Offer',itemOffered:{'@type':'Service',name:'Catering',description:'Catering for groups of 1 to 200 or more, in five menus.'}},{'@type':'Offer',itemOffered:{'@type':'Service',name:'Banquet room',description:'An upstairs banquet room for up to 80 guests with buffet-style service.'}}]};
+  const ld={'@context':'https://schema.org','@graph':[biz,{'@type':'FAQPage',mainEntity:faq.map(q=>({'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}}))},{'@type':'WebSite',name,url}]};
+  let s=document.getElementById('kl-ld'); if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id='kl-ld'; document.head.append(s); } s.textContent=JSON.stringify(ld);
+}
+function kalmes(C){
+  const name=C.name||'Kalmes Restaurant & Catering', x=C.x, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cityShort='St. Donatus', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const HEARTH=((x&&x.hearth)||new URLSearchParams(location.search).get('hearth')||'').replace(/\/$/,'');
+  if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.appendChild(s); }
+  const svg=(k,n,cls)=>{ const e=document.createElementNS('http://www.w3.org/2000/svg','svg'); e.setAttribute('viewBox','0 0 24 24'); e.setAttribute('width',n||18); e.setAttribute('height',n||18); e.setAttribute('fill','none'); e.setAttribute('stroke','currentColor'); e.setAttribute('stroke-width','1.8'); e.setAttribute('stroke-linecap','round'); e.setAttribute('stroke-linejoin','round'); e.setAttribute('aria-hidden','true'); if(cls) e.setAttribute('class',cls); e.innerHTML=KL_IC[k]; return e; };
+  const go=id=>{ const t=document.getElementById(id); if(t) window.scrollTo({top:t.getBoundingClientRect().top+scrollY-84,behavior:RM?'auto':'smooth'}); };
+  const nav_=id=>e=>{ e.preventDefault(); go(id); };
+  const st=bwStatus(C), ti=todayIx();
+  const faq=[
+    ['Where is Kalmes Restaurant & Catering?',name+' is at '+addrTxt+' 52071, in the village of St. Donatus in Jackson County, Iowa.'],
+    ['What are your hours?','We are open Tuesday through Thursday 10am to 8:30pm, Friday 10am to 9pm, Saturday 7:30am to 9pm and Sunday 7:30am to 7:30pm. We are closed Mondays and the first Sunday of the month.'],
+    ['What are your daily specials?','Tuesday is broasted chicken, Wednesday is an 8 oz. ribeye, Thursday is ham steak or hamburger steak and onions, Friday is prime rib, catfish or cod, Saturday is prime rib or BBQ ribs, and Sunday is a buffet from 4:30pm to close. Specials come with the salad bar.'],
+    ['Do you offer catering?','Yes. Our catering department serves groups of 1 to 50, 50 to 100, 100 to 200 and more than 200 people, with five menus including pick two meats, swiss steak and ham, sandwiches, prime rib or ribeye and stuffed pork chops. Call '+C.phoneTxt+' to plan your event.'],
+    ['Do you have a banquet room?','Yes. Our upstairs banquet room is comfortable for up to 80 guests, with buffet-style service and ramp access. Groups under 30 can order from a limited menu. Call '+C.phoneTxt+' to request it.'],
+    ['Do you serve breakfast?','Yes. We serve breakfast, lunch and dinner. Sunday and Saturday service starts at 7:30am.'],
+    ['Is there a kids menu?','Yes. The kids menu has chicken planks, fish, a fish sandwich, grilled cheese, a ham sandwich, a hamburger, a hot dog, a pizza burger, prime rib, ribeye and a kids salad bar.']];
+  klSeo(C,faq,cityShort);
+  const call=(cls,label)=>C.tel?h('a',{class:'kl-btn '+cls,href:C.tel},svg('phone',17),label||('Call '+C.phoneTxt)):null;
+  const links=[['kl-today','Specials'],['kl-menu','Menu'],['kl-cat','Catering'],['kl-banq','Banquets'],['kl-story','Our story'],['kl-visit','Visit']];
+  const top=h('div',{class:'kl-top'},h('div',{class:'kl-wrap kl-top-in'},
+    h('span',{class:'kl-st'},st?[h('i',{class:'kl-dot'+(st.open?' on':'')}),h('b',null,st.text),' '+st.sub]:'Closed today'),
+    C.tel?h('a',{href:C.tel},C.phoneTxt):null));
+  const nav=h('header',{class:'kl-nav'},h('div',{class:'kl-wrap kl-nav-in'},
+    h('a',{class:'kl-brand',href:'#kl-top',onclick:nav_('kl-top'),'aria-label':name+' home'},h('b',null,'Kalmes'),h('i',null,'Restaurant & Catering')),
+    h('nav',{class:'kl-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:nav_(l[0])},l[1]))),
+    call('pri sm','Call')));
+  /* hero */
+  const spToday=ti>=1?KL_SPEC[ti-1]:null;
+  const hero=h('section',{class:'kl-hero',id:'kl-top','aria-labelledby':'kl-h1'},h('div',{class:'kl-wrap kl-hero-g'},
+    h('div',{class:'kl-hero-t'},
+      h('p',{class:'kl-kick'},'Serving St. Donatus for more than 160 years'),
+      h('h1',{id:'kl-h1'},'Home cooking in ',h('em',null,'Little Luxembourg.')),
+      h('p',{class:'kl-lead'},'Breakfast, lunch and dinner, daily specials, a salad bar and the best seat in the village. Family owned and run by the Kalmes family for five generations, with catering and a banquet room for your next gathering.'),
+      h('div',{class:'kl-cta'},call('wht'),h('a',{class:'kl-btn out',href:'#kl-menu',onclick:nav_('kl-menu')},'See the menu'))),
+    h('div',{class:'kl-today',id:'kl-today'},
+      h('p',{class:'kl-kick'},'Today at Kalmes'),
+      h('h2',null,DAYS[ti]),
+      spToday?h('p',{class:'kl-sp'},spToday[1]):h('p',{class:'kl-sp'},'We are closed Mondays. Back Tuesday at 10am.'),
+      h('p',{class:'kl-tm'},(C.hours[ti]&&!/closed/i.test(C.hours[ti]))?'Open '+C.hours[ti]:'Closed today'),
+      spToday?h('p',{class:'kl-fine'},'Specials come with the salad bar.'):null)));
+  /* week board */
+  const board=h('section',{class:'kl-sec dark',id:'kl-week','aria-labelledby':'kl-h-week'},h('div',{class:'kl-wrap kl-two'},
+    h('div',null,h('h2',{id:'kl-h-week'},'Daily specials'),h('p',{class:'kl-sub'},'Every special comes with the salad bar. We are closed Mondays, and the first Sunday of every month.'),
+      h('a',{class:'kl-link',href:'#kl-menu',onclick:nav_('kl-menu')},'See the full menu')),
+    h('ul',{class:'kl-board'},KL_SPEC.map((s,i)=>h('li',{class:i+1===ti?'now':''},h('b',null,s[0]),h('span',null,s[1]),i+1===ti?h('em',null,'Today'):null)),h('li',{class:'off'},h('b',null,'Monday'),h('span',null,'Closed')))));
+  /* seven buttons */
+  let tab='meals';
+  const icons=[['breakfast','Breakfast',()=>{ setTab('breakfast'); go('kl-menu'); }],['lunch','Lunch',()=>{ setTab('meals'); go('kl-menu'); }],['dinner','Dinner',()=>{ setTab('meals'); go('kl-menu'); }],['specials','Specials',()=>go('kl-week')],['catering','Catering',()=>go('kl-cat')],['kids','Kids',()=>{ setTab('kids'); go('kl-menu'); }],['dessert','Treats',()=>{ setTab('dessert'); go('kl-menu'); }]];
+  const quick=h('section',{class:'kl-quick','aria-label':'Quick links'},h('div',{class:'kl-wrap'},h('div',{class:'kl-qgrid'},icons.map(i=>h('button',{type:'button',class:'kl-q',onclick:i[2]},svg(i[0],26),h('span',null,i[1]))))));
+  /* menu */
+  const tabs=h('div',{class:'kl-tabs',role:'tablist','aria-label':'Menu sections'}); const mbody=h('div',{class:'kl-mbody',role:'tabpanel','aria-live':'polite'});
+  const TB=[['breakfast','Breakfast'],['meals','Lunch and Dinner'],['kids','Kids'],['dessert','Treats and Dessert']];
+  function setTab(k){ tab=k; [...tabs.children].forEach((b,i)=>{ b.setAttribute('aria-selected',String(TB[i][0]===k)); b.tabIndex=TB[i][0]===k?0:-1; }); mbody.replaceChildren(...KL_MENU[k].map((g,i)=>h('details',{class:'kl-grp',open:(k!=='meals'||i<2)?'':null},h('summary',null,h('span',null,g[0]),h('small',null,g[1].length+(g[1].length===1?' item':' items'))),g[2]?h('p',{class:'kl-gnote'},g[2]):null,h('ul',{class:'kl-items'},g[1].map(n=>h('li',null,n)))))); }
+  TB.forEach(t=>tabs.append(h('button',{type:'button',role:'tab','aria-selected':'false',onclick:()=>setTab(t[0])},t[1]))); setTab('meals');
+  const menu=h('section',{class:'kl-sec',id:'kl-menu','aria-labelledby':'kl-h-menu'},h('div',{class:'kl-wrap'},
+    h('h2',{id:'kl-h-menu',class:'rv'},'The menu'),
+    h('p',{class:'kl-sub rv'},'Steaks, Helen’s broasted chicken, fish, burgers, pizza and Luxembourg classics like wiener schnitzel. Dine-in dinners come with the salad bar. Ask your server for today’s prices.'),
+    tabs,mbody));
+  /* forms */
+  const mkForm=(kind,thanks,fields)=>{ const f=h('form',{class:'kl-form','data-hearth-form':kind,'data-hearth-thanks':thanks,novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the restaurant’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
+    const out=h('p',{class:'kl-out',hidden:'',role:'status'});
+    fields.forEach(fl=>{ const id='kl-'+kind+'-'+fl[0]; f.append(h('div',{class:'kl-f'},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2]||'text',autocomplete:fl[3]||'off'}))); });
+    f.append(h('label',{class:'kl-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Text and email me offers and news (optional)')),h('button',{type:'submit',class:'kl-btn pri'},'Send request'),out); return f; };
+  /* catering */
+  const cat=h('section',{class:'kl-sec dark',id:'kl-cat','aria-labelledby':'kl-h-cat'},h('div',{class:'kl-wrap'},
+    h('h2',{id:'kl-h-cat',class:'rv'},'Catering for every size of crowd'),
+    h('p',{class:'kl-sub rv'},'The Kalmes catering department, led by the fifth generation, serves weddings, reunions, funerals, graduations and business events. Every menu is offered for groups of 1 to 50, 50 to 100, 100 to 200 and 200 or more.'),
+    h('div',{class:'kl-catg'},KL_CAT.map((c,i)=>h('article',{class:'kl-card rv'},h('span',{class:'kl-n'},String(i+1)),h('h3',null,c[0]),h('p',null,c[1])))),
+    h('div',{class:'kl-two kl-catx'},
+      h('div',null,h('h3',null,'Good to know'),h('ul',{class:'kl-plain'},
+        h('li',null,'Plates, silverware, cups and small cake plates come with every dinner'),h('li',null,'Real china is an extra $2.00 per person'),h('li',null,'Two salads or two vegetables instead of one: $0.50 more per plate'),h('li',null,'Family-style tables: $1.00 per person, up to 32 people'),h('li',null,'Wine glasses for the head table are not supplied'),h('li',null,'A gratuity is added to all catering bills'),h('li',null,'Prices may change when meat prices rise'))),
+      h('div',{class:'kl-box'},h('h3',null,'Plan your event'),h('p',{class:'kl-sub'},'Tell us the date and how many guests, and we will call you back. Or call '+C.phoneTxt+'.'),
+        mkForm('catering','Thanks, we will call you back soon.',[['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['date','Event date','date'],['guests','Number of guests','number'],['message','Tell us about your event','textarea']])))));
+  /* banquets */
+  const banq=h('section',{class:'kl-sec',id:'kl-banq','aria-labelledby':'kl-h-banq'},h('div',{class:'kl-wrap kl-two'},
+    h('div',null,h('h2',{id:'kl-h-banq',class:'rv'},'Our banquet room'),
+      h('p',{class:'kl-sub rv'},'An upstairs room that is comfortable for up to 80 guests, with buffet-style service. Groups under 30 can order from a limited menu.'),
+      h('ul',{class:'kl-plain'},h('li',null,'Business events: retirements, corporate gatherings and fundraisers'),h('li',null,'Personal parties: weddings, showers, graduations and birthdays'),h('li',null,'School functions: team rallies, banquets and teacher appreciation'),h('li',null,'Accessible by a ramp and a back entrance'))),
+    h('div',{class:'kl-box lite'},h('h3',null,'Request the banquet room'),h('p',{class:'kl-sub'},'Send us your date and group size, or call '+C.phoneTxt+' to reserve.'),
+      mkForm('reservation','Thanks, we will call you back to confirm.',[['name','Your name','text','name'],['phone','Phone','tel','tel'],['date','Date','date'],['guests','Number of guests','number'],['message','What is the occasion?','textarea']]))));
+  /* story */
+  const story=h('section',{class:'kl-sec dark',id:'kl-story','aria-labelledby':'kl-h-story'},h('div',{class:'kl-wrap kl-two'},
+    h('div',null,h('h2',{id:'kl-h-story',class:'rv'},'Five generations in St. Donatus'),
+      h('p',{class:'kl-sub rv'},'The Kalmes family has served this Luxembourg village for more than 160 years. The fourth generation, Jim, Brian and Jodi Kalmes, runs the restaurant today, and Jimmy Jr., the fifth generation, leads the catering department. Both dining rooms are lined with vintage photos of Luxembourg and local families of Luxembourg origin.'),
+      h('a',{class:'kl-btn out',href:'https://kalmesfoods.com/',target:'_blank',rel:'noopener'},'Shop Kalmes Famous Meat Tenderizer Seasoning')),
+    h('ol',{class:'kl-time'},KL_STORY.map(s=>h('li',{class:'rv'},h('b',null,s[0]),h('span',null,s[1]))))));
+  /* visit */
+  const visit=h('section',{class:'kl-sec',id:'kl-visit','aria-labelledby':'kl-h-visit'},h('div',{class:'kl-wrap kl-two'},
+    h('div',null,h('h2',{id:'kl-h-visit',class:'rv'},'Come on in'),
+      h('address',{class:'kl-addr'},h('b',null,name),h('span',null,C.addr),h('span',null,'St. Donatus, IA 52071')),
+      C.tel?h('a',{class:'kl-bigtel',href:C.tel},C.phoneTxt):null,
+      h('div',{class:'kl-cta'},call('pri'),C.maps?h('a',{class:'kl-btn out dk',href:C.maps,target:'_blank',rel:'noopener'},svg('pin',17),'Get directions'):null)),
+    h('div',null,h('h3',null,'Hours'),h('table',{class:'kl-hrs'},h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===ti?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed'))))),h('p',{class:'kl-fine dk'},'Closed Mondays and the first Sunday of the month.'))));
+  const foot=h('footer',{class:'kl-foot'},h('div',{class:'kl-flag','aria-hidden':'true'}),h('div',{class:'kl-wrap'},h('b',null,name),h('span',null,addrTxt+' 52071 · '+C.phoneTxt),h('small',null,'Family owned in St. Donatus, Iowa. Menu prices change, so please ask your server.')));
+  return h('div',{class:'kl'},top,nav,h('div',{class:'kl-flag','aria-hidden':'true'}),h('main',null,hero,board,quick,menu,cat,banq,story,visit),foot);
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -5702,7 +5838,7 @@ function bbMkArt(){
   return h('figure',{class:'mp-photo mp-bbfig'},art,cap);
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
-function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
+function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho','kalmes'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
   if(['chakra','realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={
