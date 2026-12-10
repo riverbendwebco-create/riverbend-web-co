@@ -2904,7 +2904,7 @@ function monks(C){
   const num=a=>{ const n=parseFloat(a); return isFinite(n)?n:null; };
   const tbl=v=>sp(v).map(r=>[r[0],num(r[1]),num(r[2]),num(r[3])]);
   const bcv=v=>sp(v).map(r=>({n:r[0],note:r[1],by:r[2],abv:r[3],p:r[4]}));
-  const B={espresso:(x.espresso&&typeof x.espresso==='object')?x.espresso:{},drinks:tbl(x.drinks),side:tbl(x.side),extras:sp(x.extras),beer:(x.beerBottle||x.beerDraft)?{bottle:bcv(x.beerBottle),draft:bcv(x.beerDraft)}:null};
+  const B={espresso:(x.espresso&&typeof x.espresso==='object')?x.espresso:{},drinks:tbl(x.drinks),side:tbl(x.side),extras:sp(x.extras),beer:(x.beerBottle||x.beerDraft)?{bottle:bcv(x.beerBottle),draft:bcv(x.beerDraft)}:null,beer2:(x.beerBottle2||x.beerDraft2)?{bottle:bcv(x.beerBottle2),draft:bcv(x.beerDraft2)}:null};
   const head=(eye,t,sub)=>h('div',{class:'mn-head'},h('p',null,eye),h('h2',null,t),sub?h('span',null,sub):null);
 
   const nav=h('header',{class:'mn-nav'},wrap(h('div',{class:'mn-nav-in'},
@@ -2946,12 +2946,22 @@ function monks(C){
   /* beer chalkboard */
   const beer=B.beer&&typeof B.beer==='object'?B.beer:null;
   const bcard=b=>h('li',null,h('div',null,h('b',null,b.n),b.note?h('small',null,b.note):null,h('em',null,[b.by,b.abv].filter(Boolean).join('  /  '))),h('i',null,b.p));
+  const bBoard=(bd,l,r)=>h('div',{class:'mn-board mn-board-b'},
+      h('div',{class:'mn-bt mn-bt3'},h('span',null,l),h('b',null,'Monk\u2019s'),h('span',null,r)),
+      h('div',{class:'mn-cols mn-cols-b'},h('ul',{class:'mn-beers'},(bd.bottle||[]).map(bcard)),h('ul',{class:'mn-beers'},(bd.draft||[]).map(bcard))));
   const beerSec=beer?h('section',{class:'mn-sec mn-sec-b',id:'mn-beer'},wrap(
-    head('The beer board','Bottle and draft','Rotating, so this is a snapshot of the board. Ask what is pouring today.'),
-    h('div',{class:'mn-board mn-board-b'},
-      h('div',{class:'mn-bt mn-bt3'},h('span',null,'Bottle'),h('b',null,'Monk’s'),h('span',null,'Draft')),
-      h('div',{class:'mn-cols mn-cols-b'},h('ul',{class:'mn-beers'},(beer.bottle||[]).map(bcard)),h('ul',{class:'mn-beers'},(beer.draft||[]).map(bcard)))),
+    head('The beer boards',B.beer2?'Two days, two boards':'Bottle and draft','The taps and cans rotate all the time, so these are snapshots of the wall. Ask what is pouring today.'),
+    bBoard(beer,'Bottle','Draft'),
+    B.beer2?h('p',{class:'mn-cap'},'Another day on the wall'):null,
+    B.beer2?bBoard(B.beer2,'Bottles & Cans','Draught'):null,
     Array.isArray(x.bar)&&x.bar.length?h('p',{class:'mn-bar'},h('b',null,'Also behind the bar: '),x.bar.join('. ')+'. Ask for prices.'):null)):null;
+
+  /* guest highlights: paraphrased themes from public review sites, no names or quotes */
+  const rv=sp(x.rev);
+  const revSec=rv.length?h('section',{class:'mn-sec mn-sec-v',id:'mn-reviews'},wrap(
+    head('What guests say','The room gets talked about'),
+    h('ul',{class:'mn-rev'},rv.map(r=>h('li',null,h('b',null,r[0]),h('span',null,r[1])))),
+    h('p',{class:'mn-fine'},'Themes paraphrased from guest reviews on public sites. ',h('a',{href:'https://www.restaurantji.com/ia/dubuque/monks-/',target:'_blank',rel:'noopener'},'Read the reviews'),'.'))):null;
 
   /* rooms */
   const rooms=h('section',{class:'mn-sec mn-sec-r',id:'mn-rooms'},wrap(
@@ -2969,7 +2979,7 @@ function monks(C){
       h('div',{class:'mn-cta'},callBtn('mn-btn-g'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'mn-btn mn-btn-o',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
     h('div',{class:'mn-vr'},h('h3',null,'Hours'),hrs))));
   const foot=h('footer',{class:'mn-foot'},wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
-  return h('div',{class:'mn'},nav,hero,shifts,menu,beerSec,rooms,visit,foot);
+  return h('div',{class:'mn'},nav,hero,shifts,menu,beerSec,rooms,revSec,visit,foot);
 }
 
 function coffeetree(C){
