@@ -2790,10 +2790,11 @@ function oldschool(C){
   const fig=(k,cap,alt,cls)=>okPh(PH[k])?h('figure',{class:'osl-ph'+(cls?' '+cls:'')},h('img',{src:okPh(PH[k]),alt:alt,loading:'lazy',decoding:'async'}),h('figcaption',null,cap)):null;
   const band=(n,t,cls)=>h('div',{class:'osl-band'+(cls?' '+cls:'')},h('span',null,n),h('h2',null,t),h('i',null));
 
+  const okLogo=/^\/demo\/img\/osaloon\/[a-z0-9._-]+$/i.test(x.logo||'')?x.logo:'';
   /* nav */
   const links=[(G.names.length||P)?['osl-menu','Menu']:null,P?['osl-pizza','Build a pizza']:null,['osl-room','The room'],['osl-visit','Visit']].filter(Boolean);
   const nav=h('header',{class:'osl-nav'},wrap(h('div',{class:'osl-nav-in'},
-    h('a',{class:'osl-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('b',null),h('span',null,name)),
+    h('a',{class:'osl-brand',href:'#','aria-label':name,onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},okLogo?h('img',{class:'osl-logo',src:okLogo,alt:name}):[h('b',null),h('span',{class:'osl-wm'},h('i',null,'Old School'),h('em',null,'Saloon'))]),
     h('nav',{class:'osl-links','aria-label':'Sections'},links.map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
     callBtn('osl-btn-sm','Call'))));
 

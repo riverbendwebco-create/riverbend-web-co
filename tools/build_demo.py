@@ -1109,6 +1109,11 @@ body.t-osl{background:#fff}
 .osl-plaque b{display:block;font:800 .72rem/1 var(--bf);letter-spacing:.24em;text-transform:uppercase}
 .osl-plaque span{display:block;font:800 1.45rem/1.05 var(--hf);text-transform:uppercase;letter-spacing:.04em;margin-top:5px}
 @media (max-width:620px){.osl-plaque{left:-6px;top:14px;padding:9px 13px}.osl-plaque span{font-size:1.1rem}}
+
+.osl-wm{display:flex;flex-direction:column;line-height:1;white-space:normal!important}
+.osl-wm i{font:800 1.2rem/1 var(--hf);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.osl-wm em{font:700 .66rem/1 var(--bf);font-style:normal;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-top:5px;padding-top:5px;border-top:2px solid var(--roof)}
+.osl-logo{display:block;height:44px;width:auto;max-width:220px}
 @media (prefers-reduced-motion:reduce){.osl-btn,.osl-chip{transition:none}}
 /* marketing tab theme */
 .mk-oldschool{font-family:'Work Sans',system-ui,sans-serif;background:#fff;color:#1B1612}

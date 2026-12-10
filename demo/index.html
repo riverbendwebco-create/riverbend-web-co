@@ -1354,6 +1354,11 @@ body.t-osl{background:#fff}
 .osl-plaque b{display:block;font:800 .72rem/1 var(--bf);letter-spacing:.24em;text-transform:uppercase}
 .osl-plaque span{display:block;font:800 1.45rem/1.05 var(--hf);text-transform:uppercase;letter-spacing:.04em;margin-top:5px}
 @media (max-width:620px){.osl-plaque{left:-6px;top:14px;padding:9px 13px}.osl-plaque span{font-size:1.1rem}}
+
+.osl-wm{display:flex;flex-direction:column;line-height:1;white-space:normal!important}
+.osl-wm i{font:800 1.2rem/1 var(--hf);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.osl-wm em{font:700 .66rem/1 var(--bf);font-style:normal;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-top:5px;padding-top:5px;border-top:2px solid var(--roof)}
+.osl-logo{display:block;height:44px;width:auto;max-width:220px}
 @media (prefers-reduced-motion:reduce){.osl-btn,.osl-chip{transition:none}}
 /* marketing tab theme */
 .mk-oldschool{font-family:'Work Sans',system-ui,sans-serif;background:#fff;color:#1B1612}
@@ -10952,10 +10957,11 @@ function oldschool(C){
   const fig=(k,cap,alt,cls)=>okPh(PH[k])?h('figure',{class:'osl-ph'+(cls?' '+cls:'')},h('img',{src:okPh(PH[k]),alt:alt,loading:'lazy',decoding:'async'}),h('figcaption',null,cap)):null;
   const band=(n,t,cls)=>h('div',{class:'osl-band'+(cls?' '+cls:'')},h('span',null,n),h('h2',null,t),h('i',null));
 
+  const okLogo=/^\/demo\/img\/osaloon\/[a-z0-9._-]+$/i.test(x.logo||'')?x.logo:'';
   /* nav */
   const links=[(G.names.length||P)?['osl-menu','Menu']:null,P?['osl-pizza','Build a pizza']:null,['osl-room','The room'],['osl-visit','Visit']].filter(Boolean);
   const nav=h('header',{class:'osl-nav'},wrap(h('div',{class:'osl-nav-in'},
-    h('a',{class:'osl-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('b',null),h('span',null,name)),
+    h('a',{class:'osl-brand',href:'#','aria-label':name,onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},okLogo?h('img',{class:'osl-logo',src:okLogo,alt:name}):[h('b',null),h('span',{class:'osl-wm'},h('i',null,'Old School'),h('em',null,'Saloon'))]),
     h('nav',{class:'osl-links','aria-label':'Sections'},links.map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
     callBtn('osl-btn-sm','Call'))));
 
