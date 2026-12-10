@@ -44,7 +44,7 @@ const todayIx=()=>(new Date().getDay()+6)%7;
 function sentences(t){ return String(t||'').split(/(?<=[.!?])\s+/).filter(Boolean); }
 function short(t,n){ t=String(t||''); if(t.length<=n) return t; const s=sentences(t); let o=''; for(const x of s){ if((o+' '+x).trim().length>n) break; o=(o+' '+x).trim(); } return o||t.slice(0,n).replace(/\s+\S*$/,'')+'…'; }
 function groups(items,fallback){ const g=[],m={}; items.forEach(i=>{ const k=i.group||fallback; if(!m[k]){m[k]=[];g.push(k);} m[k].push(i); }); return {names:g,map:m}; }
-function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.ct-nav,.osl-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
+function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.ct-nav,.mn-nav,.osl-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
 const jump=(id,label,cls)=>h('button',{type:'button',class:cls||null,onclick:()=>scrollTo(id)},label);
 
 function fail(t,m){ root.replaceChildren(h('div',{class:'state'},h('div',null,h('h1',{text:t}),h('p',{text:m})))); }
@@ -114,6 +114,7 @@ function build(d){
   C.venue=i=>{ const v=C.own.concat(STOCK.western.pool.map(U)); return v[i%v.length]; };
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
+  if(C.variant==='monks'){ document.body.className='t-mn'; const pg=monks(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='coffeetree'){ document.body.className='t-ct'; const pg=coffeetree(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='oldschool'){ document.body.className='t-osl'; const pg=oldschool(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='sunshine'){ document.body.className='t-sn'; const pg=sunshine(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -1184,7 +1185,7 @@ function fade(C){
   const mapQ=encodeURIComponent([C.name,C.addr,C.city].filter(Boolean).join(', '));
   const short=v=>{ const t=String(v||'').trim(); if(!t) return ['Closed','']; if(/appoint/i.test(t)) return ['By','appt.']; const m=t.match(/(\d{1,2}(?::\d{2})?\s*[ap]m)\s*(?:-|to|–)\s*(\d{1,2}(?::\d{2})?\s*[ap]m)/i); return m?[m[1].replace(/\s/g,''),m[2].replace(/\s/g,'')]:[t,'']; };
   const visit=h('section',{class:'fd-visit',id:'f-visit'},
-    C.addr?h('div',{class:'fd-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})):null,
+    C.addr?h('div',{class:'fd-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'})):null,
     h('div',{class:'fd-wrap fd-vwrap'},h('div',{class:'fd-vcard'},
       h('h2',null,'Visit'),
       C.hasHours?h('div',{class:'fd-week',role:'list','aria-label':'Weekly hours'},DAYS.map((day,i)=>{ const [o,c]=short(C.hours[i]); return h('div',{class:'fd-day'+(i===todayIx()?' today':'')+(/appoint/i.test(String(C.hours[i]||''))?' appt':''),role:'listitem'},h('small',null,SHORT[i]),h('b',null,o),c?h('span',null,c):null); })):null,
@@ -1393,7 +1394,7 @@ function welborn(C){
         h('div',{class:'wb-cta'},fbBtn('light'),C.maps?h('a',{class:'wb-btn ghostl',href:C.maps,target:'_blank',rel:'noopener'},ico('pin',16,''),'Map'):null),
         C.x.note?h('p',{class:'wb-note'},String(C.x.note)):null,
         socials(C)),
-      (C.city||C.addr)?h('div',{class:'wb-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map of '+(C.city||name),loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})):null));
+      (C.city||C.addr)?h('div',{class:'wb-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map of '+(C.city||name),referrerpolicy:'no-referrer-when-downgrade'})):null));
 
   const foot=h('footer',{class:'wb-foot'},h('div',{class:'wb-wrap wb-foot-in'},h('span',{class:'wb-plate'},wbLogo(C,'sm')),h('span',null,[C.cat,C.city].filter(Boolean).join(' · ')),socials(C)),
     h('div',{class:'wb-wrap wb-legalw'},h('div',{class:'wb-legal'},h('span',null,'© '+new Date().getFullYear()+' '+name),h('span',null,'Site by Riverbend Web Co.'))));
@@ -1770,7 +1771,7 @@ function bigbill(C){
     const lb=h('div',{class:'bb-lb',role:'dialog','aria-label':'Photo'},h('button',{type:'button',class:'bb-lbx','aria-label':'Close photo'},'Close'),h('img',{alt:''}),h('p',null,''));
     const closeLb=()=>{ lb.classList.remove('on'); };
     lb.addEventListener('click',closeLb); document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLb(); });
-    gpics.forEach(g=>{ const im=h('img',{src:g.u,alt:g.c||'Photo from '+name,loading:'lazy'});
+    gpics.forEach(g=>{ const im=h('img',{src:g.u,alt:g.c||'Photo from '+name});
       track.append(h('figure',{class:'bb-gi'},h('button',{type:'button','aria-label':'Enlarge photo: '+(g.c||'photo'),onclick:()=>{ lb.querySelector('img').src=g.u; lb.querySelector('img').alt=g.c||''; lb.querySelector('p').textContent=g.c; lb.classList.add('on'); }},im),g.c?h('figcaption',null,g.c):null)); });
     const go=d=>{ const max=track.scrollWidth-track.clientWidth; if(d>0&&track.scrollLeft>=max-4) track.scrollTo({left:0,behavior:'smooth'}); else if(d<0&&track.scrollLeft<=4) track.scrollTo({left:max,behavior:'smooth'}); else track.scrollBy({left:d*step(),behavior:'smooth'}); };
     let hold=false; const stop=()=>{ hold=true; };
@@ -1789,7 +1790,7 @@ function bigbill(C){
       C.hasHours?h('div',{class:'bb-hrs'},osHours(C).map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v)))):null,
       h('div',{class:'bb-cta'},call('mu'),C.maps?h('a',{class:'bb-btn line',href:C.maps,target:'_blank',rel:'noopener'},ico('pin',16,''),'Get directions'):null),
       socials(C)),
-    addrTxt?h('div',{class:'bb-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+C.name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})):null));
+    addrTxt?h('div',{class:'bb-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+C.name,referrerpolicy:'no-referrer-when-downgrade'})):null));
   const foot=h('footer',{class:'bb-foot'},h('div',{class:'bb-wrap bb-foot-in'},h('b',null,name),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('em',null,'© '+new Date().getFullYear()+' '+name)));
   return h('div',{class:'demo bb on'},top,nav,hero,band,build,coffee,board,gal,groups,stats,whyEl,visit,foot);
 }
@@ -2016,7 +2017,7 @@ function osteria(C){
     C.phoneTxt?h('div',{class:'os-info-c rv'},osIco('phone'),h('small',null,'Reservations'),h('p',null,h('a',{href:C.tel||null},C.phoneTxt)),jump('os-reserve',h('span',null,'Book online'),'os-arrow')):null,
     C.hasHours?h('div',{class:'os-info-c rv'},osIco('clock'),h('small',null,'Hours'),h('div',{class:'os-hrs'},osHours(C).map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v))))):null);
   const map=addrTxt?h('div',{class:'os-map rv'},
-    h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+C.name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
+    h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+C.name,referrerpolicy:'no-referrer-when-downgrade'}),
     h('div',{class:'os-map-card'},h('b',null,C.name),h('span',null,addrTxt),C.maps?h('a',{class:'os-btn gold sm',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null)):null;
   const visit=h('section',{class:'os-sec os-visit',id:'os-visit'},h('div',{class:'os-wrap'},
     h('div',{class:'os-head rv'},h('span',{class:'os-eyebrow'},'Vieni a Trovarci'),h('h2',null,'Visit us')),cards,map));
@@ -2090,7 +2091,7 @@ function osteria2(C){
         C.hasHours?h('div',null,h('small',{class:'o2-label'},'Hours'),h('div',{class:'o2-hrs'},osHours(C).map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v))))):null,
         C.phoneTxt?h('div',null,h('small',{class:'o2-label'},'Call'),h('a',{class:'o2-phone',href:C.tel||null},C.phoneTxt)):null,
         C.maps?h('a',{class:'o2-ul',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null),
-      addrTxt?h('div',{class:'o2-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+C.name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})):null));
+      addrTxt?h('div',{class:'o2-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+C.name,referrerpolicy:'no-referrer-when-downgrade'})):null));
   const foot=h('footer',{class:'o2-foot'},h('div',{class:'o2-w o2-foot-in'},
     h('span',{class:'o2-foot-mark'},C.name),
     h('div',{class:'o2-foot-cols'},
@@ -2788,7 +2789,7 @@ function oldschool(C){
   const notes=(x.groupNotes&&typeof x.groupNotes==='object')?x.groupNotes:{};
   const PH=(x.photos&&typeof x.photos==='object')?x.photos:{};
   const okPh=u=>/^\/demo\/img\/osaloon\/[a-z0-9._-]+$/i.test(u||'')?u:'';
-  const fig=(k,cap,alt,cls)=>okPh(PH[k])?h('figure',{class:'osl-ph'+(cls?' '+cls:'')},h('img',{src:okPh(PH[k]),alt:alt,loading:'lazy',decoding:'async'}),h('figcaption',null,cap)):null;
+  const fig=(k,cap,alt,cls)=>okPh(PH[k])?h('figure',{class:'osl-ph'+(cls?' '+cls:'')},h('img',{src:okPh(PH[k]),alt:alt,decoding:'async'}),h('figcaption',null,cap)):null;
   const band=(n,t,cls)=>h('div',{class:'osl-band'+(cls?' '+cls:'')},h('span',null,n),h('h2',null,t),h('i',null));
 
   const okLogo=/^\/demo\/img\/osaloon\/[a-z0-9._-]+$/i.test(x.logo||'')?x.logo:'';
@@ -2886,6 +2887,84 @@ function oldschool(C){
   const foot=h('footer',{class:'osl-foot'},wrap(h('b',null,name),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',{class:'osl-dis'},'Class dismissed. See you again soon.'),h('em',null,'© '+new Date().getFullYear()+' '+name)));
 
   return h('div',{class:'demo osl on'},nav,hero,strip,menu,builder,fry,room,rv,visit,said,foot);
+}
+
+function monks(C){
+  const x=C.x||{}, name=C.name||"Monk's Kaffee Pub", addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const go=id=>()=>scrollTo(id);
+  const okP=u=>/^\/demo\/img\/monks\/[a-z0-9._-]+$/i.test(u||'')?u:'';
+  const P=(x.photos&&typeof x.photos==='object')?x.photos:{};
+  const ph=(k,alt,cls)=>okP(P[k])?h('img',{src:P[k],alt:alt||'',class:cls||null}):null;
+  const wrap=(...k)=>h('div',{class:'mn-wrap'},k);
+  const callBtn=(cls,label)=>C.tel?h('a',{class:'mn-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
+  const openNow=C.today&&!/closed/i.test(C.today);
+  const m2=n=>n==null?'':Number(n).toFixed(2);
+  const B=(x.board&&typeof x.board==='object')?x.board:{};
+  const head=(eye,t,sub)=>h('div',{class:'mn-head'},h('p',null,eye),h('h2',null,t),sub?h('span',null,sub):null);
+
+  const nav=h('header',{class:'mn-nav'},wrap(h('div',{class:'mn-nav-in'},
+    h('a',{class:'mn-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'MONK’S'),h('span',null,'Kaffee Pub')),
+    h('nav',{class:'mn-links','aria-label':'Sections'},[['mn-menu','Menu'],['mn-beer','Beer'],['mn-rooms','Inside'],['mn-visit','Visit']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    callBtn('mn-btn-g mn-btn-sm','Call'))));
+
+  const heads=String(x.headline||'Coffee by day.|A pub by night.').split('|');
+  const hero=h('section',{class:'mn-hero'},wrap(h('div',{class:'mn-hero-in'},
+    h('div',{class:'mn-hero-t'},
+      h('p',{class:'mn-eye'},'Cable Car Square  /  '+(C.city||'Dubuque, IA')),
+      h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('em',null,heads[1]):null),
+      h('p',{class:'mn-lead'},C.tag||'A coffee house on Bluff Street with a long wood bar, brick walls and a chalkboard menu.'),
+      h('div',{class:'mn-cta'},h('button',{type:'button',class:'mn-btn mn-btn-g',onclick:go('mn-menu')},'See the menu'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
+      h('p',{class:'mn-open'},C.today?(openNow?'Open today '+C.today.replace(/\s*-\s*/,' to '):'Closed today'):'')),
+    h('figure',{class:'mn-frame'},ph('building','Monk’s Kaffee Pub, a red brick building on Bluff Street with a wooden porch and stairs'),h('figcaption',null,addrTxt)))));
+
+  const shifts=h('section',{class:'mn-shifts'},wrap(h('div',{class:'mn-shifts-in'},
+    h('div',{class:'mn-day'},h('p',null,'By day'),h('h3',null,'Chalkboard coffee'),h('span',null,'Opens at 7 AM (10 AM on Sundays). House coffee, lattes, Mexican hot cocoa and a double shot for $2.50. Everything can be iced or hot, almost.')),
+    h('div',{class:'mn-night'},h('p',null,'After dark'),h('h3',null,'Beer, Irish coffee and espresso martinis'),h('span',null,'Open until 11 PM, and until midnight on Monday, Thursday, Friday and Saturday. Bottles, draft and a rotating monthly tap.')))));
+
+  /* coffee chalkboard */
+  const row=(n,a,b,c)=>h('li',null,h('b',null,n),h('i',null,a==null?'—':m2(a)),h('i',null,b==null?'—':m2(b)),h('i',null,c==null?'—':m2(c)));
+  const legend=()=>h('li',{class:'mn-lg'},h('b'),h('i',null,'12 oz'),h('i',null,'16 oz'),h('i',null,'20 oz'));
+  const esp=B.espresso&&typeof B.espresso==='object'?Object.entries(B.espresso):[];
+  const drinks=Array.isArray(B.drinks)?B.drinks:[], side=Array.isArray(B.side)?B.side:[], extras=Array.isArray(B.extras)?B.extras:[];
+  const menu=drinks.length?h('section',{class:'mn-sec',id:'mn-menu'},wrap(
+    head('The coffee board','Everything can be iced or hot (almost)','As written on the board behind the counter. Prices may change, so ask at the counter.'),
+    h('div',{class:'mn-board'},
+      h('div',{class:'mn-bt'},h('span',null,'Monk’s Kaffee Pub')),
+      esp.length?h('div',{class:'mn-esp'},h('b',null,'Espresso'),esp.map(([k,v])=>h('span',null,h('em',null,k),h('i',null,m2(v))))):null,
+      h('div',{class:'mn-cols'},
+        h('ul',{class:'mn-tbl'},legend(),drinks.map(r=>row(r[0],r[1],r[2],r[3]))),
+        h('div',{class:'mn-side'},
+          h('ul',{class:'mn-tbl'},legend(),side.map(r=>row(r[0],r[1],r[2],r[3]))),
+          h('ul',{class:'mn-extras'},extras.map(([a,b])=>h('li',null,h('span',null,a),h('i',null,b)))))))
+  )):null;
+
+  /* beer chalkboard */
+  const beer=B.beer&&typeof B.beer==='object'?B.beer:null;
+  const bcard=b=>h('li',null,h('div',null,h('b',null,b.n),b.note?h('small',null,b.note):null,h('em',null,[b.by,b.abv].filter(Boolean).join('  /  '))),h('i',null,b.p));
+  const beerSec=beer?h('section',{class:'mn-sec mn-sec-b',id:'mn-beer'},wrap(
+    head('The beer board','Bottle and draft','Rotating, so this is a snapshot of the board. Ask what is pouring today.'),
+    h('div',{class:'mn-board mn-board-b'},
+      h('div',{class:'mn-bt mn-bt3'},h('span',null,'Bottle'),h('b',null,'Monk’s'),h('span',null,'Draft')),
+      h('div',{class:'mn-cols mn-cols-b'},h('ul',{class:'mn-beers'},(beer.bottle||[]).map(bcard)),h('ul',{class:'mn-beers'},(beer.draft||[]).map(bcard)))),
+    Array.isArray(x.bar)&&x.bar.length?h('p',{class:'mn-bar'},h('b',null,'Also behind the bar: '),x.bar.join('. ')+'. Ask for prices.'):null)):null;
+
+  /* rooms */
+  const rooms=h('section',{class:'mn-sec mn-sec-r',id:'mn-rooms'},wrap(
+    head('Inside','A room with a lot of history in it'),
+    h('div',{class:'mn-rooms'},
+      h('figure',{class:'mn-r mn-r-bar'},ph('bar','The long wood bar with chrome diner stools, a brick wall and a chalkboard'),h('figcaption',null,h('b',null,'The bar'),'A long wood bar with chrome diner stools, a brick wall and a chalkboard.')),
+      h('figure',{class:'mn-r mn-r-mir'},ph('mirror','Gold leaf Monk’s lettering on the back bar mirror above rows of bottles'),h('figcaption',null,h('b',null,'Back bar'),'Gold leaf lettering on the mirror, over a full row of bottles.')),
+      h('figure',{class:'mn-r mn-r-lng'},ph('lounge','A lounge with a red leather sofa, an armchair, a bookshelf and framed art on plank floors'),h('figcaption',null,h('b',null,'The lounge'),'Plank floors, a bookshelf, a red leather sofa and framed art. Bring a book.')))));
+
+  /* visit */
+  const hrs=C.hasHours?h('div',{class:'mn-hours'},DAYS.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to ')))) ):null;
+  const visit=h('section',{class:'mn-sec mn-visit',id:'mn-visit'},wrap(h('div',{class:'mn-visit-in'},
+    h('div',{class:'mn-vl'},head('Visit','Find the sign on Bluff Street'),ph('sign','The carved wood MONKS sign with a hand lettered Kaffee Pub plank, lit at night','mn-sign'),
+      h('p',{class:'mn-addr'},addrTxt),
+      h('div',{class:'mn-cta'},callBtn('mn-btn-g'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'mn-btn mn-btn-o',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
+    h('div',{class:'mn-vr'},h('h3',null,'Hours'),hrs))));
+  const foot=h('footer',{class:'mn-foot'},wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
+  return h('div',{class:'mn'},nav,hero,shifts,menu,beerSec,rooms,visit,foot);
 }
 
 function coffeetree(C){
@@ -3481,7 +3560,7 @@ function zephyr(C){
       addrTxt?h('a',{class:'zp-li',href:C.maps||'#',target:'_blank',rel:'noopener'},zpIco('pin'),h('span',null,addrTxt)):null,
       C.tel?h('a',{class:'zp-li',href:C.tel},zpIco('phone'),h('span',null,C.phoneTxt)):null,
       C.hasHours?h('div',{class:'zp-hours'},hoursRows(C)):null),
-    addrTxt?h('div',{class:'zp-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})):null));
+    addrTxt?h('div',{class:'zp-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'})):null));
   const foot=h('footer',{class:'zp-foot'},h('div',{class:'zp-w zp-foot-in'},h('div',{class:'zp-foot-logo'},logoSrc?h('img',{src:logoSrc,alt:name}):h('b',null,name)),h('p',null,'Residential & commercial windows and doors'+(C.city?' in '+C.city:'')+'.'),h('small',null,'© '+new Date().getFullYear()+' '+name)));
   return h('div',{class:'zp'},nav,hero,about,sol,prod,revs,visit,foot);
 }
@@ -3591,7 +3670,7 @@ function homy(C){
       addrTxt?h('a',{class:'hc-li',href:C.maps,target:'_blank',rel:'noopener'},hcI('pin'),addrTxt):null,
       C.hasHours?h('div',{class:'hc-hours'},hoursRows(C)):null,
       book('','Book Your Cleaning')),
-    addrTxt?h('div',{class:'hc-card hc-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})):bg(h('div',{class:'hc-card hc-map rv'}),extra[0])));
+    addrTxt?h('div',{class:'hc-card hc-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'})):bg(h('div',{class:'hc-card hc-map rv'}),extra[0])));
   const foot=h('footer',{class:'hc-foot'},h('div',{class:'hc-w hc-foot-in'},h('b',null,name),h('nav',null,links()),h('small',null,'© '+new Date().getFullYear()+' '+name+(city?' · '+city:''))));
   return h('div',{class:'hc'},nav,hero,about,statRow,services,how,reviews,contact,foot);
 }
@@ -3700,7 +3779,7 @@ function shadeTree(C){
     h('div',{class:'st-area-t'},kick('Service Area'),h('h2',null,'Proudly serving Frederick and nearby counties'),h('p',{class:'st-mut'},'Residential and commercial customers in Frederick County, Washington County, Carroll County and the surrounding area.'),
       h('div',{class:'st-counties'},[['Frederick County','Home base on Bartonsville Rd'],['Washington County','Residential & commercial'],['Carroll County','Residential & commercial']].map(([a,b])=>h('div',null,h('span',{class:'st-li-i'},stI('pin')),h('div',null,h('b',null,a),h('small',null,b))))),
       h('p',{class:'st-mut sm'},'Not sure if we come to you? Call ',h('a',{href:C.tel},C.phoneTxt),' and ask.')),
-    h('div',{class:'st-area-map'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent('5710 Bartonsville Rd, Frederick, MD 21704')+'&z=9&output=embed',title:'Shade Tree Services service area',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})))):null;
+    h('div',{class:'st-area-map'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent('5710 Bartonsville Rd, Frederick, MD 21704')+'&z=9&output=embed',title:'Shade Tree Services service area',referrerpolicy:'no-referrer-when-downgrade'})))):null;
   const note=h('p',{class:'st-form-note',hidden:true});
   const form=h('form',{class:'st-form',onsubmit:e=>{ e.preventDefault(); const f=new FormData(e.target); const body=['Name: '+f.get('n'),'Phone: '+f.get('p'),'Email: '+f.get('e'),'Service: '+(f.get('s')||'Not sure'),'',f.get('m')].join('\n');
       if(C.email){ location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Estimate request from '+(f.get('n')||'the website'))+'&body='+encodeURIComponent(body); }
@@ -3892,7 +3971,7 @@ function spirited(C){
       groupH.length?h('div',{class:'sp-hrs sp-rv'},groupH.map(g=>h('div',{class:g.ix.includes(todayIx())?'on':null},h('span',null,g.from+(g.to?' – '+g.to:'')),h('span',null,dash(g.v))))):null,
       h('div',{class:'sp-contact sp-rv'},C.tel?h('a',{href:C.tel},C.phoneTxt):null,C.email?h('a',{href:'mailto:'+C.email},C.email):null),
       h('div',{class:'sp-ev-btns sp-rv'},h('a',{class:'sp-btn gold',href:maps,target:'_blank',rel:'noopener'},'Get Directions'),J('sp-reserve','Reserve','sp-btn line'))),
-    h('div',{class:'sp-map sp-rv'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent(name+', '+[C.addr,city].join(', '))+'&output=embed',title:'Map to '+name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}))));
+    h('div',{class:'sp-map sp-rv'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent(name+', '+[C.addr,city].join(', '))+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'}))));
 
   /* ===== 9. footer ===== */
   const foot=h('footer',{class:'sp-foot'},h('div',{class:'sp-w'},
@@ -4062,7 +4141,7 @@ function abAuto(C){
         C.tel?h('a',{href:C.tel},abI('phone'),h('span',null,h('small',null,'Phone'),C.phoneTxt)):null,
         C.email?h('a',{href:'mailto:'+C.email},abI('mail'),h('span',null,h('small',null,'Email'),C.email)):null,
         C.hasHours?h('div',null,abI('clock'),h('span',null,h('small',null,'Hours'),h('div',{class:'ab-hours'},hoursRows(C)))):null)),
-    x.sample?null:h('div',{class:'ab-map rv'},(addrTxt||C.city)?h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}):null)));
+    x.sample?null:h('div',{class:'ab-map rv'},(addrTxt||C.city)?h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'}):null)));
   const foot=h('footer',{class:'ab-foot'},h('div',{class:'ab-w ab-foot-in'},
     h('div',null,brand.cloneNode(true),h('small',null,'© '+new Date().getFullYear()+' '+name)),
     h('div',null,h('b',null,'Contact'),C.tel?h('a',{href:C.tel},C.phoneTxt):null,addrTxt?h('span',null,addrTxt):null,C.email?h('a',{href:'mailto:'+C.email},C.email):null),
@@ -4191,7 +4270,7 @@ function mutual(C){
     form)));
   const openHist=e=>{ if(e) e.preventDefault(); if(location.hash!=='#history') location.hash='history'; else showHist(); };
   const hist=h('section',{class:'mw-sec mw-soft',id:'mw-history'},h('div',{class:'mw-w mw-hist'},
-    h('figure',{class:'mw-hist-photo rv'},h('img',{src:'https://riverbendwebco.com/demo/img/mw-1893-building.jpg',alt:'The Mutual Wheel Company building in 1893',loading:'lazy'}),h('figcaption',null,h('span',null,'Serving the transportation industry for over 130 years'))),
+    h('figure',{class:'mw-hist-photo rv'},h('img',{src:'https://riverbendwebco.com/demo/img/mw-1893-building.jpg',alt:'The Mutual Wheel Company building in 1893'}),h('figcaption',null,h('span',null,'Serving the transportation industry for over 130 years'))),
     h('div',{class:'mw-hist-t rv'},h('h2',null,'Built on ',h('span',null,'130+ Years')),
       h('p',null,'In 1893, eleven Quad City carriage makers joined forces to build their own wooden wheels and take on the big wheel trust. By 1900 Mutual Wheel was one of the largest wheel makers in the world. When steel wheels and the Depression arrived, the company changed with the times and became a truck parts and service business. The Engstrom family has owned it since 1940, and it has served Dubuque since 1966.'),
       h('div',{class:'mw-mini'},[['1893','Founded in Moline'],['1932','Parts & drive-in service'],['1940','Engstrom family'],['1966','Dubuque opens']].map(([y,t])=>h('div',null,h('b',null,y),h('span',null,t)))),
@@ -4213,7 +4292,7 @@ function mutual(C){
     h('header',{class:'mw-hp-hero'},h('div',{class:'mw-w'},h('small',{class:'mw-kick'},'Our History'),h('h1',null,'Over 130 Years ',h('span',null,'on the Road')),
       h('p',null,'From wooden carriage wheels in 1893 to truck parts and service today, here is how Mutual Wheel got here.'))),
     h('div',{class:'mw-w mw-tl'},HIST.map(([y,t,d],i)=>h('article',{class:'mw-tl-i'},h('div',{class:'mw-tl-y'},y),h('div',{class:'mw-tl-c'},h('h3',null,t),h('p',null,d),
-      hpics[y]?h('figure',null,h('img',{src:hpics[y].src,alt:hpics[y].cap,loading:'lazy'})):null)))),
+      hpics[y]?h('figure',null,h('img',{src:hpics[y].src,alt:hpics[y].cap})):null)))),
     h('div',{class:'mw-w mw-hp-end'},h('a',{class:'mw-btn red',href:tel},mwIco('phone'),'Call '+phoneTxt),h('button',{type:'button',class:'mw-btn blue',onclick:()=>history.back()},'Back to home')));
   const showHist=()=>{ const on=location.hash==='#history'; hpage.hidden=!on; document.documentElement.classList.toggle('os-lock',on); if(on){ hpage.scrollTop=0; hpage.querySelector('.mw-hp-back').focus({preventScroll:true}); } };
   addEventListener('hashchange',showHist); setTimeout(showHist,0);
@@ -4229,7 +4308,7 @@ function mutual(C){
         h('div',{class:'mw-li'},mwIco('phone'),'Toll free '+D.tollfree),today?h('div',{class:'mw-li'},mwIco('clock'),'Open today '+today):null,
         h('div',{class:'mw-hrs'},DAYS3.map((d,i)=>h('div',{class:i===todayIx()?'on':null},h('span',null,d),h('span',null,hours[i]||'Closed')))),
         h('p',{class:'mw-mgr'},'Store Manager: '+D.manager)),
-      h('div',{class:'mw-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent(name+', '+addrTxt)+'&output=embed',title:'Map to '+name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})))));
+      h('div',{class:'mw-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent(name+', '+addrTxt)+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'})))));
   const foot=h('footer',{class:'mw-foot'},h('div',{class:'mw-w mw-foot-in'},
     h('div',null,h('div',{class:'mw-brand on-dark'},logo?h('img',{src:logo,alt:name}):[mwIco('wheel'),h('span',{class:'mw-wm'},h('b',null,'Mutual Wheel'),h('small',null,'The Truck Experts'))]),h('p',null,'Truck parts, accessories and service since 1893.')),
     h('div',null,h('b',null,'Services'),svc.slice(0,6).map(s=>h('span',null,s.n))),
@@ -4331,7 +4410,7 @@ function mountaintop(C){
   const openLb=i=>{ const [f,c]=MT.projects[i]; lb.replaceChildren(h('button',{type:'button',class:'mt-lb-x','aria-label':'Close',onclick:()=>{lb.hidden=true;}},mtI('x')),h('figure',null,h('img',{src:MT_SITE+f,alt:c}),h('figcaption',null,c))); lb.hidden=false; };
   lb.addEventListener('click',e=>{ if(e.target===lb) lb.hidden=true; }); addEventListener('keydown',e=>{ if(e.key==='Escape') lb.hidden=true; });
   const projects=h('section',{class:'mt-sec mt-dark',id:'mt-projects'},h('div',{class:'mt-w'},head('Our projects',h('span',null,'See our ',h('em',null,'work')),'Kitchens, baths and one-of-a-kind designs from right here in the Dubuque area.'),
-    h('div',{class:'mt-pgrid'},MT.projects.map(([f,c],i)=>h('button',{type:'button',class:'mt-p rv p'+i,onclick:()=>openLb(i)},h('img',{src:MT_SITE+f,alt:c,loading:'lazy'}),h('span',null,c))))));
+    h('div',{class:'mt-pgrid'},MT.projects.map(([f,c],i)=>h('button',{type:'button',class:'mt-p rv p'+i,onclick:()=>openLb(i)},h('img',{src:MT_SITE+f,alt:c}),h('span',null,c))))));
   /* process */
   const steps=[['store','Visit the showroom','See slabs and samples in person and pick the surface that fits your space and budget.'],['ruler','Measure & template','We measure your space precisely so every edge and seam fits just right.'],['cpu','Precision fabrication','Your stone is cut on our state-of-the-art CNC equipment by experienced craftsmen.'],['check','Professional install','Our installers set your surfaces with care and leave you a space you will love.']];
   const process=h('section',{class:'mt-sec',id:'mt-process'},h('div',{class:'mt-w'},head('The Mountaintop process',h('span',null,'Create your ',h('em',null,'stunning'),' space'),'A proven process that treats every project as your unique vision.'),
@@ -4352,7 +4431,7 @@ function mountaintop(C){
       h('div',{class:'mt-hrs'},D3.map((d,i)=>h('div',{class:i===todayIx()?'on':null},h('span',null,d),h('b',null,hours[i]||'Closed')))),
       h('div',{class:'mt-cta'},h('a',{class:'mt-btn y',href:maps,target:'_blank',rel:'noopener'},mtI('pin'),'Get directions'),h('a',{class:'mt-btn ghost',href:tel},mtI('phone'),'Call us')),
       h('div',{class:'mt-soc'},h('a',{href:MT.social.facebook,target:'_blank',rel:'noopener','aria-label':'Facebook'},mtI('fb')),h('a',{href:MT.social.instagram,target:'_blank',rel:'noopener','aria-label':'Instagram'},mtI('ig')),h('a',{href:MT.social.youtube,target:'_blank',rel:'noopener','aria-label':'YouTube'},mtI('yt')))),
-    h('div',{class:'mt-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent(name+', '+full)+'&output=embed',title:'Map to '+name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}))));
+    h('div',{class:'mt-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent(name+', '+full)+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'}))));
   const foot=h('footer',{class:'mt-foot'},h('div',{class:'mt-w mt-foot-in'},h('img',{src:logo,alt:name}),h('p',null,'Bring the outdoors IN. Countertops and stone surfaces at '+full+'.'),h('small',null,'© '+new Date().getFullYear()+' Mountaintop Stoneworks, Inc.')));
   return h('div',{class:'mt'},nav,h('div',{class:'mt-welcome'},'Stop by our Dubuque showroom and see every slab in person. ',h('a',{href:tel},'Call '+phoneTxt)),hero,values,surfaces,why,projects,process,reviews,team,visit,foot,lb);
 }
@@ -4431,7 +4510,7 @@ function mountaintop2(C){
   const N=MT.projects.length; let wi=0, wt=0;
   const wSlides=MT.projects.map(([f,c],i)=>h('div',{class:'m2-ws'+(i?'':' on'),style:'background-image:url("'+MT_SITE+f+'")'}));
   const wCap=h('b',null,MT.projects[0][1]), wNum=h('span',{class:'m2-wnum'},'01'), wBar=h('i',{class:'m2-wbar'});
-  const thumbs=MT.projects.map(([f,c],i)=>h('button',{type:'button',class:'m2-wt'+(i?'':' on'),'aria-label':'Show '+c,onclick:()=>showW(i,true)},h('img',{src:MT_SITE+f,alt:'',loading:'lazy'})));
+  const thumbs=MT.projects.map(([f,c],i)=>h('button',{type:'button',class:'m2-wt'+(i?'':' on'),'aria-label':'Show '+c,onclick:()=>showW(i,true)},h('img',{src:MT_SITE+f,alt:''})));
   const showW=(i,user)=>{ wSlides[wi].classList.remove('on'); thumbs[wi].classList.remove('on'); wi=(i+N)%N; wSlides[wi].classList.add('on'); thumbs[wi].classList.add('on');
     wCap.textContent=MT.projects[wi][1]; wNum.textContent=String(wi+1).padStart(2,'0'); wBar.classList.remove('run'); void wBar.offsetWidth; wBar.classList.add('run');
     if(user){ clearInterval(wt); wt=setInterval(tickW,5000); } };
@@ -4459,7 +4538,7 @@ function mountaintop2(C){
   /* team */
   const bio=h('div',{class:'m2-bio',hidden:true,role:'dialog','aria-modal':'true'});
   const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
-  const face=(m,cls)=>m[2]?h('div',{class:cls},h('img',{src:m[2],alt:m[0],loading:'lazy',onerror:function(){this.replaceWith(h('span',{class:'m2-ini'},ini(m[0])));}})):h('div',{class:cls},h('span',{class:'m2-ini'},ini(m[0])));
+  const face=(m,cls)=>m[2]?h('div',{class:cls},h('img',{src:m[2],alt:m[0],onerror:function(){this.replaceWith(h('span',{class:'m2-ini'},ini(m[0])));}})):h('div',{class:cls},h('span',{class:'m2-ini'},ini(m[0])));
   const openBio=m=>{ bio.replaceChildren(h('div',{class:'m2-bio-card'},
       h('button',{type:'button',class:'m2-x',onclick:()=>{bio.hidden=true;},'aria-label':'Close'},mtI('x')),
       face(m,'m2-bio-ph'),
@@ -4481,7 +4560,7 @@ function mountaintop2(C){
       h('ul',{class:'m2-hrs'},D3.map((d,i)=>h('li',{class:i===todayIx()?'on':null},h('span',null,d),h('span',null,hours[i]||'Closed')))),
       h('div',{class:'m2-cta'},h('a',{class:'m2-btn light',href:maps,target:'_blank',rel:'noopener'},'Get directions',arrow()),h('a',{class:'m2-btn ghost',href:tel},'Call us')),
       h('div',{class:'m2-soc'},h('a',{href:MT.social.facebook,target:'_blank',rel:'noopener','aria-label':'Facebook'},mtI('fb')),h('a',{href:MT.social.instagram,target:'_blank',rel:'noopener','aria-label':'Instagram'},mtI('ig')),h('a',{href:MT.social.youtube,target:'_blank',rel:'noopener','aria-label':'YouTube'},mtI('yt')))),
-    h('div',{class:'m2-map'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent(name+', '+full)+'&output=embed',title:'Map to '+name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})));
+    h('div',{class:'m2-map'},h('iframe',{src:'https://www.google.com/maps?q='+encodeURIComponent(name+', '+full)+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'})));
   const foot=h('footer',{class:'m2-foot'},h('div',{class:'m2-w m2-foot-in'},h('img',{src:logo,alt:name}),h('nav',null,links()),h('small',null,'© '+new Date().getFullYear()+' Mountaintop Stoneworks, Inc. · '+full)));
   return h('div',{class:'m2'},nav,hero,stats,intro,surfaces,why,work,process,team,visit,foot,sheet,lb,bio);
 }
@@ -4585,7 +4664,7 @@ function cloudShop(C){
   let shop=null;
   if(C.items.length){
     const row=h('div',{class:'cl-row'},C.items.slice(0,16).map(i=>h('div',{class:'cl-prod rv'},
-      h('div',{class:'cl-prod-pic'},i.photo?h('img',{src:i.photo,alt:i.name,loading:'lazy'}):h('span',null,(i.group||C.name).slice(0,18))),
+      h('div',{class:'cl-prod-pic'},i.photo?h('img',{src:i.photo,alt:i.name}):h('span',null,(i.group||C.name).slice(0,18))),
       h('small',null,i.group||''),h('b',null,i.name),i.desc?h('p',null,short(i.desc,70)):null,i.price?h('span',{class:'cl-price'},i.price):null)));
     shop=h('section',{class:'cl-sec',id:'cl-shop'},h('div',{class:'cl-w'},h('h2',{class:'cl-h'},'Trending In Store'),row,
       h('p',{class:'cl-note'},'Stock changes often. Call ahead to check if your favorite is in.')));
@@ -4602,7 +4681,7 @@ function cloudShop(C){
     h('div',null,h('h2',{class:'cl-h left'},'Visit '+C.name),addrTxt?h('p',{class:'cl-addr'},addrTxt):null,
       C.hasHours?h('div',{class:'cl-hrs'},osHours(C).map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v)))):null,
       h('div',{class:'cl-hero-btns'},C.maps?h('a',{class:'cl-btn red',href:C.maps,target:'_blank',rel:'noopener'},'Get Directions'):null,C.tel?h('a',{class:'cl-btn line',href:C.tel},'Call '+C.phoneTxt):null)),
-    addrTxt?h('div',{class:'cl-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+C.name,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'})):null));
+    addrTxt?h('div',{class:'cl-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+C.name,referrerpolicy:'no-referrer-when-downgrade'})):null));
   const foot=h('footer',{class:'cl-foot'},h('div',{class:'cl-w cl-foot-in'},
     h('div',null,h('span',{class:'cl-name light'},C.name),addrTxt?h('p',null,addrTxt):null,C.phoneTxt?h('p',null,h('a',{href:C.tel||null},C.phoneTxt)):null,socials(C)),
     h('div',null,h('b',null,'Shop'),cats.slice(0,6).map(k=>jump('cl-shop',k)),jump('cl-visit','Hours & Location')),
@@ -4731,7 +4810,7 @@ function sunshine(C){
   const TH=C.x.then&&typeof C.x.then==='object'?C.x.then:{}; const thN=S(TH.n)||S(C.x.thenName), thL=S(TH.l)||S(C.x.thenLabel), thT=S(TH.t)||S(C.x.thenText);
   if(nowImg&&thN){
     const then=snBuilding(thN); then.classList.add('sn-tn-then'); then.innerHTML=then.innerHTML.replace('OPEN 6AM',S(C.x.thenSign)||'EST. 1942').replace('<svg viewBox="0 0 520 440">','<svg viewBox="0 30 520 390" preserveAspectRatio="xMidYMid slice">');
-    const wrap=h('div',{class:'sn-tn-box',style:'--p:62%'},h('img',{src:nowImg,alt:'Today',loading:'lazy'}),then,h('span',{class:'sn-tn-bar'},h('i',null,'‹ ›')),
+    const wrap=h('div',{class:'sn-tn-box',style:'--p:62%'},h('img',{src:nowImg,alt:'Today'}),then,h('span',{class:'sn-tn-bar'},h('i',null,'‹ ›')),
       h('span',{class:'sn-tn-tag l'},thL||'Then'),h('span',{class:'sn-tn-tag r'},'Today'));
     const rng=h('input',{type:'range',min:'0',max:'100',value:'62','aria-label':'Slide between then and now',oninput:e=>wrap.style.setProperty('--p',e.target.value+'%')});
     wrap.append(rng);
@@ -4759,7 +4838,7 @@ function sunshine(C){
   /* --- map with both locations --- */
   const locs=[{n:S(C.x.mainLabel)||'Downtown',t:name,a:[C.addr,C.city].filter(Boolean).join(', '),h:C.daysOpen===7&&C.hours.every(x=>x===C.hours[0])?'Every day, '+C.hours[0]:'',p:C.phoneTxt,tel:C.tel,extra:S(C.x.corner)}];
   if(west) locs.push({n:'West',t:S(west.n),a:S(west.a),h:S(west.h),p:S(west.p),tel:S(west.p)?'tel:+1'+S(west.p).replace(/\D/g,'').slice(-10):'',extra:''});
-  const mapFrame=h('iframe',{title:'Map',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'});
+  const mapFrame=h('iframe',{title:'Map',referrerpolicy:'no-referrer-when-downgrade'});
   const mapInfo=h('div',{class:'sn-map-info'}), mapTabs=h('div',{class:'sn-map-tabs',role:'tablist'});
   const showLoc=i=>{ const L=locs[i]; mapTabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i?'true':'false'));
     mapFrame.src='https://www.google.com/maps?q='+encodeURIComponent(L.t+', '+L.a)+'&output=embed';
@@ -4825,7 +4904,7 @@ function sunshine(C){
     h('ol',{class:'sn-tl rv'},story.map(e=>h('li',{class:S(e.hi)?'hi':null},h('b',null,S(e.y)),h('span',null,S(e.t))))))):null;
 
   const mos=[]; const nI=Math.max(gal.length,revs.length);
-  for(let i=0;i<nI;i++){ if(gal[i]) mos.push(h('figure',{class:'sn-mo-ph rv'},h('img',{src:gal[i].u,alt:gal[i].c||name,loading:'lazy'}),gal[i].c?h('figcaption',null,gal[i].c):null));
+  for(let i=0;i<nI;i++){ if(gal[i]) mos.push(h('figure',{class:'sn-mo-ph rv'},h('img',{src:gal[i].u,alt:gal[i].c||name}),gal[i].c?h('figcaption',null,gal[i].c):null));
     const r=revs[i]; if(r) mos.push(h('figure',{class:'sn-mo-rv rv c'+(i%3)},h('span',{class:'sn-stars'},[0,1,2,3,4].map(()=>snIc('star',15,'sn-st'))),h('blockquote',null,'\u201c'+S(r.t)+'\u201d'),h('figcaption',null,S(r.n),S(r.s)?h('small',null,' on '+S(r.s)):null))); }
   const revSec=mos.length?h('section',{class:'sn-sec sun sn-wv',id:'s-reviews'},h('div',{class:'sn-wrap'},
     h('div',{class:'sn-head rv'},h('span',{class:'sn-kick'},'Photos and reviews'),h('h2',null,S(C.x.revTitle)||'Neighbors love it here'),rating?h('p',null,String(rating.v)+' stars from '+Number(rating.n).toLocaleString('en-US')+' '+(S(rating.src)||'reviews')+'. Big plates, hot coffee and a room full of neighbors.'):null),
@@ -4963,7 +5042,7 @@ function realty(C){
       h('form',{class:'rt-hsearch',onsubmit:e=>{ e.preventDefault(); sQ.value=hq.value; if(htype.value!=='Any type') sType.value=htype.value; location.hash='search'; }},hq,htype,h('button',{type:'submit',class:'rt-btn gold'},'Search Homes')),
       langs.length?h('div',{class:'rt-langs'},h('span',null,'Speaks'),langs.map(l=>h('b',{lang:S(l.code)||null},S(l.native)||S(l.n)))):null,
       h('div',{class:'rt-hero-btns'},btn('line',null,'What Is My Home Worth?',false,go('r-value')),btn('line',null,'Schedule a Consultation',false,go('r-consult')))));
-  const card=(k,t,p,label,href,ext,onclick,img)=>{ const c=h('button',{type:'button',class:'rt-card',onclick},h('img',{class:'rt-card-img',src:img,alt:'',loading:'lazy'}),h('div',{class:'rt-card-in'},h('h3',null,t),h('p',null,p),h('span',{class:'rt-card-go'},label,ico('arrow',14,'')))); return c; };
+  const card=(k,t,p,label,href,ext,onclick,img)=>{ const c=h('button',{type:'button',class:'rt-card',onclick},h('img',{class:'rt-card-img',src:img,alt:''}),h('div',{class:'rt-card-in'},h('h3',null,t),h('p',null,p),h('span',{class:'rt-card-go'},label,ico('arrow',14,'')))); return c; };
   const intro=h('section',{class:'rt-intro',id:'r-intro'},h('div',{class:'rt-wrap rt-intro-in2'},
     photo?h('img',{class:'rt-intro-ph rv',src:photo,alt:person+', '+firm}):null,
     h('div',{class:'rv'},h('span',{class:'rt-kick'},'Meet your REALTOR®'),h('h2',null,person),h('p',{class:'rt-firm-line'},firm),
@@ -5056,7 +5135,7 @@ function realty(C){
   /* ---------- proof: just sold and reviews, shown only when there are real ones ---------- */
   const revs=C.reviews.slice(0,6);
   const proof=(sold.length||revs.length)?h('section',{class:'rt-sec',id:'r-proof'},h('div',{class:'rt-wrap'},
-    sold.length?[head('Recent results','Just sold'),h('div',{class:'rt-sold'},sold.map(x=>h('div',{class:'rt-sold-i rv'},okUrl(x.p)?h('img',{src:okUrl(x.p),alt:'',loading:'lazy'}):h('div',{class:'rt-sold-ph'}),h('span',{class:'rt-sold-tag'},S(x.s)||'Sold'),h('b',null,S(x.a)),S(x.d)?h('small',null,S(x.d)):null)))]:null,
+    sold.length?[head('Recent results','Just sold'),h('div',{class:'rt-sold'},sold.map(x=>h('div',{class:'rt-sold-i rv'},okUrl(x.p)?h('img',{src:okUrl(x.p),alt:''}):h('div',{class:'rt-sold-ph'}),h('span',{class:'rt-sold-tag'},S(x.s)||'Sold'),h('b',null,S(x.a)),S(x.d)?h('small',null,S(x.d)):null)))]:null,
     revs.length?[head('Reviews','What clients say',C.reviewsSource||'',sold.length?'rt-mt':''),h('div',{class:'rt-revs'},revs.map(r=>h('figure',{class:'rt-rev rv'},h('div',{class:'rt-stars','aria-label':r.stars+' out of 5 stars'},'★'.repeat(r.stars||5)),h('blockquote',null,r.text),h('figcaption',null,r.name))))]:null)):null;
 
   /* ---------- areas with short guides ---------- */
@@ -5124,7 +5203,7 @@ function realty(C){
   const featured=h('section',{class:'rt-sec gray',id:'r-featured'},h('div',{class:'rt-wrap'},
     head('Featured listings','Homes for sale in the '+areaTxt+' area'),
     h('div',{class:'rt-ftabs',role:'tablist'},['For Sale','Sold'].map((t,i)=>{ const b=h('button',{type:'button',role:'tab',class:i?'':'on','aria-selected':i?'false':'true'},t); b.onclick=()=>{ b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b?'true':'false');}); }; return b; }),h('a',{class:'rt-viewall',href:'#search'},'View All')),
-    LST.length?h('div',{class:'rt-lgrid'},LST.map(l=>h('a',{class:'rt-lcard rv',href:okUrl(l.u)||site||'#search',target:okUrl(l.u)||site?'_blank':null,rel:'noopener'},h('div',{class:'rt-lph'},h('img',{src:okUrl(l.p),alt:S(l.a),loading:'lazy'}),h('span',null,S(l.s)||'For Sale')),h('div',{class:'rt-lb'},h('b',null,S(l.price)),h('span',null,S(l.a)),S(l.d)?h('small',null,S(l.d)):null))))
+    LST.length?h('div',{class:'rt-lgrid'},LST.map(l=>h('a',{class:'rt-lcard rv',href:okUrl(l.u)||site||'#search',target:okUrl(l.u)||site?'_blank':null,rel:'noopener'},h('div',{class:'rt-lph'},h('img',{src:okUrl(l.p),alt:S(l.a)}),h('span',null,S(l.s)||'For Sale')),h('div',{class:'rt-lb'},h('b',null,S(l.price)),h('span',null,S(l.a)),S(l.d)?h('small',null,S(l.d)):null))))
       :h('div',{class:'rt-lempty rv'},h('div',null,h('b',null,'Live MLS listings'),h('p',null,'New listings, price changes and open houses from the MLS show here automatically once the IDX feed is connected.')),
         h('div',{class:'rt-row'},h('a',{class:'rt-btn dark',href:'#search'},'Search All Homes'),site?btn('outline',site,'Browse All Listings',true):null))));
 
@@ -5141,7 +5220,7 @@ function realty(C){
         h('div',{class:'rt-fg'},field('Min price',sMin),field('Max price',sMax),field('Beds',sBeds),field('Baths',sBaths),field('Property type',sType,true),field('Acreage / land',sAcre,true)),
         h('button',{type:'submit',class:'rt-btn gold'},'Show Matching Homes'),
 ),
-      h('div',{class:'rt-smap'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&z=11&output=embed',title:'Map of the search area',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}))),
+      h('div',{class:'rt-smap'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&z=11&output=embed',title:'Map of the search area',referrerpolicy:'no-referrer-when-downgrade'}))),
     h('div',{class:'rt-alert rv'},h('div',null,h('span',{class:'rt-kick'},'Saved search'),h('h3',null,'Get new listings before anyone else'),h('p',null,'Save this search and '+first+' will send you new homes that match, price drops and open houses.')),
       h('form',{class:'rt-alert-f',novalidate:true,onsubmit:e=>{ e.preventDefault(); if(!aN.value.trim()||!aE.value.trim()){ aOk.hidden=false; aOk.textContent='Please add your name and email.'; return; } send('Saved search and listing alerts for '+aN.value,['Please send me listing alerts ('+aF.value.toLowerCase()+') for this search:'].concat(filters(),['',aN.value,aE.value])); aOk.hidden=false; aOk.textContent='Saved! You will start getting matching homes by email.'; }},
         h('div',{class:'rt-fg'},field('Name',aN),field('Email',aE),field('How often',aF,true)),h('button',{type:'submit',class:'rt-btn dark'},'Save Search & Get Alerts'),h('p',{class:'rt-unsub dark'},'Unsubscribe at any time. ',h('a',{href:'#privacy'},'View our Privacy Policy'),'.'),aOk))));
@@ -5212,13 +5291,13 @@ function realty(C){
   /* ---------- home sections laid out like the reference site ---------- */
   const IMGS=['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1800&q=75','https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=75','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=75','https://images.unsplash.com/photo-1758448756207-54505680d130?auto=format&fit=crop&w=1800&q=75','https://images.unsplash.com/photo-1706808849777-96e0d7be3bb7?auto=format&fit=crop&w=1800&q=75','https://images.unsplash.com/photo-1761013320045-d29e4f10bcbc?auto=format&fit=crop&w=1800&q=75'];
   const G2=guides.length?guides:areas.map(n=>({n,t:''}));
-  const areaPanels=G2.length?h('section',{class:'rt-apanels'},G2.slice(0,2).map((g,i)=>{ const im=h('img',{src:areaImg(g.n,IMGS[i]),alt:'',loading:'lazy'}); im.onerror=()=>{ im.src=IMGS[2]; };
+  const areaPanels=G2.length?h('section',{class:'rt-apanels'},G2.slice(0,2).map((g,i)=>{ const im=h('img',{src:areaImg(g.n,IMGS[i]),alt:''}); im.onerror=()=>{ im.src=IMGS[2]; };
     return h('div',{class:'rt-apanel'},im,h('div',{class:'rt-apanel-in rv'},h('h2',null,S(g.n)),S(g.t)?h('p',null,S(g.t)):null,h('a',{class:'rt-btn line',href:'#search',onclick:()=>{ sQ.value=S(g.n)+', IA'; }},'Search Homes in '+S(g.n)))); })):null;
-  const whoBand=h('section',{class:'rt-who'},h('img',{class:'rt-who-bg',src:IMGS[3],alt:'',loading:'lazy'}),h('div',{class:'rt-wrap rt-who-in rv'},
+  const whoBand=h('section',{class:'rt-who'},h('img',{class:'rt-who-bg',src:IMGS[3],alt:''}),h('div',{class:'rt-wrap rt-who-in rv'},
     h('span',{class:'rt-kick'},'Who I am'),h('h2',null,'Local. Honest. On your side.'),h('p',null,String(C.about||'').split('\n').slice(-1)[0]),h('a',{class:'rt-btn solid',href:'#about'},'Meet '+first)));
   const bestHead=h('div',{class:'rt-wrap rt-best-h rv'},h('span',{class:'rt-kick'},'Simply the best'),h('h2',null,'The right home is closer than you think.'));
   const guidesHome=G2.length?h('section',{class:'rt-sec gray'},h('div',{class:'rt-wrap'},head('Neighborhoods','Our local market guides'),
-    h('div',{class:'rt-mguides'},G2.slice(0,4).map((g,i)=>h('a',{class:'rt-mguide rv',href:'#neighborhoods'},h('img',{src:areaImg(g.n,IMGS[(i+2)%6]),alt:'',loading:'lazy'}),h('div',null,h('h3',null,S(g.n)),h('span',null,'Learn More',ico('arrow',13,'')))))))):null;
+    h('div',{class:'rt-mguides'},G2.slice(0,4).map((g,i)=>h('a',{class:'rt-mguide rv',href:'#neighborhoods'},h('img',{src:areaImg(g.n,IMGS[(i+2)%6]),alt:''}),h('div',null,h('h3',null,S(g.n)),h('span',null,'Learn More',ico('arrow',13,'')))))))):null;
   const trust=h('section',{class:'rt-sec'},h('div',{class:'rt-wrap rt-bio'},photo?h('img',{class:'rt-bio-ph rv',src:photo,alt:pTitle+', '+firm}):null,
     h('div',{class:'rv'},h('span',{class:'rt-kick'},'REALTOR\u00ae'),h('h2',null,pTitle),h('p',{class:'rt-firm-line'},firm),h('p',{class:'rt-bio-t'},String(C.about||'').split('\n')[0]),
       h('ul',{class:'rt-trust'},[['Trusted agent','Clear answers and honest advice at every step.'],['Local expert','Lives in the '+areaTxt+' area and knows the neighborhoods.'],['Prompt response','Calls, texts and emails answered fast.']].map(([t,d])=>h('li',null,h('b',null,t),h('span',null,d)))),
@@ -5510,7 +5589,7 @@ function rollin(C){
 
   // roll tour: sticky steps with a big circular photo
   const imgs=steps.map((s,i)=>u(P['s'+(i+1)],1400));
-  const big=h('div',{class:'ri-disc'},imgs.map((src,i)=>src?h('img',{src,alt:steps[i][0],class:i?null:'on',loading:'lazy'}):h('span')),h('svg',{}));
+  const big=h('div',{class:'ri-disc'},imgs.map((src,i)=>src?h('img',{src,alt:steps[i][0],class:i?null:'on'}):h('span')),h('svg',{}));
   const prog=document.createElementNS('http://www.w3.org/2000/svg','svg'); prog.setAttribute('viewBox','0 0 100 100'); prog.setAttribute('class','ri-prog');
   const pc=document.createElementNS('http://www.w3.org/2000/svg','circle'); [['cx',50],['cy',50],['r',48]].forEach(a=>pc.setAttribute(...a)); prog.append(pc); big.lastChild.replaceWith(prog);
   const num=h('b',{class:'ri-num'},'01');
@@ -5605,7 +5684,7 @@ function rollinCatering(C){
   const card=h('div',{class:'ri-fcard rv',id:'ri-form'},h('h2',null,'Catering inquiry'),h('p',{class:'ri-fsub'},'Takes about a minute.'),form);
   const body=h('section',{class:'ri-cbody'},h('div',{class:'ri-w ri-cgrid'},h('div',{class:'ri-cleft'},h('p',{class:'ri-kick'},'How it works'),h('h2',{class:'ri-h2'},'Three easy steps'),how,
       h('div',{class:'ri-cdirect rv'},h('h3',null,'Rather talk it through?'),h('p',null,'Call, text or message us anytime.'),riContact(C,'light')),
-      h('div',{class:'ri-cphotos'},['hero2','hero3'].map(k=>u(P[k])?h('div',{class:'rv'},h('img',{src:u(P[k]),alt:'Rolled ice cream',loading:'lazy'})):null))),card));
+      h('div',{class:'ri-cphotos'},['hero2','hero3'].map(k=>u(P[k])?h('div',{class:'rv'},h('img',{src:u(P[k]),alt:'Rolled ice cream'})):null))),card));
   const foot=riFoot(C);
   return h('div',{class:'ri ri-catpage'},nav,h('main',null,hero,body),foot);
 }
@@ -6507,7 +6586,7 @@ function indMenu(C){
   const counter=h('span',{class:'im-count'});
   const pgOf=t=>{ const it=IM_MENU.find(m=>m.sec===t); return it?it.pg:1; };
   const cats=[['samosa','Appetizers','Appetizers'],['biryani','Biryani','Biryani & Rice'],['naan','Breads','Breads'],['paneer','Vegetarian','Paneer & Vegetable'],['veg-thali-l','Lunch','Lunch: Meat Luncheon'],['soup','Soups','Soups'],['gulab','Desserts','Desserts']];
-  const tabs=cats.map(([img,t,sec])=>{ const b=h('button',{type:'button',class:'im-cat',onclick:()=>jump(pgOf(sec))},h('span',null,h('img',{src:IM_IMG(img),alt:'',loading:'lazy'})),h('b',null,t)); b._sec=sec; return b; });
+  const tabs=cats.map(([img,t,sec])=>{ const b=h('button',{type:'button',class:'im-cat',onclick:()=>jump(pgOf(sec))},h('span',null,h('img',{src:IM_IMG(img),alt:''})),h('b',null,t)); b._sec=sec; return b; });
   function ui(){ prevB.disabled=s<=0; nextB.disabled=s>=maxS();
     const on=two?[Lp(s),Rp(s)]:[Rp(s)]; const real=on.filter(x=>x!=null&&x>=1&&x<LAST());
     counter.textContent=real.length?real.map(x=>IM_PAGES[x].t.split(' · ')[0]).join(' · '):(Rp(s)===0?'Cover':'Thank you');
@@ -6538,10 +6617,10 @@ function indMenu(C){
 
   const rows=osHours(C), mapQ=[C.name,C.addr,city].filter(Boolean).join(', ');
   const foot=h('footer',{class:'im-foot',id:'im-visit'},h('div',{class:'im-w im-foot-in'},
-    h('div',null,h('img',{src:IM_IMG('logo'),alt:brand,class:'im-foot-logo',loading:'lazy'})),
+    h('div',null,h('img',{src:IM_IMG('logo'),alt:brand,class:'im-foot-logo'})),
     h('div',null,h('p',{class:'im-script'},'find us'),C.addr||city?h('p',null,[C.addr,city].filter(Boolean).join(', ')):null,C.tel?h('p',null,h('a',{href:C.tel},C.phoneTxt)):null,C.email?h('p',null,h('a',{href:'mailto:'+C.email},C.email)):null,
       C.hasHours?h('div',{class:'im-foot-hrs'},rows.map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v)))):null),
-    mapQ?h('iframe',{class:'im-map',title:'Map to '+brand,loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',src:'https://www.google.com/maps?q='+encodeURIComponent(mapQ)+'&output=embed'}):null),
+    mapQ?h('iframe',{class:'im-map',title:'Map to '+brand,referrerpolicy:'no-referrer-when-downgrade',src:'https://www.google.com/maps?q='+encodeURIComponent(mapQ)+'&output=embed'}):null),
     h('div',{class:'im-w im-foot-row'},h('span',null,'© '+new Date().getFullYear()+' '+name+(city?' · '+city:'')),h('span',null,'All of our food is cooked with various different spices and we are not responsible for any allergens. Some section photos are stock (Unsplash).')));
 
   const page=h('div',{class:'demo im'},nav,hero,dishes,menuSec,foot,zv,loyBox);
@@ -6788,7 +6867,7 @@ function andShawarma(C){
   /* ---------- chef created: horizontal gallery ---------- */
   const sig=AS_MENU.filter(i=>/^Chef Created/.test(i.g));
   const track=h('div',{class:'as-track'},sig.map((it,i)=>h('article',{class:'as-card','data-cursor':'View',tabindex:'0',role:'button','aria-label':'View '+it.n,onclick:()=>openDish(it),onkeydown:e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openDish(it); } }},
-    h('div',{class:'as-card-pic'},h('img',{src:it.img,alt:it.n,loading:'lazy',width:'1200',height:'800'})),
+    h('div',{class:'as-card-pic'},h('img',{src:it.img,alt:it.n,width:'1200',height:'800'})),
     h('div',{class:'as-card-t'},h('small',null,String(i+1).padStart(2,'0')+' · '+it.g.replace('Chef Created ','').replace(/s$/,'')),h('h3',null,it.n),h('p',null,it.d),h('b',null,money(it.p))))));
   const signature=h('section',{class:'as-sig',id:'as-signature'},h('div',{class:'as-sig-pin'},
     h('div',{class:'as-sig-head'},h('p',{class:'as-kicker'},h('i'),'Chef created'),h('h2',null,words('The ones everybody'),' ',words('orders twice.','it')),h('p',{class:'as-sig-hint'},fine?'Keep scrolling. Click any dish for a closer look.':'Swipe across. Tap any dish for a closer look.')),
@@ -6871,9 +6950,9 @@ function andShawarma(C){
         h('a',{href:'https://squareup.com/gift/MLQBMG9YV4DM7/order',target:'_blank',rel:'noopener'},svg(IC.gift,20),h('span',null,h('b',null,'Gift cards'),'Send a crave to someone'))),
       h('div',{class:'as-social'},[['https://www.instagram.com/andshawarma/',igSvg,'Instagram'],['https://www.facebook.com/andshawarma',fbSvg,'Facebook'],['https://www.tiktok.com/@andshawarma',ttSvg,'TikTok']].map(([u,d,t])=>h('a',{href:u,target:'_blank',rel:'noopener','aria-label':t},svg(d,20))))),
     h('div',{class:'as-visit-r as-fade'},C.hasHours?h('div',{class:'as-hours'},h('p',null,svg(IC.clock,18),'Hours'),rows.map(r=>h('div',{class:r.today?'on':null},h('span',null,r.days),h('span',null,r.v)))):null,
-      h('iframe',{class:'as-map',title:'Map to And Shawarma',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade',src:'https://www.google.com/maps?q='+encodeURIComponent('And Shawarma, 15918 Shady Grove Rd, Gaithersburg, MD 20877')+'&output=embed'}))));
+      h('iframe',{class:'as-map',title:'Map to And Shawarma',referrerpolicy:'no-referrer-when-downgrade',src:'https://www.google.com/maps?q='+encodeURIComponent('And Shawarma, 15918 Shady Grove Rd, Gaithersburg, MD 20877')+'&output=embed'}))));
 
-  const foot=h('footer',{class:'as-foot'},h('div',{class:'as-w as-foot-in'},h('img',{src:AS_IMG('logo-light'),alt:'&Shawarma Mediterranean Crave',class:'as-foot-logo',width:'826',height:'236',loading:'lazy'}),
+  const foot=h('footer',{class:'as-foot'},h('div',{class:'as-w as-foot-in'},h('img',{src:AS_IMG('logo-light'),alt:'&Shawarma Mediterranean Crave',class:'as-foot-logo',width:'826',height:'236'}),
     h('div',{class:'as-foot-big','aria-hidden':'true'},'Crave it. ',h('em',null,'Build it.')),
     h('div',{class:'as-foot-row'},h('span',null,'© '+new Date().getFullYear()+' And Shawarma · '+town),h('a',{class:'as-btn red sm',href:AS_ORDER,target:'_blank',rel:'noopener'},'Order online'))));
 
