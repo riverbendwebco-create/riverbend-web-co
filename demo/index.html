@@ -1299,12 +1299,12 @@ body.t-osl{background:#F4F6F2}
 .osl-sec-paper{padding-top:0}
 .osl-paper{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px rgba(14,42,33,.07)}
 .osl-paper-in{padding:36px 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:8px 48px}
-.osl-q{grid-column:1;min-width:0;margin-bottom:12px}.osl-q h3,.osl-ans h3{font:800 .78rem/1 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.osl-qs{grid-column:1;min-width:0}.osl-q{min-width:0;margin-bottom:22px}.osl-q h3,.osl-ans h3{font:800 .78rem/1 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
 .osl-chips{display:flex;flex-wrap:wrap;gap:8px}
 .osl-chip{font:700 .93rem/1 var(--hf);padding:12px 16px;border-radius:var(--r);border:1.5px solid rgba(23,32,29,.22);background:#fff;color:var(--ink);cursor:pointer;transition:background .12s,color .12s,border-color .12s;white-space:pre;max-width:100%}
 .osl-chip:hover:not(:disabled){border-color:var(--fo)}.osl-chip.on{background:var(--fo);border-color:var(--fo);color:#fff}.osl-chip:disabled{opacity:.4;cursor:not-allowed}
 .osl-tn{font-size:.9rem;color:var(--mut);margin-top:10px}
-.osl-ans{grid-column:2;grid-row:1 / span 3;min-width:0;background:var(--ow);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;align-self:start}
+.osl-ans{grid-column:2;grid-row:1;min-width:0;background:var(--ow);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;align-self:start}
 .osl-rcpt{display:grid;gap:8px;margin:0 0 14px}.osl-rl{display:flex;justify-content:space-between;gap:12px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line)}.osl-rl.t{font:800 1.2rem/1.2 var(--hf);border-bottom:0;padding-top:4px;color:var(--fo)}
 .osl-say{font-size:.98rem;font-style:italic;color:var(--mut);margin-bottom:16px}
 .osl-fine2{font-size:.8rem;color:var(--mut);margin-top:12px}
@@ -1329,9 +1329,20 @@ body.t-osl{background:#F4F6F2}
 @media (max-width:900px){
 .osl-hero-in{grid-template-columns:1fr;gap:30px}.osl-hero-a{max-width:460px;margin:0 auto;width:100%}
 .osl-board-in{grid-template-columns:1fr;padding:26px 22px 30px}.osl-col,.osl-col:first-child,.osl-pz{grid-column:1;grid-row:auto}
-.osl-paper-in{grid-template-columns:minmax(0,1fr);padding:26px 22px}.osl-ans{grid-column:1;grid-row:auto;margin-top:8px}
+.osl-paper-in{grid-template-columns:minmax(0,1fr);padding:26px 22px}.osl-ans{grid-column:1;grid-row:auto;margin-top:8px}.osl-qs{grid-column:1}
 .osl-subj,.osl-rvs{grid-template-columns:1fr}.osl-2c{grid-template-columns:1fr}.osl-links{display:none}.osl-nav .osl-btn-sm{margin-left:auto}}
 @media (max-width:560px){.osl-wrap{width:calc(100% - 32px)}.osl-sec{padding:56px 0}.osl-hero{padding:40px 0 48px}.osl-brand{font-size:1rem}.osl-pzh,.osl-pzr{grid-template-columns:1fr 72px 72px}.osl-foot em{margin-left:0}.osl-btn{padding:14px 18px}.osl-hrs .osl-paper-in{padding:22px 20px}}
+.osl-ic{flex:none;vertical-align:-4px}
+.osl-rule{width:64px;height:12px;margin-bottom:16px;background:repeating-linear-gradient(90deg,var(--brick) 0 2px,transparent 2px 8px) 0 100%/100% 7px no-repeat,repeating-linear-gradient(90deg,var(--brick) 0 2px,transparent 2px 16px) 0 100%/100% 12px no-repeat,linear-gradient(var(--brick),var(--brick)) 0 100%/100% 2px no-repeat}
+.osl-head-w .osl-rule{--brick:#F2B84B}.osl-visit .osl-head-w .osl-rule{--brick:#A5402F}
+.osl-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px}.osl-facts li{display:flex;align-items:center;gap:9px;font:600 .93rem/1 var(--bf);color:#DCE8E2}.osl-facts svg{color:var(--acc)}
+.osl-col h3{display:flex;align-items:center;gap:10px}.osl-col h3 svg{color:var(--brick)}
+.osl-note{display:inline-block;border:1.5px dashed var(--brick);border-radius:var(--r);padding:8px 12px;background:#FFF6F3;margin:12px 0 0}
+.osl-pv{width:150px;margin:0 auto 14px}.osl-pv svg{display:block;width:100%;height:auto}
+.osl-ci{width:46px;height:46px;border-radius:var(--r);background:rgba(242,184,75,.14);color:var(--acc);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.osl-fry-in svg{flex:none}
+.osl-hrs h3{display:flex;align-items:center;gap:8px}.osl-hrs h3 svg{color:var(--brick)}
+.osl-dis{opacity:.8}
 /* marketing tab theme */
 .mk-oldschool{font-family:'DM Sans',system-ui,sans-serif;background:#F4F6F2;color:#17201D}
 .mk-oldschool .mp-bar{background:#fff;border-bottom:1px solid rgba(23,32,29,.13)}.mk-oldschool .mp-brand{color:#0E2A21;font-family:'Manrope',sans-serif;font-weight:800}.mk-oldschool .mp-back{color:#A5402F;font-weight:700}
@@ -10925,24 +10936,48 @@ function oldschool(C){
   const G=groups(C.items,'Menu');
   const notes=(x.groupNotes&&typeof x.groupNotes==='object')?x.groupNotes:{};
 
-  /* illustration: a brick schoolhouse with a bell tower (original artwork) */
-  const bricks='<pattern id="oslbr" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#A5402F"/><path d="M0 .5H36M0 9.5H36M0 .5V9.5M18 9.5V18M0 18H36" stroke="#7E2E22" stroke-width="1.6" fill="none"/></pattern>';
-  const win=(wx,wy,w,hh)=>'<g><rect x="'+(wx-4)+'" y="'+(wy-4)+'" width="'+(w+8)+'" height="'+(hh+8)+'" rx="3" fill="#F4F6F1"/><rect x="'+wx+'" y="'+wy+'" width="'+w+'" height="'+hh+'" rx="2" fill="#F7C65A"/><path d="M'+(wx+w/2)+' '+wy+'V'+(wy+hh)+'M'+wx+' '+(wy+hh/2)+'H'+(wx+w)+'" stroke="#F4F6F1" stroke-width="3"/></g>';
-  const art=raw('<svg class="osl-art" viewBox="0 0 480 420" role="img" aria-label="Illustration of a brick schoolhouse with a bell tower"><defs>'+bricks
-    +'<linearGradient id="oslsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13303A"/><stop offset=".62" stop-color="#2F5560"/><stop offset="1" stop-color="#D98A3A"/></linearGradient>'
-    +'<radialGradient id="oslglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F7C65A" stop-opacity=".55"/><stop offset="1" stop-color="#F7C65A" stop-opacity="0"/></radialGradient></defs>'
-    +'<rect width="480" height="420" rx="22" fill="url(#oslsky)"/>'
-    +'<g fill="#F4F6F1" opacity=".85"><circle cx="60" cy="50" r="1.8"/><circle cx="120" cy="86" r="1.4"/><circle cx="410" cy="60" r="2"/><circle cx="440" cy="120" r="1.4"/><circle cx="360" cy="30" r="1.5"/><circle cx="28" cy="130" r="1.4"/></g>'
-    +'<circle cx="240" cy="300" r="210" fill="url(#oslglow)"/>'
-    +'<rect x="0" y="360" width="480" height="60" fill="#22372C"/><path d="M0 360H480" stroke="#2E4A39" stroke-width="3"/>'
-    +'<g class="osl-tower"><rect x="206" y="52" width="68" height="92" fill="url(#oslbr)"/><polygon points="196,56 240,10 284,56" fill="#33393F"/><rect x="196" y="52" width="88" height="8" fill="#F4F6F1"/><rect x="221" y="70" width="38" height="52" rx="19" fill="#1A1F22"/>'
-    +'<g><path d="M240 76c-9 0-13 8-13 17v7h26v-7c0-9-4-17-13-17z" fill="#E8B33A"/><rect x="224" y="99" width="32" height="5" rx="2.5" fill="#C8921F"/><circle cx="240" cy="108" r="4" fill="#C8921F"/><circle cx="240" cy="74" r="3" fill="#C8921F"/></g></g>'
-    +'<rect x="78" y="168" width="324" height="194" fill="url(#oslbr)"/><polygon points="66,172 240,112 414,172" fill="#33393F"/><rect x="66" y="168" width="348" height="9" fill="#F4F6F1"/><rect x="78" y="352" width="324" height="10" fill="#7E2E22"/>'
-    +win(112,196,38,48)+win(172,196,38,48)+win(270,196,38,48)+win(330,196,38,48)
-    +win(106,290,44,52)+win(330,290,44,52)
-    +'<rect x="160" y="250" width="160" height="30" rx="3" fill="#1F3B33" stroke="#F4F6F1" stroke-width="2.5"/><text x="240" y="271" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="13" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#F4F6F1">Old School Saloon</text>'
-    +'<path d="M210 362V312a30 30 0 0 1 60 0v50z" fill="#5B3A24"/><path d="M240 284v78" stroke="#3E2616" stroke-width="2.5"/><circle cx="229" cy="338" r="2.6" fill="#E8B33A"/><circle cx="251" cy="338" r="2.6" fill="#E8B33A"/>'
-    +'<rect x="196" y="362" width="88" height="8" fill="#9AA3A8"/><rect x="186" y="370" width="108" height="8" fill="#8A9398"/>'
+  /* small static icons used around the page */
+  const IC={
+    pencil:'<path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/>',
+    brick:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/>',
+    door:'<path d="M6 21V8a6 6 0 0 1 12 0v13M4 21h16M12 8v13"/>',
+    bag:'<path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/>',
+    burger:'<path d="M4 11a8 6 0 0 1 16 0H4zM3 14h18M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>',
+    fries:'<path d="M6 10l1.5 10h9L18 10H6zM8 10V4M11 10V3M14 10V4M17 10V5"/>',
+    pizza:'<path d="M3 7a16 16 0 0 1 18 0l-9 14L3 7z"/><circle cx="10" cy="10" r="1.2"/><circle cx="14" cy="11" r="1.2"/><circle cx="12" cy="15" r="1.2"/>',
+    fish:'<path d="M3 12c4-6 11-6 15 0-4 6-11 6-15 0zM18 12l3-3v6l-3-3z"/><circle cx="8" cy="11" r=".8"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4l2-2zM10 21h4"/>',
+    ruler:'<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v4M10 8v3M14 8v4M18 8v3"/>'};
+  const icn=(k,sz)=>raw('<svg class="osl-ic" viewBox="0 0 24 24" width="'+(sz||22)+'" height="'+(sz||22)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>');
+  const rule=()=>h('div',{class:'osl-rule','aria-hidden':'true'});
+
+  /* illustration: a two-story schoolhouse with upstairs balconies, drawn from listing details (not a photo) */
+  const bricks='<pattern id="oslbr" width="30" height="15" patternUnits="userSpaceOnUse"><rect width="30" height="15" fill="#9C4333"/><path d="M0 .5H30M0 7.5H30M0 .5V7.5M15 7.5V15M0 15H30" stroke="#7B3125" stroke-width="1.3" fill="none"/></pattern>';
+  const win=(wx,wy,w,hh,lit)=>'<g><rect x="'+(wx-3)+'" y="'+(wy-3)+'" width="'+(w+6)+'" height="'+(hh+6)+'" fill="#EDEFE9"/><rect x="'+wx+'" y="'+wy+'" width="'+w+'" height="'+hh+'" fill="'+(lit?'#F4C766':'#2B4A52')+'"/><path d="M'+(wx+w/2)+' '+wy+'V'+(wy+hh)+'M'+wx+' '+(wy+hh*.42)+'H'+(wx+w)+'" stroke="#EDEFE9" stroke-width="2.4"/></g>';
+  const balc=bx=>'<g><rect x="'+bx+'" y="150" width="58" height="52" fill="#F4C766"/><rect x="'+(bx-3)+'" y="147" width="64" height="58" fill="none" stroke="#EDEFE9" stroke-width="4"/><path d="M'+(bx+29)+' 150v52" stroke="#EDEFE9" stroke-width="2.4"/><rect x="'+(bx-12)+'" y="203" width="82" height="7" fill="#3A3F44"/><path d="M'+(bx-8)+' 203V184M'+(bx+3)+' 203V184M'+(bx+14)+' 203V184M'+(bx+25)+' 203V184M'+(bx+36)+' 203V184M'+(bx+47)+' 203V184M'+(bx+58)+' 203V184M'+(bx+66)+' 203V184" stroke="#3A3F44" stroke-width="2.4"/><rect x="'+(bx-12)+'" y="182" width="82" height="3.5" fill="#3A3F44"/></g>';
+  const art=raw('<svg class="osl-art" viewBox="0 0 480 420" role="img" aria-label="Illustration of a two-story brick schoolhouse with upstairs balconies"><defs>'+bricks
+    +'<linearGradient id="oslsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17323B"/><stop offset=".65" stop-color="#355B63"/><stop offset="1" stop-color="#C98B47"/></linearGradient>'
+    +'<radialGradient id="oslglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F4C766" stop-opacity=".4"/><stop offset="1" stop-color="#F4C766" stop-opacity="0"/></radialGradient></defs>'
+    +'<rect width="480" height="420" fill="url(#oslsky)"/>'
+    +'<circle cx="240" cy="270" r="230" fill="url(#oslglow)"/>'
+    +'<g fill="#EDEFE9" opacity=".8"><circle cx="52" cy="46" r="1.6"/><circle cx="118" cy="82" r="1.3"/><circle cx="420" cy="52" r="1.8"/><circle cx="446" cy="116" r="1.3"/><circle cx="352" cy="28" r="1.4"/></g>'
+    /* trees */
+    +'<g fill="#1F3B2F"><ellipse cx="36" cy="300" rx="34" ry="62"/><ellipse cx="452" cy="296" rx="34" ry="66"/></g><g fill="#2A4D3C"><ellipse cx="44" cy="318" rx="26" ry="48"/><ellipse cx="444" cy="314" rx="26" ry="50"/></g>'
+    /* building */
+    +'<rect x="70" y="118" width="340" height="250" fill="url(#oslbr)"/>'
+    +'<path d="M62 122L240 62 418 122z" fill="#56606A" stroke="#2F353B" stroke-width="2"/><rect x="62" y="118" width="356" height="9" fill="#EDEFE9"/>'
+    +'<rect x="70" y="356" width="340" height="12" fill="#7B3125"/>'
+    +balc(110)+balc(312)
+    +win(204,158,32,46,true)+win(244,158,32,46,true)
+    +win(92,262,40,62,true)+win(152,262,40,62,true)+win(288,262,40,62,true)+win(348,262,40,62,true)
+    +'<rect x="158" y="232" width="164" height="26" fill="#1F3B33" stroke="#EDEFE9" stroke-width="2.4"/><text x="240" y="250" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="12" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#EDEFE9">OLD SCHOOL SALOON</text>'
+    +'<rect x="212" y="272" width="56" height="96" fill="#4A2F1E"/><path d="M240 272v96" stroke="#2F1D12" stroke-width="2.4"/><rect x="218" y="280" width="18" height="30" fill="#F4C766" opacity=".8"/><rect x="244" y="280" width="18" height="30" fill="#F4C766" opacity=".8"/><circle cx="234" cy="330" r="2.3" fill="#E8B33A"/><circle cx="246" cy="330" r="2.3" fill="#E8B33A"/>'
+    +'<rect x="196" y="368" width="88" height="7" fill="#9AA3A8"/><rect x="186" y="375" width="108" height="7" fill="#868F94"/>'
+    /* ground, walk, sign */
+    +'<rect x="0" y="382" width="480" height="38" fill="#22372C"/><path d="M170 382h140l22 38H148z" fill="#6E767A" opacity=".55"/>'
+    +'<g><path d="M372 382l14-44 14 44" fill="none" stroke="#EDEFE9" stroke-width="3"/><rect x="368" y="338" width="36" height="34" fill="#1F3B33" stroke="#EDEFE9" stroke-width="2"/><text x="386" y="353" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="7" fill="#F4C766">BURGERS</text><text x="386" y="364" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="7" fill="#EDEFE9">PIZZA</text></g>'
+    +'<g stroke="#2B2F33" stroke-width="3"><path d="M96 382V330M96 330h10"/></g><circle cx="108" cy="332" r="5" fill="#F4C766"/><circle cx="108" cy="332" r="14" fill="url(#oslglow)"/>'
     +'</svg>');
 
   /* nav */
@@ -10961,19 +10996,20 @@ function oldschool(C){
       h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('span',null,heads[1]):null),
       h('p',{class:'osl-lead'},C.tag||'A bar and grill in a restored schoolhouse. Burgers, homemade pizza and cold drinks with friendly service.'),
       h('div',{class:'osl-cta'},callBtn('osl-btn-y'),(C.items.length||P)?h('button',{type:'button',class:'osl-btn osl-btn-l',onclick:go('osl-menu')},'See the menu'):null),
+      h('ul',{class:'osl-facts'},[['brick','Restored schoolhouse'],['pizza','Homemade pizza'],['bag','Dine in or take out']].map(([k,t])=>h('li',null,icn(k,20),t))),
       C.today?h('p',{class:'osl-now'},h('i',{class:openNow?'on':''}),openNow?'Open today · '+C.today:'Closed today'):(C.hasHours?null:h('p',{class:'osl-now'},h('i'),'Call for hours'))),
     h('div',{class:'osl-hero-a'},art))));
 
   /* menu: chalkboard in a wood frame */
   const mrow=i=>h('li',{class:'osl-it'},h('div',{class:'osl-row'},h('span',{class:'osl-nm'},i.name),h('span',{class:'osl-dots'}),i.price?h('span',{class:'osl-pr'},i.price):null),i.desc?h('p',{class:'osl-ds'},i.desc):null);
-  const gcol=g=>h('div',{class:'osl-col'},h('h3',null,g),notes[g]?h('p',{class:'osl-note'},notes[g]):null,h('ul',{class:'osl-list'},G.map[g].map(mrow)));
-  const pizzaCol=P?h('div',{class:'osl-col osl-pz'},h('h3',null,P.title||'16" pizza'),
+  const gcol=g=>h('div',{class:'osl-col'},h('h3',null,icn(/side|snack/i.test(g)?'fries':'burger',22),g),notes[g]?h('p',{class:'osl-note'},notes[g]):null,h('ul',{class:'osl-list'},G.map[g].map(mrow)));
+  const pizzaCol=P?h('div',{class:'osl-col osl-pz'},h('h3',null,icn('pizza',22),P.title||'16" pizza'),
     h('div',{class:'osl-pzh'},h('span'),h('b',null,'Thin'),h('b',null,'Thick')),
     (P.base||[]).map(b=>h('div',{class:'osl-pzr'},h('span',null,b.name),h('b',null,money(b.thin)),h('b',null,money(b.thick)))),
     h('div',{class:'osl-adds'},(P.adds||[]).map(a=>h('p',null,h('b',null,'Add '+money(a.p)),' '+a.list.join(', '))))):null;
   const cols=G.names.map(g=>g==='Pizza'?null:gcol(g)).filter(Boolean);
   const menu=(G.names.length||P)?h('section',{class:'osl-sec',id:'osl-menu'},wrap(
-    h('div',{class:'osl-head'},h('span',null,'01 / Menu'),h('h2',null,'The menu'),h('p',null,x.menuLead||'Burgers, sides and homemade pizza.')),
+    h('div',{class:'osl-head'},rule(),h('span',null,'01 / Menu'),h('h2',null,'The menu'),h('p',null,x.menuLead||'Burgers, sides and homemade pizza.')),
     h('div',{class:'osl-board'},h('div',{class:'osl-board-in'},cols,pizzaCol)),
     h('p',{class:'osl-fine'},x.menuNote||'Menu shown is from a printed copy. Prices and items may have changed, so call to confirm.'))):null;
 
@@ -10982,7 +11018,15 @@ function oldschool(C){
   if(P&&P.base&&P.base.length){
     const st={pz:0,crust:'thin',tops:new Set()};
     const tops=[]; (P.adds||[]).forEach(a=>a.list.forEach(t=>tops.push({t,p:a.p})));
-    const out=h('div',{class:'osl-rcpt'}), say=h('p',{class:'osl-say'});
+    const out=h('div',{class:'osl-rcpt'}), say=h('p',{class:'osl-say'}), pv=h('div',{class:'osl-pv'});
+    const pizzaSvg=(crust,names,taco)=>{ const T={Onions:['#F1EEF3','ring'],Mushrooms:['#C9B79A','blob'],'Green Peppers':['#5F9E4B','arc'],'Black Olives':['#2A2A2E','ring'],'Green Olives':['#8A9A3B','dot'],Pepperoni:['#B5312A','dot'],Sausage:['#8A5A3C','blob'],'Canadian Bacon':['#E39A92','dot'],Bacon:['#C0584A','strip']};
+      const rnd=seed=>()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+      let g='<circle cx="110" cy="110" r="102" fill="#C98A3E"/><circle cx="110" cy="110" r="'+(crust==='thick'?86:94)+'" fill="#E9B44C"/><circle cx="110" cy="110" r="'+(crust==='thick'?80:88)+'" fill="#F2C75E"/>';
+      const at=q=>{ const a=q()*6.283, d=Math.sqrt(q())*68; return [110+Math.cos(a)*d,110+Math.sin(a)*d]; };
+      if(taco){ const q=rnd(7); for(let k=0;k<26;k++){ const [cx,cy]=at(q); g+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.4" fill="'+(k%3?'#8A5A3C':'#C0392B')+'"/>'; } for(let k=0;k<16;k++){ const [cx,cy]=at(q); g+='<path d="M'+cx.toFixed(1)+' '+cy.toFixed(1)+'l5 3" stroke="#6FA85A" stroke-width="2.4" stroke-linecap="round"/>'; } }
+      names.forEach((n,ix)=>{ const t=T[n]; if(!t) return; const q=rnd(31+ix*17+n.length*5); for(let k=0;k<9;k++){ const [cx,cy]=at(q); const X=cx.toFixed(1), Y=cy.toFixed(1);
+        g+=t[1]==='ring'?'<circle cx="'+X+'" cy="'+Y+'" r="5" fill="none" stroke="'+t[0]+'" stroke-width="2.6"/>':t[1]==='arc'?'<path d="M'+(cx-6).toFixed(1)+' '+Y+'a6 6 0 0 1 12 0" fill="none" stroke="'+t[0]+'" stroke-width="3" stroke-linecap="round"/>':t[1]==='strip'?'<rect x="'+(cx-7).toFixed(1)+'" y="'+(cy-2).toFixed(1)+'" width="14" height="4" rx="1" fill="'+t[0]+'"/>':'<circle cx="'+X+'" cy="'+Y+'" r="'+(t[1]==='blob'?5.5:6.2)+'" fill="'+t[0]+'"/>'; } });
+      return '<svg viewBox="0 0 220 220" role="img" aria-label="Illustration of your pizza">'+g+'</svg>'; };
     const chip=(label,on,fn,dis)=>h('button',{type:'button',class:'osl-chip'+(on?' on':''),'aria-pressed':on?'true':'false',disabled:dis?'':null,onclick:fn},label);
     const pzBox=h('div',{class:'osl-chips'}), crBox=h('div',{class:'osl-chips'}), tpBox=h('div',{class:'osl-chips'}), tpNote=h('p',{class:'osl-tn'});
     const draw=()=>{
@@ -10993,43 +11037,44 @@ function oldschool(C){
       tpNote.textContent=isCheese?'Toppings are added to the cheese pizza at the prices on the menu.':'Toppings are priced on the menu for the cheese pizza. Ask when you order if you want to add some to a taco pizza.';
       const base=b[st.crust], chosen=tops.filter(o=>st.tops.has(o.t)), tot=base+chosen.reduce((s,o)=>s+o.p,0);
       const row=(a,c,cls)=>h('div',{class:'osl-rl'+(cls?' '+cls:'')},h('span',null,a),h('b',null,c));
+      pv.innerHTML=pizzaSvg(st.crust,[...st.tops],!isCheese);
       out.replaceChildren(row('16" '+b.name+', '+st.crust,money(base)),...chosen.map(o=>row('+ '+o.t,money(o.p))),row('Total',money(tot),'t'));
       say.textContent='“One 16-inch '+st.crust+' crust '+b.name.toLowerCase().replace(/^homemade /,'')+(chosen.length?' with '+chosen.map(o=>o.t.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1'):'')+', please.”';
     };
     draw();
     builder=h('section',{class:'osl-sec osl-sec-paper',id:'osl-pizza'},wrap(
-      h('div',{class:'osl-head'},h('span',null,'02 / Pizza'),h('h2',null,'Build your pizza'),h('p',null,'Pick a crust and toppings to see the price from the menu, then call it in.')),
+      h('div',{class:'osl-head'},rule(),h('span',null,'02 / Pizza'),h('h2',null,'Build your pizza'),h('p',null,'Pick a crust and toppings to see the price from the menu, then call it in.')),
       h('div',{class:'osl-paper'},h('div',{class:'osl-paper-in'},
-        h('div',{class:'osl-q'},h('h3',null,'Pizza'),pzBox),
+        h('div',{class:'osl-qs'},h('div',{class:'osl-q'},h('h3',null,'Pizza'),pzBox),
         h('div',{class:'osl-q'},h('h3',null,'Crust'),crBox),
-        h('div',{class:'osl-q'},h('h3',null,'Toppings'),tpBox,tpNote),
-        h('div',{class:'osl-ans'},h('h3',null,'Your order'),out,say,h('div',{class:'osl-cta'},callBtn('osl-btn-r','Call to order '+(C.phoneTxt||''))),h('p',{class:'osl-fine2'},'Prices are from the menu above and do not include tax. Call to confirm.'))))));
+        h('div',{class:'osl-q'},h('h3',null,'Toppings'),tpBox,tpNote)),
+        h('div',{class:'osl-ans'},pv,h('h3',null,'Your order'),out,say,h('div',{class:'osl-cta'},callBtn('osl-btn-r','Call to order '+(C.phoneTxt||''))),h('p',{class:'osl-fine2'},'Prices are from the menu above and do not include tax. Call to confirm.'))))));
   }
 
   /* Friday fish fry */
-  const fry=x.fish!==false?h('section',{class:'osl-fry'},wrap(h('div',{class:'osl-fry-in'},h('b',null,'Every Friday'),h('span',null,x.fish&&x.fish.text||'Friday fish fry: cod and shrimp, plus a fish and shrimp combo. Call for details.'),callBtn('osl-btn-d','Call')))):null;
+  const fry=x.fish!==false?h('section',{class:'osl-fry'},wrap(h('div',{class:'osl-fry-in'},icn('fish',28),h('b',null,'Every Friday'),h('span',null,x.fish&&x.fish.text||'Friday fish fry: cod and shrimp, plus a fish and shrimp combo. Call for details.'),callBtn('osl-btn-d','Call')))):null;
 
   /* about */
   const A=Array.isArray(x.about3)&&x.about3.length?x.about3:[['Brick and hardwood','A restored schoolhouse with exposed brick walls, hardwood floors and a custom-built bar.'],['Walk in','Limited seating and no reservations, so come on in and grab a seat.'],['Dine in or take out','Eat at the bar or take it with you.']];
   const about=h('section',{class:'osl-sec osl-brick',id:'osl-about'},wrap(
-    h('div',{class:'osl-head osl-head-w'},h('span',null,'03 / The room'),h('h2',null,x.aboutTitle||'A restored schoolhouse.'),h('p',null,C.about||'The Old School Saloon is a bar and grill in a restored schoolhouse in Scales Mound. Friendly service, generous plates and a laid-back room.')),
-    h('div',{class:'osl-subj'},A.map(([t,p],i)=>h('div',{class:'osl-card'},h('span',null,String(i+1).padStart(2,'0')),h('h3',null,t),h('p',null,p))))));
+    h('div',{class:'osl-head osl-head-w'},rule(),h('span',null,'03 / The room'),h('h2',null,x.aboutTitle||'A restored schoolhouse.'),h('p',null,C.about||'The Old School Saloon is a bar and grill in a restored schoolhouse in Scales Mound. Friendly service, generous plates and a laid-back room.')),
+    h('div',{class:'osl-subj'},A.map(([t,p],i)=>h('div',{class:'osl-card'},h('div',{class:'osl-ci'},icn(['brick','door','bag','clock'][i%4],24)),h('h3',null,t),h('p',null,p))))));
 
   /* reviews, only when the studio has real ones */
   const revs=C.reviews.slice(0,3);
-  const rv=revs.length?h('section',{class:'osl-sec',id:'osl-rv'},wrap(h('div',{class:'osl-head'},h('span',null,'04 / Reviews'),h('h2',null,'What guests say'),h('p',null,'Reviews from Google.')),
+  const rv=revs.length?h('section',{class:'osl-sec',id:'osl-rv'},wrap(h('div',{class:'osl-head'},rule(),h('span',null,'04 / Reviews'),h('h2',null,'What guests say'),h('p',null,'Reviews from Google.')),
     h('div',{class:'osl-rvs'},revs.map(r=>h('figure',{class:'osl-rv'},h('blockquote',null,'“'+short(r.text,220)+'”'),h('figcaption',null,r.name)))))):null;
 
   /* visit */
-  const hrs=C.hasHours?h('div',{class:'osl-paper osl-hrs'},h('div',{class:'osl-paper-in'},h('h3',null,'Hours'),h('p',{class:'osl-sub'},'Hours as listed online. Call to confirm.'),
+  const hrs=C.hasHours?h('div',{class:'osl-paper osl-hrs'},h('div',{class:'osl-paper-in'},h('h3',null,icn('clock',20),'Hours'),h('p',{class:'osl-sub'},'Hours as listed online. Call to confirm.'),
     h('div',{class:'osl-sch'},DAYS.map((d,i)=>{ const v=C.hours[i]; const cl=!v||/closed/i.test(v); return h('div',{class:'osl-sr'+(i===todayIx()?' today':'')+(cl?' off':'')},h('span',null,d),h('b',null,cl?'Closed':v)); })))):null;
   const info=h('div',{class:'osl-info'},h('h3',null,'Find us'),
     addrTxt?h('p',{class:'osl-l'},ico('pin',18,''),h('span',null,addrTxt)):null,
     C.tel?h('p',{class:'osl-l'},ico('phone',18,''),h('a',{href:C.tel},C.phoneTxt)):null,
     h('div',{class:'osl-cta'},callBtn('osl-btn-y'),C.maps?h('a',{class:'osl-btn osl-btn-l',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
     C.fb?h('p',{class:'osl-l'},h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Find us on Facebook')):null);
-  const visit=h('section',{class:'osl-sec osl-visit',id:'osl-visit'},wrap(h('div',{class:'osl-head osl-head-w'},h('span',null,'05 / Visit'),h('h2',null,'Hours and location')),h('div',{class:'osl-2c'},hrs,info)));
-  const foot=h('footer',{class:'osl-foot'},wrap(h('b',null,name),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('em',null,'© '+new Date().getFullYear()+' '+name)));
+  const visit=h('section',{class:'osl-sec osl-visit',id:'osl-visit'},wrap(h('div',{class:'osl-head osl-head-w'},rule(),h('span',null,'05 / Visit'),h('h2',null,'Hours and location')),h('div',{class:'osl-2c'},hrs,info)));
+  const foot=h('footer',{class:'osl-foot'},wrap(h('b',null,name),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',{class:'osl-dis'},'Class dismissed. See you again soon.'),h('em',null,'© '+new Date().getFullYear()+' '+name)));
 
   return h('div',{class:'demo osl on'},nav,hero,menu,builder,fry,about,rv,visit,foot);
 }
