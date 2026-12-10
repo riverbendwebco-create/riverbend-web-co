@@ -2008,7 +2008,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-09uber';
+var BILL_VERSION = '2026-12-09uber2';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -4384,7 +4384,7 @@ function restOrderClover_(S, c, d) {
     var no = (Date.now().toString(36).slice(-4) + Math.floor(Math.random() * 36).toString(36)).toUpperCase();
     var key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48);
     var tax = [{ name: 'Sales Tax', rate: Math.round(S.cfg.tax * 100000) }];
-    var who = T.mode === 'delivery' ? 'DELIVERY via ' + REST_PROV[T.prov] + ' to ' + String(d.addr).slice(0, 100) : 'PICKUP';
+    var who = T.mode === 'delivery' ? 'DELIVERY' : 'PICKUP';   // short plain note: the address lives in our order record
     var items = T.lines.map(function (l) { return { name: l.name, price: l.price, unitQty: l.qty, taxRates: tax }; });
     if (T.disc) {
       // the reward makes its item free: one unit of that item goes in at no charge
@@ -4392,7 +4392,7 @@ function restOrderClover_(S, c, d) {
       if (hit) { if (hit.unitQty > 1) { hit.unitQty -= 1; items.push({ name: hit.name + ' (reward: ' + T.rw.label + ')', price: 0, unitQty: 1 }); } else { hit.price = 0; hit.name += ' (reward: ' + T.rw.label + ')'; } }
     }
     items[0].note = ('Web order #' + no + ' | ' + who + ' | ' + name + ' ' + phone.v + (notes ? ' | ' + notes : '')).slice(0, 255);
-    if (T.del) items.push({ name: 'Delivery fee (' + REST_PROV[T.prov] + ')', price: T.del, unitQty: 1 });
+    if (T.del) items.push({ name: 'Delivery fee', price: T.del, unitQty: 1 });
     if (T.tip) items.push({ name: 'Tip', price: T.tip, unitQty: 1 });
     if (later) return restCloverLater_(S, c, d, T, member, no, key, name, phone, email, notes, items, cache);
     var back = 'https://riverbendwebco.com/demo/?d=' + encodeURIComponent(S.id);
