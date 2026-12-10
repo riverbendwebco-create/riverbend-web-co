@@ -2955,20 +2955,57 @@ function coffeetree(C){
   let drink=null;
   const dr=[]; G.names.forEach(g=>G.map[g].forEach(i=>{ const sz=sizeCells(i.desc); if(sz) dr.push({n:i.name,sz}); else if(/^espresso$/i.test(i.name)&&i.price) dr.push({n:i.name,sz:null,one:Number(String(i.price).replace(/[^\d.]/g,'')),note:i.desc}); }));
   if(dr.length){
-    const REC=[[/cold brew/i,{ice:1,L:[['#2E1A0E',.8]]}],[/iced coffee/i,{ice:1,L:[['#4A2B17',.8]]}],[/drip/i,{L:[['#2A170C',.86],['#6B4423',.03]]}],[/americano/i,{L:[['#33190C',.84],['#A8743C',.04]]}],[/^espresso$/i,{small:1,L:[['#2A150A',.24],['#B07A3E',.04]]}],[/cappuccino/i,{L:[['#3A1F10',.2],['#E6D3BC',.3],['#F7F2EB',.32]]}],[/macchiato/i,{L:[['#3A1F10',.62],['#F4EDE3',.1]]}],[/mayan|mocha/i,{L:[['#2E150B',.2],['#8A5A3A',.5],['#F4EDE3',.1]]}],[/br[uû]l/i,{L:[['#3A1F10',.2],['#E7BE72',.52],['#F5E2B5',.1]]}],[/latte/i,{L:[['#3A1F10',.18],['#E2CBAE',.58],['#F7F2EB',.08]]}]];
+    const REC=[[/cold brew/i,{ice:1,L:[['#2E1A0E',.8]]}],[/iced coffee/i,{ice:1,L:[['#4A2B17',.8]]}],[/drip/i,{L:[['#2A170C',.86],['#6B4423',.03]]}],[/americano/i,{L:[['#33190C',.84],['#A8743C',.04]]}],[/^espresso$/i,{small:1,L:[['#2A150A',.24],['#B07A3E',.04]]}],[/cappuccino/i,{foam:1,art:'heart',L:[['#3A1F10',.2],['#E6D3BC',.3],['#F7F2EB',.32]]}],[/macchiato/i,{foam:1,art:'dot',L:[['#3A1F10',.62],['#F4EDE3',.1]]}],[/mayan|mocha/i,{foam:1,art:'cocoa',L:[['#2E150B',.2],['#8A5A3A',.5],['#F4EDE3',.1]]}],[/br[uû]l/i,{foam:1,art:'caramel',L:[['#3A1F10',.2],['#E7BE72',.52],['#F5E2B5',.1]]}],[/latte/i,{foam:1,art:'heart',L:[['#3A1F10',.18],['#E2CBAE',.58],['#F7F2EB',.08]]}]];
     const recOf=n=>(REC.find(r=>r[0].test(n))||[0,{L:[['#2A170C',.8]]}])[1];
     const isMilk=n=>/cappuccino|latte|macchiato|mocha|mayan|br[uû]l/i.test(n);
     const SC=[[.9,.8],[.95,.9],[1,1]];
     const st={d:0,s:1,milk:0};
     const cup=()=>{
-      const D=dr[st.d], rc=recOf(D.n), sc=rc.small?[.62,.56]:SC[Math.min(st.s,2)];
-      let y=236, lay='';
-      rc.L.forEach(([c,f])=>{ const ht=f*200; y-=ht; lay+='<rect x="30" y="'+y.toFixed(1)+'" width="140" height="'+(ht+.6).toFixed(1)+'" fill="'+c+'"/>'; });
-      if(isMilk(D.n)&&st.milk===1) lay+='<rect x="30" y="'+(y-0).toFixed(1)+'" width="140" height="3" fill="#CDB892"/>';
-      let ice=''; if(rc.ice){ [[62,y+8,-10],[104,y+4,8],[82,y+36,6],[120,y+40,-8],[66,y+70,10]].forEach(([cx,cy,r])=>{ ice+='<rect x="'+(cx-17)+'" y="'+cy+'" width="34" height="32" rx="6" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" transform="rotate('+r+' '+cx+' '+(cy+16)+')"/>'; }); }
-      const steam=rc.ice?'':'<g fill="none" stroke="#9AA3A0" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"><path d="M80 28c-7-8 7-14 0-24"/><path d="M104 28c-7-8 7-14 0-24"/><path d="M128 28c-7-8 7-14 0-24"/></g>';
-      const P='M42 36L158 36L146 226Q145 236 135 236L65 236Q55 236 54 226Z';
-      return '<svg viewBox="0 0 200 262" role="img" aria-label="A clear cup showing your drink" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="242" rx="'+(70*sc[0]).toFixed(0)+'" ry="8" fill="#111" fill-opacity=".14"/><g transform="translate(100 236) scale('+sc[0]+' '+sc[1]+') translate(-100 -236)"><defs><clipPath id="ctc"><path d="'+P+'"/></clipPath></defs><path d="'+P+'" fill="#fff" fill-opacity=".5"/><g clip-path="url(#ctc)">'+lay+ice+'</g><path d="M50 44L58 214" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" fill="none"/><path d="'+P+'" fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 36L162 36" stroke="#111" stroke-width="5" stroke-linecap="round"/>'+steam+'</g></svg>';
+      const D=dr[st.d], rc=recOf(D.n), sc=rc.small?[.64,.58]:SC[Math.min(st.s,2)];
+      const T=44,B=238,CX=110, tot=rc.L.reduce((a,l)=>a+l[1],0), ys=B-tot*194, hw=y=>70-16*(y-T)/194;
+      const rev=[...rc.L].reverse(); let acc=0, stops='';
+      rev.forEach((l,i)=>{ const hgt=l[1]/tot, a=acc, b=acc+hgt, last=i===rev.length-1; stops+='<stop offset="'+(i?Math.min(1,a+.05):0).toFixed(3)+'" stop-color="'+l[0]+'"/><stop offset="'+(last?1:Math.max(0,b-.05)).toFixed(3)+'" stop-color="'+l[0]+'"/>'; acc=b; });
+      const top=rev[0][0], rx=hw(ys)-1.5, ry=8*hw(ys)/70;
+      let surf='';
+      if(rc.foam){
+        const heart='M0 9C-20-4-16-22 0-11C16-22 20-4 0 9Z';
+        surf='<ellipse cx="'+CX+'" cy="'+ys+'" rx="'+rx+'" ry="'+ry+'" fill="#B88652"/><ellipse cx="'+CX+'" cy="'+(ys+.4)+'" rx="'+(rx-7)+'" ry="'+(ry-1.8)+'" fill="'+top+'"/>';
+        if(rc.art==='heart') surf+='<g transform="translate('+CX+' '+(ys+.5)+') scale(.95 '+(ry/22).toFixed(3)+')"><path d="'+heart+'" fill="#C99A66"/></g>';
+        if(rc.art==='dot') surf+='<ellipse cx="'+CX+'" cy="'+ys+'" rx="'+(rx*.32).toFixed(1)+'" ry="'+(ry*.32).toFixed(1)+'" fill="#FBF7F1"/>';
+        if(rc.art==='cocoa'||rc.art==='caramel'){ const dc=rc.art==='cocoa'?'#4A2A18':'#A8661B'; for(let k=0;k<26;k++){ const an=k*2.4, rr=(.15+((k*37)%10)/14)*(rx-12); surf+='<circle cx="'+(CX+Math.cos(an)*rr).toFixed(1)+'" cy="'+(ys+Math.sin(an)*rr*ry/rx).toFixed(1)+'" r="'+(0.9+(k%3)*.5)+'" fill="'+dc+'" fill-opacity=".55"/>'; } }
+        let bub=''; for(let k=0;k<16;k++){ const bx=CX+(((k*53)%100)-50)*.88, by=ys+8+((k*29)%100)/100*(rc.L[rc.L.length-1][1]*194-12); bub+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="'+(1.2+(k%4)*.55)+'" fill="#fff" fill-opacity=".45" stroke="#000" stroke-opacity=".07"/>'; }
+        surf=bub+surf;
+      } else if(rc.ice){
+        surf='<ellipse cx="'+CX+'" cy="'+ys+'" rx="'+rx+'" ry="'+ry+'" fill="#5A3820"/><ellipse cx="'+(CX-14)+'" cy="'+(ys-1)+'" rx="'+(rx*.45).toFixed(1)+'" ry="'+(ry*.4).toFixed(1)+'" fill="#fff" fill-opacity=".1"/>';
+      } else {
+        surf='<ellipse cx="'+CX+'" cy="'+ys+'" rx="'+rx+'" ry="'+ry+'" fill="url(#ctr)"/><ellipse cx="'+(CX-18)+'" cy="'+(ys-1)+'" rx="'+(rx*.35).toFixed(1)+'" ry="'+(ry*.3).toFixed(1)+'" fill="#fff" fill-opacity=".12"/>';
+      }
+      let ice='', straw='', cond='';
+      if(rc.ice){
+        [[78,ys-14,-12],[118,ys-18,10],[96,ys+10,6],[132,ys+16,-8],[72,ys+40,12],[112,ys+52,-6]].forEach(([cx,cy,r])=>{ ice+='<g transform="rotate('+r+' '+cx+' '+(cy+17)+')"><rect x="'+(cx-18)+'" y="'+cy+'" width="36" height="34" rx="7" fill="#EAF6FA" fill-opacity=".30" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/><path d="M'+(cx-11)+' '+(cy+9)+'L'+(cx-11)+' '+(cy+24)+'" stroke="#fff" stroke-opacity=".7" stroke-width="2.4" stroke-linecap="round"/><rect x="'+(cx-8)+'" y="'+(cy+8)+'" width="16" height="14" rx="3" fill="#fff" fill-opacity=".14"/></g>'; });
+        straw='<path d="M138 '+(ys+70)+'L162 -6" stroke="#1E6F6A" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M138 '+(ys+70)+'L162 -6" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="7 9" stroke-linecap="round" fill="none"/>';
+        for(let k=0;k<12;k++){ const cy=ys+14+((k*43)%100)/100*(B-ys-40), cx=CX+(((k*61)%100)-50)*(hw(cy)-6)/55; cond+='<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(1.4+(k%3)*.5)+'" ry="'+(2+(k%3)*.7)+'" fill="#fff" fill-opacity=".55"/>'; }
+      }
+      const steam=rc.ice?'':'<g fill="none" stroke="#8A9490" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" filter="url(#ctb)"><path d="M92 36c-9-10 9-18 0-30"/><path d="M112 36c-9-10 9-18 0-30"/><path d="M132 36c-9-10 9-18 0-30"/></g>';
+      const P='M40 44L180 44L164 232Q163 238 156 238L64 238Q57 238 56 232Z';
+      const saucer=rc.ice?'<ellipse cx="'+CX+'" cy="244" rx="64" ry="8" fill="#111" fill-opacity=".16"/>':'<ellipse cx="'+CX+'" cy="247" rx="100" ry="15" fill="#000" fill-opacity=".10"/><ellipse cx="'+CX+'" cy="243" rx="98" ry="14" fill="url(#cts)"/><ellipse cx="'+CX+'" cy="241" rx="76" ry="9" fill="none" stroke="#C9C9C9" stroke-width="1.4"/><ellipse cx="'+CX+'" cy="241" rx="62" ry="6.5" fill="#000" fill-opacity=".18"/>';
+      return '<svg viewBox="0 0 220 270" role="img" aria-label="A glass cup showing your drink" xmlns="http://www.w3.org/2000/svg"><defs>'
+        +'<clipPath id="ctc"><path d="'+P+'"/></clipPath>'
+        +'<linearGradient id="ctl" gradientUnits="userSpaceOnUse" x1="0" y1="'+ys+'" x2="0" y2="'+B+'">'+stops+'</linearGradient>'
+        +'<linearGradient id="ctx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>'
+        +'<linearGradient id="ctg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".18" stop-color="#fff" stop-opacity=".04"/><stop offset=".8" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>'
+        +'<radialGradient id="ctr"><stop offset="0" stop-color="#1E0E06"/><stop offset=".62" stop-color="#3A1F10"/><stop offset="1" stop-color="#A87238"/></radialGradient>'
+        +'<linearGradient id="cts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCDCDC"/></linearGradient>'
+        +'<filter id="ctb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>'
+        +'<g transform="translate('+CX+' 244) scale('+sc[0]+' '+sc[1]+') translate(-'+CX+' -244)">'+saucer
+        +'<path d="'+P+'" fill="#fff" fill-opacity=".18"/>'
+        +'<g clip-path="url(#ctc)"><rect x="30" y="'+ys+'" width="160" height="'+(B-ys+2)+'" fill="url(#ctl)"/><rect x="30" y="'+ys+'" width="160" height="'+(B-ys+2)+'" fill="url(#ctx)"/>'+surf+ice+cond
+        +'<rect x="30" y="226" width="160" height="14" fill="#fff" fill-opacity=".16"/><ellipse cx="'+CX+'" cy="224" rx="58" ry="6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><rect x="30" y="44" width="160" height="196" fill="url(#ctg)"/></g>'
+        +straw
+        +'<path d="M52 56L60 206" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M168 60L162 150" stroke="#fff" stroke-opacity=".4" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
+        +'<path d="'+P+'" fill="none" stroke="#3C3C3C" stroke-opacity=".7" stroke-width="1.8" stroke-linejoin="round"/>'
+        +'<ellipse cx="'+CX+'" cy="44" rx="70" ry="8" fill="#fff" fill-opacity=".14" stroke="#3C3C3C" stroke-opacity=".75" stroke-width="2"/>'
+        +steam+'</g></svg>';
     };
     const cupBox=h('div',{class:'ct-cup'}), out=h('div',{class:'ct-rcpt'}), say=h('p',{class:'ct-say'});
     const dBox=h('div',{class:'ct-chips'}), sBox=h('div',{class:'ct-chips'}), mBox=h('div',{class:'ct-chips'}), mNote=h('p',{class:'ct-tn'}), sRow=h('div',{class:'ct-step'}), mRow=h('div',{class:'ct-step'});
@@ -3017,8 +3054,13 @@ function coffeetree(C){
     h('div',{class:'ct-cta'},callBtn('ct-btn-k'),C.maps?h('a',{class:'ct-btn ct-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
     C.fb?h('p',{class:'ct-fb'},h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Find us on Facebook')):null);
   const visit=h('section',{class:'ct-sec ct-visit',id:'ct-visit'},wrap(band('0'+(n0+(rv?2:1)),'Visit'),h('div',{class:'ct-2c'+(hrs?'':' solo')},info,hrs)));
+  /* review highlights (written in our words, no names or ratings), only when the studio has no real reviews */
+  const RJ='https://www.restaurantji.com/wi/lancaster/the-coffee-tree-llc-/';
+  const said=rv?null:h('section',{class:'ct-sec ct-said',id:'ct-said'},wrap(band('0'+(n0+2),'What guests say'),
+    h('ul',{class:'ct-sg'},[['Friendly, quick service','Guests describe the staff as friendly and helpful, and the service as efficient.','#1E6F6A','#fff'],['A cozy, eclectic room','Antique teacups and plants make it a favorite spot to sit for breakfast, a meeting or some studying.','#C8502A','#fff'],['Fresh food and baked goods','Breakfast burritos and baked goods made daily come up again and again.','#F2B632','#111'],['Plenty for vegans','Guests call out the vegan burrito and the Impossible burger panini.','#2E5A3A','#fff']].map(([t,p,bg,fg])=>h('li',{style:'background:'+bg+';color:'+fg},h('h3',null,t),h('p',null,p)))),
+    h('p',{class:'ct-fine'},'A summary of what guests mention in public reviews and listings. ',h('a',{href:RJ,target:'_blank',rel:'noopener'},'Read the reviews on RestaurantJi'))));
   const foot=h('footer',{class:'ct-foot'},wrap(h('img',{src:seal,alt:'',width:'56',height:'56'}),h('div',null,h('b',null,name),h('span',null,[addrTxt,C.phoneTxt].filter(Boolean).join('  /  '))),h('em',null,'© '+new Date().getFullYear()+' '+name)));
-  return h('div',{class:'demo ct on'},nav,hero,strip,menu,drink,about,rv,visit,foot);
+  return h('div',{class:'demo ct on'},nav,hero,strip,menu,drink,about,rv,visit,said,foot);
 }
 
 /* ===================== EXPERT LAWNS (bubble look, season scene) ===================== */
