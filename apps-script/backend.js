@@ -4036,16 +4036,22 @@ function uberApi_(method, path, body) {
   if (code === 401) CacheService.getScriptCache().remove('ub_tok');
   return { ok: code >= 200 && code < 300, status: code, data: j, text: String(txt).slice(0, 300) };
 }
-/* "123 Main St" alone is ambiguous: with no ZIP and no comma the restaurant's town and state are added. */
+/* The drop-off can be anywhere Uber delivers (Maryland and beyond). A bare "123 Main St" is ambiguous, so the customer must
+   give a city or a ZIP (needcity). A city with no state gets Maryland added; an address with a ZIP or a state is sent as typed. */
+function uberCityOk_(addr) { var p = addr.split(','); return /\b\d{5}\b/.test(addr) || (p.length >= 2 && !/^[A-Za-z]{2}$/.test(p[1].trim())); }
 function uberDropoff_(S, addr) {
   addr = String(addr || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
   if (!/\d+\s+\S+/.test(addr)) return '';
-  if (!/\b\d{5}\b/.test(addr) && addr.indexOf(',') < 0) addr += ', ' + S.cfg.town + ', ' + (S.cfg.state || 'MD');
+  if (!/\b\d{5}\b/.test(addr)) {
+    var last = addr.slice(addr.lastIndexOf(',') + 1).trim();
+    if (!/(\b[A-Za-z]{2}|maryland|virginia|delaware|pennsylvania|west virginia|district of columbia)$/i.test(last) || last === addr) addr += ', ' + (S.cfg.state || 'MD');
+  }
   return addr;
 }
 /* Real Uber Direct quote for the restaurant -> address. Same address = same answer for 5 minutes (page and order agree). */
 function uberQuote_(S, addr) {
   var drop = uberDropoff_(S, addr); if (!drop) return { ok: false, error: 'address' };
+  if (!uberCityOk_(drop)) return { ok: false, error: 'needcity' };
   var cache = CacheService.getScriptCache(), ck = 'uq_' + sha256Hex_(S.id + '|' + drop.toLowerCase()).slice(0, 32), hit = cache.get(ck);
   if (hit) { try { return JSON.parse(hit); } catch (e) {} }
   var r = uberApi_('post', '/delivery_quotes', { pickup_address: S.cfg.pickup.addr, dropoff_address: drop });
@@ -4232,7 +4238,7 @@ function restTotals_(S, d, member) {
   if (uberOn) prov = 'uber';   // only Uber is booked, so only Uber is offered once its keys are saved
   var q = mode === 'delivery' ? restQuote_(d.addr) : null;
   if (mode === 'delivery' && !q) return { error: 'address' };
-  if (uberOn) { var uq = uberQuote_(S, d.addr); if (!uq.ok) return { error: uq.error === 'address' ? 'address' : uq.error === 'undeliverable' ? 'undeliverable' : 'courier' }; q.uber = { fee: uq.fee, eta: uq.eta }; }
+  if (uberOn) { var uq = uberQuote_(S, d.addr); if (!uq.ok) return { error: uq.error === 'address' || uq.error === 'needcity' || uq.error === 'undeliverable' ? uq.error : 'courier' }; q.uber = { fee: uq.fee, eta: uq.eta }; }
   var disc = 0, rw = null;
   if (d.reward) {
     rw = restRewards_(S.id).filter(function (r) { return r.id === d.reward; })[0];

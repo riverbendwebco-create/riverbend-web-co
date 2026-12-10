@@ -45,19 +45,22 @@ ok('Config now says Uber is connected',P({action:'rest_config'}).uber===true);
 // delivery stays off until the owner ticks "Courier service connected"
 let v=login();
 const gi=menu.findIndex(i=>i.group==='From The Grill');
-const base={action:'rest_order',name:'Test Person',phone:'3015550100',email:'guest@example.com',mode:'delivery',provider:'doordash',addr:'123 Main St',tip:15,items:[{id:'m'+gi,qty:2}]};
+const base={action:'rest_order',name:'Test Person',phone:'3015550100',email:'guest@example.com',mode:'delivery',provider:'doordash',addr:'123 Main St, Frederick, MD',tip:15,items:[{id:'m'+gi,qty:2}]};
 ok('Delivery refused until courier service is switched on',P(Object.assign({idem:idem(),mtoken:v.mtoken},base)).error==='nodelivery');
 ok('Owner switches courier service on',S({action:'restaurant_settings',courier:'yes'}).ok&&P({action:'rest_config'}).delivery===true);
 
 // real quote
-let q=P({action:'rest_quote',addr:'123 Main St'}), qd=UB.filter(x=>/delivery_quotes$/.test(x.u||''));
+ok('A street with no city or ZIP is refused without calling Uber',(n=>P({action:'rest_quote',addr:'123 Main St'}).error==='needcity'&&P({action:'rest_quote',addr:'123 Main St, MD'}).error==='needcity'&&UB.length===n)(UB.length));
+let q=P({action:'rest_quote',addr:'123 Main St, Frederick, MD'}), qd=UB.filter(x=>/delivery_quotes$/.test(x.u||''));
 ok('Quote API gives Uber\'s real fee in dollars and the drive time',q.ok&&q.fee===8.99&&q.eta===28,JSON.stringify(q));
-ok('Quote asks Uber from the restaurant address; town and state added to a bare street',qd[0].b.pickup_address==='4 McCain Dr, Frederick, MD'&&qd[0].b.dropoff_address==='123 Main St, Frederick, MD'&&qd[0].h.Authorization==='Bearer UBTOK',JSON.stringify(qd[0]));
-P({action:'rest_quote',addr:'123 Main St'});
+ok('Quote asks Uber from the restaurant address to the typed drop-off',qd[0].b.pickup_address==='4 McCain Dr, Frederick, MD'&&qd[0].b.dropoff_address==='123 Main St, Frederick, MD'&&qd[0].h.Authorization==='Bearer UBTOK',JSON.stringify(qd[0]));
+P({action:'rest_quote',addr:'123 Main St, Frederick, MD'});
 ok('Same address is answered from the 5 minute cache (one Uber call)',UB.filter(x=>/delivery_quotes$/.test(x.u||'')).length===1);
+P({action:'rest_quote',addr:'9 Elm St, Salisbury'});
+ok('A city with no state gets Maryland added',UB.filter(x=>/delivery_quotes$/.test(x.u||'')).at(-1).b.dropoff_address==='9 Elm St, Salisbury, MD');
 P({action:'rest_quote',addr:'55 Oak Ave, Urbana, MD 21704'});
 ok('An address that already has a city or ZIP is sent as typed',UB.filter(x=>/delivery_quotes$/.test(x.u||'')).at(-1).b.dropoff_address==='55 Oak Ave, Urbana, MD 21704');
-ok('Quote with no street number is refused without calling Uber',(n=>P({action:'rest_quote',addr:'Frederick'}).ok===false&&UB.length===n)(UB.length));
+ok('Quote with no street number is refused without calling Uber',(n=>P({action:'rest_quote',addr:'Frederick, MD'}).ok===false&&UB.length===n)(UB.length));
 ubUndeliverable=true; ok('Undeliverable address says so',P({action:'rest_quote',addr:'9 Far Rd, Nowhere, AK 99999'}).error==='undeliverable'); ubUndeliverable=false;
 
 // order: fee is Uber's quote, provider forced to Uber
