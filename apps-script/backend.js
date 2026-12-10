@@ -2008,7 +2008,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-08live31';
+var BILL_VERSION = '2026-12-09uber';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -3883,7 +3883,7 @@ function outUnsub_(t) {
    Prices, tax, delivery fee and rewards are always computed here, never trusted from the browser.
    Test mode uses Square's sandbox. If the restaurant has not given a sandbox key yet, Riverbend's own
    SANDBOX key is used for testing. The live (production) key is only ever the restaurant's own. */
-var REST_V = '2026-11-30d';
+var REST_V = '2026-12-09a';
 var REST_SITES = {
   'test-restaurant-demo': { name: 'Cortelli’s', town: 'Dubuque', tax: 7, prep: 20, menu: [
     ['Starters', 'Garlic Bread', 700], ['Starters', 'Bruschetta', 1000], ['Starters', 'Caesar Salad', 900], ['Starters', 'Fried Calamari', 1300],
@@ -3893,7 +3893,8 @@ var REST_SITES = {
     ['Subs', 'Meatball Sub', 1200], ['Subs', 'Chicken Parm Sub', 1300], ['Subs', 'Italian Sub', 1200],
     ['Desserts', 'Tiramisu', 800], ['Desserts', 'Cannoli', 600],
     ['Drinks', 'Soft Drink', 300], ['Drinks', 'Iced Tea', 300], ['Drinks', 'Italian Soda', 400]] },
-  'kabob-boys-ordering': { name: 'Kabob Boys', town: 'Frederick', tax: 6, prep: 20, pos: 'clover', menu: [
+  'kabob-boys-ordering': { name: 'Kabob Boys', town: 'Frederick', state: 'MD', tax: 6, prep: 20, pos: 'clover',
+    pickup: { name: 'Kabob Boys', addr: '4 McCain Dr, Frederick, MD', phone: '+13019694266' }, menu: [
     ["From The Grill", "#1 Boneless Chicken Kabob", 1575],
     ["From The Grill", "#2 Chicken Tikka", 1575],
     ["From The Grill", "#3 Ground Chicken Seekh Kabob", 1525],
@@ -4006,6 +4007,92 @@ function restQuote_(addr) {
   return { miles: Math.round(miles * 10) / 10, doordash: { fee: Math.round(dd * 100), eta: 22 + Math.round(miles * 3.2) }, uber: { fee: Math.round(ub * 100), eta: 24 + Math.round(miles * 3.4) } };
 }
 
+/* ---------- Uber Direct (real courier quote + booking) ----------
+   Keys (Customer ID, Client ID, Client secret) are entered by the owner on /restaurant and live only in Script Properties.
+   Whether they are test or production keys is decided by Uber (test keys never send a real courier).
+   When connected, delivery is Uber only: the fee the customer pays is Uber's real quote for that address, and the courier is
+   booked by the owner from /restaurant AFTER the payment is confirmed in Clover (never automatically from a browser redirect). */
+function uberProps_() {
+  var p = PropertiesService.getScriptProperties();
+  return { cust: p.getProperty('UBER_CUSTOMER_ID') || '', id: p.getProperty('UBER_CLIENT_ID') || '', secret: p.getProperty('UBER_CLIENT_SECRET') || '' };
+}
+function uberReady_(S) { var u = uberProps_(); return !!(u.cust && u.id && u.secret && (!S || (S.cfg.pickup && S.cfg.pickup.addr))); }
+function uberToken_(fresh) {
+  var cache = CacheService.getScriptCache(), hit = fresh ? '' : cache.get('ub_tok');
+  if (hit) return { ok: true, token: hit };
+  var u = uberProps_(); if (!(u.id && u.secret)) return { ok: false, error: 'uber', detail: 'No Uber keys saved.' };
+  var r = UrlFetchApp.fetch('https://auth.uber.com/oauth/v2/token', { method: 'post', muteHttpExceptions: true,
+    payload: { client_id: u.id, client_secret: u.secret, grant_type: 'client_credentials', scope: 'eats.deliveries' } });
+  var code = r.getResponseCode(), j = {}; try { j = JSON.parse(r.getContentText()); } catch (e) {}
+  if (code !== 200 || !j.access_token) return { ok: false, error: 'uber', detail: 'Uber said ' + code + (j.error ? ' ' + String(j.error).slice(0, 80) : '') };
+  cache.put('ub_tok', j.access_token, Math.max(60, Math.min(21000, Number(j.expires_in || 3600) - 300)));
+  return { ok: true, token: j.access_token };
+}
+function uberApi_(method, path, body) {
+  var t = uberToken_(); if (!t.ok) return { ok: false, status: 0, data: {}, text: t.detail || 'token' };
+  var o = { method: method, muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + t.token, accept: 'application/json' } };
+  if (body) { o.contentType = 'application/json'; o.payload = JSON.stringify(body); }
+  var r = UrlFetchApp.fetch('https://api.uber.com/v1/customers/' + encodeURIComponent(uberProps_().cust) + path, o), code = r.getResponseCode(), txt = r.getContentText(), j = {}; try { j = JSON.parse(txt); } catch (e) {}
+  if (code === 401) CacheService.getScriptCache().remove('ub_tok');
+  return { ok: code >= 200 && code < 300, status: code, data: j, text: String(txt).slice(0, 300) };
+}
+/* "123 Main St" alone is ambiguous: with no ZIP and no comma the restaurant's town and state are added. */
+function uberDropoff_(S, addr) {
+  addr = String(addr || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+  if (!/\d+\s+\S+/.test(addr)) return '';
+  if (!/\b\d{5}\b/.test(addr) && addr.indexOf(',') < 0) addr += ', ' + S.cfg.town + ', ' + (S.cfg.state || 'MD');
+  return addr;
+}
+/* Real Uber Direct quote for the restaurant -> address. Same address = same answer for 5 minutes (page and order agree). */
+function uberQuote_(S, addr) {
+  var drop = uberDropoff_(S, addr); if (!drop) return { ok: false, error: 'address' };
+  var cache = CacheService.getScriptCache(), ck = 'uq_' + sha256Hex_(S.id + '|' + drop.toLowerCase()).slice(0, 32), hit = cache.get(ck);
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  var r = uberApi_('post', '/delivery_quotes', { pickup_address: S.cfg.pickup.addr, dropoff_address: drop });
+  var out;
+  if (r.ok && r.data && r.data.id && Number(r.data.fee) >= 0) {
+    out = { ok: true, id: r.data.id, fee: Math.round(Number(r.data.fee)), eta: Math.max(15, Math.round(Number(r.data.duration || 30))), drop: drop };
+    cache.put(ck, JSON.stringify(out), 300);
+  } else {
+    var code = String((r.data && r.data.code) || '');
+    out = { ok: false, error: /undeliverable|address|distance|invalid_params/i.test(code + r.text) ? 'undeliverable' : 'courier', detail: r.status + ' ' + r.text };
+  }
+  return out;
+}
+/* Owner action: book the Uber courier for one paid (or pay-on-delivery) order. One booking per order. */
+function restUberBook_(S, d) {
+  if (!uberReady_(S)) return { ok: false, error: 'notready' };
+  var no = String(d.no || ''); if (!/^[A-Z0-9]{4,10}$/.test(no)) return { ok: false, error: 'bad' };
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS), n = sh.getLastRow(); if (n < 2) return { ok: false, error: 'notfound' };
+    var from = Math.max(2, n - 300), vals = sh.getRange(from, 3, n - from + 1, 20).getValues(), row = -1, rec = null;
+    for (var i = vals.length - 1; i >= 0; i--) { if (String(vals[i][0]) === no) { try { rec = JSON.parse(vals[i][19]); } catch (e) {} if (rec && rec.site === S.id) { row = from + i; break; } rec = null; } }
+    if (!rec) return { ok: false, error: 'notfound' };
+    if (rec.mode !== 'delivery' || rec.prov !== 'uber') return { ok: false, error: 'notuber' };
+    if (!rec.paid && !rec.payAt) return { ok: false, error: 'unpaid' };
+    if (rec.uber && rec.uber.id) return { ok: true, already: true, uber: rec.uber };
+    var pk = S.cfg.pickup, drop = uberDropoff_(S, rec.addr); if (!drop) return { ok: false, error: 'address' };
+    var q = uberQuote_(S, rec.addr); if (!q.ok) return { ok: false, error: q.error, detail: q.detail };
+    var cn = rec.cn || 'Customer', cp = String(rec.cp || '').replace(/\D/g, '');
+    var items = rec.lines.slice(0, 20).map(function (l) { return { name: String(l.name).slice(0, 60), quantity: Math.max(1, Math.min(99, Number(l.qty) || 1)), size: 'small' }; });
+    var r = uberApi_('post', '/deliveries', { quote_id: q.id, pickup_name: pk.name, pickup_address: pk.addr, pickup_phone_number: pk.phone,
+      dropoff_name: cn, dropoff_address: drop, dropoff_phone_number: cp.length === 10 ? '+1' + cp : '+' + cp,
+      manifest_items: items, manifest_reference: 'WEB-' + no, external_id: 'WEB-' + no, idempotency_key: S.id + '-' + no,
+      pickup_notes: 'Web order #' + no + '. Ask for the Uber order at the counter.', dropoff_notes: rec.notes ? String(rec.notes).slice(0, 200) : '' });
+    if (!r.ok || !r.data.id) return { ok: false, error: 'uber', detail: r.status + ' ' + r.text };
+    rec.uber = { id: r.data.id, fee: Math.round(Number(r.data.fee || q.fee)), status: String(r.data.status || 'pending'), url: String(r.data.tracking_url || ''), live: r.data.live_mode !== false, at: new Date().toISOString() };
+    sh.getRange(row, 22).setValue(JSON.stringify(rec)); sh.getRange(row, 5).setValue('Uber Direct ' + rec.uber.id);
+    return { ok: true, uber: rec.uber };
+  } finally { lock.releaseLock(); }
+}
+function restUberStatus_(S, d) {
+  var id = String(d.id || ''); if (!/^del_[A-Za-z0-9_\-]{6,60}$/.test(id)) return { ok: false, error: 'bad' };
+  var r = uberApi_('get', '/deliveries/' + id); if (!r.ok) return { ok: false, error: 'uber', detail: r.status + ' ' + r.text };
+  var c = r.data.courier || {};
+  return { ok: true, status: String(r.data.status || ''), url: String(r.data.tracking_url || ''), courier: c.name ? String(c.name).split(' ')[0] : '', pickupEta: r.data.pickup_eta || '', dropoffEta: r.data.dropoff_eta || '' };
+}
+
 /* ---------- storage ---------- */
 var REST_ORDER_HEADERS = ['Time', 'Restaurant', 'Order #', 'Type', 'Courier', 'Customer', 'Phone', 'Email', 'Items', 'Food', 'Reward', 'Tax', 'Delivery fee', 'Tip', 'Total', 'Points', 'Square order', 'Square payment', 'Receipt', 'Mode', 'Status key', 'Data'];
 var REST_MEMBER_HEADERS = ['Member', 'Restaurant', 'Phone', 'Email', 'Points', 'Lifetime points', 'Joined', 'Last order', 'Mode', 'Data'];
@@ -4065,6 +4152,7 @@ function rest_(d) {
       case 'rest_order': return restOrder_(S, c, d);
       case 'rest_status': return restStatus_(S, c, d);
       case 'rest_clover_done': return restCloverDone_(S, c, d);
+      case 'rest_quote': return restQuoteApi_(S, d);
     }
   } catch (e) { console.error(e); return { ok: false, error: 'server' }; }
   return { ok: false, error: 'action' };
@@ -4072,11 +4160,17 @@ function rest_(d) {
 function restConfig_(S, c) {
   if (c.pos === 'clover') return { ok: true, v: REST_V, live: c.ready, test: c.env === 'sandbox', pos: 'clover', payNow: !!c.key, payLater: !!c.restKey, appId: '', locationId: '',
     tax: S.cfg.tax, prep: S.cfg.prep, menu: S.cfg.menu.map(function (m, i) { return { id: 'm' + i, name: m[1], price: m[2] / 100 }; }),
-    terms: REST_TERMS_V, delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes' || (!!c.restKey && cloverDelTest_(S.id)), delTest: !!c.restKey && cloverDelTest_(S.id), sms: c.env === 'sandbox' };
+    terms: REST_TERMS_V, delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes' || (!!c.restKey && cloverDelTest_(S.id)), delTest: !!c.restKey && cloverDelTest_(S.id), uber: uberReady_(S), sms: c.env === 'sandbox' };
   return { ok: true, v: REST_V, live: c.ready, test: c.env === 'sandbox', appId: c.ready ? c.app : '', locationId: c.ready ? c.loc : '',
     tax: S.cfg.tax, prep: S.cfg.prep, menu: S.cfg.menu.map(function (m, i) { return { id: 'm' + i, name: m[1], price: m[2] / 100 }; }),
     terms: REST_TERMS_V, delivery: c.env === 'sandbox' || PropertiesService.getScriptProperties().getProperty('REST_COURIER_READY') === 'yes',
     sms: c.env === 'sandbox' };
+}
+function restQuoteApi_(S, d) {
+  if (!uberReady_(S)) return { ok: false, error: 'none' };
+  if (!restLimit_('quoteall', 240, 600)) return { ok: false, error: 'busy' };
+  var q = uberQuote_(S, d.addr);
+  return q.ok ? { ok: true, fee: q.fee / 100, eta: q.eta } : { ok: false, error: q.error };
 }
 function restCode_(S, c, d) {
   var ct = restContact_(d.contact); if (!ct) return { ok: false, error: 'contact' };
@@ -4134,8 +4228,11 @@ function restTotals_(S, d, member) {
   });
   if (!lines.length) return { error: 'empty' };
   var mode = d.mode === 'delivery' ? 'delivery' : 'pickup', prov = REST_PROV[d.provider] ? d.provider : 'doordash';
+  var uberOn = mode === 'delivery' && uberReady_(S);
+  if (uberOn) prov = 'uber';   // only Uber is booked, so only Uber is offered once its keys are saved
   var q = mode === 'delivery' ? restQuote_(d.addr) : null;
   if (mode === 'delivery' && !q) return { error: 'address' };
+  if (uberOn) { var uq = uberQuote_(S, d.addr); if (!uq.ok) return { error: uq.error === 'address' ? 'address' : uq.error === 'undeliverable' ? 'undeliverable' : 'courier' }; q.uber = { fee: uq.fee, eta: uq.eta }; }
   var disc = 0, rw = null;
   if (d.reward) {
     rw = restRewards_(S.id).filter(function (r) { return r.id === d.reward; })[0];
@@ -4297,7 +4394,7 @@ function restOrderClover_(S, c, d) {
     if (!r.ok) return { ok: false, error: 'clover', detail: r.status + ' ' + r.text };
     var rec = { no: no, site: S.id, env: c.env, pos: 'clover', paid: false, at: new Date().toISOString(), mode: T.mode, prov: T.prov, addr: T.mode === 'delivery' ? String(d.addr).slice(0, 120) : '',
       lines: T.lines.map(function (l) { return { name: l.name, qty: l.qty, price: l.price }; }), sub: T.sub, disc: T.disc, reward: T.rw && T.disc ? T.rw.label : '', rwPts: T.rw && T.disc ? T.rw.pts : 0,
-      tax: T.tax, del: T.del, tip: T.tip, total: T.total, pts: Math.floor(T.food / 100), member: member.id,
+      tax: T.tax, del: T.del, tip: T.tip, total: T.total, pts: Math.floor(T.food / 100), member: member.id, cn: restSafe_(name), cp: phone.v, notes: restSafe_(notes),
       eta: T.q ? T.q[T.prov].eta : S.cfg.prep, miles: T.q ? T.q.miles : 0, order: '', payment: '', session: String(r.data.checkoutSessionId || ''), receipt: '' };
     var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS);
     sh.appendRow([new Date(), S.cfg.name, rec.no, T.mode === 'delivery' ? 'Delivery' : 'Pickup', T.mode === 'delivery' ? REST_PROV[T.prov] : '', restSafe_(name), '(' + phone.v.slice(0, 3) + ') ' + phone.v.slice(3, 6) + '-' + phone.v.slice(6), restSafe_(email ? email.v : ''),
@@ -4327,7 +4424,7 @@ function restCloverLater_(S, c, d, T, member, no, key, name, phone, email, notes
   var pr = cloverRest_(c, 'post', '/print_event', { orderRef: { id: oid } });   // ask Clover to print it on their order printer (best effort)
   var rec = { no: no, site: S.id, env: c.env, pos: 'clover', payAt: del ? 'delivery' : 'pickup', paid: false, at: new Date().toISOString(), mode: T.mode, prov: T.prov, addr: del ? String(d.addr).slice(0, 120) : '',
     lines: T.lines.map(function (l) { return { name: l.name, qty: l.qty, price: l.price }; }), sub: T.sub, disc: T.disc, reward: T.rw && T.disc ? T.rw.label : '', rwPts: 0,
-    tax: T.tax, del: del ? T.del : 0, tip: T.tip, total: T.total, pts: 0, member: member.id, eta: del && T.q ? T.q[T.prov].eta : S.cfg.prep, miles: del && T.q ? T.q.miles : 0, order: oid, payment: '', session: '', receipt: '', printed: pr.ok, items: add.ok };
+    tax: T.tax, del: del ? T.del : 0, tip: T.tip, total: T.total, pts: 0, member: member.id, cn: restSafe_(name), cp: phone.v, notes: restSafe_(notes), eta: del && T.q ? T.q[T.prov].eta : S.cfg.prep, miles: del && T.q ? T.q.miles : 0, order: oid, payment: '', session: '', receipt: '', printed: pr.ok, items: add.ok };
   var sh = restSheet_('Restaurant Orders', REST_ORDER_HEADERS);
   sh.appendRow([new Date(), S.cfg.name, rec.no, del ? 'Delivery (test, no driver)' : 'Pickup', '', restSafe_(name), '(' + phone.v.slice(0, 3) + ') ' + phone.v.slice(3, 6) + '-' + phone.v.slice(6), restSafe_(email ? email.v : ''),
     restSafe_(rec.lines.map(function (l) { return l.qty + ' ' + l.name; }).join(', ')), rec.sub / 100, rec.disc ? -rec.disc / 100 : '', rec.tax / 100, rec.del / 100, rec.tip / 100, rec.total / 100, 0,
@@ -4395,6 +4492,7 @@ function restaurant_(d, me) {
       case 'restaurant_summary': return restSummary_(site, d);
       case 'restaurant_settings': return restSettings_(d, me);
       case 'restaurant_mark': return restMark_(d);
+      case 'restaurant_uber': return d.refresh ? restUberStatus_(site, d) : restUberBook_(site, d);
     }
   } catch (e) { console.error(e); return { ok: false, error: 'server', detail: String(e).slice(0, 200) }; }
   return { ok: false, error: 'action' };
@@ -4407,7 +4505,7 @@ function restSettingsView_() {
   var pp = PropertiesService.getScriptProperties();
   out.clover = Object.keys(REST_SITES).filter(function (k) { return REST_SITES[k].pos === 'clover'; }).map(function (k) {
     var K = cloverKey_(k), c = cloverConn_(k), mid = function (E) { var m = pp.getProperty('REST_CLOVER_MID_' + K + '_' + E) || ''; return m ? m.slice(0, 4) + '...' + m.slice(-2) : ''; };
-    return { site: k, name: REST_SITES[k].name, env: c.env, delTest: cloverDelTest_(k), sandbox: { connected: !!pp.getProperty('REST_CLOVER_KEY_' + K + '_SANDBOX'), mid: mid('SANDBOX') },
+    return { site: k, name: REST_SITES[k].name, env: c.env, delTest: cloverDelTest_(k), uber: uberReady_({ cfg: REST_SITES[k] }), sandbox: { connected: !!pp.getProperty('REST_CLOVER_KEY_' + K + '_SANDBOX'), mid: mid('SANDBOX') },
       production: { connected: !!pp.getProperty('REST_CLOVER_KEY_' + K + '_PRODUCTION'), orders: !!pp.getProperty('REST_CLOVER_REST_' + K + '_PRODUCTION'), mid: mid('PRODUCTION') } };
   });
   return out;
@@ -4440,6 +4538,18 @@ function restSettings_(d, me) {
     p.setProperty('REST_ENV', 'production');
   } else if (d.mode === 'sandbox') p.setProperty('REST_ENV', 'sandbox');
   if (d.courier === 'yes' || d.courier === 'no') p.setProperty('REST_COURIER_READY', d.courier);
+  // Uber Direct keys: checked by asking Uber for a token (nothing is booked or charged), stored only in Script Properties
+  if (d.uberSave) {
+    var uc = String(d.uberCustomer || '').trim(), ui = String(d.uberClient || '').trim(), us = String(d.uberSecret || '').trim();
+    if (!/^[A-Za-z0-9\-_]{16,64}$/.test(uc)) return { ok: false, error: 'ubercustomer' };
+    if (!/^[A-Za-z0-9\-_]{10,80}$/.test(ui)) return { ok: false, error: 'uberclient' };
+    if (!/^[A-Za-z0-9\-_.~+=]{16,200}$/.test(us)) return { ok: false, error: 'ubersecret' };
+    var oldU = uberProps_();
+    p.setProperty('UBER_CUSTOMER_ID', uc); p.setProperty('UBER_CLIENT_ID', ui); p.setProperty('UBER_CLIENT_SECRET', us);
+    var ut = uberToken_(true);
+    if (!ut.ok) { p.setProperty('UBER_CUSTOMER_ID', oldU.cust); p.setProperty('UBER_CLIENT_ID', oldU.id); p.setProperty('UBER_CLIENT_SECRET', oldU.secret); if (!oldU.cust) { p.deleteProperty('UBER_CUSTOMER_ID'); p.deleteProperty('UBER_CLIENT_ID'); p.deleteProperty('UBER_CLIENT_SECRET'); } return { ok: false, error: 'uber', detail: ut.detail }; }
+  }
+  if (d.uberOff === true) { ['UBER_CUSTOMER_ID', 'UBER_CLIENT_ID', 'UBER_CLIENT_SECRET'].forEach(function (k) { p.deleteProperty(k); }); CacheService.getScriptCache().remove('ub_tok'); }
   // Clover restaurants: Merchant ID + Ecommerce private key (Hosted Checkout), checked by opening a $1 test checkout (nothing is charged)
   if (d.cloverSite) {
     var cs = restSite_(d.cloverSite); if (!cs || cs.cfg.pos !== 'clover') return { ok: false, error: 'site' };
@@ -4490,7 +4600,7 @@ function restSummary_(S, d) {
     month: bucket(function (o) { return now - new Date(o.at).getTime() < 30 * 864e5; }), daily: daily,
     split: { pickup: orders.filter(function (o) { return o.mode === 'pickup'; }).length, doordash: orders.filter(function (o) { return o.mode === 'delivery' && o.prov === 'doordash'; }).length, uber: orders.filter(function (o) { return o.mode === 'delivery' && o.prov === 'uber'; }).length },
     top: Object.keys(items).map(function (k) { return { name: k, qty: items[k] }; }).sort(function (a, b) { return b.qty - a.qty; }).slice(0, 8),
-    recent: orders.slice(-40).reverse().map(function (o) { return { no: o.no, at: o.at, mode: o.mode, prov: o.prov, items: o.lines.map(function (l) { return l.qty + ' ' + l.name; }).join(', '), total: o.total / 100, reward: o.reward, order: o.order }; }),
+    recent: orders.slice(-40).reverse().map(function (o) { return { no: o.no, at: o.at, mode: o.mode, prov: o.prov, items: o.lines.map(function (l) { return l.qty + ' ' + l.name; }).join(', '), total: o.total / 100, reward: o.reward, order: o.order, addr: o.mode === 'delivery' ? o.addr : '', paid: !!(o.paid || o.payAt), uber: o.uber || null }; }),
     members: { count: members.length, points: members.reduce(function (t, m) { return t + m.pts; }, 0),
       top: members.slice().sort(function (a, b) { return b.life - a.life; }).slice(0, 15).map(function (m) { return { phone: m.phone ? '(' + m.phone.slice(0, 3) + ') ' + m.phone.slice(3, 6) + '-' + m.phone.slice(6) : '', email: m.email, pts: m.pts, life: m.life, last: m.last || '' }; }) } };
 }

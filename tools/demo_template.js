@@ -5377,7 +5377,8 @@ function tableOrder(C){
   const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
   /* Live mode: when the backend has Square connected for this restaurant, checkout, rewards and status are real
      (Square test account in test mode). Otherwise everything stays simulated in this browser. */
-  const LIVE={on:false,test:true,appId:'',loc:'',delivery:true,sms:true,clover:false,payNow:false,payLater:false};
+  const LIVE={on:false,test:true,appId:'',loc:'',delivery:true,sms:true,clover:false,payNow:false,payLater:false,uber:false};
+  let LQ=null, lqT=0;   // live Uber quote for the typed address (only when the restaurant has Uber Direct connected)
   const post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({site:slug},b))}).then(r=>r.json()).catch(()=>({ok:false,error:'network'}));
   const acct=()=>LIVE.on?(S.lm||null):(S.session&&S.accounts[S.session]?S.accounts[S.session]:null);
   const setMember=m=>{ S.lm=m?{pts:m.pts,label:m.phone||m.email,history:(m.hist||[]).map(x=>({when:x.d,what:x.t,pts:x.p}))}:null; };
@@ -5387,6 +5388,7 @@ function tableOrder(C){
   /* ---------- quotes and totals ---------- */
   function quotes(){
     if(!/\d+\s+\S+/.test(S.addr)) return null;
+    if(LIVE.uber){ const L=LQ; return L&&L.ok&&L.addr===S.addr.trim()?{miles:0,uber:{fee:L.fee,eta:L.eta}}:null; }
     const miles=1.2+(trHash(S.addr.toLowerCase().replace(/\s+/g,' ').trim())%470)/100;
     const base=Math.min(10.99,6.99+Math.max(0,miles-1.5)*0.9);
     const r=f=>{ f=Math.floor(f)+0.99; return Math.min(10.99,Math.max(6.49,f)); };
@@ -5433,17 +5435,23 @@ function tableOrder(C){
   const modeBtns={};
   const modeRow=h('div',{class:'tr-mode',role:'group','aria-label':'Pickup or delivery'},
     ['delivery','pickup'].map(m=>{ const b=h('button',{type:'button'},icon(m==='delivery'?I.car:I.store,18),m==='delivery'?'Delivery':'Pickup'); b.addEventListener('click',()=>{ S.mode=m; save(); refresh(); }); modeBtns[m]=b; return b; }));
-  const addrIn=h('input',{type:'text',class:'tr-addr',placeholder:'Enter your street address',value:S.addr,autocomplete:'street-address','aria-label':'Delivery address'});
-  addrIn.addEventListener('input',()=>{ S.addr=addrIn.value.slice(0,120); save(); refresh(); });
+  const addrIn=h('input',{type:'text',class:'tr-addr',placeholder:'Street address, city, ZIP',value:S.addr,autocomplete:'street-address','aria-label':'Delivery address'});
+  function fetchQuote(){
+    if(!LIVE.uber||S.mode!=='delivery') return;
+    const a=S.addr.trim(); if(!/\d+\s+\S+/.test(a)||(LQ&&LQ.addr===a)) return;
+    clearTimeout(lqT); lqT=setTimeout(async()=>{ const r=await post({action:'rest_quote',addr:a}); if(a!==S.addr.trim()) return; LQ=r&&r.ok?{ok:true,addr:a,fee:r.fee,eta:r.eta,at:Date.now()}:{ok:false,addr:a,at:Date.now()}; refresh(); },700);
+  }
+  setInterval(()=>{ if(LIVE.uber&&LQ&&Date.now()-LQ.at>200000){ LQ=null; fetchQuote(); refresh(); } },30000);
+  addrIn.addEventListener('input',()=>{ S.addr=addrIn.value.slice(0,120); save(); refresh(); fetchQuote(); });
   const addrRow=h('label',{class:'tr-addr-row'},icon(I.pin,18),addrIn);
   const provBox=h('div',{class:'tr-provs',role:'radiogroup','aria-label':'Choose your delivery service'});
   const pickupBox=h('div',{class:'tr-pickinfo'});
   function drawProviders(){
     const Q=quotes();
     put(provBox,h('p',{class:'tr-provs-h'},'Choose who delivers'),
-      Object.keys(TR_PROV).map(k=>{ const pv=TR_PROV[k], q=Q&&Q[k], on=S.provider===k;
+      Object.keys(TR_PROV).filter(k=>!LIVE.uber||k==='uber').map(k=>{ const pv=TR_PROV[k], q=Q&&Q[k], on=S.provider===k;
         const b=h('button',{type:'button',role:'radio','aria-checked':on?'true':'false',class:'tr-prov'+(on?' on':''),style:'--pc:'+pv.color},
-          h('span',{class:'tr-prov-dot'}),h('span',{class:'tr-prov-n'},h('b',null,pv.name),h('small',null,q?(q.eta+'–'+(q.eta+8)+' min'):'Enter your address for a quote')),
+          h('span',{class:'tr-prov-dot'}),h('span',{class:'tr-prov-n'},h('b',null,pv.name),h('small',null,q?(q.eta+'–'+(q.eta+8)+' min'):(LIVE.uber&&LQ&&LQ.addr===S.addr.trim()&&!LQ.ok?'Not available at this address':LIVE.uber&&/\d+\s+\S+/.test(S.addr)?'Getting your fee...':LIVE.uber?'Street, city and ZIP for a fee':'Enter your address for a quote'))),
           h('span',{class:'tr-prov-p'},q?trMoney(q.fee):''),h('span',{class:'tr-prov-ck'},on?icon(I.check,14):null));
         b.addEventListener('click',()=>{ S.provider=k; save(); refresh(); }); return b; }));
     put(pickupBox,icon(I.clock,18),h('span',null,h('b',null,'Ready in about 20 minutes'),' at '+brand+', '+town+'. We’ll text you when it’s ready.'));
@@ -5678,7 +5686,7 @@ function tableOrder(C){
       if(r.error==='signin'){ mtoken=''; S.lm=null; S.reward=''; save(); setTimeout(()=>drawCart(),1500); }
       return {declined:'Your card was declined. Try another card.',network:'Connection problem. Tap Place order again. You won’t be charged twice.',busy:'Too many orders from this number. Wait a few minutes and try again.',
         signin:'Your sign-in ended. Sign in again with a new code to place this order.',points:'Not enough points for that reward.',rewarditem:'Add the reward item to your order first.',address:'Add your delivery address.',
-        nodelivery:'Online delivery isn’t available yet. Choose pickup.',phone:'Add a 10-digit mobile number.',email:'Check your email address.',empty:'Your order is empty.'}[r.error]||'Something went wrong and you were not charged. Try again.';
+        nodelivery:'Online delivery isn’t available yet. Choose pickup.',undeliverable:'We can’t deliver to that address. Check it or choose pickup.',courier:'Delivery is not available right now. Try again or choose pickup.',phone:'Add a 10-digit mobile number.',email:'Check your email address.',empty:'Your order is empty.'}[r.error]||'Something went wrong and you were not charged. Try again.';
     }
     liveIdem=''; const o=r.order;
     S.orders.unshift({id:o.no,key:o.key,live:true,stage:0,at:Date.now(),mode:o.mode,provider:o.prov,addr:o.addr,name:info.name,notes:info.notes,
@@ -5692,7 +5700,7 @@ function tableOrder(C){
   /* ---------- Clover: price on our server, pay on Clover's hosted page, come back here ---------- */
   const errText=e=>({network:'Connection problem. Tap Place order again.',busy:'Too many orders from this number. Wait a few minutes and try again.',
     signin:'Your sign-in ended. Sign in again with a new code to place this order.',points:'Not enough points for that reward.',rewarditem:'Add the reward item to your order first.',address:'Add your delivery address.',
-    nodelivery:'Online delivery isn’t available yet. Choose pickup.',phone:'Add a 10-digit mobile number.',email:'Check your email address.',empty:'Your order is empty.',laterpickup:'Pay at pickup works for pickup orders. Switch to Pickup.',clover:'The restaurant’s system did not take the order. Call to order.',notready:'Online payments are not switched on yet.'}[e]||'Something went wrong and you were not charged. Try again.');
+    nodelivery:'Online delivery isn’t available yet. Choose pickup.',undeliverable:'We can’t deliver to that address. Check it or choose pickup.',courier:'Delivery is not available right now. Try again or choose pickup.',phone:'Add a 10-digit mobile number.',email:'Check your email address.',empty:'Your order is empty.',laterpickup:'Pay at pickup works for pickup orders. Switch to Pickup.',clover:'The restaurant’s system did not take the order. Call to order.',notready:'Online payments are not switched on yet.'}[e]||'Something went wrong and you were not charged. Try again.');
   function payAt(){ return LIVE.payLater&&(!LIVE.payNow||(S.payAt||'pickup')==='pickup')?'pickup':'now'; }
   async function placeClover(){
     if(!liveIdem) liveIdem=('w'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g,'').slice(0,40);
@@ -5923,7 +5931,8 @@ function tableOrder(C){
   if(S.orders[0]&&Date.now()-S.orders[0].at<(S.orders[0].live?90:3)*60*1000) setTimeout(()=>openTrack(S.orders[0].id),200);
   if(!C.items.length||POS==='Clover') post({action:'rest_config'}).then(r=>{
     if(!r||!r.ok||!r.live) return;
-    Object.assign(LIVE,{on:true,test:!!r.test,appId:r.appId,loc:r.locationId,delivery:!!r.delivery,sms:!!r.sms,clover:r.pos==='clover',payNow:!!r.payNow,payLater:!!r.payLater});
+    Object.assign(LIVE,{on:true,test:!!r.test,appId:r.appId,loc:r.locationId,delivery:!!r.delivery,sms:!!r.sms,clover:r.pos==='clover',payNow:!!r.payNow,payLater:!!r.payLater,uber:!!r.uber});
+    if(LIVE.uber){ S.provider='uber'; LQ=null; fetchQuote(); }
     (r.menu||[]).forEach(m=>{ const id=LIVE.clover?String(m.id).replace(/^m/,'c'):m.id, it=menu.find(x=>x.id===id); if(it&&typeof m.price==='number') it.price=m.price; });
     testBar.hidden=!LIVE.test; S.reward='';
     if(!LIVE.delivery&&S.mode==='delivery') S.mode='pickup';

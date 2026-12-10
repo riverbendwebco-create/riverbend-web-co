@@ -117,6 +117,15 @@ input:focus,select:focus{border-color:var(--blue)}
       <div class="msg" id="clvMsg"></div>
       <p class="note">The key is checked by opening a $1 Clover checkout page that nobody pays (nothing is charged), stored only in the backend's private settings, and never shown again. Customers pay on Clover's own secure page, so card details never touch this site.</p>
     </div>
+    <div class="card" id="ubCard"><h2>Uber Direct (delivery)</h2>
+      <div class="conn" id="ubConn"></div>
+      <label for="ubCust">Customer ID</label><input id="ubCust" type="text" autocomplete="off" placeholder="From direct.uber.com > Developer tab">
+      <label for="ubClient">Client ID</label><input id="ubClient" type="text" autocomplete="off">
+      <label for="ubSecret">Client secret</label><input id="ubSecret" type="password" autocomplete="off" placeholder="Paste the client secret">
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn primary" type="button" id="ubSave">Save and check keys</button><button class="btn" type="button" id="ubOff">Disconnect Uber</button></div>
+      <div class="msg" id="ubMsg"></div>
+      <p class="note">The keys are checked by asking Uber for a sign-in token (nothing is booked or charged), stored only in the backend's private settings, and never shown again. Once connected, delivery is Uber only and the fee customers pay is Uber's real quote for their address. Delivery also needs "Courier service connected" checked above. A courier is booked only when you press Book Uber on a paid order, after you see the payment in Clover. For Kabob Boys, open this page as /restaurant/?site=kabob-boys-ordering to see its orders. Test keys never send a real courier; production keys do, and Uber bills your Uber Direct account.</p>
+    </div>
   </div>
 </div>
 <script src="/login/auth.js"></script>
@@ -130,7 +139,8 @@ if(!RBAuth.token()){ RBAuth.requireLogin('/restaurant/'); return; }
 const usd=n=>'$'+Number(n||0).toFixed(2);
 const STATE=['Confirmed','Preparing','Ready','Picked up'];
 let env='', data=null, stateOf={};
-const call=b=>RBAuth.call(Object.assign({site:'test-restaurant-demo'},b)).then(r=>{ if(r&&r.error==='auth'){ RBAuth.clear(); RBAuth.requireLogin('/restaurant/'); } return r||{ok:false}; });
+const SITE=(new URLSearchParams(location.search).get('site')||'test-restaurant-demo').replace(/[^a-z0-9\-]/g,'').slice(0,60);
+const call=b=>RBAuth.call(Object.assign({site:SITE},b)).then(r=>{ if(r&&r.error==='auth'){ RBAuth.clear(); RBAuth.requireLogin('/restaurant/'); } return r||{ok:false}; });
 async function load(){
   const r=await call({action:'restaurant_summary',env});
   $('#loading').classList.add('hidden');
@@ -151,7 +161,7 @@ function draw(){
   $('#top').replaceChildren(...(r.top.length?r.top.map(t=>el('div',{class:'row'},el('span',null,t.name),el('b',null,String(t.qty)))):[el('div',{class:'note'},'No orders yet.')]));
   $('#orders').replaceChildren(...(r.recent.length?r.recent.map(o=>{ const st=stateOf[o.order];
     return el('tr',null,el('td',{class:'mono'},'#'+o.no),el('td',null,new Date(o.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})),
-      el('td',null,o.mode==='delivery'?'Delivery ('+(o.prov==='uber'?'Uber Eats':'DoorDash')+')':'Pickup'),el('td',null,o.items+(o.reward?' · '+o.reward:'')),el('td',{class:'mono'},usd(o.total)),
+      el('td',null,o.mode==='delivery'?'Delivery ('+(o.prov==='uber'?'Uber':'DoorDash')+')':'Pickup',o.mode==='delivery'&&o.addr?el('div',{class:'note'},o.addr):null,uberCell(o)),el('td',null,o.items+(o.reward?' · '+o.reward:'')),el('td',{class:'mono'},usd(o.total)),
       el('td',null,el('div',{class:'acts'},st?el('span',{class:'ok'},st):null,[['preparing','Preparing'],['ready','Ready'],['done','Picked up']].map(([k,l])=>el('button',{class:'btn sm',type:'button',onclick:e=>mark(e,o.order,k,l)},l))))); })
     :[el('tr',null,el('td',{colspan:'6',class:'note'},'No orders yet. Place one on the ordering page.'))]));
   $('#memSum').textContent=r.members.count+' member'+(r.members.count===1?'':'s')+' · '+r.members.points+' points not yet used';
@@ -159,12 +169,31 @@ function draw(){
   const c=(k,label)=>{ const x=s[k]; return el('div',null,el('b',null,label),x.connected?el('span',{class:'ok'},(k==='sandbox'&&!x.own?'Using Riverbend test account':'Restaurant key connected')+(x.location?' · location '+x.location:'')):el('span',{class:'no'},'Not connected')); };
   $('#conn').replaceChildren(c('sandbox','Test (sandbox)'),c('production','Live'));
   $('#courier').checked=!!s.courier;
+  { const x=(s.clover||[]).find(y=>y.uber!==undefined); $('#ubConn').replaceChildren(el('div',null,el('b',null,'Uber Direct'),x&&x.uber?el('span',{class:'ok'},'Keys connected'+(s.courier?' · delivery is on':' · delivery is off (check Courier service connected)')):el('span',{class:'no'},'Not connected'))); }
   const cl=s.clover||[]; $('#clvCard').hidden=!cl.length;
   if(cl.length){ const sel=$('#clvSite'), cur=sel.value||cl[0].site; sel.replaceChildren(...cl.map(x=>el('option',{value:x.site},x.name))); sel.value=cur;
     const x=cl.find(y=>y.site===cur)||cl[0], row=(k,l)=>el('div',null,el('b',null,l),(x[k].connected||x[k].orders)?el('span',{class:'ok'},[x[k].connected?'Online pay':'',x[k].orders?'Pay at pickup':''].filter(Boolean).join(' + ')+' · merchant '+x[k].mid):el('span',{class:'no'},'Not connected'));
     $('#clvDel').checked=!!x.delTest;
     $('#clvConn').replaceChildren(row('sandbox','Test (sandbox)'),row('production','Live'),el('div',null,el('b',null,'Using'),el('span',{class:x.env==='production'?'ok':'no'},x.env==='production'?'Live payments':'Test mode'))); }
 }
+function uberCell(o){
+  if(o.prov!=='uber'||o.mode!=='delivery') return null;
+  if(o.uber&&o.uber.id) return el('div',{class:'note'},'Uber booked ('+(o.uber.live?'live':'test')+') · '+(o.uber.status||'pending')+' · ',o.uber.url?el('a',{href:o.uber.url,target:'_blank',rel:'noopener'},'Track'):null,' ',el('button',{class:'btn sm',type:'button',onclick:e=>uberStatus(e,o)},'Refresh'));
+  if(!o.paid) return el('div',{class:'note'},'Waiting for payment');
+  return el('div',null,el('button',{class:'btn sm primary',type:'button',onclick:e=>uberBook(e,o)},'Book Uber'));
+}
+async function uberBook(e,o){ const b=e.currentTarget;
+  if(!confirm('Book an Uber courier for order #'+o.no+' to '+o.addr+'?\n\nOnly do this after you see the payment in Clover. Uber bills your Uber Direct account for the delivery (test keys send no real courier).')) return;
+  b.disabled=true; const r=await call({action:'restaurant_uber',no:o.no}); b.disabled=false;
+  if(r.ok){ o.uber=r.uber; draw(); } else alert('Uber did not book it: '+({undeliverable:'Uber cannot deliver to that address.',unpaid:'The order is not paid yet.',notuber:'This is not an Uber delivery order.',notready:'Save the Uber keys first.',address:'The address is missing.'}[r.error]||r.detail||r.error)); }
+async function uberStatus(e,o){ const b=e.currentTarget; b.disabled=true; const r=await call({action:'restaurant_uber',refresh:true,id:o.uber.id}); b.disabled=false;
+  if(r.ok){ o.uber.status=r.status; if(r.url) o.uber.url=r.url; draw(); } else alert('Uber did not answer: '+(r.detail||r.error)); }
+async function ub(body){ const m=$('#ubMsg'); m.className='msg'; m.textContent='Checking with Uber...';
+  const r=await call(Object.assign({action:'restaurant_settings'},body));
+  if(r.ok){ data.settings=r.settings; draw(); m.className='msg good'; m.textContent=body.uberOff?'Uber disconnected.':'Saved. Uber accepted the keys.'; $('#ubSecret').value=''; return; }
+  m.className='msg err'; m.textContent={ubercustomer:'That does not look like an Uber Customer ID.',uberclient:'That does not look like an Uber Client ID.',ubersecret:'That does not look like an Uber Client secret.',uber:r.detail||'Uber rejected the keys.'}[r.error]||('Could not save ('+(r.error||'error')+').'); }
+$('#ubSave').addEventListener('click',()=>ub({uberSave:true,uberCustomer:$('#ubCust').value.trim(),uberClient:$('#ubClient').value.trim(),uberSecret:$('#ubSecret').value.trim()}));
+$('#ubOff').addEventListener('click',()=>{ if(confirm('Disconnect Uber? Delivery fees go back to estimates and no courier can be booked.')) ub({uberOff:true}); });
 async function mark(e,order,to,label){ const b=e.currentTarget; b.disabled=true; const r=await call({action:'restaurant_mark',order,to,env}); b.disabled=false;
   if(r.ok){ stateOf[order]=label; draw(); } else alert('Square did not accept that: '+(r.detail||r.error)); }
 async function settings(body){ const m=$('#setMsg'); m.className='msg'; m.textContent='Checking with Square...';
