@@ -44,7 +44,7 @@ const todayIx=()=>(new Date().getDay()+6)%7;
 function sentences(t){ return String(t||'').split(/(?<=[.!?])\s+/).filter(Boolean); }
 function short(t,n){ t=String(t||''); if(t.length<=n) return t; const s=sentences(t); let o=''; for(const x of s){ if((o+' '+x).trim().length>n) break; o=(o+' '+x).trim(); } return o||t.slice(0,n).replace(/\s+\S*$/,'')+'…'; }
 function groups(items,fallback){ const g=[],m={}; items.forEach(i=>{ const k=i.group||fallback; if(!m[k]){m[k]=[];g.push(k);} m[k].push(i); }); return {names:g,map:m}; }
-function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
+function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.osl-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
 const jump=(id,label,cls)=>h('button',{type:'button',class:cls||null,onclick:()=>scrollTo(id)},label);
 
 function fail(t,m){ root.replaceChildren(h('div',{class:'state'},h('div',null,h('h1',{text:t}),h('p',{text:m})))); }
@@ -114,6 +114,7 @@ function build(d){
   C.venue=i=>{ const v=C.own.concat(STOCK.western.pool.map(U)); return v[i%v.length]; };
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
+  if(C.variant==='oldschool'){ document.body.className='t-osl'; const pg=oldschool(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='sunshine'){ document.body.className='t-sn'; const pg=sunshine(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='rollin'){ document.body.className='t-ri'; const cat=new URLSearchParams(location.search).get('view')==='catering'; const pg=cat?rollinCatering(C):rollin(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); if(cat){ document.title="Catering | "+(C.name||''); scrollTo(0,0); } else if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView(),60); } return; }
   if(C.variant==='roadside'&&new URLSearchParams(location.search).get('view')==='driver'){ document.body.className='t-pt'; document.title=(C.name||'')+' | Driver'; root.replaceChildren(rdDriver(C)); return; }
@@ -2770,6 +2771,133 @@ function kcWash(C){
     window.addEventListener('scroll',onS,{passive:true}); window.addEventListener('resize',onR); setTimeout(run,60); kick();
   }
   return page;
+}
+
+/* ===================== OLD SCHOOL SALOON (schoolhouse look: chalkboard, brick, notebook paper) ===================== */
+function oldschool(C){
+  const x=C.x||{}, name=C.name||'The Old School Saloon', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const raw=html=>{ const d=document.createElement('div'); d.innerHTML=html; return d.firstChild; };
+  const go=id=>()=>scrollTo(id);
+  const money=n=>'$'+Number(n).toFixed(2);
+  const wrap=(...k)=>h('div',{class:'osl-wrap'},k);
+  const callBtn=(cls,label)=>C.tel?h('a',{class:'osl-btn '+cls,href:C.tel},ico('phone',18,''),label||('Call '+C.phoneTxt)):null;
+  const openNow=C.today&&!/closed/i.test(C.today);
+  const P=(x.pizza&&typeof x.pizza==='object')?x.pizza:null;
+  const G=groups(C.items,'Menu');
+  const notes=(x.groupNotes&&typeof x.groupNotes==='object')?x.groupNotes:{};
+
+  /* illustration: a brick schoolhouse with a bell tower (original artwork) */
+  const bricks='<pattern id="oslbr" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#A5402F"/><path d="M0 .5H36M0 9.5H36M0 .5V9.5M18 9.5V18M0 18H36" stroke="#7E2E22" stroke-width="1.6" fill="none"/></pattern>';
+  const win=(wx,wy,w,hh)=>'<g><rect x="'+(wx-4)+'" y="'+(wy-4)+'" width="'+(w+8)+'" height="'+(hh+8)+'" rx="3" fill="#F4F6F1"/><rect x="'+wx+'" y="'+wy+'" width="'+w+'" height="'+hh+'" rx="2" fill="#F7C65A"/><path d="M'+(wx+w/2)+' '+wy+'V'+(wy+hh)+'M'+wx+' '+(wy+hh/2)+'H'+(wx+w)+'" stroke="#F4F6F1" stroke-width="3"/></g>';
+  const art=raw('<svg class="osl-art" viewBox="0 0 480 420" role="img" aria-label="Illustration of a brick schoolhouse with a bell tower"><defs>'+bricks
+    +'<linearGradient id="oslsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13303A"/><stop offset=".62" stop-color="#2F5560"/><stop offset="1" stop-color="#D98A3A"/></linearGradient>'
+    +'<radialGradient id="oslglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F7C65A" stop-opacity=".55"/><stop offset="1" stop-color="#F7C65A" stop-opacity="0"/></radialGradient></defs>'
+    +'<rect width="480" height="420" rx="22" fill="url(#oslsky)"/>'
+    +'<g fill="#F4F6F1" opacity=".85"><circle cx="60" cy="50" r="1.8"/><circle cx="120" cy="86" r="1.4"/><circle cx="410" cy="60" r="2"/><circle cx="440" cy="120" r="1.4"/><circle cx="360" cy="30" r="1.5"/><circle cx="28" cy="130" r="1.4"/></g>'
+    +'<circle cx="240" cy="300" r="210" fill="url(#oslglow)"/>'
+    +'<rect x="0" y="360" width="480" height="60" fill="#22372C"/><path d="M0 360H480" stroke="#2E4A39" stroke-width="3"/>'
+    +'<g class="osl-tower"><rect x="206" y="52" width="68" height="92" fill="url(#oslbr)"/><polygon points="196,56 240,10 284,56" fill="#33393F"/><rect x="196" y="52" width="88" height="8" fill="#F4F6F1"/><rect x="221" y="70" width="38" height="52" rx="19" fill="#1A1F22"/>'
+    +'<g class="osl-bell"><path d="M240 76c-9 0-13 8-13 17v7h26v-7c0-9-4-17-13-17z" fill="#E8B33A"/><rect x="224" y="99" width="32" height="5" rx="2.5" fill="#C8921F"/><circle cx="240" cy="108" r="4" fill="#C8921F"/><circle cx="240" cy="74" r="3" fill="#C8921F"/></g></g>'
+    +'<rect x="78" y="168" width="324" height="194" fill="url(#oslbr)"/><polygon points="66,172 240,112 414,172" fill="#33393F"/><rect x="66" y="168" width="348" height="9" fill="#F4F6F1"/><rect x="78" y="352" width="324" height="10" fill="#7E2E22"/>'
+    +win(112,196,38,48)+win(172,196,38,48)+win(270,196,38,48)+win(330,196,38,48)
+    +win(106,290,44,52)+win(330,290,44,52)
+    +'<rect x="160" y="250" width="160" height="30" rx="3" fill="#1F3B33" stroke="#F4F6F1" stroke-width="2.5"/><text x="240" y="271" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="17" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#F4F6F1">Old School Saloon</text>'
+    +'<path d="M210 362V312a30 30 0 0 1 60 0v50z" fill="#5B3A24"/><path d="M240 284v78" stroke="#3E2616" stroke-width="2.5"/><circle cx="229" cy="338" r="2.6" fill="#E8B33A"/><circle cx="251" cy="338" r="2.6" fill="#E8B33A"/>'
+    +'<rect x="196" y="362" width="88" height="8" fill="#9AA3A8"/><rect x="186" y="370" width="108" height="8" fill="#8A9398"/>'
+    +'</svg>');
+  const bell=art.querySelector('.osl-bell');
+  const ring=()=>{ if(!bell) return; bell.classList.remove('ring'); void bell.getBoundingClientRect(); bell.classList.add('ring'); };
+  art.addEventListener('click',ring); setTimeout(ring,900);
+
+  /* nav */
+  const links=[C.items.length||P?['osl-menu','Menu']:null,P?['osl-pizza','Build a pizza']:null,['osl-about','The schoolhouse'],['osl-visit','Hours & Find us']].filter(Boolean);
+  const mark=raw('<svg class="osl-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#A5402F"/><path d="M20 9c-5 0-7.5 4.6-7.5 9.8V24h15v-5.2C27.5 13.6 25 9 20 9z" fill="#F7C65A"/><rect x="11" y="25" width="18" height="3.4" rx="1.7" fill="#F7C65A"/><circle cx="20" cy="31.5" r="2.4" fill="#F7C65A"/></svg>');
+  const nav=h('header',{class:'osl-nav'},wrap(h('div',{class:'osl-nav-in'},
+    h('a',{class:'osl-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},mark,h('span',null,name)),
+    h('nav',{class:'osl-links','aria-label':'Sections'},links.map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    callBtn('osl-btn-sm','Call'))));
+
+  /* hero: chalkboard */
+  const heads=String(x.headline||'Class is|in session.').split('|');
+  const scribble=raw('<svg class="osl-scrib" viewBox="0 0 320 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C60 4 110 18 160 10S270 4 316 12" fill="none" stroke="#F7C65A" stroke-width="5" stroke-linecap="round"/></svg>');
+  const hero=h('section',{class:'osl-hero'},wrap(h('div',{class:'osl-hero-in'},
+    h('div',{class:'osl-hero-t'},
+      h('span',{class:'osl-eyebrow'},(C.city||'Scales Mound, IL')+' · Bar & grill'),
+      h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('span',null,heads[1],scribble):null),
+      h('p',{class:'osl-lead'},C.tag||'A bar and grill in a restored schoolhouse. Burgers, homemade pizza and cold drinks with friendly service.'),
+      h('div',{class:'osl-cta'},callBtn('osl-btn-y'),(C.items.length||P)?h('button',{type:'button',class:'osl-btn osl-btn-l',onclick:go('osl-menu')},'See the menu'):null),
+      C.today?h('p',{class:'osl-now'},h('i',{class:openNow?'on':''}),openNow?'Open today · '+C.today:'Closed today'):(C.hasHours?null:h('p',{class:'osl-now'},h('i'),'Call for hours'))),
+    h('div',{class:'osl-hero-a'},art,h('p',{class:'osl-hint'},'Tap the bell')))));
+  const tray=h('div',{class:'osl-tray','aria-hidden':'true'},h('i',{class:'c1'}),h('i',{class:'c2'}),h('i',{class:'er'}));
+
+  /* menu: chalkboard in a wood frame */
+  const mrow=i=>h('li',{class:'osl-it'},h('div',{class:'osl-row'},h('span',{class:'osl-nm'},i.name),h('span',{class:'osl-dots'}),i.price?h('span',{class:'osl-pr'},i.price):null),i.desc?h('p',{class:'osl-ds'},i.desc):null);
+  const gcol=g=>h('div',{class:'osl-col'},h('h3',null,g),notes[g]?h('p',{class:'osl-note'},notes[g]):null,h('ul',{class:'osl-list'},G.map[g].map(mrow)));
+  const pizzaCol=P?h('div',{class:'osl-col osl-pz'},h('h3',null,P.title||'16" pizza'),
+    h('div',{class:'osl-pzh'},h('span'),h('b',null,'Thin'),h('b',null,'Thick')),
+    (P.base||[]).map(b=>h('div',{class:'osl-pzr'},h('span',null,b.name),h('b',null,money(b.thin)),h('b',null,money(b.thick)))),
+    h('div',{class:'osl-adds'},(P.adds||[]).map(a=>h('p',null,h('b',null,'Add '+money(a.p)),' '+a.list.join(', '))))):null;
+  const cols=G.names.map(g=>g==='Pizza'?null:gcol(g)).filter(Boolean);
+  const menu=(G.names.length||P)?h('section',{class:'osl-sec',id:'osl-menu'},wrap(
+    h('div',{class:'osl-head'},h('span',null,'Today’s lessons'),h('h2',null,'The menu'),h('p',null,x.menuLead||'Burgers, sides and homemade pizza.')),
+    h('div',{class:'osl-board'},h('div',{class:'osl-board-in'},cols,pizzaCol)),
+    h('p',{class:'osl-fine'},x.menuNote||'Menu shown is from a printed copy. Prices and items may have changed, so call to confirm.'))):null;
+
+  /* pizza builder: notebook paper */
+  let builder=null;
+  if(P&&P.base&&P.base.length){
+    const st={pz:0,crust:'thin',tops:new Set()};
+    const tops=[]; (P.adds||[]).forEach(a=>a.list.forEach(t=>tops.push({t,p:a.p})));
+    const out=h('div',{class:'osl-rcpt'}), say=h('p',{class:'osl-say'});
+    const chip=(label,on,fn,dis)=>h('button',{type:'button',class:'osl-chip'+(on?' on':''),'aria-pressed':on?'true':'false',disabled:dis?'':null,onclick:fn},label);
+    const pzBox=h('div',{class:'osl-chips'}), crBox=h('div',{class:'osl-chips'}), tpBox=h('div',{class:'osl-chips'}), tpNote=h('p',{class:'osl-tn'});
+    const draw=()=>{
+      const b=P.base[st.pz], isCheese=st.pz===0;
+      pzBox.replaceChildren(...P.base.map((p,i)=>chip(p.name,st.pz===i,()=>{ st.pz=i; if(i!==0) st.tops.clear(); draw(); })));
+      crBox.replaceChildren(...['thin','thick'].map(c=>chip(c==='thin'?'Thin crust':'Thick crust',st.crust===c,()=>{ st.crust=c; draw(); })));
+      tpBox.replaceChildren(...tops.map(o=>chip(o.t+'  +'+money(o.p),st.tops.has(o.t),()=>{ st.tops.has(o.t)?st.tops.delete(o.t):st.tops.add(o.t); draw(); },!isCheese)));
+      tpNote.textContent=isCheese?'Toppings are added to the cheese pizza at the prices on the menu.':'Toppings are priced on the menu for the cheese pizza. Ask when you order if you want to add some to a taco pizza.';
+      const base=b[st.crust], chosen=tops.filter(o=>st.tops.has(o.t)), tot=base+chosen.reduce((s,o)=>s+o.p,0);
+      const row=(a,c,cls)=>h('div',{class:'osl-rl'+(cls?' '+cls:'')},h('span',null,a),h('b',null,c));
+      out.replaceChildren(row('16" '+b.name+', '+st.crust,money(base)),...chosen.map(o=>row('+ '+o.t,money(o.p))),row('Total',money(tot),'t'));
+      say.textContent='“One 16-inch '+st.crust+' crust '+b.name.toLowerCase().replace(/^homemade /,'')+(chosen.length?' with '+chosen.map(o=>o.t.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1'):'')+', please.”';
+    };
+    draw();
+    builder=h('section',{class:'osl-sec osl-sec-paper',id:'osl-pizza'},wrap(
+      h('div',{class:'osl-head'},h('span',null,'Pop quiz'),h('h2',null,'Build your pizza'),h('p',null,'Pick a crust and toppings and see the price from the menu. Then call it in.')),
+      h('div',{class:'osl-paper'},h('div',{class:'osl-paper-in'},
+        h('div',{class:'osl-q'},h('h3',null,'1. Which pizza?'),pzBox),
+        h('div',{class:'osl-q'},h('h3',null,'2. Thin or thick?'),crBox),
+        h('div',{class:'osl-q'},h('h3',null,'3. Toppings'),tpBox,tpNote),
+        h('div',{class:'osl-ans'},h('h3',null,'Your answer'),out,say,h('div',{class:'osl-cta'},callBtn('osl-btn-r','Call to order '+(C.phoneTxt||''))),h('p',{class:'osl-fine2'},'Prices are from the menu above and do not include tax. Call to confirm.'))))));
+  }
+
+  /* Friday fish fry */
+  const fry=x.fish!==false?h('section',{class:'osl-fry'},wrap(h('div',{class:'osl-fry-in'},h('b',null,'Fridays'),h('span',null,x.fish&&x.fish.text||'Friday fish fry: cod and shrimp, plus a fish and shrimp combo. Call for details.'),callBtn('osl-btn-d','Call')))):null;
+
+  /* about */
+  const A=Array.isArray(x.about3)&&x.about3.length?x.about3:[['Brick and hardwood','A restored schoolhouse with exposed brick walls, hardwood floors and a custom-built bar.'],['Walk in','Limited seating and no reservations, so come on in and grab a seat.'],['Dine in or take out','Eat at the bar or take it with you.']];
+  const about=h('section',{class:'osl-sec osl-brick',id:'osl-about'},wrap(
+    h('div',{class:'osl-head osl-head-w'},h('span',null,'The schoolhouse'),h('h2',null,x.aboutTitle||'Old school, on purpose.'),h('p',null,C.about||'The Old School Saloon is a bar and grill in a restored schoolhouse in Scales Mound. Friendly service, generous plates and a laid-back room.')),
+    h('div',{class:'osl-subj'},A.map(([t,p],i)=>h('div',{class:'osl-card'},h('span',null,'Subject '+(i+1)),h('h3',null,t),h('p',null,p))))));
+
+  /* reviews, only when the studio has real ones */
+  const revs=C.reviews.slice(0,3);
+  const rv=revs.length?h('section',{class:'osl-sec',id:'osl-rv'},wrap(h('div',{class:'osl-head'},h('span',null,'Report card'),h('h2',null,'What guests say'),h('p',null,'Reviews from Google.')),
+    h('div',{class:'osl-rvs'},revs.map(r=>h('figure',{class:'osl-rv'},h('blockquote',null,'“'+short(r.text,220)+'”'),h('figcaption',null,r.name)))))):null;
+
+  /* visit */
+  const hrs=C.hasHours?h('div',{class:'osl-paper osl-hrs'},h('div',{class:'osl-paper-in'},h('h3',null,'Class schedule'),h('p',{class:'osl-sub'},'Hours as listed online. Call to confirm.'),
+    h('div',{class:'osl-sch'},DAYS.map((d,i)=>{ const v=C.hours[i]; const cl=!v||/closed/i.test(v); return h('div',{class:'osl-sr'+(i===todayIx()?' today':'')+(cl?' off':'')},h('span',null,d),h('b',null,cl?'Closed':v)); })))):null;
+  const info=h('div',{class:'osl-info'},h('h3',null,'Find us'),
+    addrTxt?h('p',{class:'osl-l'},ico('pin',18,''),h('span',null,addrTxt)):null,
+    C.tel?h('p',{class:'osl-l'},ico('phone',18,''),h('a',{href:C.tel},C.phoneTxt)):null,
+    h('div',{class:'osl-cta'},callBtn('osl-btn-y'),C.maps?h('a',{class:'osl-btn osl-btn-l',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
+    C.fb?h('p',{class:'osl-l'},h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Find us on Facebook')):null);
+  const visit=h('section',{class:'osl-sec osl-visit',id:'osl-visit'},wrap(h('div',{class:'osl-head osl-head-w'},h('span',null,'After school'),h('h2',null,'Come on in')),h('div',{class:'osl-2c'},hrs,info)));
+  const foot=h('footer',{class:'osl-foot'},wrap(h('b',null,name),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('em',null,'© '+new Date().getFullYear()+' '+name)));
+
+  return h('div',{class:'demo osl on'},nav,hero,tray,menu,builder,fry,about,rv,visit,foot);
 }
 
 /* ===================== EXPERT LAWNS (bubble look, season scene) ===================== */
