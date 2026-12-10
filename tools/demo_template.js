@@ -2963,11 +2963,11 @@ function pcGroup(g,open,money){
 }
 /* ===== Psychic Chakra Center: modern dark layout with full on-page SEO ===== */
 const CK_SVC=[
-  {id:'medium',n:'Medium Reading',p:155,big:1,d:'Aims to connect you with loved ones who have passed, or with spirit guides, offering messages, closure and a sense of healing and new purpose.'},
-  {id:'crystal',n:'Psychic Reading with Crystal Wands',p:95,big:1,d:'An intuitive reading paired with crystals such as amethyst, quartz and rose quartz, to help clarify messages and offer guidance on personal, emotional or spiritual matters.'},
-  {id:'tarot',n:'Tarot Card Reading',p:75,d:'A symbolic card deck used to look at past, present and possible future events, for guidance, self-reflection and emotional insight.'},
-  {id:'palm',n:'Palm Reading',p:65,d:'Looks at personality traits, strengths and life path, with insight into career, relationships, health and personal growth.'},
-  {id:'energy',n:'Energy Healing and Chakra Balancing',p:0,d:'Sessions that work with your energy centers for calm and balance. Call to ask about pricing and how long a session takes.'}];
+  {id:'medium',g:'People who want to feel connected to someone they have lost, or who are looking for closure.',n:'Medium Reading',p:155,big:1,d:'Aims to connect you with loved ones who have passed, or with spirit guides, offering messages, closure and a sense of healing and new purpose.'},
+  {id:'crystal',g:'Questions about your path, relationships or a decision, in a calm, crystal-focused session.',n:'Psychic Reading with Crystal Wands',p:95,big:1,d:'An intuitive reading paired with crystals such as amethyst, quartz and rose quartz, to help clarify messages and offer guidance on personal, emotional or spiritual matters.'},
+  {id:'tarot',g:'A specific question, a decision, or a look at what may be ahead.',n:'Tarot Card Reading',p:75,d:'A symbolic card deck used to look at past, present and possible future events, for guidance, self-reflection and emotional insight.'},
+  {id:'palm',g:'A first reading, or anyone curious about their personality, strengths and path.',n:'Palm Reading',p:65,d:'Looks at personality traits, strengths and life path, with insight into career, relationships, health and personal growth.'},
+  {id:'energy',g:'Feeling drained or out of balance and wanting a calm reset.',n:'Energy Healing and Chakra Balancing',p:0,d:'Sessions that work with your energy centers for calm and balance. Call to ask about pricing and how long a session takes.'}];
 const CK_CH=[
   {n:'Root',c:'#F0524F',t:'Grounding and stability',d:'In chakra tradition, the root chakra sits at the base of the spine and relates to safety, stability and feeling at home in your life. People often explore it when things feel uncertain or unsettled.'},
   {n:'Sacral',c:'#FF8A3D',t:'Creativity and emotion',d:'The sacral chakra, just below the navel, is linked to creativity, pleasure and how we feel and move through emotions. People often explore it when they feel stuck or creatively drained.'},
@@ -3000,90 +3000,146 @@ function ckSeo(C,faq,svc){
 }
 function chakra(C){
   const name=C.name||'Psychic Chakra Center', x=C.x, cityShort=(C.city||'Dubuque, IA').split(',')[0];
-  const money=n=>'$'+n;
-  const st=bwStatus(C), addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
-  const svc=CK_SVC;
+  const money=n=>'$'+n, st=bwStatus(C), addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const svc=CK_SVC, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const digits=C.phone.replace(/\D/g,'').slice(-10);
+  const smsHref=body=>digits.length===10?'sms:+1'+digits+(/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body):'';
   const faq=[
     ['Where is '+name+' in '+cityShort+'?',name+' is at '+addrTxt+', in downtown '+cityShort+'.'],
     ['What are your hours?','We are open every day, '+(C.hours[0]||'9am - 9pm')+'. Call '+C.phoneTxt+' to book an appointment.'],
-    ['How do I book a reading?','Call '+C.phoneTxt+(C.email?' or email '+C.email:'')+' to make an appointment.'],
+    ['How do I book a reading?','Use the booking form on this page to send us a text with the reading and time you want, or call '+C.phoneTxt+(C.email?' or email '+C.email:'')+'.'],
     ['How much does a psychic reading cost in '+cityShort+'?','Palm readings are $65, tarot card readings are $75, psychic readings with crystal wands are $95 and medium readings are $155. Call for pricing on energy healing and chakra balancing.'],
     ['What is a medium reading?',CK_SVC[0].d],
     ['What is a tarot card reading?',CK_SVC[2].d],
     ['What is chakra balancing?','In spiritual tradition, chakras are seven energy centers in the body, and chakra balancing is a practice that works with them for calm, focus and well-being. It is spiritual guidance, not medical advice. Call to ask about sessions.']];
   ckSeo(C,faq,svc);
-  const go=(id)=>e=>{ e.preventDefault(); scrollTo(id); };
+  const go=id=>e=>{ e.preventDefault(); scrollTo(id); };
   const call=(cls,label)=>C.tel?h('a',{class:'ck-btn '+cls,href:C.tel},ico('phone',16,''),label||('Call '+C.phoneTxt)):null;
   const mark=()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 28 28'); s.setAttribute('class','ck-mark'); s.setAttribute('aria-hidden','true'); s.innerHTML=CK_CH.map((c,i)=>'<rect x="'+(i*4)+'" y="'+(i%2?8:4)+'" width="3" height="'+(i%2?12:20)+'" rx="1.5" fill="'+c.c+'"/>').join(''); return s; };
-  const links=[['ck-read','Readings'],['ck-chakra','Chakras'],['ck-about','About'],['ck-faq','FAQ'],['ck-visit','Visit']];
-  const nav=h('header',{class:'ck-nav'},h('div',{class:'ck-wrap ck-nav-in'},
+  const links=[['ck-read','Readings'],['ck-quiz','Find yours'],['ck-chakra','Chakras'],['ck-faq','FAQ'],['ck-visit','Visit']];
+  const nav=h('header',{class:'ck-nav'},h('div',{class:'ck-nav-in'},
     h('a',{class:'ck-brand',href:'#ck-top',onclick:go('ck-top'),'aria-label':name+' home'},mark(),h('span',{class:'ck-wm'},h('b',null,'Psychic Chakra'),h('i',null,'Center · '+cityShort))),
     h('nav',{class:'ck-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1]))),
-    call('pri sm','Call')));
-  /* hero */
+    h('a',{class:'ck-btn pri sm',href:'#ck-book',onclick:go('ck-book')},'Book')));
+  /* ---------- hero (centered, aura behind) ---------- */
   const aura=(()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','-100 -100 200 200'); s.setAttribute('class','ck-aura'); s.setAttribute('role','img'); s.setAttribute('aria-label','Seven glowing chakra colors in rings around a center point');
-    s.innerHTML='<defs><radialGradient id="ckg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#B7A6FF" stop-opacity=".55"/><stop offset="1" stop-color="#7C6CFF" stop-opacity="0"/></radialGradient></defs><circle r="30" fill="url(#ckg)"/>'+CK_CH.slice().reverse().map((c,i)=>'<circle class="ck-ring r'+i+'" r="'+(26+i*10)+'" fill="none" stroke="'+c.c+'" stroke-width="'+(1.2+i*.12)+'" stroke-dasharray="'+(i%2?'2 7':'40 14')+'" opacity=".85"/>').join('')+CK_CH.map((c,i)=>{ const a=i*Math.PI*2/7-Math.PI/2; return '<circle cx="'+Math.cos(a)*(26+(6-i)*10).toFixed(1)+'" cy="'+Math.sin(a)*(26+(6-i)*10).toFixed(1)+'" r="3.2" fill="'+c.c+'"/>'; }).join(''); return s; })();
+    s.innerHTML='<defs><radialGradient id="ckg"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#B7A6FF" stop-opacity=".5"/><stop offset="1" stop-color="#7C6CFF" stop-opacity="0"/></radialGradient></defs><circle r="30" fill="url(#ckg)"/>'+CK_CH.slice().reverse().map((c,i)=>'<circle class="ck-ring r'+i+'" r="'+(26+i*10)+'" fill="none" stroke="'+c.c+'" stroke-width="'+(1.2+i*.12)+'" stroke-dasharray="'+(i%2?'2 7':'40 14')+'" opacity=".85"/>').join(''); return s; })();
   const hero=h('section',{class:'ck-hero',id:'ck-top','aria-labelledby':'ck-h1'},
-    h('div',{class:'ck-glow g1','aria-hidden':'true'}),h('div',{class:'ck-glow g2','aria-hidden':'true'}),h('div',{class:'ck-glow g3','aria-hidden':'true'}),
-    h('div',{class:'ck-wrap ck-hero-g'},
-      h('div',{class:'ck-hero-t'},
-        h('p',{class:'ck-kick'},'Psychic readings · Energy healing · '+(C.city||'Dubuque, IA')),
-        h('h1',{id:'ck-h1'},'Psychic readings and energy healing in downtown ',h('em',null,cityShort+'.')),
-        h('p',{class:'ck-lead'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing. Open every day at '+addrTxt+'.'),
-        h('div',{class:'ck-cta'},call('pri'),h('a',{class:'ck-btn gh',href:'#ck-read',onclick:go('ck-read')},'See readings and prices')),
-        h('ul',{class:'ck-facts'},
-          h('li',null,h('b',null,'Open daily'),' '+(C.hours[0]||'9am - 9pm')),
-          h('li',null,h('b',null,'Downtown'),' '+(C.addr||'')),
-          h('li',null,h('b',null,'From $65'),' palm readings'))),
-      h('div',{class:'ck-hero-v'},aura,
-        st?h('div',{class:'ck-glass ck-stat'},h('i',{class:'ck-dot'+(st.open?' on':'')}),h('div',null,h('b',null,st.text),h('span',null,st.sub))):null)));
-  /* readings bento */
-  const bento=h('section',{class:'ck-sec',id:'ck-read','aria-labelledby':'ck-h-read'},h('div',{class:'ck-wrap'},
-    h('p',{class:'ck-kick'},'Readings and prices'),
-    h('h2',{id:'ck-h-read',class:'rv'},'Pick the reading that fits ',h('em',null,'your question.')),
-    h('p',{class:'ck-sub rv'},'Every reading is personal. Call to book, and ask Rose which one is right for what you are going through.'),
-    h('div',{class:'ck-bento'},svc.map((s,i)=>h('article',{class:'ck-card rv s-'+s.id+(s.big?' big':''),style:'--sw:'+CK_CH[[0,5,4,3,6][i]].c},
-      h('span',{class:'ck-swatch','aria-hidden':'true',style:'background:'+CK_CH[[0,5,4,3,6][i]].c}),
-      h('h3',null,s.n),
-      h('p',null,s.d),
-      h('div',{class:'ck-price'},s.p?h('b',null,money(s.p)):h('b',{class:'ask'},'Ask for pricing'),s.p?h('span',null,'per reading'):null),
-      C.tel?h('a',{class:'ck-link',href:C.tel,'aria-label':'Call to book '+s.n},'Call to book'):null)))));
-  /* chakra guide */
-  let cur=5; const panel=h('div',{class:'ck-panel',role:'tabpanel','aria-live':'polite'}); const tabs=h('div',{class:'ck-tabs',role:'tablist','aria-label':'The seven chakras'});
-  const paint=()=>{ const c=CK_CH[cur]; panel.style.setProperty('--cc',c.c); panel.replaceChildren(h('p',{class:'ck-kick',style:'color:'+c.c},'Chakra '+(cur+1)+' of 7'),h('h3',null,c.n+' chakra: ',h('em',null,c.t)),h('p',null,c.d)); [...tabs.children].forEach((b,i)=>{ b.setAttribute('aria-selected',String(i===cur)); b.tabIndex=i===cur?0:-1; }); };
-  CK_CH.forEach((c,i)=>tabs.append(h('button',{type:'button',role:'tab','aria-selected':'false',onclick:()=>{ cur=i; paint(); },onkeydown:e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ cur=(cur+(e.key==='ArrowRight'?1:6))%7; paint(); tabs.children[cur].focus(); } }},h('i',{style:'background:'+c.c},''),h('span',null,c.n))));
+    h('div',{class:'ck-glow g1','aria-hidden':'true'}),h('div',{class:'ck-glow g2','aria-hidden':'true'}),h('div',{class:'ck-auraw','aria-hidden':'false'},aura),
+    h('div',{class:'ck-wrap ck-hero-c'},
+      st?h('div',{class:'ck-stat'},h('i',{class:'ck-dot'+(st.open?' on':'')}),h('b',null,st.text),h('span',null,st.sub)):null,
+      h('h1',{id:'ck-h1'},'Psychic readings and energy healing in downtown ',h('em',null,cityShort+'.')),
+      h('p',{class:'ck-lead'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing at '+addrTxt+'.'),
+      h('div',{class:'ck-cta c'},h('a',{class:'ck-btn pri',href:'#ck-book',onclick:go('ck-book')},'Book a reading'),h('a',{class:'ck-btn gh',href:'#ck-quiz',onclick:go('ck-quiz')},'Which reading is right for me?')),
+      h('ul',{class:'ck-strip'},
+        h('li',null,h('b',null,'Open daily'),h('span',null,C.hours[0]||'9am - 9pm')),
+        h('li',null,h('b',null,'Downtown'),h('span',null,C.addr||'')),
+        h('li',null,h('b',null,'From $65'),h('span',null,'palm readings')),
+        h('li',null,h('b',null,'Book by text'),h('span',null,'or call')))));
+  /* ---------- readings slideshow ---------- */
+  const track=h('div',{class:'ck-track',tabindex:'0','aria-label':'Reading details, swipe or use the arrows'});
+  let idx=0, hold=0, timer=null; const dots=h('div',{class:'ck-dots'}); const count=h('span',{class:'ck-cnt','aria-live':'off'},'01 / '+String(svc.length).padStart(2,'0'));
+  let book=null;
+  const pick=id=>{ if(book) book.setReading(id); scrollTo('ck-book'); };
+  svc.forEach((s,i)=>{ const col=CK_CH[[0,5,4,3,6][i]].c;
+    track.append(h('article',{class:'ck-slide',id:'ck-s-'+s.id,style:'--sc:'+col,'aria-label':s.n+', '+(i+1)+' of '+svc.length},
+      h('div',{class:'ck-sl-t'},
+        h('span',{class:'ck-num'},String(i+1).padStart(2,'0')),
+        h('h3',null,s.n),
+        h('p',{class:'ck-sl-d'},s.d),
+        h('p',{class:'ck-good'},h('b',null,'Good for: '),s.g),
+        h('div',{class:'ck-cta'},h('button',{type:'button',class:'ck-btn pri sm',onclick:()=>pick(s.id)},'Book this reading'),C.tel?h('a',{class:'ck-btn gh sm',href:C.tel},'Call to ask'):null)),
+      h('div',{class:'ck-sl-v','aria-hidden':'true'},h('div',{class:'ck-orb'}),h('div',{class:'ck-orb o2'}),h('div',{class:'ck-bigp'},s.p?h('b',null,money(s.p)):h('b',{class:'ask'},'Ask'),h('span',null,s.p?'per reading':'for pricing'))))); 
+    dots.append(h('button',{type:'button','aria-label':'Show '+s.n,onclick:()=>goTo(i,true)},'')); });
+  const sync=()=>{ [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===idx))); count.textContent=String(idx+1).padStart(2,'0')+' / '+String(svc.length).padStart(2,'0'); };
+  const goTo=(i,user)=>{ idx=(i+svc.length)%svc.length; track.scrollTo({left:idx*track.clientWidth,behavior:reduce?'auto':'smooth'}); sync(); if(user) hold=Date.now()+12000; };
+  let st2=0; track.addEventListener('scroll',()=>{ clearTimeout(st2); st2=setTimeout(()=>{ const n=Math.round(track.scrollLeft/Math.max(1,track.clientWidth)); if(n!==idx){ idx=n; sync(); } },80); },{passive:true});
+  ['pointerdown','touchstart','focusin','mouseenter'].forEach(ev=>track.addEventListener(ev,()=>{ hold=Date.now()+12000; },{passive:true}));
+  const secRead=h('section',{class:'ck-sec',id:'ck-read','aria-labelledby':'ck-h-read'},h('div',{class:'ck-wrap'},
+    h('div',{class:'ck-head'},h('div',null,h('p',{class:'ck-kick'},'Readings and prices'),h('h2',{id:'ck-h-read',class:'rv'},'Every reading, ',h('em',null,'up close.'))),
+      h('div',{class:'ck-ctl'},count,h('button',{type:'button',class:'ck-arr','aria-label':'Previous reading',onclick:()=>goTo(idx-1,true)},'←'),h('button',{type:'button',class:'ck-arr','aria-label':'Next reading',onclick:()=>goTo(idx+1,true)},'→'))),
+    track,dots,
+    h('div',{class:'ck-price-row rv'},svc.map(s=>h('button',{type:'button',onclick:()=>pick(s.id)},h('span',null,s.n),h('b',null,s.p?money(s.p):'Ask'))))));
+  sync();
+  timer=setInterval(()=>{ if(!track.isConnected){ clearInterval(timer); return; } if(reduce||Date.now()<hold) return; const r=track.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; goTo(idx+1,false); },6000);
+  /* ---------- quiz ---------- */
+  const Q=[
+    {q:'What brings you in?',o:[['I have a question about love, work or a decision',{tarot:3,crystal:1}],['I want to connect with someone I have lost',{medium:4}],['I want to understand myself and my path',{palm:3,crystal:1}],['I feel drained and want to reset',{energy:4}],['I want intuitive guidance on something personal',{crystal:3,tarot:1}]]},
+    {q:'How do you like to receive guidance?',o:[['Through cards and symbols',{tarot:3}],['By looking at my hands',{palm:4}],['Through intuitive messages, with crystals',{crystal:3}],['Through messages from spirit',{medium:3}],['Through calming energy work',{energy:3}]]},
+    {q:'How do you want to feel afterward?',o:[['Clear about my next step',{tarot:2,crystal:2}],['Comforted, with a sense of closure',{medium:3}],['Better understanding who I am',{palm:3}],['Calm and balanced',{energy:3,crystal:1}],['Supported and hopeful',{crystal:2,tarot:1,medium:1}]]},
+    {q:'Is this your first time?',o:[['Yes, I am new to readings',{palm:2,tarot:2}],['I have had a reading before',{crystal:1,medium:1,tarot:1}],['I am a regular',{medium:1,energy:1,crystal:1}]]}];
+  let qi=0; const sc={}; const picks=[]; const qbox=h('div',{class:'ck-qbox','aria-live':'polite'});
+  const drawQ=()=>{ qbox.replaceChildren();
+    if(qi>=Q.length){ svc.forEach(s=>sc[s.id]=0); picks.forEach(o=>Object.keys(o).forEach(k=>sc[k]+=o[k])); const best=svc.slice().sort((a,b)=>sc[b.id]-sc[a.id])[0]; const col=CK_CH[[0,5,4,3,6][svc.indexOf(best)]].c;
+      qbox.append(h('div',{class:'ck-res',style:'--sc:'+col},h('p',{class:'ck-kick',style:'color:'+col},'A good place to start'),h('h3',null,best.n),h('p',null,best.d),h('p',{class:'ck-good'},h('b',null,'Good for: '),best.g),
+        h('div',{class:'ck-cta'},h('button',{type:'button',class:'ck-btn pri',onclick:()=>pick(best.id)},'Book '+(best.p?money(best.p)+' ':'')+'reading'),h('button',{type:'button',class:'ck-btn gh',onclick:()=>{ qi=0; picks.length=0; drawQ(); }},'Start over')),
+        h('small',null,'This is a friendly suggestion, not a prediction. Rose can help you choose when you call.'))); return; }
+    const q=Q[qi]; qbox.append(h('div',{class:'ck-qprog','aria-hidden':'true'},Q.map((_,i)=>h('i',{class:i<=qi?'on':''}))),h('p',{class:'ck-kick'},'Question '+(qi+1)+' of '+Q.length),h('h3',null,q.q),
+      h('div',{class:'ck-opts'},q.o.map(o=>h('button',{type:'button',onclick:()=>{ picks[qi]=o[1]; qi++; drawQ(); const f=qbox.querySelector('button'); if(f&&qi<Q.length) f.focus({preventScroll:true}); }},o[0]))),
+      qi>0?h('button',{type:'button',class:'ck-back',onclick:()=>{ qi--; picks.length=qi; drawQ(); }},'← Back'):null); };
+  drawQ();
+  const secQuiz=h('section',{class:'ck-sec alt',id:'ck-quiz','aria-labelledby':'ck-h-quiz'},h('div',{class:'ck-wrap ck-split'},
+    h('div',{class:'ck-stick'},h('p',{class:'ck-kick'},'Find your reading'),h('h2',{id:'ck-h-quiz',class:'rv'},'Not sure which one? ',h('em',null,'Answer four questions.')),h('p',{class:'ck-sub rv'},'It takes about a minute, and nothing you pick is saved or sent anywhere.')),
+    h('div',{class:'ck-glass ck-quiz rv'},qbox)));
+  /* ---------- chakra guide: color spectrum bar ---------- */
+  let cur=5; const spec=h('div',{class:'ck-spec',role:'tablist','aria-label':'The seven chakras'}), panel=h('div',{class:'ck-cpanel',role:'tabpanel','aria-live':'polite'});
+  const paint=()=>{ const c=CK_CH[cur]; panel.style.setProperty('--cc',c.c); panel.replaceChildren(h('div',{class:'ck-cdisc','aria-hidden':'true'}),h('div',null,h('p',{class:'ck-kick',style:'color:'+c.c},'Chakra '+(cur+1)+' of 7'),h('h3',null,c.n+' chakra: ',h('em',null,c.t)),h('p',null,c.d))); [...spec.children].forEach((b,i)=>{ b.setAttribute('aria-selected',String(i===cur)); b.tabIndex=i===cur?0:-1; }); };
+  CK_CH.forEach((c,i)=>spec.append(h('button',{type:'button',role:'tab','aria-selected':'false',style:'--cc:'+c.c,onclick:()=>{ cur=i; paint(); },onkeydown:e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ cur=(cur+(e.key==='ArrowRight'?1:6))%7; paint(); spec.children[cur].focus(); } }},h('span',null,c.n))));
   paint();
-  const chak=h('section',{class:'ck-sec alt',id:'ck-chakra','aria-labelledby':'ck-h-ch'},h('div',{class:'ck-wrap'},
-    h('p',{class:'ck-kick'},'Chakra guide'),
-    h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),
-    h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap one to see what it is linked to. This is spiritual guidance and not medical advice.'),
-    h('div',{class:'ck-chwrap rv'},tabs,panel)));
-  /* about */
-  const about=h('section',{class:'ck-sec',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-ab'},
-    h('div',null,
-      h('p',{class:'ck-kick'},'About'),
-      h('h2',{id:'ck-h-ab',class:'rv'},'A place in ',cityShort,' for ',h('em',null,'peace and clarity.')),
-      h('p',{class:'ck-sub rv'},'Rose is dedicated to helping clients find peace, happiness and well-being through personalized readings and energy healing. '+name+' is a well-regarded place in '+cityShort+' for accurate psychic readings and energy healing.'),
-      h('div',{class:'ck-soc'},[C.ig?h('a',{class:'ck-btn gh sm',href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null,x.tiktok?h('a',{class:'ck-btn gh sm',href:x.tiktok,target:'_blank',rel:'noopener'},'TikTok'):null])),
-    h('figure',{class:'ck-glass ck-quote rv'},h('blockquote',null,'A client of Rose for years says the readings have improved her life.'),h('figcaption',null,'Nancy Welsch, longtime client'),h('small',null,'Paraphrased from the testimonial on the current website.'))));
-  /* faq */
-  const faqs=h('section',{class:'ck-sec alt',id:'ck-faq','aria-labelledby':'ck-h-faq'},h('div',{class:'ck-wrap ck-faqw'},
-    h('div',null,h('p',{class:'ck-kick'},'Questions'),h('h2',{id:'ck-h-faq',class:'rv'},'Good to know ',h('em',null,'before you visit.'))),
-    h('div',{class:'ck-faq'},faq.map((q,i)=>h('details',{class:'ck-q',open:i===0?'':null},h('summary',null,q[0]),h('p',null,q[1]))))));
-  /* visit */
+  const secCh=h('section',{class:'ck-sec',id:'ck-chakra','aria-labelledby':'ck-h-ch'},h('div',{class:'ck-wrap'},
+    h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Chakra guide'),h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap a color to see what it is linked to. This is spiritual guidance and not medical advice.')),
+    spec,panel));
+  /* ---------- booking by text ---------- */
+  const F={}; const sel=(id,opts,ph)=>h('select',{id,name:id},ph?h('option',{value:''},ph):null,opts.map(o=>Array.isArray(o)?h('option',{value:o[0]},o[1]):h('option',{value:o},o)));
+  F.name=h('input',{id:'ck-f-name',name:'name',type:'text',autocomplete:'name',required:'',placeholder:'Your name'});
+  F.phone=h('input',{id:'ck-f-phone',name:'phone',type:'tel',autocomplete:'tel',required:'',inputmode:'tel',placeholder:'Your phone number'});
+  F.reading=sel('ck-f-reading',svc.map(s=>[s.id,s.n+(s.p?' ('+money(s.p)+')':'')]).concat([['unsure','Not sure yet, help me choose']]));
+  F.day=sel('ck-f-day',['Any day','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']);
+  F.time=sel('ck-f-time',[['any','Any time'],['morning','Morning (9am-12pm)'],['afternoon','Afternoon (12pm-5pm)'],['evening','Evening (5pm-9pm)']]);
+  F.note=h('textarea',{id:'ck-f-note',name:'note',rows:'3',maxlength:'240',placeholder:'Anything you want Rose to know (optional)'});
+  const out=h('div',{class:'ck-out',hidden:'','aria-live':'polite'}); const err=h('p',{class:'ck-err',role:'alert'});
+  const field=(l,el,id)=>h('div',{class:'ck-f'},h('label',{for:id},l),el);
+  const form=h('form',{class:'ck-form',novalidate:'',onsubmit:e=>{ e.preventDefault(); err.textContent='';
+      const nm=F.name.value.trim(), ph=F.phone.value.replace(/\D/g,'').slice(-10);
+      if(!nm){ err.textContent='Please enter your name.'; F.name.focus(); return; }
+      if(ph.length!==10){ err.textContent='Please enter a 10 digit phone number so Rose can text you back.'; F.phone.focus(); return; }
+      const sv=svc.find(s=>s.id===F.reading.value); const rd=sv?sv.n:'reading (I am not sure which one yet)';
+      const when=[F.day.value==='Any day'?'any day':F.day.value, F.time.value==='any'?'any time':F.time.selectedOptions[0].textContent.split(' (')[0].toLowerCase()].join(', ');
+      const msg='Hi, this is '+nm+'. I would like to book a '+rd+', '+when+'. You can reach me at ('+ph.slice(0,3)+') '+ph.slice(3,6)+'-'+ph.slice(6)+'.'+(F.note.value.trim()?' Note: '+F.note.value.trim():'');
+      const href=smsHref(msg);
+      out.hidden=false; out.replaceChildren(h('p',{class:'ck-kick'},'Your text is ready'),h('blockquote',null,msg),
+        h('div',{class:'ck-cta'},href?h('a',{class:'ck-btn pri',href},'Open Messages and send'):null,h('button',{type:'button',class:'ck-btn gh',onclick:ev=>{ const b=ev.currentTarget; const done=()=>{ b.textContent='Copied'; setTimeout(()=>{ b.textContent='Copy text'; },1800); }; try{ navigator.clipboard.writeText(msg).then(done,()=>{}); }catch(_){ } }},'Copy text'),C.tel?h('a',{class:'ck-btn gh',href:C.tel},'Call instead'):null),
+        h('small',null,'Tap Send in your Messages app to finish. Nothing is sent until you do, and this page does not store what you typed.'));
+      out.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); }},
+    field('Name',F.name,'ck-f-name'),field('Phone',F.phone,'ck-f-phone'),field('Reading',F.reading,'ck-f-reading'),
+    h('div',{class:'ck-f2'},field('Preferred day',F.day,'ck-f-day'),field('Preferred time',F.time,'ck-f-time')),
+    field('Note',F.note,'ck-f-note'),err,h('button',{type:'submit',class:'ck-btn pri ck-sub-btn'},'Get my text ready'),out);
+  book={setReading:id=>{ F.reading.value=id; }};
+  const secBook=h('section',{class:'ck-sec alt',id:'ck-book','aria-labelledby':'ck-h-book'},h('div',{class:'ck-wrap ck-split rev'},
+    h('div',{class:'ck-glass ck-bookc rv'},form),
+    h('div',{class:'ck-stick'},h('p',{class:'ck-kick'},'Book by text'),h('h2',{id:'ck-h-book',class:'rv'},'Pick a time. ',h('em',null,'We will text you back.')),
+      h('ol',{class:'ck-steps rv'},h('li',null,h('b',null,'Fill in the form.'),' Your name, number, the reading and a time that suits you.'),h('li',null,h('b',null,'Your text is written for you.'),' Your Messages app opens with it ready to send to Rose.'),h('li',null,h('b',null,'Tap send.'),' Rose replies to confirm your appointment.')),
+      C.tel?h('p',{class:'ck-or'},'Prefer to talk? Call ',h('a',{href:C.tel},C.phoneTxt),'.'):null)));
+  /* ---------- about: big statement ---------- */
+  const secAbout=h('section',{class:'ck-sec',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-center'},
+    h('p',{class:'ck-kick'},'About'),
+    h('h2',{id:'ck-h-ab',class:'rv ck-big2'},'Peace, happiness and well-being, ',h('em',null,'one reading at a time.')),
+    h('p',{class:'ck-sub rv'},'Rose is dedicated to helping clients find peace, happiness and well-being through personalized readings and energy healing. '+name+' is a well-regarded place in '+cityShort+' for accurate psychic readings and energy healing.'),
+    h('figure',{class:'ck-glass ck-quote rv'},h('blockquote',null,'A client of Rose for years says the readings have improved her life.'),h('figcaption',null,'Nancy Welsch, longtime client'),h('small',null,'Paraphrased from the testimonial on the current website.')),
+    h('div',{class:'ck-soc'},[C.ig?h('a',{class:'ck-btn gh sm',href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null,x.tiktok?h('a',{class:'ck-btn gh sm',href:x.tiktok,target:'_blank',rel:'noopener'},'TikTok'):null])));
+  /* ---------- faq: card grid ---------- */
+  const secFaq=h('section',{class:'ck-sec alt',id:'ck-faq','aria-labelledby':'ck-h-faq'},h('div',{class:'ck-wrap'},
+    h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Questions'),h('h2',{id:'ck-h-faq',class:'rv'},'Good to know ',h('em',null,'before you visit.'))),
+    h('div',{class:'ck-faq'},faq.map(q=>h('details',{class:'ck-q ck-glass'},h('summary',null,q[0]),h('p',null,q[1]))))));
+  /* ---------- visit: day strip ---------- */
   const today=todayIx();
-  const visit=h('section',{class:'ck-sec',id:'ck-visit','aria-labelledby':'ck-h-visit'},h('div',{class:'ck-wrap'},
-    h('p',{class:'ck-kick'},'Visit'),
-    h('h2',{id:'ck-h-visit',class:'rv'},'Find us on ',h('em',null,'Locust Street.')),
-    h('div',{class:'ck-vis'},
-      h('div',{class:'ck-glass ck-info rv'},
-        h('address',null,h('b',null,name),h('span',null,C.addr),h('span',null,C.city+' 52001')),
-        C.tel?h('a',{class:'ck-big',href:C.tel},C.phoneTxt):null,
-        C.email?h('a',{class:'ck-mail',href:'mailto:'+C.email},C.email):null,
-        h('div',{class:'ck-cta'},call('pri sm','Call now'),C.maps?h('a',{class:'ck-btn gh sm',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)),
-      h('div',{class:'ck-glass ck-hrs rv'},h('h3',null,'Hours'),h('table',null,h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===today?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed')))))))));
+  const secVisit=h('section',{class:'ck-sec',id:'ck-visit','aria-labelledby':'ck-h-visit'},h('div',{class:'ck-wrap'},
+    h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Visit'),h('h2',{id:'ck-h-visit',class:'rv'},'Find us on ',h('em',null,'Locust Street.'))),
+    h('div',{class:'ck-days rv',role:'list','aria-label':'Opening hours'},DAYS.map((d,i)=>h('div',{class:'ck-day'+(i===today?' now':''),role:'listitem'},h('b',null,d.slice(0,3)),h('span',null,C.hours[i]||'Closed'),i===today?h('em',null,'Today'):null))),
+    h('div',{class:'ck-glass ck-where rv'},h('address',null,h('b',null,name),h('span',null,C.addr+', '+C.city+' 52001')),
+      h('div',{class:'ck-cta'},call('pri sm','Call '+C.phoneTxt),C.maps?h('a',{class:'ck-btn gh sm',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null,C.email?h('a',{class:'ck-btn gh sm',href:'mailto:'+C.email},'Email'):null))));
   const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap'},h('b',null,name),h('span',null,addrTxt+' · '+C.phoneTxt),h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
-  return h('div',{class:'ck'},nav,h('main',null,hero,bento,chak,about,faqs,visit),foot);
+  return h('div',{class:'ck'},nav,h('main',null,hero,secRead,secQuiz,secCh,secBook,secAbout,secFaq,secVisit),foot);
 }
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
