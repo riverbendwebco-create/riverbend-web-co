@@ -1607,6 +1607,8 @@ body.t-pc{background:#fff}
 .mk-pancho .mp-fine{color:#555B6E}
 @media(max-width:860px){.mk-pancho .mp-cover{padding-top:104px}.mk-pancho .mo-item{padding:24px 18px}}
 
+.mo-deal .mo-was{display:block;font-size:.95rem;opacity:.75;text-decoration:line-through;text-decoration-thickness:2px;margin:4px 0 2px}
+.mo-deal .mo-sv{display:block;margin-top:10px;font-size:1.05rem}
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
