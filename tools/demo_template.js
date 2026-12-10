@@ -131,7 +131,7 @@ function build(d){
   if(/^shade\s?tree\b/i.test(C.name)||C.variant==='shadetree'){ document.body.className='t-st'; const pg=shadeTree(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); stRoll(pg); return; }
   if(/^(the\s+)?cleaning\s+mom+a\b/i.test(C.name)||C.variant==='homy'){ document.body.className='t-hc'; const pg=homy(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mutual'){ document.body.className='t-mw'; const pg=mutual(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
-  if(C.variant==='kcwash'){ document.body.className='t-kc'; const pg=kcWash(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='kcwash'){ document.body.className='t-kc'; const pg=kcWash(C); root.replaceChildren(pg,rbBar(C)); return; }
   if(C.variant==='elawn'){ const eq=new URLSearchParams(location.search); if(window.top===window&&eq.get('old')!=='1'&&!eq.get('view')){ location.replace('/expert-lawns-preview/'); return; } document.body.className='t-el'; const pg=elawn(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='bloom'){ document.body.className='t-bl'; const pg=bloomTattoo(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='becwar'){ document.body.className='t-bw'; const pg=becwar(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -2720,7 +2720,7 @@ function kcWash(C){
 
   /* scroll wash: a water line pinned low on the screen sweeps down each section, rinsing away the film, with foam, bubbles and spray */
   if(!reduce){
-    const secs=[...page.querySelectorAll('.kc-wsh:not(.kc-hero)')].map(el=>({el,best:0,h:0,done:false}));
+    const secs=[]; /* no scroll wash: bubbles play once on open only */
     const cv=h('canvas',{class:'kc-fx','aria-hidden':'true'}); page.append(cv); const cx=cv.getContext('2d');
     let W=0,H=0,dpr=1; const size=()=>{ dpr=Math.min(2,window.devicePixelRatio||1); W=window.innerWidth; H=window.innerHeight; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); };
     size();
