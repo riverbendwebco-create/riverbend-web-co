@@ -1114,6 +1114,15 @@ body.t-osl{background:#fff}
 .osl-wm i{font:800 1.2rem/1 var(--hf);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .osl-wm em{font:700 .66rem/1 var(--bf);font-style:normal;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-top:5px;padding-top:5px;border-top:2px solid var(--roof)}
 .osl-logo{display:block;height:44px;width:auto;max-width:220px}
+
+.osl-said{background:#fff;border-top:4px solid var(--ink)}
+.osl-said-in ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.osl-said-in li{padding:0 22px;border-left:2px solid var(--ink)}.osl-said-in li:first-child{padding-left:0;border-left:0}
+.osl-said-in li b{display:block;font:800 1.1rem/1.15 var(--hf);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.osl-said-in li span{font-size:.98rem;color:var(--mut)}
+.osl-said .osl-fine{margin-top:30px;color:var(--mut);max-width:60em}.osl-said .osl-fine a{color:var(--roof);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){.osl-said-in ul{grid-template-columns:1fr 1fr;gap:26px 0}.osl-said-in li:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:620px){.osl-said-in ul{grid-template-columns:1fr}.osl-said-in li{padding:18px 0 0;border-left:0;border-top:2px solid var(--ink)}.osl-said-in li:first-child{border-top:0;padding-top:0}}
 @media (prefers-reduced-motion:reduce){.osl-btn,.osl-chip{transition:none}}
 /* marketing tab theme */
 .mk-oldschool{font-family:'Work Sans',system-ui,sans-serif;background:#fff;color:#1B1612}

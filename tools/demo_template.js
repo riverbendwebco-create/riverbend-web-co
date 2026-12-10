@@ -2876,9 +2876,15 @@ function oldschool(C){
     h('div',{class:'osl-cta'},callBtn('osl-btn-r'),C.maps?h('a',{class:'osl-btn osl-btn-k',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
     C.fb?h('p',{class:'osl-fb'},h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Find us on Facebook')):null);
   const visit=h('section',{class:'osl-sec osl-visit',id:'osl-visit'},wrap(band('0'+(rv?5:4),'Visit'),h('div',{class:'osl-2c'+(hrs?'':' solo')},info,hrs)));
+  /* public-review highlights (paraphrased, no names or ratings), only when the studio has no real reviews */
+  const TA='https://www.tripadvisor.com/Restaurant_Review-g36668-d7356788-Reviews-Old_School_Saloon-Scales_Mound_Illinois.html';
+  const said=rv?null:h('section',{class:'osl-sec osl-said',id:'osl-said'},wrap(band('05','What guests have said'),
+    h('div',{class:'osl-said-in'},
+      h('ul',null,[['The pizza','Most of the reviewers bring up the pizza, either as the thing to order or the thing they came back to try.'],['Burgers and bar food','Wings, burgers, fried ravioli and chili all get a mention.'],['Friendly, quick service','Most describe the staff as welcoming and the food as coming out fast.'],['The building','Reviewers notice the old schoolhouse itself, including the large bar and the upstairs space.']].map(([t,p])=>h('li',null,h('b',null,t),h('span',null,p)))),
+      h('p',{class:'osl-fine'},'A summary of the five public Tripadvisor reviews, written between 2014 and 2019. These are older reviews, so the menu and hours above are what to go by. ',h('a',{href:TA,target:'_blank',rel:'noopener'},'Read them on Tripadvisor')))));
   const foot=h('footer',{class:'osl-foot'},wrap(h('b',null,name),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',{class:'osl-dis'},'Class dismissed. See you again soon.'),h('em',null,'© '+new Date().getFullYear()+' '+name)));
 
-  return h('div',{class:'demo osl on'},nav,hero,strip,menu,builder,fry,room,rv,visit,foot);
+  return h('div',{class:'demo osl on'},nav,hero,strip,menu,builder,fry,room,rv,visit,said,foot);
 }
 
 /* ===================== EXPERT LAWNS (bubble look, season scene) ===================== */
