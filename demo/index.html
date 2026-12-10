@@ -1487,6 +1487,16 @@ body.t-ct{background:#fff}
 .mk-coffeetree .mo-alt{background:#F2B632;border:3px solid #111;border-radius:0}.mk-coffeetree .mo-alt em{color:#111}.mk-coffeetree .mo-alt strong{color:#111}
 .mk-coffeetree .mo-ex{background:#fff;border-left:6px solid #C8502A;border-radius:0}.mk-coffeetree .mo-ex span{color:#C8502A}
 
+
+/* marketing theme polish: Old School Saloon and The Coffee Tree */
+.mk-oldschool .mp-eyebrow,.mk-coffeetree .mp-eyebrow,.mk-oldschool .mp-label span,.mk-coffeetree .mp-label span,.mk-oldschool .mo-num,.mk-coffeetree .mo-num{font-family:'Work Sans',system-ui,sans-serif;letter-spacing:.14em;font-weight:700}
+.mk-oldschool .mp-label,.mk-coffeetree .mp-label{font-size:1.55rem;padding-top:14px}
+.mk-oldschool .mo-price,.mk-coffeetree .mo-price{padding-right:24px}
+.mk-oldschool .mo-alt{background:#E0B04A;border:2px solid #1B1612}.mk-oldschool .mo-alt em,.mk-oldschool .mo-alt strong{color:#1B1612}
+.mk-oldschool .mo-ex{background:#fff;border:2px solid #1B1612;border-left:6px solid #9B2D24}.mk-oldschool .mo-ex span{color:#9B2D24}
+.mk-coffeetree .mo-ex{border:2px solid #111;border-left:6px solid #C8502A}
+.mk-coffeetree .mo-item:nth-child(4n+1){border-left-color:#1E6F6A}.mk-coffeetree .mo-item:nth-child(4n+2){border-left-color:#C8502A}.mk-coffeetree .mo-item:nth-child(4n+3){border-left-color:#F2B632}.mk-coffeetree .mo-item:nth-child(4n+4){border-left-color:#2E5A3A}
+.mk-coffeetree .mp-label{border-top-color:#111}.mk-coffeetree .mp-bar{border-bottom-width:7px}
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
@@ -13567,7 +13577,7 @@ function bbMkArt(){
   return h('figure',{class:'mp-photo mp-bbfig'},art,cap);
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
-function mkIsService(C){ if(document.body.classList.contains('t-trade')) return true;
+function mkIsService(C){ if(['oldschool','coffeetree'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
   if(['realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={
