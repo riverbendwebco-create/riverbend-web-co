@@ -2797,20 +2797,17 @@ function oldschool(C){
     +'<circle cx="240" cy="300" r="210" fill="url(#oslglow)"/>'
     +'<rect x="0" y="360" width="480" height="60" fill="#22372C"/><path d="M0 360H480" stroke="#2E4A39" stroke-width="3"/>'
     +'<g class="osl-tower"><rect x="206" y="52" width="68" height="92" fill="url(#oslbr)"/><polygon points="196,56 240,10 284,56" fill="#33393F"/><rect x="196" y="52" width="88" height="8" fill="#F4F6F1"/><rect x="221" y="70" width="38" height="52" rx="19" fill="#1A1F22"/>'
-    +'<g class="osl-bell"><path d="M240 76c-9 0-13 8-13 17v7h26v-7c0-9-4-17-13-17z" fill="#E8B33A"/><rect x="224" y="99" width="32" height="5" rx="2.5" fill="#C8921F"/><circle cx="240" cy="108" r="4" fill="#C8921F"/><circle cx="240" cy="74" r="3" fill="#C8921F"/></g></g>'
+    +'<g><path d="M240 76c-9 0-13 8-13 17v7h26v-7c0-9-4-17-13-17z" fill="#E8B33A"/><rect x="224" y="99" width="32" height="5" rx="2.5" fill="#C8921F"/><circle cx="240" cy="108" r="4" fill="#C8921F"/><circle cx="240" cy="74" r="3" fill="#C8921F"/></g></g>'
     +'<rect x="78" y="168" width="324" height="194" fill="url(#oslbr)"/><polygon points="66,172 240,112 414,172" fill="#33393F"/><rect x="66" y="168" width="348" height="9" fill="#F4F6F1"/><rect x="78" y="352" width="324" height="10" fill="#7E2E22"/>'
     +win(112,196,38,48)+win(172,196,38,48)+win(270,196,38,48)+win(330,196,38,48)
     +win(106,290,44,52)+win(330,290,44,52)
-    +'<rect x="160" y="250" width="160" height="30" rx="3" fill="#1F3B33" stroke="#F4F6F1" stroke-width="2.5"/><text x="240" y="271" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="17" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#F4F6F1">Old School Saloon</text>'
+    +'<rect x="160" y="250" width="160" height="30" rx="3" fill="#1F3B33" stroke="#F4F6F1" stroke-width="2.5"/><text x="240" y="271" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="800" font-size="13" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#F4F6F1">Old School Saloon</text>'
     +'<path d="M210 362V312a30 30 0 0 1 60 0v50z" fill="#5B3A24"/><path d="M240 284v78" stroke="#3E2616" stroke-width="2.5"/><circle cx="229" cy="338" r="2.6" fill="#E8B33A"/><circle cx="251" cy="338" r="2.6" fill="#E8B33A"/>'
     +'<rect x="196" y="362" width="88" height="8" fill="#9AA3A8"/><rect x="186" y="370" width="108" height="8" fill="#8A9398"/>'
     +'</svg>');
-  const bell=art.querySelector('.osl-bell');
-  const ring=()=>{ if(!bell) return; bell.classList.remove('ring'); void bell.getBoundingClientRect(); bell.classList.add('ring'); };
-  art.addEventListener('click',ring); setTimeout(ring,900);
 
   /* nav */
-  const links=[C.items.length||P?['osl-menu','Menu']:null,P?['osl-pizza','Build a pizza']:null,['osl-about','The schoolhouse'],['osl-visit','Hours & Find us']].filter(Boolean);
+  const links=[C.items.length||P?['osl-menu','Menu']:null,P?['osl-pizza','Build a pizza']:null,['osl-about','The room'],['osl-visit','Visit']].filter(Boolean);
   const mark=raw('<svg class="osl-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#A5402F"/><path d="M20 9c-5 0-7.5 4.6-7.5 9.8V24h15v-5.2C27.5 13.6 25 9 20 9z" fill="#F7C65A"/><rect x="11" y="25" width="18" height="3.4" rx="1.7" fill="#F7C65A"/><circle cx="20" cy="31.5" r="2.4" fill="#F7C65A"/></svg>');
   const nav=h('header',{class:'osl-nav'},wrap(h('div',{class:'osl-nav-in'},
     h('a',{class:'osl-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},mark,h('span',null,name)),
@@ -2819,16 +2816,14 @@ function oldschool(C){
 
   /* hero: chalkboard */
   const heads=String(x.headline||'Class is|in session.').split('|');
-  const scribble=raw('<svg class="osl-scrib" viewBox="0 0 320 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C60 4 110 18 160 10S270 4 316 12" fill="none" stroke="#F7C65A" stroke-width="5" stroke-linecap="round"/></svg>');
   const hero=h('section',{class:'osl-hero'},wrap(h('div',{class:'osl-hero-in'},
     h('div',{class:'osl-hero-t'},
       h('span',{class:'osl-eyebrow'},(C.city||'Scales Mound, IL')+' · Bar & grill'),
-      h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('span',null,heads[1],scribble):null),
+      h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('span',null,heads[1]):null),
       h('p',{class:'osl-lead'},C.tag||'A bar and grill in a restored schoolhouse. Burgers, homemade pizza and cold drinks with friendly service.'),
       h('div',{class:'osl-cta'},callBtn('osl-btn-y'),(C.items.length||P)?h('button',{type:'button',class:'osl-btn osl-btn-l',onclick:go('osl-menu')},'See the menu'):null),
       C.today?h('p',{class:'osl-now'},h('i',{class:openNow?'on':''}),openNow?'Open today · '+C.today:'Closed today'):(C.hasHours?null:h('p',{class:'osl-now'},h('i'),'Call for hours'))),
-    h('div',{class:'osl-hero-a'},art,h('p',{class:'osl-hint'},'Tap the bell')))));
-  const tray=h('div',{class:'osl-tray','aria-hidden':'true'},h('i',{class:'c1'}),h('i',{class:'c2'}),h('i',{class:'er'}));
+    h('div',{class:'osl-hero-a'},art))));
 
   /* menu: chalkboard in a wood frame */
   const mrow=i=>h('li',{class:'osl-it'},h('div',{class:'osl-row'},h('span',{class:'osl-nm'},i.name),h('span',{class:'osl-dots'}),i.price?h('span',{class:'osl-pr'},i.price):null),i.desc?h('p',{class:'osl-ds'},i.desc):null);
@@ -2839,7 +2834,7 @@ function oldschool(C){
     h('div',{class:'osl-adds'},(P.adds||[]).map(a=>h('p',null,h('b',null,'Add '+money(a.p)),' '+a.list.join(', '))))):null;
   const cols=G.names.map(g=>g==='Pizza'?null:gcol(g)).filter(Boolean);
   const menu=(G.names.length||P)?h('section',{class:'osl-sec',id:'osl-menu'},wrap(
-    h('div',{class:'osl-head'},h('span',null,'Today’s lessons'),h('h2',null,'The menu'),h('p',null,x.menuLead||'Burgers, sides and homemade pizza.')),
+    h('div',{class:'osl-head'},h('span',null,'01 / Menu'),h('h2',null,'The menu'),h('p',null,x.menuLead||'Burgers, sides and homemade pizza.')),
     h('div',{class:'osl-board'},h('div',{class:'osl-board-in'},cols,pizzaCol)),
     h('p',{class:'osl-fine'},x.menuNote||'Menu shown is from a printed copy. Prices and items may have changed, so call to confirm.'))):null;
 
@@ -2864,40 +2859,40 @@ function oldschool(C){
     };
     draw();
     builder=h('section',{class:'osl-sec osl-sec-paper',id:'osl-pizza'},wrap(
-      h('div',{class:'osl-head'},h('span',null,'Pop quiz'),h('h2',null,'Build your pizza'),h('p',null,'Pick a crust and toppings and see the price from the menu. Then call it in.')),
+      h('div',{class:'osl-head'},h('span',null,'02 / Pizza'),h('h2',null,'Build your pizza'),h('p',null,'Pick a crust and toppings to see the price from the menu, then call it in.')),
       h('div',{class:'osl-paper'},h('div',{class:'osl-paper-in'},
-        h('div',{class:'osl-q'},h('h3',null,'1. Which pizza?'),pzBox),
-        h('div',{class:'osl-q'},h('h3',null,'2. Thin or thick?'),crBox),
-        h('div',{class:'osl-q'},h('h3',null,'3. Toppings'),tpBox,tpNote),
-        h('div',{class:'osl-ans'},h('h3',null,'Your answer'),out,say,h('div',{class:'osl-cta'},callBtn('osl-btn-r','Call to order '+(C.phoneTxt||''))),h('p',{class:'osl-fine2'},'Prices are from the menu above and do not include tax. Call to confirm.'))))));
+        h('div',{class:'osl-q'},h('h3',null,'Pizza'),pzBox),
+        h('div',{class:'osl-q'},h('h3',null,'Crust'),crBox),
+        h('div',{class:'osl-q'},h('h3',null,'Toppings'),tpBox,tpNote),
+        h('div',{class:'osl-ans'},h('h3',null,'Your order'),out,say,h('div',{class:'osl-cta'},callBtn('osl-btn-r','Call to order '+(C.phoneTxt||''))),h('p',{class:'osl-fine2'},'Prices are from the menu above and do not include tax. Call to confirm.'))))));
   }
 
   /* Friday fish fry */
-  const fry=x.fish!==false?h('section',{class:'osl-fry'},wrap(h('div',{class:'osl-fry-in'},h('b',null,'Fridays'),h('span',null,x.fish&&x.fish.text||'Friday fish fry: cod and shrimp, plus a fish and shrimp combo. Call for details.'),callBtn('osl-btn-d','Call')))):null;
+  const fry=x.fish!==false?h('section',{class:'osl-fry'},wrap(h('div',{class:'osl-fry-in'},h('b',null,'Every Friday'),h('span',null,x.fish&&x.fish.text||'Friday fish fry: cod and shrimp, plus a fish and shrimp combo. Call for details.'),callBtn('osl-btn-d','Call')))):null;
 
   /* about */
   const A=Array.isArray(x.about3)&&x.about3.length?x.about3:[['Brick and hardwood','A restored schoolhouse with exposed brick walls, hardwood floors and a custom-built bar.'],['Walk in','Limited seating and no reservations, so come on in and grab a seat.'],['Dine in or take out','Eat at the bar or take it with you.']];
   const about=h('section',{class:'osl-sec osl-brick',id:'osl-about'},wrap(
-    h('div',{class:'osl-head osl-head-w'},h('span',null,'The schoolhouse'),h('h2',null,x.aboutTitle||'Old school, on purpose.'),h('p',null,C.about||'The Old School Saloon is a bar and grill in a restored schoolhouse in Scales Mound. Friendly service, generous plates and a laid-back room.')),
-    h('div',{class:'osl-subj'},A.map(([t,p],i)=>h('div',{class:'osl-card'},h('span',null,'Subject '+(i+1)),h('h3',null,t),h('p',null,p))))));
+    h('div',{class:'osl-head osl-head-w'},h('span',null,'03 / The room'),h('h2',null,x.aboutTitle||'A restored schoolhouse.'),h('p',null,C.about||'The Old School Saloon is a bar and grill in a restored schoolhouse in Scales Mound. Friendly service, generous plates and a laid-back room.')),
+    h('div',{class:'osl-subj'},A.map(([t,p],i)=>h('div',{class:'osl-card'},h('span',null,String(i+1).padStart(2,'0')),h('h3',null,t),h('p',null,p))))));
 
   /* reviews, only when the studio has real ones */
   const revs=C.reviews.slice(0,3);
-  const rv=revs.length?h('section',{class:'osl-sec',id:'osl-rv'},wrap(h('div',{class:'osl-head'},h('span',null,'Report card'),h('h2',null,'What guests say'),h('p',null,'Reviews from Google.')),
+  const rv=revs.length?h('section',{class:'osl-sec',id:'osl-rv'},wrap(h('div',{class:'osl-head'},h('span',null,'04 / Reviews'),h('h2',null,'What guests say'),h('p',null,'Reviews from Google.')),
     h('div',{class:'osl-rvs'},revs.map(r=>h('figure',{class:'osl-rv'},h('blockquote',null,'“'+short(r.text,220)+'”'),h('figcaption',null,r.name)))))):null;
 
   /* visit */
-  const hrs=C.hasHours?h('div',{class:'osl-paper osl-hrs'},h('div',{class:'osl-paper-in'},h('h3',null,'Class schedule'),h('p',{class:'osl-sub'},'Hours as listed online. Call to confirm.'),
+  const hrs=C.hasHours?h('div',{class:'osl-paper osl-hrs'},h('div',{class:'osl-paper-in'},h('h3',null,'Hours'),h('p',{class:'osl-sub'},'Hours as listed online. Call to confirm.'),
     h('div',{class:'osl-sch'},DAYS.map((d,i)=>{ const v=C.hours[i]; const cl=!v||/closed/i.test(v); return h('div',{class:'osl-sr'+(i===todayIx()?' today':'')+(cl?' off':'')},h('span',null,d),h('b',null,cl?'Closed':v)); })))):null;
   const info=h('div',{class:'osl-info'},h('h3',null,'Find us'),
     addrTxt?h('p',{class:'osl-l'},ico('pin',18,''),h('span',null,addrTxt)):null,
     C.tel?h('p',{class:'osl-l'},ico('phone',18,''),h('a',{href:C.tel},C.phoneTxt)):null,
     h('div',{class:'osl-cta'},callBtn('osl-btn-y'),C.maps?h('a',{class:'osl-btn osl-btn-l',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
     C.fb?h('p',{class:'osl-l'},h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Find us on Facebook')):null);
-  const visit=h('section',{class:'osl-sec osl-visit',id:'osl-visit'},wrap(h('div',{class:'osl-head osl-head-w'},h('span',null,'After school'),h('h2',null,'Come on in')),h('div',{class:'osl-2c'},hrs,info)));
+  const visit=h('section',{class:'osl-sec osl-visit',id:'osl-visit'},wrap(h('div',{class:'osl-head osl-head-w'},h('span',null,'05 / Visit'),h('h2',null,'Hours and location')),h('div',{class:'osl-2c'},hrs,info)));
   const foot=h('footer',{class:'osl-foot'},wrap(h('b',null,name),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('em',null,'© '+new Date().getFullYear()+' '+name)));
 
-  return h('div',{class:'demo osl on'},nav,hero,tray,menu,builder,fry,about,rv,visit,foot);
+  return h('div',{class:'demo osl on'},nav,hero,menu,builder,fry,about,rv,visit,foot);
 }
 
 /* ===================== EXPERT LAWNS (bubble look, season scene) ===================== */
