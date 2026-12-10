@@ -11271,7 +11271,12 @@ function monks(C){
   const callBtn=(cls,label)=>C.tel?h('a',{class:'mn-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
   const openNow=C.today&&!/closed/i.test(C.today);
   const m2=n=>n==null?'':Number(n).toFixed(2);
-  const B=(x.board&&typeof x.board==='object')?x.board:{};
+  /* the Studio keeps x at most 2 levels deep, so the menu is stored as flat "a|b|c" strings */
+  const sp=v=>(Array.isArray(v)?v:[]).filter(t=>typeof t==='string').map(t=>t.split('|').map(a=>a.trim()));
+  const num=a=>{ const n=parseFloat(a); return isFinite(n)?n:null; };
+  const tbl=v=>sp(v).map(r=>[r[0],num(r[1]),num(r[2]),num(r[3])]);
+  const bcv=v=>sp(v).map(r=>({n:r[0],note:r[1],by:r[2],abv:r[3],p:r[4]}));
+  const B={espresso:(x.espresso&&typeof x.espresso==='object')?x.espresso:{},drinks:tbl(x.drinks),side:tbl(x.side),extras:sp(x.extras),beer:(x.beerBottle||x.beerDraft)?{bottle:bcv(x.beerBottle),draft:bcv(x.beerDraft)}:null};
   const head=(eye,t,sub)=>h('div',{class:'mn-head'},h('p',null,eye),h('h2',null,t),sub?h('span',null,sub):null);
 
   const nav=h('header',{class:'mn-nav'},wrap(h('div',{class:'mn-nav-in'},
