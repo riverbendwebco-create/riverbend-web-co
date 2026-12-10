@@ -2927,6 +2927,23 @@ function pcReviews(){
   }
   return sec;
 }
+function pcGallery(){
+  const P=[['p1','Three steak tacos with rice and beans'],['p6','A salt-rimmed margarita with a mini liqueur bottle'],['p3','A burrito cut open'],['p7','A smothered burrito with guacamole and sour cream'],['p5','Street tacos with onion and cilantro'],['p2','A cheese-covered plate with rice'],['p4','Grilled fish over a crisp salad']];
+  const mk=p=>h('figure',{class:'pc-gal-it'},h('img',{src:'/demo/img/pancho/'+p[0]+'.jpg',alt:p[1],width:'300',height:'220',decoding:'async'}));
+  const track=h('div',{class:'pc-gal-track'},P.concat(P).map(mk));
+  const sec=h('section',{class:'pc-gal','aria-label':'Photos of the food and drinks'},track);
+  let paused=false,busy=false;
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step=()=>{ if(busy||!sec.isConnected)return; busy=true; const w=track.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0);
+    track.style.transition='transform .9s cubic-bezier(.65,0,.25,1)'; track.style.transform='translateX(-'+w+'px)';
+    setTimeout(()=>{ track.style.transition='none'; track.appendChild(track.firstElementChild); track.style.transform='none'; busy=false; },950); };
+  if(!reduce){
+    ['mouseenter','touchstart'].forEach(e=>sec.addEventListener(e,()=>{paused=true;}));
+    ['mouseleave','touchend'].forEach(e=>sec.addEventListener(e,()=>{paused=false;}));
+    const t=setInterval(()=>{ if(!sec.isConnected){clearInterval(t);return;} if(!paused)step(); },3200);
+  }
+  return sec;
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -2992,7 +3009,7 @@ function pancho(C){
       h('div',{class:'pc-cta'},callBtn('pc-btn-r'),orderUrl?h('a',{class:'pc-btn pc-btn-k',href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup'):null,C.maps?h('a',{class:'pc-btn pc-btn-k',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'pc-btn pc-btn-k',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
     h('div',{class:'pc-vr'},h('h3',null,'Hours'),hrs))));
   const foot=h('footer',{class:'pc-foot'},h('div',{class:'pc-tile pc-tile-f','aria-hidden':'true'}),wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
-  return h('div',{class:'pc'},nav,hero,strip,menu,places,visit,pcReviews(),foot);
+  return h('div',{class:'pc'},nav,hero,strip,pcGallery(),menu,places,visit,pcReviews(),foot);
 }
 
 function monks(C){

@@ -1764,6 +1764,17 @@ body.t-pc{background:#fff}
 @media(max-width:860px){.pc-rv-card{padding:18px 18px 22px}}
 @media(prefers-reduced-motion:reduce){.pc-rv-track{transition:none}}
 
+
+/* La Casa De Pancho: skinny photo slideshow above the menu */
+.pc-gal{overflow:hidden;margin:34px 0 0;padding:0 0 6px}
+.pc-gal-track{display:flex;gap:14px;width:max-content;will-change:transform}
+.pc-gal-it{margin:0;flex:none;width:290px;height:200px;border-radius:16px;overflow:hidden;background:#F1E6F5}
+.pc-gal-it img{width:100%;height:100%;object-fit:cover;display:block;animation:pcZoom 6.4s ease-in-out infinite alternate}
+.pc-gal-it:nth-child(2n) img{animation-delay:-2s}.pc-gal-it:nth-child(3n) img{animation-delay:-4s}
+@keyframes pcZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+@media(max-width:860px){.pc-gal{margin-top:22px}.pc-gal-it{width:230px;height:160px}.pc-gal-track{gap:10px}}
+@media(prefers-reduced-motion:reduce){.pc-gal{overflow-x:auto}.pc-gal-it img{animation:none}}
+
 /* ===== Zephyr (windows & doors) ===== */
 body.t-zp{background:#fff}
 .zp{--cu:#A52C49;--cu2:#86223A;--cul:#D63A5C;--navy:#130F84;--navy2:#0D0A5E;--ink:#12112A;--char:#0E0C3D;--mut:#5D5F73;--line:#E3E4EE;--soft:#F4F5FA;--f:'Outfit',Inter,sans-serif;font-family:var(--f);color:var(--ink);background:#fff}
@@ -11486,6 +11497,23 @@ function pcReviews(){
   }
   return sec;
 }
+function pcGallery(){
+  const P=[['p1','Three steak tacos with rice and beans'],['p6','A salt-rimmed margarita with a mini liqueur bottle'],['p3','A burrito cut open'],['p7','A smothered burrito with guacamole and sour cream'],['p5','Street tacos with onion and cilantro'],['p2','A cheese-covered plate with rice'],['p4','Grilled fish over a crisp salad']];
+  const mk=p=>h('figure',{class:'pc-gal-it'},h('img',{src:'/demo/img/pancho/'+p[0]+'.jpg',alt:p[1],width:'300',height:'220',decoding:'async'}));
+  const track=h('div',{class:'pc-gal-track'},P.concat(P).map(mk));
+  const sec=h('section',{class:'pc-gal','aria-label':'Photos of the food and drinks'},track);
+  let paused=false,busy=false;
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step=()=>{ if(busy||!sec.isConnected)return; busy=true; const w=track.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0);
+    track.style.transition='transform .9s cubic-bezier(.65,0,.25,1)'; track.style.transform='translateX(-'+w+'px)';
+    setTimeout(()=>{ track.style.transition='none'; track.appendChild(track.firstElementChild); track.style.transform='none'; busy=false; },950); };
+  if(!reduce){
+    ['mouseenter','touchstart'].forEach(e=>sec.addEventListener(e,()=>{paused=true;}));
+    ['mouseleave','touchend'].forEach(e=>sec.addEventListener(e,()=>{paused=false;}));
+    const t=setInterval(()=>{ if(!sec.isConnected){clearInterval(t);return;} if(!paused)step(); },3200);
+  }
+  return sec;
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -11551,7 +11579,7 @@ function pancho(C){
       h('div',{class:'pc-cta'},callBtn('pc-btn-r'),orderUrl?h('a',{class:'pc-btn pc-btn-k',href:orderUrl,target:'_blank',rel:'noopener'},'Order pickup'):null,C.maps?h('a',{class:'pc-btn pc-btn-k',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'pc-btn pc-btn-k',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
     h('div',{class:'pc-vr'},h('h3',null,'Hours'),hrs))));
   const foot=h('footer',{class:'pc-foot'},h('div',{class:'pc-tile pc-tile-f','aria-hidden':'true'}),wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
-  return h('div',{class:'pc'},nav,hero,strip,menu,places,visit,pcReviews(),foot);
+  return h('div',{class:'pc'},nav,hero,strip,pcGallery(),menu,places,visit,pcReviews(),foot);
 }
 
 function monks(C){
