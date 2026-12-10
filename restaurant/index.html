@@ -135,12 +135,12 @@ input:focus,select:focus{border-color:var(--blue)}
 const $=s=>document.querySelector(s);
 function el(tag,props,...kids){ const n=document.createElement(tag); if(props) for(const k in props){ const v=props[k]; if(v==null||v===false) continue; if(k==='class') n.className=v; else if(k==='text') n.textContent=v; else if(k.slice(0,2)==='on') n.addEventListener(k.slice(2),v); else n.setAttribute(k,v); }
   kids.flat(Infinity).forEach(c=>{ if(c==null||c===false) return; n.appendChild(typeof c==='string'?document.createTextNode(c):c); }); return n; }
-if(!RBAuth.token()){ RBAuth.requireLogin('/restaurant/'); return; }
+if(!RBAuth.token()){ RBAuth.requireLogin('/restaurant/'+location.search); return; }
 const usd=n=>'$'+Number(n||0).toFixed(2);
 const STATE=['Confirmed','Preparing','Ready','Picked up'];
 let env='', data=null, stateOf={};
 const SITE=(new URLSearchParams(location.search).get('site')||'test-restaurant-demo').replace(/[^a-z0-9\-]/g,'').slice(0,60);
-const call=b=>RBAuth.call(Object.assign({site:SITE},b)).then(r=>{ if(r&&r.error==='auth'){ RBAuth.clear(); RBAuth.requireLogin('/restaurant/'); } return r||{ok:false}; });
+const call=b=>RBAuth.call(Object.assign({site:SITE},b)).then(r=>{ if(r&&r.error==='auth'){ RBAuth.clear(); RBAuth.requireLogin('/restaurant/'+location.search); } return r||{ok:false}; });
 async function load(){
   const r=await call({action:'restaurant_summary',env});
   $('#loading').classList.add('hidden');
