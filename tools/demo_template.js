@@ -3902,7 +3902,7 @@ function monks(C){
     ['bar','The long wood bar with chrome diner stools, a brick wall and a chalkboard','The bar','A long wood bar with chrome diner stools, a brick wall and a chalkboard.'],
     ['mirror','Gold leaf Monk’s lettering on the back bar mirror above rows of bottles','Back bar','Gold leaf lettering on the mirror, over a full row of bottles.'],
     ['lounge','A lounge with a red leather sofa, an armchair, a bookshelf and framed art on plank floors','The lounge','Plank floors, a bookshelf, a red leather sofa and framed art. Bring a book.']];
-  const sl=slides.map((s,i)=>h('figure',{class:'mn-ps'+(i===0?' on':'')},ph(s[0],s[1]),h('figcaption',null,h('b',null,s[2]),h('span',null,s[3]))));
+  const sl=slides.map((s,i)=>{ const im=ph(s[0],s[1]); return h('figure',{class:'mn-ps'+(i===0?' on':''),style:im?'--u:url('+im.getAttribute('src')+')':null},im,h('figcaption',null,h('b',null,s[2]),h('span',null,s[3]))); });
   const dots=slides.map((s,i)=>h('button',{type:'button','aria-label':'Show photo '+(i+1)+': '+s[2],class:i===0?'on':null}));
   const pstage=h('div',{class:'mn-pstage',role:'group','aria-label':'Photos of the inside of Monk’s'},sl);
   const pdots=h('div',{class:'mn-pdots'},dots);
