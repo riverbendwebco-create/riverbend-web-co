@@ -2015,6 +2015,44 @@ body.t-pc{background:#fff}
 .mk-becwar .mo-alt{background:#F1F4F5;border:1.5px solid #0F5F66;border-radius:4px}.mk-becwar .mo-alt em{color:#0F5F66}.mk-becwar .mo-alt strong{color:#10222B}
 .mk-becwar .mo-ex{background:#F1F4F5;border-left:4px solid #C25B33;border-radius:0}.mk-becwar .mo-ex span{color:#A8481F}.mk-becwar .mp-fine{color:#566872}
 @media (max-width:700px){.mk-becwar .mo-item{padding:22px 18px;box-shadow:none;border-left:5px solid #0F5F66}}
+/* ===== Marketing: Trackside theme ===== */
+.mk-trackside{font-family:'Archivo',system-ui,sans-serif;background:#131211;color:#fff;font-weight:500}
+.mk-trackside .mp-bar{background:#000;border-bottom:5px solid #FFC20E}
+.mk-trackside .mp-brand{color:#fff;font-family:'Oswald','Arial Narrow',Impact,sans-serif;font-weight:400;font-size:1.4rem;letter-spacing:.06em;text-transform:uppercase}
+.mk-trackside .mp-back{color:#FFC20E;font-weight:700}
+.mk-trackside .mp-cover{background:#000;border-bottom:6px solid #C1272D}
+.mk-trackside h1,.mk-trackside h3,.mk-trackside .mp-label,.mk-trackside .mo-price b{font-family:'Oswald','Arial Narrow',Impact,sans-serif;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.mk-trackside .mp-cover h1{color:#fff;line-height:1}
+.mk-trackside .mp-eyebrow{color:#FFC20E;font-family:'Archivo',system-ui,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.mk-trackside .mp-cover p{color:#d8d8d8}
+.mk-trackside .mp-meta dt{color:#9b9b9b}
+.mk-trackside .mp-label{border-top:3px solid #FFC20E;color:#fff;font-size:1.9rem}
+.mk-trackside .mp-label span,.mk-trackside .mo-num{color:#FFC20E;font-weight:700}
+.mk-trackside .mp-sub{color:#9b9b9b}
+.mk-trackside .mo-list{border-top:0;display:grid;gap:16px;margin-top:14px}
+.mk-trackside .mo-item{background:#1C1A18;border:2px solid #3A352F;border-radius:0;padding:26px 28px;border-left:8px solid #C1272D}
+.mk-trackside .mo-body h3{color:#fff;font-size:clamp(2rem,4vw,3rem);line-height:1}
+.mk-trackside .mo-what,.mk-trackside .mo-more li{color:#d8d8d8}
+.mk-trackside .mo-more li::before{background:#FFC20E;border-radius:0}
+.mk-trackside .mo-price b{color:#FFC20E;font-size:3rem}
+.mk-trackside .mo-price span{color:#e8e8e8}
+.mk-trackside .mo-alt{background:#000;border:2px solid #FFC20E;border-radius:0}
+.mk-trackside .mo-alt em{color:#FFC20E}
+.mk-trackside .mo-alt strong{color:#fff}
+.mk-trackside .mo-ex{background:#000;border-left:5px solid #FFC20E;border-radius:0}
+.mk-trackside .mo-ex span{color:#FFC20E}
+.mk-trackside .mo-ex p{color:#e8e8e8}
+.mk-trackside .mp-fine{color:#9b9b9b}
+@media (max-width:700px){.mk-trackside .mo-item{padding:22px 18px}.mk-trackside .mp-brand{font-size:1.1rem;white-space:nowrap}.mk-trackside .mp-back{white-space:nowrap;font-size:.9rem}}
+/* Trackside deal pricing */
+.mk-trackside .mo-has2 .mo-opt{border:2px solid #3A352F;border-radius:0;background:#131211}.mk-trackside .mo-has2 .mo-opt:nth-child(2){border:2px solid #FFC20E;background:#000}
+.mk-trackside .mo-opt em{color:#FFC20E;font-weight:800}.mk-trackside .mo-deal .mo-was{color:#9b9b9b;text-decoration-color:#C1272D}.mk-trackside .mo-deal .mo-sv{color:#FFC20E;font-weight:800}
+.mk-trackside .mo-badge{background:#FFC20E;color:#131211;border-radius:0}
+.mk-trackside .mo-opt small,.mk-trackside .mo-opt span{color:#D8D4CC}.mk-trackside .mo-opt b{color:#FFC20E}
+.mk-trackside .mo-list{grid-template-columns:minmax(0,1fr)}.mk-trackside .mo-item *{min-width:0;overflow-wrap:anywhere}
+.mk-trackside .mp-cover h1{overflow-wrap:anywhere}
+@media (max-width:700px){.mk-trackside .mo-price b{font-size:2.1rem;white-space:normal}.mk-trackside .mo-body h3{font-size:2rem}}
+@media (max-width:420px){.mk-trackside .mp-brand{font-size:.95rem;letter-spacing:.02em;white-space:normal}.mk-trackside .mp-back{font-size:.8rem;white-space:normal;text-align:right}}
 /* ===== Trackside (race garage) ===== */
 body.t-ts{background:#131211;margin:0}
 .ts{--bk:#131211;--bk2:#1C1A18;--yl:#FFC20E;--rd:#C1272D;--wh:#fff;--mut:#B9B4AC;--hd:'Oswald','Bebas Neue',Impact,sans-serif;--bd:'Archivo',system-ui,sans-serif;background:var(--bk);color:#F4F2EE;font-family:var(--bd);line-height:1.6;font-size:17px;overflow-x:hidden}
