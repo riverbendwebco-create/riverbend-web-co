@@ -709,6 +709,68 @@ body.t-ck{background:#0A0914}
 @media (max-width:900px){.ck-sec{padding:34px 0}.ck-hero{padding:30px 0 26px}.ck-sl-t{padding:20px 20px 24px}.ck-sl-v{min-height:130px}.ck-orb{width:120px;height:120px}.ck-orb.o2{width:160px;height:160px}.ck-cpanel{grid-template-columns:minmax(0,1fr);padding:18px;gap:10px}.ck-cdisc{width:80px;height:80px}.ck-strip li{padding:9px 10px}.ck-split,.ck-split.rev{gap:18px}}
 @media (max-width:560px){.ck-rd{padding:14px 16px}.ck-rd-g{display:none}.ck-rd h3{font-size:1.3rem}.ck-hero h1{font-size:2.05rem}.ck-quiz,.ck-bookc{padding:16px 14px}.ck-lead{font-size:.96rem}.ck-strip{margin-top:18px}.ck-q{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.ck-glow,.ck-ring,.ck-orb{animation:none}.ck-track{scroll-behavior:auto}}
+/* Psychic Chakra Center: mystical indigo look (centered hero, thin line icons, lilac contact band, black footer) */
+.ck{--bg:#180C3E;--bg2:#2A1768;--ink:#F6F1FF;--mu:#D6CCF0;--c:#C9B8FF;--ln:rgba(255,255,255,.22);--hf:'Josefin Sans','Century Gothic',sans-serif;--bf:'Josefin Sans','Century Gothic',sans-serif;background:#2A1768;font-weight:300;font-size:17px}
+body.t-ck{background:#2A1768}
+.ck h1,.ck h2,.ck h3{font-family:var(--hf);font-weight:300;letter-spacing:.01em;line-height:1.15}
+.ck em{background:none;-webkit-text-fill-color:currentColor;color:#E2D6FF;font-style:normal}
+.ck-nav{position:sticky;top:0;padding:0;background:rgba(24,12,62,.94);border-bottom:1px solid var(--ln)}
+.ck-nav-in{max-width:1180px;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 20px}
+.ck-mark{width:34px;height:34px;color:#F6F1FF}
+.ck-wm b{font:300 1.05rem var(--hf);letter-spacing:.14em;text-transform:uppercase}.ck-wm i{font:300 .66rem var(--hf);letter-spacing:.3em;color:var(--mu)}
+.ck-links a{font:400 .88rem var(--hf);letter-spacing:.12em;text-transform:uppercase;border-radius:2px}.ck-links a:hover{background:none;color:#fff;text-decoration:underline;text-underline-offset:6px}
+.ck-btn{border-radius:3px;font:600 .86rem var(--hf);letter-spacing:.14em;text-transform:uppercase;min-height:44px;padding:11px 24px}
+.ck-btn.pri{background:#7A45B8;color:#fff;box-shadow:none}.ck-btn.pri:hover{transform:none;box-shadow:none;background:#8B55CB}
+.ck-btn.gh{background:none;border:1px solid rgba(255,255,255,.6);color:#fff}.ck-btn.gh:hover{background:rgba(255,255,255,.12)}
+.ck-btn.sm{min-height:44px;padding:9px 20px;font-size:.8rem}
+.ck-arr,.ck-nb,.ck-ownl{border-radius:3px}
+.ck-glass{background:none;border:1px solid var(--ln);border-radius:3px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ck-kick{font-family:var(--hf);font-weight:600;letter-spacing:.2em;color:#E2D6FF}
+/* hero */
+.ck-hero{padding:72px 0 60px;background:radial-gradient(90% 80% at 50% 38%,#43208F 0,#240F5C 46%,#180C3E 100%)}
+.ck-glow.g1{background:#8A5BE8;opacity:.28}
+.ck-auraw{top:42%;width:min(760px,120vw);opacity:.55}
+.ck-herologo{width:96px;height:96px;margin:0 0 18px;color:#fff}.ck-herologo .ck-mark{width:96px;height:96px}
+.ck-hero h1{font:200 clamp(2.1rem,5.6vw,4rem) var(--hf);letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;max-width:900px}
+.ck-herosub{font:300 clamp(1rem,1.6vw,1.2rem) var(--hf);letter-spacing:.08em;color:#E9E1FF;margin:0 0 6px;max-width:620px}
+.ck-stat{margin:30px 0 0;padding:0;background:none;border:0;border-radius:0;font:300 .95rem var(--hf);letter-spacing:.06em;color:#E9E1FF}.ck-stat b{font-weight:600}
+.ck-cpanel,.ck-spec button,.ck-opts button,.ck-quiz,.ck-qbox,.ck-bkcard,.ck-rd,.ck-day,.ck-where{border-radius:3px}
+/* sections */
+.ck-sec{padding:84px 0}.ck-sec h2{font:200 clamp(2rem,4.2vw,3.1rem) var(--hf);letter-spacing:.06em;max-width:860px}
+.ck-ind{background:#2A1768}.ck-sub2{font:300 1.1rem var(--hf);letter-spacing:.06em;color:#E0D6F7;margin:14px 0 0}
+.ck-bar{display:block;width:56px;height:3px;background:#fff;margin:34px 0 30px}
+.ck-para{max-width:640px;font-size:1.08rem;line-height:1.8;color:#E7DFFA;margin:0}
+.ck-svsec{background:#4B3AAE}
+.ck-svgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 44px;margin-top:56px}
+.ck-sv{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ck-svi{width:76px;height:76px;color:#fff;margin-bottom:18px}
+.ck-sv h3{font:400 1.2rem var(--hf);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.ck-sv-d{font-size:.98rem;line-height:1.7;color:#EFE9FF;margin:0 0 12px}.ck-sv-g{font-size:.92rem;line-height:1.6;color:#DCD1F7;margin:0 0 16px}.ck-sv-g b{font-weight:600;color:#fff}
+.ck-sv-p{font:600 1rem var(--hf);letter-spacing:.1em;color:#fff;margin:auto 0 18px}
+.ck-svgrid .ck-sv:nth-last-child(-n+2):nth-child(3n+1){grid-column:auto}
+.ck-testi{background:#8548B5}.ck-tq{margin:0;max-width:720px}.ck-tq blockquote{margin:0 0 18px;font:300 clamp(1.4rem,2.6vw,2rem)/1.5 var(--hf);color:#fff}.ck-tq figcaption{font:600 .95rem var(--hf);letter-spacing:.14em;text-transform:uppercase;color:#fff}.ck-tq small{display:block;margin-top:8px;color:#F1E8FF;font-size:.85rem}
+.ck-sec.alt,.ck-sec{background-clip:border-box}
+#ck-quiz{background:#2A1768}#ck-chakra{background:#33207F}#ck-faq{background:#2A1768}
+.ck-quiz{background:none;border-radius:3px}
+.ck-q{background:none;border-radius:0;border:0;border-bottom:1px solid var(--ln)}
+/* contact band + footer */
+.ck-contact{background:#C892C8;color:#1B0F3A}.ck-contact h2,.ck-contact .ck-sub2{color:#1B0F3A}.ck-contact .ck-sub2{font-weight:400}
+.ck-ctgrid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:36px;margin:48px 0 8px}
+.ck-ctl1{display:flex;flex-direction:column;gap:6px;font-style:normal;font-size:1.05rem}.ck-ctl1 b{font:600 .9rem var(--hf);letter-spacing:.18em;text-transform:uppercase}.ck-ctl1 a{color:#1B0F3A;font-weight:600}
+.ck-ctgrid>.ck-ctl1:first-child{text-align:right;align-items:flex-end}
+.ck-badge{position:relative;width:min(300px,70vw);aspect-ratio:1;display:grid;place-items:center}.ck-starsvg{position:absolute;inset:0;width:100%;height:100%}
+.ck-badget{position:relative;text-align:center;color:#fff;display:grid;gap:6px}.ck-badget small{font:400 .8rem var(--hf);letter-spacing:.16em;text-transform:uppercase}.ck-badget a,.ck-badget span{font:300 1.7rem var(--hf);letter-spacing:.04em;color:#fff;text-decoration:none}
+.ck-contact .ck-btn.pri{background:#1B0F3A}.ck-contact .ck-btn.pri:hover{background:#2A1768}
+.ck-contact :focus-visible{outline-color:#1B0F3A}
+.ck-foot{background:#000;border-top:0;padding:56px 0 30px;color:#D6CCF0}
+.ck-foot-g{display:grid;grid-template-columns:1fr auto 1fr;gap:36px;align-items:start}
+.ck-fl{display:flex;flex-direction:column;gap:2px}.ck-fl a,.ck-fr a{color:#D6CCF0;text-decoration:none;font-size:.95rem;padding:10px 0;min-height:44px;display:flex;align-items:center}.ck-fl a:hover,.ck-fr a:hover{color:#fff;text-decoration:underline}
+.ck-fc{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}.ck-fc .ck-mark{width:64px;height:64px;color:#fff}.ck-fc b{font:300 1.15rem var(--hf);letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.ck-soc{display:flex;gap:18px}.ck-soc a{color:#D6CCF0;font-size:.9rem;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+.ck-fr{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;font-size:.95rem}.ck-fr span{padding:10px 0}
+.ck-foot small{display:block;margin:34px auto 0;max-width:640px;color:#A99FCB;text-align:center;font-size:.8rem;line-height:1.6}
+@media (max-width:900px){.ck-svgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}.ck-ctgrid,.ck-foot-g{grid-template-columns:1fr;justify-items:center;text-align:center}.ck-ctgrid>.ck-ctl1:first-child,.ck-fr{text-align:center;align-items:center}.ck-ctl1{align-items:center}.ck-fl{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:18px}}
+@media (max-width:620px){.ck-wm b{font-size:.8rem;letter-spacing:.1em}.ck-wm i{display:none}.ck-svgrid{grid-template-columns:1fr}.ck-sec{padding:56px 0}.ck-hero{padding:44px 0 40px}.ck-herologo,.ck-herologo .ck-mark{width:76px;height:76px}.ck-hero h1{letter-spacing:.12em}.ck-links{display:none}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
@@ -7033,7 +7095,7 @@ html = f'''<!DOCTYPE html>
 <title>Website Preview | Riverbend Web Co.</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Rozha+One&family=Mulish:wght@400;700;800&family=Amatic+SC:wght@400;700&family=Cinzel:wght@500;700&family=Crimson+Pro:wght@400;600;700&family=Pacifico&family=Work+Sans:wght@400;600;700;800&family=Archivo:wght@400;600;800&family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&family=Bebas+Neue&family=Bitter:wght@500;700;800&family=Rye&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Allura&family=Fraunces:ital,wght@1,400;1,500&family=Rubik:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Outfit:wght@200;300;400;500;600&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Abril+Fatface&family=Alfa+Slab+One&family=Rozha+One&family=Mulish:wght@400;700;800&family=Amatic+SC:wght@400;700&family=Cinzel:wght@500;700&family=Crimson+Pro:wght@400;600;700&family=Pacifico&family=Work+Sans:wght@400;600;700;800&family=Archivo:wght@400;600;800&family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&family=Bebas+Neue&family=Bitter:wght@500;700;800&family=Rye&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Allura&family=Fraunces:ital,wght@1,400;1,500&family=Rubik:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Outfit:wght@200;300;400;500;600&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <!-- Generated by tools/build_demo.py from the demo designs in tools/homepage_source.html. Do not edit by hand. -->
 <style>
 {demo_css}
