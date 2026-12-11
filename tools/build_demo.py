@@ -909,7 +909,7 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .ck-hero.hd .ck-hd-g{display:block;width:100%;box-sizing:border-box;text-align:left}
 .ck-hd-t{max-width:560px;display:block}
 .ck-hd-k{color:#F1C46B;font:600 1.15rem var(--hf);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
-.ck-hero.hd h1{color:#fff;font-size:clamp(2.8rem,5.4vw,4.4rem);margin:0 0 14px;line-height:1.02}#ck-top h1 em{color:#E3C4FF}
+.ck-hero.hd h1{color:#fff;font-size:clamp(2.8rem,5.4vw,4.4rem);margin:0 0 14px;line-height:1.02}#ck-top h1 em{color:#E3C4FF;-webkit-text-fill-color:#E3C4FF}
 .ck-hd-p{color:#EDE6FF;font-size:1.15rem;line-height:1.6;margin:0 0 22px;max-width:480px}
 .ck-hd-addr{display:flex;align-items:flex-start;gap:12px;background:none;border:0;box-shadow:none;padding:0;margin:0 0 26px;max-width:none;color:#fff;text-decoration:none}
 .ck-hd-addr svg{color:#F1C46B;flex:none;margin-top:2px}.ck-hd-addr b{display:block;color:#fff;font:700 1.3rem var(--bf)}.ck-hd-addr small{display:block;margin-top:2px;color:#F1C46B;font:600 1rem var(--bf);text-decoration:underline;text-underline-offset:4px}
@@ -924,6 +924,18 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .ck-hd-p{font-size:1rem;margin-bottom:16px}.ck-hd-addr b{font-size:1.15rem}.ck-hd-addr{margin-bottom:20px}
 .ck-hd-b{flex-direction:column;align-items:stretch;gap:14px}.ck-hd-b .ck-btn{width:100%;text-align:center;justify-content:center}.ck-hd-l{align-self:flex-start}
 .ck-hd-hrs{margin-top:18px;font-size:1.1rem}}
+/* phone hero: hours on top, fewer elements (desktop unchanged) */
+@media (max-width:700px){
+.ck-hero.hd .ck-hd-t{display:flex;flex-direction:column;justify-content:flex-start}
+.ck-hero.hd .ck-hd-top,.ck-hero.hd .ck-hd-bot{display:contents}
+.ck-hero.hd .ck-hd-hrs{order:0;margin:0 0 12px;font:600 .95rem var(--hf);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.ck-hero.hd .ck-hd-hrs svg{color:#F1C46B;width:16px;height:16px}
+.ck-hero.hd .ck-hd-k{display:none}
+.ck-hero.hd h1{order:1}
+.ck-hero.hd .ck-hd-p{order:2;margin-top:auto;padding-top:28px}
+.ck-hero.hd .ck-hd-addr{order:3}
+.ck-hero.hd .ck-hd-b{order:4}.ck-hero.hd .ck-hd-l{display:none}
+}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
