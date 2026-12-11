@@ -239,5 +239,6 @@
   {"key": "kalmes-addr-1", "slug": "kalmes-restaurant-and-catering-29c45", "patch": true, "data": {"address": "100 Main Street"}},
   {"key": "kalmes-mk-1", "slug": "kalmes-restaurant-and-catering-29c45", "patch": true, "data": {"x": {"zip": "52071", "mkDeal": {"web1": {"z": "199", "up": "499", "then": "119"}}}}},
   {"key": "kalmes-mk-2", "slug": "kalmes-restaurant-and-catering-29c45", "patch": true, "data": {"x": {"zip": "52071", "mkDeal": {"web1": {"z": "169", "up": "499", "then": "119"}}}}},
-  {"key": "kalmes-mk-3", "slug": "kalmes-restaurant-and-catering-29c45", "patch": true, "data": {"x": {"zip": "52071", "mkDeal": {"web1": {"z": "169", "up": "499", "then": "129"}}}}}
+  {"key": "kalmes-mk-3", "slug": "kalmes-restaurant-and-catering-29c45", "patch": true, "data": {"x": {"zip": "52071", "mkDeal": {"web1": {"z": "169", "up": "499", "then": "129"}}}}},
+  {"key": "trackside-1", "slug": "trail-side-bar-and-grill-ee8b8", "patch": true, "data": {"name": "Trackside Bar & Grill", "variant": "trackside", "category": "Bar & Grill", "tagline": "Family owned bar and grill in a 1935 barn", "city": "Peosta, IA", "address": "709 Peosta Street", "phone": "(563) 556-3390", "hours": ["Closed", "11am - 10pm", "11am - 10pm", "11am - 10pm", "11am - 12am", "11am - 12am", "Closed"], "x": {"zip": "52068", "lat": "42.450612", "lng": "-90.850688", "facebook": "https://www.facebook.com/tracksidebarandgrill"}}}
 ]

@@ -115,6 +115,7 @@ function build(d){
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='trackside'){ document.body.className='t-ts'; const pg=trackside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='kalmes'){ document.body.className='t-kl'; const pg=kalmes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='pancho'){ document.body.className='t-pc'; const pg=pancho(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='monks'){ document.body.className='t-mn'; const pg=monks(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -3394,6 +3395,132 @@ function kalmes(C){
   const foot=h('footer',{class:'kl-foot'},h('div',{class:'kl-flag','aria-hidden':'true'}),h('div',{class:'kl-wrap'},h('b',null,name),h('span',null,addrTxt+' 52071 · '+C.phoneTxt),h('a',{class:'kl-fb',href:KL_FB,target:'_blank',rel:'noopener'},'Find us on Facebook'),h('small',null,'Family owned in St. Donatus, Iowa. Menu prices may change, so please confirm with the restaurant.')));
   return h('div',{class:'kl'},top,nav,h('div',{class:'kl-flag','aria-hidden':'true'}),h('main',null,hero,board,quick,show,menu,cat,banq,story,visit),foot);
 }
+const TS_LOGO='https://static.wixstatic.com/media/74dc1c_cfca23fcdba44d93b70d0e8892ad8f3e~mv2.png/v1/fill/w_600,h_613,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Trackside-Bar-Grill-Full-Color-2004x2048.png';
+const TS_FB='https://www.facebook.com/tracksidebarandgrill';
+const TS_BURG=[["Lexi", "9.00", "Cheddar and crispy bacon."], ["Syd", "9.00", "Swiss and sautéed mushrooms."], ["Island", "9.00", "Swiss, grilled pineapple and sautéed Canadian bacon."], ["Sadie", "9.00", "Swiss and sautéed green olives."], ["Super", "9.75", "Swiss and cheddar, sautéed onion, green pepper, mushrooms and Canadian bacon."], ["Burnout", "9.75", "Ghost pepper cheese, sautéed jalapeños and Boom Boom sauce."], ["Duke", "12.00", "Ghost pepper cheese, sautéed jalapeños, crisp bacon, onion rings and sweet BBQ sauce."], ["Lunker", "13.50", "Open-faced on a bun, topped with fries, chili, shredded cheddar and diced onion, served on a platter."]];
+const TS_MENU=[["Appetizers", "", [["Jumbo pretzel", "16.75", "1 lb, with queso and honey mustard."], ["Smoked chicken wings", "13.00", ""], ["Chicken strips", "11.00", ""], ["Cheddar cheese curds", "9.50", ""], ["Chili cheese fries", "9.00", ""], ["Jalapeño poppers", "9.00", ""], ["Fried pickles", "8.50", ""], ["Fried mushrooms", "8.25", ""], ["Onion rings", "8.00", ""], ["Mini tacos", "7.50", ""], ["Large waffle fries", "7.00", ""], ["Large french fries", "6.00", ""]]], ["Burgers and classics", "Burgers are 1/3 lb. Hamburger and cheeseburger below, signature burgers above. Double any burger for $4.00.", [["Hamburger", "7.00", ""], ["Cheeseburger", "8.75", ""]]], ["Sandwiches", "", [["Philly cheese steak", "11.00", ""], ["Breaded pork tenderloin", "10.00", ""], ["Loaded chili dog", "9.00", ""], ["Hot ham and cheese", "9.00", ""], ["Grilled chicken", "7.00", ""], ["Porkloin", "7.00", ""], ["Pulled pork", "7.00", ""], ["Hot dog", "4.50", ""]]], ["Wraps", "Add chicken or steak for $4.00.", [["Crispy Adam", "10.50", "Crispy chicken version of the Adam."], ["Steak", "10.00", ""], ["Crispy buffalo", "9.75", ""], ["Crispy chicken", "9.50", ""], ["Adam", "9.50", "Smoked chicken, sriracha, ghost pepper cheese, jalapeños, lettuce, tomato, onion and Boom Boom."], ["Smoked buffalo", "8.75", ""], ["Smoked chicken", "8.50", ""], ["Donna (vegetarian)", "8.00", "Pineapple, green pepper, onion, mushrooms, black and green olives, cheddar, lettuce, tomato and ranch."]]], ["Pizza", "12 inch thin crust.", [["BLT", "25.00", ""], ["Taco", "25.00", "Taco beef, lettuce, tomato, onion and crushed nacho chips, with sour cream and salsa."], ["Deluxe", "25.00", "Sausage, pepperoni, Canadian bacon, onion, green pepper, olives and mushrooms."], ["All meat", "23.00", "Sausage, pepperoni and Canadian bacon."], ["Build your own", "11.00", "Bacon or ground beef +$7, pepperoni, sausage or Canadian bacon +$4, other toppings +$1.50."]]], ["Chili and salads", "", [["Bowl of loaded chili", "6.50", ""], ["Chef salad with steak", "13.00", ""], ["Crispy chicken salad", "13.00", ""], ["Grilled chicken salad", "12.00", ""]]], ["Drinks", "Beer, mixed drinks and cocktails are also served. Ask your server.", [["Fountain pop", "2.50", ""], ["Can pop", "2.00", ""]]]];
+const TS_STORY=[['1935','A barn goes up','The building starts out as a barn, part of a farmstead.'],['Then','A stock car garage','The barn later becomes a garage for stock cars.'],['1980s','The White Stallion Bar','It turns into a bar for the first time.'],['To 2004','Our Haus','The bar carries on under a new name.'],['2006','The Lundgren family','Charlie and Shannon Lundgren buy the place. It has been family owned and operated ever since.'],['2026','Celebrating 20 years','Alexis Lundgren Goedert is the general manager, and Trackside is still the oldest bar in Peosta.']];
+function tsSeo(C,faq){
+  const name='Trackside Bar & Grill', x=C.x||{};
+  const title=name+' | Peosta, Iowa | Bar and Grill, Live Music and Catering';
+  const desc=name+' is a family-owned bar and grill in a 1935 barn at 709 Peosta Street in Peosta, Iowa. Signature burgers, wings, wraps and thin crust pizza, a big outdoor patio, live music, Hawkeyes games, catering and an upstairs Loft for groups up to 50. Call '+C.phoneTxt+'.';
+  document.title=title;
+  const meta=(a,k,v)=>{ let m=document.head.querySelector('meta['+a+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(a,k); document.head.append(m); } m.setAttribute('content',v); };
+  meta('name','description',desc); meta('property','og:title',title); meta('property','og:description',desc); meta('property','og:type','restaurant'); meta('property','og:site_name',name); meta('property','og:locale','en_US');
+  meta('name','twitter:card','summary'); meta('name','twitter:title',title); meta('name','twitter:description',desc); meta('name','geo.region','US-IA'); meta('name','geo.placename','Peosta');
+  const url=location.origin+location.pathname+location.search.replace(/&?v=[^&]*/,'').replace(/^\?&/,'?');
+  let can=document.head.querySelector('link[rel=canonical]'); if(!can){ can=document.createElement('link'); can.rel='canonical'; document.head.append(can); } can.href=url; meta('property','og:url',url);
+  const hrs=[]; C.hours.forEach((t,i)=>{ const m=String(t).match(/(\d{1,2})(?::(\d\d))?\s*(am|pm)\s*-\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)/i); if(!m) return; const f=(a,b,c)=>{ let hh=(+a)%12; if(/pm/i.test(c)) hh+=12; return String(hh).padStart(2,'0')+':'+String(+b||0).padStart(2,'0'); }; hrs.push({'@type':'OpeningHoursSpecification',dayOfWeek:DAYS[i],opens:f(m[1],m[2],m[3]),closes:f(m[4],m[5],m[6])}); });
+  const sec=[['Signature burgers',TS_BURG]].concat(TS_MENU.map(g=>[g[0],g[2]]));
+  const biz={'@type':['BarOrPub','Restaurant'],'@id':url+'#business',name,description:desc,url,telephone:C.tel?C.tel.replace('tel:',''):undefined,sameAs:[TS_FB],
+    address:{'@type':'PostalAddress',streetAddress:C.addr,addressLocality:'Peosta',addressRegion:'IA',postalCode:String(x.zip||'52068'),addressCountry:'US'},
+    geo:x.lat&&x.lng?{'@type':'GeoCoordinates',latitude:+x.lat,longitude:+x.lng}:undefined,
+    servesCuisine:['American','Pub food','Pizza'],areaServed:[{'@type':'City',name:'Peosta, Iowa'},{'@type':'City',name:'Dubuque, Iowa'}],openingHoursSpecification:hrs.length?hrs:undefined,
+    hasMenu:{'@type':'Menu',name:'Menu',hasMenuSection:sec.map(s=>({'@type':'MenuSection',name:s[0],hasMenuItem:s[1].map(n=>{ const o={'@type':'MenuItem',name:n[0],offers:{'@type':'Offer',price:n[1],priceCurrency:'USD'}}; if(n[2]) o.description=n[2]; return o; })}))}};
+  const ld={'@context':'https://schema.org','@graph':[biz,{'@type':'FAQPage',mainEntity:faq.map(q=>({'@type':'Question',name:q[0],acceptedAnswer:{'@type':'Answer',text:q[1]}}))},{'@type':'WebSite',name,url}]};
+  let s=document.getElementById('ts-ld'); if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id='ts-ld'; document.head.append(s); } s.textContent=JSON.stringify(ld);
+}
+function trackside(C){
+  const x=C.x||{}, name='Trackside Bar & Grill', RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const addrTxt=[C.addr,C.city].filter(Boolean).join(', '), ti=todayIx();
+  const digits=String(C.phone||'').replace(/\D/g,'').slice(-10);
+  const HEARTH=((x.hearth)||new URLSearchParams(location.search).get('hearth')||'').replace(/\/$/,'');
+  if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.appendChild(s); }
+  const C2=Object.assign({},C,{hours:C.hours.map(t=>String(t).replace(/-\s*12\s*am/i,'- 11:59pm'))});
+  const st=(()=>{ const s=bwStatus(C2); if(!s) return null; s.sub=String(s.sub).replace(/11:59 pm/,'midnight'); return s; })();
+  const kitchenToday=ti>=1&&ti<=5;
+  const faq=[
+    ['Where is Trackside Bar & Grill?','Trackside is at 709 Peosta Street in Peosta, Iowa 52068, in a barn that dates to 1935. It is a short drive from Dubuque.'],
+    ['What are your hours?','We are open Tuesday through Thursday 11am to 10pm and Friday and Saturday 11am to midnight. We are closed Sunday and Monday. The kitchen is open Tuesday through Saturday, 11am to 9pm.'],
+    ['Do you have live music and an outdoor patio?','Yes. We have a large outdoor patio with live music, and indoor seating. Check our Facebook page for upcoming events.'],
+    ['Can I book a group or a party?','Yes. The Loft, our upstairs space, holds groups of up to 50 and needs an advance reservation. Call '+C.phoneTxt+' and ask for Lexi.'],
+    ['Do you offer catering?','Yes. Call Lexi at '+C.phoneTxt+' or email alexis@tracksidepeosta.com to plan your event.'],
+    ['What are the weekly lunch specials?','Text TRACKSIDE to 77948 to get the weekly lunch specials.'],
+    ['Can I pay with a card?','Yes, but cards carry a 3% convenience fee, and we prefer cash for payment and tips. There is an ATM under the spiral stairs.'],
+    ['How long has Trackside been around?','The barn dates to 1935. The Lundgren family has owned and operated Trackside since 2006, and we are celebrating 20 years.']];
+  tsSeo(C,faq);
+  const go=id=>{ const t=document.getElementById(id); if(t) window.scrollTo({top:t.getBoundingClientRect().top+scrollY-76,behavior:RM?'auto':'smooth'}); };
+  const nav_=id=>e=>{ e.preventDefault(); go(id); };
+  const call=(cls,label)=>C.tel?h('a',{class:'ts-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
+  const logo=(cls,w)=>{ const i=h('img',{class:cls,src:(x.logo&&okUrl(x.logo))||TS_LOGO,alt:name+' logo',width:String(w),height:String(Math.round(w*1.02)),referrerpolicy:'no-referrer',decoding:'async'}); i.addEventListener('error',()=>i.replaceWith(h('span',{class:cls+' ts-lf'},'TRACKSIDE'))); return i; };
+  const chk=()=>h('div',{class:'ts-chk','aria-hidden':'true'});
+  /* nav */
+  const links=[['ts-menu','Menu'],['ts-grid','Burgers'],['ts-story','Our story'],['ts-events','Events'],['ts-loft','The Loft'],['ts-visit','Visit']];
+  const nav=h('header',{class:'ts-nav'},h('div',{class:'ts-wrap ts-nav-in'},
+    h('a',{class:'ts-brand',href:'#ts-top',onclick:nav_('ts-top'),'aria-label':name+' home'},h('span',{class:'ts-bplate'},logo('ts-logo-s',40)),h('span',{class:'ts-bw'},h('b',null,'Trackside'),h('i',null,'Bar & Grill · Peosta'))),
+    h('nav',{class:'ts-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:nav_(l[0])},l[1]))),
+    call('yl sm','Call')));
+  /* hero */
+  const track=(()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 800 500'); s.setAttribute('class','ts-track'); s.setAttribute('aria-hidden','true'); s.innerHTML='<rect x="40" y="60" width="720" height="380" rx="190" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="64"/><rect x="40" y="60" width="720" height="380" rx="190" fill="none" stroke="#FFC20E" stroke-opacity=".5" stroke-width="3" stroke-dasharray="18 16"/>'; return s; })();
+  const hero=h('section',{class:'ts-hero',id:'ts-top','aria-labelledby':'ts-h1'},track,h('div',{class:'ts-wrap ts-hero-g'},
+    h('div',{class:'ts-hero-t'},
+      h('p',{class:'ts-kick'},'Peosta, Iowa · Barn built in 1935'),
+      h('h1',{id:'ts-h1'},h('span',null,'Track'),h('span',{class:'o'},'side')),
+      h('p',{class:'ts-sub'},'Bar & Grill'),
+      h('p',{class:'ts-lead'},'Fresh pub food, cold drinks, live music on the patio and Hawkeyes on the big screens, in the oldest bar in town. Family owned since 2006.'),
+      h('div',{class:'ts-cta'},call('yl'),h('a',{class:'ts-btn gh',href:'#ts-menu',onclick:nav_('ts-menu')},'See the menu')),
+      st?h('p',{class:'ts-stat'},h('i',{class:'ts-dot'+(st.open?' on':'')}),h('b',null,st.text),' '+st.sub):null),
+    h('aside',{class:'ts-pit','aria-label':'Trackside at a glance'},
+      h('div',{class:'ts-plate'},logo('ts-logo-l',260)),
+      h('dl',{class:'ts-pitl'},
+        h('div',null,h('dt',null,'Today'),h('dd',null,C.hours[ti]||'Closed')),
+        h('div',null,h('dt',null,'Kitchen'),h('dd',null,kitchenToday?'11am - 9pm':'Closed today')),
+        h('div',null,h('dt',null,'Phone'),h('dd',null,C.tel?h('a',{href:C.tel},C.phoneTxt):C.phoneTxt))),
+      h('div',{class:'ts-twenty'},h('b',null,'20'),h('span',null,'years family owned')))));
+  const strip=h('section',{class:'ts-strip','aria-label':'Good to know'},h('div',{class:'ts-wrap ts-strip-g'},
+    h('div',null,h('b',null,'Patio'),h('span',null,'Big outdoor patio with live music')),h('div',null,h('b',null,'Game day'),h('span',null,'Hawkeyes on the big-screen TVs')),h('div',null,h('b',null,'The Loft'),h('span',null,'Upstairs for groups up to 50')),h('div',null,h('b',null,'Catering'),h('span',null,'Call Lexi at '+C.phoneTxt))));
+  /* burgers: starting grid */
+  const grid=h('section',{class:'ts-sec ts-dark',id:'ts-grid','aria-labelledby':'ts-h-grid'},h('div',{class:'ts-wrap'},
+    h('p',{class:'ts-kick'},'On the starting grid'),h('h2',{id:'ts-h-grid',class:'rv'},'Eight signature burgers'),
+    h('p',{class:'ts-lead2 rv'},'Every burger is 1/3 lb. Double one for $4.00, or make any of them a chicken sandwich at no extra charge.'),
+    h('ol',{class:'ts-cars'},TS_BURG.map((b,i)=>h('li',{class:'ts-car rv'},h('span',{class:'ts-num','aria-hidden':'true'},String(i+1).padStart(2,'0')),h('div',null,h('h3',null,b[0]),h('p',null,b[2])),h('b',{class:'ts-pr'},'$'+b[1]))))));
+  /* menu: pit board */
+  const rail=h('nav',{class:'ts-rail','aria-label':'Menu sections'},TS_MENU.map((g,i)=>h('a',{href:'#ts-g'+i,onclick:nav_('ts-g'+i)},g[0])));
+  const board=h('div',{class:'ts-board'},TS_MENU.map((g,i)=>h('section',{class:'ts-grp',id:'ts-g'+i},h('h3',null,g[0]),g[1]?h('p',{class:'ts-gn'},g[1]):null,
+    h('ul',null,g[2].map(n=>h('li',null,h('span',{class:'ts-ln'},h('b',null,n[0]),h('i',{class:'ts-lead-dots','aria-hidden':'true'}),h('em',null,'$'+n[1])),n[2]?h('small',null,n[2]):null))))));
+  const menu=h('section',{class:'ts-sec',id:'ts-menu','aria-labelledby':'ts-h-menu'},h('div',{class:'ts-wrap'},
+    h('p',{class:'ts-kick'},'The pit board'),h('h2',{id:'ts-h-menu',class:'rv'},'The menu'),
+    h('p',{class:'ts-lead2 rv'},'Prices are from the Trackside menu and may change with availability and cost. Make any burger, sandwich or wrap a basket with fries, cottage cheese or a tossed salad for $3.00 (waffle fries $3.50). Extra dressing or sauce is $1.25.'),
+    h('div',{class:'ts-menu-g'},rail,board),
+    h('p',{class:'ts-fine'},'Cash is preferred for payment and tips. Credit cards carry a 3% convenience fee, and there is an ATM under the spiral stairs.')));
+  /* story */
+  const barn='<svg viewBox="0 0 200 170" class="ts-barn" aria-hidden="true"><path d="M20 160V80L60 30h80l40 50v80z" fill="#C1272D"/><path d="M20 80L60 30h80l40 50" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="72" y="92" width="56" height="68" fill="#121211" stroke="#fff" stroke-width="5"/><path d="M72 92l56 68M128 92l-56 68" stroke="#fff" stroke-width="4"/><rect x="84" y="46" width="32" height="22" fill="#FFC20E"/><path d="M0 160h200" stroke="#FFC20E" stroke-width="6"/></svg>';
+  const bv=h('div',{class:'ts-barnw','aria-hidden':'true'}); bv.innerHTML=barn;
+  const story=h('section',{class:'ts-sec ts-dark ts-hz',id:'ts-story','aria-labelledby':'ts-h-story'},h('div',{class:'ts-wrap ts-story-g'},
+    h('div',null,h('p',{class:'ts-kick'},'Lap by lap'),h('h2',{id:'ts-h-story',class:'rv'},'A barn with a few lives behind it'),
+      h('p',{class:'ts-lead2 rv'},'Trackside calls itself the oldest bar in Peosta. Before it was a bar, it was a farm barn and a garage for stock cars.'),bv),
+    h('ol',{class:'ts-laps'},TS_STORY.map(s=>h('li',{class:'rv'},h('b',null,s[0]),h('div',null,h('h3',null,s[1]),h('p',null,s[2])))))));
+  /* events */
+  const sms=digits?'sms:77948'+(/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)?'&':'?')+'body=TRACKSIDE':'';
+  const events=h('section',{class:'ts-sec',id:'ts-events','aria-labelledby':'ts-h-ev'},h('div',{class:'ts-wrap'},
+    h('p',{class:'ts-kick'},'Race day, every day'),h('h2',{id:'ts-h-ev',class:'rv'},'Patio nights, game days and parties'),
+    h('div',{class:'ts-evg'},
+      h('article',{class:'ts-card rv'},h('h3',null,'Live music on the patio'),h('p',null,'Our large outdoor patio is the place to be when the band is playing. Dates are posted on our Facebook page.')),
+      h('article',{class:'ts-card rv'},h('h3',null,'Hawkeyes on the big screens'),h('p',null,'Catch the game on the big-screen TVs with a basket, a burger and a cold drink.')),
+      h('article',{class:'ts-card rv'},h('h3',null,'Annual theme parties'),h('ul',{class:'ts-tags'},['Noon Year’s Eve','St. Patrick’s Day','Easter Eve','Kentucky Derby','Thanksgiving Eve'].map(t=>h('li',null,t))))),
+    h('div',{class:'ts-lunch rv'},h('div',null,h('h3',null,'Weekly lunch specials'),h('p',null,'Text TRACKSIDE to 77948 and we will send you the specials.')),sms?h('a',{class:'ts-btn dk',href:sms},'Text TRACKSIDE'):null),
+    h('p',{class:'ts-fine'},'Upcoming events are posted on ',h('a',{href:TS_FB,target:'_blank',rel:'noopener'},'our Facebook page'),'.')));
+  /* loft + catering */
+  const out=h('p',{class:'ts-out',hidden:'',role:'status'});
+  const form=h('form',{class:'ts-form','data-hearth-form':'catering','data-hearth-thanks':'Thanks, Lexi will call you back soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the restaurant’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
+  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['date','Event date','date'],['guests','Number of guests','number'],['message','Tell us about your event','textarea']].forEach(fl=>{ const id='ts-f-'+fl[0]; form.append(h('div',{class:'ts-f'},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2]||'text',autocomplete:fl[3]||'off'}))); });
+  form.append(h('label',{class:'ts-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Text and email me offers and news (optional)')),h('button',{type:'submit',class:'ts-btn yl'},'Send request'),out);
+  const loft=h('section',{class:'ts-sec ts-dark',id:'ts-loft','aria-labelledby':'ts-h-loft'},h('div',{class:'ts-wrap ts-loft-g'},
+    h('div',null,h('p',{class:'ts-kick'},'Private party? Reserve the pit'),h('h2',{id:'ts-h-loft',class:'rv'},'The Loft and catering'),
+      h('p',{class:'ts-lead2 rv'},'The Loft is our upstairs space for groups of up to 50 people. Reservations are needed in advance. We also cater, so Trackside food can come to your event.'),
+      h('div',{class:'ts-lexi rv'},h('b',null,'Lexi Lundgren Goedert, general manager'),h('a',{href:C.tel||'#'},C.phoneTxt),h('a',{href:'mailto:alexis@tracksidepeosta.com'},'alexis@tracksidepeosta.com'))),
+    h('div',{class:'ts-box'},h('h3',null,'Plan your event'),h('p',{class:'ts-lead2'},'Tell us the date and how many guests, and we will call you back. Or call '+C.phoneTxt+'.'),form)));
+  /* visit */
+  const visit=h('section',{class:'ts-sec',id:'ts-visit','aria-labelledby':'ts-h-visit'},h('div',{class:'ts-wrap ts-vis-g'},
+    h('div',null,h('p',{class:'ts-kick'},'Find the barn'),h('h2',{id:'ts-h-visit',class:'rv'},'Visit Trackside'),
+      h('address',{class:'ts-addr'},h('b',null,name),h('span',null,C.addr),h('span',null,'Peosta, IA 52068')),
+      C.tel?h('a',{class:'ts-bigtel',href:C.tel},C.phoneTxt):null,
+      h('div',{class:'ts-cta'},call('yl'),C.maps?h('a',{class:'ts-btn gh dk',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null,h('a',{class:'ts-btn gh dk',href:TS_FB,target:'_blank',rel:'noopener'},'Facebook'))),
+    h('div',null,h('h3',null,'Hours'),h('table',{class:'ts-hrs'},h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===ti?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed'))))),h('p',{class:'ts-fine'},'The kitchen is open Tuesday through Saturday, 11am to 9pm.'))));
+  const foot=h('footer',{class:'ts-foot'},chk(),h('div',{class:'ts-wrap ts-foot-g'},h('span',{class:'ts-fplate'},logo('ts-logo-f',56)),h('div',null,h('b',null,name),h('span',null,addrTxt+' 52068 · '+C.phoneTxt),h('small',null,'Family owned and operated by the Lundgren family since 2006. Menu and prices may change.'))));
+  return h('div',{class:'ts'},nav,chk(),h('main',null,hero,strip,grid,menu,story,events,loft,visit),foot);
+}
+
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
