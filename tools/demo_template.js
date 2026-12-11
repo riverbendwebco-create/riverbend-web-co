@@ -3042,9 +3042,8 @@ function chakra(C){
         h('span',{class:'ck-hd-s','aria-hidden':'true'},star()),
         h('p',{class:'ck-hd-p'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing, at '+addrTxt+'.'),
         h('div',{class:'ck-hd-b'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'Book a reading'),h('a',{class:'ck-hd-l',href:'#ck-read',onclick:go('ck-read')},'Explore readings and prices',h('span',{'aria-hidden':'true'},' →')))),
-      h('div',{class:'ck-hd-v'},h('div',{class:'ck-aurab','aria-hidden':'true'}),
-        ownPhoto?h('img',{class:'ck-hd-img',src:ownPhoto,alt:'Psychic Chakra Center in '+cityShort}):h('div',{class:'ck-hd-mk','aria-hidden':'true'},mark()),
-        h('div',{class:'ck-hd-cap'},star(),h('p',null,'Open every day,',h('br'),(C.hours[0]||'9am - 9pm').replace(' - ',' to ')+'.')))));
+      h('div',{class:'ck-hd-v'},h('p',{class:'ck-hd-hrs'},star(),'Open every day, '+(C.hours[0]||'9am - 9pm').replace(' - ',' to ')),h('div',{class:'ck-hd-st'},h('div',{class:'ck-aurab','aria-hidden':'true'}),
+        ownPhoto?h('img',{class:'ck-hd-img',src:ownPhoto,alt:'Psychic Chakra Center in '+cityShort}):h('div',{class:'ck-hd-mk','aria-hidden':'true'},mark())))));
   /* ---------- about / discover ---------- */
   const secAbout=h('section',{class:'ck-sec ck-ind',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-center'},
     h('h2',{id:'ck-h-ab',class:'rv'},'Discover the guidance'),
@@ -3062,8 +3061,9 @@ function chakra(C){
         svIco(s.id),
         h('div',{class:'ck-pcp'},s.p?h('b',null,money(s.p)):h('b',{class:'ask'},'Call'),h('span',null,s.p?'per reading':'for pricing')),
         h('p',{class:'ck-pcd'},s.d),
-        h('ul',null,chk('Good for: '+s.g.replace(/\.$/,'')),chk('Pick your own day and time online'),chk('Rose confirms by text'),chk('Open daily, '+(C.hours[0]||'9am - 9pm'))),
-        h('button',{type:'button',class:'ck-btn pri',onclick:e=>openBook(s.id,e.currentTarget)},'Book a time')); }))));
+        h('ul',null,chk('Good for: '+s.g.replace(/\.$/,'')),chk('Pick a day and time online, Rose confirms by text')),
+        h('button',{type:'button',class:'ck-btn pri',onclick:e=>openBook(s.id,e.currentTarget)},'Book a time')); })),
+    h('p',{class:'ck-swipe'},'Swipe to see every reading →')));
   const secTesti=h('section',{class:'ck-sec ck-testi','aria-label':'Client testimonial'},h('div',{class:'ck-wrap ck-center'},
     h('figure',{class:'ck-tq rv'},h('blockquote',null,'A client of Rose for years says the readings have improved her life.'),h('figcaption',null,'Nancy Welsch, longtime client'),h('small',null,'Paraphrased from the testimonial on the current website.'))));
   /* ---------- quiz ---------- */
@@ -3248,7 +3248,7 @@ function chakra(C){
     h('div',{class:'ck-cta c'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'Book a reading'))));
   const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap ck-foot-g'},
     h('nav',{class:'ck-fl','aria-label':'Footer'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1])),h('a',{href:'#ck-faq',onclick:go('ck-faq')},'Questions')),
-    h('div',{class:'ck-fc'},mark(),h('b',null,name),h('div',{class:'ck-soc'},[C.ig?h('a',{href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null,x.tiktok?h('a',{href:x.tiktok,target:'_blank',rel:'noopener'},'TikTok'):null])),
+    h('div',{class:'ck-fc'},mark(),h('b',null,name),h('div',{class:'ck-soc'},[C.ig?h('a',{href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null,x.tiktok?h('a',{href:x.tiktok,target:'_blank',rel:'noopener'},'TikTok'):null]),h('button',{type:'button',class:'ck-fowner',onclick:e=>openOwner(e.currentTarget)},'Owner login')),
     h('div',{class:'ck-fr'},h('span',null,addrTxt),h('span',null,C.phoneTxt),C.email?h('a',{href:'mailto:'+C.email},C.email):null)),
     h('div',{class:'ck-wrap'},h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
   return h('div',{class:'ck'},nav,h('main',null,hero,secAbout,secRead,secTesti,secQuiz,secCh,secFaq,secVisit),foot);
