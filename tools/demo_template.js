@@ -3847,6 +3847,11 @@ function monks(C){
 
   const heads=String(x.headline||'A coffee shop by day.|A pub by night.').split('|');
   const lead=typeof x.lead==='string'&&x.lead?x.lead:'Monk’s is a one-of-a-kind coffee shop and bar in Dubuque, serving coffee and espresso drinks in the morning, then beer, cocktails and late-night favorites into the evening.';
+  const rv=sp(x.rev);
+  /* guest highlights now pop up in the hero as a rotating pill (themes paraphrased, no names or quotes) */
+  const pill=rv.length?h('div',{class:'mn-pill',role:'group','aria-label':'What guests say: themes from public reviews'}):null;
+  if(pill){ let i=0; const show=()=>{ if(!pill.isConnected&&i>0) return clearInterval(tm); const r=rv[i%rv.length]; pill.classList.remove('in'); setTimeout(()=>{ pill.replaceChildren(h('i',null,'What guests say'),h('b',null,r[0]),h('span',null,r[1])); pill.classList.add('in'); },i?420:0); i++; };
+    show(); const tm=setInterval(show,6000); }
   const hero=h('section',{class:'mn-hero'},wrap(
     h('div',{class:'mn-hero-in'},
       h('div',{class:'mn-hero-t'},
@@ -3855,7 +3860,7 @@ function monks(C){
         h('p',{class:'mn-lead'},lead),
         C.today?h('p',{class:'mn-open'},svg(IC_CLOCK),h('b',null,openNow?'Open today':'Closed today'),openNow?h('span',null,'•'):null,openNow?h('b',null,fmtT(C.today)):null):null,
         h('div',{class:'mn-cta'},h('button',{type:'button',class:'mn-btn mn-btn-g',onclick:go('mn-menu')},svg(IC_MENU),'View Menu'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},svg(IC_PIN),'Get Directions'):null)),
-      h('figure',{class:'mn-frame'},ph('building','Monk’s Kaffee Pub, a red brick building on Bluff Street with a wooden porch and stairs'),h('figcaption',null,addrTxt))),
+      h('figure',{class:'mn-frame'},ph('building','Monk’s Kaffee Pub, a red brick building on Bluff Street with a wooden porch and stairs'),pill,h('figcaption',null,addrTxt))),
     h('div',{class:'mn-shifts-in'},
       h('div',{class:'mn-day'},svg(COFFEE_BOT,'mn-bot'),h('p',null,'By day'),h('div',{class:'mn-sh'},svg(CUP,'mn-ill'),h('div',null,h('h3',null,'Coffee, Espresso & Café Favorites'),h('span',null,'From the first cup in the morning to your afternoon latte, Monk’s serves house coffee, espresso drinks and café favorites in a warm, welcoming setting.')))),
       h('div',{class:'mn-night'},svg(HOP_BOT,'mn-bot'),h('p',null,'By night'),h('div',{class:'mn-sh'},svg(MUG,'mn-ill'),h('div',null,h('h3',null,'Beer, Cocktails & Pub Favorites'),h('span',null,'After dark, Monk’s becomes a relaxed neighborhood pub with beer, Irish coffee, espresso martinis and a laid-back late-night atmosphere.')))))));
@@ -3892,13 +3897,6 @@ function monks(C){
     B.beer2?bBoard(B.beer2,'Bottles & Cans','Draught'):null,
     Array.isArray(x.bar)&&x.bar.length?h('p',{class:'mn-bar'},h('b',null,'Also behind the bar: '),x.bar.join('. ')+'. Ask for prices.'):null)):null;
 
-  /* guest highlights: paraphrased themes from public review sites, no names or quotes */
-  const rv=sp(x.rev);
-  const revSec=rv.length?h('section',{class:'mn-sec mn-sec-v',id:'mn-reviews'},wrap(
-    head('What guests say','The room gets talked about'),
-    h('ul',{class:'mn-rev'},rv.map(r=>h('li',null,h('b',null,r[0]),h('span',null,r[1])))),
-    h('p',{class:'mn-fine'},'Themes paraphrased from guest reviews on public sites. ',h('a',{href:'https://www.restaurantji.com/ia/dubuque/monks-/',target:'_blank',rel:'noopener'},'Read the reviews'),'.'))):null;
-
   /* rooms */
   const rooms=h('section',{class:'mn-sec mn-sec-r',id:'mn-rooms'},wrap(
     head('Inside','A room with a lot of history in it'),
@@ -3915,7 +3913,7 @@ function monks(C){
       h('div',{class:'mn-cta'},callBtn('mn-btn-g'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'mn-btn mn-btn-o',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
     h('div',{class:'mn-vr'},h('h3',null,'Hours'),hrs))));
   const foot=h('footer',{class:'mn-foot'},wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
-  return h('div',{class:'mn'},nav,hero,menu,beerSec,rooms,revSec,visit,foot);
+  return h('div',{class:'mn'},nav,hero,menu,beerSec,rooms,visit,foot);
 }
 
 function coffeetree(C){

@@ -973,6 +973,12 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .ck-hero.hd .ck-hd-hrs{font:500 clamp(1.15rem,1.5vw,1.45rem) 'Cinzel','Cormorant Garamond',serif;font-style:normal;letter-spacing:.08em;text-transform:none;color:#F7E2A8;gap:12px}
 .ck-hero.hd .ck-hd-hrs svg{width:20px;height:20px;color:#F1C46B}
 @media (max-width:900px){.ck-hero.hd .ck-hd-hrs{font:500 1.3rem 'Cinzel','Cormorant Garamond',serif;letter-spacing:.06em;color:#F7E2A8}}
+.mn-pill{position:absolute;z-index:2;top:14px;left:14px;right:14px;max-width:360px;padding:12px 18px 13px;background:rgba(18,11,7,.9);border:1.5px solid #E7B94F;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.mn-pill.in{opacity:1;transform:none}
+.mn-pill i{display:block;font:normal 700 .7rem 'Playfair Display',Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#C9B994;margin-bottom:3px}
+.mn-pill b{display:block;font:700 1.02rem 'Cinzel',Georgia,serif;color:#E7B94F;margin-bottom:2px}
+.mn-pill span{display:block;color:#F1E7D3;font-size:.95rem;line-height:1.4}
+@media (prefers-reduced-motion:reduce){.mn-pill{transition:none}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
