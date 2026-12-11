@@ -3043,7 +3043,7 @@ function chakra(C){
   drawRev();
   if(CK_REV.length>1&&!reduce) setInterval(function(){ if(!revPop.isConnected||revOff) return; ri++; drawRev(); },7000);
   const ownPhoto=(C.own&&C.own[0])||'';
-  const hero=h('section',{class:'ck-hero hd',id:'ck-top','aria-labelledby':'ck-h1',style:ownPhoto?"--hero:url('"+ownPhoto.replace(/'/g,'%27')+"')":null},
+  const hero=h('section',{class:'ck-hero hd',id:'ck-top','aria-labelledby':'ck-h1',style:ownPhoto?"--hero:url('"+ownPhoto.replace(/'/g,'%27')+"');--hero-m:url('"+((C.own&&C.own[1])||ownPhoto).replace(/'/g,'%27')+"')":null},
     h('div',{class:'ck-wrap ck-hd-g'},
       h('div',{class:'ck-hd-t'},
         h('div',{class:'ck-hd-top'},
