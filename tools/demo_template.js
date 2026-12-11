@@ -3030,17 +3030,20 @@ function chakra(C){
     h('a',{class:'ck-brand',href:'#ck-top',onclick:go('ck-top'),'aria-label':name+' home'},mark(),h('span',{class:'ck-wm'},h('b',null,'Psychic Chakra Center'),h('i',null,cityShort+', Iowa'))),
     h('nav',{class:'ck-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1]))),
     h('div',{class:'ck-nav-r'},h('button',{type:'button',class:'ck-ownl',onclick:e=>openOwner(e.currentTarget)},'Owner login'),h('a',{class:'ck-btn pri sm',href:'#ck-read',onclick:go('ck-read')},'Book'))));
-  /* ---------- hero: centered mark and name over a violet glow, links underneath ---------- */
-  const aura=(()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','-100 -100 200 200'); s.setAttribute('class','ck-aura'); s.setAttribute('role','img'); s.setAttribute('aria-label','Glowing rings of violet light around a bright center');
-    s.innerHTML='<defs><radialGradient id="ckg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#B9A2FF" stop-opacity=".6"/><stop offset="1" stop-color="#6A3FD0" stop-opacity="0"/></radialGradient></defs><circle r="34" fill="url(#ckg)"/>'+[0,1,2,3,4,5,6].map(i=>'<circle class="ck-ring r'+i+'" r="'+(26+i*10)+'" fill="none" stroke="#C9B8FF" stroke-width="'+(.5+i*.08)+'" stroke-dasharray="'+(i%2?'1 6':'30 12')+'" opacity="'+(.7-i*.07).toFixed(2)+'"/>').join(''); return s; })();
-  const hero=h('section',{class:'ck-hero',id:'ck-top','aria-labelledby':'ck-h1'},
-    h('div',{class:'ck-glow g1','aria-hidden':'true'}),h('div',{class:'ck-auraw','aria-hidden':'false'},aura),
-    h('div',{class:'ck-wrap ck-hero-c'},
-      h('div',{class:'ck-herologo','aria-hidden':'true'},mark()),
-      h('h1',{id:'ck-h1'},name),
-      h('p',{class:'ck-herosub'},'Psychic readings and energy healing in downtown '+cityShort+', open every day'),
-      h('div',{class:'ck-cta c'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'Book a reading'),h('a',{class:'ck-btn gh',href:'#ck-quiz',onclick:go('ck-quiz')},'Which reading is right for me?')),
-      st?h('p',{class:'ck-stat'},h('b',null,st.text),h('span',null,' '+st.sub)):null));
+  /* ---------- hero: text on the left, a large glowing aura on the right ---------- */
+  const star=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('class','ck-star4'); v.setAttribute('aria-hidden','true'); v.innerHTML='<path d="M12 1c.6 6.400 4.600 10.400 11 11-6.400.6-10.400 4.600-11 11-.6-6.400-4.600-10.400-11-11C7.400 11.400 11.400 7.400 12 1z" fill="currentColor"/>'; return v; };
+  const ownPhoto=(C.own&&C.own[0])||'';
+  const hero=h('section',{class:'ck-hero hd',id:'ck-top','aria-labelledby':'ck-h1'},
+    h('div',{class:'ck-wrap ck-hd-g'},
+      h('div',{class:'ck-hd-t'},
+        h('p',{class:'ck-hd-k'},'Psychic readings in downtown '+cityShort),
+        h('h1',{id:'ck-h1'},'Answers for your',h('br'),'next step.',h('br'),h('em',null,'Ask Rose.')),
+        h('span',{class:'ck-hd-s','aria-hidden':'true'},star()),
+        h('p',{class:'ck-hd-p'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing, at '+addrTxt+'.'),
+        h('div',{class:'ck-hd-b'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'Book a reading'),h('a',{class:'ck-hd-l',href:'#ck-read',onclick:go('ck-read')},'Explore readings and prices',h('span',{'aria-hidden':'true'},' →')))),
+      h('div',{class:'ck-hd-v'},h('div',{class:'ck-aurab','aria-hidden':'true'}),
+        ownPhoto?h('img',{class:'ck-hd-img',src:ownPhoto,alt:'Psychic Chakra Center in '+cityShort}):h('div',{class:'ck-hd-mk','aria-hidden':'true'},mark()),
+        h('div',{class:'ck-hd-cap'},star(),h('p',null,'Open every day,',h('br'),(C.hours[0]||'9am - 9pm').replace(' - ',' to ')+'.')))));
   /* ---------- about / discover ---------- */
   const secAbout=h('section',{class:'ck-sec ck-ind',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-center'},
     h('h2',{id:'ck-h-ab',class:'rv'},'Discover the guidance'),
