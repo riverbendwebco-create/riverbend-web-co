@@ -3399,6 +3399,7 @@ const TS_LOGO='https://static.wixstatic.com/media/74dc1c_cfca23fcdba44d93b70d0e8
 const TS_FB='https://www.facebook.com/tracksidebarandgrill';
 const TS_BURG=[["Lexi", "9.00", "Cheddar and crispy bacon."], ["Syd", "9.00", "Swiss and sautéed mushrooms."], ["Island", "9.00", "Swiss, grilled pineapple and sautéed Canadian bacon."], ["Sadie", "9.00", "Swiss and sautéed green olives."], ["Super", "9.75", "Swiss and cheddar, sautéed onion, green pepper, mushrooms and Canadian bacon."], ["Burnout", "9.75", "Ghost pepper cheese, sautéed jalapeños and Boom Boom sauce."], ["Duke", "12.00", "Ghost pepper cheese, sautéed jalapeños, crisp bacon, onion rings and sweet BBQ sauce."], ["Lunker", "13.50", "Open-faced on a bun, topped with fries, chili, shredded cheddar and diced onion, served on a platter."]];
 const TS_MENU=[["Appetizers", "", [["Jumbo pretzel", "16.75", "1 lb, with queso and honey mustard."], ["Smoked chicken wings", "13.00", ""], ["Chicken strips", "11.00", ""], ["Cheddar cheese curds", "9.50", ""], ["Chili cheese fries", "9.00", ""], ["Jalapeño poppers", "9.00", ""], ["Fried pickles", "8.50", ""], ["Fried mushrooms", "8.25", ""], ["Onion rings", "8.00", ""], ["Mini tacos", "7.50", ""], ["Large waffle fries", "7.00", ""], ["Large french fries", "6.00", ""]]], ["Burgers and classics", "Burgers are 1/3 lb. Hamburger and cheeseburger below, signature burgers above. Double any burger for $4.00.", [["Hamburger", "7.00", ""], ["Cheeseburger", "8.75", ""]]], ["Sandwiches", "", [["Philly cheese steak", "11.00", ""], ["Breaded pork tenderloin", "10.00", ""], ["Loaded chili dog", "9.00", ""], ["Hot ham and cheese", "9.00", ""], ["Grilled chicken", "7.00", ""], ["Porkloin", "7.00", ""], ["Pulled pork", "7.00", ""], ["Hot dog", "4.50", ""]]], ["Wraps", "Add chicken or steak for $4.00.", [["Crispy Adam", "10.50", "Crispy chicken version of the Adam."], ["Steak", "10.00", ""], ["Crispy buffalo", "9.75", ""], ["Crispy chicken", "9.50", ""], ["Adam", "9.50", "Smoked chicken, sriracha, ghost pepper cheese, jalapeños, lettuce, tomato, onion and Boom Boom."], ["Smoked buffalo", "8.75", ""], ["Smoked chicken", "8.50", ""], ["Donna (vegetarian)", "8.00", "Pineapple, green pepper, onion, mushrooms, black and green olives, cheddar, lettuce, tomato and ranch."]]], ["Pizza", "12 inch thin crust.", [["BLT", "25.00", ""], ["Taco", "25.00", "Taco beef, lettuce, tomato, onion and crushed nacho chips, with sour cream and salsa."], ["Deluxe", "25.00", "Sausage, pepperoni, Canadian bacon, onion, green pepper, olives and mushrooms."], ["All meat", "23.00", "Sausage, pepperoni and Canadian bacon."], ["Build your own", "11.00", "Bacon or ground beef +$7, pepperoni, sausage or Canadian bacon +$4, other toppings +$1.50."]]], ["Chili and salads", "", [["Bowl of loaded chili", "6.50", ""], ["Chef salad with steak", "13.00", ""], ["Crispy chicken salad", "13.00", ""], ["Grilled chicken salad", "12.00", ""]]], ["Drinks", "Beer, mixed drinks and cocktails are also served. Ask your server.", [["Fountain pop", "2.50", ""], ["Can pop", "2.00", ""]]]];
+const TS_PH=['Pork on the smoker','Ice cold Busch Light','Pasta with garlic toast','A Bloody Mary with a slider and onion rings','The storefront with fall corn stalks','Smoked ribs in the pan','Busch Light on the patio','A baked pasta dish with melted cheese','Pork and wings on the smoker','A burrito with tater tots','The patio out front','A hot beef sandwich with mashed potatoes and gravy'];
 const TS_STORY=[['1935','A barn goes up','The building starts out as a barn, part of a farmstead.'],['Then','A stock car garage','The barn later becomes a garage for stock cars.'],['1980s','The White Stallion Bar','It turns into a bar for the first time.'],['To 2004','Our Haus','The bar carries on under a new name.'],['2006','The Lundgren family','Charlie and Shannon Lundgren buy the place. It has been family owned and operated ever since.'],['2026','Celebrating 20 years','Alexis Lundgren Goedert is the general manager, and Trackside is still the oldest bar in Peosta.']];
 function tsSeo(C,faq){
   const name='Trackside Bar & Grill', x=C.x||{};
@@ -3445,7 +3446,7 @@ function trackside(C){
   const logo=(cls,w)=>{ const i=h('img',{class:cls,src:(x.logo&&okUrl(x.logo))||TS_LOGO,alt:name+' logo',width:String(w),height:String(Math.round(w*1.02)),referrerpolicy:'no-referrer',decoding:'async'}); i.addEventListener('error',()=>i.replaceWith(h('span',{class:cls+' ts-lf'},'TRACKSIDE'))); return i; };
   const chk=()=>h('div',{class:'ts-chk','aria-hidden':'true'});
   /* nav */
-  const links=[['ts-menu','Menu'],['ts-grid','Burgers'],['ts-story','Our story'],['ts-events','Events'],['ts-loft','The Loft'],['ts-visit','Visit']];
+  const links=[['ts-menu','Menu'],['ts-photos','Photos'],['ts-story','Our story'],['ts-events','Events'],['ts-loft','The Loft'],['ts-visit','Visit']];
   const nav=h('header',{class:'ts-nav'},h('div',{class:'ts-wrap ts-nav-in'},
     h('a',{class:'ts-brand',href:'#ts-top',onclick:nav_('ts-top'),'aria-label':name+' home'},h('span',{class:'ts-bplate'},logo('ts-logo-s',40)),h('span',{class:'ts-bw'},h('b',null,'Trackside'),h('i',null,'Bar & Grill · Peosta'))),
     h('nav',{class:'ts-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:nav_(l[0])},l[1]))),
@@ -3469,20 +3470,30 @@ function trackside(C){
       h('div',{class:'ts-twenty'},h('b',null,'20'),h('span',null,'years family owned')))));
   const strip=h('section',{class:'ts-strip','aria-label':'Good to know'},h('div',{class:'ts-wrap ts-strip-g'},
     h('div',null,h('b',null,'Patio'),h('span',null,'Big outdoor patio with live music')),h('div',null,h('b',null,'Game day'),h('span',null,'Hawkeyes on the big-screen TVs')),h('div',null,h('b',null,'The Loft'),h('span',null,'Upstairs for groups up to 50')),h('div',null,h('b',null,'Catering'),h('span',null,'Call Lexi at '+C.phoneTxt))));
-  /* burgers: starting grid */
-  const grid=h('section',{class:'ts-sec ts-dark',id:'ts-grid','aria-labelledby':'ts-h-grid'},h('div',{class:'ts-wrap'},
-    h('p',{class:'ts-kick'},'On the starting grid'),h('h2',{id:'ts-h-grid',class:'rv'},'Eight signature burgers'),
-    h('p',{class:'ts-lead2 rv'},'Every burger is 1/3 lb. Double one for $4.00, or make any of them a chicken sandwich at no extra charge.'),
-    h('ol',{class:'ts-cars'},TS_BURG.map((b,i)=>h('li',{class:'ts-car rv'},h('span',{class:'ts-num','aria-hidden':'true'},String(i+1).padStart(2,'0')),h('div',null,h('h3',null,b[0]),h('p',null,b[2])),h('b',{class:'ts-pr'},'$'+b[1]))))));
-  /* menu: pit board */
-  const rail=h('nav',{class:'ts-rail','aria-label':'Menu sections'},TS_MENU.map((g,i)=>h('a',{href:'#ts-g'+i,onclick:nav_('ts-g'+i)},g[0])));
-  const board=h('div',{class:'ts-board'},TS_MENU.map((g,i)=>h('section',{class:'ts-grp',id:'ts-g'+i},h('h3',null,g[0]),g[1]?h('p',{class:'ts-gn'},g[1]):null,
-    h('ul',null,g[2].map(n=>h('li',null,h('span',{class:'ts-ln'},h('b',null,n[0]),h('i',{class:'ts-lead-dots','aria-hidden':'true'}),h('em',null,'$'+n[1])),n[2]?h('small',null,n[2]):null))))));
-  const menu=h('section',{class:'ts-sec',id:'ts-menu','aria-labelledby':'ts-h-menu'},h('div',{class:'ts-wrap'},
+  /* photo slideshow */
+  let shI=0, shT=null, shPaused=false;
+  const shSlides=TS_PH.map((c,i)=>h('figure',{class:'ts-sl'+(i===0?' on':''),'aria-hidden':i===0?'false':'true'},h('img',{class:'ts-sl-bg',src:'/demo/img/trackside/b'+(i+1)+'.jpg',alt:'',decoding:'async'}),h('img',{class:'ts-sl-fg',src:'/demo/img/trackside/t'+(i+1)+'.jpg',alt:c,loading:i<2?'eager':'lazy',decoding:'async'}),h('figcaption',null,c)));
+  const shDots=TS_PH.map((c,i)=>h('button',{type:'button',class:'ts-dt'+(i===0?' on':''),'aria-label':'Show photo '+(i+1)+' of '+TS_PH.length,onclick:()=>shGo(i,true)}));
+  function shGo(n,user){ shI=(n+TS_PH.length)%TS_PH.length; shSlides.forEach((e,i)=>{ e.classList.toggle('on',i===shI); e.setAttribute('aria-hidden',i===shI?'false':'true'); }); shDots.forEach((e,i)=>e.classList.toggle('on',i===shI)); if(user) shRestart(); }
+  function shRestart(){ clearInterval(shT); if(RM) return; shT=setInterval(()=>{ if(!show.isConnected){ clearInterval(shT); return; } if(!shPaused) shGo(shI+1); },5000); }
+  const show=h('section',{class:'ts-show',id:'ts-photos','aria-roledescription':'carousel','aria-label':'Photos from Trackside',onmouseenter:()=>{shPaused=true;},onmouseleave:()=>{shPaused=false;},ontouchstart:()=>{shPaused=true;},ontouchend:()=>{setTimeout(()=>{shPaused=false;},4000);}},
+    h('div',{class:'ts-stage'},shSlides,
+      h('button',{type:'button',class:'ts-ar prev','aria-label':'Previous photo',onclick:()=>shGo(shI-1,true)},'‹'),
+      h('button',{type:'button',class:'ts-ar next','aria-label':'Next photo',onclick:()=>shGo(shI+1,true)},'›')),
+    h('div',{class:'ts-dots'},shDots));
+  shRestart();
+  /* menu: compact pit board with tabs */
+  const burgRows=TS_BURG.map((b,i)=>[b[0],b[1],b[2],i+1]);
+  const TABS=[['Starters',[TS_MENU[0]]],['Burgers',[['Signature burgers','1/3 lb. Double any burger for $4.00, or make it a chicken sandwich at no extra charge.',burgRows],['Classics','',TS_MENU[1][2]]]],['Sandwiches and wraps',[TS_MENU[2],TS_MENU[3]]],['Pizza, chili and drinks',[TS_MENU[4],TS_MENU[5],TS_MENU[6]]]];
+  const rowEl=n=>h('li',null,h('span',{class:'ts-ln'},n[3]?h('i',{class:'ts-no','aria-hidden':'true'},String(n[3])):null,h('b',null,n[0]),h('i',{class:'ts-lead-dots','aria-hidden':'true'}),h('em',null,'$'+n[1])),n[2]?h('small',null,n[2]):null);
+  const tabs=h('div',{class:'ts-tabs',role:'tablist','aria-label':'Menu sections'});
+  const panel=h('div',{class:'ts-board',role:'tabpanel'});
+  function setTab(ix,focus){ [...tabs.children].forEach((b,i)=>{ b.setAttribute('aria-selected',String(i===ix)); b.tabIndex=i===ix?0:-1; }); panel.replaceChildren(...TABS[ix][1].map(g=>h('section',{class:'ts-grp'},h('h3',null,g[0]),g[1]?h('p',{class:'ts-gn'},g[1]):null,h('ul',null,g[2].map(rowEl))))); if(focus) tabs.children[ix].focus(); }
+  TABS.forEach((t,i)=>tabs.append(h('button',{type:'button',role:'tab',onclick:()=>setTab(i),onkeydown:e=>{ if(e.key==='ArrowRight') setTab((i+1)%TABS.length,true); else if(e.key==='ArrowLeft') setTab((i+TABS.length-1)%TABS.length,true); }},t[0]))); setTab(0);
+  const menu=h('section',{class:'ts-sec ts-menu-sec',id:'ts-menu','aria-labelledby':'ts-h-menu'},h('div',{class:'ts-wrap'},
     h('p',{class:'ts-kick'},'The pit board'),h('h2',{id:'ts-h-menu',class:'rv'},'The menu'),
-    h('p',{class:'ts-lead2 rv'},'Prices are from the Trackside menu and may change with availability and cost. Make any burger, sandwich or wrap a basket with fries, cottage cheese or a tossed salad for $3.00 (waffle fries $3.50). Extra dressing or sauce is $1.25.'),
-    h('div',{class:'ts-menu-g'},rail,board),
-    h('p',{class:'ts-fine'},'Cash is preferred for payment and tips. Credit cards carry a 3% convenience fee, and there is an ATM under the spiral stairs.')));
+    h('p',{class:'ts-fine ts-mnote'},'Prices are from the Trackside menu and may change. Add a basket (fries, cottage cheese or tossed salad) to any burger, sandwich or wrap for $3.00, waffle fries $3.50. Extra dressing or sauce $1.25. Cash preferred, 3% card fee.'),
+    tabs,panel));
   /* story */
   const barn='<svg viewBox="0 0 200 170" class="ts-barn" aria-hidden="true"><path d="M20 160V80L60 30h80l40 50v80z" fill="#C1272D"/><path d="M20 80L60 30h80l40 50" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="72" y="92" width="56" height="68" fill="#121211" stroke="#fff" stroke-width="5"/><path d="M72 92l56 68M128 92l-56 68" stroke="#fff" stroke-width="4"/><rect x="84" y="46" width="32" height="22" fill="#FFC20E"/><path d="M0 160h200" stroke="#FFC20E" stroke-width="6"/></svg>';
   const bv=h('div',{class:'ts-barnw','aria-hidden':'true'}); bv.innerHTML=barn;
@@ -3518,7 +3529,7 @@ function trackside(C){
       h('div',{class:'ts-cta'},call('yl'),C.maps?h('a',{class:'ts-btn gh dk',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null,h('a',{class:'ts-btn gh dk',href:TS_FB,target:'_blank',rel:'noopener'},'Facebook'))),
     h('div',null,h('h3',null,'Hours'),h('table',{class:'ts-hrs'},h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===ti?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed'))))),h('p',{class:'ts-fine'},'The kitchen is open Tuesday through Saturday, 11am to 9pm.'))));
   const foot=h('footer',{class:'ts-foot'},chk(),h('div',{class:'ts-wrap ts-foot-g'},h('span',{class:'ts-fplate'},logo('ts-logo-f',56)),h('div',null,h('b',null,name),h('span',null,addrTxt+' 52068 · '+C.phoneTxt),h('small',null,'Family owned and operated by the Lundgren family since 2006. Menu and prices may change.'))));
-  return h('div',{class:'ts'},nav,chk(),h('main',null,hero,strip,grid,menu,story,events,loft,visit),foot);
+  return h('div',{class:'ts'},nav,chk(),h('main',null,hero,strip,show,menu,story,events,loft,visit),foot);
 }
 
 function pancho(C){
