@@ -3008,7 +3008,7 @@ function chakra(C){
   const faq=[
     ['Where is '+name+' in '+cityShort+'?',name+' is at '+addrTxt+', in downtown '+cityShort+'.'],
     ['What are your hours?','We are open every day, '+(C.hours[0]||'9am - 9pm')+'. Call '+C.phoneTxt+' to book an appointment.'],
-    ['How do I book a reading?','Use the booking form on this page to send us a text with the reading and time you want, or call '+C.phoneTxt+(C.email?' or email '+C.email:'')+'.'],
+    ['How do I book a reading?','Choose a reading on this page, pick a day and time on the calendar, then send Rose a quick text to confirm. You can also call '+C.phoneTxt+(C.email?' or email '+C.email:'')+'.'],
     ['How much does a psychic reading cost in '+cityShort+'?','Palm readings are $65, tarot card readings are $75, psychic readings with crystal wands are $95 and medium readings are $155. Call for pricing on energy healing and chakra balancing.'],
     ['What is a medium reading?',CK_SVC[0].d],
     ['What is a tarot card reading?',CK_SVC[2].d],
@@ -3036,12 +3036,11 @@ function chakra(C){
         h('li',null,h('b',null,'Open daily'),h('span',null,C.hours[0]||'9am - 9pm')),
         h('li',null,h('b',null,'Downtown'),h('span',null,C.addr||'')),
         h('li',null,h('b',null,'From $65'),h('span',null,'palm readings')),
-        h('li',null,h('b',null,'Book by text'),h('span',null,'or call')))));
+        h('li',null,h('b',null,'Book online'),h('span',null,'pick a time')))));
   /* ---------- readings slideshow ---------- */
   const track=h('div',{class:'ck-track',tabindex:'0','aria-label':'Reading details, swipe or use the arrows'});
   let idx=0, hold=0, timer=null; const dots=h('div',{class:'ck-dots'}); const count=h('span',{class:'ck-cnt','aria-live':'off'},'01 / '+String(svc.length).padStart(2,'0'));
-  let book=null;
-  const pick=id=>{ if(book) book.setReading(id); scrollTo('ck-book'); };
+    const pick=id=>openBook(id);
   svc.forEach((s,i)=>{ const col=CK_CH[[0,5,4,3,6][i]].c;
     track.append(h('article',{class:'ck-slide',id:'ck-s-'+s.id,style:'--sc:'+col,'aria-label':s.n+', '+(i+1)+' of '+svc.length},
       h('div',{class:'ck-sl-t'},
@@ -3049,7 +3048,7 @@ function chakra(C){
         h('h3',null,s.n),
         h('p',{class:'ck-sl-d'},s.d),
         h('p',{class:'ck-good'},h('b',null,'Good for: '),s.g),
-        h('div',{class:'ck-cta'},h('button',{type:'button',class:'ck-btn pri sm',onclick:()=>pick(s.id)},'Book this reading'),C.tel?h('a',{class:'ck-btn gh sm',href:C.tel},'Call to ask'):null)),
+        h('div',{class:'ck-cta'},h('button',{type:'button',class:'ck-btn pri sm',onclick:()=>pick(s.id)},'Book a time'),C.tel?h('a',{class:'ck-btn gh sm',href:C.tel},'Call to ask'):null)),
       h('div',{class:'ck-sl-v','aria-hidden':'true'},h('div',{class:'ck-orb'}),h('div',{class:'ck-orb o2'}),h('div',{class:'ck-bigp'},s.p?h('b',null,money(s.p)):h('b',{class:'ask'},'Ask'),h('span',null,s.p?'per reading':'for pricing'))))); 
     dots.append(h('button',{type:'button','aria-label':'Show '+s.n,onclick:()=>goTo(i,true)},'')); });
   const sync=()=>{ [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===idx))); count.textContent=String(idx+1).padStart(2,'0')+' / '+String(svc.length).padStart(2,'0'); };
@@ -3059,8 +3058,7 @@ function chakra(C){
   const secRead=h('section',{class:'ck-sec',id:'ck-read','aria-labelledby':'ck-h-read'},h('div',{class:'ck-wrap'},
     h('div',{class:'ck-head'},h('div',null,h('p',{class:'ck-kick'},'Readings and prices'),h('h2',{id:'ck-h-read',class:'rv'},'Every reading, ',h('em',null,'up close.'))),
       h('div',{class:'ck-ctl'},count,h('button',{type:'button',class:'ck-arr','aria-label':'Previous reading',onclick:()=>goTo(idx-1,true)},'←'),h('button',{type:'button',class:'ck-arr','aria-label':'Next reading',onclick:()=>goTo(idx+1,true)},'→'))),
-    track,dots,
-    h('div',{class:'ck-price-row rv'},svc.map(s=>h('button',{type:'button',onclick:()=>pick(s.id)},h('span',null,s.n),h('b',null,s.p?money(s.p):'Ask'))))));
+    track,dots));
   sync();
   timer=setInterval(()=>{ if(!track.isConnected){ clearInterval(timer); return; } if(reduce||Date.now()<hold) return; const r=track.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; goTo(idx+1,false); },6000);
   /* ---------- quiz ---------- */
@@ -3077,7 +3075,7 @@ function chakra(C){
         h('small',null,'This is a friendly suggestion, not a prediction. Rose can help you choose when you call.'))); return; }
     const q=Q[qi]; qbox.append(h('div',{class:'ck-qprog','aria-hidden':'true'},Q.map((_,i)=>h('i',{class:i<=qi?'on':''}))),h('p',{class:'ck-kick'},'Question '+(qi+1)+' of '+Q.length),h('h3',null,q.q),
       h('div',{class:'ck-opts'},q.o.map(o=>h('button',{type:'button',onclick:()=>{ picks[qi]=o[1]; qi++; drawQ(); const f=qbox.querySelector('button'); if(f&&qi<Q.length) f.focus({preventScroll:true}); }},o[0]))),
-      qi>0?h('button',{type:'button',class:'ck-back',onclick:()=>{ qi--; picks.length=qi; drawQ(); }},'← Back'):null); };
+      qi>0?h('button',{type:'button',class:'ck-back',onclick:()=>{ qi--; picks.length=qi; drawQ(); }},'← Back'):''); };
   drawQ();
   const secQuiz=h('section',{class:'ck-sec',id:'ck-quiz','aria-labelledby':'ck-h-quiz'},h('div',{class:'ck-wrap ck-split'},
     h('div',{class:'ck-stick'},h('p',{class:'ck-kick'},'Find your reading'),h('h2',{id:'ck-h-quiz',class:'rv'},'Not sure which one? ',h('em',null,'Answer four questions.')),h('p',{class:'ck-sub rv'},'It takes about a minute, and nothing you pick is saved or sent anywhere.')),
@@ -3090,37 +3088,66 @@ function chakra(C){
   const secCh=h('section',{class:'ck-sec alt',id:'ck-chakra','aria-labelledby':'ck-h-ch'},h('div',{class:'ck-wrap'},
     h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Chakra guide'),h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap a color to see what it is linked to. This is spiritual guidance and not medical advice.')),
     spec,panel));
-  /* ---------- booking by text ---------- */
-  const F={}; const sel=(id,opts,ph)=>h('select',{id,name:id},ph?h('option',{value:''},ph):null,opts.map(o=>Array.isArray(o)?h('option',{value:o[0]},o[1]):h('option',{value:o},o)));
-  F.name=h('input',{id:'ck-f-name',name:'name',type:'text',autocomplete:'name',required:'',placeholder:'Your name'});
-  F.phone=h('input',{id:'ck-f-phone',name:'phone',type:'tel',autocomplete:'tel',required:'',inputmode:'tel',placeholder:'Your phone number'});
-  F.reading=sel('ck-f-reading',svc.map(s=>[s.id,s.n+(s.p?' ('+money(s.p)+')':'')]).concat([['unsure','Not sure yet, help me choose']]));
-  F.day=sel('ck-f-day',['Any day','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']);
-  F.time=sel('ck-f-time',[['any','Any time'],['morning','Morning (9am-12pm)'],['afternoon','Afternoon (12pm-5pm)'],['evening','Evening (5pm-9pm)']]);
-  F.note=h('textarea',{id:'ck-f-note',name:'note',rows:'3',maxlength:'240',placeholder:'Anything you want Rose to know (optional)'});
-  const out=h('div',{class:'ck-out',hidden:'','aria-live':'polite'}); const err=h('p',{class:'ck-err',role:'alert'});
-  const field=(l,el,id)=>h('div',{class:'ck-f'},h('label',{for:id},l),el);
-  const form=h('form',{class:'ck-form',novalidate:'',onsubmit:e=>{ e.preventDefault(); err.textContent='';
-      const nm=F.name.value.trim(), ph=F.phone.value.replace(/\D/g,'').slice(-10);
-      if(!nm){ err.textContent='Please enter your name.'; F.name.focus(); return; }
-      if(ph.length!==10){ err.textContent='Please enter a 10 digit phone number so Rose can text you back.'; F.phone.focus(); return; }
-      const sv=svc.find(s=>s.id===F.reading.value); const rd=sv?sv.n:'reading (I am not sure which one yet)';
-      const when=[F.day.value==='Any day'?'any day':F.day.value, F.time.value==='any'?'any time':F.time.selectedOptions[0].textContent.split(' (')[0].toLowerCase()].join(', ');
-      const msg='Hi, this is '+nm+'. I would like to book a '+rd+', '+when+'. You can reach me at ('+ph.slice(0,3)+') '+ph.slice(3,6)+'-'+ph.slice(6)+'.'+(F.note.value.trim()?' Note: '+F.note.value.trim():'');
-      const href=smsHref(msg);
-      out.hidden=false; out.replaceChildren(h('p',{class:'ck-kick'},'Your text is ready'),h('blockquote',null,msg),
-        h('div',{class:'ck-cta'},href?h('a',{class:'ck-btn pri',href},'Open Messages and send'):null,h('button',{type:'button',class:'ck-btn gh',onclick:ev=>{ const b=ev.currentTarget; const done=()=>{ b.textContent='Copied'; setTimeout(()=>{ b.textContent='Copy text'; },1800); }; try{ navigator.clipboard.writeText(msg).then(done,()=>{}); }catch(_){ } }},'Copy text'),C.tel?h('a',{class:'ck-btn gh',href:C.tel},'Call instead'):null),
-        h('small',null,'Tap Send in your Messages app to finish. Nothing is sent until you do, and this page does not store what you typed.'));
-      out.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); }},
-    field('Name',F.name,'ck-f-name'),field('Phone',F.phone,'ck-f-phone'),field('Reading',F.reading,'ck-f-reading'),
-    h('div',{class:'ck-f2'},field('Preferred day',F.day,'ck-f-day'),field('Preferred time',F.time,'ck-f-time')),
-    field('Note',F.note,'ck-f-note'),err,h('button',{type:'submit',class:'ck-btn pri ck-sub-btn'},'Get my text ready'),out);
-  book={setReading:id=>{ F.reading.value=id; }};
-  const secBook=h('section',{class:'ck-sec alt',id:'ck-book','aria-labelledby':'ck-h-book'},h('div',{class:'ck-wrap ck-split rev'},
-    h('div',{class:'ck-glass ck-bookc rv'},form),
-    h('div',{class:'ck-stick'},h('p',{class:'ck-kick'},'Book by text'),h('h2',{id:'ck-h-book',class:'rv'},'Pick a time. ',h('em',null,'We will text you back.')),
-      h('ol',{class:'ck-steps rv'},h('li',null,h('b',null,'Fill in the form.'),' Your name, number, the reading and a time that suits you.'),h('li',null,h('b',null,'Your text is written for you.'),' Your Messages app opens with it ready to send to Rose.'),h('li',null,h('b',null,'Tap send.'),' Rose replies to confirm your appointment.')),
-      C.tel?h('p',{class:'ck-or'},'Prefer to talk? Call ',h('a',{href:C.tel},C.phoneTxt),'.'):null)));
+  /* ---------- booking: pick a reading, then a calendar (same flow as riverbendwebco.com/book) ---------- */
+  const chiNow=()=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()); const g=t=>+((p.find(x=>x.type===t)||{}).value); return {y:g('year'),m:g('month')-1,d:g('day'),min:(g('hour')%24)*60+g('minute')}; };
+  const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const hrOf=(y,m,d)=>bwRange(C.hours[(new Date(y,m,d).getDay()+6)%7]);
+  const clk=min=>bwFmt(min).replace(' am','am').replace(' pm','pm');
+  const openBook=(id,from)=>{
+    const prevFocus=from||document.activeElement, n0=chiNow(), t0=new Date(n0.y,n0.m,n0.d), last=new Date(n0.y,n0.m,n0.d+60);
+    let view=new Date(n0.y,n0.m,1), pk=null, slot=null, rd=svc.some(s=>s.id===id)?id:svc[0].id;
+    const sameD=(a,b)=>a&&b&&a.getTime()===b.getTime();
+    const slotsFor=d=>{ const r=hrOf(d.getFullYear(),d.getMonth(),d.getDate()); if(!r) return []; const out=[], isToday=sameD(d,t0);
+      for(let m=r[0];m<=r[1]-30;m+=30) out.push({m,off:isToday&&m<n0.min+60}); return out; };
+    const sel=h('select',{id:'ck-bk-rd','aria-label':'Reading',onchange:e=>{ rd=e.target.value; sum(); }},svc.map(s=>h('option',{value:s.id},s.n+(s.p?' ('+money(s.p)+')':' (call for pricing)'))));
+    sel.value=rd;
+    const mon=h('b',{class:'ck-mon'}), grid=h('div',{class:'ck-cal-g',role:'grid','aria-label':'Choose a date'}), times=h('div',{class:'ck-times'}), summ=h('div',{class:'ck-sum empty'},'Pick a date and time above.');
+    const prev=h('button',{type:'button',class:'ck-nb','aria-label':'Previous month',onclick:()=>{ view=new Date(view.getFullYear(),view.getMonth()-1,1); drawCal(); }},'‹');
+    const next=h('button',{type:'button',class:'ck-nb','aria-label':'Next month',onclick:()=>{ view=new Date(view.getFullYear(),view.getMonth()+1,1); drawCal(); }},'›');
+    function drawCal(){ mon.textContent=MON[view.getMonth()]+' '+view.getFullYear(); prev.disabled=view<=new Date(n0.y,n0.m,1); next.disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last; grid.replaceChildren();
+      ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(w=>grid.append(h('div',{class:'ck-dow'},w)));
+      for(let i=0;i<view.getDay();i++) grid.append(h('div',{class:'ck-dd blank'}));
+      const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+      for(let i=1;i<=n;i++){ const d=new Date(view.getFullYear(),view.getMonth(),i); const ok=d>=t0&&d<=last&&slotsFor(d).some(s=>!s.off);
+        grid.append(h('button',{type:'button',class:'ck-dd'+(sameD(d,t0)?' today':'')+(sameD(d,pk)?' on':''),disabled:ok?null:'','aria-label':DAYS[(d.getDay()+6)%7]+', '+MON[d.getMonth()]+' '+i,'aria-pressed':sameD(d,pk)?'true':'false',onclick:()=>{ pk=d; if(slot&&!sameD(slot.d,d)) slot=null; drawCal(); drawTimes(); sum(); if(matchMedia('(max-width:900px)').matches) times.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }},String(i))); } }
+    function drawTimes(){ times.replaceChildren(); if(!pk){ times.append(h('p',{class:'ck-te'},'Choose a date first.')); return; }
+      const all=slotsFor(pk); if(!all.length||all.every(s=>s.off)){ times.append(h('p',{class:'ck-te'},'No times left that day. Please pick another date.')); return; }
+      [['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]].forEach(g=>{ const l=all.filter(s=>s.m>=g[1]&&s.m<g[2]); if(!l.length||l.every(s=>s.off)) return;
+        times.append(h('div',{class:'ck-tg'},h('h4',null,g[0]),h('div',{class:'ck-tgrid'},l.map(s=>h('button',{type:'button',class:'ck-slot'+(slot&&slot.m===s.m?' on':''),disabled:s.off?'':null,'aria-pressed':slot&&slot.m===s.m?'true':'false',onclick:()=>{ slot={d:pk,m:s.m}; drawTimes(); sum(); }},clk(s.m)))))); }); }
+    const fmt=()=>DAYS[(slot.d.getDay()+6)%7]+', '+MON[slot.d.getMonth()]+' '+slot.d.getDate()+' at '+clk(slot.m);
+    function sum(){ const sv=svc.find(s=>s.id===rd); if(!slot){ summ.className='ck-sum empty'; summ.textContent=pk?'Now pick a time.':'Pick a date and time above.'; return; } summ.className='ck-sum'; summ.textContent=sv.n+', '+fmt()+' (Central Time)'; }
+    const nm=h('input',{id:'ck-bk-nm',type:'text',autocomplete:'name',maxlength:'80',placeholder:'Your name'}), ph=h('input',{id:'ck-bk-ph',type:'tel',autocomplete:'tel',inputmode:'tel',maxlength:'20',placeholder:'Your phone number'}), nt=h('textarea',{id:'ck-bk-nt',rows:'2',maxlength:'240',placeholder:'Anything you want Rose to know (optional)'});
+    const err=h('p',{class:'ck-err',role:'alert'}); const card=h('section',{class:'ck-bkcard'});
+    const finish=e=>{ e.preventDefault(); err.textContent=''; const name_=nm.value.trim(), p10=ph.value.replace(/\D/g,'').slice(-10);
+      if(!slot){ err.textContent='Pick a date and a time first.'; return; }
+      if(!name_){ err.textContent='Please add your name.'; nm.focus(); return; }
+      if(p10.length!==10){ err.textContent='Please enter a 10 digit phone number so Rose can text you back.'; ph.focus(); return; }
+      const sv=svc.find(s=>s.id===rd), msg='Hi, this is '+name_+'. I would like to book a '+sv.n+' on '+fmt()+'. You can reach me at ('+p10.slice(0,3)+') '+p10.slice(3,6)+'-'+p10.slice(6)+'.'+(nt.value.trim()?' Note: '+nt.value.trim():''), href=smsHref(msg);
+      card.replaceChildren(h('div',{class:'ck-done'},h('div',{class:'ck-ck','aria-hidden':'true'},'✓'),h('h2',null,'Your time is picked, '+name_.split(' ')[0]+'.'),h('p',{class:'ck-when'},sv.n+' · '+fmt()),
+        h('p',{class:'ck-dmsg'},'One last step: send Rose this text so she can confirm your time. Nothing is booked until she replies.'),h('blockquote',null,msg),
+        h('div',{class:'ck-cta'},href?h('a',{class:'ck-btn pri',href},'Open Messages and send'):null,h('button',{type:'button',class:'ck-btn gh',onclick:ev=>{ const b=ev.currentTarget; const ok=()=>{ b.textContent='Copied'; setTimeout(()=>{ b.textContent='Copy text'; },1800); }; try{ navigator.clipboard.writeText(msg).then(ok,()=>{}); }catch(_){ } }},'Copy text'),C.tel?h('a',{class:'ck-btn gh',href:C.tel},'Call instead'):null),
+        h('small',null,'This page does not store what you typed.'))); card.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}); };
+    const step=(n,t,...k)=>h('div',{class:'ck-bstep'},h('h3',null,h('span',null,String(n)),t),...k);
+    card.append(h('form',{novalidate:'',onsubmit:finish},
+      step(1,'Pick a date',h('div',{class:'ck-cal'},h('div',{class:'ck-cal-h'},mon,h('div',null,prev,next)),grid)),
+      step(2,'Pick a time',h('p',{class:'ck-note'},'Times are in Central Time (Dubuque).'),times),
+      step(3,'Your details',h('div',{class:'ck-bf'},h('label',{for:'ck-bk-nm'},'Name'),nm),h('div',{class:'ck-bf'},h('label',{for:'ck-bk-ph'},'Phone'),ph),h('div',{class:'ck-bf'},h('label',{for:'ck-bk-nt'},'Note'),nt),summ,err,h('button',{type:'submit',class:'ck-btn pri ck-sub-btn'},'Book my time'),h('p',{class:'ck-fine'},'Booking is free. You will finish by sending Rose a text.'))));
+    const close=()=>{ ov.remove(); document.removeEventListener('keydown',key); document.documentElement.style.overflow=''; if(prevFocus&&prevFocus.focus&&prevFocus.isConnected) prevFocus.focus({preventScroll:true}); };
+    const key=e=>{ if(e.key==='Escape') close(); };
+    const ov=h('div',{class:'ck ck-bk',role:'dialog','aria-modal':'true','aria-label':'Book a time'},
+      h('div',{class:'ck-bk-top'},h('div',{class:'ck-bk-in'},h('span',{class:'ck-bk-nm'},'Psychic Chakra Center'),h('button',{type:'button',class:'ck-bk-back',onclick:close},'← Back to readings'))),
+      h('div',{class:'ck-bk-in ck-bk-g'},
+        h('div',{class:'ck-bk-l'},h('h1',null,'Book a time'),h('p',null,'Pick any open day and time. Then you will send Rose a quick text so she can confirm it.'),
+          h('div',{class:'ck-bf'},h('label',{for:'ck-bk-rd'},'Your reading'),sel),
+          h('ul',{class:'ck-next'},h('li',null,h('b',null,'Pick a time.'),' Open daily, '+(C.hours[0]||'9am - 9pm')+'.'),h('li',null,h('b',null,'Send the text.'),' It is written for you, and you tap Send.'),h('li',null,h('b',null,'Rose confirms.'),' She replies to lock in your appointment.'))),
+        card));
+    document.body.append(ov); document.documentElement.style.overflow='hidden'; document.addEventListener('keydown',key); drawCal(); drawTimes(); ov.querySelector('.ck-bk-back').focus({preventScroll:true}); };
+  const secBook=h('section',{class:'ck-sec alt',id:'ck-book','aria-labelledby':'ck-h-book'},h('div',{class:'ck-wrap'},
+    h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Book a reading'),h('h2',{id:'ck-h-book',class:'rv'},'Pick a reading. ',h('em',null,'Then pick a time.'))),
+    h('div',{class:'ck-rds rv'},svc.map((s,i)=>h('article',{class:'ck-rd',style:'--sc:'+CK_CH[[0,5,4,3,6][i]].c},
+      h('h3',null,s.n),h('p',{class:'ck-rd-p'},s.p?h('b',null,money(s.p)):h('b',{class:'ask'},'Call for pricing'),s.p?h('span',null,' per reading'):null),h('p',{class:'ck-rd-g'},s.g),
+      h('button',{type:'button',class:'ck-btn pri sm',onclick:e=>openBook(s.id,e.currentTarget)},'Book a time')))),
+    C.tel?h('p',{class:'ck-or c'},'Not sure which one? Try the quiz below, or call ',h('a',{href:C.tel},C.phoneTxt),'.'):null));
   /* ---------- about: big statement ---------- */
   const secAbout=h('section',{class:'ck-sec',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-center'},
     h('p',{class:'ck-kick'},'About'),
