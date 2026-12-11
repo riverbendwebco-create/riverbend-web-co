@@ -835,6 +835,9 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 /* bigger disclaimer, shorter black box */
 .ck-foot{padding:6px 0 0}.ck-foot-g{gap:0 16px}.ck-fl a{min-height:44px}.ck-foot small{max-width:900px;margin:0 auto;padding:0 0 4px;font-size:1.02rem;line-height:1.5;color:#CFC6EE}
 @media (max-width:700px){.ck-foot small{font-size:.95rem;padding:0 18px 2px}}
+/* disclaimer: larger, white, gold rule */
+.ck-foot small{max-width:980px;margin:10px auto 0;padding:14px 0 6px;border-top:2px solid #D99A1E;font-size:1.25rem;line-height:1.5;font-weight:400;color:#fff;letter-spacing:.01em}
+@media (max-width:700px){.ck-foot small{font-size:1.1rem;margin:8px 18px 0;padding:12px 0 4px}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
