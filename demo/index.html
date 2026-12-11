@@ -1010,7 +1010,6 @@ body.t-ck{background:#12062E}
 .ck-pc ul{list-style:none;margin:0 0 20px;padding:14px 0 0;border-top:1px solid #CFC2EA;display:grid;gap:9px}
 .ck-pc li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.45;color:#1B0F3A}.ck-pc li svg{flex:none;width:16px;height:16px;margin-top:3px;color:#7A2FC0}
 .ck-pc .ck-btn{margin-top:auto;width:100%;background:#1B0F3A;color:#fff}.ck-pc .ck-btn:hover{background:#7A2FC0}
-.ck-testi{background:#7A2FC0}.ck-tq{margin:0;max-width:720px}.ck-tq blockquote{margin:0 0 18px;font:300 clamp(1.4rem,2.6vw,2rem)/1.5 var(--hf);color:#fff}.ck-tq figcaption{font:600 .95rem var(--hf);letter-spacing:.14em;text-transform:uppercase;color:#fff}.ck-tq small{display:block;margin-top:8px;color:#F1E8FF;font-size:.85rem}
 .ck-sec.alt,.ck-sec{background-clip:border-box}
 #ck-quiz{background:#12062E}#ck-chakra{background:#2A1768}#ck-faq{background:#12062E}
 .ck-quiz{background:none;border-radius:3px}
@@ -1057,6 +1056,19 @@ body.t-ck{background:#12062E}
 @media (max-width:700px){.ck-ownl{display:none}.ck-wm i{display:none}.ck-wm b{white-space:nowrap}
 .ck-spec{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:0 18px}.ck-spec::-webkit-scrollbar{display:none}.ck-spec button{flex:0 0 auto;min-width:92px}
 .ck-fc .ck-mark{width:44px;height:44px}.ck-foot{padding:26px 0 18px}.ck-fc{gap:8px}.ck-fowner{display:inline-flex}}
+/* hero address + pop up review */
+.ck-hd-addr{display:flex;align-items:center;gap:14px;margin:0 0 24px;padding:12px 16px;border:1.5px solid #1B0F3A;border-left:5px solid #D99A1E;background:#fff;color:#1B0F3A;text-decoration:none;max-width:460px}
+.ck-hd-addr svg{flex:none;width:26px;height:26px;color:#7A2FC0}.ck-hd-addr b{display:block;font:600 clamp(1.15rem,2vw,1.4rem) var(--hf);letter-spacing:.01em}.ck-hd-addr small{display:block;font:400 .85rem var(--hf);color:#4A3A7A;margin-top:2px;letter-spacing:.04em}
+a.ck-hd-addr:hover{border-color:#7A2FC0}
+.ck-rev{position:absolute;left:-6px;bottom:20px;z-index:3;width:min(320px,86%);background:#fff;color:#1B0F3A;border:1.5px solid #1B0F3A;box-shadow:6px 6px 0 #D9C4F3;padding:16px 18px 14px;opacity:0;transform:translateY(16px)}
+.ck-rev.in{opacity:1;transform:none;transition:opacity .5s ease .9s,transform .5s ease .9s}
+.ck-rev[hidden]{display:none}
+.ck-rev-q{margin:0 0 10px;padding-right:26px;font:400 italic 1.1rem/1.45 'Cormorant Garamond','Times New Roman',serif;color:#1B0F3A}
+.ck-rev-n{margin:0;display:flex;flex-direction:column;gap:1px}.ck-rev-n b{font:600 .95rem var(--hf);letter-spacing:.04em}.ck-rev-n span{font:600 .78rem var(--hf);letter-spacing:.12em;text-transform:uppercase;color:#7A2FC0}
+.ck-rev small{display:block;margin-top:8px;font:400 .74rem var(--hf);color:#4A3A7A}
+.ck-rev-x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;color:#1B0F3A;font-size:1.4rem;cursor:pointer}
+@media (max-width:900px){.ck-rev{left:50%;margin-left:min(-125px,-41%);bottom:10px;width:min(290px,82%);padding:12px 14px 10px}.ck-rev-q{font-size:1rem;margin-bottom:6px}.ck-rev small{margin-top:4px}.ck-hd-addr{max-width:none}}
+@media (prefers-reduced-motion:reduce){.ck-rev.in{transition:none}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
@@ -12124,6 +12136,8 @@ const CK_SVC=[
   {id:'tarot',g:'A specific question, a decision, or a look at what may be ahead.',n:'Tarot Card Reading',p:75,d:'A symbolic card deck used to look at past, present and possible future events, for guidance, self-reflection and emotional insight.'},
   {id:'palm',g:'A first reading, or anyone curious about their personality, strengths and path.',n:'Palm Reading',p:65,d:'Looks at personality traits, strengths and life path, with insight into career, relationships, health and personal growth.'},
   {id:'energy',g:'Feeling drained or out of balance and wanting a calm reset.',n:'Energy Healing and Chakra Balancing',p:0,d:'Sessions that work with your energy centers for calm and balance. Call to ask about pricing and how long a session takes.'}];
+const CK_REV=[
+  {n:'Nancy Welsch',role:'Longtime client of Rose',t:'I have been a client of Rose for years, and her readings have improved my life.',note:'Paraphrased from her current website.'}];
 const CK_CH=[
   {n:'Root',c:'#F0524F',t:'Grounding and stability',d:'In chakra tradition, the root chakra sits at the base of the spine and relates to safety, stability and feeling at home in your life. People often explore it when things feel uncertain or unsettled.'},
   {n:'Sacral',c:'#FF8A3D',t:'Creativity and emotion',d:'The sacral chakra, just below the navel, is linked to creativity, pleasure and how we feel and move through emotions. People often explore it when they feel stuck or creatively drained.'},
@@ -12187,6 +12201,13 @@ function chakra(C){
     h('div',{class:'ck-nav-r'},h('button',{type:'button',class:'ck-ownl',onclick:e=>openOwner(e.currentTarget)},'Owner login'),h('a',{class:'ck-btn pri sm',href:'#ck-read',onclick:go('ck-read')},'Book'))));
   /* ---------- hero: text on the left, a large glowing aura on the right ---------- */
   const star=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('class','ck-star4'); v.setAttribute('aria-hidden','true'); v.innerHTML='<path d="M12 1c.6 6.400 4.600 10.400 11 11-6.400.6-10.400 4.600-11 11-.6-6.400-4.600-10.400-11-11C7.400 11.400 11.400 7.400 12 1z" fill="currentColor"/>'; return v; };
+  /* ---------- pop up reviews (add more to CK_REV and they take turns) ---------- */
+  const revPop=h('aside',{class:'ck-rev','aria-live':'polite','aria-label':'Client review'}); let ri=0, revOff=false;
+  const drawRev=()=>{ const r=CK_REV[ri%CK_REV.length]; revPop.className='ck-rev'; void revPop.offsetWidth; revPop.className='ck-rev in';
+    revPop.replaceChildren(h('button',{type:'button',class:'ck-rev-x','aria-label':'Close review',onclick:()=>{ revOff=true; revPop.hidden=true; }},'×'),
+      h('p',{class:'ck-rev-q'},'“'+r.t+'”'),h('p',{class:'ck-rev-n'},h('b',null,r.n),h('span',null,r.role)),r.note?h('small',null,r.note):null); };
+  drawRev();
+  if(CK_REV.length>1&&!reduce) setInterval(function(){ if(!revPop.isConnected||revOff) return; ri++; drawRev(); },7000);
   const ownPhoto=(C.own&&C.own[0])||'';
   const hero=h('section',{class:'ck-hero hd',id:'ck-top','aria-labelledby':'ck-h1'},
     h('div',{class:'ck-wrap ck-hd-g'},
@@ -12194,16 +12215,17 @@ function chakra(C){
         h('p',{class:'ck-hd-k'},'Psychic readings in downtown '+cityShort),
         h('h1',{id:'ck-h1'},'Answers for your',h('br'),'next step.',h('br'),h('em',null,'Ask Rose.')),
         h('span',{class:'ck-hd-s','aria-hidden':'true'},star()),
-        h('p',{class:'ck-hd-p'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing, at '+addrTxt+'.'),
+        h('p',{class:'ck-hd-p'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing.'),
+        h(C.maps?'a':'p',{class:'ck-hd-addr',href:C.maps||null,target:C.maps?'_blank':null,rel:C.maps?'noopener':null,'aria-label':'Directions to '+addrTxt},ico('pin',22,''),h('span',null,h('b',null,C.addr+', '+C.city.split(',')[0]+', IA'),h('small',null,'Downtown '+cityShort+(C.maps?'  ·  Get directions':'')))),
         h('div',{class:'ck-hd-b'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'Book a reading'),h('a',{class:'ck-hd-l',href:'#ck-read',onclick:go('ck-read')},'Explore readings and prices',h('span',{'aria-hidden':'true'},' →')))),
-      h('div',{class:'ck-hd-v'},h('p',{class:'ck-hd-hrs'},star(),'Open every day, '+(C.hours[0]||'9am - 9pm').replace(' - ',' to ')),h('div',{class:'ck-hd-st'},h('div',{class:'ck-aurab','aria-hidden':'true'}),
+      h('div',{class:'ck-hd-v'},h('p',{class:'ck-hd-hrs'},star(),'Open every day, '+(C.hours[0]||'9am - 9pm').replace(' - ',' to ')),h('div',{class:'ck-hd-st'},h('div',{class:'ck-aurab','aria-hidden':'true'}),revPop,
         ownPhoto?h('img',{class:'ck-hd-img',src:ownPhoto,alt:'Psychic Chakra Center in '+cityShort}):h('div',{class:'ck-hd-mk','aria-hidden':'true'},mark())))));
   /* ---------- about / discover ---------- */
   const secAbout=h('section',{class:'ck-sec ck-ind',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-center'},
     h('h2',{id:'ck-h-ab',class:'rv'},'Discover the guidance'),
     h('p',{class:'ck-sub2 rv'},'and clarity you seek for a brighter tomorrow'),h('i',{class:'ck-bar','aria-hidden':'true'}),
     h('p',{class:'ck-para rv'},'Rose is dedicated to helping clients find peace, happiness and well-being through personalized readings and energy healing. '+name+' is a well-regarded place in '+cityShort+' for accurate psychic readings and energy healing, at '+addrTxt+'.'),
-    h('div',{class:'ck-cta c'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'See readings and prices'),C.tel?h('a',{class:'ck-btn gh',href:C.tel},'Call '+C.phoneTxt):null)));
+    C.tel?h('div',{class:'ck-cta c'},h('a',{class:'ck-btn pri',href:C.tel},'Call '+C.phoneTxt)):null));
   /* ---------- services: line icon, name, description, price, book ---------- */
   const pick=id=>openBook(id);
   const ckCheck=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('aria-hidden','true'); v.innerHTML='<path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>'; return v; };
@@ -12218,8 +12240,6 @@ function chakra(C){
         h('ul',null,chk('Good for: '+s.g.replace(/\.$/,'')),chk('Pick a day and time online, Rose confirms by text')),
         h('button',{type:'button',class:'ck-btn pri',onclick:e=>openBook(s.id,e.currentTarget)},'Book a time')); })),
     h('p',{class:'ck-swipe'},'Swipe to see every reading →')));
-  const secTesti=h('section',{class:'ck-sec ck-testi','aria-label':'Client testimonial'},h('div',{class:'ck-wrap ck-center'},
-    h('figure',{class:'ck-tq rv'},h('blockquote',null,'A client of Rose for years says the readings have improved her life.'),h('figcaption',null,'Nancy Welsch, longtime client'),h('small',null,'Paraphrased from the testimonial on the current website.'))));
   /* ---------- quiz ---------- */
   const Q=[
     {q:'What brings you in?',o:[['I have a question about love, work or a decision',{tarot:3,crystal:1}],['I want to connect with someone I have lost',{medium:4}],['I want to understand myself and my path',{palm:3,crystal:1}],['I feel drained and want to reset',{energy:4}],['I want intuitive guidance on something personal',{crystal:3,tarot:1}]]},
@@ -12405,7 +12425,7 @@ function chakra(C){
     h('div',{class:'ck-fc'},mark(),h('b',null,name),h('div',{class:'ck-soc'},[C.ig?h('a',{href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null,x.tiktok?h('a',{href:x.tiktok,target:'_blank',rel:'noopener'},'TikTok'):null]),h('button',{type:'button',class:'ck-fowner',onclick:e=>openOwner(e.currentTarget)},'Owner login')),
     h('div',{class:'ck-fr'},h('span',null,addrTxt),h('span',null,C.phoneTxt),C.email?h('a',{href:'mailto:'+C.email},C.email):null)),
     h('div',{class:'ck-wrap'},h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
-  return h('div',{class:'ck'},nav,h('main',null,hero,secAbout,secRead,secTesti,secQuiz,secCh,secFaq,secVisit),foot);
+  return h('div',{class:'ck'},nav,h('main',null,hero,secAbout,secRead,secQuiz,secCh,secFaq,secVisit),foot);
 }
 /* ===== Kalmes Restaurant & Catering: small-town family restaurant, Luxembourg heritage ===== */
 const KL_IC={breakfast:'<path d="M4 9h12v5a5 5 0 01-5 5H9a5 5 0 01-5-5V9z"/><path d="M16 10h2a2 2 0 010 4h-2"/><path d="M8 3v3M12 3v3"/>',lunch:'<path d="M4 11a8 8 0 0116 0z"/><path d="M3 15h18"/><path d="M5 15c0 3 2 4 4 4h6c2 0 4-1 4-4"/>',dinner:'<path d="M6 3v7a2 2 0 002 2v9M10 3v7a2 2 0 01-2 2M16 3c-2 2-3 5-3 8h3v10"/>',specials:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',catering:'<path d="M5 17a7 7 0 0114 0"/><path d="M3 20h18M4 17h16"/><path d="M12 10V8M10.5 8h3"/>',kids:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.5 3 4 3s3-1 4-3M9 9.5v.5M15 9.5v.5"/>',dessert:'<path d="M7 11l5 10 5-10z"/><path d="M7 11a5 5 0 1110 0"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/>',pin:'<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
