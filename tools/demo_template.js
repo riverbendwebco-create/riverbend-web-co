@@ -3597,75 +3597,71 @@ function countryheights(C){
   const call=(cls,label,tel,t)=>tel?h('a',{class:'ch-btn '+cls,href:tel},label,t?h('span',null,t):null):null;
   const mono=()=>{ const d=h('span',{class:'ch-mono','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="22" r="16" fill="none" stroke="currentColor" stroke-width=".8"/><text x="22" y="28" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="currentColor">CH</text></svg>'; return d; };
   const orn=()=>{ const d=h('span',{class:'ch-orn','aria-hidden':'true'}); d.innerHTML='<i></i><b></b><i></i>'; return d; };
-  const links=[['ch-specials','Specials'],['ch-menu','Menu'],['ch-lodging','Motel'],['ch-groups','Groups'],['ch-visit','Visit']];
+  const icon=(k)=>{ const P={bed:'<path d="M3 18V8M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6M7 11.5h.01"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>',tv:'<rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8M12 17v4"/>',paw:'<circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 12c-3 0-5 3-5 5 0 1.6 1.4 2 3 2 1 0 1.5-.4 2-.4s1 .4 2 .4c1.6 0 3-.4 3-2 0-2-2-5-5-5z"/>',cup:'<path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 5h-2M8 3v2M12 3v2"/>',boat:'<path d="M3 15h18l-2.5 4h-13zM12 3v12M12 4l6 8h-6M12 7l-5 5h5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}; const d=h('span',{class:'ch-ic','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+P[k]+'</svg>'; return d; };
+  const L1=[['ch-specials','Specials'],['ch-menu','Menu'],['ch-lodging','Motel']], L2=[['ch-groups','Groups'],['ch-visit','Visit']];
   const nav=h('header',{class:'ch-nav'},h('div',{class:'ch-wrap ch-nav-in'},
+    h('nav',{class:'ch-links l','aria-label':'Main'},L1.map(l=>h('a',{href:'#'+l[0],onclick:nav_(l[0])},l[1]))),
     h('a',{class:'ch-brand',href:'#ch-top',onclick:nav_('ch-top'),'aria-label':name+' home'},mono(),h('span',{class:'ch-bw'},h('b',null,'Country Heights'),h('i',null,'Supper Club & Motor Inn'))),
-    h('nav',{class:'ch-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:nav_(l[0])},l[1]))),
-    call('mu sm','Call',C.tel)));
-  const hero=h('section',{class:'ch-hero',id:'ch-top','aria-labelledby':'ch-h1'},h('div',{class:'ch-wrap ch-hero-g'},
-    h('div',{class:'ch-hero-t'},
-      h('p',{class:'ch-kick'},'Hazel Green, Wisconsin'),
-      h('h1',{id:'ch-h1'},h('span',null,'Country Heights'),h('small',null,'Supper Club & Motor Inn')),
-      orn(),
-      h('p',{class:'ch-lead'},'Steaks, seafood and smoked ribs with a salad bar, prime rib on weekends, banquets for your group, and 24 motel rooms on the same property.'),
-      h('div',{class:'ch-cta'},call('mu','Call the supper club',C.tel,C.phoneTxt),call('ln','Call the motel',motelTel,motelTxt)),
-      h('p',{class:'ch-stat'},st?[h('i',{class:'ch-dot'+(st.open?' on':'')}),h('b',null,'Supper club: '+st.text.toLowerCase()),' '+st.sub]:null,h('span',null,'Motel open 24 hours'))),
-    h('figure',{class:'ch-sign'},h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'}))));
-  const strip=h('section',{class:'ch-strip','aria-label':'Good to know'},h('div',{class:'ch-wrap ch-strip-g'},
-    h('div',null,h('b',null,'Prime rib'),h('span',null,'Friday and Saturday')),h('div',null,h('b',null,'Salad bar'),h('span',null,'With every dinner')),h('div',null,h('b',null,'Pike fish fry'),h('span',null,'All you can eat, Friday')),h('div',null,h('b',null,'Pet friendly'),h('span',null,'Motel rooms'))));
-  /* specials */
-  const specRows=CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',null,s[0]),h('span',null,s[1]),h('em',null,s[2])));
-  const specials=h('section',{class:'ch-sec',id:'ch-specials','aria-labelledby':'ch-h-spec'},h('div',{class:'ch-wrap ch-spec-g'},
-    h('div',null,h('p',{class:'ch-kick dk'},'Every week'),h('h2',{id:'ch-h-spec',class:'rv'},'Weeknight specials'),orn(),
-      h('ul',{class:'ch-specs'},specRows),
-      h('p',{class:'ch-note'},'Prime rib, 16 oz $36.00 or 24 oz $45.00, can be added to any entree on Friday and Saturday. Sharers on the pike special are charged.')),
-    h('div',{class:'ch-pics'},
-      h('figure',{class:'rv'},h('img',{src:'/demo/img/countryheights/ch1.jpg',alt:'Sautéed shrimp with parsley',loading:'lazy',decoding:'async',width:'960',height:'720'}),h('figcaption',null,'Sautéed shrimp with parsley')),
-      h('figure',{class:'rv'},h('img',{src:'/demo/img/countryheights/ch2.jpg',alt:'A plate of fried shrimp',loading:'lazy',decoding:'async',width:'950',height:'640'}),h('figcaption',null,'Fried shrimp')))));
-  /* menu */
+    h('div',{class:'ch-links r'},L2.map(l=>h('a',{href:'#'+l[0],onclick:nav_(l[0])},l[1])),call('mu sm','Call',C.tel))));
+  const hero=h('section',{class:'ch-hero',id:'ch-top','aria-labelledby':'ch-h1'},h('div',{class:'ch-wrap ch-hero-c'},
+    h('p',{class:'ch-kick'},'Hazel Green, Wisconsin'),
+    h('h1',{id:'ch-h1'},h('span',null,'Country Heights'),h('small',null,'Supper Club & Motor Inn')),
+    orn(),
+    h('p',{class:'ch-lead'},'Steaks, seafood and smoked ribs with a salad bar, prime rib on weekends, banquets for your group, and 24 motel rooms on the same property.'),
+    h('div',{class:'ch-cta'},call('mu','Call the supper club',C.tel,C.phoneTxt),call('ln','Call the motel',motelTel,motelTxt)),
+    h('p',{class:'ch-stat'},st?[h('i',{class:'ch-dot'+(st.open?' on':'')}),h('b',null,'Supper club: '+st.text.toLowerCase()),' '+st.sub]:null,h('span',null,'Motel open 24 hours'))));
+  const trip=h('section',{class:'ch-trip','aria-label':'Photos'},h('div',{class:'ch-wrap'},h('div',{class:'ch-trip-g'},
+    h('figure',null,h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'}),h('figcaption',null,'On Badger Road')),
+    h('figure',null,h('img',{src:'/demo/img/countryheights/ch1.jpg',alt:'Sautéed shrimp with parsley',loading:'lazy',decoding:'async',width:'960',height:'720'}),h('figcaption',null,'Sautéed shrimp')),
+    h('figure',null,h('img',{src:'/demo/img/countryheights/ch2.jpg',alt:'A plate of fried shrimp',loading:'lazy',decoding:'async',width:'950',height:'640'}),h('figcaption',null,'Fried shrimp')))));
+  const facts=h('ul',{class:'ch-facts','aria-label':'Good to know'},h('li',null,h('b',null,'Prime rib'),' Friday and Saturday'),h('li',null,h('b',null,'Salad bar'),' with every dinner'),h('li',null,h('b',null,'Pike fish fry'),' Fridays'),h('li',null,h('b',null,'Pet friendly'),' motel rooms'));
+  /* specials: table tents */
+  const specials=h('section',{class:'ch-sec ch-mus',id:'ch-specials','aria-labelledby':'ch-h-spec'},h('div',{class:'ch-wrap'},
+    h('div',{class:'ch-head'},h('p',{class:'ch-kick dk'},'Every week'),h('h2',{id:'ch-h-spec',class:'rv'},'Weeknight specials'),orn()),
+    h('ul',{class:'ch-tents'},CH_SPEC.map(s=>h('li',{class:'ch-tent'+(DAYS[ti]===s[0]?' now':'')},h('span',{class:'d'},s[0]),h('b',{class:'t'},s[1]),h('em',{class:'p'},s[2])))),
+    h('p',{class:'ch-note c'},'Prime rib, 16 oz $36.00 or 24 oz $45.00, can be added to any entree on Friday and Saturday. Sharers on the pike special are charged.')));
+  /* menu: accordion */
   const rowEl=n=>h('li',null,h('span',{class:'ch-ln'},h('b',null,n[0]),n[1]?[h('i',{class:'ch-dots','aria-hidden':'true'}),h('em',null,n[1])]:null),n[2]?h('small',null,n[2]):null);
-  const tabs=h('div',{class:'ch-tabs',role:'tablist','aria-label':'Menu sections'});
-  const panel=h('div',{class:'ch-board',role:'tabpanel'});
-  function setTab(ix,focus){ [...tabs.children].forEach((b,i)=>{ b.setAttribute('aria-selected',String(i===ix)); b.tabIndex=i===ix?0:-1; });
-    const t=TABS[ix];
-    if(t[1]==='drinks') panel.replaceChildren(h('section',{class:'ch-grp ch-wide'},h('h3',null,'Beer and wine'),h('p',{class:'ch-gn'},'Prices are not listed on the current menu. Bottle wine is $30.00.'),h('div',{class:'ch-drinks'},CH_DRINKS.map(g=>h('div',null,h('h4',null,g[0]),h('p',null,g[1].join(', ')))))));
-    else panel.replaceChildren(...t[1].map(g=>h('section',{class:'ch-grp'},h('h3',null,g[0]),g[1]?h('p',{class:'ch-gn'},g[1]):null,h('ul',null,g[2].map(rowEl)))));
-    if(focus) tabs.children[ix].focus(); }
-  TABS.forEach((t,i)=>tabs.append(h('button',{type:'button',role:'tab',onclick:()=>setTab(i),onkeydown:e=>{ if(e.key==='ArrowRight') setTab((i+1)%TABS.length,true); else if(e.key==='ArrowLeft') setTab((i+TABS.length-1)%TABS.length,true); }},t[0]))); setTab(0);
-  const menu=h('section',{class:'ch-sec ch-dark',id:'ch-menu','aria-labelledby':'ch-h-menu'},h('div',{class:'ch-wrap'},
-    h('p',{class:'ch-kick'},'Supper club menu'),h('h2',{id:'ch-h-menu',class:'rv'},'The menu'),
-    h('p',{class:'ch-note lt'},'Dinners include the salad bar, soup, rolls and a choice of potato or steamed vegetables. Blackening is $3.00 extra. A 3% service charge applies to debit and credit cards, and a 20% gratuity applies to tables of 8 or more. Prices are from the 2026 menu.'),
-    tabs,panel,
-    h('p',{class:'ch-note lt sm'},'Not responsible for steaks well done. Consuming raw or undercooked foods may increase your risk of foodborne illness.')));
+  const accs=[];
+  TABS.forEach((t,i)=>{ const body=h('div',{class:'ch-acc-b'});
+    if(t[1]==='drinks') body.append(h('p',{class:'ch-gn'},'Prices are not listed on the current menu. Bottle wine is $30.00.'),h('div',{class:'ch-drinks'},CH_DRINKS.map(g=>h('div',null,h('h4',null,g[0]),h('p',null,g[1].join(', '))))));
+    else t[1].forEach(g=>body.append(h('section',{class:'ch-grp'},t[1].length>1||g[0]!==t[0]?h('h3',null,g[0]):null,g[1]?h('p',{class:'ch-gn'},g[1]):null,h('ul',null,g[2].map(rowEl)))));
+    const cnt=t[1]==='drinks'?'Beer and wine':t[1].reduce((a,g)=>a+g[2].length,0)+' items';
+    const d=h('details',{class:'ch-acc',open:i===1?'':null,ontoggle:e=>{ if(d.open) accs.forEach(o=>{ if(o!==d) o.open=false; }); }},h('summary',null,h('span',null,t[0]),h('small',null,cnt)),body); accs.push(d); });
+  const menu=h('section',{class:'ch-sec',id:'ch-menu','aria-labelledby':'ch-h-menu'},h('div',{class:'ch-wrap ch-narrow'},
+    h('div',{class:'ch-head'},h('p',{class:'ch-kick dk'},'Supper club menu'),h('h2',{id:'ch-h-menu',class:'rv'},'The menu'),orn()),
+    h('p',{class:'ch-note c'},'Dinners include the salad bar, soup, rolls and a choice of potato or steamed vegetables. Blackening is $3.00 extra. A 3% service charge applies to debit and credit cards, and a 20% gratuity applies to tables of 8 or more. Prices are from the 2026 menu.'),
+    h('div',{class:'ch-accs'},accs),
+    h('p',{class:'ch-note c sm'},'Not responsible for steaks well done. Consuming raw or undercooked foods may increase your risk of foodborne illness.')));
   /* lodging */
-  const amen=['24 rooms with one or two queen beds','Free high-speed internet','Cable TV with ESPN','Pet friendly','Free coffee and ice','Boat and semi parking','Weekly and monthly rates','Open 24 hours, 7 days a week'];
-  const lodging=h('section',{class:'ch-sec',id:'ch-lodging','aria-labelledby':'ch-h-lodge'},h('div',{class:'ch-wrap ch-lodge-g'},
-    h('div',null,h('p',{class:'ch-kick dk'},'Stay with us'),h('h2',{id:'ch-h-lodge',class:'rv'},'The motor inn'),orn(),
-      h('p',{class:'ch-lead2 rv'},'Rooms are on the same property as the supper club, so dinner is a short walk from your door. A 9-hole golf course is within a half mile and two casinos are within five miles.'),
-      h('ul',{class:'ch-amen'},amen.map(a=>h('li',null,a)))),
-    h('aside',{class:'ch-card'},h('h3',null,'Book a room'),h('p',null,'Call the motel for availability and for weekly or monthly rates. The front desk is open around the clock.'),
-      call('mu',"Call "+motelTxt,motelTel),h('p',{class:'ch-fine'},'Rates are not listed online yet.'))));
+  const amen=[['bed','24 rooms','One or two queen beds'],['wifi','Free internet','High-speed'],['tv','Cable TV','With ESPN'],['paw','Pet friendly','Pets welcome'],['cup','Coffee and ice','Free'],['boat','Parking','Boats and semis'],['cal','Long stays','Weekly and monthly rates'],['clock','Always open','24 hours, 7 days']];
+  const lodging=h('section',{class:'ch-sec ch-dk',id:'ch-lodging','aria-labelledby':'ch-h-lodge'},h('div',{class:'ch-wrap'},
+    h('div',{class:'ch-head lt'},h('p',{class:'ch-kick'},'Stay with us'),h('h2',{id:'ch-h-lodge',class:'rv'},'The motor inn'),orn(),
+      h('p',{class:'ch-lead2 lt c'},'Rooms are on the same property as the supper club, so dinner is a short walk from your door. A 9-hole golf course is within a half mile and two casinos are within five miles.')),
+    h('ul',{class:'ch-amen'},amen.map(a=>h('li',null,icon(a[0]),h('b',null,a[1]),h('span',null,a[2])))),
+    h('div',{class:'ch-book'},h('div',null,h('b',null,'Book a room'),h('span',null,'Call the front desk for availability and rates. Rates are not listed online yet.')),call('mu','Call the motel',motelTel,motelTxt))));
   /* groups */
   const out=h('p',{class:'ch-out',hidden:'',role:'status'});
   const form=h('form',{class:'ch-form','data-hearth-form':'catering','data-hearth-thanks':'Thanks, we will call you back soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the restaurant’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
-  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['date','Event date','date'],['guests','Number of guests','number'],['message','Tell us about your event','textarea']].forEach(fl=>{ const id='ch-f-'+fl[0]; form.append(h('div',{class:'ch-f'},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2]||'text',autocomplete:fl[3]||'off'}))); });
+  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['date','Event date','date'],['guests','Number of guests','number'],['message','Tell us about your event','textarea']].forEach(fl=>{ const id='ch-f-'+fl[0]; form.append(h('div',{class:'ch-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'2'}):h('input',{id,name:fl[0],type:fl[2]||'text',autocomplete:fl[3]||'off'}))); });
   form.append(h('label',{class:'ch-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Text and email me news and specials (optional)')),h('button',{type:'submit',class:'ch-btn mu'},'Send request'),out);
   const occ=['Rehearsal dinners','Anniversary parties','Company dinners and meetings','Christmas parties','Birthday parties','Family get-togethers','Bus tours','Banquets'];
-  const groups=h('section',{class:'ch-sec ch-brown',id:'ch-groups','aria-labelledby':'ch-h-groups'},h('div',{class:'ch-wrap ch-grp-g'},
-    h('div',null,h('p',{class:'ch-kick'},'Parties and banquets'),h('h2',{id:'ch-h-groups',class:'rv'},'Gather your group'),orn(),
-      h('p',{class:'ch-lead2 rv lt'},'We host groups starting at 15 people, from rehearsal dinners to bus tours. Tell us the date and headcount and we will call you back, or call '+C.phoneTxt+' to plan it now.'),
-      h('ul',{class:'ch-occ'},occ.map(o=>h('li',null,o)))),
-    h('div',{class:'ch-box'},h('h3',null,'Request a date'),form)));
+  const groups=h('section',{class:'ch-sec',id:'ch-groups','aria-labelledby':'ch-h-groups'},h('div',{class:'ch-wrap ch-narrow'},
+    h('div',{class:'ch-head'},h('p',{class:'ch-kick dk'},'Parties and banquets'),h('h2',{id:'ch-h-groups',class:'rv'},'Gather your group'),orn(),
+      h('p',{class:'ch-lead2 c'},'We host groups starting at 15 people. Tell us the date and headcount and we will call you back, or call '+C.phoneTxt+' to plan it now.')),
+    h('ul',{class:'ch-occ'},occ.map(o=>h('li',null,o))),
+    h('div',{class:'ch-box'},form)));
   /* visit */
-  const visit=h('section',{class:'ch-sec',id:'ch-visit','aria-labelledby':'ch-h-visit'},h('div',{class:'ch-wrap ch-vis-g'},
-    h('div',null,h('p',{class:'ch-kick dk'},'Find us'),h('h2',{id:'ch-h-visit',class:'rv'},'Visit Country Heights'),orn(),
-      h('address',{class:'ch-addr'},h('b',null,name),h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),
-      h('dl',{class:'ch-ph'},h('div',null,h('dt',null,'Supper club'),h('dd',null,C.tel?h('a',{href:C.tel},C.phoneTxt):C.phoneTxt)),h('div',null,h('dt',null,'Motel'),h('dd',null,motelTel?h('a',{href:motelTel},motelTxt):motelTxt)),x.fax?h('div',null,h('dt',null,'Fax'),h('dd',null,x.fax)):null),
-      h('div',{class:'ch-cta'},C.maps?h('a',{class:'ch-btn mu',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null,h('a',{class:'ch-btn ln',href:CH_FB,target:'_blank',rel:'noopener'},'Facebook')),
-      h('p',{class:'ch-note'},'Serving '+CH_AREAS.join(', ')+'.')),
-    h('div',null,h('h3',{class:'ch-h3'},'Supper club hours'),h('table',{class:'ch-hrs'},h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===ti?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed'))))),h('p',{class:'ch-note'},'The motel is open 24 hours a day, 7 days a week.'))));
-  const foot=h('footer',{class:'ch-foot'},h('div',{class:'ch-wrap ch-foot-g'},mono(),h('div',null,h('b',null,name),h('span',null,addrLine(C)+' · '+C.phoneTxt),h('small',null,'Menu and prices may change. Card payments carry a 3% service charge.'))));
-  return h('div',{class:'ch'},nav,h('main',null,hero,strip,specials,menu,lodging,groups,visit),foot);
+  const visit=h('section',{class:'ch-sec ch-dk',id:'ch-visit','aria-labelledby':'ch-h-visit'},h('div',{class:'ch-wrap'},
+    h('div',{class:'ch-head lt'},h('p',{class:'ch-kick'},'Find us'),h('h2',{id:'ch-h-visit',class:'rv'},'Visit Country Heights'),orn()),
+    h('div',{class:'ch-vis3'},
+      h('div',{class:'ch-vc'},h('h3',null,'Address and phone'),h('address',{class:'ch-addr'},h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),
+        h('dl',{class:'ch-ph'},h('div',null,h('dt',null,'Supper club'),h('dd',null,C.tel?h('a',{href:C.tel},C.phoneTxt):C.phoneTxt)),h('div',null,h('dt',null,'Motel'),h('dd',null,motelTel?h('a',{href:motelTel},motelTxt):motelTxt)),x.fax?h('div',null,h('dt',null,'Fax'),h('dd',null,x.fax)):null),
+        h('div',{class:'ch-cta l'},C.maps?h('a',{class:'ch-btn mu',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,h('a',{class:'ch-btn ln',href:CH_FB,target:'_blank',rel:'noopener'},'Facebook'))),
+      h('div',{class:'ch-vc'},h('h3',null,'Supper club hours'),h('table',{class:'ch-hrs'},h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===ti?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed'))))),h('p',{class:'ch-note lt'},'The motel is open 24 hours a day, 7 days a week.')),
+      h('div',{class:'ch-vc'},h('h3',null,'Serving'),h('ul',{class:'ch-areas'},CH_AREAS.map(a=>h('li',null,a))),h('p',{class:'ch-note lt'},'Card payments carry a 3% service charge. Menu and prices may change.')))));
+  const foot=h('footer',{class:'ch-foot'},h('div',{class:'ch-wrap ch-foot-g'},mono(),h('b',null,name),h('span',null,addrLine(C)),h('span',null,'Supper club '+C.phoneTxt+' · Motel '+motelTxt)));
+  return h('div',{class:'ch'},nav,h('main',null,hero,trip,facts,specials,menu,lodging,groups,visit),foot);
 }
 function addrLine(C){ return [C.addr,'Hazel Green, WI 53811'].filter(Boolean).join(', '); }
 
