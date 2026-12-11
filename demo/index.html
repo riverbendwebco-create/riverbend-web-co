@@ -1218,6 +1218,12 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .ck-hero.hd .ck-hd-hrs{font:500 clamp(1.15rem,1.5vw,1.45rem) 'Cinzel','Cormorant Garamond',serif;font-style:normal;letter-spacing:.08em;text-transform:none;color:#F7E2A8;gap:12px}
 .ck-hero.hd .ck-hd-hrs svg{width:20px;height:20px;color:#F1C46B}
 @media (max-width:900px){.ck-hero.hd .ck-hd-hrs{font:500 1.3rem 'Cinzel','Cormorant Garamond',serif;letter-spacing:.06em;color:#F7E2A8}}
+.mn-pill{position:absolute;z-index:2;top:14px;left:14px;right:14px;max-width:360px;padding:12px 18px 13px;background:rgba(18,11,7,.9);border:1.5px solid #E7B94F;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.mn-pill.in{opacity:1;transform:none}
+.mn-pill i{display:block;font:normal 700 .7rem 'Playfair Display',Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#C9B994;margin-bottom:3px}
+.mn-pill b{display:block;font:700 1.02rem 'Cinzel',Georgia,serif;color:#E7B94F;margin-bottom:2px}
+.mn-pill span{display:block;color:#F1E7D3;font-size:.95rem;line-height:1.4}
+@media (prefers-reduced-motion:reduce){.mn-pill{transition:none}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
@@ -13517,6 +13523,11 @@ function monks(C){
 
   const heads=String(x.headline||'A coffee shop by day.|A pub by night.').split('|');
   const lead=typeof x.lead==='string'&&x.lead?x.lead:'Monk’s is a one-of-a-kind coffee shop and bar in Dubuque, serving coffee and espresso drinks in the morning, then beer, cocktails and late-night favorites into the evening.';
+  const rv=sp(x.rev);
+  /* guest highlights now pop up in the hero as a rotating pill (themes paraphrased, no names or quotes) */
+  const pill=rv.length?h('div',{class:'mn-pill',role:'group','aria-label':'What guests say: themes from public reviews'}):null;
+  if(pill){ let i=0; const show=()=>{ if(!pill.isConnected&&i>0) return clearInterval(tm); const r=rv[i%rv.length]; pill.classList.remove('in'); setTimeout(()=>{ pill.replaceChildren(h('i',null,'What guests say'),h('b',null,r[0]),h('span',null,r[1])); pill.classList.add('in'); },i?420:0); i++; };
+    show(); const tm=setInterval(show,6000); }
   const hero=h('section',{class:'mn-hero'},wrap(
     h('div',{class:'mn-hero-in'},
       h('div',{class:'mn-hero-t'},
@@ -13525,7 +13536,7 @@ function monks(C){
         h('p',{class:'mn-lead'},lead),
         C.today?h('p',{class:'mn-open'},svg(IC_CLOCK),h('b',null,openNow?'Open today':'Closed today'),openNow?h('span',null,'•'):null,openNow?h('b',null,fmtT(C.today)):null):null,
         h('div',{class:'mn-cta'},h('button',{type:'button',class:'mn-btn mn-btn-g',onclick:go('mn-menu')},svg(IC_MENU),'View Menu'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},svg(IC_PIN),'Get Directions'):null)),
-      h('figure',{class:'mn-frame'},ph('building','Monk’s Kaffee Pub, a red brick building on Bluff Street with a wooden porch and stairs'),h('figcaption',null,addrTxt))),
+      h('figure',{class:'mn-frame'},ph('building','Monk’s Kaffee Pub, a red brick building on Bluff Street with a wooden porch and stairs'),pill,h('figcaption',null,addrTxt))),
     h('div',{class:'mn-shifts-in'},
       h('div',{class:'mn-day'},svg(COFFEE_BOT,'mn-bot'),h('p',null,'By day'),h('div',{class:'mn-sh'},svg(CUP,'mn-ill'),h('div',null,h('h3',null,'Coffee, Espresso & Café Favorites'),h('span',null,'From the first cup in the morning to your afternoon latte, Monk’s serves house coffee, espresso drinks and café favorites in a warm, welcoming setting.')))),
       h('div',{class:'mn-night'},svg(HOP_BOT,'mn-bot'),h('p',null,'By night'),h('div',{class:'mn-sh'},svg(MUG,'mn-ill'),h('div',null,h('h3',null,'Beer, Cocktails & Pub Favorites'),h('span',null,'After dark, Monk’s becomes a relaxed neighborhood pub with beer, Irish coffee, espresso martinis and a laid-back late-night atmosphere.')))))));
@@ -13562,13 +13573,6 @@ function monks(C){
     B.beer2?bBoard(B.beer2,'Bottles & Cans','Draught'):null,
     Array.isArray(x.bar)&&x.bar.length?h('p',{class:'mn-bar'},h('b',null,'Also behind the bar: '),x.bar.join('. ')+'. Ask for prices.'):null)):null;
 
-  /* guest highlights: paraphrased themes from public review sites, no names or quotes */
-  const rv=sp(x.rev);
-  const revSec=rv.length?h('section',{class:'mn-sec mn-sec-v',id:'mn-reviews'},wrap(
-    head('What guests say','The room gets talked about'),
-    h('ul',{class:'mn-rev'},rv.map(r=>h('li',null,h('b',null,r[0]),h('span',null,r[1])))),
-    h('p',{class:'mn-fine'},'Themes paraphrased from guest reviews on public sites. ',h('a',{href:'https://www.restaurantji.com/ia/dubuque/monks-/',target:'_blank',rel:'noopener'},'Read the reviews'),'.'))):null;
-
   /* rooms */
   const rooms=h('section',{class:'mn-sec mn-sec-r',id:'mn-rooms'},wrap(
     head('Inside','A room with a lot of history in it'),
@@ -13585,7 +13589,7 @@ function monks(C){
       h('div',{class:'mn-cta'},callBtn('mn-btn-g'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'mn-btn mn-btn-o',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
     h('div',{class:'mn-vr'},h('h3',null,'Hours'),hrs))));
   const foot=h('footer',{class:'mn-foot'},wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
-  return h('div',{class:'mn'},nav,hero,menu,beerSec,rooms,revSec,visit,foot);
+  return h('div',{class:'mn'},nav,hero,menu,beerSec,rooms,visit,foot);
 }
 
 function coffeetree(C){
