@@ -889,6 +889,19 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 #ck-chakra .ck-cpanel{grid-template-columns:44px 1fr;gap:12px;padding:14px;margin-top:8px}
 #ck-chakra .ck-cdisc{width:40px;height:40px;align-self:start;margin-top:4px}
 #ck-chakra .ck-cpanel h3{font-size:1.2rem}#ck-chakra .ck-cpanel p:last-child{font-size:.95rem}}
+/* nav: links beside Book, also on phones; bigger location line */
+.ck-nav .ck-nav-r{display:flex;align-items:center;gap:10px}.ck-nav .ck-links{display:flex;gap:0}
+.ck-nav .ck-links a{padding:0 12px;min-height:44px}
+.ck-hd-k{font:600 1.3rem var(--hf);letter-spacing:.05em;color:#6A2FB0;margin:0 0 16px}
+.ck-hd-addr small{font-size:1rem;font-weight:600;color:#3A2A6A}
+@media (max-width:900px){.ck-nav .ck-links{display:flex}}
+@media (max-width:700px){
+.ck-nav-in{flex-wrap:wrap;row-gap:0;padding:6px 14px 0}
+.ck-nav .ck-nav-r{display:contents}
+.ck-nav .ck-nav-r>.ck-btn{order:2}
+.ck-nav .ck-links{order:3;flex:0 0 calc(100% + 28px);justify-content:space-between;border-top:1px solid #4A3A7A;margin:6px -14px 0;padding:0 8px}
+.ck-nav .ck-links a{flex:1;justify-content:center;padding:0 2px;min-height:42px;font-size:.74rem;letter-spacing:.03em;white-space:nowrap}
+.ck-hd-k{font-size:1.2rem;margin-bottom:12px}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
