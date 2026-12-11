@@ -6318,6 +6318,7 @@ function marketing(C){
   const secWeb=()=>webs.length?h('section',null,
         h('div',{class:'mp-label'},h('span',null,num()),'Website plans'),
         h('p',{class:'mp-sub'},'Hosting, security and a real person handling updates come with every plan. Choose one.'),
+        typeof C.x.mkNote==='string'&&C.x.mkNote?h('p',{class:'mo-note'},C.x.mkNote):null,
         h('div',{class:'mo-list'},webs.map((m,i)=>offer(m,i,'plan')))):null;
   const secSoc=()=>h('section',null,
         h('div',{class:'mp-label'},h('span',null,num()),'Social media management'),
