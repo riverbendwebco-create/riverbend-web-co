@@ -1902,10 +1902,10 @@ body.t-mn{background:#1B120C}
 .mn-eye i{display:block;height:1.5px;background:#E7B94F;opacity:.85;flex:0 0 46px}.mn-eye i:last-child{flex:1 1 20px;max-width:90px}
 .mn h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.04;text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 3px 0 rgba(0,0,0,.4)}
 .mn h1 em{color:#F0C04F;font-style:normal}
-.mn .mn-hero .mn-eye{font-family:'Amatic SC','Arial Narrow',sans-serif;font-weight:700;font-size:1.65rem;letter-spacing:.2em;color:#E7B94F}
-.mn .mn-hero h1{font-family:'Amatic SC','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(3.4rem,7.4vw,6rem);line-height:.92;text-wrap:balance;letter-spacing:.035em;text-transform:uppercase;color:#F6EBD4;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 22px rgba(240,192,79,.12)}
-.mn .mn-hero h1 em{font-family:'Pacifico','Brush Script MT',cursive;font-weight:400;text-transform:none;letter-spacing:0;color:#F0C04F;font-size:.62em;line-height:1.35;display:inline-block;margin-top:.12em;transform:rotate(-2deg);text-shadow:0 2px 0 rgba(0,0,0,.4)}
-.mn .mn-hero .mn-lead{font-family:'Crimson Pro',Georgia,serif;font-style:italic;font-size:1.4rem;line-height:1.5;color:#EFE3CB}
+.mn .mn-hero .mn-eye{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.3em;color:#E7B94F}
+.mn .mn-hero h1{font-family:'Barlow Condensed','Oswald','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(3rem,6.6vw,5.4rem);line-height:.95;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance;color:#F6EBD4;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.mn .mn-hero h1 em{font-family:inherit;font-weight:800;font-style:normal;text-transform:uppercase;letter-spacing:.01em;color:#F0C04F;font-size:1em;line-height:.95;display:block;margin-top:.08em;transform:none}
+.mn .mn-hero .mn-lead{font-family:'Barlow','Oswald',sans-serif;font-style:normal;font-weight:500;font-size:1.2rem;line-height:1.55;color:#E9DFCB}
 .mn-lead{font-size:1.28rem;max-width:30em;margin:20px 0 22px;color:#EDE4D3}
 .mn-open{display:inline-flex;align-items:center;gap:12px;margin:0 0 20px;padding:12px 22px;border:1.5px solid rgba(231,185,79,.75);border-radius:4px;color:#F1E7D3;font-size:1.22rem;background:rgba(0,0,0,.22)}
 .mn-open .mn-ic{color:#E7B94F}.mn-open b{font-weight:700}.mn-open span{color:#E7B94F}
