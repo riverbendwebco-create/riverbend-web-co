@@ -766,6 +766,7 @@ body.t-kl{background:#fff}
 .kl-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:0;padding-top:6px}.kl-dt{width:32px;height:32px;border:0;background:none;cursor:pointer;position:relative;padding:0}.kl-dt::after{content:"";position:absolute;left:10px;top:13px;width:12px;height:6px;background:#8a8280}.kl-dt.on::after{background:var(--blue)}
 @media (max-width:560px){.kl-stage{aspect-ratio:4/5}.kl-ar{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.kl-sl{transition:none}}
+.kl-fb{color:inherit;font-weight:800;text-decoration:underline;display:inline-block;min-height:32px}
 .kl-pnote{margin:0 0 18px;color:var(--mu);font-size:.9rem;font-weight:700}
 /* catering */
 .kl-catg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
