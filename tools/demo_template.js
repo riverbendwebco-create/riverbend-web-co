@@ -3091,14 +3091,14 @@ function chakra(C){
   /* ---------- booking: pick a reading, then a calendar (same flow as riverbendwebco.com/book) ---------- */
   const chiNow=()=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()); const g=t=>+((p.find(x=>x.type===t)||{}).value); return {y:g('year'),m:g('month')-1,d:g('day'),min:(g('hour')%24)*60+g('minute')}; };
   const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const hrOf=(y,m,d)=>bwRange(C.hours[(new Date(y,m,d).getDay()+6)%7]);
+  const hrOf=(y,m,d)=>hoursFor(new Date(y,m,d));
   const clk=min=>bwFmt(min).replace(' am','am').replace(' pm','pm');
   const openBook=(id,from)=>{
     const prevFocus=from||document.activeElement, n0=chiNow(), t0=new Date(n0.y,n0.m,n0.d), last=new Date(n0.y,n0.m,n0.d+60);
     let view=new Date(n0.y,n0.m,1), pk=null, slot=null, rd=svc.some(s=>s.id===id)?id:svc[0].id;
     const sameD=(a,b)=>a&&b&&a.getTime()===b.getTime();
     const slotsFor=d=>{ const r=hrOf(d.getFullYear(),d.getMonth(),d.getDate()); if(!r) return []; const out=[], isToday=sameD(d,t0);
-      for(let m=r[0];m<=r[1]-30;m+=30) out.push({m,off:isToday&&m<n0.min+60}); return out; };
+      for(let m=r[0];m<=r[1]-30;m+=30) out.push({m,off:(isToday&&m<n0.min+60)||hit(d,m,30)}); return out; };
     const sel=h('select',{id:'ck-bk-rd','aria-label':'Reading',onchange:e=>{ rd=e.target.value; sum(); }},svc.map(s=>h('option',{value:s.id},s.n+(s.p?' ('+money(s.p)+')':' (call for pricing)'))));
     sel.value=rd;
     const mon=h('b',{class:'ck-mon'}), grid=h('div',{class:'ck-cal-g',role:'grid','aria-label':'Choose a date'}), times=h('div',{class:'ck-times'}), summ=h('div',{class:'ck-sum empty'},'Pick a date and time above.');
@@ -3123,10 +3123,11 @@ function chakra(C){
       if(!name_){ err.textContent='Please add your name.'; nm.focus(); return; }
       if(p10.length!==10){ err.textContent='Please enter a 10 digit phone number so Rose can text you back.'; ph.focus(); return; }
       const sv=svc.find(s=>s.id===rd), msg='Hi, this is '+name_+'. I would like to book a '+sv.n+' on '+fmt()+'. You can reach me at ('+p10.slice(0,3)+') '+p10.slice(3,6)+'-'+p10.slice(6)+'.'+(nt.value.trim()?' Note: '+nt.value.trim():''), href=smsHref(msg);
+      { const S0=loadS(); S0.appts.push({id:uid(),date:dk(slot.d),m:slot.m,len:30,name:name_,phone:p10,reading:rd,note:nt.value.trim(),status:'pending'}); saveS(); }
       card.replaceChildren(h('div',{class:'ck-done'},h('div',{class:'ck-ck','aria-hidden':'true'},'✓'),h('h2',null,'Your time is picked, '+name_.split(' ')[0]+'.'),h('p',{class:'ck-when'},sv.n+' · '+fmt()),
         h('p',{class:'ck-dmsg'},'One last step: send Rose this text so she can confirm your time. Nothing is booked until she replies.'),h('blockquote',null,msg),
         h('div',{class:'ck-cta'},href?h('a',{class:'ck-btn pri',href},'Open Messages and send'):null,h('button',{type:'button',class:'ck-btn gh',onclick:ev=>{ const b=ev.currentTarget; const ok=()=>{ b.textContent='Copied'; setTimeout(()=>{ b.textContent='Copy text'; },1800); }; try{ navigator.clipboard.writeText(msg).then(ok,()=>{}); }catch(_){ } }},'Copy text'),C.tel?h('a',{class:'ck-btn gh',href:C.tel},'Call instead'):null),
-        h('small',null,'This page does not store what you typed.'))); card.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}); };
+        h('small',null,'In this preview the request is also saved on this device as pending, so you can see it on the owner page.'))); card.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}); };
     const step=(n,t,...k)=>h('div',{class:'ck-bstep'},h('h3',null,h('span',null,String(n)),t),...k);
     card.append(h('form',{novalidate:'',onsubmit:finish},
       step(1,'Pick a date',h('div',{class:'ck-cal'},h('div',{class:'ck-cal-h'},mon,h('div',null,prev,next)),grid)),
@@ -3148,6 +3149,89 @@ function chakra(C){
       h('h3',null,s.n),h('p',{class:'ck-rd-p'},s.p?h('b',null,money(s.p)):h('b',{class:'ask'},'Call for pricing'),s.p?h('span',null,' per reading'):null),h('p',{class:'ck-rd-g'},s.g),
       h('button',{type:'button',class:'ck-btn pri sm',onclick:e=>openBook(s.id,e.currentTarget)},'Book a time')))),
     C.tel?h('p',{class:'ck-or c'},'Not sure which one? Try the quiz below, or call ',h('a',{href:C.tel},C.phoneTxt),'.'):null));
+  /* ---------- owner view (preview: saved on this device only) ---------- */
+  const pad2=n=>String(n).padStart(2,'0'), dk=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()), pdk=k=>{ const a=k.split('-'); return new Date(+a[0],+a[1]-1,+a[2]); };
+  const SKEY='ck-owner-preview-v1'; let S=null;
+  const seedS=()=>{ const n=chiNow(), D=k=>dk(new Date(n.y,n.m,n.d+k)); return {v:1,
+    hours:DAYS.map((_,i)=>{ const r=bwRange(C.hours[i]); return r?{o:r[0],c:r[1]}:null; }),
+    appts:[{id:'a1',date:D(1),m:600,len:30,name:'Maria S.',phone:'5635550101',reading:'tarot',note:'First time',status:'booked'},{id:'a2',date:D(1),m:840,len:30,name:'James K.',phone:'5635550102',reading:'palm',note:'',status:'booked'},{id:'a3',date:D(2),m:660,len:60,name:'Linda T.',phone:'5635550103',reading:'medium',note:'',status:'booked'},{id:'a4',date:D(3),m:1050,len:30,name:'Chris R.',phone:'5635550104',reading:'crystal',note:'Asked about a job change',status:'pending'}],
+    blocks:[{id:'b1',date:D(5),from:0,to:1440,label:'Day off'}]}; };
+  const loadS=()=>{ if(S) return S; try{ S=JSON.parse(localStorage.getItem(SKEY)||'null'); }catch(_){ S=null; } if(!S||!Array.isArray(S.appts)) S=seedS(); return S; };
+  const saveS=()=>{ try{ localStorage.setItem(SKEY,JSON.stringify(S)); }catch(_){ } };
+  const uid=()=>'x'+Math.random().toString(36).slice(2,9);
+  const hoursFor=d=>{ const o=loadS().hours[(d.getDay()+6)%7]; return o&&o.c>o.o?[o.o,o.c]:null; };
+  const hit=(d,m,len,skip)=>{ const s=loadS(), k=dk(d); return s.appts.some(a=>a.id!==skip&&a.date===k&&m<a.m+a.len&&a.m<m+len)||s.blocks.some(b=>b.date===k&&m<b.to&&b.from<m+len); };
+  const rdName=id=>{ const s=svc.find(x=>x.id===id); return s?s.n:'Other'; };
+  const smsTo=(num,body)=>'sms:+1'+String(num).replace(/\D/g,'').slice(-10)+(/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
+  const LONG=d=>DAYS[(d.getDay()+6)%7]+', '+MON[d.getMonth()]+' '+d.getDate();
+  const timeOpts=(sel,min,max)=>{ const a=[]; for(let m=min;m<=max;m+=30) a.push(h('option',{value:String(m),selected:m===sel?'':null},clk(m>=1440?0:m))); return a; };
+  const openOwner=from=>{
+    const prevFocus=from||document.activeElement; const n0=chiNow(), t0=new Date(n0.y,n0.m,n0.d);
+    let authed=false, view='sched', day=new Date(t0), ed=null, delArm=false; const msgErr={t:''};
+    const ov=h('div',{class:'ck ck-bk ck-ow',role:'dialog','aria-modal':'true','aria-label':'Owner view'}); const key=e=>{ if(e.key==='Escape') close(); };
+    const close=()=>{ ov.remove(); document.removeEventListener('keydown',key); document.documentElement.style.overflow=''; if(prevFocus&&prevFocus.focus&&prevFocus.isConnected) prevFocus.focus({preventScroll:true}); };
+    const top=right=>h('div',{class:'ck-bk-top'},h('div',{class:'ck-bk-in'},h('span',{class:'ck-bk-nm'},'Owner view'),h('div',{class:'ck-ow-r'},right,h('button',{type:'button',class:'ck-bk-back',onclick:close},'Close'))));
+    function drawLogin(){ const u=h('input',{id:'ck-ow-u',type:'text',autocomplete:'username',placeholder:'Email or username'}), p=h('input',{id:'ck-ow-p',type:'password',autocomplete:'current-password',placeholder:'Password'});
+      ov.replaceChildren(top(null),h('div',{class:'ck-bk-in ck-ow-login'},h('form',{class:'ck-bkcard',onsubmit:e=>{ e.preventDefault(); authed=true; draw(); }},
+        h('h1',null,'Owner sign in'),h('p',{class:'ck-note'},'For the business owner only. Customers book on the website and never need an account.'),
+        h('div',{class:'ck-bf'},h('label',{for:'ck-ow-u'},'Email or username'),u),h('div',{class:'ck-bf'},h('label',{for:'ck-ow-p'},'Password'),p),
+        h('button',{type:'submit',class:'ck-btn pri ck-sub-btn'},'Sign in'),
+        h('p',{class:'ck-fine'},'Preview only: nothing is checked here, so any entry opens the sample schedule. On the live site, only the owner’s approved email can sign in.')))); u.focus({preventScroll:true}); }
+    const field=(l,el,id)=>h('div',{class:'ck-bf'},h('label',{for:id},l),el);
+    function panel(){ if(!ed) return null; const s=loadS(); let a=ed.id?s.appts.find(x=>x.id===ed.id):null; if(ed.id&&!a){ ed=null; return null; }
+      const isNew=!a; const d0=a?pdk(a.date):ed.date, m0=a?a.m:ed.m;
+      const nm=h('input',{id:'ck-ow-nm',type:'text',maxlength:'80',value:a?a.name:'',placeholder:'Caller name'}), ph=h('input',{id:'ck-ow-ph',type:'tel',inputmode:'tel',maxlength:'20',value:a?a.phone:'',placeholder:'Phone number'}),
+        rs=h('select',{id:'ck-ow-rd'},svc.map(x=>h('option',{value:x.id,selected:a&&a.reading===x.id?'':null},x.n)),h('option',{value:'other',selected:a&&a.reading==='other'?'':null},'Other')),
+        ln=h('select',{id:'ck-ow-ln'},[30,60,90,120].map(v=>h('option',{value:String(v),selected:(a?a.len:30)===v?'':null},v+' minutes'))),
+        dt=h('input',{id:'ck-ow-dt',type:'date',value:dk(d0)}), tm=h('select',{id:'ck-ow-tm'},timeOpts(m0,0,1410)), nt=h('textarea',{id:'ck-ow-nt',rows:'2',maxlength:'240',placeholder:'Notes (optional)'},a?a.note:'');
+      const err=h('p',{class:'ck-err',role:'alert'});
+      const save=e=>{ e.preventDefault(); err.textContent=''; const name_=nm.value.trim(), p10=ph.value.replace(/\D/g,'').slice(-10); if(!name_){ err.textContent='Please add a name.'; nm.focus(); return; } if(ph.value.trim()&&p10.length!==10){ err.textContent='Phone numbers need 10 digits, or leave it blank.'; ph.focus(); return; }
+        const d=pdk(dt.value||dk(d0)), m=+tm.value, len=+ln.value; if(!dt.value){ err.textContent='Pick a date.'; return; } if(hit(d,m,len,a&&a.id)){ err.textContent='That overlaps another appointment or a blocked time.'; return; }
+        const rec={id:a?a.id:uid(),date:dk(d),m,len,name:name_,phone:p10,reading:rs.value,note:nt.value.trim(),status:a?a.status:'booked'}; if(a) s.appts[s.appts.indexOf(a)]=rec; else s.appts.push(rec); saveS(); day=d; ed=null; delArm=false; draw(); };
+      const arm=h('button',{type:'button',class:'ck-ow-del',onclick:e=>{ if(!delArm){ delArm=true; e.currentTarget.textContent='Tap again to cancel this appointment'; return; } s.appts=s.appts.filter(x=>x.id!==a.id); saveS(); ed=null; delArm=false; draw(); }},'Cancel appointment');
+      const blk=h('button',{type:'button',class:'ck-btn gh sm',onclick:()=>{ if(hit(d0,m0,30)){ err.textContent='That time is already taken.'; return; } s.blocks.push({id:uid(),date:dk(d0),from:m0,to:m0+30,label:'Blocked'}); saveS(); ed=null; draw(); }},'Block this time instead');
+      return h('form',{class:'ck-ow-panel',onsubmit:save,novalidate:''},h('h3',null,isNew?'Add an appointment':'Edit appointment'),
+        h('div',{class:'ck-ow-g2'},field('Name',nm,'ck-ow-nm'),field('Phone',ph,'ck-ow-ph')),field('Reading',rs,'ck-ow-rd'),
+        h('div',{class:'ck-ow-g3'},field('Date',dt,'ck-ow-dt'),field('Time',tm,'ck-ow-tm'),field('Length',ln,'ck-ow-ln')),field('Notes',nt,'ck-ow-nt'),err,
+        h('div',{class:'ck-cta'},h('button',{type:'submit',class:'ck-btn pri sm'},'Save'),h('button',{type:'button',class:'ck-btn gh sm',onclick:()=>{ ed=null; delArm=false; draw(); }},'Close'),isNew?blk:null),a?arm:null); }
+    function schedView(){ const s=loadS(), ws=new Date(day.getFullYear(),day.getMonth(),day.getDate()-((day.getDay()+6)%7)), k=dk(day), hrs=hoursFor(day);
+      const strip=h('div',{class:'ck-ow-week'},Array.from({length:7},(_,i)=>{ const d=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i), c=s.appts.filter(a=>a.date===dk(d)).length; return h('button',{type:'button',class:'ck-ow-wd'+(dk(d)===k?' on':'')+(dk(d)===dk(t0)?' today':''),'aria-pressed':dk(d)===k?'true':'false',onclick:()=>{ day=d; ed=null; draw(); }},h('span',null,DAYS[i].slice(0,3)),h('b',null,String(d.getDate())),h('i',null,c?c+(c===1?' appt':' appts'):'')); }));
+      const nav=h('div',{class:'ck-ow-nav'},h('button',{type:'button',class:'ck-nb','aria-label':'Previous week',onclick:()=>{ day=new Date(day.getFullYear(),day.getMonth(),day.getDate()-7); ed=null; draw(); }},'‹'),h('button',{type:'button',class:'ck-btn gh sm',onclick:()=>{ day=new Date(t0); ed=null; draw(); }},'Today'),
+        h('input',{type:'date','aria-label':'Jump to a date',value:k,onchange:e=>{ if(e.target.value){ day=pdk(e.target.value); ed=null; draw(); } }}),h('button',{type:'button',class:'ck-nb','aria-label':'Next week',onclick:()=>{ day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+7); ed=null; draw(); }},'›'));
+      const rows=[]; const dayBlocks=s.blocks.filter(b=>b.date===k), allDay=dayBlocks.find(b=>b.from<=0&&b.to>=1440);
+      if(allDay) rows.push(h('div',{class:'ck-ow-off'},h('b',null,allDay.label||'Day off'),h('span',null,'No online bookings this day.'),h('button',{type:'button',class:'ck-btn gh sm',onclick:()=>{ s.blocks=s.blocks.filter(b=>b!==allDay&&b.id!==allDay.id); saveS(); draw(); }},'Open this day')));
+      else if(!hrs) rows.push(h('div',{class:'ck-ow-off'},h('b',null,'Closed'),h('span',null,'This day is not offered. Change it under Hours and days off.')));
+      const inR=a=>hrs&&a.m>=hrs[0]&&a.m<hrs[1];
+      if(!allDay&&hrs){ for(let m=hrs[0];m<hrs[1];m+=30){ const a=s.appts.find(x=>x.date===k&&x.m===m), cov=s.appts.find(x=>x.date===k&&x.m<m&&m<x.m+x.len), b=dayBlocks.find(x=>m<x.to&&x.from<=m);
+        if(a) rows.push(h('button',{type:'button',class:'ck-ow-row appt'+(a.status==='pending'?' pend':''),style:'--n:'+Math.max(1,a.len/30),onclick:()=>{ ed={id:a.id}; delArm=false; draw(); }},h('span',{class:'t'},clk(m)),h('span',{class:'c'},h('b',null,a.name),a.status==='pending'?h('em',null,'Pending'):null,h('small',null,rdName(a.reading)+' · '+a.len+' min'+(a.phone?' · ('+a.phone.slice(0,3)+') '+a.phone.slice(3,6)+'-'+a.phone.slice(6):'')+(a.note?' · '+a.note:'')))));
+        else if(cov) continue;
+        else if(b) rows.push(h('div',{class:'ck-ow-row blk'},h('span',{class:'t'},clk(m)),h('span',{class:'c'},h('b',null,b.label||'Blocked')),h('button',{type:'button',class:'ck-ow-x','aria-label':'Unblock '+clk(m),onclick:()=>{ s.blocks=s.blocks.filter(x=>x.id!==b.id); saveS(); draw(); }},'Unblock')));
+        else rows.push(h('button',{type:'button',class:'ck-ow-row open',onclick:()=>{ ed={date:day,m}; draw(); }},h('span',{class:'t'},clk(m)),h('span',{class:'c'},h('small',null,'Open. Tap to add an appointment')))); } }
+      const out=s.appts.filter(a=>a.date===k&&!inR(a)); if(out.length) rows.push(h('p',{class:'ck-note'},'Outside the hours you offer:'),out.map(a=>h('button',{type:'button',class:'ck-ow-row appt',onclick:()=>{ ed={id:a.id}; draw(); }},h('span',{class:'t'},clk(a.m)),h('span',{class:'c'},h('b',null,a.name),h('small',null,rdName(a.reading))))));
+      return h('div',null,nav,strip,h('div',{class:'ck-ow-dayh'},h('h2',null,LONG(day)),h('button',{type:'button',class:'ck-btn pri sm',onclick:()=>{ const f=hrs?hrs[0]:540; let m=f; while(hrs&&m<hrs[1]&&hit(day,m,30)) m+=30; ed={date:day,m:hrs&&m<hrs[1]?m:f}; draw(); }},'Add appointment')),panel(),h('div',{class:'ck-ow-rows'},rows)); }
+    function reqView(){ const s=loadS(), list=s.appts.filter(a=>a.status==='pending').sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.m-b.m);
+      return h('div',null,h('h2',null,'Requests to confirm'),h('p',{class:'ck-note'},'Online requests wait here and hold their time until you confirm or decline.'),
+        list.length?list.map(a=>{ const d=pdk(a.date), msg='Hi '+a.name.split(' ')[0]+', this is Rose at Psychic Chakra Center. You are confirmed for a '+rdName(a.reading)+' on '+LONG(d)+' at '+clk(a.m)+'. See you then!';
+          return h('div',{class:'ck-ow-req'},h('div',null,h('b',null,a.name),h('p',null,rdName(a.reading)+' · '+LONG(d)+' at '+clk(a.m)),a.phone?h('p',null,'('+a.phone.slice(0,3)+') '+a.phone.slice(3,6)+'-'+a.phone.slice(6)):null,a.note?h('p',{class:'ck-note'},a.note):null),
+            h('div',{class:'ck-cta'},h('button',{type:'button',class:'ck-btn pri sm',onclick:()=>{ a.status='booked'; saveS(); draw(); }},'Confirm'),a.phone?h('a',{class:'ck-btn gh sm',href:smsTo(a.phone,msg)},'Text them'):null,h('button',{type:'button',class:'ck-btn gh sm',onclick:()=>{ s.appts=s.appts.filter(x=>x.id!==a.id); saveS(); draw(); }},'Decline'))); }):h('p',{class:'ck-te'},'No requests waiting.')); }
+    function setView(){ const s=loadS(); const bd=h('input',{type:'date',id:'ck-ow-bd','aria-label':'Date to block'}), bl=h('input',{type:'text',id:'ck-ow-bl',maxlength:'40',placeholder:'Reason (optional)'}), bf=h('select',{id:'ck-ow-bf'},timeOpts(540,0,1410)), bt=h('select',{id:'ck-ow-bt'},timeOpts(1260,30,1440)), tw=h('div',{class:'ck-ow-g2',hidden:''}), ba=h('input',{type:'checkbox',id:'ck-ow-ba',checked:'',onchange:e=>{ tw.hidden=e.target.checked; }}), be=h('p',{class:'ck-err',role:'alert'});
+      const bk=s.blocks.slice().sort((a,b)=>a.date<b.date?-1:1);
+      return h('div',null,h('h2',null,'Hours and days off'),h('p',{class:'ck-note'},'These are the times offered on the website booking calendar. The hours shown on the page itself are changed through Riverbend.'),
+        h('div',{class:'ck-ow-hrs'},DAYS.map((dn,i)=>{ const o=s.hours[i]; const on=h('input',{type:'checkbox','aria-label':dn+' open',checked:o?'':null,onchange:e=>{ s.hours[i]=e.target.checked?{o:540,c:1260}:null; saveS(); draw(); }});
+          return h('div',{class:'ck-ow-hr'},h('label',{class:'ck-ow-dn'},on,dn),o?[h('select',{'aria-label':dn+' opens',onchange:e=>{ o.o=+e.target.value; if(o.c<=o.o) o.c=Math.min(1440,o.o+30); saveS(); draw(); }},timeOpts(o.o,0,1380)),h('span',null,'to'),h('select',{'aria-label':dn+' closes',onchange:e=>{ o.c=+e.target.value; saveS(); }},timeOpts(o.c,o.o+30,1440))]:h('span',{class:'ck-note'},'Closed')); })),
+        h('h3',null,'Block a day or a time'),h('div',{class:'ck-ow-g2'},field('Date',bd,'ck-ow-bd'),field('Reason',bl,'ck-ow-bl')),
+        h('label',{class:'ck-ow-all'},ba,'All day'),
+        (tw.append(field('From',bf,'ck-ow-bf'),field('To',bt,'ck-ow-bt')),tw),be,
+        h('button',{type:'button',class:'ck-btn pri sm',onclick:()=>{ be.textContent=''; if(!bd.value){ be.textContent='Pick a date.'; return; } const all=ba.checked, f=all?0:+bf.value, t=all?1440:+bt.value; if(t<=f){ be.textContent='The end time must be after the start.'; return; } s.blocks.push({id:uid(),date:bd.value,from:f,to:t,label:bl.value.trim()||(all?'Day off':'Blocked')}); saveS(); draw(); }},'Block it'),
+        bk.length?h('div',{class:'ck-ow-bks'},bk.map(b=>h('div',{class:'ck-ow-bk'},h('span',null,LONG(pdk(b.date))+' · '+(b.from<=0&&b.to>=1440?'all day':clk(b.from)+' to '+clk(b.to%1440===0?1440:b.to))+(b.label?' · '+b.label:'')),h('button',{type:'button',class:'ck-ow-x',onclick:()=>{ s.blocks=s.blocks.filter(x=>x.id!==b.id); saveS(); draw(); }},'Remove')))):null,
+        h('button',{type:'button',class:'ck-ow-del',onclick:e=>{ if(e.currentTarget.dataset.a!=='1'){ e.currentTarget.dataset.a='1'; e.currentTarget.textContent='Tap again to reset the sample data'; return; } S=seedS(); saveS(); draw(); }},'Reset sample data')); }
+    function draw(){ if(!authed){ drawLogin(); return; } const s=loadS(), np=s.appts.filter(a=>a.status==='pending').length;
+      const tab=(k,l)=>h('button',{type:'button',role:'tab','aria-selected':view===k?'true':'false',class:'ck-ow-tab',onclick:()=>{ view=k; ed=null; draw(); }},l);
+      ov.replaceChildren(top(h('button',{type:'button',class:'ck-bk-back',onclick:()=>{ authed=false; draw(); }},'Sign out')),
+        h('div',{class:'ck-bk-in ck-ow-in'},h('p',{class:'ck-ow-pv'},'Preview with sample appointments. Changes are saved on this device only, and the website booking calendar uses them.'),
+          h('div',{class:'ck-ow-tabs',role:'tablist'},tab('sched','Schedule'),tab('req','Requests'+(np?' ('+np+')':'')),tab('set','Hours and days off')),
+          view==='sched'?schedView():view==='req'?reqView():setView())); ov.scrollTop=0; }
+    document.body.append(ov); document.documentElement.style.overflow='hidden'; document.addEventListener('keydown',key); draw(); };
   /* ---------- about: big statement ---------- */
   const secAbout=h('section',{class:'ck-sec',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-center'},
     h('p',{class:'ck-kick'},'About'),
@@ -3166,7 +3250,7 @@ function chakra(C){
     h('div',{class:'ck-days rv',role:'list','aria-label':'Opening hours'},DAYS.map((d,i)=>h('div',{class:'ck-day'+(i===today?' now':''),role:'listitem'},h('b',null,d.slice(0,3)),h('span',null,C.hours[i]||'Closed'),i===today?h('em',null,'Today'):null))),
     h('div',{class:'ck-glass ck-where rv'},h('address',null,h('b',null,name),h('span',null,C.addr+', '+C.city+' 52001')),
       h('div',{class:'ck-cta'},call('pri sm','Call '+C.phoneTxt),C.maps?h('a',{class:'ck-btn gh sm',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null,C.email?h('a',{class:'ck-btn gh sm',href:'mailto:'+C.email},'Email'):null))));
-  const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap'},h('b',null,name),h('span',null,addrTxt+' · '+C.phoneTxt),h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
+  const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap'},h('b',null,name),h('span',null,addrTxt+' · '+C.phoneTxt),h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.'),h('button',{type:'button',class:'ck-ownl',onclick:e=>openOwner(e.currentTarget)},'Owner login')));
   return h('div',{class:'ck'},nav,h('main',null,hero,secRead,secBook,secQuiz,secVisit,secAbout,secCh,secFaq),foot);
 }
 /* ===== Kalmes Restaurant & Catering: small-town family restaurant, Luxembourg heritage ===== */
