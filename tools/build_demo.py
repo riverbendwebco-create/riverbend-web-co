@@ -947,6 +947,10 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .ck-hero.hd .ck-btn.pri{border-radius:10px}
 .ck .ck-hero.hd .ck-rev{position:absolute;left:auto;right:2.4%;bottom:6%;margin:0;width:clamp(290px,25vw,410px);padding:16px 20px 14px;background:#FAF3EE;border:0;border-radius:14px;box-shadow:0 14px 36px rgba(20,4,50,.4)}
 .ck .ck-hero.hd .ck-rev-x{display:none}.ck .ck-hero.hd .ck-rev-q{font-size:1.1rem;margin-bottom:8px;padding-right:0}
+@media (min-width:901px){
+.ck-hero.hd::after{left:0;right:0;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.ck .ck-hero.hd .ck-rev{right:calc(max(0px,(100% - var(--hh)*1.7766)/2) + 3.5%);bottom:7%}
+}
 @media (max-width:900px){
 .ck-hero.hd{--hh:min(177.7vw,1050px);min-height:var(--hh);padding:30px 0 26px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
 .ck-hero.hd::before{background-image:var(--hero-m,var(--hero,none));background-position:70% 0}
