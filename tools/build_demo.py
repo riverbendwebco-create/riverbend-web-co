@@ -1871,6 +1871,22 @@ body.t-pc{background:#fff}
 .mk-becwar .mo-alt{background:#F1F4F5;border:1.5px solid #0F5F66;border-radius:4px}.mk-becwar .mo-alt em{color:#0F5F66}.mk-becwar .mo-alt strong{color:#10222B}
 .mk-becwar .mo-ex{background:#F1F4F5;border-left:4px solid #C25B33;border-radius:0}.mk-becwar .mo-ex span{color:#A8481F}.mk-becwar .mp-fine{color:#566872}
 @media (max-width:700px){.mk-becwar .mo-item{padding:22px 18px;box-shadow:none;border-left:5px solid #0F5F66}}
+/* Kalmes marketing theme */
+.mk-kalmes{font-family:'Mulish',system-ui,sans-serif;background:#fff;color:#1F1B1A}
+.mk-kalmes .mp-bar{background:#fff;border-bottom:4px solid #A31621}.mk-kalmes .mp-brand{color:#1F1B1A;font-family:'Bitter',Georgia,serif;font-weight:800;font-size:1.4rem}.mk-kalmes .mp-back{color:#A31621;font-weight:800}
+.mk-kalmes .mp-cover{background:#A31621;border-radius:3px;border-bottom:6px solid #6FB8E6}.mk-kalmes .mp-cover::before,.mk-kalmes .mp-cover::after{display:none}
+.mk-kalmes .mp-cover h1,.mk-kalmes h3,.mk-kalmes .mp-label,.mk-kalmes .mo-price b{font-family:'Bitter',Georgia,serif;font-weight:800}
+.mk-kalmes .mp-cover h1{color:#fff}.mk-kalmes .mp-eyebrow{color:#BFE2F7;font-weight:800;letter-spacing:.18em}.mk-kalmes .mp-cover p{color:#F6E3E5}.mk-kalmes .mp-meta dt{color:#F0B9BF}.mk-kalmes .mp-meta dd,.mk-kalmes .mp-meta a{color:#fff}.mk-kalmes .mp-meta,.mk-kalmes .mp-meta div{border-color:rgba(255,255,255,.28)}
+.mk-kalmes .mp-label{border-top:3px solid #1F1B1A;color:#1F1B1A;font-size:1.6rem}.mk-kalmes .mp-label span,.mk-kalmes .mo-num{color:#A31621;font-weight:800}.mk-kalmes .mp-sub{color:#5E5754}
+.mk-kalmes .mo-list{border-top:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:14px}.mk-kalmes .mo-item *{min-width:0;overflow-wrap:anywhere}
+.mk-kalmes .mo-item{background:#fff;border:1px solid #DAD6D4;border-radius:3px;padding:26px 28px;box-shadow:8px 8px 0 #1F1B1A}
+.mk-kalmes .mo-body h3{color:#1F1B1A}.mk-kalmes .mo-what,.mk-kalmes .mo-more li{color:#5E5754}.mk-kalmes .mo-more li::before{background:#A31621;border-radius:0}.mk-kalmes .mo-price b{color:#A31621}.mk-kalmes .mo-price span,.mk-kalmes .mo-price small{color:#5E5754}
+.mk-kalmes .mo-badge{background:#A31621;color:#fff;border-radius:2px}
+.mk-kalmes .mo-has2 .mo-opt{border:1px solid #DAD6D4;border-radius:3px;background:#F3F2F2}.mk-kalmes .mo-has2 .mo-opt:nth-child(2){border:2px solid #A31621;background:#fff}
+.mk-kalmes .mo-opt em{color:#A31621;font-weight:800}.mk-kalmes .mo-deal .mo-was{color:#5E5754;text-decoration-color:#A31621}.mk-kalmes .mo-deal .mo-sv{color:#A31621;font-weight:800}
+.mk-kalmes .mo-alt{background:#F3F2F2;border:1.5px solid #1F1B1A;border-radius:3px}.mk-kalmes .mo-alt em{color:#A31621}.mk-kalmes .mo-alt strong{color:#1F1B1A}
+.mk-kalmes .mo-ex{background:#F3F2F2;border-left:4px solid #A31621;border-radius:0}.mk-kalmes .mo-ex span{color:#A31621}.mk-kalmes .mp-fine{color:#5E5754}
+@media (max-width:700px){.mk-kalmes .mo-item{padding:22px 18px;box-shadow:none;border-left:5px solid #A31621}}
 /* Psychic Chakra Center marketing theme */
 body.t-mk:has(.mk-chakra){background:#0A0914}
 .mk-chakra{font-family:'Manrope',system-ui,sans-serif;background:#0A0914;color:#F4F2FF;min-height:100vh}
