@@ -2204,6 +2204,21 @@ body.t-ch{background:#fff;margin:0}
  .ch-form{grid-template-columns:1fr 1fr}.ch-form .f-name,.ch-form .f-phone{grid-column:span 1}.ch-form .f-email{grid-column:1/-1}.ch-form .f-date,.ch-form .f-guests{grid-column:span 1}.ch-form .ch-opt,.ch-form .ch-btn{grid-column:1/-1}.ch-form .ch-btn{justify-self:stretch}.ch-book .ch-btn{width:100%}}
 @media (max-width:359px){.ch-form{grid-template-columns:1fr}.ch-form .ch-f:nth-child(n){grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.ch .rv.rv-in{opacity:1;transform:none;transition:none}.ch-acc summary::after{transition:none}}
+
+.ch-btn.dkl{background:transparent;color:var(--br);border-color:var(--br)}.ch-btn.dkl:hover{background:var(--br);color:#fff}
+.ch-pdf{justify-content:center;margin-top:22px}
+.ch-about{padding-top:34px}
+.ch-tl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.ch-tl::before{content:'';position:absolute;left:10%;right:10%;top:14px;height:3px;background:var(--mu)}
+.ch-tl-i{position:relative;text-align:center;padding:0 12px}
+.ch-tl-i::before{content:'';display:block;width:15px;height:15px;background:var(--br);border:3px solid var(--mu);transform:rotate(45deg);margin:7px auto 14px;position:relative;z-index:1}
+.ch-tl-t{display:block;font-family:var(--sf);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#8A5E08}
+.ch-tl-i b{display:block;font-family:var(--hf);font-size:1.15rem;margin-top:4px}
+.ch-tl-i p{margin:6px 0 0;color:var(--gy);font-size:.88rem;line-height:1.45}
+.ch-mapw{margin-top:34px;border:2px solid var(--mu);border-radius:2px;overflow:hidden;background:#fff}
+.ch-mapw iframe{display:block;width:100%;height:340px;border:0}
+.ch-mapbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:var(--br);color:#fff}.ch-mapbar span{margin-right:auto;font-weight:700}
+@media (max-width:960px){.ch-tl{grid-template-columns:1fr;gap:4px;padding-left:6px}.ch-tl::before{left:13px;right:auto;top:8px;bottom:8px;width:3px;height:auto}.ch-tl-i{text-align:left;padding:0 0 14px 40px}.ch-tl-i::before{position:absolute;left:0;top:2px;margin:0}.ch-mapw iframe{height:260px}.ch-mapbar span{flex:1 1 100%}.ch-pdf .ch-btn{flex:1 1 100%}}
 /* ===== Marketing: Trackside theme ===== */
 .mk-trackside{font-family:'Archivo',system-ui,sans-serif;background:#131211;color:#fff;font-weight:500}
 .mk-trackside .mp-bar{background:#000;border-bottom:5px solid #FFC20E}
