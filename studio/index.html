@@ -349,7 +349,6 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
         <input class="i" id="q" type="search" placeholder="Search by business or city" aria-label="Search demos">
       </div>
       <div class="chips" id="chipSort" role="group" aria-label="Sort demos"></div>
-      <div class="chips" id="chipGroup" role="group" aria-label="Group demos"></div>
       <div id="cards" class="dlist"></div>
     </section>
 
@@ -570,15 +569,12 @@ let view=(function(){try{return localStorage.getItem('rbStudioTab')||'active';}c
 const ST_ORDER=['Draft','Ready','Pitched','Won','Lost'];
 const ST_LABEL={Draft:'Demo in Progress'};
 const stLabel=x=>ST_LABEL[x]||x;
-const SORTS=[['new','Newest updated demo'],['name','Name A to Z'],['city','City']];
-const GROUPS=[['sttype','States'],['type','Business type'],['status','Status'],['','No grouping']];
-let sortV=(function(){try{return localStorage.getItem('rbStudioSort')||'new';}catch(_){return 'new';}})();
-let grpV=(function(){try{const g=localStorage.getItem('rbStudioGroup');return g===null?'sttype':g;}catch(_){return 'sttype';}})();
+const SORTS=[['new','Newest updated demo'],['states','States']];
+let sortV=(function(){try{const v=localStorage.getItem('rbStudioSort2');return v==='new'||v==='states'?v:'states';}catch(_){return 'states';}})();
 function renderChips(){
-  const mk=(box,defs,cur,set)=>$(box).replaceChildren(el('span',{class:'chips-l',text:box==='#chipSort'?'Sort':'Group by'}),...defs.map(([k,l])=>el('button',{class:'chip'+(cur===k?' on':''),type:'button','aria-pressed':cur===k?'true':'false',onclick:()=>{set(k);renderCards();}},document.createTextNode(l))));
-  mk('#chipSort',SORTS,sortV,k=>{sortV=k;try{localStorage.setItem('rbStudioSort',k);}catch(_){}});
-  mk('#chipGroup',GROUPS,grpV,k=>{grpV=k;try{localStorage.setItem('rbStudioGroup',k);}catch(_){}});
+  $('#chipSort').replaceChildren(el('span',{class:'chips-l',text:'Sort'}),...SORTS.map(([k,l])=>el('button',{class:'chip'+(sortV===k?' on':''),type:'button','aria-pressed':sortV===k?'true':'false',onclick:()=>{sortV=k;try{localStorage.setItem('rbStudioSort2',k);}catch(_){} renderCards();}},document.createTextNode(l))));
 }
+
 function stOf(d){ return d.status||'Draft'; }
 function inTab(d,t){ const st=stOf(d); return t==='all'?st!=='Lost':t==='active'?(st==='Draft'||st==='Ready'||st==='Pitched'):t==='won'?st==='Won':t==='lost'?st==='Lost':true; }
 function renderTabs(){
@@ -648,7 +644,7 @@ function demoRow(d){
   return row;
 }
 function renderCards(){
-  const q=$('#q').value.trim().toLowerCase(), sort=sortV, grp=grpV; renderChips();
+  const q=$('#q').value.trim().toLowerCase(), sort='new', grp=sortV==='states'?'sttype':''; renderChips();
   const c=$('#cards'); renderTabs();
   if(!demos.length){ c.replaceChildren(el('div',{class:'empty'},el('h3',{text:'No demos yet'}),el('p',{text:'Click New Demo to build your first one.'}))); return; }
   // a search looks through everything, so a lost demo can still be found by name
