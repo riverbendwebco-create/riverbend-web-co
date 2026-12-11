@@ -739,8 +739,12 @@ function demoUpdatesAll_() {
 function demoUpdateCounts_(demos) {
   try {
     var by = {};
-    demoUpdatesAll_().forEach(function (u) { var b = by[u.slug] = by[u.slug] || { n: 0, last: null }; b.n++; b.last = u; });
-    (demos || []).forEach(function (d) { var b = by[d.slug]; if (b) d.updates = { n: b.n, t: b.last.t, name: b.last.name, role: b.last.role }; });
+    demoUpdatesAll_().forEach(function (u) { var b = by[u.slug] = by[u.slug] || { n: 0, last: null, recent: [] }; b.n++; b.last = u; b.recent.push(u); if (b.recent.length > 3) b.recent.shift(); });
+    (demos || []).forEach(function (d) {
+      var b = by[d.slug];
+      if (b) d.updates = { n: b.n, t: b.last.t, name: b.last.name, role: b.last.role,
+        recent: b.recent.map(function (u) { return { t: u.t, name: u.name, role: u.role, text: String(u.text).slice(0, 600) }; }) };
+    });
   } catch (e) { console.error(e); }
   return demos;
 }

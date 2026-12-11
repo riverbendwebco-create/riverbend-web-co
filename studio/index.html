@@ -79,7 +79,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .list-head .sp{flex:1}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .filters input{max-width:320px}
-.filters select{max-width:180px}
+.filters select{max-width:180px}.filters #fGroup{max-width:300px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .dc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .2s,border-color .2s}
 .dc:hover{border-color:#BFDBFE;box-shadow:0 14px 30px -22px rgba(15,23,42,.4)}
@@ -106,30 +106,41 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .dgroup{margin:14px 0 2px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}
 .dgroup:first-child{margin-top:0}
 .dgroup .n{font-weight:700;background:#F1F5F9;border-radius:5px;padding:2px 6px}
-.dr{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;transition:border-color .2s,box-shadow .2s}
+.dr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,box-shadow .2s}
 .dr:hover{border-color:#BFDBFE;box-shadow:0 10px 24px -20px rgba(15,23,42,.45)}
+.dr-h{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:6px 14px;align-items:center}
 .dr .dc-mark{width:40px;height:40px;font-size:1rem}
-.dr h3{margin:0;font-size:1rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr h3{margin:0;font-size:1.02rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dr .meta{font-size:.8rem;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dr .dr-upd{grid-column:2/-1;font-size:.78rem;color:var(--mut);border-left:3px solid var(--blue2);padding:1px 0 1px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-u{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;border-top:1px solid #EEF2F7;padding-top:10px}
+.dr-ul{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dr-m{border-left:3px solid var(--blue2);background:#F8FAFC;border-radius:0 8px 8px 0;padding:6px 10px}
+.dr-m.owner{border-left-color:var(--blue)}.dr-m.sales{border-left-color:var(--green)}
+.dr-m .who{font-size:.74rem;color:var(--mut)}.dr-m .who b{color:var(--ink);font-size:.8rem}
+.dr-m .txt{white-space:pre-wrap;font-size:.88rem;line-height:1.4;overflow-wrap:anywhere}
+.dr-none{font-size:.84rem;color:var(--mut);padding:6px 0}
+.dr-full{font:inherit;font-size:.78rem;font-weight:700;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;align-self:flex-start}
+.dr-c{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dr-c textarea{width:100%;min-height:58px;resize:vertical;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;font:inherit;font-size:.9rem}
+.dr-c textarea:focus{outline:2px solid #93C5FD;border-color:#93C5FD}
+.dr-c .row2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;color:var(--mut)}
+.dr-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dgsub{margin:6px 0 0 2px;font-size:.74rem;font-weight:700;color:#64748B;display:flex;gap:6px;align-items:center}
+.dgsub .n{background:#F1F5F9;border-radius:5px;padding:1px 6px}
+.dgroup.big{font-size:.92rem;letter-spacing:.06em;color:var(--ink);border-bottom:2px solid #E2E8F0;padding-bottom:6px;margin-top:22px}
+.dgroup.big:first-child{margin-top:0}
 .dr-st{font:inherit;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;border:1.5px solid #E2E8F0;background:#fff;color:#475569;padding:7px 8px;cursor:pointer}
 .dr-st.Ready{background:#EFF6FF;border-color:#93C5FD;color:var(--blue)}
 .dr-st.Pitched{background:#FEF3C7;border-color:#FCD34D;color:#92400E}
 .dr-st.Won{background:#DCFCE7;border-color:#86EFAC;color:#166534}
 .dr-st.Lost{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}
-.dr-act{display:flex;gap:6px;align-items:center}
-.dr-more{position:relative}
-.dr-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 34px -12px rgba(15,23,42,.35);min-width:200px;padding:6px;display:flex;flex-direction:column}
-.dr-menu button{font:inherit;font-size:.88rem;font-weight:600;text-align:left;background:none;border:0;border-radius:6px;padding:9px 10px;cursor:pointer;color:var(--ink)}
-.dr-menu button:hover{background:#F1F5F9}
-.dr-menu .danger{color:#991B1B}
 .dr.lost{opacity:.82}
 @media (max-width:720px){
 .filters input{max-width:none;flex:1 1 100%}.filters select{flex:1 1 40%;max-width:none}
 .tab{padding:9px 9px}
-.dr{grid-template-columns:40px minmax(0,1fr) auto}
-.dr-act{grid-column:1/-1;flex-wrap:wrap}
-.dr .dr-upd{grid-column:1/-1}
+.dr-h{grid-template-columns:40px minmax(0,1fr) auto}
+.dr-act{grid-column:1/-1}
+.dr-u{grid-template-columns:1fr}
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .dc-upd{font-size:.8rem;color:var(--mut);border-left:3px solid var(--blue2);padding:2px 0 2px 8px}
@@ -333,7 +344,7 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
       <div class="filters">
         <input class="i" id="q" type="search" placeholder="Search by business or city" aria-label="Search demos">
         <select class="i" id="fSort" aria-label="Sort demos"><option value="new">Newest first</option><option value="name">Name A to Z</option><option value="city">City</option><option value="status">Status</option></select>
-        <select class="i" id="fGroup" aria-label="Group demos"><option value="">No grouping</option><option value="status">Group by status</option><option value="city">Group by city</option></select>
+        <select class="i" id="fGroup" aria-label="Group demos"><option value="stype">Group: status, then business type</option><option value="type">Group: business type</option><option value="status">Group: status</option><option value="state">Group: location (state)</option><option value="">No grouping</option></select>
       </div>
       <div id="cards" class="dlist"></div>
     </section>
@@ -547,9 +558,10 @@ async function showList(){
   const c=$('#cards'); c.replaceChildren(el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading demos…')));
   const r=await api({action:'list'});
   if(!r.ok){ if(r.error!=='auth') c.replaceChildren(el('div',{class:'empty'},el('h3',{text:'Couldn’t load demos'}),el('p',{text:'Check your connection and refresh.'}))); return; }
-  demos=r.demos||[]; renderCards();
+  demos=r.demos||[]; await ensureMe(); renderCards();
   if(wantUpd){ const d=demos.find(x=>x.slug===decodeURIComponent(wantUpd)); if(d) openUpdates(d); }
 }
+let updMe=null;
 let view=(function(){try{return localStorage.getItem('rbStudioTab')||'active';}catch(_){return 'active';}})();
 const ST_ORDER=['Draft','Ready','Pitched','Won','Lost'];
 function stOf(d){ return d.status||'Draft'; }
@@ -558,56 +570,99 @@ function renderTabs(){
   const defs=[['active','In progress'],['won','Won'],['lost','Lost'],['all','All except lost']];
   $('#tabs').replaceChildren(...defs.map(([k,l])=>el('button',{class:'tab'+(view===k?' on':''),type:'button',role:'tab','aria-selected':view===k?'true':'false',onclick:()=>{view=k;try{localStorage.setItem('rbStudioTab',k);}catch(_){} renderCards();}},document.createTextNode(l),el('span',{class:'n',text:String(demos.filter(d=>inTab(d,k)).length)}))));
 }
-function closeMenus(){ document.querySelectorAll('.dr-menu').forEach(m=>m.remove()); }
-document.addEventListener('click',e=>{ if(!e.target.closest('.dr-more')) closeMenus(); });
+const TYPE_RULES=[
+  ['Automotive',/\b(auto|autos|automotive|tire|tires|mechanic|towing|tow|wrecker|roadside|collision|car wash|body shop|garage|motorcycle|dealership)\b/],
+  ['Coffee & Cafe',/\b(coffee|cafe|café|bakery|tea house)\b/],
+  ['Health & Wellness',/\b(psychic|reading|readings|spiritual|healing|yoga|massage|salon|spa|barber|chiropract|fitness|gym|wellness)\b/],
+  ['Home & Trade Services',/\b(lawn|snow|pressure|power wash|roof|roofing|plumb|plumbing|hvac|electric|electrician|clean|cleaning|paint|painting|tile|marble|remodel|landscap|construction|contractor|flooring|home maintenance|handyman|pest|concrete|fence)\b/],
+  ['Restaurant & Bar',/\b(restaurant|catering|supper|diner|pizza|grill|kitchen|eatery|mexican|shawarma|bar|pub|saloon|tavern|brewery|bistro|steakhouse|lounge|food)\b/],
+  ['Retail',/\b(store|shop|boutique|market|gifts|hat)\b/]];
+function bizType(d){
+  const t=((d.category||'')+' '+(d.name||'')).toLowerCase();
+  for(const [k,re] of TYPE_RULES){ if(re.test(t)) return k; }
+  return {trade:'Home & Trade Services',pub:'Restaurant & Bar',lounge:'Restaurant & Bar',western:'Restaurant & Bar'}[d.style]||'Other';
+}
+const TYPE_ORDER=['Restaurant & Bar','Coffee & Cafe','Automotive','Home & Trade Services','Health & Wellness','Retail','Other'];
+const STATE_NAMES={IA:'Iowa',WI:'Wisconsin',IL:'Illinois',MN:'Minnesota',MD:'Maryland',VA:'Virginia',MO:'Missouri',NE:'Nebraska'};
+function stateOf(d){ const m=String(d.city||'').match(/,\s*([A-Za-z]{2})\b/); const c=m?m[1].toUpperCase():''; return c?(STATE_NAMES[c]||c):'No state'; }
+const drafts={};
+let meLoaded=false;
+async function ensureMe(){ if(meLoaded) return; meLoaded=true; if(updMe===null){ try{ const m=window.RBAuth&&RBAuth.token()?await RBAuth.call({action:'auth_me'}):null; updMe=m&&m.ok?m.user:false; }catch(_){ updMe=false; } } }
+const recentOf=u=>(u||[]).slice(-3).map(m=>({t:m.t,name:m.name,role:m.role,text:m.text}));
 function demoRow(d){
   const when=d.updated?new Date(d.updated).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
   const styleName={pub:'Pub & Sports Bar',lounge:'Lounge & Eatery',trade:'Service & Trade',western:'Western Saloon'}[d.style]||'';
-  const st=stOf(d), n=d.updates&&d.updates.n?d.updates.n:0;
+  const st=stOf(d), up=d.updates||null, n=up&&up.n?up.n:0;
   const sel=el('select',{class:'dr-st '+st,'aria-label':'Status for '+(d.name||'this demo'),onchange:e=>setStatus(d,e.target.value)},ST_ORDER.map(x=>el('option',{value:x,text:x})));
   sel.value=st;
-  const more=el('div',{class:'dr-more'});
-  const moreBtn=el('button',{class:'btn btn-ghost btn-sm',type:'button','aria-haspopup':'true',onclick:e=>{
-    e.stopPropagation(); const had=more.querySelector('.dr-menu'); closeMenus(); if(had) return;
-    more.append(el('div',{class:'dr-menu',role:'menu'},
-      el('button',{type:'button',onclick:()=>{closeMenus();window.open(freshUrl(d.slug)+'&view=marketing','_blank','noopener');}},document.createTextNode('Open marketing view')),
-      el('button',{type:'button',onclick:()=>{closeMenus();openUpdates(d);}},document.createTextNode('Current update'+(n?' ('+n+')':'')))));
-  }},document.createTextNode('More'));
-  more.append(moreBtn);
-  return el('article',{class:'dr'+(st==='Lost'?' lost':'')},
-    el('div',{class:'dc-mark '+(d.style||'pub'),text:(d.name||'?').trim().charAt(0).toUpperCase()}),
-    el('div',{style:'min-width:0'},el('h3',{text:d.name||'Untitled',title:d.name||''}),el('div',{class:'meta',text:[d.city,d.category||styleName,when&&('Updated '+when)].filter(Boolean).join(' · ')})),
-    sel,
-    el('div',{class:'dr-act'},
-      el('button',{class:'btn btn-primary btn-sm',type:'button',onclick:()=>openDemo(d.slug)},svgUse('i-ext'),document.createTextNode('Open')),
-      el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>edit(d.slug)},document.createTextNode('Edit')),
-      el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>copyLink(d.slug)},svgUse('i-link'),document.createTextNode('Copy link')),
-      more),
-    n?el('div',{class:'dr-upd',text:'Latest: '+d.updates.name+' ('+d.updates.role+'), '+fmtWhen(d.updates.t)}):null);
+  // updates, shown right in the card
+  const msgs=up&&up.recent&&up.recent.length?up.recent:(up&&up.n?[{t:up.t,name:up.name,role:up.role,text:''}]:[]);
+  const list=el('div',{class:'dr-ul'},
+    msgs.length?msgs.map(m=>el('div',{class:'dr-m '+(m.role==='Owner'?'owner':'sales')},
+        el('div',{class:'who'},el('b',{text:m.name}),document.createTextNode(' · '+m.role+' · '+fmtWhen(m.t))),
+        m.text?el('div',{class:'txt',text:m.text}):null))
+      :el('div',{class:'dr-none',text:'No updates yet.'}),
+    n>msgs.length?el('button',{class:'dr-full',type:'button',onclick:()=>openUpdates(d)},document.createTextNode('See all '+n+' updates')):null);
+  const owner=updMe&&updMe.role==='owner';
+  const ta=el('textarea',{maxlength:'2000','aria-label':'Update for '+(d.name||'this demo'),placeholder:!updMe?'Sign in at /login with your own account to post updates.':owner?'Reply with what to do next...':'How is it going? Who did you talk to, what did they say, what is next?'});
+  ta.value=drafts[d.slug]||''; if(!updMe) ta.disabled=true;
+  ta.addEventListener('input',()=>{ drafts[d.slug]=ta.value; });
+  const post=el('button',{class:'btn btn-primary btn-sm',type:'button',text:owner?'Post reply':'Post update'}); if(!updMe) post.disabled=true;
+  const go=async()=>{
+    const text=ta.value.trim(); if(!text){ ta.focus(); return; }
+    post.disabled=true; post.textContent='Posting...';
+    const x=await api({action:'updates_add',slug:d.slug,text}).catch(()=>null);
+    if(!x||!x.ok){ post.disabled=false; post.textContent=owner?'Post reply':'Post update'; toast((x&&x.detail)||'Could not post. Try again.',true); return; }
+    const u=x.updates||[], last=u[u.length-1];
+    d.updates=last?{n:u.length,t:last.t,name:last.name,role:last.role,recent:recentOf(u)}:null;
+    delete drafts[d.slug]; row.replaceWith(demoRow(d)); toast('Posted.');
+  };
+  post.addEventListener('click',go);
+  ta.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); go(); } });
+  const row=el('article',{class:'dr'+(st==='Lost'?' lost':'')},
+    el('div',{class:'dr-h'},
+      el('div',{class:'dc-mark '+(d.style||'pub'),text:(d.name||'?').trim().charAt(0).toUpperCase()}),
+      el('div',{style:'min-width:0'},el('h3',{text:d.name||'Untitled',title:d.name||''}),el('div',{class:'meta',text:[d.city,d.category||styleName,when&&('Updated '+when)].filter(Boolean).join(' · ')})),
+      sel,
+      el('div',{class:'dr-act'},
+        el('button',{class:'btn btn-primary btn-sm',type:'button',onclick:()=>openDemo(d.slug)},svgUse('i-ext'),document.createTextNode('Open')),
+        el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>edit(d.slug)},document.createTextNode('Edit')),
+        el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>copyLink(d.slug)},svgUse('i-link'),document.createTextNode('Copy link')),
+        el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>window.open(freshUrl(d.slug)+'&view=marketing','_blank','noopener')},document.createTextNode('Marketing')))),
+    el('div',{class:'dr-u'},list,el('div',{class:'dr-c'},ta,el('div',{class:'row2'},el('span',{text:updMe?'Posting as '+updMe.name:'Team can see updates'}),post))));
+  return row;
 }
 function renderCards(){
   const q=$('#q').value.trim().toLowerCase(), sort=$('#fSort').value, grp=$('#fGroup').value;
   const c=$('#cards'); renderTabs();
   if(!demos.length){ c.replaceChildren(el('div',{class:'empty'},el('h3',{text:'No demos yet'}),el('p',{text:'Click New Demo to build your first one.'}))); return; }
   // a search looks through everything, so a lost demo can still be found by name
-  let list=demos.filter(d=>(q?true:inTab(d,view))&&(!q||(d.name+' '+d.city+' '+(d.category||'')).toLowerCase().includes(q)));
+  let list=demos.filter(d=>(q?true:inTab(d,view))&&(!q||(d.name+' '+d.city+' '+(d.category||'')+' '+bizType(d)).toLowerCase().includes(q)));
   const by={name:(a,b)=>(a.name||'').localeCompare(b.name||''),city:(a,b)=>(a.city||'').localeCompare(b.city||'')||(a.name||'').localeCompare(b.name||''),
     status:(a,b)=>ST_ORDER.indexOf(stOf(a))-ST_ORDER.indexOf(stOf(b))||(a.name||'').localeCompare(b.name||''),new:(a,b)=>(+new Date(b.updated)||0)-(+new Date(a.updated)||0)};
   list=list.slice().sort(by[sort]||by.new);
   if(!list.length){ c.replaceChildren(el('div',{class:'empty'},el('h3',{text:q?'No matches':view==='lost'?'No lost demos':view==='won'?'No won demos yet':'Nothing here'}),el('p',{text:q?'Try a different search.':'Demos you mark Lost move here and stay out of your main list.'}))); return; }
   const out=[];
-  if(grp){
-    const keyOf=d=>grp==='status'?stOf(d):(d.city||'No city'); const keys=[];
-    list.forEach(d=>{ const k=keyOf(d); if(!keys.includes(k)) keys.push(k); });
-    if(grp==='status') keys.sort((a,b)=>ST_ORDER.indexOf(a)-ST_ORDER.indexOf(b)); else keys.sort((a,b)=>a.localeCompare(b));
-    keys.forEach(k=>{ const g=list.filter(d=>keyOf(d)===k); out.push(el('div',{class:'dgroup'},document.createTextNode(k),el('span',{class:'n',text:String(g.length)}))); g.forEach(d=>out.push(demoRow(d))); });
+  const cnt=(k,n,cls)=>el('div',{class:cls},document.createTextNode(k),el('span',{class:'n',text:String(n)}));
+  const typeSort=(a,b)=>{ const i=TYPE_ORDER.indexOf(a),j=TYPE_ORDER.indexOf(b); return (i<0?99:i)-(j<0?99:j); };
+  const bucket=(arr,fn)=>{ const m=new Map(); arr.forEach(d=>{ const k=fn(d); if(!m.has(k)) m.set(k,[]); m.get(k).push(d); }); return m; };
+  if(grp==='stype'){
+    const m=bucket(list,stOf);
+    [...m.keys()].sort((a,b)=>ST_ORDER.indexOf(a)-ST_ORDER.indexOf(b)).forEach(k=>{
+      out.push(cnt(k,m.get(k).length,'dgroup big'));
+      const t=bucket(m.get(k),bizType);
+      [...t.keys()].sort(typeSort).forEach(tk=>{ out.push(cnt(tk,t.get(tk).length,'dgsub')); t.get(tk).forEach(d=>out.push(demoRow(d))); });
+    });
+  } else if(grp==='type'||grp==='status'||grp==='state'){
+    const fn=grp==='type'?bizType:grp==='status'?stOf:stateOf, m=bucket(list,fn);
+    const ord=grp==='type'?typeSort:grp==='status'?((a,b)=>ST_ORDER.indexOf(a)-ST_ORDER.indexOf(b)):((a,b)=>a.localeCompare(b));
+    [...m.keys()].sort(ord).forEach(k=>{ out.push(cnt(k,m.get(k).length,'dgroup big')); m.get(k).forEach(d=>out.push(demoRow(d))); });
   } else list.forEach(d=>out.push(demoRow(d)));
   if(q&&list.some(d=>!inTab(d,view))) out.unshift(el('div',{class:'dgroup'},document.createTextNode('Search results, all demos')));
   c.replaceChildren(...out);
 }
 /* ---------- Current update thread (per demo) ---------- */
 function fmtWhen(t){ const d=new Date(t); return isNaN(d)?'':d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
-let updMe=null;
 async function openUpdates(d){
   if(updMe===null){ try{ const m=window.RBAuth&&RBAuth.token()?await RBAuth.call({action:'auth_me'}):null; updMe=m&&m.ok?m.user:false; }catch(_){ updMe=false; } }
   const list=el('div',{class:'upd-list',role:'log','aria-live':'polite'},el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading updates...')));
@@ -627,7 +682,7 @@ async function openUpdates(d){
   const draw=u=>{ list.replaceChildren(...(u.length?u.map(m=>el('div',{class:'upd-m '+(m.role==='Owner'?'owner':'sales')},
       el('div',{class:'who'},el('b',{text:m.name}),el('span',{text:m.role+' \u00b7 '+fmtWhen(m.t)})),el('div',{class:'txt',text:m.text}))):
       [el('div',{class:'empty',style:'padding:18px'},el('p',{text:'No updates yet. Owen posts how it is going, and owners reply with next steps.'}))]));
-    list.scrollTop=list.scrollHeight; d.updates=u.length?{n:u.length,t:u[u.length-1].t,name:u[u.length-1].name,role:u[u.length-1].role}:null; };
+    list.scrollTop=list.scrollHeight; d.updates=u.length?{n:u.length,t:u[u.length-1].t,name:u[u.length-1].name,role:u[u.length-1].role,recent:recentOf(u)}:null; };
   const r=await api({action:'updates_list',slug:d.slug}).catch(()=>null);
   if(!r||!r.ok) list.replaceChildren(el('div',{class:'empty',style:'padding:18px'},el('p',{text:'Could not load updates. Close and try again.'})));
   else draw(r.updates);
