@@ -1098,6 +1098,20 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .ck-ct{display:flex;flex-direction:column;min-width:0;font-size:1.08rem;color:#1B0F3A;font-weight:400}.ck-ct small{font:600 .75rem var(--hf);letter-spacing:.18em;text-transform:uppercase;color:#6A3FA5;margin-bottom:2px}
 .ck-ct a{color:#1B0F3A;font-weight:600;overflow-wrap:anywhere}
 @media (max-width:900px){.ck-sec.ck-contact{padding:32px 0}.ck-cn{grid-template-columns:minmax(0,1fr);gap:26px}.ck-cn-b .ck-btn{flex:1 1 100%}.ck-cl{padding:2px 16px}.ck-cn-l h2{font-size:1.9rem}}
+/* compact quiz */
+#ck-quiz.ck-sec{padding:36px 0}
+.ck-qz{max-width:860px}.ck-qz-h{text-align:center;margin-bottom:18px}
+.ck-qz-h .ck-kick{margin:0 0 4px}.ck-qz-h h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:0 0 6px;letter-spacing:.04em}.ck-qz-h h2 em{display:inline}
+.ck-qz-h .ck-sub{margin:0 auto;font-size:.98rem;max-width:none}
+.ck-qz .ck-quiz{padding:20px 24px;border:1px solid #4A3A7A;background:#1A0E3C}
+.ck-qz .ck-qbox h3{font-size:1.5rem;margin:0 0 14px}.ck-qz .ck-qbox .ck-kick{margin:0 0 4px}
+.ck-qz .ck-qprog{margin-bottom:14px}.ck-qz .ck-qprog i{height:3px;border-radius:0;background:#3A2A6A}.ck-qz .ck-qprog i.on{background:#D99A1E}
+.ck-qz .ck-opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ck-qz .ck-opts button{min-height:52px;padding:10px 14px;border:1.5px solid #fff;border-radius:2px;background:#fff;color:#1B0F3A;font:600 .95rem var(--bf);line-height:1.3}
+.ck-qz .ck-opts button:hover{background:#C892C8;border-color:#C892C8;transform:none}
+.ck-qz .ck-opts button:last-child:nth-child(odd){grid-column:1/-1}
+.ck-qz .ck-back{margin-top:12px;min-height:40px}
+@media (max-width:700px){#ck-quiz.ck-sec{padding:26px 0}.ck-qz .ck-quiz{padding:16px 14px}.ck-qz .ck-opts{grid-template-columns:minmax(0,1fr);gap:8px}.ck-qz .ck-opts button{min-height:48px}.ck-qz .ck-qbox h3{font-size:1.3rem}.ck-qz-h{margin-bottom:14px}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
@@ -12381,8 +12395,8 @@ function chakra(C){
       h('div',{class:'ck-opts'},q.o.map(o=>h('button',{type:'button',onclick:()=>{ picks[qi]=o[1]; qi++; drawQ(); const f=qbox.querySelector('button'); if(f&&qi<Q.length) f.focus({preventScroll:true}); }},o[0]))),
       qi>0?h('button',{type:'button',class:'ck-back',onclick:()=>{ qi--; picks.length=qi; drawQ(); }},'← Back'):''); };
   drawQ();
-  const secQuiz=h('section',{class:'ck-sec',id:'ck-quiz','aria-labelledby':'ck-h-quiz'},h('div',{class:'ck-wrap ck-split'},
-    h('div',{class:'ck-stick'},h('p',{class:'ck-kick'},'Find your reading'),h('h2',{id:'ck-h-quiz',class:'rv'},'Not sure which one? ',h('em',null,'Answer four questions.')),h('p',{class:'ck-sub rv'},'It takes about a minute, and nothing you pick is saved or sent anywhere.')),
+  const secQuiz=h('section',{class:'ck-sec',id:'ck-quiz','aria-labelledby':'ck-h-quiz'},h('div',{class:'ck-wrap ck-qz'},
+    h('div',{class:'ck-qz-h'},h('p',{class:'ck-kick'},'Find your reading'),h('h2',{id:'ck-h-quiz',class:'rv'},'Not sure which one? ',h('em',null,'Answer four questions.')),h('p',{class:'ck-sub rv'},'About a minute. Nothing you pick is saved or sent.')),
     h('div',{class:'ck-glass ck-quiz rv'},qbox)));
   /* ---------- chakra guide: color spectrum bar ---------- */
   let cur=5; const spec=h('div',{class:'ck-spec',role:'tablist','aria-label':'The seven chakras'}), panel=h('div',{class:'ck-cpanel',role:'tabpanel','aria-live':'polite'});

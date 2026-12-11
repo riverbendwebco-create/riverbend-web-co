@@ -3090,8 +3090,8 @@ function chakra(C){
       h('div',{class:'ck-opts'},q.o.map(o=>h('button',{type:'button',onclick:()=>{ picks[qi]=o[1]; qi++; drawQ(); const f=qbox.querySelector('button'); if(f&&qi<Q.length) f.focus({preventScroll:true}); }},o[0]))),
       qi>0?h('button',{type:'button',class:'ck-back',onclick:()=>{ qi--; picks.length=qi; drawQ(); }},'← Back'):''); };
   drawQ();
-  const secQuiz=h('section',{class:'ck-sec',id:'ck-quiz','aria-labelledby':'ck-h-quiz'},h('div',{class:'ck-wrap ck-split'},
-    h('div',{class:'ck-stick'},h('p',{class:'ck-kick'},'Find your reading'),h('h2',{id:'ck-h-quiz',class:'rv'},'Not sure which one? ',h('em',null,'Answer four questions.')),h('p',{class:'ck-sub rv'},'It takes about a minute, and nothing you pick is saved or sent anywhere.')),
+  const secQuiz=h('section',{class:'ck-sec',id:'ck-quiz','aria-labelledby':'ck-h-quiz'},h('div',{class:'ck-wrap ck-qz'},
+    h('div',{class:'ck-qz-h'},h('p',{class:'ck-kick'},'Find your reading'),h('h2',{id:'ck-h-quiz',class:'rv'},'Not sure which one? ',h('em',null,'Answer four questions.')),h('p',{class:'ck-sub rv'},'About a minute. Nothing you pick is saved or sent.')),
     h('div',{class:'ck-glass ck-quiz rv'},qbox)));
   /* ---------- chakra guide: color spectrum bar ---------- */
   let cur=5; const spec=h('div',{class:'ck-spec',role:'tablist','aria-label':'The seven chakras'}), panel=h('div',{class:'ck-cpanel',role:'tabpanel','aria-live':'polite'});
