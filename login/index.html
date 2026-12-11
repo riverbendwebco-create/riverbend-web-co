@@ -133,7 +133,7 @@ label.f{display:block;font-size:.8rem;color:var(--mut);margin:12px 0 5px}
 const $=s=>document.querySelector(s), A=window.RBAuth;
 const views=['vLogin','vCode','vEnroll','vRecovery','vSet','vForgot','vHome'];
 function show(v){ views.forEach(x=>$('#'+x).classList.toggle('hidden',x!==v)); const f=$('#'+v+' input:not([readonly])'); if(f) setTimeout(()=>f.focus(),50); }
-const next=(()=>{ const n=new URLSearchParams(location.search).get('next')||''; return /^\/(studio|leads|billing|sales)\/?$/.test(n)?n:''; })();
+const next=(()=>{ const n=new URLSearchParams(location.search).get('next')||''; return /^\/(studio|billing|sales)\/?$/.test(n)?n:''; })();
 const COMMON=['password','password1','password123','qwerty','letmein','welcome','iloveyou','riverbend','dubuque','123456789','1234567890','monkey','dragon','baseball','football','sunshine','princess','trustno1'];
 let pend=null, creds=null;
 function msg(id,t,ok){ const m=$(id); m.className='msg '+(ok?'ok':'err'); m.textContent=t; }
@@ -144,7 +144,7 @@ async function home(){
   if(!me.ok){ A.clear(); show('vLogin'); return; }
   if(next){ location.replace(next); return; }
   const u=me.user; $('#hName').textContent=u.name; $('#hRole').textContent=u.roleName; $('#hEmail').textContent=u.email;
-  const links=[['/sales/','Sales','Customers and commissions'],['/studio/','Studio','Website demos'],['/leads/','Leads','Find businesses']];
+  const links=[['/sales/','Sales','Customers and commissions'],['/studio/','Studio','Website demos']];
   if(u.role==='owner') links.push(['/billing/','Billing','Payments and launches']);
   $('#hNav').replaceChildren(...links.map(l=>{ const a=document.createElement('a'); a.href=l[0]; a.innerHTML='<b></b><span></span>'; a.firstChild.textContent=l[1]; a.lastChild.textContent=l[2]; return a; }));
   show('vHome');
