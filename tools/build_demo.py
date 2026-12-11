@@ -672,7 +672,7 @@ body.t-ck{background:#0A0914}
 @media (max-width:560px){.ck-rd{flex-basis:100%}.ck-tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.ck-bkcard{padding:16px 14px}.ck-bk-in{padding:0 14px}}
 @media (max-width:360px){.ck-tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* owner view */
-.ck-ownl{justify-self:start;background:none;border:0;padding:0;min-height:44px;color:var(--mu);font:700 .85rem var(--bf);text-decoration:underline;cursor:pointer}
+.ck-nav-r{display:flex;align-items:center;gap:6px;flex:none}@media (max-width:400px){.ck-nav-in{padding:5px 6px 5px 10px;gap:6px}.ck-brand{gap:7px;min-width:0}.ck-wm b{font-size:1.05rem}.ck-wm i{display:none}.ck-ownl{padding:0 9px;font-size:.78rem}.ck-nav-r .ck-btn.sm{padding:8px 13px}}.ck-ownl{background:none;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:0 12px;min-height:40px;color:#E7E3FF;font:700 .82rem var(--bf);cursor:pointer;white-space:nowrap}.ck-ownl:hover{background:rgba(255,255,255,.1)}
 .ck-ow-r{display:flex;align-items:center;gap:8px}.ck-ow-login{max-width:460px;padding-top:36px;padding-bottom:40px}.ck-ow-login h1{font-size:2rem;margin:0 0 6px}
 .ck-ow-in{padding-top:18px;padding-bottom:40px}.ck-ow-pv{margin:0 0 14px;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:rgba(255,255,255,.04);color:var(--mu);font-size:.88rem}
 .ck-ow-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.ck-ow-tab{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:800 .9rem var(--bf);cursor:pointer}.ck-ow-tab[aria-selected=true]{background:linear-gradient(120deg,#6A52DB,#8A5BC8);border-color:#fff}
