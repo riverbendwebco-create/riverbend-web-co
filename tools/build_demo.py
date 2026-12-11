@@ -2153,6 +2153,9 @@ body.t-ts{background:#131211;margin:0}
  .ts-grp{padding-top:10px}.ts-grp li{padding:3px 0}.ts-grp small{font-size:.78rem}
  .ts-mnote{font-size:.82rem}}
 @media (max-width:420px){.ts-form{grid-template-columns:1fr}.ts-form .ts-f:nth-child(n){grid-column:1/-1}.ts-pit{grid-template-columns:96px 1fr}.ts-logo-l{max-width:86px}.ts-btn{padding:12px 22px}}
+.ts-sl figcaption b{display:block;font-weight:500}.ts-rv{display:block;margin-top:8px;max-width:62ch;font-family:var(--bd);text-transform:none;letter-spacing:0;font-size:.98rem;line-height:1.45;color:#F1EEE8;border-left:4px solid var(--yl);padding-left:12px}.ts-rv i{display:block;font-style:normal;font-family:var(--hd);text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;color:var(--yl);margin-bottom:2px}
+.ts-revnote{margin:0;padding:0 16px 8px;text-align:center;font-size:.78rem;color:var(--mut)}.ts-revnote a{color:var(--yl)}
+@media (max-width:520px){.ts-rv{font-size:.86rem;margin-top:5px}.ts-rv i{font-size:.7rem}}
 @media (prefers-reduced-motion:reduce){.ts .rv.rv-in{opacity:1;transform:none;transition:none}}
 @media (prefers-reduced-motion:reduce){.ts-sl{transition:none}}
 /* Kalmes marketing theme */
