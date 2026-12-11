@@ -904,6 +904,26 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .ck-hd-k{font-size:1.2rem;margin-bottom:12px}}
 /* phone brand keeps its city line */
 @media (max-width:700px){.ck-nav .ck-wm i{display:block;font-size:.62rem;letter-spacing:.2em;margin-top:2px}.ck-nav .ck-wm b{font-size:.8rem}}
+/* hero: photo is the background, text on the left */
+.ck-hero.hd{position:relative;min-height:600px;display:flex;align-items:center;padding:56px 0;color:#fff;background:linear-gradient(90deg,rgba(18,6,46,.94) 0%,rgba(18,6,46,.86) 32%,rgba(18,6,46,.45) 55%,rgba(18,6,46,0) 78%),var(--hero,none) left 0 top 14%/112% auto no-repeat,#12062E}
+.ck-hero.hd .ck-hd-g{display:block;width:100%;box-sizing:border-box;text-align:left}
+.ck-hd-t{max-width:560px;display:block}
+.ck-hd-k{color:#F1C46B;font:600 1.15rem var(--hf);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.ck-hero.hd h1{color:#fff;font-size:clamp(2.8rem,5.4vw,4.4rem);margin:0 0 14px;line-height:1.02}#ck-top h1 em{color:#E3C4FF}
+.ck-hd-p{color:#EDE6FF;font-size:1.15rem;line-height:1.6;margin:0 0 22px;max-width:480px}
+.ck-hd-addr{display:flex;align-items:flex-start;gap:12px;background:none;border:0;box-shadow:none;padding:0;margin:0 0 26px;max-width:none;color:#fff;text-decoration:none}
+.ck-hd-addr svg{color:#F1C46B;flex:none;margin-top:2px}.ck-hd-addr b{display:block;color:#fff;font:700 1.3rem var(--bf)}.ck-hd-addr small{display:block;margin-top:2px;color:#F1C46B;font:600 1rem var(--bf);text-decoration:underline;text-underline-offset:4px}
+.ck-hd-b{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.ck-hd-l{color:#fff;border-bottom:2px solid #F1C46B}
+.ck-hd-hrs{display:flex;align-items:center;gap:8px;margin:24px 0 0;font:italic 400 1.15rem 'Cormorant Garamond',serif;color:#E6D6FF}
+.ck-hero.hd .ck-rev{right:max(24px,calc((100% - 1180px)/2 + 24px));left:auto;bottom:34px;margin:0;width:min(320px,86%)}
+@media (max-width:900px){.ck-hero.hd .ck-rev{right:auto;left:18px;bottom:auto;position:relative;margin:22px 18px 0;width:auto;max-width:340px}}
+@media (max-width:700px){
+.ck-hero.hd{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:calc(100svh - 100px);padding:26px 0 24px;background:linear-gradient(180deg,rgba(18,6,46,.9) 0,rgba(18,6,46,.55) 26%,rgba(18,6,46,.05) 42%,rgba(18,6,46,.7) 62%,rgba(18,6,46,.96) 100%),var(--hero,none) 50% 0/auto 100% no-repeat,#12062E}
+.ck-hero.hd .ck-hd-g{flex:1;display:flex}.ck-hd-t{display:flex;flex-direction:column;justify-content:space-between;width:100%;max-width:none;min-height:560px}
+.ck-hd-k{font-size:.85rem;margin-bottom:10px}.ck-hero.hd h1{font-size:2.7rem;margin:0}
+.ck-hd-p{font-size:1rem;margin-bottom:16px}.ck-hd-addr b{font-size:1.15rem}.ck-hd-addr{margin-bottom:20px}
+.ck-hd-b{flex-direction:column;align-items:stretch;gap:14px}.ck-hd-b .ck-btn{width:100%;text-align:center;justify-content:center}.ck-hd-l{align-self:flex-start}
+.ck-hd-hrs{margin-top:18px;font-size:1.1rem}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
