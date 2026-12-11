@@ -344,7 +344,7 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
       <div class="filters">
         <input class="i" id="q" type="search" placeholder="Search by business or city" aria-label="Search demos">
         <select class="i" id="fSort" aria-label="Sort demos"><option value="new">Newest first</option><option value="name">Name A to Z</option><option value="city">City</option><option value="status">Status</option></select>
-        <select class="i" id="fGroup" aria-label="Group demos"><option value="stype">Group: status, then business type</option><option value="type">Group: business type</option><option value="status">Group: status</option><option value="state">Group: location (state)</option><option value="">No grouping</option></select>
+        <select class="i" id="fGroup" aria-label="Group demos"><option value="sttype">Group: state, then business type</option><option value="state">Group: state</option><option value="stype">Group: status, then business type</option><option value="type">Group: business type</option><option value="status">Group: status</option><option value="">No grouping</option></select>
       </div>
       <div id="cards" class="dlist"></div>
     </section>
@@ -646,7 +646,14 @@ function renderCards(){
   const cnt=(k,n,cls)=>el('div',{class:cls},document.createTextNode(k),el('span',{class:'n',text:String(n)}));
   const typeSort=(a,b)=>{ const i=TYPE_ORDER.indexOf(a),j=TYPE_ORDER.indexOf(b); return (i<0?99:i)-(j<0?99:j); };
   const bucket=(arr,fn)=>{ const m=new Map(); arr.forEach(d=>{ const k=fn(d); if(!m.has(k)) m.set(k,[]); m.get(k).push(d); }); return m; };
-  if(grp==='stype'){
+  if(grp==='sttype'){
+    const m=bucket(list,stateOf);
+    [...m.keys()].sort((a,b)=>a==='No state'?1:b==='No state'?-1:a.localeCompare(b)).forEach(k=>{
+      out.push(cnt(k,m.get(k).length,'dgroup big'));
+      const t=bucket(m.get(k),bizType);
+      [...t.keys()].sort(typeSort).forEach(tk=>{ out.push(cnt(tk,t.get(tk).length,'dgsub')); t.get(tk).forEach(d=>out.push(demoRow(d))); });
+    });
+  } else if(grp==='stype'){
     const m=bucket(list,stOf);
     [...m.keys()].sort((a,b)=>ST_ORDER.indexOf(a)-ST_ORDER.indexOf(b)).forEach(k=>{
       out.push(cnt(k,m.get(k).length,'dgroup big'));
