@@ -981,18 +981,19 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 @media (prefers-reduced-motion:reduce){.mn-pill{transition:none}}
 .mn-nav-in .mn-links{margin-left:auto;margin-right:10px}
 .mn .mn-sec-r{padding-top:46px;padding-bottom:46px}
-.mn .mn-sec-r .mn-pwrap{max-width:860px;margin-top:22px}
-.mn .mn-pstage{position:relative;aspect-ratio:16/7;overflow:hidden;border:1px solid rgba(231,185,79,.45);background:#120b07}
+.mn .mn-sec-r .mn-pwrap{max-width:760px;margin-top:22px}
+.mn .mn-pstage{position:relative;height:360px;overflow:hidden;border:1px solid rgba(231,185,79,.45);background:#120b07}
 .mn .mn-ps{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .mn .mn-ps.on{opacity:1;pointer-events:auto}
-.mn .mn-ps img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;border:0}
+.mn .mn-ps::before{content:'';position:absolute;inset:-30px;background:var(--u) center/cover;filter:blur(26px) brightness(.5)}
+.mn .mn-ps img{position:relative;display:block;height:100%;width:auto;max-width:100%;margin:0 auto;object-fit:contain;border:0}
 .mn .mn-ps figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;background:linear-gradient(to top,rgba(10,6,3,.92),rgba(10,6,3,0));display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;border:0;margin:0}
 .mn .mn-ps figcaption b{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;color:#F0C04F;margin:0}
 .mn .mn-ps figcaption span{font-family:'Barlow','Oswald',sans-serif;font-size:1rem;color:#F1E8D6}
 .mn .mn-pdots{display:flex;gap:8px;margin-top:12px}
 .mn .mn-pdots button{width:34px;height:4px;padding:0;border:0;background:rgba(246,235,212,.28);cursor:pointer}
 .mn .mn-pdots button.on{background:#F0C04F}
-@media (max-width:700px){.mn .mn-pstage{aspect-ratio:4/3}.mn .mn-ps figcaption{padding:36px 14px 12px}.mn .mn-sec-r{padding-top:34px;padding-bottom:34px}}
+@media (max-width:700px){.mn .mn-pstage{height:auto;aspect-ratio:4/3}.mn .mn-ps figcaption{padding:36px 14px 12px}.mn .mn-sec-r{padding-top:34px;padding-bottom:34px}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
