@@ -3031,8 +3031,7 @@ function chakra(C){
   const links=[['ck-about','About'],['ck-read','Services'],['ck-quiz','Find yours'],['ck-visit','Contact']];
   const nav=h('header',{class:'ck-nav'},h('div',{class:'ck-nav-in'},
     h('a',{class:'ck-brand',href:'#ck-top',onclick:go('ck-top'),'aria-label':name+' home'},mark(),h('span',{class:'ck-wm'},h('b',null,'Psychic Chakra Center'),h('i',null,cityShort+', Iowa'))),
-    h('nav',{class:'ck-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1]))),
-    h('div',{class:'ck-nav-r'},h('button',{type:'button',class:'ck-ownl',onclick:e=>openOwner(e.currentTarget)},'Owner login'),h('a',{class:'ck-btn pri sm',href:'#ck-read',onclick:go('ck-read')},'Book'))));
+    h('div',{class:'ck-nav-r'},h('nav',{class:'ck-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1]))),h('a',{class:'ck-btn pri sm',href:'#ck-read',onclick:go('ck-read')},'Book'))));
   /* ---------- hero: text on the left, a large glowing aura on the right ---------- */
   const star=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('class','ck-star4'); v.setAttribute('aria-hidden','true'); v.innerHTML='<path d="M12 1c.6 6.400 4.600 10.400 11 11-6.400.6-10.400 4.600-11 11-.6-6.400-4.600-10.400-11-11C7.400 11.400 11.400 7.400 12 1z" fill="currentColor"/>'; return v; };
   /* ---------- pop up reviews (add more to CK_REV and they take turns) ---------- */
@@ -3259,7 +3258,7 @@ function chakra(C){
   const sIc=(k)=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('width','22'); v.setAttribute('height','22'); v.setAttribute('fill','none'); v.setAttribute('stroke','currentColor'); v.setAttribute('stroke-width','1.7'); v.setAttribute('stroke-linecap','round'); v.setAttribute('stroke-linejoin','round'); v.setAttribute('aria-hidden','true');
     v.innerHTML=k==='ig'?'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>':'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>'; return v; };
   const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap ck-foot-g'},
-    h('nav',{class:'ck-fl','aria-label':'Footer'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1])),h('a',{href:'#ck-faq',onclick:go('ck-faq')},'Questions'),h('button',{type:'button',class:'ck-fowner',onclick:e=>openOwner(e.currentTarget)},'Owner login')),
+    h('nav',{class:'ck-fl','aria-label':'Footer'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1])),h('a',{href:'#ck-faq',onclick:go('ck-faq')},'Questions')),
     h('div',{class:'ck-soc'},[C.ig?h('a',{href:C.ig,target:'_blank',rel:'noopener','aria-label':'Instagram'},sIc('ig')):null,x.tiktok?h('a',{href:x.tiktok,target:'_blank',rel:'noopener','aria-label':'TikTok'},sIc('tt')):null])),
     h('div',{class:'ck-wrap'},h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
   return h('div',{class:'ck'},nav,h('main',null,hero,secAbout,secRead,secQuiz,secCh,secFaq,secVisit),foot);
