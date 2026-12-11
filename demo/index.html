@@ -1183,6 +1183,27 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 }
 /* wide screens: taller hero, photo scaled to the width so it is not a nose close up */
 @media (min-width:1500px){.ck-hero.hd{min-height:min(84vh,900px);background:linear-gradient(90deg,rgba(18,6,46,.95) 0%,rgba(18,6,46,.88) 30%,rgba(18,6,46,.5) 48%,rgba(18,6,46,0) 68%),var(--hero,none) center 12%/cover no-repeat,#12062E}}
+/* hero: the WHOLE photo is visible (never cropped), over a dark blurred copy of itself */
+.ck-hero.hd{--pw:calc(clamp(620px,50vw,860px)*.9);--pr:max(3%,calc((100% - 1180px)/2));background:#12062E;min-height:clamp(620px,50vw,860px);overflow:hidden;isolation:isolate}
+.ck-hero.hd::before{content:"";position:absolute;inset:-60px;z-index:-2;background:linear-gradient(90deg,rgba(18,6,46,.82),rgba(18,6,46,.5) 55%,rgba(18,6,46,.7)),var(--hero,none) center/cover no-repeat;filter:blur(40px) saturate(1.1)}
+.ck-hero.hd::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:var(--pr);width:var(--pw);background:var(--hero,none) center/contain no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 92%,transparent 100%)}
+.ck-hero.hd .ck-hd-g{position:relative;z-index:1}
+.ck-hero.hd .ck-hd-t{text-shadow:0 2px 14px rgba(18,6,46,.8)}
+.ck .ck-hero.hd .ck-rev{position:absolute;left:calc(100% - var(--pr) - var(--pw) + 8px);right:auto;bottom:28px;margin:0;width:250px;padding:12px 14px 10px}
+.ck .ck-hero.hd .ck-rev-q{font-size:1rem;margin-bottom:6px}.ck .ck-hero.hd .ck-rev small{margin-top:4px}
+@media (max-width:1100px){.ck-hero.hd{--pw:calc(clamp(620px,50vw,860px)*.82);--pr:1%}}
+@media (max-width:900px){
+.ck-hero.hd{min-height:0;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.ck-hero.hd::after{top:235px;bottom:auto;left:50%;right:auto;width:min(100%,560px);height:calc(min(100vw,560px)*1.11);transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.ck-hero.hd .ck-hd-t{display:flex;flex-direction:column;max-width:none}
+.ck-hero.hd .ck-hd-top,.ck-hero.hd .ck-hd-bot{display:contents}
+.ck-hero.hd .ck-hd-hrs{order:0;margin:0 0 12px;font:600 .95rem var(--hf);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.ck-hero.hd .ck-hd-k{display:none}.ck-hero.hd h1{order:1;margin:0}
+.ck-hero.hd .ck-hd-p{order:2;margin-top:calc(min(100vw,560px)*1.11 + 62px);padding-top:0}
+.ck-hero.hd .ck-hd-addr{order:3}.ck-hero.hd .ck-hd-b{order:4}.ck-hero.hd .ck-hd-l{display:none}
+.ck .ck-hero.hd .ck-rev{position:relative;left:auto;bottom:auto;margin:22px 18px 0;width:auto;max-width:340px;order:5}
+}
+@media (max-width:700px){.ck-hero.hd{padding:26px 0 24px}.ck-hero.hd::after{top:200px}.ck-hero.hd .ck-hd-p{margin-top:calc(min(100vw,560px)*1.11 + 40px)}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
