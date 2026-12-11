@@ -3021,7 +3021,7 @@ function chakra(C){
   const nav=h('header',{class:'ck-nav'},h('div',{class:'ck-nav-in'},
     h('a',{class:'ck-brand',href:'#ck-top',onclick:go('ck-top'),'aria-label':name+' home'},mark(),h('span',{class:'ck-wm'},h('b',null,'Psychic Chakra'),h('i',null,'Center · '+cityShort))),
     h('nav',{class:'ck-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1]))),
-    h('a',{class:'ck-btn pri sm',href:'#ck-book',onclick:go('ck-book')},'Book')));
+    h('div',{class:'ck-nav-r'},h('button',{type:'button',class:'ck-ownl',onclick:e=>openOwner(e.currentTarget)},'Owner login'),h('a',{class:'ck-btn pri sm',href:'#ck-book',onclick:go('ck-book')},'Book'))));
   /* ---------- hero (centered, aura behind) ---------- */
   const aura=(()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','-100 -100 200 200'); s.setAttribute('class','ck-aura'); s.setAttribute('role','img'); s.setAttribute('aria-label','Seven glowing chakra colors in rings around a center point');
     s.innerHTML='<defs><radialGradient id="ckg"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#B7A6FF" stop-opacity=".5"/><stop offset="1" stop-color="#7C6CFF" stop-opacity="0"/></radialGradient></defs><circle r="30" fill="url(#ckg)"/>'+CK_CH.slice().reverse().map((c,i)=>'<circle class="ck-ring r'+i+'" r="'+(26+i*10)+'" fill="none" stroke="#A9A0E8" stroke-width="'+(1.2+i*.12)+'" stroke-dasharray="'+(i%2?'2 7':'40 14')+'" opacity=".5"/>').join(''); return s; })();
@@ -3250,7 +3250,7 @@ function chakra(C){
     h('div',{class:'ck-days rv',role:'list','aria-label':'Opening hours'},DAYS.map((d,i)=>h('div',{class:'ck-day'+(i===today?' now':''),role:'listitem'},h('b',null,d.slice(0,3)),h('span',null,C.hours[i]||'Closed'),i===today?h('em',null,'Today'):null))),
     h('div',{class:'ck-glass ck-where rv'},h('address',null,h('b',null,name),h('span',null,C.addr+', '+C.city+' 52001')),
       h('div',{class:'ck-cta'},call('pri sm','Call '+C.phoneTxt),C.maps?h('a',{class:'ck-btn gh sm',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null,C.email?h('a',{class:'ck-btn gh sm',href:'mailto:'+C.email},'Email'):null))));
-  const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap'},h('b',null,name),h('span',null,addrTxt+' · '+C.phoneTxt),h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.'),h('button',{type:'button',class:'ck-ownl',onclick:e=>openOwner(e.currentTarget)},'Owner login')));
+  const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap'},h('b',null,name),h('span',null,addrTxt+' · '+C.phoneTxt),h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
   return h('div',{class:'ck'},nav,h('main',null,hero,secRead,secBook,secQuiz,secVisit,secAbout,secCh,secFaq),foot);
 }
 /* ===== Kalmes Restaurant & Catering: small-town family restaurant, Luxembourg heritage ===== */
