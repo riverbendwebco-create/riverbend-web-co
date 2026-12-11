@@ -2240,6 +2240,45 @@ body.t-ch{background:#fff;margin:0}
 .ch-mapw iframe{display:block;width:100%;height:340px;border:0}
 .ch-mapbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:var(--br);color:#fff}.ch-mapbar span{margin-right:auto;font-weight:700}
 @media (max-width:960px){.ch-tl{grid-template-columns:1fr;gap:4px;padding-left:6px}.ch-tl::before{left:13px;right:auto;top:8px;bottom:8px;width:3px;height:auto}.ch-tl-i{text-align:left;padding:0 0 14px 40px}.ch-tl-i::before{position:absolute;left:0;top:2px;margin:0}.ch-mapw iframe{height:260px}.ch-mapbar span{flex:1 1 100%}.ch-pdf .ch-btn{flex:1 1 100%}}
+/* ===== Marketing: Country Heights theme ===== */
+.mk-countryheights{font-family:'Mulish',system-ui,sans-serif;background:#2B1A15;color:#fff;font-weight:500}
+.mk-countryheights .mp-bar{background:#1F120E;border-bottom:5px solid #E5AE2C}
+.mk-countryheights .mp-brand{color:#fff;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.4rem;text-transform:uppercase}
+.mk-countryheights .mp-back{color:#E5AE2C;font-weight:700}
+.mk-countryheights .mp-cover{background:#1F120E;border-bottom:6px solid #E5AE2C}
+.mk-countryheights h1,.mk-countryheights h3,.mk-countryheights .mp-label,.mk-countryheights .mo-price b{font-family:'Playfair Display',Georgia,serif;font-weight:700;text-transform:uppercase}
+.mk-countryheights .mp-cover h1{color:#fff;line-height:1}
+.mk-countryheights .mp-eyebrow{color:#E5AE2C;font-family:'Mulish',system-ui,sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.mk-countryheights .mp-cover p{color:#d8d8d8}
+.mk-countryheights .mp-meta dt{color:#CDBFB8}
+.mk-countryheights .mp-label{border-top:3px solid #E5AE2C;color:#fff;font-size:1.9rem}
+.mk-countryheights .mp-label span,.mk-countryheights .mo-num{color:#E5AE2C;font-weight:700}
+.mk-countryheights .mp-sub{color:#CDBFB8}
+.mk-countryheights .mo-list{border-top:0;display:grid;gap:16px;margin-top:14px}
+.mk-countryheights .mo-item{background:#3A241D;border:2px solid #5A3A2E;border-radius:0;padding:26px 28px;border-left:6px solid #E5AE2C}
+.mk-countryheights .mo-body h3{color:#fff;font-size:clamp(2rem,4vw,3rem);line-height:1}
+.mk-countryheights .mo-what,.mk-countryheights .mo-more li{color:#d8d8d8}
+.mk-countryheights .mo-more li::before{background:#E5AE2C;border-radius:0}
+.mk-countryheights .mo-price b{color:#E5AE2C;font-size:3rem}
+.mk-countryheights .mo-price span{color:#e8e8e8}
+.mk-countryheights .mo-alt{background:#1F120E;border:2px solid #E5AE2C;border-radius:0}
+.mk-countryheights .mo-alt em{color:#E5AE2C}
+.mk-countryheights .mo-alt strong{color:#fff}
+.mk-countryheights .mo-ex{background:#1F120E;border-left:5px solid #E5AE2C;border-radius:0}
+.mk-countryheights .mo-ex span{color:#E5AE2C}
+.mk-countryheights .mo-ex p{color:#e8e8e8}
+.mk-countryheights .mp-fine{color:#CDBFB8}
+@media (max-width:700px){.mk-countryheights .mo-item{padding:22px 18px}.mk-countryheights .mp-brand{font-size:1.1rem;white-space:nowrap}.mk-countryheights .mp-back{white-space:nowrap;font-size:.9rem}}
+/* Country Heights deal pricing */
+.mk-countryheights .mo-has2 .mo-opt{border:2px solid #5A3A2E;border-radius:0;background:#2B1A15}.mk-countryheights .mo-has2 .mo-opt:nth-child(2){border:2px solid #E5AE2C;background:#1F120E}
+.mk-countryheights .mo-opt em{color:#E5AE2C;font-weight:800}.mk-countryheights .mo-deal .mo-was{color:#CDBFB8;text-decoration-color:#E5AE2C}.mk-countryheights .mo-deal .mo-sv{color:#E5AE2C;font-weight:800}
+.mk-countryheights .mo-badge{background:#E5AE2C;color:#2B1A15;border-radius:0}
+.mk-countryheights .mo-opt small,.mk-countryheights .mo-opt span{color:#EFE6E1}.mk-countryheights .mo-opt b{color:#E5AE2C}
+.mk-countryheights .mo-list{grid-template-columns:minmax(0,1fr)}.mk-countryheights .mo-item *{min-width:0;overflow-wrap:anywhere}
+.mk-countryheights .mp-cover h1{overflow-wrap:anywhere}
+@media (max-width:700px){.mk-countryheights .mo-price b{font-size:2.1rem;white-space:normal}.mk-countryheights .mo-body h3{font-size:2rem}}
+@media (max-width:420px){.mk-countryheights .mp-brand{font-size:.95rem;letter-spacing:.02em;white-space:normal}.mk-countryheights .mp-back{font-size:.8rem;white-space:normal;text-align:right}}
+.mk-countryheights h1,.mk-countryheights h3,.mk-countryheights .mp-label,.mk-countryheights .mp-brand{text-transform:none}.mk-countryheights .mp-cover h1{line-height:1.08}
 /* ===== Marketing: Trackside theme ===== */
 .mk-trackside{font-family:'Archivo',system-ui,sans-serif;background:#131211;color:#fff;font-weight:500}
 .mk-trackside .mp-bar{background:#000;border-bottom:5px solid #FFC20E}
