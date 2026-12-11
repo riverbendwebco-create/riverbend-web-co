@@ -12984,7 +12984,7 @@ function kalmes(C){
     if(!was||focus){ panels[k].hidden=false; pickBtns[k].setAttribute('aria-expanded','true'); pickBtns[k].classList.add('on'); } };
   window.klOpenPick=k=>{ openPick(k,true); go('kl-cat'); };
   const cat=h('section',{class:'kl-sec dark',id:'kl-cat','aria-labelledby':'kl-h-cat'},h('div',{class:'kl-wrap'},
-    h('h2',{id:'kl-h-cat',class:'rv'},'Catering and banquets'),
+    h('h2',{id:'kl-h-cat',class:'rv'},'Need Catering Or Rent A Banquet Room?'),
     h('p',{class:'kl-sub rv'},'Planning a get-together? Pick what you need and the details open right here.'),
     h('div',{class:'kl-pick'},pickOpts.map(o=>{ const b=h('button',{type:'button',class:'kl-pk',id:'kl-pk-'+o[0],'aria-expanded':'false','aria-controls':'kl-pp-'+o[0],onclick:()=>openPick(o[0])},
         h('span',{class:'kl-pk-t'},h('b',null,o[1]),h('i',null,o[2])),h('span',{class:'kl-pk-d'},o[3]),h('span',{class:'kl-pk-c','aria-hidden':'true'},'')); pickBtns[o[0]]=b; return b; })),
