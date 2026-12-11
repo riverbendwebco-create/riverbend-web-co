@@ -824,6 +824,12 @@ a.ck-hd-addr:hover{border-color:#7A2FC0}
 .ck-rev-x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;color:#1B0F3A;font-size:1.4rem;cursor:pointer}
 @media (max-width:900px){.ck-rev{left:50%;margin-left:min(-125px,-41%);bottom:10px;width:min(290px,82%);padding:12px 14px 10px}.ck-rev-q{font-size:1rem;margin-bottom:6px}.ck-rev small{margin-top:4px}.ck-hd-addr{max-width:none}}
 @media (prefers-reduced-motion:reduce){.ck-rev.in{transition:none}}
+/* footer: one slim row */
+.ck-foot{padding:18px 0 16px}.ck-foot .ck-foot-g{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ck-fl{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 22px;align-items:center}.ck-fl a{padding:8px 0;min-height:44px}
+.ck-soc{display:flex;gap:10px;margin:0 0 0 auto}.ck-soc a{width:44px;height:44px;padding:0;justify-content:center;border:1px solid #4A3A7A;border-radius:2px;color:#D6CCF0}.ck-soc a:hover{background:#7A45B8;border-color:#7A45B8;color:#fff}
+.ck-foot small{margin:6px auto 0}
+@media (max-width:900px){.ck-soc{margin:0}.ck-foot .ck-foot-g{flex-direction:column;justify-content:center;gap:6px}.ck-fl{display:flex;justify-content:center;text-align:center;gap:0 18px}.ck-ctl1:last-child{display:flex}.ck-ctgrid>.ck-ctl1:first-child,.ck-ctl1{text-align:center;align-items:center}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}

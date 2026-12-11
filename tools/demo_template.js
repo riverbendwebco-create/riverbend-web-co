@@ -3250,14 +3250,15 @@ function chakra(C){
   const secVisit=h('section',{class:'ck-sec ck-contact',id:'ck-visit','aria-labelledby':'ck-h-visit'},h('div',{class:'ck-wrap'},
     h('div',{class:'ck-center'},h('h2',{id:'ck-h-visit',class:'rv'},'Call us for booking and appointments'),h('p',{class:'ck-sub2 rv'},'Open every day, '+(C.hours[0]||'9am - 9pm'))),
     h('div',{class:'ck-ctgrid rv'},
-      h('address',{class:'ck-ctl1'},h('b',null,'Visit us at'),h('span',null,C.addr),h('span',null,C.city+' 52001'),C.maps?h('a',{href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null),
+      h('address',{class:'ck-ctl1'},h('b',null,'Visit us'),h('span',null,C.addr),h('span',null,C.city+' 52001'),C.maps?h('a',{href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null),
       h('div',{class:'ck-badge'},phoneBadge(),h('div',{class:'ck-badget'},h('small',null,'Call or text Rose'),C.tel?h('a',{href:C.tel},C.phoneTxt):h('span',null,C.phoneTxt))),
-      h('div',{class:'ck-ctl1'},h('b',null,'Hours'),h('span',null,'Every day'),h('span',null,C.hours[today]||C.hours[0]||'9am - 9pm'),C.email?h('a',{href:'mailto:'+C.email},C.email):null)),
+      h('div',{class:'ck-ctl1'},h('b',null,'Write to us'),C.email?h('a',{href:'mailto:'+C.email},C.email):null)),
     h('div',{class:'ck-cta c'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'Book a reading'))));
+  const sIc=(k)=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('width','22'); v.setAttribute('height','22'); v.setAttribute('fill','none'); v.setAttribute('stroke','currentColor'); v.setAttribute('stroke-width','1.7'); v.setAttribute('stroke-linecap','round'); v.setAttribute('stroke-linejoin','round'); v.setAttribute('aria-hidden','true');
+    v.innerHTML=k==='ig'?'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>':'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>'; return v; };
   const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap ck-foot-g'},
-    h('nav',{class:'ck-fl','aria-label':'Footer'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1])),h('a',{href:'#ck-faq',onclick:go('ck-faq')},'Questions')),
-    h('div',{class:'ck-fc'},mark(),h('b',null,name),h('div',{class:'ck-soc'},[C.ig?h('a',{href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null,x.tiktok?h('a',{href:x.tiktok,target:'_blank',rel:'noopener'},'TikTok'):null]),h('button',{type:'button',class:'ck-fowner',onclick:e=>openOwner(e.currentTarget)},'Owner login')),
-    h('div',{class:'ck-fr'},h('span',null,addrTxt),h('span',null,C.phoneTxt),C.email?h('a',{href:'mailto:'+C.email},C.email):null)),
+    h('nav',{class:'ck-fl','aria-label':'Footer'},links.map(l=>h('a',{href:'#'+l[0],onclick:go(l[0])},l[1])),h('a',{href:'#ck-faq',onclick:go('ck-faq')},'Questions'),h('button',{type:'button',class:'ck-fowner',onclick:e=>openOwner(e.currentTarget)},'Owner login')),
+    h('div',{class:'ck-soc'},[C.ig?h('a',{href:C.ig,target:'_blank',rel:'noopener','aria-label':'Instagram'},sIc('ig')):null,x.tiktok?h('a',{href:x.tiktok,target:'_blank',rel:'noopener','aria-label':'TikTok'},sIc('tt')):null])),
     h('div',{class:'ck-wrap'},h('small',null,'Psychic readings and energy healing are for spiritual guidance and personal reflection, not medical, legal or financial advice.')));
   return h('div',{class:'ck'},nav,h('main',null,hero,secAbout,secRead,secQuiz,secCh,secFaq,secVisit),foot);
 }
