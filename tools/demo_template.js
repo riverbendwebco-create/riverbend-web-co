@@ -115,6 +115,7 @@ function build(d){
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='countryheights'){ document.body.className='t-ch'; const pg=countryheights(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='trackside'){ document.body.className='t-ts'; const pg=trackside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='kalmes'){ document.body.className='t-kl'; const pg=kalmes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -3695,6 +3696,83 @@ function countryheights(C){
 }
 function addrLine(C){ return [C.addr,'Hazel Green, WI 53811'].filter(Boolean).join(', '); }
 
+/* ===== Mecca Cafe (late-night neighborhood bar, West Harrison IN) ===== */
+const MC_NOTES=[
+  ['Regulars who feel like family','Reviewers describe a friendly crowd where the bartenders know people by name and newcomers are welcome.'],
+  ['Family owned','Customers call it a family-owned neighborhood bar, and they have good things to say about the owner too.'],
+  ['Gives back','Neighbors say Mecca does a lot for the community, including a free food Sunday.'],
+  ['Easy on the wallet','Reviewers mention inexpensive food, cheap drinks and a good beer selection.']];
+function mcClock(){ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()); let H=+p.find(q=>q.type==='hour').value; const M=+p.find(q=>q.type==='minute').value; if(H===24) H=0; return H*60+M; }
+function mcParse(t){ const m=String(t||'').match(/(\d{1,2})(?::(\d\d))?\s*(am|pm)\s*-\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)/i); if(!m) return null; const f=(a,b,c)=>{ let hh=(+a)%12; if(/pm/i.test(c)) hh+=12; return hh*60+(+b||0); }; const s=f(m[1],m[2],m[3]); let e=f(m[4],m[5],m[6]); if(e<=s) e+=1440; return [s,e]; }
+function mcLbl(t){ return String(t||'').replace(/:00/g,'').replace(/\s*-\s*/,' to '); }
+function mcSeo(C){
+  const name='Mecca Cafe', x=C.x||{};
+  const title='Mecca Cafe | Neighborhood Bar and Grill in West Harrison, Indiana';
+  const desc='Mecca Cafe is a family-owned neighborhood bar and grill at 103 N State Street in West Harrison, Indiana, next to Harrison, Ohio. Open every day from 11am to 3am. Call '+C.phoneTxt+'.';
+  document.title=title;
+  const meta=(a,k,v)=>{ let m=document.head.querySelector('meta['+a+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(a,k); document.head.append(m); } m.setAttribute('content',v); };
+  meta('name','description',desc); meta('property','og:title',title); meta('property','og:description',desc); meta('property','og:type','restaurant'); meta('property','og:site_name',name); meta('name','geo.region','US-IN'); meta('name','geo.placename','West Harrison');
+  const w=mcParse(C.hours[0]); const f=n=>String(Math.floor((n%1440)/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  const ld={'@context':'https://schema.org','@type':['BarOrPub','Restaurant'],name,description:desc,telephone:C.tel?C.tel.replace('tel:',''):undefined,
+    address:{'@type':'PostalAddress',streetAddress:C.addr,addressLocality:'West Harrison',addressRegion:'IN',postalCode:String(x.zip||'47060'),addressCountry:'US'},
+    geo:x.lat&&x.lng?{'@type':'GeoCoordinates',latitude:+x.lat,longitude:+x.lng}:undefined,paymentAccepted:'Visa, Mastercard, Discover, American Express',
+    openingHoursSpecification:w?DAYS.map(d=>({'@type':'OpeningHoursSpecification',dayOfWeek:d,opens:f(w[0]),closes:f(w[1])})):undefined};
+  let s=document.getElementById('mc-ld'); if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id='mc-ld'; document.head.append(s); } s.textContent=JSON.stringify(ld);
+}
+function mecca(C){
+  const x=C.x||{}, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HEARTH=((x.hearth)||new URLSearchParams(location.search).get('hearth')||'').replace(/\/$/,'');
+  if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.appendChild(s); }
+  mcSeo(C);
+  const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
+  const pos=n=>((n<360?n+1440:n)-360)/1440*100;
+  const now=mcClock(), win=mcParse(C.today)||mcParse(C.hours[0]);
+  const isOpen=!!win&&((now>=win[0]&&now<win[1])||(now+1440>=win[0]&&now+1440<win[1]));
+  const clk=n=>{ n=n%1440; const H=Math.floor(n/60), M=n%60; return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?'am':'pm'); };
+  const statTxt=!win?'':isOpen?'Open now, until '+clk(win[1]):'Closed now, opens at '+clk(win[0]);
+  const bar=(w,marker,ticks)=>{ const seg=w?h('i',{class:'mc-seg',style:'left:'+pos(w[0])+'%;width:'+Math.min((w[1]-w[0])/1440*100,100-pos(w[0]))+'%'}):null;
+    return h('div',{class:'mc-bar','aria-hidden':'true'},h('div',{class:'mc-track'},seg,marker?h('b',{class:'mc-now',style:'left:'+pos(now)+'%'}):null),
+      ticks?h('div',{class:'mc-ticks'},['6a','9a','12p','3p','6p','9p','12a','3a','6a'].map((t,i)=>h('span',{class:i%2?'mc-t2':null},t))):null); };
+  const call=(cls,label)=>C.tel?h('a',{class:'mc-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
+  const nav=h('header',{class:'mc-nav'},h('div',{class:'mc-wrap mc-nav-in'},
+    h('a',{class:'mc-logo',href:'#',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},'MECCA CAFE'),
+    h('nav',{class:'mc-links','aria-label':'Sections'},[['mc-says','Neighbors'],['mc-hours','Hours'],['mc-visit','Visit'],['mc-hello','Say hello']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    call('mc-b-sm','Call')));
+  const hero=h('section',{class:'mc-hero'},h('div',{class:'mc-wrap mc-hero-in'},
+    h('p',{class:'mc-kick'},'West Harrison, Indiana'),
+    h('h1',{class:'mc-sign'},h('span',null,'Mecca'),h('b',null,'Cafe')),
+    h('p',{class:'mc-sub'},'Your neighborhood bar and grill. Open every day, ',h('em',null,mcLbl(C.hours[0]||'11am - 3am')),'.'),
+    h('div',{class:'mc-dial'},bar(win,true,true),h('p',{class:'mc-stat'},h('i',{class:'mc-dot'+(isOpen?' on':'')}),statTxt||'Open daily')),
+    h('div',{class:'mc-cta'},call('mc-b-red'),C.maps?h('a',{class:'mc-btn mc-b-ln',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)));
+  const says=h('section',{class:'mc-sec',id:'mc-says','aria-labelledby':'mc-h-says'},h('div',{class:'mc-wrap'},
+    h('div',{class:'mc-head'},h('p',{class:'mc-kick'},'What neighbors say'),h('h2',{id:'mc-h-says',class:'rv'},'A bar the town talks about'),
+      x.rating?h('p',{class:'mc-rate'},h('b',null,x.rating),h('span',null,'Google rating'+(x.ratingCount?', about '+x.ratingCount+' reviews':''))):null),
+    h('ul',{class:'mc-tix'},MC_NOTES.map((n,i)=>h('li',{class:'mc-tix-i rv'},h('span',{class:'mc-no'},String(i+1).padStart(2,'0')),h('h3',null,n[0]),h('p',null,n[1])))),
+    h('p',{class:'mc-fine'},'Short summaries of public Google reviews.')));
+  const ti=todayIx();
+  const hrs=h('section',{class:'mc-sec mc-alt',id:'mc-hours','aria-labelledby':'mc-h-hours'},h('div',{class:'mc-wrap mc-narrow'},
+    h('div',{class:'mc-head'},h('p',{class:'mc-kick'},'Open late'),h('h2',{id:'mc-h-hours',class:'rv'},'Hours'),h('p',{class:'mc-lead'},'Every day, all week. The glowing bar shows when the doors are open, from 6am to 6am.')),
+    h('ul',{class:'mc-days'},DAYS.map((d,i)=>h('li',{class:i===ti?'now':''},h('span',{class:'mc-dn'},d),bar(mcParse(C.hours[i]),false,false),h('span',{class:'mc-dt'},mcLbl(C.hours[i])||'Closed')))),
+    h('p',{class:'mc-fine'},'Kitchen hours may differ from bar hours. Call to ask.')));
+  const q=encodeURIComponent(['Mecca Cafe',C.addr,'West Harrison, IN 47060'].filter(Boolean).join(', '));
+  const visit=h('section',{class:'mc-visit',id:'mc-visit','aria-labelledby':'mc-h-visit'},
+    h('iframe',{class:'mc-map',src:'https://www.google.com/maps?q='+q+'&output=embed',title:'Map to Mecca Cafe in West Harrison, Indiana',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
+    h('div',{class:'mc-wrap mc-visit-w'},h('div',{class:'mc-card'},
+      h('p',{class:'mc-kick'},'Find us'),h('h2',{id:'mc-h-visit'},'Visit Mecca Cafe'),
+      h('address',null,h('span',null,C.addr),h('span',null,'West Harrison, IN 47060')),
+      h('p',{class:'mc-near'},'Right on the Indiana and Ohio line, next to Harrison, Ohio.'),
+      h('div',{class:'mc-cta l'},call('mc-b-red'),C.maps?h('a',{class:'mc-btn mc-b-ln',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
+      h('p',{class:'mc-fine'},'We take Visa, Mastercard, Discover and American Express.'))));
+  const out=h('p',{class:'mc-out',hidden:'',role:'status'});
+  const form=h('form',{class:'mc-form','data-hearth-form':'contact','data-hearth-thanks':'Thanks, we will get back to you soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the bar’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
+  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['message','What would you like to ask?','textarea']].forEach(fl=>{ const id='mc-f-'+fl[0]; form.append(h('div',{class:'mc-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off'}))); });
+  form.append(h('label',{class:'mc-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Text and email me news and events (optional)')),h('button',{type:'submit',class:'mc-btn mc-b-red'},'Send message'),out);
+  const hello=h('section',{class:'mc-sec',id:'mc-hello','aria-labelledby':'mc-h-hello'},h('div',{class:'mc-wrap mc-narrow'},
+    h('div',{class:'mc-head'},h('p',{class:'mc-kick'},'Questions'),h('h2',{id:'mc-h-hello',class:'rv'},'Say hello'),h('p',{class:'mc-lead'},'Ask about food, events or hours. For the fastest answer, call '+C.phoneTxt+'.')),
+    h('div',{class:'mc-box'},form)));
+  const foot=h('footer',{class:'mc-foot'},h('div',{class:'mc-wrap mc-foot-in'},h('b',null,'MECCA CAFE'),h('span',null,[C.addr,'West Harrison, IN 47060'].join(', ')),C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',null,'Open every day, '+mcLbl(C.hours[0]||''))));
+  return h('div',{class:'mc'},nav,h('main',null,hero,says,hrs,visit,hello),foot);
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -6321,7 +6399,7 @@ function bbMkArt(){
   return h('figure',{class:'mp-photo mp-bbfig'},art,cap);
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
-function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho','kalmes','trackside','countryheights'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
+function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho','kalmes','trackside','countryheights','mecca'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
   if(['chakra','realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={
