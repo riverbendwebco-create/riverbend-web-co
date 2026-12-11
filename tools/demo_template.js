@@ -3786,34 +3786,89 @@ function monks(C){
   const B={espresso:(x.espresso&&typeof x.espresso==='object')?x.espresso:{},drinks:tbl(x.drinks),side:tbl(x.side),extras:sp(x.extras),beer:(x.beerBottle||x.beerDraft)?{bottle:bcv(x.beerBottle),draft:bcv(x.beerDraft)}:null,beer2:(x.beerBottle2||x.beerDraft2)?{bottle:bcv(x.beerBottle2),draft:bcv(x.beerDraft2)}:null};
   const head=(eye,t,sub)=>h('div',{class:'mn-head'},h('p',null,eye),h('h2',null,t),sub?h('span',null,sub):null);
 
+  const svg=(html,cls)=>{ const s=h('span',{class:cls||'mn-ic','aria-hidden':'true'}); s.innerHTML=html; return s; };
+  const IC_PHONE='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
+  const IC_CLOCK='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></svg>';
+  const IC_MENU='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  const IC_PIN='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>';
+  /* a porcelain cup of coffee with latte art on a saucer, steam rising */
+  const CUP='<svg viewBox="0 0 150 140" width="118" height="110"><defs>'
+   +'<linearGradient id="mcB" x1="0" x2="1"><stop offset="0" stop-color="#cfc8ba"/><stop offset=".28" stop-color="#fffdf7"/><stop offset=".62" stop-color="#ece6d8"/><stop offset="1" stop-color="#8f8674"/></linearGradient>'
+   +'<linearGradient id="mcS" x1="0" x2="1"><stop offset="0" stop-color="#b8b0a0"/><stop offset=".3" stop-color="#fbf8f0"/><stop offset=".7" stop-color="#e3dccd"/><stop offset="1" stop-color="#8d8472"/></linearGradient>'
+   +'<radialGradient id="mcC" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#c98f55"/><stop offset=".5" stop-color="#8a5429"/><stop offset="1" stop-color="#2f180a"/></radialGradient>'
+   +'<linearGradient id="mcH" x1="0" x2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset=".5" stop-color="#e2dbcc"/><stop offset="1" stop-color="#9c937f"/></linearGradient>'
+   +'<filter id="mcBl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="mcSh"><feGaussianBlur stdDeviation="4"/></filter></defs>'
+   +'<ellipse cx="72" cy="124" rx="58" ry="9" fill="#000" opacity=".5" filter="url(#mcSh)"/>'
+   +'<ellipse cx="72" cy="112" rx="60" ry="14" fill="url(#mcS)"/><ellipse cx="72" cy="110" rx="60" ry="13" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>'
+   +'<ellipse cx="72" cy="108" rx="40" ry="8.5" fill="#cfc7b6"/><ellipse cx="72" cy="107" rx="36" ry="7" fill="#b9b1a0"/>'
+   +'<path d="M108 66c26-6 30 24 6 30c-4 1-9 1-12 0" fill="none" stroke="url(#mcH)" stroke-width="8.5" stroke-linecap="round"/>'
+   +'<path d="M30 64l5 30c4 11 20 17 37 17s33-6 37-17l5-30z" fill="url(#mcB)"/>'
+   +'<path d="M40 70l3 20c3 8 12 13 20 15" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.5" stroke-linecap="round"/>'
+   +'<ellipse cx="72" cy="64" rx="42" ry="12" fill="#f4efe3"/><ellipse cx="72" cy="64" rx="42" ry="12" fill="none" stroke="#bdb5a2" stroke-width="1"/>'
+   +'<ellipse cx="72" cy="65.5" rx="36" ry="9.5" fill="url(#mcC)"/>'
+   +'<path d="M72 71c-9-5-14-8-14-11.5c0-3 3-4.5 6-4c3 .4 6 3 8 5c2-2 5-4.6 8-5c3-.5 6 1 6 4c0 3.500-5 6.500-14 11.500z" fill="#f1dfc2" opacity=".92"/>'
+   +'<ellipse cx="60" cy="62" rx="14" ry="2.600" fill="#fff" opacity=".18"/>'
+   +'<g filter="url(#mcBl)" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4.500"><path d="M62 46c-8-9 8-14 0-24c-4-5-1-10 3-13" opacity=".5"/><path d="M78 44c-8-9 8-14 0-24c-4-5-1-9 3-12" opacity=".42"/><path d="M92 47c-6-7 6-11 0-19" opacity=".32"/></g></svg>';
+  /* a glass beer mug with a foam head and rising bubbles */
+  const MUG='<svg viewBox="0 0 150 150" width="112" height="118"><defs>'
+   +'<linearGradient id="mbB" x1="0" x2="1"><stop offset="0" stop-color="#e07d0c"/><stop offset=".3" stop-color="#ffc13a"/><stop offset=".62" stop-color="#f2a21d"/><stop offset="1" stop-color="#a95a07"/></linearGradient>'
+   +'<linearGradient id="mbV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd566" stop-opacity=".0"/><stop offset="1" stop-color="#7a3d03" stop-opacity=".55"/></linearGradient>'
+   +'<linearGradient id="mbG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".12"/><stop offset=".8" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>'
+   +'<linearGradient id="mbF" x1="0" x2="1"><stop offset="0" stop-color="#e8dcc0"/><stop offset=".4" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9c9a4"/></linearGradient>'
+   +'<filter id="mbSh"><feGaussianBlur stdDeviation="3.500"/></filter></defs>'
+   +'<ellipse cx="64" cy="140" rx="48" ry="7" fill="#000" opacity=".5" filter="url(#mbSh)"/>'
+   +'<path d="M96 52h8c16 0 22 8 22 22v32c0 14-7 22-22 22h-10" fill="none" stroke="#e8e2d3" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+   +'<path d="M96 52h8c16 0 22 8 22 22v32c0 14-7 22-22 22h-10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" transform="translate(-2 -2)"/>'
+   +'<path d="M22 42l5 88c.4 6 4 9 10 9h52c6 0 9.600-3 10-9l5-88z" fill="url(#mbG)"/>'
+   +'<path d="M26 54l4 70c.3 5 3.500 8 8.500 8h50c5 0 8-3 8.500-8l4-70z" fill="url(#mbB)"/><path d="M26 54l4 70c.3 5 3.500 8 8.500 8h50c5 0 8-3 8.500-8l4-70z" fill="url(#mbV)"/>'
+   +'<path d="M24 124c1 7 5 11 12 11h54c7 0 11-4 12-11l-.6 4c-.8 6-4 8-9 8H34.600c-5 0-8-2-9-8z" fill="#fff" opacity=".35"/>'
+   +'<path d="M33 60l3.500 62" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/><path d="M42 62l2.500 52" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/><path d="M104 62l-3 56" stroke="#fff" stroke-opacity=".28" stroke-width="2.500" stroke-linecap="round"/>'
+   +'<g fill="#fff" fill-opacity=".6"><circle cx="52" cy="112" r="1.800"/><circle cx="60" cy="98" r="1.300"/><circle cx="56" cy="84" r="2"/><circle cx="68" cy="106" r="1.500"/><circle cx="74" cy="90" r="1.800"/><circle cx="82" cy="110" r="1.200"/><circle cx="78" cy="74" r="1.500"/><circle cx="64" cy="70" r="1.200"/><circle cx="90" cy="96" r="1.500"/></g>'
+   +'<path d="M24 44c-3-9 3-16 12-15c3-8 14-10 20-4c5-6 16-5 20 2c8-3 17 1 18 9c6 2 8 8 4 12c-2 3-5 4-8 3c-9 4-52 4-60 1c-4 1-8-2-6-8z" fill="url(#mbF)"/>'
+   +'<g fill="#fff"><circle cx="38" cy="40" r="6" opacity=".7"/><circle cx="58" cy="34" r="7" opacity=".6"/><circle cx="80" cy="38" r="6.500" opacity=".7"/><circle cx="98" cy="42" r="5" opacity=".6"/></g>'
+   +'<path d="M30 48c20 4 52 4 72 0" stroke="#c9b68a" stroke-opacity=".7" stroke-width="1.500" fill="none"/>'
+   +'<path d="M22 42l5 88c.4 6 4 9 10 9h52c6 0 9.600-3 10-9l5-88" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.500"/></svg>';
+  /* a sprig of coffee cherries and a hop cone, drawn faint behind the cards */
+  const COFFEE_BOT='<svg viewBox="0 0 170 120" width="170" height="120"><g fill="none" stroke="#cfe6d8" stroke-opacity=".5" stroke-width="1.300" stroke-linecap="round"><path d="M10 110C40 90 70 70 110 40"/><path d="M30 98c-6-24 6-40 24-46c6 18-2 38-24 46zM30 98c14-4 28-4 40-12"/><path d="M64 78c0-22 14-34 34-34c0 20-12 32-34 34zM64 78c12-8 22-14 34-34"/><path d="M96 56c6-18 22-24 38-18c-6 16-20 22-38 18z"/></g><g fill="#cfe6d8" fill-opacity=".35" stroke="#cfe6d8" stroke-opacity=".6"><ellipse cx="40" cy="108" rx="9" ry="6.500"/><ellipse cx="58" cy="102" rx="9" ry="6.500" transform="rotate(-18 58 102)"/><ellipse cx="50" cy="92" rx="9" ry="6.500" transform="rotate(20 50 92)"/></g></svg>';
+  const HOP_BOT='<svg viewBox="0 0 170 120" width="170" height="120"><g fill="none" stroke="#e8c79a" stroke-opacity=".5" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M8 112C36 96 62 74 92 40"/><path d="M20 100c-6-22 4-38 22-42c6 18-2 34-22 42zM20 100c12-6 20-14 22-42"/><path d="M88 50c4-14 18-22 34-18c-4 14-16 22-34 18z"/></g><g fill="#e8c79a" fill-opacity=".3" stroke="#e8c79a" stroke-opacity=".6" stroke-linejoin="round"><path d="M58 70c-9 2-14 12-11 24c3 10 12 14 18 10c7-4 9-14 6-24c-2-8-6-12-13-10z"/><path d="M52 80c8 6 18 6 24 0M50 90c8 6 20 6 26 0M54 99c6 4 14 4 18 0"/><path d="M92 72c-9 2-13 12-10 23c3 10 12 14 18 10c7-4 9-14 6-23c-2-8-6-12-14-10z"/><path d="M86 82c8 6 18 6 24 0M85 92c8 6 19 6 25 0"/></g></svg>';
+  const fmtT=t=>String(t||'').replace(/(\d{1,2})(?::(\d{2}))?\s*([ap])m/gi,(m,a,b,c)=>a+':'+(b||'00')+' '+c.toUpperCase()+'M').replace(/\s*-\s*/,' – ');
+
+  /* menu board art: brass lamp, wheat sprig, tap handle, barrel with hops */
+  const LAMP='<svg viewBox="0 0 110 120" width="104" height="114"><defs><radialGradient id="mlG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".95"/><stop offset=".45" stop-color="#ff9d1f" stop-opacity=".35"/><stop offset="1" stop-color="#ff9d1f" stop-opacity="0"/></radialGradient><linearGradient id="mlB" x1="0" x2="1"><stop offset="0" stop-color="#4b3318"/><stop offset=".3" stop-color="#d6a455"/><stop offset=".55" stop-color="#8a5f2a"/><stop offset="1" stop-color="#3a2512"/></linearGradient></defs><ellipse cx="55" cy="92" rx="52" ry="26" fill="url(#mlG)"/><path d="M52 4h6v16h-6z" fill="#3a2512"/><path d="M40 20h30l2 8H38z" fill="#6b4824"/><path d="M12 82C14 52 32 30 55 30s41 22 43 52z" fill="url(#mlB)"/><path d="M26 74c3-18 14-30 28-33" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><ellipse cx="55" cy="82" rx="43" ry="7" fill="#2b1b0c"/><ellipse cx="55" cy="84" rx="26" ry="9" fill="#ffd27a"/><ellipse cx="55" cy="84" rx="14" ry="5" fill="#fff6dc"/></svg>';
+  const WHEAT=f=>'<svg viewBox="0 0 90 90" width="86" height="86" style="transform:scaleX('+f+')"><g fill="#d9a53a" stroke="#7a5214" stroke-width=".8"><path d="M10 84C26 62 40 40 56 8" fill="none" stroke-width="1.6" stroke="#9a7020"/><ellipse cx="50" cy="20" rx="4" ry="9" transform="rotate(25 50 20)"/><ellipse cx="42" cy="32" rx="4" ry="9" transform="rotate(30 42 32)"/><ellipse cx="34" cy="45" rx="4" ry="9" transform="rotate(32 34 45)"/><ellipse cx="26" cy="58" rx="4" ry="9" transform="rotate(34 26 58)"/><ellipse cx="60" cy="26" rx="4" ry="9" transform="rotate(-8 60 26)"/><ellipse cx="52" cy="40" rx="4" ry="9" transform="rotate(-4 52 40)"/><ellipse cx="44" cy="54" rx="4" ry="9" transform="rotate(0 44 54)"/></g></svg>';
+  const TAP='<svg viewBox="0 0 80 250" width="68" height="212"><defs><linearGradient id="mtW" x1="0" x2="1"><stop offset="0" stop-color="#2b0f08"/><stop offset=".35" stop-color="#9b4a28"/><stop offset=".6" stop-color="#5a2312"/><stop offset="1" stop-color="#1f0a05"/></linearGradient><linearGradient id="mtB" x1="0" x2="1"><stop offset="0" stop-color="#6b4a1c"/><stop offset=".35" stop-color="#f2cf7a"/><stop offset=".65" stop-color="#b98a35"/><stop offset="1" stop-color="#5a3c14"/></linearGradient></defs><path d="M28 6c0-4 24-4 24 0c3 10 6 40 4 78H24C22 46 25 16 28 6z" fill="url(#mtW)"/><path d="M32 14c-2 24-2 48-1 66" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="22" y="82" width="36" height="10" rx="2" fill="url(#mtB)"/><circle cx="40" cy="124" r="29" fill="url(#mtB)"/><circle cx="40" cy="124" r="23" fill="#1b130c" stroke="#f2cf7a" stroke-width="1.500"/><path d="M40 108c-8 4-12 12-9 20c3 7 10 10 15 6c6-4 7-12 5-19c-2-6-6-9-11-7z" fill="#e0b04a"/><path d="M33 119c5 3 12 3 16 0M32 126c5 3 13 3 18 0M35 133c4 2 9 2 12 0" stroke="#7a5214" stroke-width="1.200" fill="none"/><path d="M30 156h20v22c0 8-3 12-6 16v22c0 6-2 10-4 10s-4-4-4-10v-22c-3-4-6-8-6-16z" fill="url(#mtB)"/><circle cx="40" cy="246" r="2.200" fill="#f2cf7a" opacity=".9"/></svg>';
+  const BARREL='<svg viewBox="0 0 220 110" width="220" height="110"><defs><linearGradient id="mbaW" x1="0" x2="1"><stop offset="0" stop-color="#2a1a0e"/><stop offset=".4" stop-color="#8a5a30"/><stop offset=".7" stop-color="#5a3820"/><stop offset="1" stop-color="#1e1208"/></linearGradient></defs><path d="M46 100C34 74 34 40 52 14c36-8 80-8 116 0c18 26 18 60 6 86z" fill="url(#mbaW)"/><g fill="none" stroke="#1a0f07" stroke-width="2"><path d="M44 36c40 12 92 12 132 0"/><path d="M40 70c44 14 100 14 140 0"/></g><g stroke="#c9a15a" stroke-opacity=".5" stroke-width="1"><path d="M80 14v86M110 12v90M140 14v86"/></g><g fill="#6e8f3f" stroke="#2c4416" stroke-width="1"><path d="M30 96c6-18 22-24 38-18c-4 14-18 22-38 18z"/><path d="M170 98c-4-18 8-30 26-30c2 14-8 26-26 30z"/></g><g fill="#9bbd54" stroke="#3e5a1c" stroke-width="1"><path d="M70 84c-10 2-14 14-10 24c4 8 14 8 18 2c6-8 4-22-2-26c-2-1-4 0-6 0z"/><path d="M92 90c-8 2-12 12-8 20c4 6 12 6 16 0c5-8 3-18-2-21c-2-1-4 0-6 1z"/></g></svg>';
+  const boardTop=(a,b)=>h('div',{class:'mn-top'},svg(LAMP,'mn-lamp'),svg(WHEAT(1),'mn-wheat'),h('div',{class:'mn-plaque'},h('b',null,a||'MONK’S'),h('small',null,b||'Kaffee Pub')),svg(WHEAT(-1),'mn-wheat r'),svg(LAMP,'mn-lamp r'));
+
   const nav=h('header',{class:'mn-nav'},wrap(h('div',{class:'mn-nav-in'},
     h('a',{class:'mn-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'MONK’S'),h('span',null,'Kaffee Pub')),
     h('nav',{class:'mn-links','aria-label':'Sections'},[['mn-menu','Menu'],['mn-beer','Beer'],['mn-rooms','Inside'],['mn-visit','Visit']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
-    callBtn('mn-btn-g mn-btn-sm','Call'))));
+    C.tel?h('a',{class:'mn-btn mn-btn-g mn-btn-sm mn-callb',href:C.tel,'aria-label':'Call '+C.phoneTxt},svg(IC_PHONE),'Call'):null)));
 
-  const heads=String(x.headline||'Coffee by day.|A pub by night.').split('|');
-  const hero=h('section',{class:'mn-hero'},wrap(h('div',{class:'mn-hero-in'},
-    h('div',{class:'mn-hero-t'},
-      h('p',{class:'mn-eye'},'Cable Car Square  /  '+(C.city||'Dubuque, IA')),
-      h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('em',null,heads[1]):null),
-      h('p',{class:'mn-lead'},C.tag||'A coffee house on Bluff Street with a long wood bar, brick walls and a chalkboard menu.'),
-      h('div',{class:'mn-cta'},h('button',{type:'button',class:'mn-btn mn-btn-g',onclick:go('mn-menu')},'See the menu'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
-      h('p',{class:'mn-open'},C.today?(openNow?'Open today '+C.today.replace(/\s*-\s*/,' to '):'Closed today'):'')),
-    h('figure',{class:'mn-frame'},ph('building','Monk’s Kaffee Pub, a red brick building on Bluff Street with a wooden porch and stairs'),h('figcaption',null,addrTxt)))));
-
-  const shifts=h('section',{class:'mn-shifts'},wrap(h('div',{class:'mn-shifts-in'},
-    h('div',{class:'mn-day'},h('p',null,'By day'),h('h3',null,'Chalkboard coffee'),h('span',null,'Opens at 7 AM (10 AM on Sundays). House coffee, lattes, Mexican hot cocoa and a double shot for $2.50. Everything can be iced or hot, almost.')),
-    h('div',{class:'mn-night'},h('p',null,'After dark'),h('h3',null,'Beer, Irish coffee and espresso martinis'),h('span',null,'Open until 11 PM, and until midnight on Monday, Thursday, Friday and Saturday. Bottles, draft and a rotating monthly tap.')))));
+  const heads=String(x.headline||'A coffee shop by day.|A pub by night.').split('|');
+  const lead=typeof x.lead==='string'&&x.lead?x.lead:'Monk’s is a one-of-a-kind coffee shop and bar in Dubuque, serving coffee and espresso drinks in the morning, then beer, cocktails and late-night favorites into the evening.';
+  const hero=h('section',{class:'mn-hero'},wrap(
+    h('div',{class:'mn-hero-in'},
+      h('div',{class:'mn-hero-t'},
+        h('p',{class:'mn-eye'},h('i'),'Cable Car Square  /  '+(C.city||'Dubuque, IA'),h('i')),
+        h('h1',null,heads[0],heads[1]?h('br'):null,heads[1]?h('em',null,heads[1]):null),
+        h('p',{class:'mn-lead'},lead),
+        C.today?h('p',{class:'mn-open'},svg(IC_CLOCK),h('b',null,openNow?'Open today':'Closed today'),openNow?h('span',null,'•'):null,openNow?h('b',null,fmtT(C.today)):null):null,
+        h('div',{class:'mn-cta'},h('button',{type:'button',class:'mn-btn mn-btn-g',onclick:go('mn-menu')},svg(IC_MENU),'View Menu'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},svg(IC_PIN),'Get Directions'):null)),
+      h('figure',{class:'mn-frame'},ph('building','Monk’s Kaffee Pub, a red brick building on Bluff Street with a wooden porch and stairs'),h('figcaption',null,addrTxt))),
+    h('div',{class:'mn-shifts-in'},
+      h('div',{class:'mn-day'},svg(COFFEE_BOT,'mn-bot'),h('p',null,'By day'),h('div',{class:'mn-sh'},svg(CUP,'mn-ill'),h('div',null,h('h3',null,'Coffee, Espresso & Café Favorites'),h('span',null,'From the first cup in the morning to your afternoon latte, Monk’s serves house coffee, espresso drinks and café favorites in a warm, welcoming setting.')))),
+      h('div',{class:'mn-night'},svg(HOP_BOT,'mn-bot'),h('p',null,'By night'),h('div',{class:'mn-sh'},svg(MUG,'mn-ill'),h('div',null,h('h3',null,'Beer, Cocktails & Pub Favorites'),h('span',null,'After dark, Monk’s becomes a relaxed neighborhood pub with beer, Irish coffee, espresso martinis and a laid-back late-night atmosphere.')))))));
 
   /* coffee chalkboard */
-  const row=(n,a,b,c)=>h('li',null,h('b',null,n),h('i',null,a==null?'—':m2(a)),h('i',null,b==null?'—':m2(b)),h('i',null,c==null?'—':m2(c)));
+  const row=(n,a,b,c)=>h('li',null,h('b',null,n),h('i',null,a==null?'-':m2(a)),h('i',null,b==null?'-':m2(b)),h('i',null,c==null?'-':m2(c)));
   const legend=()=>h('li',{class:'mn-lg'},h('b'),h('i',null,'12 oz'),h('i',null,'16 oz'),h('i',null,'20 oz'));
   const esp=B.espresso&&typeof B.espresso==='object'?Object.entries(B.espresso):[];
   const drinks=Array.isArray(B.drinks)?B.drinks:[], side=Array.isArray(B.side)?B.side:[], extras=Array.isArray(B.extras)?B.extras:[];
   const menu=drinks.length?h('section',{class:'mn-sec',id:'mn-menu'},wrap(
     head('The coffee board','Everything can be iced or hot (almost)','As written on the board behind the counter. Prices may change, so ask at the counter.'),
     h('div',{class:'mn-board'},
-      h('div',{class:'mn-bt'},h('span',null,'Monk’s Kaffee Pub')),
+      boardTop(),
       esp.length?h('div',{class:'mn-esp'},h('b',null,'Espresso'),esp.map(([k,v])=>h('span',null,h('em',null,k),h('i',null,m2(v))))):null,
       h('div',{class:'mn-cols'},
         h('ul',{class:'mn-tbl'},legend(),drinks.map(r=>row(r[0],r[1],r[2],r[3]))),
@@ -3826,8 +3881,10 @@ function monks(C){
   const beer=B.beer&&typeof B.beer==='object'?B.beer:null;
   const bcard=b=>h('li',null,h('div',null,h('b',null,b.n),b.note?h('small',null,b.note):null,h('em',null,[b.by,b.abv].filter(Boolean).join('  /  '))),h('i',null,b.p));
   const bBoard=(bd,l,r)=>h('div',{class:'mn-board mn-board-b'},
-      h('div',{class:'mn-bt mn-bt3'},h('span',null,l),h('b',null,'Monk\u2019s'),h('span',null,r)),
-      h('div',{class:'mn-cols mn-cols-b'},h('ul',{class:'mn-beers'},(bd.bottle||[]).map(bcard)),h('ul',{class:'mn-beers'},(bd.draft||[]).map(bcard))));
+      boardTop(),
+      h('div',{class:'mn-bt3'},h('span',null,l),h('span',null,r)),
+      h('div',{class:'mn-cols mn-cols-b'},h('ul',{class:'mn-beers'},(bd.bottle||[]).map(bcard)),svg(TAP,'mn-tap'),h('ul',{class:'mn-beers'},(bd.draft||[]).map(bcard))),
+      svg(BARREL,'mn-barrel'));
   const beerSec=beer?h('section',{class:'mn-sec mn-sec-b',id:'mn-beer'},wrap(
     head('The beer boards',B.beer2?'Two days, two boards':'Bottle and draft','The taps and cans rotate all the time, so these are snapshots of the wall. Ask what is pouring today.'),
     bBoard(beer,'Bottle','Draft'),
@@ -3858,7 +3915,7 @@ function monks(C){
       h('div',{class:'mn-cta'},callBtn('mn-btn-g'),C.maps?h('a',{class:'mn-btn mn-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,C.fb?h('a',{class:'mn-btn mn-btn-o',href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null)),
     h('div',{class:'mn-vr'},h('h3',null,'Hours'),hrs))));
   const foot=h('footer',{class:'mn-foot'},wrap(h('span',null,name+'  /  '+addrTxt),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
-  return h('div',{class:'mn'},nav,hero,shifts,menu,beerSec,rooms,revSec,visit,foot);
+  return h('div',{class:'mn'},nav,hero,menu,beerSec,rooms,revSec,visit,foot);
 }
 
 function coffeetree(C){
