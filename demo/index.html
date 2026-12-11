@@ -2676,6 +2676,81 @@ body.t-ch{background:#fff;margin:0}
 @media (max-width:700px){.mk-countryheights .mo-price b{font-size:2.1rem;white-space:normal}.mk-countryheights .mo-body h3{font-size:2rem}}
 @media (max-width:420px){.mk-countryheights .mp-brand{font-size:.95rem;letter-spacing:.02em;white-space:normal}.mk-countryheights .mp-back{font-size:.8rem;white-space:normal;text-align:right}}
 .mk-countryheights h1,.mk-countryheights h3,.mk-countryheights .mp-label,.mk-countryheights .mp-brand{text-transform:none}.mk-countryheights .mp-cover h1{line-height:1.08}
+/* ===== Mecca Cafe (late-night neon) ===== */
+body.t-mc{background:#0C0A10;margin:0}
+.mc{--bg:#0C0A10;--pn:#16121E;--pn2:#1D1828;--ln:#2E2740;--rd:#FF4D5A;--am:#FFB547;--tx:#F3EEF6;--mu:#B3A9C2;font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;font-weight:400;color:var(--tx);background:var(--bg);overflow-x:hidden}
+.mc *{box-sizing:border-box}.mc a{color:inherit}
+.mc-wrap{max-width:1120px;margin:0 auto;padding:0 24px}.mc-narrow{max-width:860px}
+.mc h1,.mc h2,.mc h3{font-family:'Bebas Neue','Oswald',Impact,sans-serif;font-weight:400;margin:0;line-height:1;letter-spacing:.03em}
+.mc a:focus-visible,.mc button:focus-visible,.mc input:focus-visible,.mc textarea:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.mc-kick{margin:0 0 10px;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.24em;text-transform:uppercase;font-size:.86rem;color:var(--am)}
+.mc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:1rem;text-decoration:none;border:2px solid var(--rd);border-radius:2px;cursor:pointer;background:none;color:var(--tx)}
+.mc-b-red{background:var(--rd);color:#16050A;box-shadow:0 0 22px rgba(255,77,90,.45)}.mc-b-red:hover{background:#fff;border-color:#fff;color:#16050A}
+.mc-b-ln{border-color:rgba(243,238,246,.55)}.mc-b-ln:hover{background:var(--tx);color:var(--bg)}.mc-b-sm{min-height:42px;padding:0 20px}
+.mc-nav{position:sticky;top:0;z-index:30;background:rgba(12,10,16,.94);border-bottom:1px solid var(--ln);backdrop-filter:blur(6px)}
+.mc-nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:66px}
+.mc-logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.08em;text-decoration:none;color:#fff;text-shadow:0 0 6px rgba(255,77,90,.9),0 0 22px rgba(255,77,90,.55)}
+.mc-links{display:flex;gap:6px;margin-left:auto;margin-right:12px}.mc-links button{background:none;border:0;color:var(--mu);font-family:'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;padding:10px 12px;cursor:pointer}.mc-links button:hover{color:var(--am)}
+/* hero: centered neon sign over the day bar */
+.mc-hero{position:relative;padding:76px 0 70px;text-align:center;background:radial-gradient(800px 380px at 50% 0%,rgba(255,77,90,.2),transparent 70%),radial-gradient(700px 300px at 50% 100%,rgba(255,181,71,.09),transparent 70%),var(--bg);border-bottom:1px solid var(--ln)}
+.mc-hero-in{display:flex;flex-direction:column;align-items:center}
+.mc-sign{display:inline-flex;align-items:baseline;gap:22px;padding:18px 44px 14px;border:4px solid var(--rd);border-radius:4px;color:#fff;box-shadow:0 0 18px rgba(255,77,90,.7),inset 0 0 18px rgba(255,77,90,.45);margin:4px 0 22px;outline:2px solid rgba(255,77,90,.4);outline-offset:6px}
+.mc-sign span{font-size:clamp(3.6rem,13vw,8rem);letter-spacing:.06em;text-shadow:0 0 8px rgba(255,255,255,.7),0 0 26px rgba(255,77,90,.95),0 0 60px rgba(255,77,90,.6)}
+.mc-sign b{font-weight:400;font-size:clamp(3.6rem,13vw,8rem);letter-spacing:.06em;color:var(--am);text-shadow:0 0 8px rgba(255,214,150,.8),0 0 26px rgba(255,181,71,.9),0 0 60px rgba(255,181,71,.55)}
+.mc-sub{font-size:1.3rem;margin:0;color:#E4DDEC}.mc-sub em{font-style:normal;color:var(--am);font-weight:600}
+.mc-dial{width:100%;max-width:880px;margin:38px 0 8px}
+.mc-bar{width:100%}.mc-track{position:relative;height:18px;background:var(--pn2);border:1px solid var(--ln);border-radius:2px}
+.mc-seg{position:absolute;top:-1px;bottom:-1px;background:linear-gradient(90deg,var(--rd),var(--am));box-shadow:0 0 16px rgba(255,120,80,.8);border-radius:2px}
+.mc-now{position:absolute;top:-9px;width:4px;height:36px;margin-left:-2px;background:#fff;box-shadow:0 0 12px #fff,0 0 24px #fff;animation:mcp 2.4s ease-in-out infinite}
+@keyframes mcp{50%{opacity:.45}}
+.mc-ticks{display:flex;justify-content:space-between;margin:10px -14px 0;font-family:'Oswald',sans-serif;letter-spacing:.1em;font-size:.82rem;color:var(--mu)}.mc-ticks span{width:28px;text-align:center}
+.mc-stat{margin:16px 0 0;display:inline-flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:1.05rem}
+.mc-dot{width:12px;height:12px;border-radius:50%;background:#7C7390;display:inline-block}.mc-dot.on{background:#4BE08A;box-shadow:0 0 12px #4BE08A}
+.mc-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}.mc-cta.l{justify-content:flex-start;margin-top:22px}
+/* neighbors: ticket stubs */
+.mc-sec{padding:76px 0}.mc-alt{background:var(--pn);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.mc-head{text-align:center;margin-bottom:36px}.mc h2{font-size:clamp(2.4rem,6vw,3.8rem);color:#fff;text-shadow:0 0 18px rgba(255,77,90,.45)}
+.mc-lead{margin:12px auto 0;max-width:52ch;color:var(--mu)}
+.mc-rate{margin:18px 0 0;display:inline-flex;align-items:baseline;gap:12px;color:var(--mu)}.mc-rate b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:3rem;color:var(--am);text-shadow:0 0 16px rgba(255,181,71,.55);line-height:1}
+.mc-tix{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mc-tix-i{position:relative;background:var(--pn);border:1px solid var(--ln);padding:26px 20px 24px;clip-path:polygon(0 0,100% 0,100% calc(50% - 12px),calc(100% - 12px) 50%,100% calc(50% + 12px),100% 100%,0 100%,0 calc(50% + 12px),12px 50%,0 calc(50% - 12px));border-top:3px solid var(--rd)}
+.mc-tix-i:nth-child(even){border-top-color:var(--am)}
+.mc-no{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.8rem;line-height:1;color:var(--rd);opacity:.9;margin-bottom:6px}.mc-tix-i:nth-child(even) .mc-no{color:var(--am)}
+.mc-tix h3{font-size:1.7rem;margin-bottom:8px}.mc-tix p{margin:0;color:#D6CDE2;font-size:.98rem;line-height:1.5}
+.mc-fine{margin:20px 0 0;text-align:center;color:var(--mu);font-size:.88rem}
+/* hours */
+.mc-days{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.mc-days li{display:grid;grid-template-columns:130px 1fr 150px;align-items:center;gap:22px;padding:14px 12px;border-bottom:1px solid var(--ln);border-left:4px solid transparent}
+.mc-days li.now{background:rgba(255,77,90,.12);border-left:4px solid var(--rd)}
+.mc-dn{font-family:'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:1rem}.mc-dt{text-align:right;font-family:'Oswald',sans-serif;letter-spacing:.08em;color:var(--am)}
+.mc-days .mc-track{height:12px}.mc-days .mc-bar{min-width:0}
+/* visit: map with floating card */
+.mc-visit{position:relative;min-height:520px;background:var(--pn)}
+.mc-map{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.55) invert(.92) hue-rotate(180deg) contrast(.9)}
+.mc-visit-w{position:relative;display:flex;align-items:center;min-height:520px;pointer-events:none}
+.mc-card{pointer-events:auto;max-width:420px;background:rgba(12,10,16,.96);border:2px solid var(--rd);box-shadow:0 0 26px rgba(255,77,90,.45),0 20px 50px rgba(0,0,0,.6);padding:30px 30px 26px;border-radius:2px;margin:40px 0}
+.mc-card h2{font-size:2.8rem}.mc-card address{font-style:normal;display:flex;flex-direction:column;font-size:1.2rem;margin-top:12px}
+.mc-near{margin:10px 0 0;color:var(--mu)}.mc-card .mc-fine{text-align:left;margin-top:16px}
+/* form */
+.mc-box{background:var(--pn);border:1px solid var(--ln);border-top:3px solid var(--rd);padding:28px;border-radius:2px}
+.mc-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.mc-form .f-message,.mc-form .f-email,.mc-form .mc-opt,.mc-form .mc-out{grid-column:1/-1}.mc-form .mc-btn{grid-column:1/-1}
+.mc-f{display:flex;flex-direction:column;gap:5px}.mc-f label{font-family:'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;color:var(--mu)}
+.mc-f input,.mc-f textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid #4A4060;border-radius:2px;padding:12px;width:100%}.mc-f input:focus,.mc-f textarea:focus{border-color:var(--am)}
+.mc-opt{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--mu)}.mc-opt input{width:18px;height:18px;margin-top:3px;accent-color:#FF4D5A}
+.mc-out{margin:0;padding:12px;background:var(--pn2);border-left:4px solid var(--am);font-size:.94rem}
+.mc-foot{border-top:1px solid var(--ln);background:#08060B;padding:32px 0 96px;text-align:center}.mc-foot-in{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mu);font-size:.95rem}
+.mc-foot b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.7rem;letter-spacing:.08em;color:#fff;text-shadow:0 0 14px rgba(255,77,90,.7)}
+.mc .rv.rv-in{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}.mc .rv.rv-on{opacity:1;transform:none}
+@media (max-width:960px){
+ .mc-links{display:none}.mc-nav-in{min-height:58px}.mc-logo{font-size:1.6rem}.mc-nav .mc-b-sm{margin-left:auto}
+ .mc-hero{padding:46px 0 44px}.mc-sign{gap:14px;padding:12px 24px 8px;outline-offset:5px}.mc-sub{font-size:1.1rem}
+ .mc-sec{padding:50px 0}.mc-head{margin-bottom:24px}
+ .mc-tix{grid-template-columns:1fr 1fr}
+ .mc-days li{grid-template-columns:96px 1fr;gap:6px 14px;padding:12px 8px}.mc-dt{grid-column:1/-1;text-align:left;font-size:.95rem}.mc-dn{font-size:.92rem}
+ .mc-visit,.mc-visit-w{min-height:0}.mc-map{position:relative;height:280px;display:block}.mc-visit-w{display:block;padding:0}.mc-card{max-width:none;margin:-40px 0 0;position:relative}
+ .mc-form{grid-template-columns:1fr}.mc-box{padding:18px 16px}}
+@media (max-width:560px){.mc-wrap{padding:0 18px}.mc-tix{grid-template-columns:1fr}.mc-tix-i{padding:20px 18px}.mc-cta .mc-btn{flex:1 1 100%}.mc-ticks{margin:10px -10px 0;font-size:.72rem}.mc-ticks .mc-t2{visibility:hidden}.mc-sign{flex-direction:column;align-items:center;gap:0;padding:10px 22px 6px}.mc-card{padding:22px 18px}}
+@media (prefers-reduced-motion:reduce){.mc-now{animation:none}.mc .rv.rv-in{opacity:1;transform:none;transition:none}}
 /* ===== Marketing: Trackside theme ===== */
 .mk-trackside{font-family:'Archivo',system-ui,sans-serif;background:#131211;color:#fff;font-weight:500}
 .mk-trackside .mp-bar{background:#000;border-bottom:5px solid #FFC20E}
@@ -9822,6 +9897,7 @@ function build(d){
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='countryheights'){ document.body.className='t-ch'; const pg=countryheights(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='trackside'){ document.body.className='t-ts'; const pg=trackside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='kalmes'){ document.body.className='t-kl'; const pg=kalmes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -13402,6 +13478,83 @@ function countryheights(C){
 }
 function addrLine(C){ return [C.addr,'Hazel Green, WI 53811'].filter(Boolean).join(', '); }
 
+/* ===== Mecca Cafe (late-night neighborhood bar, West Harrison IN) ===== */
+const MC_NOTES=[
+  ['Regulars who feel like family','Reviewers describe a friendly crowd where the bartenders know people by name and newcomers are welcome.'],
+  ['Family owned','Customers call it a family-owned neighborhood bar, and they have good things to say about the owner too.'],
+  ['Gives back','Neighbors say Mecca does a lot for the community, including a free food Sunday.'],
+  ['Easy on the wallet','Reviewers mention inexpensive food, cheap drinks and a good beer selection.']];
+function mcClock(){ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()); let H=+p.find(q=>q.type==='hour').value; const M=+p.find(q=>q.type==='minute').value; if(H===24) H=0; return H*60+M; }
+function mcParse(t){ const m=String(t||'').match(/(\d{1,2})(?::(\d\d))?\s*(am|pm)\s*-\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)/i); if(!m) return null; const f=(a,b,c)=>{ let hh=(+a)%12; if(/pm/i.test(c)) hh+=12; return hh*60+(+b||0); }; const s=f(m[1],m[2],m[3]); let e=f(m[4],m[5],m[6]); if(e<=s) e+=1440; return [s,e]; }
+function mcLbl(t){ return String(t||'').replace(/:00/g,'').replace(/\s*-\s*/,' to '); }
+function mcSeo(C){
+  const name='Mecca Cafe', x=C.x||{};
+  const title='Mecca Cafe | Neighborhood Bar and Grill in West Harrison, Indiana';
+  const desc='Mecca Cafe is a family-owned neighborhood bar and grill at 103 N State Street in West Harrison, Indiana, next to Harrison, Ohio. Open every day from 11am to 3am. Call '+C.phoneTxt+'.';
+  document.title=title;
+  const meta=(a,k,v)=>{ let m=document.head.querySelector('meta['+a+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(a,k); document.head.append(m); } m.setAttribute('content',v); };
+  meta('name','description',desc); meta('property','og:title',title); meta('property','og:description',desc); meta('property','og:type','restaurant'); meta('property','og:site_name',name); meta('name','geo.region','US-IN'); meta('name','geo.placename','West Harrison');
+  const w=mcParse(C.hours[0]); const f=n=>String(Math.floor((n%1440)/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  const ld={'@context':'https://schema.org','@type':['BarOrPub','Restaurant'],name,description:desc,telephone:C.tel?C.tel.replace('tel:',''):undefined,
+    address:{'@type':'PostalAddress',streetAddress:C.addr,addressLocality:'West Harrison',addressRegion:'IN',postalCode:String(x.zip||'47060'),addressCountry:'US'},
+    geo:x.lat&&x.lng?{'@type':'GeoCoordinates',latitude:+x.lat,longitude:+x.lng}:undefined,paymentAccepted:'Visa, Mastercard, Discover, American Express',
+    openingHoursSpecification:w?DAYS.map(d=>({'@type':'OpeningHoursSpecification',dayOfWeek:d,opens:f(w[0]),closes:f(w[1])})):undefined};
+  let s=document.getElementById('mc-ld'); if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id='mc-ld'; document.head.append(s); } s.textContent=JSON.stringify(ld);
+}
+function mecca(C){
+  const x=C.x||{}, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HEARTH=((x.hearth)||new URLSearchParams(location.search).get('hearth')||'').replace(/\/$/,'');
+  if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.appendChild(s); }
+  mcSeo(C);
+  const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
+  const pos=n=>((n<360?n+1440:n)-360)/1440*100;
+  const now=mcClock(), win=mcParse(C.today)||mcParse(C.hours[0]);
+  const isOpen=!!win&&((now>=win[0]&&now<win[1])||(now+1440>=win[0]&&now+1440<win[1]));
+  const clk=n=>{ n=n%1440; const H=Math.floor(n/60), M=n%60; return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?'am':'pm'); };
+  const statTxt=!win?'':isOpen?'Open now, until '+clk(win[1]):'Closed now, opens at '+clk(win[0]);
+  const bar=(w,marker,ticks)=>{ const seg=w?h('i',{class:'mc-seg',style:'left:'+pos(w[0])+'%;width:'+Math.min((w[1]-w[0])/1440*100,100-pos(w[0]))+'%'}):null;
+    return h('div',{class:'mc-bar','aria-hidden':'true'},h('div',{class:'mc-track'},seg,marker?h('b',{class:'mc-now',style:'left:'+pos(now)+'%'}):null),
+      ticks?h('div',{class:'mc-ticks'},['6a','9a','12p','3p','6p','9p','12a','3a','6a'].map((t,i)=>h('span',{class:i%2?'mc-t2':null},t))):null); };
+  const call=(cls,label)=>C.tel?h('a',{class:'mc-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
+  const nav=h('header',{class:'mc-nav'},h('div',{class:'mc-wrap mc-nav-in'},
+    h('a',{class:'mc-logo',href:'#',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},'MECCA CAFE'),
+    h('nav',{class:'mc-links','aria-label':'Sections'},[['mc-says','Neighbors'],['mc-hours','Hours'],['mc-visit','Visit'],['mc-hello','Say hello']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    call('mc-b-sm','Call')));
+  const hero=h('section',{class:'mc-hero'},h('div',{class:'mc-wrap mc-hero-in'},
+    h('p',{class:'mc-kick'},'West Harrison, Indiana'),
+    h('h1',{class:'mc-sign'},h('span',null,'Mecca'),h('b',null,'Cafe')),
+    h('p',{class:'mc-sub'},'Your neighborhood bar and grill. Open every day, ',h('em',null,mcLbl(C.hours[0]||'11am - 3am')),'.'),
+    h('div',{class:'mc-dial'},bar(win,true,true),h('p',{class:'mc-stat'},h('i',{class:'mc-dot'+(isOpen?' on':'')}),statTxt||'Open daily')),
+    h('div',{class:'mc-cta'},call('mc-b-red'),C.maps?h('a',{class:'mc-btn mc-b-ln',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)));
+  const says=h('section',{class:'mc-sec',id:'mc-says','aria-labelledby':'mc-h-says'},h('div',{class:'mc-wrap'},
+    h('div',{class:'mc-head'},h('p',{class:'mc-kick'},'What neighbors say'),h('h2',{id:'mc-h-says',class:'rv'},'A bar the town talks about'),
+      x.rating?h('p',{class:'mc-rate'},h('b',null,x.rating),h('span',null,'Google rating'+(x.ratingCount?', about '+x.ratingCount+' reviews':''))):null),
+    h('ul',{class:'mc-tix'},MC_NOTES.map((n,i)=>h('li',{class:'mc-tix-i rv'},h('span',{class:'mc-no'},String(i+1).padStart(2,'0')),h('h3',null,n[0]),h('p',null,n[1])))),
+    h('p',{class:'mc-fine'},'Short summaries of public Google reviews.')));
+  const ti=todayIx();
+  const hrs=h('section',{class:'mc-sec mc-alt',id:'mc-hours','aria-labelledby':'mc-h-hours'},h('div',{class:'mc-wrap mc-narrow'},
+    h('div',{class:'mc-head'},h('p',{class:'mc-kick'},'Open late'),h('h2',{id:'mc-h-hours',class:'rv'},'Hours'),h('p',{class:'mc-lead'},'Every day, all week. The glowing bar shows when the doors are open, from 6am to 6am.')),
+    h('ul',{class:'mc-days'},DAYS.map((d,i)=>h('li',{class:i===ti?'now':''},h('span',{class:'mc-dn'},d),bar(mcParse(C.hours[i]),false,false),h('span',{class:'mc-dt'},mcLbl(C.hours[i])||'Closed')))),
+    h('p',{class:'mc-fine'},'Kitchen hours may differ from bar hours. Call to ask.')));
+  const q=encodeURIComponent(['Mecca Cafe',C.addr,'West Harrison, IN 47060'].filter(Boolean).join(', '));
+  const visit=h('section',{class:'mc-visit',id:'mc-visit','aria-labelledby':'mc-h-visit'},
+    h('iframe',{class:'mc-map',src:'https://www.google.com/maps?q='+q+'&output=embed',title:'Map to Mecca Cafe in West Harrison, Indiana',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
+    h('div',{class:'mc-wrap mc-visit-w'},h('div',{class:'mc-card'},
+      h('p',{class:'mc-kick'},'Find us'),h('h2',{id:'mc-h-visit'},'Visit Mecca Cafe'),
+      h('address',null,h('span',null,C.addr),h('span',null,'West Harrison, IN 47060')),
+      h('p',{class:'mc-near'},'Right on the Indiana and Ohio line, next to Harrison, Ohio.'),
+      h('div',{class:'mc-cta l'},call('mc-b-red'),C.maps?h('a',{class:'mc-btn mc-b-ln',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null),
+      h('p',{class:'mc-fine'},'We take Visa, Mastercard, Discover and American Express.'))));
+  const out=h('p',{class:'mc-out',hidden:'',role:'status'});
+  const form=h('form',{class:'mc-form','data-hearth-form':'contact','data-hearth-thanks':'Thanks, we will get back to you soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the bar’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
+  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['message','What would you like to ask?','textarea']].forEach(fl=>{ const id='mc-f-'+fl[0]; form.append(h('div',{class:'mc-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off'}))); });
+  form.append(h('label',{class:'mc-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Text and email me news and events (optional)')),h('button',{type:'submit',class:'mc-btn mc-b-red'},'Send message'),out);
+  const hello=h('section',{class:'mc-sec',id:'mc-hello','aria-labelledby':'mc-h-hello'},h('div',{class:'mc-wrap mc-narrow'},
+    h('div',{class:'mc-head'},h('p',{class:'mc-kick'},'Questions'),h('h2',{id:'mc-h-hello',class:'rv'},'Say hello'),h('p',{class:'mc-lead'},'Ask about food, events or hours. For the fastest answer, call '+C.phoneTxt+'.')),
+    h('div',{class:'mc-box'},form)));
+  const foot=h('footer',{class:'mc-foot'},h('div',{class:'mc-wrap mc-foot-in'},h('b',null,'MECCA CAFE'),h('span',null,[C.addr,'West Harrison, IN 47060'].join(', ')),C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',null,'Open every day, '+mcLbl(C.hours[0]||''))));
+  return h('div',{class:'mc'},nav,h('main',null,hero,says,hrs,visit,hello),foot);
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -16028,7 +16181,7 @@ function bbMkArt(){
   return h('figure',{class:'mp-photo mp-bbfig'},art,cap);
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
-function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho','kalmes','trackside','countryheights'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
+function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho','kalmes','trackside','countryheights','mecca'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
   if(['chakra','realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={
