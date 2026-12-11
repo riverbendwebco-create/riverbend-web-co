@@ -3042,17 +3042,18 @@ function chakra(C){
   drawRev();
   if(CK_REV.length>1&&!reduce) setInterval(function(){ if(!revPop.isConnected||revOff) return; ri++; drawRev(); },7000);
   const ownPhoto=(C.own&&C.own[0])||'';
-  const hero=h('section',{class:'ck-hero hd',id:'ck-top','aria-labelledby':'ck-h1'},
+  const hero=h('section',{class:'ck-hero hd',id:'ck-top','aria-labelledby':'ck-h1',style:ownPhoto?"--hero:url('"+ownPhoto.replace(/'/g,'%27')+"')":null},
     h('div',{class:'ck-wrap ck-hd-g'},
       h('div',{class:'ck-hd-t'},
-        h('p',{class:'ck-hd-k'},'Psychic readings in downtown '+cityShort),
-        h('h1',{id:'ck-h1'},'Answers for your',h('br'),'next step.',h('br'),h('em',null,'Ask Rose.')),
-        h('span',{class:'ck-hd-s','aria-hidden':'true'},star()),
-        h('p',{class:'ck-hd-p'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing.'),
-        h(C.maps?'a':'p',{class:'ck-hd-addr',href:C.maps||null,target:C.maps?'_blank':null,rel:C.maps?'noopener':null,'aria-label':'Directions to '+addrTxt},ico('pin',22,''),h('span',null,h('b',null,C.addr+', '+C.city.split(',')[0]+', IA'),h('small',null,'Downtown '+cityShort+(C.maps?'  ·  Get directions':'')))),
-        h('div',{class:'ck-hd-b'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'Book a reading'),h('a',{class:'ck-hd-l',href:'#ck-read',onclick:go('ck-read')},'Explore readings and prices',h('span',{'aria-hidden':'true'},' →')))),
-      h('div',{class:'ck-hd-v'},h('p',{class:'ck-hd-hrs'},star(),'Open every day, '+(C.hours[0]||'9am - 9pm').replace(' - ',' to ')),h('div',{class:'ck-hd-st'},h('div',{class:'ck-aurab','aria-hidden':'true'}),revPop,
-        ownPhoto?h('img',{class:'ck-hd-img',src:ownPhoto,alt:'Psychic Chakra Center in '+cityShort}):h('div',{class:'ck-hd-mk','aria-hidden':'true'},mark())))));
+        h('div',{class:'ck-hd-top'},
+          h('p',{class:'ck-hd-k'},'Psychic readings in downtown '+cityShort),
+          h('h1',{id:'ck-h1'},'Answers for your',h('br'),'next step.',h('br'),h('em',null,'Ask Rose.'))),
+        h('div',{class:'ck-hd-bot'},
+          h('p',{class:'ck-hd-p'},'Palm, tarot, crystal wand and medium readings with Rose, plus energy healing and chakra balancing.'),
+          h(C.maps?'a':'p',{class:'ck-hd-addr',href:C.maps||null,target:C.maps?'_blank':null,rel:C.maps?'noopener':null,'aria-label':'Directions to '+addrTxt},ico('pin',22,''),h('span',null,h('b',null,C.addr+', '+C.city.split(',')[0]+', IA'),C.maps?h('small',null,'Get directions →'):null)),
+          h('div',{class:'ck-hd-b'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'Book a reading'),h('a',{class:'ck-hd-l',href:'#ck-read',onclick:go('ck-read')},'Explore readings and prices',h('span',{'aria-hidden':'true'},' →'))),
+          h('p',{class:'ck-hd-hrs'},star(),'Open every day, '+(C.hours[0]||'9am - 9pm').replace(' - ',' to '))))),
+    revPop);
   /* ---------- about / discover ---------- */
   const secAbout=h('section',{class:'ck-sec ck-ind',id:'ck-about','aria-labelledby':'ck-h-ab'},h('div',{class:'ck-wrap ck-center'},
     h('h2',{id:'ck-h-ab',class:'rv'},'Discover the guidance'),
