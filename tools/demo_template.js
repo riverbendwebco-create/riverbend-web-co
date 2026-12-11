@@ -3049,12 +3049,17 @@ function chakra(C){
     h('div',{class:'ck-cta c'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'See readings and prices'),C.tel?h('a',{class:'ck-btn gh',href:C.tel},'Call '+C.phoneTxt):null)));
   /* ---------- services: line icon, name, description, price, book ---------- */
   const pick=id=>openBook(id);
+  const ckCheck=()=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('aria-hidden','true'); v.innerHTML='<path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>'; return v; };
   const secRead=h('section',{class:'ck-sec ck-svsec',id:'ck-read','aria-labelledby':'ck-h-read'},h('div',{class:'ck-wrap'},
     h('div',{class:'ck-center'},h('h2',{id:'ck-h-read',class:'rv'},'Readings and prices'),h('p',{class:'ck-sub2 rv'},'Choose a reading, pick a day and time, then send Rose a quick text to confirm.')),
-    h('div',{class:'ck-svgrid rv'},svc.map(s=>h('article',{class:'ck-sv',id:'ck-s-'+s.id},
-      svIco(s.id),h('h3',null,s.n),h('p',{class:'ck-sv-d'},s.d),h('p',{class:'ck-sv-g'},h('b',null,'Good for: '),s.g),
-      h('p',{class:'ck-sv-p'},s.p?'Price starts from '+money(s.p):'Call for pricing'),
-      h('button',{type:'button',class:'ck-btn pri sm',onclick:e=>openBook(s.id,e.currentTarget)},'Book a time'))))));
+    h('div',{class:'ck-pcs rv'},svc.map(s=>{ const chk=t=>h('li',null,ckCheck(),t);
+      return h('article',{class:'ck-pc'+(s.id==='palm'?' hi':''),id:'ck-s-'+s.id},
+        h('h3',null,s.n,s.id==='palm'?h('em',{class:'ck-pcbadge'},'Good first reading'):null),
+        svIco(s.id),
+        h('div',{class:'ck-pcp'},s.p?h('b',null,money(s.p)):h('b',{class:'ask'},'Call'),h('span',null,s.p?'per reading':'for pricing')),
+        h('p',{class:'ck-pcd'},s.d),
+        h('ul',null,chk('Good for: '+s.g.replace(/\.$/,'')),chk('Pick your own day and time online'),chk('Rose confirms by text'),chk('Open daily, '+(C.hours[0]||'9am - 9pm'))),
+        h('button',{type:'button',class:'ck-btn pri',onclick:e=>openBook(s.id,e.currentTarget)},'Book a time')); }))));
   const secTesti=h('section',{class:'ck-sec ck-testi','aria-label':'Client testimonial'},h('div',{class:'ck-wrap ck-center'},
     h('figure',{class:'ck-tq rv'},h('blockquote',null,'A client of Rose for years says the readings have improved her life.'),h('figcaption',null,'Nancy Welsch, longtime client'),h('small',null,'Paraphrased from the testimonial on the current website.'))));
   /* ---------- quiz ---------- */
