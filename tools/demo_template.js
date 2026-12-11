@@ -3842,7 +3842,7 @@ function monks(C){
 
   const nav=h('header',{class:'mn-nav'},wrap(h('div',{class:'mn-nav-in'},
     h('a',{class:'mn-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'MONK’S'),h('span',null,'Kaffee Pub')),
-    h('nav',{class:'mn-links','aria-label':'Sections'},[['mn-menu','Menu'],['mn-beer','Beer'],['mn-rooms','Inside'],['mn-visit','Visit']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    h('nav',{class:'mn-links','aria-label':'Sections'},[['mn-menu','Menu'],['mn-beer','Beer'],['mn-rooms','Photos'],['mn-visit','Visit']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
     C.tel?h('a',{class:'mn-btn mn-btn-g mn-btn-sm mn-callb',href:C.tel,'aria-label':'Call '+C.phoneTxt},svg(IC_PHONE),'Call'):null)));
 
   const heads=String(x.headline||'A coffee shop by day.|A pub by night.').split('|');
@@ -3898,12 +3898,22 @@ function monks(C){
     Array.isArray(x.bar)&&x.bar.length?h('p',{class:'mn-bar'},h('b',null,'Also behind the bar: '),x.bar.join('. ')+'. Ask for prices.'):null)):null;
 
   /* rooms */
+  const slides=[
+    ['bar','The long wood bar with chrome diner stools, a brick wall and a chalkboard','The bar','A long wood bar with chrome diner stools, a brick wall and a chalkboard.'],
+    ['mirror','Gold leaf Monk’s lettering on the back bar mirror above rows of bottles','Back bar','Gold leaf lettering on the mirror, over a full row of bottles.'],
+    ['lounge','A lounge with a red leather sofa, an armchair, a bookshelf and framed art on plank floors','The lounge','Plank floors, a bookshelf, a red leather sofa and framed art. Bring a book.']];
+  const sl=slides.map((s,i)=>h('figure',{class:'mn-ps'+(i===0?' on':'')},ph(s[0],s[1]),h('figcaption',null,h('b',null,s[2]),h('span',null,s[3]))));
+  const dots=slides.map((s,i)=>h('button',{type:'button','aria-label':'Show photo '+(i+1)+': '+s[2],class:i===0?'on':null}));
+  const pstage=h('div',{class:'mn-pstage',role:'group','aria-label':'Photos of the inside of Monk’s'},sl);
+  const pdots=h('div',{class:'mn-pdots'},dots);
+  let pi=0, ptm=null;
+  const pshow=n=>{ pi=(n+slides.length)%slides.length; sl.forEach((e,i)=>e.classList.toggle('on',i===pi)); dots.forEach((e,i)=>e.classList.toggle('on',i===pi)); };
+  const pstart=()=>{ clearInterval(ptm); ptm=setInterval(()=>pshow(pi+1),5000); };
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{ pshow(i); pstart(); }));
+  pstart();
   const rooms=h('section',{class:'mn-sec mn-sec-r',id:'mn-rooms'},wrap(
-    head('Inside','A room with a lot of history in it'),
-    h('div',{class:'mn-rooms'},
-      h('figure',{class:'mn-r mn-r-bar'},ph('bar','The long wood bar with chrome diner stools, a brick wall and a chalkboard'),h('figcaption',null,h('b',null,'The bar'),'A long wood bar with chrome diner stools, a brick wall and a chalkboard.')),
-      h('figure',{class:'mn-r mn-r-mir'},ph('mirror','Gold leaf Monk’s lettering on the back bar mirror above rows of bottles'),h('figcaption',null,h('b',null,'Back bar'),'Gold leaf lettering on the mirror, over a full row of bottles.')),
-      h('figure',{class:'mn-r mn-r-lng'},ph('lounge','A lounge with a red leather sofa, an armchair, a bookshelf and framed art on plank floors'),h('figcaption',null,h('b',null,'The lounge'),'Plank floors, a bookshelf, a red leather sofa and framed art. Bring a book.')))));
+    head('Photos','A room with a lot of history in it'),
+    h('div',{class:'mn-pwrap'},pstage,pdots)));
 
   /* visit */
   const hrs=C.hasHours?h('div',{class:'mn-hours'},DAYS.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to ')))) ):null;

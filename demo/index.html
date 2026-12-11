@@ -1225,6 +1225,19 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .mn-pill span{display:block;color:#F1E7D3;font-size:.95rem;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.mn-pill{transition:none}}
 .mn-nav-in .mn-links{margin-left:auto;margin-right:10px}
+.mn .mn-sec-r{padding-top:46px;padding-bottom:46px}
+.mn .mn-sec-r .mn-pwrap{max-width:860px;margin-top:22px}
+.mn .mn-pstage{position:relative;aspect-ratio:16/7;overflow:hidden;border:1px solid rgba(231,185,79,.45);background:#120b07}
+.mn .mn-ps{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.mn .mn-ps.on{opacity:1;pointer-events:auto}
+.mn .mn-ps img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;border:0}
+.mn .mn-ps figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;background:linear-gradient(to top,rgba(10,6,3,.92),rgba(10,6,3,0));display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;border:0;margin:0}
+.mn .mn-ps figcaption b{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;color:#F0C04F;margin:0}
+.mn .mn-ps figcaption span{font-family:'Barlow','Oswald',sans-serif;font-size:1rem;color:#F1E8D6}
+.mn .mn-pdots{display:flex;gap:8px;margin-top:12px}
+.mn .mn-pdots button{width:34px;height:4px;padding:0;border:0;background:rgba(246,235,212,.28);cursor:pointer}
+.mn .mn-pdots button.on{background:#F0C04F}
+@media (max-width:700px){.mn .mn-pstage{aspect-ratio:4/3}.mn .mn-ps figcaption{padding:36px 14px 12px}.mn .mn-sec-r{padding-top:34px;padding-bottom:34px}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
@@ -13523,7 +13536,7 @@ function monks(C){
 
   const nav=h('header',{class:'mn-nav'},wrap(h('div',{class:'mn-nav-in'},
     h('a',{class:'mn-brand',href:'#',onclick:e=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'MONK’S'),h('span',null,'Kaffee Pub')),
-    h('nav',{class:'mn-links','aria-label':'Sections'},[['mn-menu','Menu'],['mn-beer','Beer'],['mn-rooms','Inside'],['mn-visit','Visit']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    h('nav',{class:'mn-links','aria-label':'Sections'},[['mn-menu','Menu'],['mn-beer','Beer'],['mn-rooms','Photos'],['mn-visit','Visit']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
     C.tel?h('a',{class:'mn-btn mn-btn-g mn-btn-sm mn-callb',href:C.tel,'aria-label':'Call '+C.phoneTxt},svg(IC_PHONE),'Call'):null)));
 
   const heads=String(x.headline||'A coffee shop by day.|A pub by night.').split('|');
@@ -13579,12 +13592,22 @@ function monks(C){
     Array.isArray(x.bar)&&x.bar.length?h('p',{class:'mn-bar'},h('b',null,'Also behind the bar: '),x.bar.join('. ')+'. Ask for prices.'):null)):null;
 
   /* rooms */
+  const slides=[
+    ['bar','The long wood bar with chrome diner stools, a brick wall and a chalkboard','The bar','A long wood bar with chrome diner stools, a brick wall and a chalkboard.'],
+    ['mirror','Gold leaf Monk’s lettering on the back bar mirror above rows of bottles','Back bar','Gold leaf lettering on the mirror, over a full row of bottles.'],
+    ['lounge','A lounge with a red leather sofa, an armchair, a bookshelf and framed art on plank floors','The lounge','Plank floors, a bookshelf, a red leather sofa and framed art. Bring a book.']];
+  const sl=slides.map((s,i)=>h('figure',{class:'mn-ps'+(i===0?' on':'')},ph(s[0],s[1]),h('figcaption',null,h('b',null,s[2]),h('span',null,s[3]))));
+  const dots=slides.map((s,i)=>h('button',{type:'button','aria-label':'Show photo '+(i+1)+': '+s[2],class:i===0?'on':null}));
+  const pstage=h('div',{class:'mn-pstage',role:'group','aria-label':'Photos of the inside of Monk’s'},sl);
+  const pdots=h('div',{class:'mn-pdots'},dots);
+  let pi=0, ptm=null;
+  const pshow=n=>{ pi=(n+slides.length)%slides.length; sl.forEach((e,i)=>e.classList.toggle('on',i===pi)); dots.forEach((e,i)=>e.classList.toggle('on',i===pi)); };
+  const pstart=()=>{ clearInterval(ptm); ptm=setInterval(()=>pshow(pi+1),5000); };
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{ pshow(i); pstart(); }));
+  pstart();
   const rooms=h('section',{class:'mn-sec mn-sec-r',id:'mn-rooms'},wrap(
-    head('Inside','A room with a lot of history in it'),
-    h('div',{class:'mn-rooms'},
-      h('figure',{class:'mn-r mn-r-bar'},ph('bar','The long wood bar with chrome diner stools, a brick wall and a chalkboard'),h('figcaption',null,h('b',null,'The bar'),'A long wood bar with chrome diner stools, a brick wall and a chalkboard.')),
-      h('figure',{class:'mn-r mn-r-mir'},ph('mirror','Gold leaf Monk’s lettering on the back bar mirror above rows of bottles'),h('figcaption',null,h('b',null,'Back bar'),'Gold leaf lettering on the mirror, over a full row of bottles.')),
-      h('figure',{class:'mn-r mn-r-lng'},ph('lounge','A lounge with a red leather sofa, an armchair, a bookshelf and framed art on plank floors'),h('figcaption',null,h('b',null,'The lounge'),'Plank floors, a bookshelf, a red leather sofa and framed art. Bring a book.')))));
+    head('Photos','A room with a lot of history in it'),
+    h('div',{class:'mn-pwrap'},pstage,pdots)));
 
   /* visit */
   const hrs=C.hasHours?h('div',{class:'mn-hours'},DAYS.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to ')))) ):null;
