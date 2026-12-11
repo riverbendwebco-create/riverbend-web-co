@@ -3245,15 +3245,17 @@ function chakra(C){
     h('div',{class:'ck-faq'},faq.map(q=>h('details',{class:'ck-q ck-glass'},h('summary',null,q[0]),h('p',null,q[1]))))));
   /* ---------- contact band + footer ---------- */
   const today=todayIx();
-  const phoneBadge=()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 200 200'); s.setAttribute('class','ck-starsvg'); s.setAttribute('aria-hidden','true');
-    const pts=[]; for(let i=0;i<16;i++){ const r=i%2?74:98, a=Math.PI*i/8-Math.PI/2; pts.push((100+r*Math.cos(a)).toFixed(1)+','+(100+r*Math.sin(a)).toFixed(1)); } s.innerHTML='<polygon points="'+pts.join(' ')+'" fill="#7A45B8"/>'; return s; };
-  const secVisit=h('section',{class:'ck-sec ck-contact',id:'ck-visit','aria-labelledby':'ck-h-visit'},h('div',{class:'ck-wrap'},
-    h('div',{class:'ck-center'},h('h2',{id:'ck-h-visit',class:'rv'},'Call us for booking and appointments'),h('p',{class:'ck-sub2 rv'},'Open every day, '+(C.hours[0]||'9am - 9pm'))),
-    h('div',{class:'ck-ctgrid rv'},
-      h('address',{class:'ck-ctl1'},h('b',null,'Visit us'),h('span',null,C.addr),h('span',null,C.city+' 52001'),C.maps?h('a',{href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null),
-      h('div',{class:'ck-badge'},phoneBadge(),h('div',{class:'ck-badget'},h('small',null,'Call or text Rose'),C.tel?h('a',{href:C.tel},C.phoneTxt):h('span',null,C.phoneTxt))),
-      h('div',{class:'ck-ctl1'},h('b',null,'Write to us'),C.email?h('a',{href:'mailto:'+C.email},C.email):null)),
-    h('div',{class:'ck-cta c'},h('a',{class:'ck-btn pri',href:'#ck-read',onclick:go('ck-read')},'Book a reading'))));
+  const cIc=(d)=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('width','22'); v.setAttribute('height','22'); v.setAttribute('fill','none'); v.setAttribute('stroke','currentColor'); v.setAttribute('stroke-width','1.8'); v.setAttribute('stroke-linecap','round'); v.setAttribute('stroke-linejoin','round'); v.setAttribute('aria-hidden','true'); v.innerHTML=d; return v; };
+  const cRow=(icon,label,val)=>h('li',{class:'ck-cr'},h('span',{class:'ck-ci'},icon),h('span',{class:'ck-ct'},h('small',null,label),val));
+  const secVisit=h('section',{class:'ck-sec ck-contact',id:'ck-visit','aria-labelledby':'ck-h-visit'},h('div',{class:'ck-wrap ck-cn rv'},
+    h('div',{class:'ck-cn-l'},
+      h('h2',{id:'ck-h-visit'},'Book your reading'),
+      h('p',null,'Call or text Rose, or pick a day and time online.'),
+      h('div',{class:'ck-cn-b'},C.tel?h('a',{class:'ck-btn pri',href:C.tel},'Call '+C.phoneTxt):null,h('a',{class:'ck-btn ghost',href:'#ck-read',onclick:go('ck-read')},'Book online'))),
+    h('ul',{class:'ck-cl'},
+      cRow(cIc('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'),'Visit',C.maps?h('a',{href:C.maps,target:'_blank',rel:'noopener'},C.addr+', '+C.city+' 52001'):h('span',null,C.addr+', '+C.city+' 52001')),
+      C.email?cRow(cIc('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),'Email',h('a',{href:'mailto:'+C.email},C.email)):null,
+      cRow(cIc('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),'Hours','Every day, '+(C.hours[0]||'9am - 9pm')))));
   const sIc=(k)=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('width','22'); v.setAttribute('height','22'); v.setAttribute('fill','none'); v.setAttribute('stroke','currentColor'); v.setAttribute('stroke-width','1.7'); v.setAttribute('stroke-linecap','round'); v.setAttribute('stroke-linejoin','round'); v.setAttribute('aria-hidden','true');
     v.innerHTML=k==='ig'?'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>':'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>'; return v; };
   const foot=h('footer',{class:'ck-foot'},h('div',{class:'ck-wrap ck-foot-g'},

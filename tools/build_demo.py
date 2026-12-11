@@ -840,6 +840,19 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 @media (max-width:700px){.ck-foot small{font-size:1.1rem;margin:8px 18px 0;padding:12px 0 4px}}
 /* phone footer: even spacing (desktop unchanged) */
 @media (max-width:700px){.ck-foot{padding:26px 0 28px}.ck-foot .ck-foot-g{gap:22px}.ck-fl{gap:6px 22px;justify-content:center}.ck-fl a,.ck-fowner{min-height:40px;padding:0}.ck-foot small{margin:26px 22px 0;padding:22px 0 0}}
+/* compact contact */
+.ck-sec.ck-contact{padding:44px 0}
+.ck-cn{display:grid;grid-template-columns:1fr minmax(0,1.1fr);gap:48px;align-items:center}
+.ck-cn-l h2{font:300 clamp(1.9rem,3.2vw,2.6rem) var(--hf);letter-spacing:.04em;color:#1B0F3A;margin:0 0 8px}
+.ck-cn-l p{margin:0 0 20px;font-size:1.1rem;color:#1B0F3A}
+.ck-cn-b{display:flex;gap:12px;flex-wrap:wrap}
+.ck-contact .ck-btn.ghost{background:transparent;color:#1B0F3A;border:1.5px solid #1B0F3A}.ck-contact .ck-btn.ghost:hover{background:#1B0F3A;color:#fff}
+.ck-cl{list-style:none;margin:0;padding:6px 22px;background:#fff;border:1.5px solid #1B0F3A;box-shadow:6px 6px 0 #1B0F3A;display:grid}
+.ck-cr{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #D9CDEB}.ck-cr:first-child{border-top:0}
+.ck-ci{flex:0 0 42px;height:42px;display:grid;place-items:center;background:#7A45B8;color:#fff;border-radius:2px}
+.ck-ct{display:flex;flex-direction:column;min-width:0;font-size:1.08rem;color:#1B0F3A;font-weight:400}.ck-ct small{font:600 .75rem var(--hf);letter-spacing:.18em;text-transform:uppercase;color:#6A3FA5;margin-bottom:2px}
+.ck-ct a{color:#1B0F3A;font-weight:600;overflow-wrap:anywhere}
+@media (max-width:900px){.ck-sec.ck-contact{padding:32px 0}.ck-cn{grid-template-columns:minmax(0,1fr);gap:26px}.ck-cn-b .ck-btn{flex:1 1 100%}.ck-cl{padding:2px 16px}.ck-cn-l h2{font-size:1.9rem}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
