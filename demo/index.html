@@ -917,7 +917,7 @@ body.t-ck{background:#0A0914}
 @media (max-width:560px){.ck-rd{flex-basis:100%}.ck-tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.ck-bkcard{padding:16px 14px}.ck-bk-in{padding:0 14px}}
 @media (max-width:360px){.ck-tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* owner view */
-.ck-nav-r{display:flex;align-items:center;gap:6px;flex:none}@media (max-width:400px){.ck-nav-in{padding:5px 6px 5px 10px;gap:6px}.ck-brand{gap:7px;min-width:0}.ck-wm b{font-size:1.05rem}.ck-wm i{display:none}.ck-ownl{padding:0 9px;font-size:.78rem}.ck-nav-r .ck-btn.sm{padding:8px 13px}}.ck-ownl{background:none;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:0 12px;min-height:40px;color:#E7E3FF;font:700 .82rem var(--bf);cursor:pointer;white-space:nowrap}.ck-ownl:hover{background:rgba(255,255,255,.1)}
+.ck-nav-r{display:flex;align-items:center;gap:6px;flex:none}@media (max-width:400px){.ck-nav-in{padding:5px 6px 5px 10px;gap:6px}.ck-brand{gap:7px;min-width:0}.ck-wm b{font-size:1.05rem}.ck-wm i{display:block}.ck-ownl{padding:0 9px;font-size:.78rem}.ck-nav-r .ck-btn.sm{padding:8px 13px}}.ck-ownl{background:none;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:0 12px;min-height:40px;color:#E7E3FF;font:700 .82rem var(--bf);cursor:pointer;white-space:nowrap}.ck-ownl:hover{background:rgba(255,255,255,.1)}
 .ck-ow-r{display:flex;align-items:center;gap:8px}.ck-ow-login{max-width:460px;padding-top:36px;padding-bottom:40px}.ck-ow-login h1{font-size:2rem;margin:0 0 6px}
 .ck-ow-in{padding-top:18px;padding-bottom:40px}.ck-ow-pv{margin:0 0 14px;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:rgba(255,255,255,.04);color:var(--mu);font-size:.88rem}
 .ck-ow-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.ck-ow-tab{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:800 .9rem var(--bf);cursor:pointer}.ck-ow-tab[aria-selected=true]{background:linear-gradient(120deg,#6A52DB,#8A5BC8);border-color:#fff}
@@ -1053,7 +1053,7 @@ body.t-ck{background:#12062E}
 .ck-hd-hrs{font-size:1.25rem}.ck-hd-st{max-width:340px}
 }
 .ck-fowner{display:none;color:#D6CCF0;background:none;border:0;font:300 .85rem var(--hf);text-decoration:underline;cursor:pointer;min-height:44px;align-items:center}
-@media (max-width:700px){.ck-ownl{display:none}.ck-wm i{display:none}.ck-wm b{white-space:nowrap}
+@media (max-width:700px){.ck-ownl{display:none}.ck-wm i{display:block}.ck-wm b{white-space:nowrap}
 .ck-spec{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:0 18px}.ck-spec::-webkit-scrollbar{display:none}.ck-spec button{flex:0 0 auto;min-width:92px}
 .ck-fc .ck-mark{width:44px;height:44px}.ck-foot{padding:26px 0 18px}.ck-fc{gap:8px}.ck-fowner{display:inline-flex}}
 /* hero address + pop up review */
@@ -1147,6 +1147,8 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .ck-nav .ck-links{order:3;flex:0 0 calc(100% + 28px);justify-content:space-between;border-top:1px solid #4A3A7A;margin:6px -14px 0;padding:0 8px}
 .ck-nav .ck-links a{flex:1;justify-content:center;padding:0 2px;min-height:42px;font-size:.74rem;letter-spacing:.03em;white-space:nowrap}
 .ck-hd-k{font-size:1.2rem;margin-bottom:12px}}
+/* phone brand keeps its city line */
+@media (max-width:700px){.ck-nav .ck-wm i{display:block;font-size:.62rem;letter-spacing:.2em;margin-top:2px}.ck-nav .ck-wm b{font-size:.8rem}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
