@@ -727,13 +727,24 @@ body.t-ck{background:#12062E}
 .ck-glass{background:none;border:1px solid var(--ln);border-radius:3px;backdrop-filter:none;-webkit-backdrop-filter:none}
 .ck-kick{font-family:var(--hf);font-weight:600;letter-spacing:.2em;color:#E2D6FF}
 /* hero */
-.ck-hero{padding:72px 0 60px;background:radial-gradient(70% 75% at 50% 36%,#6A35D8 0,#2A1070 42%,#0C0422 100%)}
+.ck-hero.hd{padding:56px 0 64px;background:#FAF7FF;color:#1B0F3A}
+.ck-hd-g{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.ck-hd-k{font:600 .95rem var(--hf);letter-spacing:.08em;color:#7A45B8;margin:0 0 22px}
+.ck-hero.hd h1{font:300 clamp(2.6rem,5.4vw,4.6rem)/1.06 'Cormorant Garamond','Times New Roman',serif;letter-spacing:-.01em;text-transform:none;color:#1B0F3A;margin:0 0 22px;max-width:none}
+.ck-hero.hd h1 em{font-style:italic;color:#7A45B8;-webkit-text-fill-color:#7A45B8}
+.ck-hd-s{display:block;margin:0 0 22px}.ck-star4{width:18px;height:18px;color:#D99A1E}
+.ck-hd-p{font:300 1.12rem/1.8 var(--hf);color:#2B1F52;max-width:460px;margin:0 0 30px}
+.ck-hd-b{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.ck-hd-l{font:600 .8rem var(--hf);letter-spacing:.14em;text-transform:uppercase;color:#1B0F3A;text-decoration:none;border-bottom:1px solid #D99A1E;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}.ck-hd-l:hover{color:#7A45B8}
+.ck-hd-v{position:relative;min-height:520px;display:grid;place-items:center}
+.ck-aurab{position:absolute;inset:0;background:radial-gradient(52% 46% at 62% 30%,#8F6BE8 0,rgba(143,107,232,0) 70%),radial-gradient(56% 50% at 40% 72%,#F2B73F 0,rgba(242,183,63,0) 72%),radial-gradient(60% 56% at 54% 52%,#C9B2F5 0,rgba(201,178,245,0) 74%);filter:blur(26px);border-radius:46% 54% 50% 50%/52% 46% 54% 48%}
+.ck-hd-img{position:relative;width:min(100%,460px);aspect-ratio:4/5;object-fit:cover;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.ck-hd-mk{position:relative;width:150px;height:150px;color:#fff}.ck-hd-mk .ck-mark{width:150px;height:150px;color:#fff;filter:drop-shadow(0 2px 14px rgba(70,30,140,.55))}
+.ck-hd-cap{position:absolute;right:0;bottom:6px;display:flex;align-items:center;gap:12px;text-align:left}.ck-hd-cap p{margin:0;font:400 .9rem/1.5 var(--hf);color:#1B0F3A}
+@media (max-width:900px){.ck-hd-g{grid-template-columns:1fr}.ck-hd-v{min-height:340px;order:-1}.ck-hero.hd{padding:28px 0 44px}.ck-hd-cap{right:8px}}
 .ck-glow.g1{background:#8A5BE8;opacity:.28}
 .ck-auraw{top:42%;width:min(760px,120vw);opacity:.55}
-.ck-herologo{width:96px;height:96px;margin:0 0 18px;color:#fff}.ck-herologo .ck-mark{width:96px;height:96px}
 .ck-hero h1{font:200 clamp(2.1rem,5.6vw,4rem) var(--hf);letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;max-width:900px}
-.ck-herosub{font:300 clamp(1rem,1.6vw,1.2rem) var(--hf);letter-spacing:.08em;color:#E9E1FF;margin:0 0 6px;max-width:620px}
-.ck-stat{margin:30px 0 0;padding:0;background:none;border:0;border-radius:0;font:300 .95rem var(--hf);letter-spacing:.06em;color:#E9E1FF}.ck-stat b{font-weight:600}
 .ck-cpanel,.ck-spec button,.ck-opts button,.ck-quiz,.ck-qbox,.ck-bkcard,.ck-rd,.ck-day,.ck-where{border-radius:3px}
 /* sections */
 .ck-sec{padding:84px 0}.ck-sec h2{font:200 clamp(2rem,4.2vw,3.1rem) var(--hf);letter-spacing:.06em;max-width:860px}
@@ -7113,7 +7124,7 @@ html = f'''<!DOCTYPE html>
 <title>Website Preview | Riverbend Web Co.</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Abril+Fatface&family=Alfa+Slab+One&family=Rozha+One&family=Mulish:wght@400;700;800&family=Amatic+SC:wght@400;700&family=Cinzel:wght@500;700&family=Crimson+Pro:wght@400;600;700&family=Pacifico&family=Work+Sans:wght@400;600;700;800&family=Archivo:wght@400;600;800&family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&family=Bebas+Neue&family=Bitter:wght@500;700;800&family=Rye&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Allura&family=Fraunces:ital,wght@1,400;1,500&family=Rubik:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Outfit:wght@200;300;400;500;600&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Abril+Fatface&family=Alfa+Slab+One&family=Rozha+One&family=Mulish:wght@400;700;800&family=Amatic+SC:wght@400;700&family=Cinzel:wght@500;700&family=Crimson+Pro:wght@400;600;700&family=Pacifico&family=Work+Sans:wght@400;600;700;800&family=Archivo:wght@400;600;800&family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&family=Bebas+Neue&family=Bitter:wght@500;700;800&family=Rye&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Allura&family=Fraunces:ital,wght@1,400;1,500&family=Rubik:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Outfit:wght@200;300;400;500;600&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <!-- Generated by tools/build_demo.py from the demo designs in tools/homepage_source.html. Do not edit by hand. -->
 <style>
 {demo_css}
