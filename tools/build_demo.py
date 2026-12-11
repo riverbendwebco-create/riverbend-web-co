@@ -1033,6 +1033,22 @@ body.t-kl{background:#fff}
 .kl-fb{color:inherit;font-weight:800;text-decoration:underline;display:inline-block;min-height:32px}
 .kl-pnote{margin:0 0 18px;color:var(--mu);font-size:.9rem;font-weight:700}
 /* catering */
+/* catering and banquets picker */
+.kl-pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.kl-pk{position:relative;text-align:left;font:inherit;color:#fff;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.28);border-radius:4px;padding:24px 64px 24px 24px;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:48px}
+.kl-pk:hover{border-color:#fff;background:rgba(255,255,255,.09)}
+.kl-pk.on{border-color:var(--blue);background:rgba(255,255,255,.1)}
+.kl-pk-t{display:flex;flex-direction:column;gap:2px}.kl-pk-t b{font:800 1.7rem var(--hf)}.kl-pk-t i{font:700 .95rem var(--bf);font-style:normal;color:var(--blue);letter-spacing:.04em;text-transform:uppercase}
+.kl-pk-d{color:#D3CCC8;font-size:.97rem;line-height:1.5}
+.kl-pk-c{position:absolute;right:22px;top:26px;width:16px;height:16px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(45deg);transition:transform .2s}
+.kl-pk.on .kl-pk-c{transform:rotate(-135deg);top:32px}
+.kl-pp{margin-top:22px;padding-top:34px;border-top:2px solid var(--blue)}
+.kl-pp[hidden]{display:none}
+.kl-pp>.kl-sub{margin-top:0}.kl-pp .kl-catg{margin-top:28px}.kl-pp .kl-catx{margin-top:44px}
+.kl-ph{font-size:1.9rem;margin-bottom:10px}
+.kl-pp .kl-plain li::before{background:var(--blue)}
+.kl-pp .kl-box.lite,.kl-pp .kl-box.lite h3,.kl-pp .kl-box.lite label{color:var(--ink)}
+@media (max-width:760px){.kl-pick{grid-template-columns:minmax(0,1fr)}.kl-pk-t b{font-size:1.45rem}}
 .kl-catg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .kl-card{padding:26px;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(255,255,255,.04)}.kl-card .kl-n{display:block;font:800 .9rem var(--bf);color:var(--blue);margin-bottom:10px}.kl-card h3{font-size:1.45rem;margin-bottom:10px}.kl-card p{margin:0;color:#D3CCC8;font-size:.97rem}
 .kl-catx{margin-top:56px}.kl-catx h3{font-size:1.6rem;margin-bottom:12px}

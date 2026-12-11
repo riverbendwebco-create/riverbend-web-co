@@ -3322,7 +3322,7 @@ function kalmes(C){
     C.tel?h('a',{href:C.tel},C.phoneTxt):null));
   const nav=h('header',{class:'kl-nav'},h('div',{class:'kl-wrap kl-nav-in'},
     h('a',{class:'kl-brand',href:'#kl-top',onclick:nav_('kl-top'),'aria-label':name+' home'},h('b',null,'Kalmes'),h('i',null,'Restaurant & Catering')),
-    h('nav',{class:'kl-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:nav_(l[0])},l[1]))),
+    h('nav',{class:'kl-links','aria-label':'Main'},links.map(l=>h('a',{href:'#'+l[0],onclick:l[0]==='kl-banq'?(e=>{e.preventDefault();window.klOpenPick('banq');}):l[0]==='kl-cat'?(e=>{e.preventDefault();window.klOpenPick('cat');}):nav_(l[0])},l[1]))),
     call('pri sm','Call')));
   /* hero */
   const spToday=ti>=1?KL_SPEC[ti-1]:null;
@@ -3375,22 +3375,35 @@ function kalmes(C){
     fields.forEach(fl=>{ const id='kl-'+kind+'-'+fl[0]; f.append(h('div',{class:'kl-f'},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2]||'text',autocomplete:fl[3]||'off'}))); });
     f.append(h('label',{class:'kl-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Text and email me offers and news (optional)')),h('button',{type:'submit',class:'kl-btn pri'},'Send request'),out); return f; };
   /* catering */
-  const cat=h('section',{class:'kl-sec dark',id:'kl-cat','aria-labelledby':'kl-h-cat'},h('div',{class:'kl-wrap'},
-    h('h2',{id:'kl-h-cat',class:'rv'},'Catering for every size of crowd'),
-    h('p',{class:'kl-sub rv'},'The Kalmes catering department, led by the fifth generation, serves weddings, reunions, funerals, graduations and business events. Every menu is offered for groups of 1 to 50, 50 to 100, 100 to 200 and 200 or more.'),
-    h('div',{class:'kl-catg'},KL_CAT.map((c,i)=>h('article',{class:'kl-card rv'},h('span',{class:'kl-n'},String(i+1)),h('h3',null,c[0]),h('p',null,c[1])))),
+  const pickOpts=[
+    ['cat','Catering','For every size of crowd','Five menus for groups of 1 to 50, 50 to 100, 100 to 200 and 200 or more, for weddings, reunions, funerals, graduations and business events.'],
+    ['banq','Banquet room','Upstairs, up to 80 guests','A comfortable upstairs room with buffet-style service for parties, business events and school functions.']];
+  const panels={};
+  panels.cat=h('div',{class:'kl-pp',id:'kl-pp-cat',role:'region','aria-labelledby':'kl-pk-cat',hidden:''},
+    h('p',{class:'kl-sub'},'The Kalmes catering department, led by the fifth generation, serves weddings, reunions, funerals, graduations and business events. Every menu is offered for groups of 1 to 50, 50 to 100, 100 to 200 and 200 or more.'),
+    h('div',{class:'kl-catg'},KL_CAT.map((c,i)=>h('article',{class:'kl-card'},h('span',{class:'kl-n'},String(i+1)),h('h3',null,c[0]),h('p',null,c[1])))),
+
     h('div',{class:'kl-two kl-catx'},
       h('div',null,h('h3',null,'Good to know'),h('ul',{class:'kl-plain'},
         h('li',null,'Plates, silverware, cups and small cake plates come with every dinner'),h('li',null,'Real china is an extra $2.00 per person'),h('li',null,'Two salads or two vegetables instead of one: $0.50 more per plate'),h('li',null,'Family-style tables: $1.00 per person, up to 32 people'),h('li',null,'Wine glasses for the head table are not supplied'),h('li',null,'A gratuity is added to all catering bills'),h('li',null,'Prices may change when meat prices rise'))),
       h('div',{class:'kl-box'},h('h3',null,'Plan your event'),h('p',{class:'kl-sub'},'Tell us the date and how many guests, and we will call you back. Or call '+C.phoneTxt+'.'),
-        mkForm('catering','Thanks, we will call you back soon.',[['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['date','Event date','date'],['guests','Number of guests','number'],['message','Tell us about your event','textarea']])))));
-  /* banquets */
-  const banq=h('section',{class:'kl-sec',id:'kl-banq','aria-labelledby':'kl-h-banq'},h('div',{class:'kl-wrap kl-two'},
-    h('div',null,h('h2',{id:'kl-h-banq',class:'rv'},'Our banquet room'),
+        mkForm('catering','Thanks, we will call you back soon.',[['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['date','Event date','date'],['guests','Number of guests','number'],['message','Tell us about your event','textarea']]))));
+  panels.banq=h('div',{class:'kl-pp',id:'kl-pp-banq',role:'region','aria-labelledby':'kl-pk-banq',hidden:''},h('div',{class:'kl-two'},
+    h('div',null,h('h3',{class:'kl-ph'},'Our banquet room'),
       h('p',{class:'kl-sub rv'},'An upstairs room that is comfortable for up to 80 guests, with buffet-style service. Groups under 30 can order from a limited menu.'),
       h('ul',{class:'kl-plain'},h('li',null,'Business events: retirements, corporate gatherings and fundraisers'),h('li',null,'Personal parties: weddings, showers, graduations and birthdays'),h('li',null,'School functions: team rallies, banquets and teacher appreciation'),h('li',null,'Accessible by a ramp and a back entrance'))),
     h('div',{class:'kl-box lite'},h('h3',null,'Request the banquet room'),h('p',{class:'kl-sub'},'Send us your date and group size, or call '+C.phoneTxt+' to reserve.'),
       mkForm('reservation','Thanks, we will call you back to confirm.',[['name','Your name','text','name'],['phone','Phone','tel','tel'],['date','Date','date'],['guests','Number of guests','number'],['message','What is the occasion?','textarea']]))));
+  const pickBtns={};
+  const openPick=(k,focus)=>{ const was=panels[k].hidden===false; Object.keys(panels).forEach(j=>{ panels[j].hidden=true; pickBtns[j].setAttribute('aria-expanded','false'); pickBtns[j].classList.remove('on'); });
+    if(!was||focus){ panels[k].hidden=false; pickBtns[k].setAttribute('aria-expanded','true'); pickBtns[k].classList.add('on'); } };
+  window.klOpenPick=k=>{ openPick(k,true); go('kl-cat'); };
+  const cat=h('section',{class:'kl-sec dark',id:'kl-cat','aria-labelledby':'kl-h-cat'},h('div',{class:'kl-wrap'},
+    h('h2',{id:'kl-h-cat',class:'rv'},'Catering and banquets'),
+    h('p',{class:'kl-sub rv'},'Planning a get-together? Pick what you need and the details open right here.'),
+    h('div',{class:'kl-pick'},pickOpts.map(o=>{ const b=h('button',{type:'button',class:'kl-pk',id:'kl-pk-'+o[0],'aria-expanded':'false','aria-controls':'kl-pp-'+o[0],onclick:()=>openPick(o[0])},
+        h('span',{class:'kl-pk-t'},h('b',null,o[1]),h('i',null,o[2])),h('span',{class:'kl-pk-d'},o[3]),h('span',{class:'kl-pk-c','aria-hidden':'true'},'')); pickBtns[o[0]]=b; return b; })),
+    panels.cat,panels.banq,h('span',{id:'kl-banq','aria-hidden':'true'})));
   /* story */
   const story=h('section',{class:'kl-sec dark',id:'kl-story','aria-labelledby':'kl-h-story'},h('div',{class:'kl-wrap kl-two'},
     h('div',null,h('h2',{id:'kl-h-story',class:'rv'},'Five generations in St. Donatus'),
@@ -3405,7 +3418,7 @@ function kalmes(C){
       h('div',{class:'kl-cta'},call('pri'),C.maps?h('a',{class:'kl-btn out dk',href:C.maps,target:'_blank',rel:'noopener'},svg('pin',17),'Get directions'):null,h('a',{class:'kl-btn out dk',href:KL_FB,target:'_blank',rel:'noopener'},'Facebook'))),
     h('div',null,h('h3',null,'Hours'),h('table',{class:'kl-hrs'},h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===ti?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed'))))),h('p',{class:'kl-fine dk'},'Closed Mondays and the first Sunday of the month.'),h('h3',{style:'margin-top:26px'},'Gift certificates'),h('p',{class:'kl-fine dk'},'Gift certificates are available. Ask when you call or stop in.'))));
   const foot=h('footer',{class:'kl-foot'},h('div',{class:'kl-flag','aria-hidden':'true'}),h('div',{class:'kl-wrap'},h('b',null,name),h('span',null,addrTxt+' 52071 · '+C.phoneTxt),h('a',{class:'kl-fb',href:KL_FB,target:'_blank',rel:'noopener'},'Find us on Facebook'),h('small',null,'Family owned in St. Donatus, Iowa. Menu prices may change, so please confirm with the restaurant.')));
-  return h('div',{class:'kl'},top,nav,h('div',{class:'kl-flag','aria-hidden':'true'}),h('main',null,hero,board,quick,show,menu,cat,banq,story,visit),foot);
+  return h('div',{class:'kl'},top,nav,h('div',{class:'kl-flag','aria-hidden':'true'}),h('main',null,hero,board,quick,show,menu,cat,story,visit),foot);
 }
 const TS_LOGO='https://static.wixstatic.com/media/74dc1c_cfca23fcdba44d93b70d0e8892ad8f3e~mv2.png/v1/fill/w_600,h_613,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Trackside-Bar-Grill-Full-Color-2004x2048.png';
 const TS_FB='https://www.facebook.com/tracksidebarandgrill';
