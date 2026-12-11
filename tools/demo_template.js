@@ -3099,7 +3099,7 @@ function chakra(C){
   CK_CH.forEach((c,i)=>spec.append(h('button',{type:'button',role:'tab','aria-selected':'false',style:'--cc:'+c.c,onclick:()=>{ cur=i; paint(); },onkeydown:e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ cur=(cur+(e.key==='ArrowRight'?1:6))%7; paint(); spec.children[cur].focus(); } }},h('span',null,c.n))));
   paint();
   const secCh=h('section',{class:'ck-sec alt',id:'ck-chakra','aria-labelledby':'ck-h-ch'},h('div',{class:'ck-wrap'},
-    h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Chakra guide'),h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap a color to see what it is linked to. This is spiritual guidance and not medical advice.')),
+    h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Chakra guide'),h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap a color to see what it is linked to. Spiritual guidance, not medical advice.')),
     spec,panel));
   /* ---------- booking: pick a reading, then a calendar (same flow as riverbendwebco.com/book) ---------- */
   const chiNow=()=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()); const g=t=>+((p.find(x=>x.type===t)||{}).value); return {y:g('year'),m:g('month')-1,d:g('day'),min:(g('hour')%24)*60+g('minute')}; };
