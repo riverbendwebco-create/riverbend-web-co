@@ -1112,6 +1112,28 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .ck-qz .ck-opts button:last-child:nth-child(odd){grid-column:1/-1}
 .ck-qz .ck-back{margin-top:12px;min-height:40px}
 @media (max-width:700px){#ck-quiz.ck-sec{padding:26px 0}.ck-qz .ck-quiz{padding:16px 14px}.ck-qz .ck-opts{grid-template-columns:minmax(0,1fr);gap:8px}.ck-qz .ck-opts button{min-height:48px}.ck-qz .ck-qbox h3{font-size:1.3rem}.ck-qz-h{margin-bottom:14px}}
+/* compact chakra guide */
+#ck-chakra.ck-sec{padding:34px 0}
+#ck-chakra .ck-center{margin-bottom:0}#ck-chakra .ck-kick{margin:0 0 4px}
+#ck-chakra h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:0 0 6px;letter-spacing:.04em}#ck-chakra h2 em{display:inline}
+#ck-chakra .ck-sub{margin:0 auto;font-size:.98rem;max-width:none}
+#ck-chakra .ck-spec{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:18px auto 0;max-width:860px;overflow:visible;padding:0}
+#ck-chakra .ck-spec button{min-height:44px;padding:8px 4px;border:1.5px solid #4A3A7A;border-bottom:4px solid var(--cc);border-radius:2px;background:#1A0E3C;color:#fff;font:600 .85rem var(--hf);letter-spacing:.02em}
+#ck-chakra .ck-spec button span{font-size:.85rem}
+#ck-chakra .ck-spec button:hover{background:#2A1768}
+#ck-chakra .ck-spec button[aria-selected=true]{background:#fff;color:#1B0F3A;border-color:#fff;border-bottom-color:var(--cc)}
+#ck-chakra .ck-cpanel{max-width:860px;margin:10px auto 0;grid-template-columns:64px 1fr;gap:20px;padding:16px 22px;border:1.5px solid #4A3A7A;border-left:5px solid var(--cc);border-radius:2px;background:#1A0E3C}
+#ck-chakra .ck-cdisc{width:56px;height:56px;box-shadow:0 0 28px color-mix(in srgb,var(--cc) 55%,transparent)}
+#ck-chakra .ck-cpanel .ck-kick{margin:0 0 2px;font-size:.72rem}
+#ck-chakra .ck-cpanel h3{font-size:1.45rem;margin:0 0 4px}
+#ck-chakra .ck-cpanel p:last-child{font-size:1rem;line-height:1.55;max-width:none;color:#E4DFF7}
+@media (max-width:700px){#ck-chakra.ck-sec{padding:26px 0}
+#ck-chakra .ck-spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 0;padding:0;overflow:visible}
+#ck-chakra .ck-spec button{flex:none;min-width:0;min-height:44px;padding:6px 2px}#ck-chakra .ck-spec button span{font-size:.8rem}
+#ck-chakra .ck-spec button:nth-child(7){grid-column:span 2}
+#ck-chakra .ck-cpanel{grid-template-columns:44px 1fr;gap:12px;padding:14px;margin-top:8px}
+#ck-chakra .ck-cdisc{width:40px;height:40px;align-self:start;margin-top:4px}
+#ck-chakra .ck-cpanel h3{font-size:1.2rem}#ck-chakra .ck-cpanel p:last-child{font-size:.95rem}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
@@ -12404,7 +12426,7 @@ function chakra(C){
   CK_CH.forEach((c,i)=>spec.append(h('button',{type:'button',role:'tab','aria-selected':'false',style:'--cc:'+c.c,onclick:()=>{ cur=i; paint(); },onkeydown:e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ cur=(cur+(e.key==='ArrowRight'?1:6))%7; paint(); spec.children[cur].focus(); } }},h('span',null,c.n))));
   paint();
   const secCh=h('section',{class:'ck-sec alt',id:'ck-chakra','aria-labelledby':'ck-h-ch'},h('div',{class:'ck-wrap'},
-    h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Chakra guide'),h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap a color to see what it is linked to. This is spiritual guidance and not medical advice.')),
+    h('div',{class:'ck-center'},h('p',{class:'ck-kick'},'Chakra guide'),h('h2',{id:'ck-h-ch',class:'rv'},'The seven chakras, ',h('em',null,'in plain words.')),h('p',{class:'ck-sub rv'},'In spiritual tradition, chakras are the body’s energy centers. Tap a color to see what it is linked to. Spiritual guidance, not medical advice.')),
     spec,panel));
   /* ---------- booking: pick a reading, then a calendar (same flow as riverbendwebco.com/book) ---------- */
   const chiNow=()=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()); const g=t=>+((p.find(x=>x.type===t)||{}).value); return {y:g('year'),m:g('month')-1,d:g('day'),min:(g('hour')%24)*60+g('minute')}; };
