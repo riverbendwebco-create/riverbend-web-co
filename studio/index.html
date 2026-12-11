@@ -79,7 +79,11 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .list-head .sp{flex:1}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .filters input{max-width:320px}
-.filters select{max-width:180px}.filters #fGroup{max-width:300px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.chips-l{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);min-width:64px}
+.chip{font:inherit;font-size:.86rem;font-weight:700;padding:8px 14px;border-radius:8px;border:1.5px solid #CBD5E1;background:#fff;color:#334155;cursor:pointer}
+.chip:hover{border-color:#94A3B8}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .dc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .2s,border-color .2s}
 .dc:hover{border-color:#BFDBFE;box-shadow:0 14px 30px -22px rgba(15,23,42,.4)}
@@ -343,9 +347,9 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
       <div class="tabs" id="tabs" role="tablist" aria-label="Show demos"></div>
       <div class="filters">
         <input class="i" id="q" type="search" placeholder="Search by business or city" aria-label="Search demos">
-        <select class="i" id="fSort" aria-label="Sort demos"><option value="new">Newest first</option><option value="name">Name A to Z</option><option value="city">City</option><option value="status">Status</option></select>
-        <select class="i" id="fGroup" aria-label="Group demos"><option value="sttype">Group: state, then business type</option><option value="state">Group: state</option><option value="stype">Group: status, then business type</option><option value="type">Group: business type</option><option value="status">Group: status</option><option value="">No grouping</option></select>
       </div>
+      <div class="chips" id="chipSort" role="group" aria-label="Sort demos"></div>
+      <div class="chips" id="chipGroup" role="group" aria-label="Group demos"></div>
       <div id="cards" class="dlist"></div>
     </section>
 
@@ -468,7 +472,7 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
             <div class="grid3">
               <div class="fg"><label class="f" for="pContact">Owner or contact</label><input class="i" id="pContact" maxlength="80"></div>
               <div class="fg"><label class="f" for="pPhone">Their phone or email</label><input class="i" id="pPhone" maxlength="40"></div>
-              <div class="fg"><label class="f" for="pStatus">Status</label><select class="i" id="pStatus"><option>Draft</option><option>Ready</option><option>Pitched</option><option>Won</option><option>Lost</option></select></div>
+              <div class="fg"><label class="f" for="pStatus">Status</label><select class="i" id="pStatus"><option value="Draft">Demo in Progress</option><option>Ready</option><option>Pitched</option><option>Won</option><option>Lost</option></select></div>
             </div>
             <div class="fg"><label class="f" for="pNotes">Notes</label><textarea class="i" id="pNotes" maxlength="2000" placeholder="Best time to stop in, who to ask for, what they care about"></textarea></div>
           </div>
@@ -564,6 +568,17 @@ async function showList(){
 let updMe=null;
 let view=(function(){try{return localStorage.getItem('rbStudioTab')||'active';}catch(_){return 'active';}})();
 const ST_ORDER=['Draft','Ready','Pitched','Won','Lost'];
+const ST_LABEL={Draft:'Demo in Progress'};
+const stLabel=x=>ST_LABEL[x]||x;
+const SORTS=[['new','Newest updated demo'],['name','Name A to Z'],['city','City']];
+const GROUPS=[['sttype','States'],['type','Business type'],['status','Status'],['','No grouping']];
+let sortV=(function(){try{return localStorage.getItem('rbStudioSort')||'new';}catch(_){return 'new';}})();
+let grpV=(function(){try{const g=localStorage.getItem('rbStudioGroup');return g===null?'sttype':g;}catch(_){return 'sttype';}})();
+function renderChips(){
+  const mk=(box,defs,cur,set)=>$(box).replaceChildren(el('span',{class:'chips-l',text:box==='#chipSort'?'Sort':'Group by'}),...defs.map(([k,l])=>el('button',{class:'chip'+(cur===k?' on':''),type:'button','aria-pressed':cur===k?'true':'false',onclick:()=>{set(k);renderCards();}},document.createTextNode(l))));
+  mk('#chipSort',SORTS,sortV,k=>{sortV=k;try{localStorage.setItem('rbStudioSort',k);}catch(_){}});
+  mk('#chipGroup',GROUPS,grpV,k=>{grpV=k;try{localStorage.setItem('rbStudioGroup',k);}catch(_){}});
+}
 function stOf(d){ return d.status||'Draft'; }
 function inTab(d,t){ const st=stOf(d); return t==='all'?st!=='Lost':t==='active'?(st==='Draft'||st==='Ready'||st==='Pitched'):t==='won'?st==='Won':t==='lost'?st==='Lost':true; }
 function renderTabs(){
@@ -593,7 +608,7 @@ function demoRow(d){
   const when=d.updated?new Date(d.updated).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
   const styleName={pub:'Pub & Sports Bar',lounge:'Lounge & Eatery',trade:'Service & Trade',western:'Western Saloon'}[d.style]||'';
   const st=stOf(d), up=d.updates||null, n=up&&up.n?up.n:0;
-  const sel=el('select',{class:'dr-st '+st,'aria-label':'Status for '+(d.name||'this demo'),onchange:e=>setStatus(d,e.target.value)},ST_ORDER.map(x=>el('option',{value:x,text:x})));
+  const sel=el('select',{class:'dr-st '+st,'aria-label':'Status for '+(d.name||'this demo'),onchange:e=>setStatus(d,e.target.value)},ST_ORDER.map(x=>el('option',{value:x,text:stLabel(x)})));
   sel.value=st;
   // updates, shown right in the card
   const msgs=up&&up.recent&&up.recent.length?up.recent:(up&&up.n?[{t:up.t,name:up.name,role:up.role,text:''}]:[]);
@@ -633,7 +648,7 @@ function demoRow(d){
   return row;
 }
 function renderCards(){
-  const q=$('#q').value.trim().toLowerCase(), sort=$('#fSort').value, grp=$('#fGroup').value;
+  const q=$('#q').value.trim().toLowerCase(), sort=sortV, grp=grpV; renderChips();
   const c=$('#cards'); renderTabs();
   if(!demos.length){ c.replaceChildren(el('div',{class:'empty'},el('h3',{text:'No demos yet'}),el('p',{text:'Click New Demo to build your first one.'}))); return; }
   // a search looks through everything, so a lost demo can still be found by name
@@ -663,7 +678,7 @@ function renderCards(){
   } else if(grp==='type'||grp==='status'||grp==='state'){
     const fn=grp==='type'?bizType:grp==='status'?stOf:stateOf, m=bucket(list,fn);
     const ord=grp==='type'?typeSort:grp==='status'?((a,b)=>ST_ORDER.indexOf(a)-ST_ORDER.indexOf(b)):((a,b)=>a.localeCompare(b));
-    [...m.keys()].sort(ord).forEach(k=>{ out.push(cnt(k,m.get(k).length,'dgroup big')); m.get(k).forEach(d=>out.push(demoRow(d))); });
+    [...m.keys()].sort(ord).forEach(k=>{ out.push(cnt(grp==='status'?stLabel(k):k,m.get(k).length,'dgroup big')); m.get(k).forEach(d=>out.push(demoRow(d))); });
   } else list.forEach(d=>out.push(demoRow(d)));
   if(q&&list.some(d=>!inTab(d,view))) out.unshift(el('div',{class:'dgroup'},document.createTextNode('Search results, all demos')));
   c.replaceChildren(...out);
@@ -707,9 +722,9 @@ async function setStatus(d,st){
   const prev=d.status; d.status=st; renderCards();
   const r=await api({action:'status',slug:d.slug,status:st}).catch(()=>null);
   if(!r||!r.ok){ d.status=prev; renderCards(); toast('Could not update the status. Try again.',true); return; }
-  toast(st==='Lost'?(d.name||'Demo')+' moved to the Lost tab.':(d.name||'Demo')+' marked '+st+'.');
+  toast(st==='Lost'?(d.name||'Demo')+' moved to the Lost tab.':(d.name||'Demo')+' marked '+stLabel(st)+'.');
 }
-$('#q').addEventListener('input',renderCards); $('#fSort').addEventListener('change',renderCards); $('#fGroup').addEventListener('change',renderCards);
+$('#q').addEventListener('input',renderCards);
 $('#homeLink').addEventListener('click',e=>{e.preventDefault(); if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList();});
 $('#backBtn').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList(); });
 $('#newBtn').addEventListener('click',()=>loadEditor(blank()));
