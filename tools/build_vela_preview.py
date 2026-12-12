@@ -185,6 +185,14 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .o2-form input,.o2-form select,.o2-form textarea{font-family:'Manrope',sans-serif!important;font-weight:500;font-size:.98rem!important}
 .o2-form input::placeholder{font-family:'Manrope',sans-serif;color:#94A3B8}
 .o2-res .o2-label{display:block;margin-bottom:18px}.o2-res h2{margin-bottom:18px!important}
+/* Get started steps: icon tile + large numeral */
+.vp-steps figure{border-top:2px solid #0B1220;padding-top:26px}
+.vp-sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.vp-si{display:grid;place-items:center;width:58px;height:58px;background:#0B1220;color:#fff}
+.vp-si svg{width:26px;height:26px}
+.vp-sn{font-family:'Bricolage Grotesque','Manrope',sans-serif;font-weight:800;font-size:3.4rem;line-height:1;letter-spacing:-.04em;color:#1D4ED8}
+.vp-steps figcaption{font:800 .78rem 'Manrope',sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:#0B1220!important;margin-bottom:10px}
+.vp-steps blockquote{font-family:'Manrope',sans-serif!important;font-size:1rem!important;line-height:1.65!important;color:#475569!important;font-style:normal}
 /* Owner profiles: light framed card, photo inset near-square anchored to the top so heads are never cut. Square, flat. */
 .vp-ab-r{grid-template-columns:1fr 1fr;gap:16px;align-self:center}
 .vp-ab-r .vp-pc{display:flex;flex-direction:column;grid-template-columns:none;background:#fff;color:#0B1220;border:1px solid #D5DCE6;border-radius:0;box-shadow:0 14px 34px rgba(15,23,42,.08);min-height:0;overflow:hidden;padding:10px}
