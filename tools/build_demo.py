@@ -1015,8 +1015,8 @@ body.t-nk{background:#050505}
 .nk-brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff}
 .nk-brand b{font-family:'Rye','Alfa Slab One',serif;font-weight:400;font-size:1.7rem;letter-spacing:.06em;color:var(--g)}
 .nk-brand span{font-family:'Rye','Alfa Slab One',serif;font-weight:400;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:#E9E1CF}
-.nk-links{margin-left:auto;display:flex;gap:6px}
-.nk-links button{background:none;border:0;color:#F3EBDA;font:600 1rem 'Barlow',sans-serif;padding:10px 14px;cursor:pointer}
+.nk-links{margin-left:auto;display:flex;gap:4px;margin-right:8px}
+.nk-links button{background:none;border:0;color:#F3EBDA;font:600 1.05rem 'Barlow Condensed','Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;cursor:pointer}
 .nk-links button:hover{color:var(--g2)}
 .nk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:4px;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--g)}
 .nk-btn-g{background:var(--g);color:#0b0b0b}.nk-btn-g:hover{background:var(--g2)}
