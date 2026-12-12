@@ -541,15 +541,23 @@ function trailhead(C){
     h('div',{class:'hl-mosaic'},C.own.slice(0,8).map((u,ix)=>bg(h('button',{type:'button',class:'ph','aria-label':'Open photo gallery',onclick:()=>gallery(C.own,'Photos from '+C.name,ix)}),u)),
       C.own.length>8?h('button',{type:'button',class:'hl-all',onclick:()=>gallery(C.own,'Photos from '+C.name,8)},'See all '+C.own.length+' photos'):null)):null;
 
-  /* story and trail riders side by side */
-  const camp=sec('w-camp','hl-camp',
-    h('div',{class:'hl-story'},bg(h('div',{class:'ph'}),C.storyPic||C.own[0]||C.hero),
-      h('div',{class:'b'},h('small',null,'Our story'),h('h2',null,'Welcome to '+C.name),h('p',null,storyTxt||C.about),
-        C.tel?h('a',{class:'hl-btn hl-rust hl-sm',href:C.tel},ico('phone',16,''),C.phoneTxt):null)),
-    ride.title?h('div',{class:'hl-ride',id:'w-ride'},bg(h('div',{class:'ph'}),okUrl(ride.photo)||C.hero),
-      h('div',{class:'b'},h('small',null,ride.kick||'Trail riders welcome'),h('h2',null,ride.title),ride.text?h('p',null,ride.text):null,
-        pts.length?h('ul',null,pts.map(t=>h('li',null,ico('check',14,''),t))):null,
-        C.maps?h('a',{class:'hl-btn hl-line-w hl-sm',href:C.maps,target:'_blank',rel:'noopener'},ico('map',16,''),'Directions'):null)):null);
+  /* story (polaroid) and trail riders (script title, icon list) side by side */
+  const rideIc=t=>/atv|utv|snowmobile|room/i.test(t)?'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 14l3-5h5l2 4M9 9H7M13 9l-1-3h3"/>':/patio|outdoor|picnic/i.test(t)?'<path d="M4 9h16M6 9l-2 9M18 9l2 9M9 9l-1.500 4.500M15 9l1.500 4.500M3 13.500h18"/>':/bar|kitchen|beer|drink/i.test(t)?'<path d="M5 6h10v13H5zM15 9h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3M8 6c0-2 1-3 2-3M8 10v6M11 10v6"/>':/trail|highway|off |located|find/i.test(t)?IC.pin:'<path d="M5 12l4 4 10-10"/>';
+  const storyPic2=C.storyPic||C.own[0]||C.hero;
+  const camp=h('section',{class:'hl-sec hl-camp2 rv',id:'w-camp'},
+    h('div',{class:'hl-cband','aria-hidden':'true'}),
+    h('div',{class:'hl-c2grid'+(ride.title?'':' solo')},
+      h('div',{class:'hl-story2'},
+        h('figure',{class:'hl-polaroid'},h('i',{class:'hl-tape','aria-hidden':'true'}),bg(h('div',{class:'ph'}),storyPic2)),
+        h('div',{class:'hl-s2t'},h('span',{class:'hl-brushtag'},'Our story'),h('h2',null,'Welcome to '+C.name),h('p',null,storyTxt||C.about),
+          C.tel?h('a',{class:'hl-brush hl-brush-o',href:C.tel},ico('phone',18,''),C.phoneTxt):null)),
+      ride.title?(()=>{ const r=h('div',{class:'hl-ride2',id:'w-ride'},
+        h('div',{class:'hl-rkick'},h('span',null,ride.kick||'Trail riders welcome'),h('i')),
+        h('h2',null,ride.title),
+        ride.text?h('p',null,ride.text):null,
+        pts.length?h('ul',null,pts.map(t=>h('li',null,hlIc(rideIc(t)),h('span',null,t)))):null,
+        C.maps?h('a',{class:'hl-brush',href:C.maps,target:'_blank',rel:'noopener'},hlIc(IC.pin,true),'Get directions',hlIc('<path d="M4 12h15M13 6l6 6-6 6"/>')):null);
+        if(okUrl(ride.photo)) r.style.setProperty('--rp',cssUrl(ride.photo)); return r; })():null));
 
   /* reviews as a swipeable row */
   const revs=C.reviews.length?sec('w-reviews','hl-revs',
