@@ -3838,18 +3838,42 @@ function overflow(C){
   const heartI=()=>{ const v=svg('0 0 24 24',[['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.600-7 10-7 10z',{'stroke-width':'2'}]]); v.setAttribute('class','of-heart'); return v; };
   const giveBtn=giveUrl?h('a',{class:'of-btn of-b-or',href:giveUrl,target:'_blank',rel:'noopener'},'Give online',heartI()):h('button',{type:'button',class:'of-btn of-b-or',onclick:go('of-involved')},'Give',heartI());
   const prices=h('div',{class:'of-rail'},h('div',{class:'of-wrap'},h('div',{class:'of-give'},h('div',null,h('b',null,'Help keep the doors open'),h('p',null,'Overflow Cafe Ministries is a nonprofit that runs on volunteers and donations. Every gift helps serve a hot meal to a neighbor.')),giveBtn)));
-  const facts=[['Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery. The church is part of the Christian and Missionary Alliance.'],['Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['A table for everyone','Overflow Café is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
-  const mission=h('section',{class:'of-sec',id:'of-mission','aria-labelledby':'of-h-mission'},h('div',{class:'of-wrap'},
-    h('div',{class:'of-head of-mh'},h('div',null,h('p',{class:'of-kick'},'Who we are'),h('h2',{id:'of-h-mission',class:'rv'},'A nonprofit cafe with a simple mission'),h('p',{class:'of-lead2'},'Build friendships, serve the neighborhood and bridge the gaps between neighbors, one meal at a time. Overflow Cafe Ministries calls itself a fresh expression of church for people who may not go to one.')),h('img',{class:'of-mlogo',src:'/demo/img/overflow/logo.png',alt:'Overflow Cafe Ministries logo',loading:'lazy',width:'278',height:'179'})),
-    h('ul',{class:'of-facts'},facts.map(f=>h('li',{class:'rv'},h('h3',null,f[0]),h('p',null,f[1])))),
-    h('p',{class:'of-fine'},'Nonprofit status and details to be confirmed by the cafe.')));
-  let cur=0; const body=h('div',{class:'of-mbody'}), tabs=h('div',{class:'of-tabs',role:'tablist'});
-  const grp=g=>h('div',{class:'of-grp'},h('h3',null,g.t),g.note?h('p',{class:'of-note'},g.note):null,h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'of-row'},h('b',null,i[0]),h('i',{class:'of-dots','aria-hidden':'true'}),i[2]?h('span',null,i[2]):null),i[1]?h('p',null,i[1]):null))));
-  const paint=()=>{ tabs.replaceChildren(...OF_TABS.map(([t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},t))); body.replaceChildren(...OF_TABS[cur][1].map(ix=>grp(OF_MENU[ix]))); };
+  const ic=(paths,cls)=>{ const v=svg('0 0 32 32',paths.map(a=>[a,{'stroke-width':'1.7'}])); v.setAttribute('class',cls||'of-ic'); return v; };
+  const ICON={
+    church:['M16 3v5M13.5 5.5h5','M16 8l-8 5v14h16V13z','M13 27v-7h6v7'],
+    people:['M16 11.5a3 3 0 1 0 .01 0','M9 14a2.4 2.4 0 1 0 .01 0','M23 14a2.4 2.4 0 1 0 .01 0','M10.5 25v-3.5a5.5 5.5 0 0 1 11 0V25','M4 23.5V21a3.5 3.5 0 0 1 4.5-3.3','M28 23.5V21a3.5 3.5 0 0 0-4.5-3.3'],
+    fork:['M9 4v8a3 3 0 0 0 6 0V4','M12 4v24','M24 28V4c-3 1.5-4.5 5-4.5 10H24'],
+    heart:['M16 27s-10-6-10-14a5.500 5.500 0 0 1 10-3.200A5.500 5.500 0 0 1 26 13c0 8-10 14-10 14z'],
+    sandwich:['M4 16h24','M5 16a11 7 0 0 1 22 0','M5 20h22','M6 20l1.500 5h17L26 20','M10 12.500h.1M16 11.500h.1M22 12.500h.1'],
+    bowl:['M4 16h24a12 12 0 0 1-12 11A12 12 0 0 1 4 16z','M11 6c-2 2 2 3.500 0 6M16 6c-2 2 2 3.500 0 6M21 6c-2 2 2 3.500 0 6'],
+    cup:['M7 13h14v7a7 7 0 0 1-7 7h0a7 7 0 0 1-7-7z','M21 15h3a3 3 0 0 1 0 6h-3','M11 5c-2 2 2 3 0 6M16 5c-2 2 2 3 0 6'],
+    leaf:['M6 27C6 14 14 7 27 6c0 13-7 21-19 21','M6 27L18 15'],
+    cookie:['M16 5a11 11 0 1 0 11 11a5 5 0 0 1-5-5a5 5 0 0 1-6-6z','M12 15h.1M17 21h.1M11 21h.1M20 16h.1']
+  };
+  const facts=[['church','Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery. The church is part of the Christian and Missionary Alliance.'],['people','Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['fork','A table for everyone','Overflow Café is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['heart','Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
+  const sprig=cls=>{ const v=svg('0 0 120 160',[['M60 158C58 110 66 60 92 6',{'stroke-width':'1.6'}],['M63 120c-18-4-30-16-34-32 18 2 30 14 34 32zM66 86c16-6 26-20 26-38-16 6-26 20-26 38zM72 56C58 50 50 38 50 22c14 4 22 16 22 34zM80 34c12-4 20-14 20-28-12 4-18 14-20 28z',{'stroke-width':'1.5'}]]); v.setAttribute('class','of-sprig '+(cls||'')); return v; };
+  const mission=h('section',{class:'of-m2',id:'of-mission','aria-labelledby':'of-h-mission'},
+    h('div',{class:'of-ban of-ban-m'},h('div',{class:'of-ban-ph','aria-hidden':'true'}),h('div',{class:'of-wrap of-ban-in'},
+      h('div',{class:'of-ban-t'},h('p',{class:'of-eye'},h('span',null,'Who we are'),h('i',null)),h('h2',{id:'of-h-mission',class:'rv'},'A nonprofit cafe with a simple mission'),h('p',{class:'of-ban-p'},'Build friendships, serve the neighborhood and bridge the gaps between neighbors, one meal at a time. Overflow Cafe Ministries calls itself a fresh expression of church for people who may not go to one.')),
+      h('img',{class:'of-mlogo',src:'/demo/img/overflow/logo.png',alt:'Overflow Cafe Ministries logo',loading:'lazy',width:'278',height:'179'}))),
+    h('div',{class:'of-wrap of-m2-b'},sprig('of-sp-r'),
+      h('ul',{class:'of-facts'},facts.map(f=>h('li',{class:'rv'},h('span',{class:'of-tile'},ic(ICON[f[0]])),h('div',null,h('h3',null,f[1]),h('p',null,f[2]))))),
+      h('p',{class:'of-fine'},'Nonprofit status and details to be confirmed by the cafe.')));
+  const TABS2=[['sandwich','Sandwiches and paninis',[0],'Sandwiches & Paninis',''],['bowl','Soups and salads',[1,2],'Soups & Salads','Homemade soups and salads.'],['cup','Coffee and drinks',[3],'Coffee & Drinks','Coffee, espresso, tea and more.'],['cookie','Whole bean',[4],'Extras','Whole bean coffee by the pound.']];
+  let cur=0; const body=h('div',{class:'of-mbody'}), tabs=h('div',{class:'of-tabs',role:'tablist'}), side=h('aside',{class:'of-side','aria-label':'Other menu sections'});
+  const grp=g=>h('div',{class:'of-grp'},h('h3',null,g.t),h('i',{class:'of-sw of-sw-g','aria-hidden':'true'}),g.note?h('p',{class:'of-note'},g.note):null,h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'of-row'},h('b',null,i[0]),h('i',{class:'of-dots','aria-hidden':'true'}),i[2]?h('span',null,i[2]):null),i[1]?h('p',null,i[1]):null))));
+  const paint=()=>{
+    tabs.replaceChildren(...TABS2.map(([k,t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},ic(ICON[k],'of-ic of-ic-s'),h('span',null,t))));
+    body.replaceChildren(...TABS2[cur][2].map(ix=>grp(OF_MENU[ix])));
+    side.replaceChildren(...TABS2.map((x,i)=>i===cur?null:h('button',{type:'button',class:'of-sd',onclick:()=>{ cur=i; paint(); const e=document.getElementById('of-menu'); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); }},ic(ICON[x[0]],'of-ic of-ic-l'),h('span',null,h('b',null,x[3]),h('em',null,x[4]||'Sandwiches, paninis and sliders.')))).filter(Boolean));
+  };
   paint();
-  const menu=h('section',{class:'of-sec of-dark',id:'of-menu','aria-labelledby':'of-h-menu'},h('div',{class:'of-wrap'},
-    h('div',{class:'of-head'},h('p',{class:'of-kick'},'The menu'),h('h2',{id:'of-h-menu',class:'rv'},'Homemade, simple and cheap'),h('p',{class:'of-lead2'},'Soups made from scratch, hot sandwiches and paninis, and good coffee. Prices may change.')),
-    tabs,body));
+  const menu=h('section',{class:'of-m2 of-menu2',id:'of-menu','aria-labelledby':'of-h-menu'},
+    h('div',{class:'of-ban of-ban-f'},h('div',{class:'of-ban-ph of-ban-phf','aria-hidden':'true'}),h('div',{class:'of-wrap of-ban-in'},
+      h('div',{class:'of-ban-t'},h('div',{class:'of-orn','aria-hidden':'true'},h('i',null),ic(ICON.bowl,'of-ic of-ic-o'),h('i',null)),h('h2',{id:'of-h-menu',class:'rv'},'Our Menu'),h('p',{class:'of-ban-p'},'Homemade food, good coffee, and simple meals served with purpose.'),h('i',{class:'of-sw of-sw-h','aria-hidden':'true'})),
+      h('div',{class:'of-note2'},h('h3',null,'Homemade and affordable'),h('ul',null,['Homemade soups','Low prices','Dine in or carry out','Coffee by the pound'].map(t=>h('li',null,t)))))),
+    h('div',{class:'of-wrap of-m2-b'},sprig('of-sp-l'),tabs,h('div',{class:'of-mgrid'},body,side),
+      h('div',{class:'of-skyline','aria-hidden':'true'},(()=>{ const v=svg('0 0 600 60',[['M0 52h600',{'stroke-width':'1.2'}],['M250 52V30l8-10 8 10v22M258 20v-9M255.500 14h5',{'stroke-width':'1.4'}],['M262 52V34h16v18M270 40h.1',{'stroke-width':'1.2'}],['M60 52V42M52 30a8 8 0 1 0 16 0a8 8 0 1 0-16 0M60 42v-4M136 52V44M129 36a7 7 0 1 0 14 0a7 7 0 1 0-14 0M438 52V42M430 31a8 8 0 1 0 16 0a8 8 0 1 0-16 0M522 52V40M513 28a9 9 0 1 0 18 0a9 9 0 1 0-18 0',{'stroke-width':'1.2'}],['M0 57h600M40 60h520',{'stroke-width':'1',opacity:'.6'}]]); v.setAttribute('preserveAspectRatio','xMidYMax meet'); return v; })())));
   const says=[['Good food, small prices','Reviewers call the food tasty and inexpensive.'],['Soups worth the trip','Homemade soups and the sandwiches get special mentions, including the bacon, egg and cheese panini.'],['Warm, welcoming owners','Guests describe friendly owners and a relaxed place to sit.']];
   const rev=h('section',{class:'of-sec','aria-labelledby':'of-h-rev'},h('div',{class:'of-wrap'},
     h('div',{class:'of-head of-row2'},h('div',null,h('p',{class:'of-kick'},'What neighbors say'),h('h2',{id:'of-h-rev',class:'rv'},'A neighborhood favorite')),x.rating?h('p',{class:'of-rate'},h('b',null,x.rating),h('span',null,'on Google'+(x.ratingCount?', about '+x.ratingCount+' reviews':''))):null),
