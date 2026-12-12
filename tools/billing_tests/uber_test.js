@@ -6,15 +6,17 @@ const hex=b=>crypto.createHash('sha256').update(b).digest('hex');
 H.props.AUTH_USERS=JSON.stringify({'kruz@x.com':{email:'kruz@x.com',name:'Kruz',role:'owner',status:'active',gen:1},'owen@x.com':{email:'owen@x.com',name:'Owen',role:'sales',status:'active',gen:1}});
 const tok=e=>{ const t=crypto.randomBytes(32).toString('hex'); H.props['AUTH_S_'+hex('s:'+t)]=JSON.stringify({e,g:1,x:Date.now()+36e5}); return t; };
 const K=tok('kruz@x.com'), O=tok('owen@x.com');
-const CL=[], RS=[], UB=[]; let ubFee=899, ubDur=28, ubUndeliverable=false;
+const CL=[], RS=[], UB=[]; let ubFee=899, ubDur=28, ubUndeliverable=false, ubStatus='pickup';
 const res=(code,j)=>({getResponseCode:()=>code,getContentText:()=>JSON.stringify(j)});
 H.fetch=(u,o)=>{
   if(/auth\.uber\.com/.test(u)){ UB.push({u,p:o.payload}); return o.payload.client_secret.startsWith('bad')?res(401,{error:'invalid_client'}):res(200,{access_token:'UBTOK',expires_in:2592000,scope:'eats.deliveries'}); }
   if(/api\.uber\.com/.test(u)){ const b=o.payload?JSON.parse(o.payload):null; UB.push({u,m:o.method,b,h:o.headers});
     if(/delivery_quotes$/.test(u)) return ubUndeliverable?res(400,{code:'address_undeliverable',message:'x'}):res(200,{id:'dqt_'+UB.length,fee:ubFee,currency:'usd',duration:ubDur});
     if(/deliveries$/.test(u)) return res(200,{id:'del_TEST123456',fee:ubFee,status:'pending',tracking_url:'https://www.ubereats.com/orders/x',live_mode:false});
-    if(/deliveries\/del_/.test(u)) return res(200,{status:'pickup',tracking_url:'https://t',courier:{name:'Sam Rider'}});
+    if(/deliveries\/del_/.test(u)) return res(200,{status:ubStatus,tracking_url:'https://t',courier:{name:'Sam Rider',vehicle_type:'car',phone_number:'+15550001111',location:{latitude:39.4143,longitude:-77.4105}},pickup:{location:{latitude:39.4296,longitude:-77.4146}},dropoff:{address:'x'}});
+    
     return res(404,{}); }
+  if(/geocoding\.geo\.census\.gov/.test(u)) return res(200,{result:{addressMatches:[{coordinates:{x:-77.41,y:39.42}}]}});
   if(!/clover\.com/.test(u)) return null;
   if(/\/v3\/merchants\//.test(u)){ RS.push({u,m:o.method,b:o.payload?JSON.parse(o.payload):null}); const j=/\/orders$/.test(u)&&o.method==='post'?{id:'CLVORD1'}:{elements:[]}; return res(200,j); }
   CL.push({u,b:JSON.parse(o.payload)}); return res(200,{href:'https://checkout.clover.com/pay/X'+CL.length,checkoutSessionId:'SESS'+CL.length}); };
@@ -45,7 +47,7 @@ ok('Config now says Uber is connected',P({action:'rest_config'}).uber===true);
 // delivery stays off until the owner ticks "Courier service connected"
 let v=login();
 const gi=menu.findIndex(i=>i.group==='From The Grill');
-const base={action:'rest_order',name:'Test Person',phone:'3015550100',email:'guest@example.com',mode:'delivery',provider:'doordash',addr:'123 Main St, Frederick, MD',tip:15,items:[{id:'m'+gi,qty:2}]};
+const base={action:'rest_order',name:'Test Person',phone:'3015550100',email:'guest@example.com',mode:'delivery',provider:'uber',addr:'123 Main St, Frederick, MD',tip:15,items:[{id:'m'+gi,qty:2}]};
 ok('Delivery refused until courier service is switched on',P(Object.assign({idem:idem(),mtoken:v.mtoken},base)).error==='nodelivery');
 ok('Owner switches courier service on',S({action:'restaurant_settings',courier:'yes'}).ok&&P({action:'rest_config'}).delivery===true);
 
@@ -71,7 +73,7 @@ ubUndeliverable=true; ok('Undeliverable address says so',P({action:'rest_quote',
 // order: fee is Uber's quote, provider forced to Uber
 const o=P(Object.assign({idem:idem(),mtoken:v.mtoken},base)), cb=CL.at(-1).b.shoppingCart.lineItems;
 ok('Order goes to Clover checkout',o.ok&&/checkout\.clover\.com/.test(o.redirect),JSON.stringify(o));
-ok('Delivery fee line is Uber\'s real $8.99 (even though DoorDash was asked for)',cb.some(i=>i.name==='Delivery fee'&&i.price===899)&&!cb.some(i=>/DoorDash/.test(i.name)),JSON.stringify(cb));
+ok('Delivery fee line is Uber\'s real $8.99 (delivery is Uber only)',cb.some(i=>i.name==='Delivery fee'&&i.price===899)&&!cb.some(i=>/DoorDash/.test(i.name)),JSON.stringify(cb));
 ok('Order note is short and plain (DELIVERY), no address in the Clover note',/DELIVERY/.test(cb[0].note)&&!/Main St/.test(cb[0].note),cb[0].note);
 v=login(); ubUndeliverable=true; clrq();
 function clrq(){ Object.keys(H.cache).filter(k=>/^uq_/.test(k)).forEach(k=>delete H.cache[k]); }
@@ -92,6 +94,19 @@ ok('Delivery request: quote id, pickup and dropoff details, phone numbers, items
 let b2=book({}); ok('Booking twice does not book a second courier',b2.ok&&b2.already&&nDel()===1);
 ok('Dashboard shows the booking',(r=>r.recent.find(x=>x.no===no).uber.id==='del_TEST123456'&&r.recent.find(x=>x.no===no).paid)(S({action:'restaurant_summary',site,env:'production'})));
 ok('Courier status can be refreshed',(r=>r.ok&&r.status==='pickup'&&r.courier==='Sam')(S({action:'restaurant_uber',site,refresh:true,id:'del_TEST123456'})));
+// customer live tracking: the order's own key shows the courier on the map; nothing private leaks
+{ clrq(); Object.keys(H.cache).filter(k=>/^ubt_/.test(k)).forEach(k=>delete H.cache[k]);
+  const t=P({action:'rest_status',key});
+  ok('Customer tracking: courier first name, vehicle and live position',t.ok&&t.delivery&&t.delivery.courier.name==='Sam'&&t.delivery.courier.vehicle==='car'&&t.delivery.courier.pos.lat===39.4143&&t.delivery.courier.pos.lng===-77.4105,JSON.stringify(t));
+  ok('Customer tracking: restaurant pin from Uber, drop-off pin from the address lookup',t.delivery.pickup.lat===39.4296&&t.delivery.dropoff.lat===39.42&&t.delivery.dropoff.lng===-77.41,JSON.stringify(t.delivery));
+  ok('Customer tracking never returns the courier phone or last name',!/5550001111|Rider/.test(JSON.stringify(t)));
+  ok('Courier on the way to the restaurant moves the order to stage 2',t.stage===2);
+  ubStatus='dropoff'; Object.keys(H.cache).filter(k=>/^ubt_/.test(k)).forEach(k=>delete H.cache[k]);
+  ok('Courier heading to the customer is stage 3',P({action:'rest_status',key}).stage===3);
+  ubStatus='delivered'; Object.keys(H.cache).filter(k=>/^ubt_/.test(k)).forEach(k=>delete H.cache[k]);
+  ok('Delivered is stage 4',P({action:'rest_status',key}).stage===4);
+  ok('A wrong order key sees nothing',P({action:'rest_status',key:'a'.repeat(48)}).ok===false);
+  ubStatus='pickup'; Object.keys(H.cache).filter(k=>/^ubt_/.test(k)).forEach(k=>delete H.cache[k]); }
 ok('Bad delivery ids are refused',S({action:'restaurant_uber',site,refresh:true,id:'../x'}).ok!==true);
 ok('Logged in the order sheet',/Uber Direct del_TEST123456/.test(H.sheets['Restaurant Orders'].rows.find(r=>r[2]===no)[4]));
 
