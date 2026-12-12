@@ -2,10 +2,12 @@
 
 Lets Hermes, grokbot or any MCP-capable agent work in the Riverbend Studio: **demos, leads and calls**.
 
-An agent key acts like a signed-in salesperson. It can **never** reach billing or payments, team members, restaurant settings, owner-only pages, or delete a demo. Any key can be turned off in Studio > **Agent keys**.
+An agent key acts like a signed-in salesperson. It can **never** reach billing or payments, team members, restaurant settings, owner-only pages, or delete a demo. Any key can be turned off in Studio > **Agent keys**; a key cannot make or turn off keys.
 
-## 1. Make a key (an owner does this once per tool)
-Studio > **Agent keys** > name it (Hermes, grokbot...) > **Make key**. Copy it right away; it is shown once and only a scrambled copy is stored. Never put the key in the repo or in chat. To stop a tool, click **Turn off** on its row.
+## 1. Make a key (any staff member, once per tool)
+Studio > **Agent keys** > name it (Hermes, grokbot...) > **Make key**. The panel shows the **API URL**, the **key** and a ready-to-paste Hermes command, each with a Copy button. The key is shown once and only a scrambled copy is stored. Never put the key in the repo or in chat.
+
+Staff see and can turn off only their own keys. Owners see and can turn off every key.
 
 ## 2. Install
 ```bash

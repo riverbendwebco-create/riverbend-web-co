@@ -54,15 +54,21 @@ ctx.authSession_=tok=>tok==='owner-tok'?{email:'ray@x.com',name:'Ray',role:'owne
 ctx.applySeeds_=()=>{};
 const S=(o)=>{ ctx.__d=o; return j(run('studio_(__d)')); };
 // only owners make keys
-assert.strictEqual(S({action:'agent_key_new',name:'Hermes',token:'sales-tok'}).error,'auth');
 assert.strictEqual(S({action:'agent_key_new',name:'Hermes'}).error,'auth');
 assert.strictEqual(S({action:'agent_key_new',name:'',token:'owner-tok'}).error,'name');
 const k1=S({action:'agent_key_new',name:'Hermes',token:'owner-tok'}); assert.ok(k1.ok); assert.match(k1.key,/^rbk_[a-f0-9]{48}$/);
 const k2=S({action:'agent_key_new',name:'grokbot',token:'owner-tok'}); assert.ok(k2.ok); assert.notStrictEqual(k1.key,k2.key);
 assert.strictEqual(S({action:'agent_key_new',name:'hermes',token:'owner-tok'}).error,'dup');
 assert.ok(!JSON.stringify(props).includes(k1.key)&&!JSON.stringify(props).includes(k2.key)); // only hashes are stored
-let ks=S({action:'agent_keys',token:'owner-tok'}); assert.deepStrictEqual(ks.keys.map(k=>k.name),['Hermes','grokbot']); assert.ok(!JSON.stringify(ks).includes('hash'));
-assert.strictEqual(S({action:'agent_keys',token:'sales-tok'}).error,'auth');
+let ks=S({action:'agent_keys',token:'owner-tok'}); assert.deepStrictEqual(ks.keys.map(k=>k.name),['Hermes','grokbot']); assert.strictEqual(ks.all,true); assert.ok(!JSON.stringify(ks).includes('hash'));
+// staff can make, see and turn off only their own keys; owners see all
+const sk=S({action:'agent_key_new',name:'Owen laptop',token:'sales-tok'}); assert.ok(sk.ok); assert.match(sk.key,/^rbk_[a-f0-9]{48}$/);
+let sl=S({action:'agent_keys',token:'sales-tok'}); assert.strictEqual(sl.all,false); assert.deepStrictEqual(sl.keys.map(k=>k.name),['Owen laptop']);
+assert.deepStrictEqual(S({action:'agent_keys',token:'owner-tok'}).keys.map(k=>k.name),['Hermes','grokbot','Owen laptop']);
+assert.strictEqual(S({action:'agent_key_revoke',id:k1.id,token:'sales-tok'}).error,'notfound'); // cannot turn off the owner's keys
+assert.ok(S({action:'calls_list',key:k1.key}).ok);
+assert.ok(S({action:'calls_list',key:sk.key}).ok); assert.strictEqual(S({action:'agent_key_new',name:'x',key:sk.key}).error,'scope'); // a key cannot make keys
+assert.ok(S({action:'agent_key_revoke',id:sk.id,token:'sales-tok'}).ok); assert.strictEqual(S({action:'calls_list',key:sk.key}).error,'auth');
 // an agent key works for calls (add list, list, log), demos and leads
 const A=(o)=>S(Object.assign({key:k1.key},o));
 let r=A({action:'calls_ingest',source:'grokbot',prospects:[{name:'Bot One',phone:'(563) 555-1111',city:'Dubuque, IA',website:'bot1.com',note:'owner is Sam'},{name:'Bot Two',phone:'563-555-2222'},{name:'No Phone',phone:'12'},{name:'',phone:'5635553333'}]});
@@ -78,7 +84,7 @@ assert.ok(A({action:'leads_saved'}).ok); assert.ok(A({action:'leads_status'}).ok
 assert.strictEqual(S({action:'calls_list',key:'rbk_'+'a'.repeat(48)}).error,'auth'); assert.strictEqual(S({action:'calls_list',key:'nope'}).error,'auth');
 assert.strictEqual(S({action:'calls_list'}).error,'auth');
 // revoke one key: it stops, the other still works
-const id1=ks.keys.find(k=>k.name==='Hermes').id; assert.strictEqual(S({action:'agent_key_revoke',id:id1,token:'sales-tok'}).error,'auth'); assert.ok(S({action:'agent_key_revoke',id:id1,token:'owner-tok'}).ok);
+const id1=ks.keys.find(k=>k.name==='Hermes').id; assert.ok(S({action:'agent_key_revoke',id:id1,token:'owner-tok'}).ok);
 assert.strictEqual(S({action:'calls_list',key:k1.key}).error,'auth'); assert.ok(S({action:'calls_list',key:k2.key}).ok); assert.strictEqual(S({action:'agent_key_revoke',id:id1,token:'owner-tok'}).error,'notfound');
 // agent key on demos: save, list, status
 const dsave=S({action:'save',key:k2.key,demo:{name:'Agent Diner',phone:'5635550000',city:'Dubuque, IA',style:'pub'}}); assert.ok(dsave.ok,JSON.stringify(dsave)); assert.ok(dsave.slug);
