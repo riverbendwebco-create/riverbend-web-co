@@ -1269,10 +1269,11 @@ body.t-nk{background:#050505}
 .nk-nav-btn{height:42px;padding:0 20px;font-size:1.05rem}
 .nk-hero{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;align-items:center;justify-content:center;text-align:center;padding:56px 22px;background:radial-gradient(ellipse at 50% 38%,rgba(200,160,74,.16),rgba(0,0,0,0) 62%),#000;background-size:cover;background-position:center}
 .nk-hero-in{max-width:860px;display:flex;flex-direction:column;align-items:center}
-.nk-hero-ph{min-height:calc(100svh - 72px);align-items:flex-end;background-size:cover;background-position:center 20%;padding:56px 22px 48px}
-.nk-hero-ph h1{text-shadow:0 2px 18px rgba(0,0,0,.7)}
-.nk-hero-ph .nk-sub{text-shadow:0 1px 12px rgba(0,0,0,.8);color:#F3EBDA}
-@media(max-width:700px){.nk-hero-ph{background-position:50% 20%}}
+.nk-hero-ph{min-height:0;height:clamp(470px,64vh,580px);align-items:flex-start;background-size:cover;background-position:center 18%;padding:clamp(170px,27vh,235px) 22px 28px}
+.nk-hero-ph h1{font-size:clamp(2.1rem,4.6vw,3.3rem);margin:0 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.nk-hero-ph .nk-sub{margin:0 0 16px;font-size:1.05rem;text-shadow:0 1px 12px rgba(0,0,0,.8);color:#F3EBDA}
+.nk-hero-ph .nk-btn{height:44px}
+@media(max-width:700px){.nk-hero-ph{height:clamp(470px,66vh,560px);background-position:50% 12%;padding-top:clamp(150px,29vh,210px)}}
 .nk-logo{width:min(330px,70vw);height:auto;display:block;margin-bottom:10px;mix-blend-mode:screen}
 .nk-hero h1{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.5rem,6vw,4.4rem);line-height:.96;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin:6px 0 14px;text-wrap:balance}
 .nk-sub{font-size:1.15rem;color:#E4DAC4;margin:0 0 24px;letter-spacing:.02em}
@@ -13708,7 +13709,7 @@ function nikos(C){
     h('a',{class:'nk-brand',href:'#',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'NIKOS'),h('span',null,'Barber Shop')),
     h('nav',{class:'nk-links'},h('button',{type:'button',onclick:go('nk-services')},'Services'),h('button',{type:'button',onclick:go('nk-visit')},'Visit')),
     callBtn('nk-btn-g nk-nav-btn','Call now')));
-  const heroStyle=okP(P.hero)?'background-image:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.92) 100%),url('+okP(P.hero)+')':null;
+  const heroStyle=okP(P.hero)?'background-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,.62) 42%,rgba(0,0,0,.9) 100%),url('+okP(P.hero)+')':null;
   const hero=h('section',{class:'nk-hero'+(okP(P.hero)?' nk-hero-ph':''),style:heroStyle},
     h('div',{class:'nk-hero-in'},
       okP(P.hero)?null:h('img',{class:'nk-logo',src:LOGO,alt:name+' logo, haircut and shave'}),
