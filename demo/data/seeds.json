@@ -261,5 +261,6 @@
   {"key": "overflow-1", "slug": "overflow-cafe-b4ee8", "patch": true, "data": {"name": "Overflow Cafe", "variant": "overflow", "category": "Nonprofit Cafe", "tagline": "A volunteer-run nonprofit coffee shop and eatery in downtown Cambridge, Maryland, a ministry of Sunnyside Alliance Church.", "city": "Cambridge, MD", "address": "400 Muir St", "phone": "(443) 477-6291", "hours": ["Closed", "8:00am - 4:00pm", "8:00am - 4:00pm", "8:00am - 4:00pm", "8:00am - 4:00pm", "Closed", "Closed"], "x": {"zip": "21613", "rating": "4.8", "ratingCount": "123"}}},
   {"key": "overflow-2", "slug": "overflow-cafe-b4ee8", "patch": true, "data": {"x": {"zip": "21613", "rating": "4.8", "ratingCount": "123", "giveUrl": "https://www.gofundme.com/charity/overflow-cafe-ministries-overflow-cafe"}}},
   {"key": "overflow-3", "slug": "overflow-cafe-b4ee8", "patch": true, "data": {"x": {"zip": "21613", "rating": "4.8", "ratingCount": "123"}}},
-  {"key": "overflow-4", "slug": "overflow-cafe-b4ee8", "patch": true, "data": {"x": {"zip": "21613", "rating": "4.8", "ratingCount": "123", "churchUrl": "https://www.sacministries.org/"}}}
+  {"key": "overflow-4", "slug": "overflow-cafe-b4ee8", "patch": true, "data": {"x": {"zip": "21613", "rating": "4.8", "ratingCount": "123", "churchUrl": "https://www.sacministries.org/"}}},
+  {"key": "overflow-5", "slug": "overflow-cafe-b4ee8", "patch": true, "data": {"x": {"zip": "21613", "rating": "4.8", "ratingCount": "123", "churchUrl": "https://www.sacministries.org/", "churchTimesUrl": "https://www.sacministries.org/sunday-service"}}}
 ]

@@ -3813,6 +3813,7 @@ function overflow(C){
   if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.append(s); }
   ofSeo(C);
   const churchUrl=/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(x.churchUrl||'')?x.churchUrl:'';
+  const churchTimes=/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(x.churchTimesUrl||x.churchUrl||'')?(x.churchTimesUrl||x.churchUrl):'';
   const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
   const clk=n=>{ n=n%1440; const H=Math.floor(n/60), M=n%60; return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?'am':'pm'); };
   const now=ofClock(); const wToday=mcParse(C.hours[now.ix]);
@@ -3834,7 +3835,9 @@ function overflow(C){
     h('h1',null,'More Than ',h('br'),'Coffee'),h('i',{class:'of-sw of-sw-h','aria-hidden':'true'}),
     h('p',{class:'of-lead'},'A faith-filled café serving good coffee, real food, and our community with purpose.'),
     h('div',{class:'of-cta'},h('button',{type:'button',class:'of-btn of-b-am',onclick:go('of-menu')},'View Menu \u2192'),h('button',{type:'button',class:'of-btn of-b-ln',onclick:go('of-mission')},'Our Mission')),
-    h('p',{class:'of-stat'},h('i',{class:'of-dot'+(isOpen?' on':'')}),(stat||'Open Tuesday to Friday')+'  /  400 Muir Street, Cambridge, MD')));
+    h('p',{class:'of-stat'},h('i',{class:'of-dot'+(isOpen?' on':'')}),(stat||'Open Tuesday to Friday')+'  /  400 Muir Street, Cambridge, MD'),
+    h('aside',{class:'of-chcard','aria-label':'Our church'},h('p',{class:'of-chk'},'Join us on Sunday'),h('h3',null,'Sunnyside Alliance Church'),h('p',{class:'of-cht'},'Sunday service at ',h('b',null,'10:30 AM')),h('p',{class:'of-cha'},'6010 Sunnyside Ct, East New Market, MD'),
+      churchTimes?h('a',{class:'of-btn of-b-dk of-b-sm of-chl',href:churchTimes,target:'_blank',rel:'noopener'},'Church service times \u2197'):null)));
   const giveUrl=/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(x.giveUrl||'')?x.giveUrl:'';
   const heartI=()=>{ const v=svg('0 0 24 24',[['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.600-7 10-7 10z',{'stroke-width':'2'}]]); v.setAttribute('class','of-heart'); return v; };
   const giveBtn=giveUrl?h('a',{class:'of-btn of-b-or',href:giveUrl,target:'_blank',rel:'noopener'},'Give online',heartI()):h('button',{type:'button',class:'of-btn of-b-or',onclick:go('of-involved')},'Give',heartI());

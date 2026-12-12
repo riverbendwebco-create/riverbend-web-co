@@ -3023,6 +3023,11 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-vf .of-btn{grid-column:span 1;min-height:44px}.of-vf .of-out{grid-column:span 2;margin:0;align-self:center}
 .of-volsec .of-box{padding:20px 22px}
 @media (max-width:860px){.of-volsec{padding:26px 0}.of-vol{grid-template-columns:minmax(0,1fr);gap:16px}.of-vf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.of-vf .f-name,.of-vf .f-email,.of-fs,.of-vf .of-wide,.of-vf .of-out{grid-column:span 2}.of-vf .f-phone{grid-column:span 2}.of-vf .of-btn{grid-column:span 2;width:100%}.of-volsec .of-box{padding:16px}}
+.of-chcard{position:absolute;top:0;right:24px;width:300px;padding:20px 22px;background:rgba(245,238,225,.97);color:var(--ink);border-radius:10px;box-shadow:0 16px 36px rgba(0,0,0,.4);border-top:5px solid var(--rust)}
+.of-chk{margin:0;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--rust)}
+.of-chcard h3{font-size:1.4rem;color:var(--g);margin:4px 0 6px}.of-cht{margin:0;font-size:1.02rem}.of-cht b{color:var(--g)}.of-cha{margin:2px 0 14px;font-size:.88rem;color:var(--mu)}
+.of-chl{width:100%;min-height:44px}
+@media (max-width:860px){.of-chcard{position:static;width:100%;max-width:360px;margin-top:20px}}
 /* ===== Mecca Cafe (late-night neon) ===== */
 body.t-mc{background:#0C0A10;margin:0}
 .mc{--bg:#0C0A10;--pn:#16121E;--pn2:#1D1828;--ln:#2E2740;--rd:#FF4D5A;--am:#FFB547;--tx:#F3EEF6;--mu:#B3A9C2;font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;font-weight:400;color:var(--tx);background:var(--bg);overflow-x:hidden}
@@ -14329,6 +14334,7 @@ function overflow(C){
   if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.append(s); }
   ofSeo(C);
   const churchUrl=/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(x.churchUrl||'')?x.churchUrl:'';
+  const churchTimes=/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(x.churchTimesUrl||x.churchUrl||'')?(x.churchTimesUrl||x.churchUrl):'';
   const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
   const clk=n=>{ n=n%1440; const H=Math.floor(n/60), M=n%60; return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?'am':'pm'); };
   const now=ofClock(); const wToday=mcParse(C.hours[now.ix]);
@@ -14350,7 +14356,9 @@ function overflow(C){
     h('h1',null,'More Than ',h('br'),'Coffee'),h('i',{class:'of-sw of-sw-h','aria-hidden':'true'}),
     h('p',{class:'of-lead'},'A faith-filled café serving good coffee, real food, and our community with purpose.'),
     h('div',{class:'of-cta'},h('button',{type:'button',class:'of-btn of-b-am',onclick:go('of-menu')},'View Menu \u2192'),h('button',{type:'button',class:'of-btn of-b-ln',onclick:go('of-mission')},'Our Mission')),
-    h('p',{class:'of-stat'},h('i',{class:'of-dot'+(isOpen?' on':'')}),(stat||'Open Tuesday to Friday')+'  /  400 Muir Street, Cambridge, MD')));
+    h('p',{class:'of-stat'},h('i',{class:'of-dot'+(isOpen?' on':'')}),(stat||'Open Tuesday to Friday')+'  /  400 Muir Street, Cambridge, MD'),
+    h('aside',{class:'of-chcard','aria-label':'Our church'},h('p',{class:'of-chk'},'Join us on Sunday'),h('h3',null,'Sunnyside Alliance Church'),h('p',{class:'of-cht'},'Sunday service at ',h('b',null,'10:30 AM')),h('p',{class:'of-cha'},'6010 Sunnyside Ct, East New Market, MD'),
+      churchTimes?h('a',{class:'of-btn of-b-dk of-b-sm of-chl',href:churchTimes,target:'_blank',rel:'noopener'},'Church service times \u2197'):null)));
   const giveUrl=/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(x.giveUrl||'')?x.giveUrl:'';
   const heartI=()=>{ const v=svg('0 0 24 24',[['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.600-7 10-7 10z',{'stroke-width':'2'}]]); v.setAttribute('class','of-heart'); return v; };
   const giveBtn=giveUrl?h('a',{class:'of-btn of-b-or',href:giveUrl,target:'_blank',rel:'noopener'},'Give online',heartI()):h('button',{type:'button',class:'of-btn of-b-or',onclick:go('of-involved')},'Give',heartI());
