@@ -431,7 +431,7 @@ function studio_(d) {
     if (!AGENT_OK[d.action]) return { ok: false, error: 'scope', detail: 'Agent keys can use demos, leads and calls. This action is not allowed for an agent.' };
     me = ag.user;
   }
-  if (/^agent_key/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return agentKeys_(d, me); }
+  if (/^agent_key/.test(String(d.action))) { if (!me || (me.role !== 'owner' && me.role !== 'sales')) return { ok: false, error: 'auth' }; return agentKeys_(d, me); }
   if (/^team_/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return team_(d, me); }
   if (d.action === 'sales_customers') { if (!me) return { ok: false, error: 'auth' }; return salesCustomers_(me); }
   if (/^billing_/.test(String(d.action))) {
@@ -1761,20 +1761,22 @@ function agentKeys_(d, me) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var list = agentList_();
-    if (d.action === 'agent_keys') return { ok: true, keys: list.map(function (k) { return { id: k.id, name: k.name, created: k.created, last: k.last || '', by: k.by || '' }; }) };
+    var isOwner = me.role === 'owner', mine = String(me.email || '').toLowerCase();
+    var canSee = function (k) { return isOwner || String(k.ownerEmail || '').toLowerCase() === mine; };
+    if (d.action === 'agent_keys') return { ok: true, all: isOwner, keys: list.filter(canSee).map(function (k) { return { id: k.id, name: k.name, created: k.created, last: k.last || '', by: k.by || '' }; }) };
     if (d.action === 'agent_key_new') {
       var name = clip_(d.name, 40);
       if (!name) return { ok: false, error: 'name', detail: 'Name the key, for example Hermes or grokbot.' };
-      if (list.length >= 20) return { ok: false, error: 'toomany', detail: 'Revoke a key you no longer use first.' };
+      if (list.length >= 40) return { ok: false, error: 'toomany', detail: 'Revoke a key you no longer use first.' };
       if (list.some(function (k) { return k.name.toLowerCase() === name.toLowerCase(); })) return { ok: false, error: 'dup', detail: 'You already have a key with that name.' };
       var key = 'rbk_' + Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 16), hash = sha256Hex_('agent:' + key);
-      list.push({ id: hash.slice(0, 8), name: name, hash: hash, created: new Date().toISOString(), last: '', by: me.name || me.email || '' });
+      list.push({ id: hash.slice(0, 8), name: name, hash: hash, created: new Date().toISOString(), last: '', by: me.name || me.email || '', ownerEmail: String(me.email || '') });
       authProps_().setProperty('AGENT_KEYS', JSON.stringify(list));
       return { ok: true, key: key, id: hash.slice(0, 8), name: name };
     }
     if (d.action === 'agent_key_revoke') {
       var id = String(d.id || ''), n = list.length;
-      list = list.filter(function (k) { return k.id !== id; });
+      list = list.filter(function (k) { return k.id !== id || !canSee(k); });
       if (list.length === n) return { ok: false, error: 'notfound' };
       authProps_().setProperty('AGENT_KEYS', JSON.stringify(list));
       return { ok: true };
@@ -3594,7 +3596,7 @@ var AUTH_SEED = [
   { h: 'd0b3e44b09b0f60236fe183a733e85fa4fbd3fa0c38333314cfdf1ac8fd94665', n: 'Rayald Ally', r: 'owner' },
   { h: 'faa43f33df3c63840f5072e806cb39b91db17dc4984acf0cf7447b08c9ce04dd', n: 'Owen Seffrood', r: 'sales' }
 ];
-var AUTH_SALES_OK = { list: 1, get: 1, save: 1, delete: 1, status: 1, scan: 1, image: 1, logout: 1,
+var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, scan: 1, image: 1, logout: 1,
   leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1, sales_customers: 1, updates_list: 1, updates_add: 1,
   calls_list: 1, calls_add: 1, calls_log: 1, calls_sync: 1, calls_remove: 1 };
 

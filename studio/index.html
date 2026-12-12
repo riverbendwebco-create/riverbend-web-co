@@ -169,6 +169,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .key-note p{margin:3px 0 10px;color:var(--mut);font-size:.9rem}.key-note p:last-child{margin-bottom:0}
 .key-new{display:flex;gap:12px;align-items:flex-end}.key-new .fg{margin:0;flex:1;max-width:360px}
 .bot-key p{margin:4px 0 10px;color:var(--mut);font-size:.88rem}
+.bot-key .steps{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.bot-key .steps p{margin:6px 0}.bot-key code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
 .bk-row{display:flex;gap:8px;flex-wrap:wrap}.bk-row input{flex:1;min-width:240px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem}
 .kr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:14px;align-items:center}
 .kr h3{margin:0;font-size:1.02rem}.kr .meta{font-size:.8rem;color:var(--mut);margin-top:2px}.kr .sp{flex:1}
@@ -410,22 +411,31 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
     <!-- AGENT KEYS VIEW (owners) -->
     <section id="keysView" class="hidden">
       <div class="list-head">
-        <div><h1>Agent keys</h1><p>Give Hermes, grokbot or any tool a key so it can work in the Studio for you.</p></div>
+        <div><h1>Agent keys</h1><p>Make a key so Hermes, grokbot or any tool can work in the Studio for you.</p></div>
       </div>
       <div class="key-note">
         <b>What a key can do</b>
-        <p>Use demos (see, build, update, change status), leads (find, save, update) and calls (add prospects, see the list, log a call). It works like one of your salespeople.</p>
+        <p>Use demos (see, build, update, change status), leads (find, save, update) and calls (add prospects, see the list, log a call). It works like a salesperson.</p>
         <b>What it can never do</b>
-        <p>Touch billing or payments, team members, restaurant settings, or delete a demo. You can turn any key off here at any time.</p>
+        <p>Touch billing or payments, team members, restaurant settings, or delete a demo. You can turn off your keys here at any time (owners can turn off any key).</p>
       </div>
       <form class="key-new" id="keyForm" autocomplete="off">
         <div class="fg"><label class="f" for="keyName">Name the key <small>(who will use it)</small></label><input class="i" id="keyName" maxlength="40" placeholder="Hermes" required></div>
         <button class="btn btn-primary" type="submit">Make key</button>
       </form>
       <div class="bot-key hidden" id="keyShown">
-        <b>Copy this key now</b>
-        <p>It is shown only once. Paste it into the agent's settings (for example <code>RIVERBEND_AGENT_KEY</code>). Never put it in chat, email or the code.</p>
-        <div class="bk-row"><input class="i" id="keyVal" readonly aria-label="New agent key"><button class="btn btn-ghost" id="keyCopy" type="button">Copy</button><button class="btn btn-ghost" id="keyDone" type="button">Done</button></div>
+        <b>Your key is ready. Copy both lines below now.</b>
+        <p>The key is shown only once. Paste it into the tool's settings. Never put it in chat, email or the code.</p>
+        <label class="f" for="keyUrl">API URL</label>
+        <div class="bk-row"><input class="i" id="keyUrl" readonly aria-label="API URL"><button class="btn btn-ghost" id="urlCopy" type="button">Copy</button></div>
+        <label class="f" for="keyVal" style="margin-top:10px">Key</label>
+        <div class="bk-row"><input class="i" id="keyVal" readonly aria-label="New agent key"><button class="btn btn-ghost" id="keyCopy" type="button">Copy</button></div>
+        <div class="steps"><b>Where it goes</b>
+          <p><b>grokbot or any tool with two fields:</b> API URL goes in "API URL", the key goes in "API key" or "Token".</p>
+          <p><b>Hermes:</b> open Terminal in the website folder, run <code>cd tools/agent-mcp &amp;&amp; npm install &amp;&amp; cd ../..</code> once, then paste this:</p>
+          <div class="bk-row"><input class="i" id="keyCmd" readonly aria-label="Hermes command"><button class="btn btn-ghost" id="cmdCopy" type="button">Copy</button></div>
+        </div>
+        <div class="bk-row" style="margin-top:12px"><button class="btn btn-primary" id="keyDone" type="button">I saved it</button></div>
       </div>
       <div id="keyList" class="dlist"></div>
     </section>
@@ -815,7 +825,7 @@ async function logCall(x,o,row){
 
 
 /* ---------- Agent keys (owners) ---------- */
-async function showKeysNav(){ await ensureMe(); $('#navKeys').classList.toggle('hidden',!(updMe&&updMe.role==='owner')); }
+async function showKeysNav(){ await ensureMe(); $('#navKeys').classList.toggle('hidden',!(updMe&&(updMe.role==='owner'||updMe.role==='sales'))); }
 async function showKeys(){
   if(dirty&&!confirm('You have unsaved changes. Leave anyway?')) return;
   $('#editView').classList.add('hidden'); $('#listView').classList.add('hidden'); $('#callsView').classList.add('hidden'); $('#keysView').classList.remove('hidden'); document.body.classList.remove('editing'); dirty=false; cur=null;
@@ -837,10 +847,11 @@ $('#keyForm').addEventListener('submit',async e=>{
   e.preventDefault(); const b=e.submitter||e.target.querySelector('button'); b.disabled=true;
   const r=await api({action:'agent_key_new',name:$('#keyName').value}); b.disabled=false;
   if(!r.ok||!r.key){ toast(r.detail||'Couldn’t make the key. Only owners can.',true); return; }
-  $('#keyName').value=''; $('#keyVal').value=r.key; $('#keyShown').classList.remove('hidden'); $('#keyVal').select(); loadKeys();
+  $('#keyName').value=''; $('#keyVal').value=r.key; $('#keyUrl').value=API; $('#keyCmd').value='hermes mcp add riverbend --command node --env RIVERBEND_AGENT_KEY='+r.key+' --args "$PWD/tools/agent-mcp/server.mjs"'; $('#keyShown').classList.remove('hidden'); $('#keyShown').scrollIntoView({block:'nearest'}); loadKeys();
 });
-$('#keyCopy').addEventListener('click',async()=>{ const v=$('#keyVal'); v.select(); try{ await navigator.clipboard.writeText(v.value); toast('Key copied'); }catch(_){ toast('Press Ctrl+C to copy',true); } });
-$('#keyDone').addEventListener('click',()=>{ $('#keyVal').value=''; $('#keyShown').classList.add('hidden'); });
+const copyFrom=(id,msg)=>async()=>{ const v=$(id); v.select(); try{ await navigator.clipboard.writeText(v.value); toast(msg); }catch(_){ toast('Press Ctrl+C to copy',true); } };
+$('#keyCopy').addEventListener('click',copyFrom('#keyVal','Key copied')); $('#urlCopy').addEventListener('click',copyFrom('#keyUrl','URL copied')); $('#cmdCopy').addEventListener('click',copyFrom('#keyCmd','Command copied'));
+$('#keyDone').addEventListener('click',()=>{ $('#keyVal').value=''; $('#keyCmd').value=''; $('#keyShown').classList.add('hidden'); });
 $('#navKeys').addEventListener('click',showKeys);
 $('#navDemos').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList(); });
 $('#navCalls').addEventListener('click',showCalls);
