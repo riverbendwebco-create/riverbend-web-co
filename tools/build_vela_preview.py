@@ -169,6 +169,17 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .vp-ab-l .o2-label{padding-top:0;margin-bottom:12px}
 .vp-ab-l h2{font-family:'Bricolage Grotesque','Manrope',sans-serif!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1.05!important;font-size:clamp(2rem,3.6vw,3rem)!important;margin:0 0 18px!important}
+/* Pricing panels: compact pass */
+.vp-pcs{max-width:880px!important;margin-top:36px!important}
+.pc{padding:28px 30px 26px!important}
+.pc h3{padding-bottom:12px;font-size:.68rem}
+.pc-d{font-size:.9rem!important;margin:16px 0 18px!important;min-height:0!important}
+.vp-pcs .pc-d{min-height:0!important}
+.pc-big{font-size:clamp(1.7rem,2.6vw,2.3rem)!important;margin:0 0 20px!important}
+.pc-btn{padding:13px 26px!important}
+.pc ul{margin:24px 0 0!important}
+.pc li{padding:10px 0!important;font-size:.88rem!important;grid-template-columns:34px 1fr!important}
+.vp-pincl{margin-top:28px!important}
 /* Owner profiles: framed portrait card (photo inset in a white frame, details below). Photo keeps its native 4:5 so nothing is cropped. Square, flat. */
 .vp-ab-r{grid-template-columns:1fr 1fr;gap:16px;align-self:center}
 .vp-ab-r .vp-pc{display:flex;flex-direction:column;grid-template-columns:none;background:#fff;color:#0B1220;border:1px solid #D5DCE6;border-radius:0;box-shadow:0 14px 34px rgba(15,23,42,.08);min-height:0;overflow:hidden;padding:8px}
