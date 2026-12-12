@@ -1038,8 +1038,10 @@ body.t-nk{background:#050505}
 .nk-sec h2{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px}
 .nk-gold{background:var(--g);color:#0b0b0b}
 .nk-gold h2{color:#0b0b0b}
-.nk-price{background:#050505 url(/demo/img/nikos/marble-wide.webp) center/cover no-repeat;padding:0}
-.nk-sv-img{display:block;margin:0 auto;max-width:1120px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.nk-price{background:#050505 url(/demo/img/nikos/marble-wide.webp) center/cover no-repeat;padding:44px 16px}
+.nk-sv-clip{display:block;position:relative;width:min(100%,994px);aspect-ratio:1338/865;margin:0 auto;overflow:hidden;border-radius:36px;box-shadow:0 18px 50px rgba(0,0,0,.75)}
+.nk-sv-clip .nk-sv-img{width:112.71%;max-width:none;margin:-3.886% 0 0 -7.92%;-webkit-mask-image:none;mask-image:none}
+.nk-sv-img{display:block;margin:0 auto;max-width:1120px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)}
 .nk-sv-img img,.nk-sv-p>img{display:block;width:100%;height:auto}
 .nk-sv-img{position:relative}
 .nk-sv-img{container-type:inline-size}
@@ -1048,8 +1050,8 @@ body.t-nk{background:#050505}
 .nk-sp::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6) 0,rgba(0,0,0,.08) 16%,rgba(255,255,255,.42) 30%,rgba(255,255,255,0) 46%,rgba(0,0,0,.12) 70%,rgba(0,0,0,.62) 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 86%,rgba(0,0,0,.5) 100%)}
 @keyframes nkspin{to{background-position:0 -3.98cqw}}
 @media (prefers-reduced-motion:reduce){.nk-sp{animation:none}}
-.nk-sv-img img.nk-vn,.nk-sv-p img.nk-vn{position:absolute;left:0;top:0;pointer-events:none;mix-blend-mode:screen;filter:brightness(2.1) saturate(1.25) drop-shadow(0 0 4px rgba(255,214,120,.9));-webkit-mask-image:linear-gradient(105deg,transparent 41%,#000 50%,transparent 59%);mask-image:linear-gradient(105deg,transparent 41%,#000 50%,transparent 59%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:nkvein 9s ease-in-out infinite}
-.nk-sv-img img.nk-vn2,.nk-sv-p img.nk-vn2{animation-duration:13s;animation-delay:-6s;filter:brightness(1.7) saturate(1.1) drop-shadow(0 0 3px rgba(255,255,255,.7))}
+.nk-sv-img img.nk-vn,.nk-sv-p img.nk-vn{position:absolute;left:0;top:0;pointer-events:none;mix-blend-mode:screen;filter:brightness(1.5) saturate(1.1);-webkit-mask-image:linear-gradient(105deg,transparent 41%,#000 50%,transparent 59%);mask-image:linear-gradient(105deg,transparent 41%,#000 50%,transparent 59%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:nkvein 9s ease-in-out infinite}
+.nk-sv-img img.nk-vn2,.nk-sv-p img.nk-vn2{animation-duration:13s;animation-delay:-6s;filter:brightness(1.4)}
 @keyframes nkvein{0%{-webkit-mask-position:100% 0;mask-position:100% 0}100%{-webkit-mask-position:0 0;mask-position:0 0}}
 @media (prefers-reduced-motion:reduce){.nk-sv-img img.nk-vn,.nk-sv-p img.nk-vn{display:none}}
 .nk-srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1061,7 +1063,7 @@ body.t-nk{background:#050505}
 
 
 
-@media (max-width:899px){section.nk-price{background:#050505;padding:0}.nk-sv-img{display:none}.nk-sv-p{display:block}.nk-price .nk-wrap{display:none}}
+@media (max-width:899px){section.nk-price{background:#050505;padding:0}.nk-sv-clip{display:none}.nk-sv-img{display:none}.nk-sv-p{display:block}.nk-price .nk-wrap{display:none}}
 .nk-price .nk-wrap{max-width:1180px}
 .nk-board{position:relative;background:radial-gradient(ellipse at 50% 0,#171717 0,#080808 55%,#050505 100%);border:3px solid #d9a93f;border-radius:38px;padding:30px 30px 30px;box-shadow:0 0 0 6px #060606,0 0 0 8px rgba(217,169,63,.8),0 26px 60px rgba(0,0,0,.75)}
 .nk-ico,.nk-lamp,.nk-pole{display:block;height:auto}.nk-ico svg,.nk-lamp svg,.nk-pole svg{display:block;width:100%;height:auto;overflow:visible}

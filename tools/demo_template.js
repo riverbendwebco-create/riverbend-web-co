@@ -3888,7 +3888,7 @@ function nikos(C){
   const svImg=h('figure',{class:'nk-sv-img'},h('img',{src:'/demo/img/nikos/services-board.webp',alt:'Services and prices board for Nikos Barber Shop',width:1508,height:932,decoding:'async'}),h('i',{class:'nk-sp nk-sp-l','aria-hidden':'true'}),h('i',{class:'nk-sp nk-sp-r','aria-hidden':'true'}),h('img',{class:'nk-vn nk-vn1',src:'/demo/img/nikos/veins.webp',alt:'','aria-hidden':'true',decoding:'async'}),h('img',{class:'nk-vn nk-vn2',src:'/demo/img/nikos/veins.webp',alt:'','aria-hidden':'true',decoding:'async'}),
     h('figcaption',{class:'nk-srt'},grp.map(g=>h('p',null,[g.t].concat(g.r.map(r=>r.join(' '))).filter(Boolean).join('. ')))));
   const svM=h('figure',{class:'nk-sv-p'},h('img',{src:'/demo/img/nikos/board-p.webp',alt:'Services and prices board for Nikos Barber Shop',width:941,height:1510,decoding:'async'}),h('i',{class:'nk-sp nk-spp nk-spp-l','aria-hidden':'true'}),h('i',{class:'nk-sp nk-spp nk-spp-r','aria-hidden':'true'}),h('img',{class:'nk-vn nk-vn1',src:'/demo/img/nikos/veins-p.webp',alt:'','aria-hidden':'true',decoding:'async'}),h('img',{class:'nk-vn nk-vn2',src:'/demo/img/nikos/veins-p.webp',alt:'','aria-hidden':'true',decoding:'async'}));
-  const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},svImg,svM,h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
+  const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},h('div',{class:'nk-sv-clip'},svImg),svM,h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
     art('pole','nk-pole nk-pole-l'),art('pole','nk-pole nk-pole-r'),
     h('div',{class:'nk-ph'},art('scissors','nk-ico nk-sc'),h('h2',null,'Services & Prices'),h('p',null,h('span',null,'Haircuts, beard trims, shaves and facials')),art('mustache','nk-ico nk-mu')),
     rows,
