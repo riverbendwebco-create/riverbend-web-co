@@ -3877,10 +3877,9 @@ function nikos(C){
       h('div',{class:'nk-cta'},callBtn('nk-btn-g','Call now'),C.maps?h('a',{class:'nk-btn nk-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)));
   const grp=[]; svc.forEach(r=>{ if(/^#/.test(r[0])) grp.push({t:r[0].replace(/^#\s*/,''),r:[]}); else { if(!grp.length) grp.push({t:'',r:[]}); grp[grp.length-1].r.push(r); } });
   const rows=grp.length?h('div',{class:'nk-svc'},grp.map(g=>h('div',{class:'nk-sg'},g.t?h('h3',null,g.t):null,g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',null,r[1]):null))))):null;
-  const services=h('section',{class:'nk-sec nk-gold',id:'nk-services'},h('div',{class:'nk-wrap'},
-    h('div',{class:'nk-sv-g'},svg(POLE,'nk-pole'),
-      h('div',null,h('h2',null,'Services'),
-        h('p',null,'At Nikos Barber Shop'+(C.city?' in '+C.city:'')+', we do haircuts, beard trims, shaves and facials. Call or stop in and we will get you in the chair.'))),
+  const poleS=()=>svg(POLE,'nk-pole');
+  const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},h('div',{class:'nk-wrap'},
+    h('div',{class:'nk-ph'},poleS(),h('div',null,h('h2',null,'Services & Prices'),h('p',null,'Haircuts, beard trims, shaves and facials')),poleS()),
     rows));
   const DAYS_=typeof DAYS!=='undefined'?DAYS:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const hrs=C.hasHours?h('div',{class:'nk-hours'},DAYS_.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to '))))):null;
