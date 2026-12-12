@@ -46,7 +46,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Cormorant+Garamond:wght@500;600&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>/* ===== OSTERIA v2: fine dining, script wordmark, cream pages ===== */
 .o2{--cream:#FFFFFF;--ink:#0F172A;--brown:#0B1220;--rust:#1D4ED8;--mut:#475569;--line:#E2E8F0;--script:'Allura',cursive;--serif:'Lora',Georgia,serif;--disp:'Cormorant Garamond',Georgia,serif;background:var(--cream);color:var(--ink);font-family:var(--font-b)}
 body.t-o2{background:#FFFFFF}
@@ -270,22 +270,41 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-swipe{display:none}
 .pc-then{display:block;font-size:.92rem;font-weight:800;color:#0B1220;margin-bottom:3px}
 .pc-save{display:block;font-style:normal;font-weight:800;font-size:.78rem;color:#1D4ED8;letter-spacing:.02em;margin-bottom:3px}
-/* Pricing: open columns on hairline rules. No boxes, no offset shadows, no check icons, no serif price type (owner: no default AI card look). */
-.vp-tog{border:0;border-bottom:1px solid #CBD5E1;gap:0;margin-top:28px}
-.vp-tog button{background:none;color:#475569;padding:12px 22px;border-bottom:3px solid transparent;margin-bottom:-1px;font:700 .78rem 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+/* Pricing + numbering, graphic pass. Display type is Bricolage Grotesque; numerals are the shared number system. Square, flat, no shadows. */
+.vp-ph{max-width:980px}
+.vp-ph h2{font-family:'Bricolage Grotesque','Manrope',sans-serif;font-weight:700;font-size:clamp(2.6rem,5.6vw,4.6rem);letter-spacing:-.03em;line-height:1;font-variant-ligatures:none;margin:14px 0 18px;color:#0B1220}
+.vp-ph p{font-size:1.05rem;max-width:520px}
+.vp-tog{display:inline-flex;margin-top:34px;border:0;border-bottom:1px solid #CBD5E1}
+.vp-tog button{background:none;color:#64748B;padding:14px 26px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;font:800 .72rem 'Manrope',sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .vp-tog button.on{background:none;color:#0B1220;border-bottom-color:#1D4ED8}
-.vp-pcs{gap:56px;max-width:980px}
-.pc{background:none;border:0;box-shadow:none;padding:0;border-top:4px solid #0B1220;padding-top:22px}
-.pc.pc-hi{box-shadow:none;border-top-color:#1D4ED8}
-.pc h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:#0B1220}
-.pc-d{font-size:.95rem;color:#334155;line-height:1.6;margin:12px 0 22px;min-height:0}
-.vp-pcs .pc-d{min-height:0}
-.pc-big{font-family:'Manrope',sans-serif;font-weight:800;font-size:2rem;letter-spacing:-.02em;margin:0 0 22px;min-height:0}
-.pc-btn{width:auto;align-self:flex-start;padding:14px 30px;font:800 .74rem 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;border-radius:0}
-.pc ul{border-top:0;padding:0;margin:28px 0 0;gap:0}
-.pc li{display:block;padding:11px 0;border-top:1px solid #E2E8F0;font-size:.9rem;color:#0F172A}
-.pc li:last-child{border-bottom:1px solid #E2E8F0}
+.vp-pcs{display:grid;grid-template-columns:1.15fr 1fr;gap:0;max-width:1040px;margin-top:56px;align-items:stretch}
+.vp-pcs.mkt{grid-template-columns:minmax(0,560px);justify-content:center}
+.pc{position:relative;display:flex;flex-direction:column;padding:44px 44px 40px;background:#fff;border:1px solid #0B1220;box-shadow:none}
+.pc+.pc{border-left:0}
+.pc-q{background:#0B1220;color:#fff}
+.pc h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#1D4ED8;margin:0;padding-bottom:18px;border-bottom:1px solid currentColor}
+.pc-q h3{color:#93B4FF}
+.pc-d{font-size:.98rem;line-height:1.65;color:#475569;margin:22px 0 24px;min-height:5em}
+.pc-q .pc-d{color:#CBD5E1}
+.vp-pcs .pc-d{min-height:5em}
+.pc-big{font-family:'Bricolage Grotesque','Manrope',sans-serif;font-weight:700;font-size:clamp(2.1rem,3.4vw,3rem);line-height:1;letter-spacing:-.025em;font-variant-ligatures:none;color:#0B1220;margin:0 0 30px;min-height:0}
+.pc-q .pc-big{color:#fff}
+.pc-btn{display:inline-block;width:auto;align-self:flex-start;background:#1D4ED8;color:#fff;border:1px solid #1D4ED8;padding:16px 34px;font:800 .72rem 'Manrope',sans-serif;letter-spacing:.2em;text-transform:uppercase;border-radius:0}
+.pc-btn:hover{background:#fff;color:#0B1220;border-color:#fff}
+.pc-btn.ghost{background:transparent;color:#0B1220;border-color:#0B1220}.pc-btn.ghost:hover{background:#0B1220;color:#fff;border-color:#0B1220}
+.pc ul{list-style:none;counter-reset:f;margin:40px 0 0;padding:0;border-top:1px solid #CBD5E1;display:block}
+.pc-q ul{border-top-color:rgba(255,255,255,.22)}
+.pc li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:14px 0;border-bottom:1px solid #E2E8F0;font-size:.95rem;line-height:1.45;color:#0F172A}
+.pc-q li{border-bottom-color:rgba(255,255,255,.14);color:#E2E8F0}
+.pc li::before{content:counter(f,decimal-leading-zero);font:800 .72rem 'Bricolage Grotesque','Manrope',sans-serif;letter-spacing:.08em;color:#1D4ED8}
+.pc-q li::before{color:#93B4FF}
 .pc li svg{display:none}
+.vp-pincl{margin-top:40px!important}
+@media (max-width:1060px){.vp-pcs{grid-template-columns:1fr 1fr;max-width:820px}.pc{padding:34px 30px}}
+/* What we do: numerals as graphic marks */
+.vp-ab-l .vp-svcs{border-top:2px solid #0B1220;column-gap:40px}
+.vp-ab-l .vp-svcs li{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:0;padding:16px 0;border-bottom:1px solid #CBD5E1;font-family:'Manrope',sans-serif;font-weight:700;font-size:.98rem;line-height:1.3;color:#0B1220}
+.vp-ab-l .vp-svcs li span{font-family:'Bricolage Grotesque','Manrope',sans-serif;font-weight:700;font-size:1.9rem;line-height:1;letter-spacing:-.03em;color:#1D4ED8}
 .vp-ag{position:fixed;inset:0;z-index:300;background:rgba(2,6,23,.78);backdrop-filter:blur(3px)}
 .vp-ag iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .25s}
 .vp-ag.ready iframe{opacity:1}
@@ -297,7 +316,25 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-about{border-bottom:1px solid #E2E8F0;padding:80px 0!important}
 .vp-ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .vp-ab-l .o2-label{padding-top:0;margin-bottom:12px}
-.vp-ab-l h2{font-size:clamp(1.6rem,2.6vw,2.1rem)!important;margin:0 0 14px!important}
+.vp-ab-l h2{font-family:'Bricolage Grotesque','Manrope',sans-serif!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1.05!important;font-size:clamp(2rem,3.6vw,3rem)!important;margin:0 0 18px!important}
+/* Owner profiles: framed portrait card (photo inset in a white frame, details below). Photo keeps its native 4:5 so nothing is cropped. Square, flat. */
+.vp-ab-r{grid-template-columns:1fr 1fr;gap:16px;align-self:center}
+.vp-ab-r .vp-pc{display:flex;flex-direction:column;grid-template-columns:none;background:#fff;color:#0B1220;border:1px solid #D5DCE6;border-radius:0;box-shadow:0 14px 34px rgba(15,23,42,.08);min-height:0;overflow:hidden;padding:8px}
+.vp-ab-r .vp-pc img{width:100%;height:auto;aspect-ratio:4/5;min-height:0;object-fit:cover;object-position:center;background:#0B1220;display:block}
+.vp-ab-r .vp-pc-t{padding:16px 8px 8px;display:flex;flex-direction:column;justify-content:flex-start;flex:1}
+.vp-ab-r .vp-pc-t small{color:#1D4ED8;font-size:.6rem;letter-spacing:.22em}
+.vp-ab-r .vp-pc-t b{font-size:1.2rem;line-height:1.1;margin:6px 0 8px;color:#0B1220}
+.vp-ab-r .vp-pc-t p{font-size:.78rem;line-height:1.5;color:#64748B;margin:0;flex:1}
+.vp-ab-r .vp-pc-ph{display:block;margin-top:14px;font:800 .78rem 'Manrope',sans-serif;letter-spacing:.04em;color:#0B1220}
+.vp-ab-r .vp-pc-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.vp-ab-r .vp-pc-act.one{grid-template-columns:1fr}
+.vp-ab-r .vp-pc-act a{margin:0;align-self:stretch;text-align:center;border:1px solid #0B1220;padding:11px 6px;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0B1220;text-decoration:none;background:#fff}
+.vp-ab-r .vp-pc-act a:first-child{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.vp-ab-r .vp-pc-act a:hover{background:#0B1220;color:#fff;border-color:#0B1220}
+@media (max-width:900px){.vp-ab-r{grid-template-columns:1fr 1fr;align-self:auto}.vp-ab-r .vp-pc{grid-template-columns:none}.vp-ab-r .vp-pc img{width:100%;min-height:0}.vp-ab-r .vp-pc-t{padding:12px 4px 4px}.vp-ab-r .vp-pc-t p{display:none}}
+@media (max-width:420px){.vp-ab-r{gap:10px}.vp-ab-r .vp-pc-t b{font-size:1rem}.vp-ab-r .vp-pc-act a{padding:10px 2px;letter-spacing:.08em}}
+.vp-pc-t b{font-family:'Bricolage Grotesque','Manrope',sans-serif!important;font-weight:700;letter-spacing:-.02em;font-size:1.35rem}
+.vp-orb-sec .o2-big,.vp-faq .o2-big,.o2-res h2{font-family:'Bricolage Grotesque','Manrope',sans-serif!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1.08!important;font-size:clamp(1.7rem,3vw,2.5rem)!important}
 .vp-ab-l p{color:#475569;line-height:1.75;font-size:1rem;max-width:560px}
 .vp-wwd{margin-top:28px!important}
 .vp-svcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;border-top:1px solid #E2E8F0}
@@ -346,10 +383,10 @@ a.vp-s:hover{background:#1D4ED8;border-color:#1D4ED8}
 .vp-faq-list{max-width:900px;margin-left:auto;margin-right:auto}
 .vp-faq .fq{border-bottom:1px solid #E2E8F0}
 .vp-faq .fq:first-child{border-top:1px solid #E2E8F0}
-.vp-faq summary{list-style:none;display:flex;align-items:baseline;gap:22px;padding:24px 4px;cursor:pointer}
+.vp-faq summary{list-style:none;display:grid;grid-template-columns:40px 1fr 14px;align-items:center;gap:0;padding:14px 4px;cursor:pointer}
 .vp-faq summary::-webkit-details-marker{display:none}
-.vp-faq .fq-n{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:#1D4ED8;min-width:22px}
-.vp-faq .fq-q{flex:1;font-family:'Lora',Georgia,serif;font-size:1.22rem;color:#0F172A;line-height:1.4}
+.vp-faq .fq-n{font-family:'Bricolage Grotesque','Manrope',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:-.02em;color:#1D4ED8;min-width:0}
+.vp-faq .fq-q{font-family:'Manrope',sans-serif;font-weight:700;font-size:1rem;color:#0B1220;line-height:1.35;letter-spacing:-.005em}
 .vp-faq .fq-ic{position:relative;width:14px;height:14px;flex:none;align-self:center}
 .vp-faq .fq-ic::before,.vp-faq .fq-ic::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:#0F172A;transition:transform .25s}
 .vp-faq .fq-ic::after{transform:rotate(90deg)}
@@ -438,8 +475,8 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
       <small class="o2-label vp-wwd">What we do</small><ul class="vp-svcs"><li><span>01</span>Custom websites</li><li><span>02</span>Hosting, security and updates</li><li><span>03</span>Google Search and Maps</li><li><span>04</span>Booking, quote and order forms</li><li><span>05</span>Apps and customer portals</li><li><span>06</span>Payments and automation</li></ul>
     </div>
     <div class="vp-ab-r">
-      <article class="vp-pc"><img src="/img/team/kruz.webp?v=4" alt="Kruz Kitelinger" width="400" height="500" loading="lazy"><div class="vp-pc-t"><small>Owner</small><b>Kruz Kitelinger</b><p>Web designer and developer. Leads the design and build of every Riverbend site.</p><a href="tel:+16083060135">(608) 306-0135</a></div></article>
-      <article class="vp-pc"><img src="/img/team/ray.webp?v=2" alt="Rayald Ally" width="400" height="500" loading="lazy"><div class="vp-pc-t"><small>Owner</small><b>Rayald Ally</b><p>Air Force veteran and cybersecurity specialist. Keeps every site and system secure.</p><a href="tel:+12402744238">(240) 274-4238</a></div></article>
+      <article class="vp-pc"><img src="/img/team/kruz.webp?v=5" alt="Kruz Kitelinger" width="400" height="500" loading="lazy"><div class="vp-pc-t"><small>Owner</small><b>Kruz Kitelinger</b><p>Web designer and developer. Leads the design and build of every Riverbend site.</p><span class="vp-pc-ph">(608) 306-0135</span><div class="vp-pc-act"><a href="tel:+16083060135">Call</a><a href="mailto:kruz@riverbendwebco.com">Email</a></div></div></article>
+      <article class="vp-pc"><img src="/img/team/ray.webp?v=3" alt="Rayald Ally" width="400" height="500" loading="lazy"><div class="vp-pc-t"><small>Owner</small><b>Rayald Ally</b><p>Air Force veteran and cybersecurity specialist. Keeps every site and system secure.</p><span class="vp-pc-ph">(240) 274-4238</span><div class="vp-pc-act one"><a href="tel:+12402744238">Call</a></div></div></article>
     </div>
   </div>
 </section>
@@ -459,7 +496,7 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
         <div class="pc-big">Quoted for you</div>
         <button type="button" class="pc-btn" data-plan="custom">Get a quote</button>
       </div>
-      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Fully custom design, built from scratch</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Desktop and mobile optimization</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Secure hosting and SSL</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Unlimited routine website updates</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Ongoing maintenance and security monitoring</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Foundational SEO and Google Business Profile setup</li></ul>
+      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>No upfront development fee</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>One monthly price, quoted for your business</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>12-month agreement</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Fully custom design, built from scratch</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Hosting, SSL and security monitoring</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Unlimited routine updates and a foundational SEO setup</li></ul>
     </article>
     <article class="pc pc-q u">
       <div class="pc-l">
@@ -468,7 +505,7 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
         <div class="pc-big">Quoted for you</div>
         <button type="button" class="pc-btn" data-plan="custom">Get a quote</button>
       </div>
-      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Fully custom design, built from scratch</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Desktop and mobile optimization</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Secure hosting and SSL</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Unlimited routine website updates</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Ongoing maintenance and security monitoring</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Foundational SEO and Google Business Profile setup</li></ul>
+      <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>One-time development fee, quoted for your business</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>A lower monthly price after you pay it</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Fully custom design, built from scratch</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Hosting, SSL and security monitoring</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Unlimited routine updates</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>Foundational SEO and Google Business Profile setup</li></ul>
     </article>
     <article class="pc pc-q m">
       <div class="pc-l">
