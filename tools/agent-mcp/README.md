@@ -38,13 +38,13 @@ hermes mcp test riverbend
 Optional settings: `RIVERBEND_AGENT_NAME` (shown as the source of added prospects), `RIVERBEND_API_URL`.
 
 ## No MCP? Call the web endpoint directly
-Every action takes the key in the body:
+Every action takes the key in the JSON body (the endpoint cannot read headers, so `Authorization: Bearer` is ignored). Send a POST with `-d` and follow the redirect with `-L`. Do not add `-X POST`: curl would repeat the POST on Google's redirect and get a 405 error.
 ```bash
-curl -L -X POST 'https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec' \
+curl -L 'https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec' \
   -H 'Content-Type: text/plain;charset=utf-8' \
   -d '{"action":"calls_ingest","key":"PASTE_KEY_HERE","source":"grokbot","prospects":[{"name":"Old School Saloon","phone":"(563) 555-0123","city":"Scales Mound, IL"}]}'
 ```
-Reply: `{"ok":true,"added":1,"skipped":0,"rejected":[]}`. Allowed actions: `list get save status scan image updates_list updates_add leads_status leads_find leads_verify leads_saved leads_save leads_update leads_demo calls_list calls_add calls_log calls_sync calls_remove calls_ingest`. Anything else answers `{"ok":false,"error":"scope"}`. After 20 wrong keys the endpoint locks for 15 minutes.
+Opening the URL in a browser only shows `Riverbend form handler is running.`, which means it is up. Reply to the call above: `{"ok":true,"added":1,"skipped":0,"rejected":[]}`. Allowed actions: `list get save status scan image updates_list updates_add leads_status leads_find leads_verify leads_saved leads_save leads_update leads_demo calls_list calls_add calls_log calls_sync calls_remove calls_ingest`. Anything else answers `{"ok":false,"error":"scope"}`. After 20 wrong keys the endpoint locks for 15 minutes.
 
 ## Tests
 `npm test` here starts a fake backend and checks every tool end to end. The backend (keys, scope, revoking, lockout) is tested by `node tools/calls_tests/backend_calls.test.js` from the repo root.
