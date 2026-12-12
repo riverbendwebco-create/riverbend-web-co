@@ -8182,8 +8182,10 @@ body.t-kb .tr-hero{background:linear-gradient(180deg,#101010,#24383F)}
 .ct-step{grid-template-columns:1fr!important}
 .ck-steps li{padding-left:0!important}.ck-steps li::before{display:none!important}
 .hl-head{gap:0!important}.osl-band,.ct-band{gap:0!important}
+.mo-price>.mo-was{display:block;font-size:.95rem;opacity:.75;text-decoration:line-through;text-decoration-thickness:2px;margin:0 0 2px}
 /* ===== Marketing pages: condensed package cards (all themes) ===== */
 .mp .mp-cover{padding-top:26px;padding-bottom:26px}
+.mp .mp-cover .mp-in>*{min-width:0}@media (max-width:560px){.mp .mp-cover .mp-in{grid-template-columns:minmax(0,1fr)}}
 .mp .mp-label{margin-top:26px}.mp .mp-sub{margin:4px 0 10px}
 .mp .mo-list{gap:10px;margin-top:10px}
 .mp .mo-item{padding:16px 20px;gap:6px 22px;grid-template-columns:minmax(0,1fr) auto}
