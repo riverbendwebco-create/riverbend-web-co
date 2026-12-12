@@ -3876,13 +3876,14 @@ function nikos(C){
       h('p',{class:'nk-sub'},'Nikos Barber Shop.'+(C.today&&!/closed/i.test(C.today)?' Open today '+String(C.today).replace(/\s*-\s*/,' to ')+'.':'')),
       h('div',{class:'nk-cta'},callBtn('nk-btn-g','Call now'),C.maps?h('a',{class:'nk-btn nk-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)));
   const grp=[]; svc.forEach(r=>{ if(/^#/.test(r[0])) grp.push({t:r[0].replace(/^#\s*/,''),r:[]}); else { if(!grp.length) grp.push({t:'',r:[]}); grp[grp.length-1].r.push(r); } });
-  const rows=grp.length?h('div',{class:'nk-svc'},grp.map(g=>h('div',{class:'nk-sg'},g.t?h('h3',null,g.t):null,g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',{class:/^\s*\$/.test(r[1])?null:'nk-ask'},r[1]):null))))):null;
-  const poleS=()=>h('img',{class:'nk-pole',src:'/demo/img/nikos/pole.webp',alt:'',width:260,height:Math.round(260*546/260),decoding:'async'});
+  const IMG=n=>'/demo/img/nikos/b_'+n+'.webp';
+  const pic=(n,cls)=>h('img',{class:cls,src:IMG(n),alt:'',decoding:'async'});
+  const rows=grp.length?h('div',{class:'nk-svc'},grp.map((g,gi)=>h('div',{class:'nk-sg'},pic('lamp'+((gi%3)+1),'nk-lamp'),h('div',{class:'nk-pn'},g.t?h('h3',null,h('span',null,g.t)):null,g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',{class:/^\s*\$/.test(r[1])?null:'nk-ask'},r[1]):null)))))):null;
   const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
-    h('i',{class:'nk-bar','aria-hidden':'true'}),
-    h('div',{class:'nk-ph'},poleS(),h('div',null,h('h2',null,'Services & Prices'),h('p',null,'Haircuts, beard trims, shaves and facials')),poleS()),
+    pic('pole_l','nk-pole nk-pole-l'),pic('pole_r','nk-pole nk-pole-r'),
+    h('div',{class:'nk-ph'},pic('scissors','nk-ico nk-sc'),h('h2',null,'Services & Prices'),h('p',null,h('span',null,'Haircuts, beard trims, shaves and facials')),pic('mustache','nk-ico nk-mu')),
     rows,
-    h('i',{class:'nk-bar nk-bar-b','aria-hidden':'true'}))));
+    h('div',{class:'nk-bd'},pic('razor','nk-ico nk-rz')))));
   const DAYS_=typeof DAYS!=='undefined'?DAYS:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const hrs=C.hasHours?h('div',{class:'nk-hours'},DAYS_.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to '))))):null;
   const visit=h('section',{class:'nk-sec nk-dark',id:'nk-visit'},h('div',{class:'nk-wrap nk-vg'},
