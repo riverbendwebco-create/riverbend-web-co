@@ -2912,9 +2912,9 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-dot{width:10px;height:10px;border-radius:50%;background:#8C9A93}.of-dot.on{background:#5BE08F}
 .of-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}.of-cta.l{margin-top:20px}
 .of-rail{margin-top:-62px;position:relative;z-index:2}
-.of-rail ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:#FFFCF5;border:2px solid var(--g);border-radius:10px;box-shadow:0 14px 34px rgba(42,26,12,.28)}
-.of-rail li{padding:22px 20px;border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:4px}.of-rail li:last-child{border-right:0}
-.of-rail li span{font-weight:500;color:var(--mu);font-size:.92rem}.of-rail li b{font-family:'Playfair Display',serif;font-size:2.1rem;line-height:1;color:var(--g)}
+.of-give{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:26px 32px;background:#FFFCF5;border:2px solid var(--g);border-radius:10px;box-shadow:0 14px 34px rgba(42,26,12,.28)}
+.of-give b{font-family:'Playfair Display',Georgia,serif;font-size:1.7rem;color:var(--g);line-height:1.1}.of-give p{margin:6px 0 0;color:var(--mu);max-width:52ch}
+.of-b-or{background:var(--rust);color:#fff;border-color:var(--rust);min-width:150px;flex:none}.of-b-or:hover{background:var(--g);border-color:var(--g)}
 .of-fine{margin:16px 0 0;font-size:.85rem;color:var(--mu)}
 .of-sec{padding:88px 0}
 .of-head{margin-bottom:36px;max-width:760px}.of-head h2{font-size:clamp(2rem,4.2vw,3.1rem)}
@@ -2964,12 +2964,12 @@ body.t-of{background:#F5EEE1;margin:0}
 @media (max-width:860px){
 .of-links{display:none}.of-nav-in{min-height:72px}.of-logo img{height:52px}.of-mh{grid-template-columns:minmax(0,1fr);gap:24px}.of-mlogo{width:200px;justify-self:start}
 .of-hero{padding:56px 0 110px;min-height:0}.of-photo{width:100%;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60%);mask-image:linear-gradient(180deg,transparent 0,#000 60%)}
-.of-rail ul{grid-template-columns:repeat(2,1fr)}.of-rail li:nth-child(2){border-right:0}.of-rail li:nth-child(-n+2){border-bottom:1px solid var(--ln)}
+.of-give{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}
 .of-sec{padding:60px 0}.of-facts{grid-template-columns:1fr}.of-facts li,.of-facts li:nth-child(even){padding:22px 0;border-left:0}
 .of-mbody{grid-template-columns:minmax(0,1fr)}.of-grp:only-child ul{columns:1}.of-says{grid-template-columns:1fr}
 .of-inv{grid-template-columns:minmax(0,1fr);gap:36px}.of-vis{grid-template-columns:minmax(0,1fr)}.of-map{min-height:300px}
 .of-tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
-@media (max-width:420px){.of-wrap{padding:0 16px}.of-logo img{height:44px}.of-b-sm{padding:0 14px;min-height:40px;font-size:.9rem}.of-rail li{padding:16px 14px}.of-rail li b{font-size:1.6rem}.of-box,.of-card{padding:22px}.of-btn{padding:0 18px}.of-nav-in{gap:8px}.of-sw-h{margin-left:12px}}
+@media (max-width:420px){.of-wrap{padding:0 16px}.of-logo img{height:44px}.of-b-sm{padding:0 14px;min-height:40px;font-size:.9rem}.of-give b{font-size:1.4rem}.of-b-or{width:100%}.of-box,.of-card{padding:22px}.of-btn{padding:0 18px}.of-nav-in{gap:8px}.of-sw-h{margin-left:12px}}
 
 /* ===== Mecca Cafe (late-night neon) ===== */
 body.t-mc{background:#0C0A10;margin:0}
@@ -14298,8 +14298,11 @@ function overflow(C){
     h('p',{class:'of-lead'},'A faith-filled café serving good coffee, real food, and our community with purpose.'),
     h('div',{class:'of-cta'},h('button',{type:'button',class:'of-btn of-b-am',onclick:go('of-menu')},'View Menu \u2192'),h('button',{type:'button',class:'of-btn of-b-ln',onclick:go('of-mission')},'Our Mission')),
     h('p',{class:'of-stat'},h('i',{class:'of-dot'+(isOpen?' on':'')}),(stat||'Open Tuesday to Friday')+'  /  400 Muir Street, Cambridge, MD')));
-  const prices=h('div',{class:'of-rail'},h('div',{class:'of-wrap'},h('ul',null,[['Coffee','$0.75'],['Hot dog','$1.00'],['Cup of vegetable soup','$1.00'],['Breakfast panini','from $1.50']].map(([a,b])=>h('li',null,h('span',null,a),h('b',null,b)))),h('p',{class:'of-fine'},'A few prices from our menu. Everything is made to be easy on the wallet.')));
-  const facts=[['Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery.'],['Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['A table for everyone','Overflow Café is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
+  const giveUrl=/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(x.giveUrl||'')?x.giveUrl:'';
+  const heartI=()=>{ const v=svg('0 0 24 24',[['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.600-7 10-7 10z',{'stroke-width':'2'}]]); v.setAttribute('class','of-heart'); return v; };
+  const giveBtn=giveUrl?h('a',{class:'of-btn of-b-or',href:giveUrl,target:'_blank',rel:'noopener'},'Give online',heartI()):h('button',{type:'button',class:'of-btn of-b-or',onclick:go('of-involved')},'Give',heartI());
+  const prices=h('div',{class:'of-rail'},h('div',{class:'of-wrap'},h('div',{class:'of-give'},h('div',null,h('b',null,'Help keep the doors open'),h('p',null,'Overflow Cafe Ministries is a nonprofit that runs on volunteers and donations. Every gift helps serve a hot meal to a neighbor.')),giveBtn)));
+  const facts=[['Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery. The church is part of the Christian and Missionary Alliance.'],['Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['A table for everyone','Overflow Café is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
   const mission=h('section',{class:'of-sec',id:'of-mission','aria-labelledby':'of-h-mission'},h('div',{class:'of-wrap'},
     h('div',{class:'of-head of-mh'},h('div',null,h('p',{class:'of-kick'},'Who we are'),h('h2',{id:'of-h-mission',class:'rv'},'A nonprofit cafe with a simple mission'),h('p',{class:'of-lead2'},'Build friendships, serve the neighborhood and bridge the gaps between neighbors, one meal at a time. Overflow Cafe Ministries calls itself a fresh expression of church for people who may not go to one.')),h('img',{class:'of-mlogo',src:'/demo/img/overflow/logo.png',alt:'Overflow Cafe Ministries logo',loading:'lazy',width:'278',height:'179'})),
     h('ul',{class:'of-facts'},facts.map(f=>h('li',{class:'rv'},h('h3',null,f[0]),h('p',null,f[1])))),
@@ -14327,7 +14330,7 @@ function overflow(C){
   form.append(h('label',{class:'of-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Send me news and updates from the cafe (optional)')),h('button',{type:'submit',class:'of-btn of-b-am'},'Send message'),out);
   const involved=h('section',{class:'of-sec of-green',id:'of-involved','aria-labelledby':'of-h-inv'},h('div',{class:'of-wrap of-inv'},
     h('div',null,h('p',{class:'of-kick'},'Get involved'),h('h2',{id:'of-h-inv',class:'rv'},'Pull up a chair, or lend a hand'),
-      h('ul',{class:'of-ways'},[['Volunteer','The cafe runs on volunteers. If you would like to cook, serve or help out, tell us.'],['Give','Overflow is a nonprofit supported by food sales and donations. Ask us how to give.'],['Come eat','Prices start at 75 cents for coffee. Bring a friend.']].map(w=>h('li',null,h('h3',null,w[0]),h('p',null,w[1])))),
+      h('ul',{class:'of-ways'},[['Volunteer','The cafe runs on volunteers. If you would like to cook, serve or help out, tell us.'],['Give','Overflow is a nonprofit supported by food sales and donations. Call us or stop by and ask how to give.'],['Come eat','Prices start at 75 cents for coffee. Bring a friend.']].map(w=>h('li',null,h('h3',null,w[0]),h('p',null,w[1])))),
       call('of-b-am')),
     h('div',{class:'of-box'},h('h3',null,'Send us a message'),form)));
   const ti=now.ix; const q=encodeURIComponent(['Overflow Cafe',C.addr,'Cambridge, MD 21613'].filter(Boolean).join(', '));

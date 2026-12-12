@@ -2667,9 +2667,9 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-dot{width:10px;height:10px;border-radius:50%;background:#8C9A93}.of-dot.on{background:#5BE08F}
 .of-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}.of-cta.l{margin-top:20px}
 .of-rail{margin-top:-62px;position:relative;z-index:2}
-.of-rail ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:#FFFCF5;border:2px solid var(--g);border-radius:10px;box-shadow:0 14px 34px rgba(42,26,12,.28)}
-.of-rail li{padding:22px 20px;border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:4px}.of-rail li:last-child{border-right:0}
-.of-rail li span{font-weight:500;color:var(--mu);font-size:.92rem}.of-rail li b{font-family:'Playfair Display',serif;font-size:2.1rem;line-height:1;color:var(--g)}
+.of-give{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:26px 32px;background:#FFFCF5;border:2px solid var(--g);border-radius:10px;box-shadow:0 14px 34px rgba(42,26,12,.28)}
+.of-give b{font-family:'Playfair Display',Georgia,serif;font-size:1.7rem;color:var(--g);line-height:1.1}.of-give p{margin:6px 0 0;color:var(--mu);max-width:52ch}
+.of-b-or{background:var(--rust);color:#fff;border-color:var(--rust);min-width:150px;flex:none}.of-b-or:hover{background:var(--g);border-color:var(--g)}
 .of-fine{margin:16px 0 0;font-size:.85rem;color:var(--mu)}
 .of-sec{padding:88px 0}
 .of-head{margin-bottom:36px;max-width:760px}.of-head h2{font-size:clamp(2rem,4.2vw,3.1rem)}
@@ -2719,12 +2719,12 @@ body.t-of{background:#F5EEE1;margin:0}
 @media (max-width:860px){
 .of-links{display:none}.of-nav-in{min-height:72px}.of-logo img{height:52px}.of-mh{grid-template-columns:minmax(0,1fr);gap:24px}.of-mlogo{width:200px;justify-self:start}
 .of-hero{padding:56px 0 110px;min-height:0}.of-photo{width:100%;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60%);mask-image:linear-gradient(180deg,transparent 0,#000 60%)}
-.of-rail ul{grid-template-columns:repeat(2,1fr)}.of-rail li:nth-child(2){border-right:0}.of-rail li:nth-child(-n+2){border-bottom:1px solid var(--ln)}
+.of-give{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}
 .of-sec{padding:60px 0}.of-facts{grid-template-columns:1fr}.of-facts li,.of-facts li:nth-child(even){padding:22px 0;border-left:0}
 .of-mbody{grid-template-columns:minmax(0,1fr)}.of-grp:only-child ul{columns:1}.of-says{grid-template-columns:1fr}
 .of-inv{grid-template-columns:minmax(0,1fr);gap:36px}.of-vis{grid-template-columns:minmax(0,1fr)}.of-map{min-height:300px}
 .of-tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
-@media (max-width:420px){.of-wrap{padding:0 16px}.of-logo img{height:44px}.of-b-sm{padding:0 14px;min-height:40px;font-size:.9rem}.of-rail li{padding:16px 14px}.of-rail li b{font-size:1.6rem}.of-box,.of-card{padding:22px}.of-btn{padding:0 18px}.of-nav-in{gap:8px}.of-sw-h{margin-left:12px}}
+@media (max-width:420px){.of-wrap{padding:0 16px}.of-logo img{height:44px}.of-b-sm{padding:0 14px;min-height:40px;font-size:.9rem}.of-give b{font-size:1.4rem}.of-b-or{width:100%}.of-box,.of-card{padding:22px}.of-btn{padding:0 18px}.of-nav-in{gap:8px}.of-sw-h{margin-left:12px}}
 
 /* ===== Mecca Cafe (late-night neon) ===== */
 body.t-mc{background:#0C0A10;margin:0}
