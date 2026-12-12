@@ -42,6 +42,13 @@
   },
   {
    "group": "From The Grill",
+   "name": "#4 Chicken Combo Platter",
+   "price": 22.75,
+   "desc": "A combination of our grilled chicken kabobs. Comes with rice, half naan, chana and salad.",
+   "photo": "/demo/img/kabob-boys/chicken-combo-platter.jpg"
+  },
+  {
+   "group": "From The Grill",
    "name": "#5 Chicken Chapli Kabob",
    "price": 15.25,
    "desc": "Comes with rice, half naan, chana and salad.",
@@ -74,6 +81,20 @@
    "price": 13.75,
    "desc": "Comes with rice, half naan, chana and salad.",
    "photo": "https://kabobboys.com/pluto-images/a5a75337-3edf-4bc8-acdd-a5e7c7d341fe.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "From The Grill",
+   "name": "#10 Lamb & Chicken Kabob",
+   "price": 26.75,
+   "desc": "Grilled lamb and chicken kabobs. Comes with rice, half naan, chana and salad.",
+   "photo": "/demo/img/kabob-boys/lamb-chicken-kabob.jpg"
+  },
+  {
+   "group": "From The Grill",
+   "name": "#11 Lamb & Beef Kabob",
+   "price": 25.25,
+   "desc": "Grilled lamb and beef kabobs. Comes with rice, half naan, chana and salad.",
+   "photo": "/demo/img/kabob-boys/lamb-beef-kabob.jpg"
   },
   {
    "group": "House Specials",
@@ -120,7 +141,7 @@
   {
    "group": "House Specials",
    "name": "Lamb Karahi",
-   "price": 39.75,
+   "price": 39.95,
    "desc": "Tender lamb, tomato, ginger and spices. Comes with rice or naan.",
    "photo": "https://kabobboys.com/pluto-images/a67fec83-b611-4b2c-b178-3b167b42763f.jpg?w=800&fit=cover"
   },
@@ -140,6 +161,13 @@
   },
   {
    "group": "House Specials",
+   "name": "Boys Family Feast",
+   "price": 84.75,
+   "desc": "Family platter for 4 with 4 samosas, 4 canned drinks and 2 baklavas.",
+   "photo": "/demo/img/kabob-boys/boys-family-feast.jpg"
+  },
+  {
+   "group": "House Specials",
    "name": "Kabob Wraps",
    "price": 12.0,
    "desc": "Special naan with lettuce, tomato, onion, white sauce and harissa.",
@@ -148,7 +176,7 @@
   {
    "group": "Lunch Special",
    "name": "Make A Plate",
-   "price": 12.0,
+   "price": 13.75,
    "desc": "Served 11am to 3pm. 2 entrees, 1 side and naan.",
    "photo": "https://kabobboys.com/pluto-images/0188a2d6-8b73-4665-ad93-391fb73e14e7.jpg?w=800&fit=cover"
   },
@@ -158,6 +186,13 @@
    "price": 11.75,
    "desc": "Flame-grilled chicken over basmati rice with salad and house-made tzatziki.",
    "photo": "https://kabobboys.com/pluto-images/07055f68-c49f-4fc5-a245-f7fcbd55414c.jpg?w=800&fit=cover"
+  },
+  {
+   "group": "Lunch Special",
+   "name": "Mediterranean Charred Tikka Salad Platter",
+   "price": 14.0,
+   "desc": "Charred chicken tikka over a Mediterranean salad with green sauce.",
+   "photo": "/demo/img/kabob-boys/mediterranean-charred-tikka-salad-platter.jpg"
   },
   {
    "group": "Sides",
@@ -175,7 +210,7 @@
   {
    "group": "Sides",
    "name": "Samosa Chaat",
-   "price": 10.0,
+   "price": 8.0,
    "desc": "Crumbled samosas with spices and chutneys, topped with coriander.",
    "photo": "https://kabobboys.com/pluto-images/uberEatsPhotoCoverage0426/SOIZ29d7RAHP/wD16vf9uWIdU-e6c749065983ac20.jpg?w=800&fit=cover"
   },
@@ -308,7 +343,7 @@
   {
    "group": "Add a Skewer",
    "name": "Chicken Cheese Kabob",
-   "price": 5.0,
+   "price": 4.5,
    "desc": "Ground meat with cheese inside"
   },
   {
@@ -357,6 +392,12 @@
    "photo": "https://kabobboys.com/pluto-images/bd9c93c0-4f37-4974-bf98-ee7008f89044.jpg?w=800&fit=cover"
   },
   {
+   "group": "Desserts",
+   "name": "Combo (Baklava & Tea)",
+   "price": 7.0,
+   "desc": "Baklava and tea."
+  },
+  {
    "group": "Drinks",
    "name": "Mango Lassi",
    "price": 5.0,
@@ -366,14 +407,14 @@
   {
    "group": "Drinks",
    "name": "Sweet Lassi",
-   "price": 4.0,
+   "price": 5.0,
    "desc": "",
    "photo": "https://kabobboys.com/pluto-images/growth/2aae5ea3-87c0-419c-b026-c02bc920c609.jpg?w=800&fit=cover"
   },
   {
    "group": "Drinks",
    "name": "Salted Lassi",
-   "price": 4.0,
+   "price": 5.0,
    "desc": "",
    "photo": "https://kabobboys.com/pluto-images/growth/ba387003-4577-47d5-acc5-3e043dd37be7.jpg?w=800&fit=cover"
   },
