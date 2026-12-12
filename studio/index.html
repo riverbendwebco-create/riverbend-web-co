@@ -165,6 +165,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .cr-n{align-items:flex-start}
 .cr-n textarea{flex:1;min-height:36px;font-size:.88rem;line-height:1.45;padding:7px 12px;resize:none;overflow:hidden;font-family:inherit;border:1px solid var(--line,#CBD5E1);border-radius:6px;background:#fff;color:inherit;display:block}
 .cr-n .gone{margin-top:3px}
+.cr-n .cr-start{white-space:nowrap;margin-top:1px}
 .cr-n .gone{background:none;border:0;color:var(--mut);font-size:.8rem;font-weight:700;cursor:pointer;padding:6px}
 .cr-n .gone:hover{color:var(--red)}
 .key-note,.key-new,.bot-key{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
@@ -817,8 +818,17 @@ function callRow(x){
     el('div',{style:'min-width:0'},el('h3',{text:x.name}),el('div',{class:'meta',text:[bits,last].filter(Boolean).join(' · ')})),
     el('a',{class:'cr-ph',href:'tel:+1'+x.phone,onclick:()=>{ dialedId=x.id; row.classList.add('dialed'); }},document.createTextNode(fmtPh(x.phone))),
     el('div',{class:'seg',role:'radiogroup','aria-label':'What happened on the call to '+x.name},radios),
-    el('div',{class:'cr-n'},note,gone));
+    el('div',{class:'cr-n'},note,x.status==='Wants demo'?el('button',{type:'button',class:'btn btn-primary btn-sm cr-start',onclick:()=>startDemoFromCall(x)},document.createTextNode('Start demo')):null,gone));
   return row;
+}
+function startDemoFromCall(x){
+  const d=blank(); d.name=x.name||''; d.city=x.city||d.city; d.phone=fmtPh(x.phone); d.category=x.type||'';
+  d.private.notes=('Started from the call list. '+(x.note||'')).trim();
+  d.private.contactPhone=fmtPh(x.phone);
+  $('#callsView').classList.add('hidden'); $('#keysView').classList.add('hidden');
+  $('#navCalls').classList.remove('on'); $('#navKeys').classList.remove('on'); $('#navDemos').classList.add('on');
+  history.replaceState(null,'','#');
+  loadEditor(d);
 }
 let lastLog={id:'',o:'',t:0};
 async function logCall(x,o,row){
