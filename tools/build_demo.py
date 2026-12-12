@@ -5353,7 +5353,14 @@ body.t-mk{background:#fff;padding-bottom:0}
 @media (max-width:760px){.mk-sunshine .mk-pc.month ul{grid-template-columns:1fr 1fr}.mk-sunshine .mk-pl-h{display:grid;grid-template-columns:1fr auto;gap:10px;text-align:left;align-items:start;justify-items:start}.mk-sunshine .mk-pl-p{font-size:1.05rem}}
 @media (max-width:860px){.mk-sunshine .mp-cover .mp-in{grid-template-columns:1fr}.mk-sunshine .mp-photo{grid-column:1;grid-row:auto;order:-1;transform:none}.mk-sunshine .mp-meta{grid-row:auto;grid-template-columns:1fr}}
 .mp-pick li b{white-space:nowrap}
-.mk-trail .mp-cover{background:#000;border-bottom:5px solid #9FD4D0;padding:40px 0 36px}
+.mk-trail .mp-cover{background:linear-gradient(90deg,rgba(10,12,12,.94) 0%,rgba(10,12,12,.74) 48%,rgba(10,12,12,.42) 100%),url(/demo/info/holler-inn/atv-utv-parking.jpg) center/cover no-repeat,#0A0C0C;border-bottom:6px solid #9FD4D0;padding:48px 0 44px}
+.mk-trail .mp-bar{background:#0A0C0C;border-bottom:3px solid #9FD4D0}.mk-trail .mp-brand{color:#fff;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:.06em;text-transform:uppercase}.mk-trail .mp-back{color:#9FD4D0!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.mk-trail h1,.mk-trail h3,.mk-trail .mp-label,.mk-trail .mo-price b{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.03em;text-transform:uppercase}
+.mk-trail .mp-cover h1{font-size:clamp(2.8rem,7vw,5.2rem);line-height:.9;text-wrap:balance}
+.mk-trail .mp-eyebrow{font-weight:800;letter-spacing:.24em;color:#C8E6E3!important}
+.mk-trail .mp-label{font-size:2.1rem;border-top:4px solid #9FD4D0!important}.mk-trail .mo-body h3{font-size:1.8rem}
+.mk-trail .mo-item *{min-width:0;overflow-wrap:anywhere}
+@media (max-width:420px){.mk-trail .mp-brand{font-size:1.2rem}.mk-trail .mp-back{font-size:.72rem}}
 .mk-trail .mp-cover .mp-in{grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:22px 40px;align-items:center}
 .mk-trail .mp-cover-l{grid-column:1;grid-row:1}
 .mk-trail .mp-meta{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
