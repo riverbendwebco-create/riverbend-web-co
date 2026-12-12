@@ -4861,6 +4861,34 @@ body.t-western{background:#fff}
  .hl2 .hl-map .mapbox{min-height:170px}.hl2 .hl-find{padding:16px}
  .hl2 .hl-foot{padding:16px}
 }
+/* ===== Holler Inn: story + trail info (mock: treeline band, polaroid, script title) ===== */
+.hl2 .hl-camp2{background:radial-gradient(ellipse at 30% 0%,#14211F 0%,#0A1312 65%),#0A1312;color:#fff;padding:122px clamp(24px,5vw,72px) 64px;position:relative;overflow:hidden}
+.hl-cband{position:absolute;top:0;right:0;width:min(78%,1190px);aspect-ratio:1172/113;background:url(/demo/img/holler/trail-band.jpg) right top/100% 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%);pointer-events:none}
+.hl-camp2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 90px),linear-gradient(180deg,#4B3626,#2A1D14);clip-path:polygon(0 38%,12% 22%,30% 34%,52% 14%,74% 30%,100% 10%,100% 100%,0 100%)}
+.hl-c2grid{display:grid;grid-template-columns:1.1fr 1fr;gap:0;position:relative;max-width:1260px;margin:0 auto}
+.hl-c2grid.solo{grid-template-columns:1fr}
+.hl-story2{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;padding-right:clamp(20px,3vw,44px)}
+.hl-polaroid{margin:0;position:relative;background:#F4F0E4;padding:10px 10px 10px;transform:rotate(-4deg);box-shadow:0 14px 30px rgba(0,0,0,.5);align-self:center}
+.hl-polaroid .ph{height:clamp(230px,28vw,350px);background-size:cover;background-position:center}
+.hl-tape{position:absolute;top:-14px;left:-18px;width:84px;height:26px;background:rgba(222,210,184,.85);transform:rotate(-30deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.hl-s2t{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hl-brushtag{display:inline-block;background:#4DB8AE;color:#06201E;font-family:var(--hd);font-size:1.5rem;letter-spacing:.05em;text-transform:uppercase;padding:2px 22px;clip-path:polygon(0 10%,2% 0,98% 8%,100% 90%,97% 100%,3% 94%)}
+.hl2 .hl-camp2 h2{font-family:var(--hd);font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:#F1ECDD;font-size:clamp(2.6rem,4.6vw,4rem);line-height:.95;margin:0}
+.hl2 .hl-s2t h2::after{content:"";display:block;height:16px;width:80%;margin:6px 0 0 4%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C60 4 150 11 300 8 S480 3 600 11 L594 15 C450 12 300 19 150 16 S40 19 0 15Z' fill='%234FB5AE'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.hl2 .hl-s2t p{color:#E4E0D3;font-size:1.05rem;line-height:1.6;margin:6px 0 4px}
+.hl-ride2{position:relative;border-left:1px solid rgba(233,228,214,.45);padding:0 0 0 clamp(20px,3.5vw,52px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hl-ride2::before{content:"";position:absolute;inset:0;background:var(--rp,none) center/cover;opacity:.08;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.hl-ride2>*{position:relative}
+.hl-rkick{display:flex;align-items:center;gap:16px;width:100%;letter-spacing:.4em;text-transform:uppercase;font-weight:500;font-size:.9rem;color:#E9E4D6}.hl-rkick i{flex:1;height:1px;background:rgba(233,228,214,.5)}
+.hl2 .hl-ride2 h2{font-family:'Kaushan Script','Brush Script MT',cursive;text-transform:none;letter-spacing:0;font-size:clamp(2.4rem,4.4vw,3.8rem);line-height:1.1;color:#F3EEDF}
+.hl2 .hl-ride2 h2::after{content:"";display:block;height:16px;width:78%;margin:0 0 0 6%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C60 4 150 11 300 8 S480 3 600 11 L594 15 C450 12 300 19 150 16 S40 19 0 15Z' fill='%234FB5AE'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.hl2 .hl-ride2>p{color:#D5D9D2;font-size:.98rem;line-height:1.55;margin:4px 0}
+.hl-ride2 ul{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:10px}
+.hl-ride2 li{display:flex;align-items:center;gap:16px;font-weight:500;font-size:1.05rem;color:#F1ECDD}
+.hl-ride2 li .hl-ic{color:#E9E4D6}.hl-ride2 li .hl-ic svg{width:28px;height:28px}
+.hl-ride2 .hl-brush .hl-ic svg{width:22px;height:22px}
+@media (max-width:1100px){.hl-story2{grid-template-columns:1fr;padding-right:0}.hl-polaroid{width:min(300px,78%);justify-self:center}.hl-c2grid{grid-template-columns:1fr;gap:34px}.hl-ride2{border-left:0;border-top:1px solid rgba(233,228,214,.4);padding:26px 0 0}}
+@media (max-width:900px){.hl2 .hl-camp2{padding:70px 16px 54px}.hl-cband{width:100%;opacity:.85}.hl-polaroid{width:min(240px,74%)}.hl-polaroid .ph{height:230px}.hl2 .hl-camp2 h2{font-size:2.5rem}.hl2 .hl-ride2 h2{font-size:2.5rem}.hl-ride2 li{font-size:.98rem;gap:12px}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
