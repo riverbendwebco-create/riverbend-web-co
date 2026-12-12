@@ -1038,9 +1038,10 @@ body.t-nk{background:#050505}
 .nk-sec h2{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px}
 .nk-gold{background:var(--g);color:#0b0b0b}
 .nk-gold h2{color:#0b0b0b}
-.nk-price{background:#050505 url(/demo/img/nikos/marble-wide.webp) center/cover no-repeat;padding:44px 16px}
-.nk-sv-clip{display:block;position:relative;width:min(100%,994px);aspect-ratio:1338/865;margin:0 auto;overflow:hidden;border-radius:36px;box-shadow:0 18px 50px rgba(0,0,0,.75)}
-.nk-sv-clip .nk-sv-img{width:112.71%;max-width:none;margin:-3.886% 0 0 -7.92%;-webkit-mask-image:none;mask-image:none}
+.nk-price{background:#050505;padding:0}
+.nk-sv-clip{display:block;position:relative;width:100%;max-width:1600px;aspect-ratio:1508/872;margin:0 auto;overflow:hidden}
+.nk-sv-clip .nk-sv-img{width:100%;max-width:none;margin:-2.98% 0 0 0;-webkit-mask-image:none;mask-image:none}
+@media (min-width:1601px){.nk-sv-clip{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}}
 .nk-sv-img{display:block;margin:0 auto;max-width:1120px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)}
 .nk-sv-img img,.nk-sv-p>img{display:block;width:100%;height:auto}
 .nk-sv-img{position:relative}
