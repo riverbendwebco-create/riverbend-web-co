@@ -59,15 +59,18 @@ assert.strictEqual(S({action:'agent_key_new',name:'',token:'owner-tok'}).error,'
 const k1=S({action:'agent_key_new',name:'Hermes',token:'owner-tok'}); assert.ok(k1.ok); assert.match(k1.key,/^rbk_[a-f0-9]{48}$/);
 const k2=S({action:'agent_key_new',name:'grokbot',token:'owner-tok'}); assert.ok(k2.ok); assert.notStrictEqual(k1.key,k2.key);
 assert.strictEqual(S({action:'agent_key_new',name:'hermes',token:'owner-tok'}).error,'dup');
-assert.ok(!JSON.stringify(props).includes(k1.key)&&!JSON.stringify(props).includes(k2.key)); // only hashes are stored
-let ks=S({action:'agent_keys',token:'owner-tok'}); assert.deepStrictEqual(ks.keys.map(k=>k.name),['Hermes','grokbot']); assert.strictEqual(ks.all,true); assert.ok(!JSON.stringify(ks).includes('hash'));
+let ks=S({action:'agent_keys',token:'owner-tok'}); // the maker can copy their key again
+assert.strictEqual(ks.keys.find(k=>k.name==='Hermes').key,k1.key); assert.strictEqual(ks.keys.find(k=>k.name==='grokbot').key,k2.key); assert.deepStrictEqual(ks.keys.map(k=>k.name),['Hermes','grokbot']); assert.strictEqual(ks.all,true); assert.ok(!JSON.stringify(ks).includes('hash'));
 // staff can make, see and turn off only their own keys; owners see all
 const sk=S({action:'agent_key_new',name:'Owen laptop',token:'sales-tok'}); assert.ok(sk.ok); assert.match(sk.key,/^rbk_[a-f0-9]{48}$/);
 let sl=S({action:'agent_keys',token:'sales-tok'}); assert.strictEqual(sl.all,false); assert.deepStrictEqual(sl.keys.map(k=>k.name),['Owen laptop']);
 assert.deepStrictEqual(S({action:'agent_keys',token:'owner-tok'}).keys.map(k=>k.name),['Hermes','grokbot','Owen laptop']);
+// the owner sees Owen's key listed but never its value; Owen sees his own value and nobody else's
+assert.strictEqual(S({action:'agent_keys',token:'owner-tok'}).keys.find(k=>k.name==='Owen laptop').key,''); assert.strictEqual(sl.keys[0].key,sk.key);
+assert.ok(!JSON.stringify(sl).includes(k1.key));
 assert.strictEqual(S({action:'agent_key_revoke',id:k1.id,token:'sales-tok'}).error,'notfound'); // cannot turn off the owner's keys
 assert.ok(S({action:'calls_list',key:k1.key}).ok);
-assert.ok(S({action:'calls_list',key:sk.key}).ok); assert.strictEqual(S({action:'agent_key_new',name:'x',key:sk.key}).error,'scope'); // a key cannot make keys
+assert.ok(S({action:'calls_list',key:sk.key}).ok); assert.strictEqual(S({action:'agent_key_new',name:'x',key:sk.key}).error,'scope'); assert.strictEqual(S({action:'agent_keys',key:sk.key}).error,'scope'); // a key cannot make keys
 assert.ok(S({action:'agent_key_revoke',id:sk.id,token:'sales-tok'}).ok); assert.strictEqual(S({action:'calls_list',key:sk.key}).error,'auth');
 // an agent key works for calls (add list, list, log), demos and leads
 const A=(o)=>S(Object.assign({key:k1.key},o));
