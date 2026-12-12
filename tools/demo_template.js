@@ -3895,7 +3895,11 @@ function nikos(C){
     h('div',{class:'nk-bd'},art('razor','nk-ico nk-rz')))));
   const DAYS_=typeof DAYS!=='undefined'?DAYS:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const hrs=C.hasHours?h('div',{class:'nk-hours'},DAYS_.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to '))))):null;
-  const visit=h('section',{class:'nk-sec nk-dark',id:'nk-visit'},h('div',{class:'nk-wrap nk-vg'},
+  const ctP=h('figure',{class:'nk-ct-p'},h('img',{src:'/demo/img/nikos/contact-p.webp',alt:'Contact Nikos Barber Shop, 1123 East Main St, Bridgeport CT, (203) 726-6983, Instagram',width:940,height:817,decoding:'async',loading:'lazy'}),
+    C.maps?h('a',{class:'nk-ct-a nk-ct-addr',href:C.maps,target:'_blank',rel:'noopener','aria-label':'Get directions'}):null,
+    C.tel?h('a',{class:'nk-ct-a nk-ct-tel',href:C.tel,'aria-label':'Call '+(C.phoneTxt||'')}):null,
+    C.ig?h('a',{class:'nk-ct-a nk-ct-ig',href:C.ig,target:'_blank',rel:'noopener','aria-label':'Instagram'}):null);
+  const visit=h('section',{class:'nk-sec nk-dark',id:'nk-visit'},ctP,h('div',{class:'nk-wrap nk-vg'},
     h('div',null,h('h2',null,'Contact'),
       h('p',{class:'nk-big'},name),
       addrTxt?h('p',{class:'nk-l'},addrTxt):null,

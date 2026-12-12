@@ -1110,6 +1110,17 @@ body.t-nk{background:#050505}
 .nk-vg .nk-btn-o{color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28)}
 .nk-vg .nk-btn-o:hover{background:#fff;color:#0b0b0b;border-color:#fff}
 }
+.nk-ct-p{display:none}
+@media (max-width:760px){
+section.nk-dark#nk-visit{background:#050505!important;padding:0!important}
+.nk-dark .nk-vg{display:none!important}
+.nk-ct-p{display:block;position:relative;margin:0;line-height:0}
+.nk-ct-p img{display:block;width:100%;height:auto}
+.nk-ct-a{position:absolute;display:block}
+.nk-ct-addr{left:12.8%;width:75.8%;top:54.1%;height:9.2%}
+.nk-ct-tel{left:9.6%;width:42.3%;top:68.8%;height:10.1%}
+.nk-ct-ig{left:59.4%;width:33.1%;top:68.8%;height:10.1%}
+}
 @media (max-width:760px){.nk-nav-in{height:58px;padding:0 10px;gap:6px;flex-wrap:nowrap}.nk-brand{gap:5px;flex-shrink:0}.nk-brand b{font-size:1.02rem;letter-spacing:.03em}.nk-brand span{display:block;font-size:.5rem;letter-spacing:.05em;line-height:1;white-space:nowrap}.nk-links{display:flex;margin:0 0 0 auto;gap:0;order:0;width:auto;border:0}.nk-links button{padding:8px 3px;font-size:.72rem;letter-spacing:.03em;white-space:nowrap}.nk-nav-in .nk-nav-btn{margin-left:0;height:30px;padding:0 9px;font-size:.72rem;letter-spacing:.04em;flex-shrink:0}.nk-nav-in{gap:4px;padding:0 8px}.nk-sec{padding:56px 0}.nk-sv-g{grid-template-columns:1fr;gap:24px;justify-items:start}.nk-pole{width:44px}.nk-vg{grid-template-columns:1fr;gap:36px}.nk-btn{height:48px;padding:0 20px}}
 @media (max-width:760px){.nk-links button:first-child{display:none}.nk-links button{font-size:.82rem;padding:8px 9px;letter-spacing:.06em}
 section.nk-dark{background:#050505 url(/demo/img/nikos/marble3.webp) center/cover no-repeat;padding:20px 12px 24px}
