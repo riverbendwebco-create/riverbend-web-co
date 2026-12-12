@@ -1286,6 +1286,11 @@ body.t-nk{background:#050505}
 .nk-price{background:#050505;padding:0}
 .nk-sv-img{display:block;margin:0 auto;max-width:1508px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
 .nk-sv-img img{display:block;width:100%;height:auto}
+.nk-sv-img{position:relative}
+.nk-sv-img img.nk-vn{position:absolute;left:0;top:0;pointer-events:none;mix-blend-mode:screen;filter:brightness(2.1) saturate(1.25) drop-shadow(0 0 4px rgba(255,214,120,.9));-webkit-mask-image:linear-gradient(105deg,transparent 41%,#000 50%,transparent 59%);mask-image:linear-gradient(105deg,transparent 41%,#000 50%,transparent 59%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:nkvein 9s ease-in-out infinite}
+.nk-sv-img img.nk-vn2{animation-duration:13s;animation-delay:-6s;filter:brightness(1.7) saturate(1.1) drop-shadow(0 0 3px rgba(255,255,255,.7))}
+@keyframes nkvein{0%{-webkit-mask-position:100% 0;mask-position:100% 0}100%{-webkit-mask-position:0 0;mask-position:0 0}}
+@media (prefers-reduced-motion:reduce){.nk-sv-img img.nk-vn{display:none}}
 .nk-srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nk-price .nk-wrap{display:none}
 @media (max-width:899px){.nk-price{background:#050505 url(/demo/img/nikos/marble2.webp) center/cover no-repeat;padding:48px 0 56px;border-top:1px solid rgba(200,160,74,.4);border-bottom:1px solid rgba(200,160,74,.4)}.nk-sv-img{display:none}.nk-price .nk-wrap{display:block}}
@@ -13740,7 +13745,7 @@ function nikos(C){
     razor:'<svg viewBox="0 0 76 34" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nkrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9a6"/><stop offset=".5" stop-color="#e0ac43"/><stop offset="1" stop-color="#a87216"/></linearGradient></defs><path fill="url(#nkrg)" d="M2 25L46 5Q51 3 54 6L55 12L8 29Q3 30 2 25Z"/><path d="M6 24L48 7" stroke="#fff3c4" stroke-width="1" opacity=".7"/><path d="M53 8Q70 6 73 24" fill="none" stroke="#b8821f" stroke-width="5" stroke-linecap="round"/><path d="M53 8Q70 6 73 24" fill="none" stroke="#f6d77a" stroke-width="1.5" stroke-linecap="round"/></svg>'};
   const art=(n,cls)=>svg(ART[n],cls);
   const rows=grp.length?h('div',{class:'nk-svc'},grp.map((g,gi)=>h('div',{class:'nk-sg'},art('lamp','nk-lamp'),h('div',{class:'nk-pn'},g.t?h('h3',null,h('span',null,g.t)):null,g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',{class:/^\s*\$/.test(r[1])?null:'nk-ask'},r[1]):null)))))):null;
-  const svImg=h('figure',{class:'nk-sv-img'},h('img',{src:'/demo/img/nikos/services-board.webp',alt:'Services and prices board for Nikos Barber Shop',width:1508,height:932,decoding:'async'}),
+  const svImg=h('figure',{class:'nk-sv-img'},h('img',{src:'/demo/img/nikos/services-board.webp',alt:'Services and prices board for Nikos Barber Shop',width:1508,height:932,decoding:'async'}),h('img',{class:'nk-vn nk-vn1',src:'/demo/img/nikos/veins.webp',alt:'','aria-hidden':'true',decoding:'async'}),h('img',{class:'nk-vn nk-vn2',src:'/demo/img/nikos/veins.webp',alt:'','aria-hidden':'true',decoding:'async'}),
     h('figcaption',{class:'nk-srt'},grp.map(g=>h('p',null,[g.t].concat(g.r.map(r=>r.join(' '))).filter(Boolean).join('. ')))));
   const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},svImg,h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
     art('pole','nk-pole nk-pole-l'),art('pole','nk-pole nk-pole-r'),

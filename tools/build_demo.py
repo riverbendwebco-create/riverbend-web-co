@@ -1041,6 +1041,11 @@ body.t-nk{background:#050505}
 .nk-price{background:#050505;padding:0}
 .nk-sv-img{display:block;margin:0 auto;max-width:1508px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
 .nk-sv-img img{display:block;width:100%;height:auto}
+.nk-sv-img{position:relative}
+.nk-sv-img img.nk-vn{position:absolute;left:0;top:0;pointer-events:none;mix-blend-mode:screen;filter:brightness(2.1) saturate(1.25) drop-shadow(0 0 4px rgba(255,214,120,.9));-webkit-mask-image:linear-gradient(105deg,transparent 41%,#000 50%,transparent 59%);mask-image:linear-gradient(105deg,transparent 41%,#000 50%,transparent 59%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:nkvein 9s ease-in-out infinite}
+.nk-sv-img img.nk-vn2{animation-duration:13s;animation-delay:-6s;filter:brightness(1.7) saturate(1.1) drop-shadow(0 0 3px rgba(255,255,255,.7))}
+@keyframes nkvein{0%{-webkit-mask-position:100% 0;mask-position:100% 0}100%{-webkit-mask-position:0 0;mask-position:0 0}}
+@media (prefers-reduced-motion:reduce){.nk-sv-img img.nk-vn{display:none}}
 .nk-srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nk-price .nk-wrap{display:none}
 @media (max-width:899px){.nk-price{background:#050505 url(/demo/img/nikos/marble2.webp) center/cover no-repeat;padding:48px 0 56px;border-top:1px solid rgba(200,160,74,.4);border-bottom:1px solid rgba(200,160,74,.4)}.nk-sv-img{display:none}.nk-price .nk-wrap{display:block}}
