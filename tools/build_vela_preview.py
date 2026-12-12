@@ -203,6 +203,10 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-orb{height:410px!important;margin-top:-34px!important}
 .vp-orb-ctl{margin-top:0!important}
 @media (max-width:700px){.vp-orb{height:290px!important;margin-top:-6px!important}}
+/* Portfolio heading: stacked and centered over the carousel. */
+.vp-orb-sec .o2-two{display:block!important;text-align:center}
+.vp-orb-sec .o2-two .o2-label{display:block;margin-bottom:14px}
+.vp-orb-sec .o2-two .o2-big{max-width:820px;margin:0 auto!important}
 /* Owner profiles: light framed card, photo inset near-square anchored to the top so heads are never cut. Square, flat. */
 .vp-ab-r{grid-template-columns:1fr 1fr;gap:16px;align-self:center}
 .vp-ab-r .vp-pc{display:flex;flex-direction:column;grid-template-columns:none;background:#fff;color:#0B1220;border:1px solid #D5DCE6;border-radius:0;box-shadow:0 14px 34px rgba(15,23,42,.08);min-height:0;overflow:hidden;padding:10px}
