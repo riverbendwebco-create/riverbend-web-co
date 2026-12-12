@@ -1120,7 +1120,14 @@ body.t-nk{background:#050505}
 .nk-hd-brand{left:2%;width:55%}
 .nk-hd-ct{left:61%;width:16%}
 .nk-hd-bk{left:78.5%;width:20%}
-.nk-ct-p{margin-top:-5.5vw}
+.nk-ct-p{margin-top:-8.5vw}
+.nk-hd-p::after{content:"";position:absolute;left:0;right:0;top:94.66%;height:2px;margin-top:-1px;pointer-events:none;background:linear-gradient(90deg,rgba(255,236,170,0) 0,rgba(255,236,170,.0) 30%,rgba(255,236,170,.85) 50%,rgba(255,236,170,0) 70%,rgba(255,236,170,0) 100%) no-repeat;background-size:40% 100%;background-position:-60% 0;animation:nkhd 5s ease-in-out infinite}
+@keyframes nkhd{0%{background-position:-60% 0}100%{background-position:160% 0}}
+.nk-hd-a,.nk-ct-a{border-radius:8px;transition:background .12s ease}
+.nk-hd-a:active,.nk-ct-a:active{background:rgba(255,255,255,.14)}
+.nk-hero-ph .nk-btn{transition:transform .12s ease,filter .12s ease}
+.nk-hero-ph .nk-btn:active{transform:scale(.94);filter:brightness(.8)}
+@media (prefers-reduced-motion:reduce){.nk-hd-p::after{animation:none;background-position:50% 0}}
 }
 @media (max-width:899px){
 .nk-hx{display:block;position:absolute;left:31.9%;width:36.2%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,246,222,.5),rgba(255,246,222,0) 100%);opacity:.12;animation:nkhx 4.8s ease-in-out infinite alternate}
