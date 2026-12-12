@@ -3812,6 +3812,7 @@ function overflow(C){
   const HEARTH=((x.hearth)||new URLSearchParams(location.search).get('hearth')||'').replace(/\/$/,'');
   if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.append(s); }
   ofSeo(C);
+  const churchUrl=/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(x.churchUrl||'')?x.churchUrl:'';
   const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
   const clk=n=>{ n=n%1440; const H=Math.floor(n/60), M=n%60; return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?'am':'pm'); };
   const now=ofClock(); const wToday=mcParse(C.hours[now.ix]);
@@ -3829,7 +3830,7 @@ function overflow(C){
     h('nav',{class:'of-links','aria-label':'Sections'},[['','Home'],['of-menu','Menu'],['of-mission','Our Mission'],['of-involved','Get Involved'],['of-visit','Contact']].map(([id,t],i)=>h('button',{type:'button',class:i===0?'on':'',onclick:id?go(id):()=>scrollTo({top:0,behavior:RM?'auto':'smooth'})},t))),
     h('button',{type:'button',class:'of-btn of-b-dk of-b-sm',onclick:go('of-involved')},'Support Us',(()=>{ const v=svg('0 0 24 24',[['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.600-7 10-7 10z',{'stroke-width':'2'}]]); v.setAttribute('class','of-heart'); return v; })())));
   const hero=h('section',{class:'of-hero'},h('div',{class:'of-photo','aria-hidden':'true'}),h('div',{class:'of-wrap of-hero-in'},
-    h('p',{class:'of-kick'},'A nonprofit ministry of Sunnyside Alliance Church'),
+    h('p',{class:'of-kick'},'A nonprofit ministry of ',churchUrl?h('a',{class:'of-church',href:churchUrl,target:'_blank',rel:'noopener'},'Sunnyside Alliance Church'):'Sunnyside Alliance Church'),
     h('h1',null,'More Than ',h('br'),'Coffee'),h('i',{class:'of-sw of-sw-h','aria-hidden':'true'}),
     h('p',{class:'of-lead'},'A faith-filled café serving good coffee, real food, and our community with purpose.'),
     h('div',{class:'of-cta'},h('button',{type:'button',class:'of-btn of-b-am',onclick:go('of-menu')},'View Menu \u2192'),h('button',{type:'button',class:'of-btn of-b-ln',onclick:go('of-mission')},'Our Mission')),
@@ -3885,14 +3886,19 @@ function overflow(C){
     h('ol',{class:'of-tl'},hist.map(e=>h('li',{class:'rv'},h('b',null,e[0]),h('p',null,e[1])))),
     h('div',{class:'of-prog'},h('h3',null,'Beyond the counter'),h('p',null,'Over the years the cafe has hosted a Sunday afternoon Bible study called Sorta Church, AA meetings, movie nights and a weekly open mic night. Call ',C.tel?h('a',{href:C.tel},C.phoneTxt):'us',' to ask what is on this month.'))));
   const out=h('p',{class:'of-out',hidden:'',role:'status'});
-  const form=h('form',{class:'of-form','data-hearth-form':'contact','data-hearth-thanks':'Thank you! We will be in touch soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the cafe’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
-  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['message','How would you like to help, or what would you like to ask?','textarea']].forEach(fl=>{ const id='of-f-'+fl[0]; form.append(h('div',{class:'of-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off'}))); });
-  form.append(h('label',{class:'of-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Send me news and updates from the cafe (optional)')),h('button',{type:'submit',class:'of-btn of-b-am'},'Send message'),out);
-  const involved=h('section',{class:'of-sec of-green',id:'of-involved','aria-labelledby':'of-h-inv'},h('div',{class:'of-wrap of-inv'},
-    h('div',null,h('p',{class:'of-kick'},'Get involved'),h('h2',{id:'of-h-inv',class:'rv'},'Pull up a chair, or lend a hand'),
-      h('ul',{class:'of-ways'},[['Volunteer','The cafe runs on volunteers. If you would like to cook, serve or help out, tell us.'],['Give','Overflow is a nonprofit supported by food sales and donations. Call us or stop by and ask how to give.'],['Come eat','Prices start at 75 cents for coffee. Bring a friend.']].map(w=>h('li',null,h('h3',null,w[0]),h('p',null,w[1])))),
-      call('of-b-am')),
-    h('div',{class:'of-box'},h('h3',null,'Send us a message'),form)));
+  const form=h('form',{class:'of-form of-vf','data-hearth-form':'contact','data-hearth-thanks':'Thank you! We will be in touch about volunteering.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the cafe’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
+  const fld=(n,l,ty,ac)=>h('div',{class:'of-f f-'+n},h('label',{for:'of-f-'+n},l),h('input',{id:'of-f-'+n,name:n,type:ty,autocomplete:ac||'off'}));
+  const chk=(name,list)=>list.map(v=>h('label',{class:'of-ck'},h('input',{type:'checkbox',name,value:v}),h('span',null,v)));
+  form.append(fld('name','Your name','text','name'),fld('phone','Phone','tel','tel'),fld('email','Email','email','email'),
+    h('fieldset',{class:'of-fs'},h('legend',null,'I can help with'),chk('help',['Kitchen','Serving','Dishes and cleanup','Other'])),
+    h('fieldset',{class:'of-fs'},h('legend',null,'Days I am free'),chk('days',['Tuesday','Wednesday','Thursday','Friday'])),
+    h('div',{class:'of-f f-message of-wide'},h('label',{for:'of-f-message'},'Anything else? (optional)'),h('textarea',{id:'of-f-message',name:'message',rows:'2'})),
+    h('label',{class:'of-opt of-wide'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Send me news and updates from the cafe (optional)')),
+    h('button',{type:'submit',class:'of-btn of-b-am'},'Sign me up'),out);
+  const involved=h('section',{class:'of-sec of-green of-volsec',id:'of-involved','aria-labelledby':'of-h-inv'},h('div',{class:'of-wrap of-vol'},
+    h('div',{class:'of-vol-t'},h('p',{class:'of-kick'},'Get involved'),h('h2',{id:'of-h-inv',class:'rv'},'Volunteer with us'),h('p',{class:'of-vol-p'},'The cafe runs on volunteers. Tell us how you would like to help and we will be in touch.'),
+      h('p',{class:'of-vol-g'},h('b',null,'Want to give?'),' Call ',C.tel?h('a',{href:C.tel},C.phoneTxt):'us',' or stop by.')),
+    h('div',{class:'of-box'},form)));
   const ti=now.ix; const q=encodeURIComponent(['Overflow Cafe',C.addr,'Cambridge, MD 21613'].filter(Boolean).join(', '));
   const visit=h('section',{class:'of-sec of-visit',id:'of-visit','aria-labelledby':'of-h-visit'},h('div',{class:'of-wrap of-vis'},
     h('iframe',{class:'of-map',src:'https://www.google.com/maps?q='+q+'&output=embed',title:'Map to Overflow Cafe in Cambridge, Maryland',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),

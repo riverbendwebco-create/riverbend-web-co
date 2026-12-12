@@ -2766,6 +2766,18 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.of-tabs button{padding:9px 10px;font-size:.88rem;gap:6px;justify-content:flex-start}.of-ic-s{width:24px;height:24px}
 .of-mgrid{grid-template-columns:minmax(0,1fr);gap:20px}.of-grp ul{columns:1}.of-grp h3{font-size:1.7rem}.of-grp li{padding:6px 0}.of-grp li p{font-size:.85rem}
 .of-side{padding:2px 16px}.of-sd{padding:12px 0}.of-ic-l{width:36px;height:36px}.of-sd b{font-size:1.15rem}.of-skyline svg{height:40px}}
+.of-church{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.of-church:hover{color:#fff}.of-hero .of-church::after{content:' \2197';font-size:.9em}
+.of-volsec{padding:34px 0}
+.of-vol{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:36px;align-items:center}
+.of-vol-t h2{font-size:clamp(1.9rem,3.4vw,2.6rem);color:#FBF4E6}.of-vol-p{margin:10px 0 0;color:var(--on)}.of-vol-g{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);color:var(--on);font-size:.95rem}.of-vol-g b{color:var(--am);font-weight:600}.of-vol-g a{color:#fff}
+.of-vf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;align-items:end}
+.of-vf .of-f{margin:0}.of-vf .of-f label{font-size:.82rem;margin-bottom:3px}.of-vf .of-f input,.of-vf .of-f textarea{padding:9px 10px}
+.of-fs{margin:0;padding:0;border:0;min-width:0;grid-column:span 3;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.of-fs legend{float:left;margin:0 6px 0 0;padding:0;font-weight:600;font-size:.88rem;color:var(--g)}
+.of-ck{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;cursor:pointer}.of-ck input{width:17px;height:17px;accent-color:var(--g)}
+.of-vf .of-wide{grid-column:span 3}.of-vf .of-opt{margin:0;font-size:.85rem}
+.of-vf .of-btn{grid-column:span 1;min-height:44px}.of-vf .of-out{grid-column:span 2;margin:0;align-self:center}
+.of-volsec .of-box{padding:20px 22px}
+@media (max-width:860px){.of-volsec{padding:26px 0}.of-vol{grid-template-columns:minmax(0,1fr);gap:16px}.of-vf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.of-vf .f-name,.of-vf .f-email,.of-fs,.of-vf .of-wide,.of-vf .of-out{grid-column:span 2}.of-vf .f-phone{grid-column:span 2}.of-vf .of-btn{grid-column:span 2;width:100%}.of-volsec .of-box{padding:16px}}
 /* ===== Mecca Cafe (late-night neon) ===== */
 body.t-mc{background:#0C0A10;margin:0}
 .mc{--bg:#0C0A10;--pn:#16121E;--pn2:#1D1828;--ln:#2E2740;--rd:#FF4D5A;--am:#FFB547;--tx:#F3EEF6;--mu:#B3A9C2;font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;font-weight:400;color:var(--tx);background:var(--bg);overflow-x:hidden}
