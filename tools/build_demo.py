@@ -4782,6 +4782,37 @@ body.t-western{background:#fff}
  .hl2 .hl-hero{min-height:0;align-items:flex-end;padding:calc(var(--nh) + 36px) 20px 96px}.hl2 .hl-hero::before{width:100%;height:100%;aspect-ratio:auto;opacity:.7;background-size:cover;-webkit-mask-image:none;mask-image:none}
  .hl2 .hl-hero::after{background:linear-gradient(0deg,rgba(8,14,13,.9) 0%,rgba(8,12,12,.55) 55%,rgba(8,12,12,.5) 100%)}.hl2 .hl-kick{letter-spacing:.28em;font-size:.8rem}.hl2 .hl-hero h1{font-size:clamp(3.2rem,15vw,5rem)}.hl2 .hl-slogan{letter-spacing:.14em;font-size:1rem}.hl-brush{padding:0 22px;min-height:50px;font-size:.92rem;letter-spacing:.12em}
  .hl-tear{height:44px;top:-26px}.hl2 .hl-strip{grid-template-columns:1fr;padding-top:34px}.hl2 .hl-strip .hl-cell{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:14px 4px}.hl2 .hl-strip .hl-tear+.hl-cell{border-top:0}.hl-intro{grid-template-columns:1fr;padding:36px 20px}}
+/* ===== Holler Inn menu (sunset header, photo strip, icon tabs, parchment board) ===== */
+.hl2.v-trail #w-menu,.hl2 .hl-menu{background:radial-gradient(ellipse at 15% 0%,#15231F 0%,#0B1514 62%),#0B1514;color:#fff;padding:0 0 76px;position:relative;overflow:hidden}
+.hl-mscene{position:absolute;top:0;right:0;width:min(48%,680px);aspect-ratio:636/284;background:url(/demo/img/holler/menu-scene.jpg) right top/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%),linear-gradient(180deg,#000 62%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 45%),linear-gradient(180deg,#000 62%,transparent 100%);mask-composite:intersect;pointer-events:none}
+.hl-mhead{position:relative;text-align:center;padding:78px 24px 26px;max-width:900px;margin:0 auto}
+.hl-mkick{display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:.5em;font-weight:500;text-transform:uppercase;font-size:1.05rem;color:#E9E4D6}
+.hl-mkick i{flex:0 0 clamp(26px,6vw,70px);height:1px;background:rgba(233,228,214,.6)}
+.hl2 .hl-menu .hl-mhead h2{font-family:'Kaushan Script','Brush Script MT',cursive;text-transform:none;font-weight:400;font-size:clamp(3.4rem,9vw,6.2rem);line-height:1.1;color:#F3EEDF;margin:8px 0 0;letter-spacing:0}
+.hl2 .hl-menu .hl-mhead h2::after{content:"";display:block;height:20px;width:min(70%,520px);margin:-6px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C60 4 150 11 300 8 S480 3 600 11 L594 15 C450 12 300 19 150 16 S40 19 0 15Z' fill='%234FB5AE'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.hl-msub{display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;font-size:.9rem;color:#E9E4D6;margin-top:16px}.hl-msub .hl-ic{color:#5CC2B8}
+.hl-strip3{position:relative;display:flex;justify-content:center;max-width:1180px;margin:14px auto 22px;padding:0 24px}
+.hl-strip3 figure{position:relative;flex:1 1 0;max-width:420px;height:210px;margin:0 -12px;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);overflow:hidden;background:#000}
+.hl-strip3 .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.hl-strip3 figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 15% 10px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0));display:flex;flex-direction:column}
+.hl-strip3 b{font-family:var(--hd);font-weight:400;font-size:1.5rem;letter-spacing:.05em;color:#fff;line-height:1.1}
+.hl-strip3 span{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#7ED6CD}
+.hl-tabs3{display:flex;max-width:1180px;margin:0 auto;padding:0 24px;overflow-x:auto;scrollbar-width:none}.hl-tabs3::-webkit-scrollbar{display:none}
+.hl-tabs3 button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;background:none;border:0;border-left:1px solid rgba(255,255,255,.2);color:#fff;font-family:var(--hb);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;line-height:1.25;padding:14px 16px;min-width:108px;cursor:pointer;text-align:center}
+.hl-tabs3 button:first-child{border-left:0}
+.hl-tabs3 button .hl-ic svg{width:30px;height:30px}
+.hl-tabs3 button:hover{background:rgba(255,255,255,.08)}
+.hl-tabs3 button.on{background:#4DB8AE;color:#06201E;border-radius:2px}
+.hl-board3{max-width:1180px;width:calc(100% - 48px);margin:24px auto 0;padding:38px clamp(22px,4vw,60px) 44px;background:linear-gradient(135deg,#EEE9DB 0%,#E2DBC9 100%);color:#101313;clip-path:polygon(0 1.5%,3% 0,28% 1%,52% 0,76% 1.2%,100% 0,99.2% 50%,100% 98.5%,72% 100%,44% 98.8%,12% 100%,0 98.6%,.8% 50%)}
+.hl2 .hl-board3 .hl-cat,.hl-cat{font-family:'Kaushan Script','Brush Script MT',cursive;text-transform:none;font-weight:400;letter-spacing:0;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.1;color:#101313;margin:0}
+.hl-cat::after{content:"";display:block;height:16px;width:min(60%,300px);margin:-2px 0 0 4%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C60 4 150 11 300 8 S480 3 600 11 L594 15 C450 12 300 19 150 16 S40 19 0 15Z' fill='%231E7C74'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.hl-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,64px);position:relative;margin-top:14px}
+.hl-cols::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:rgba(16,19,19,.3)}
+.hl2 .hl-board3 .hl-mi{padding:13px 0;border-bottom:1px solid rgba(16,19,19,.28)}
+.hl2 .hl-board3 .hl-mi b{font-weight:800;font-size:1.12rem;color:#101313}
+.hl2 .hl-board3 .hl-mi .r span{font-family:var(--hd);color:#1E7C74;font-size:1.75rem;letter-spacing:.03em}
+.hl2 .hl-board3 .hl-mi p{color:#2B3535;font-size:.92rem}
+@media (max-width:900px){.hl-mscene{width:80%;opacity:.55}.hl-mhead{padding:56px 16px 18px}.hl-mkick{letter-spacing:.3em;font-size:.8rem}.hl-strip3{padding:0 14px}.hl-strip3 figure{height:120px;margin:0 -8px}.hl-strip3 figcaption{padding:20px 12% 6px}.hl-strip3 b{font-size:1.05rem}.hl-strip3 span{display:none}.hl-tabs3{padding:0 8px}.hl-tabs3 button{min-width:92px;padding:12px 10px;font-size:.72rem}.hl-board3{width:calc(100% - 24px);padding:28px 18px 32px}.hl-cols{grid-template-columns:1fr}.hl-cols::before{display:none}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
