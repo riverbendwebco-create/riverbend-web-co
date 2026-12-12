@@ -2636,7 +2636,7 @@ body.t-ch{background:#fff;margin:0}
 .mk-countryheights h1,.mk-countryheights h3,.mk-countryheights .mp-label,.mk-countryheights .mp-brand{text-transform:none}.mk-countryheights .mp-cover h1{line-height:1.08}
 /* ===== Overflow Cafe (nonprofit community cafe) ===== */
 body.t-of{background:#F5EEE1;margin:0}
-.of{--g:#2B3A27;--g2:#3A4A31;--ln:#DCCFB9;--am:#B9C68B;--sg:#68763F;--rust:#A4522A;--cr:#F5EEE1;--wd:#2E1C0E;--ink:#2A1D12;--mu:#5E4F41;--on:#E6DEC9;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.6;font-weight:400;color:var(--ink);background:var(--cr);overflow-x:hidden}
+.of{--g:#2B3A27;--g2:#3A4A31;--ln:#DCCFB9;--am:#B9C68B;--sg:#68763F;--rust:#C24E00;--cr:#F5EEE1;--wd:#2E1C0E;--ink:#2A1D12;--mu:#5E4F41;--on:#E6DEC9;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.6;font-weight:400;color:var(--ink);background:var(--cr);overflow-x:hidden}
 .of *{box-sizing:border-box}.of a:not(.of-btn){color:inherit}
 .of-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .of h1,.of h2,.of h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;margin:0;line-height:1.08;letter-spacing:0}
@@ -2649,10 +2649,10 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-b-gl{border-color:var(--g);color:var(--g);background:transparent}.of-b-gl:hover{background:var(--g);color:#fff}
 .of-b-sm{min-height:42px;padding:0 20px}
 .of-nav{position:sticky;top:0;z-index:30;background:var(--cr);border-bottom:1px solid var(--ln)}
-.of-nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
+.of-nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:100px}
 .of-logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--g)}
-.of-mark{width:54px;height:54px;color:#5B6B3B;flex:none}
-.of-lt{display:flex;flex-direction:column}.of-lt b{font-family:'Playfair Display',Georgia,serif;font-size:2rem;font-weight:700;line-height:1.05;color:var(--g)}
+.of-logo img{display:block;height:80px;width:auto}
+.of-mh{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:48px;align-items:center}.of-mh>div{max-width:760px}.of-mlogo{width:270px;height:auto;justify-self:end}
 .of-sw{display:block;height:7px;width:78%;margin-top:2px;background:var(--g);border-radius:50%;clip-path:ellipse(50% 50% at 50% 100%);opacity:.95}
 .of-links{display:flex;gap:10px}.of-links button{background:none;border:0;padding:9px 14px;font:500 1.02rem 'Outfit',sans-serif;color:var(--ink);cursor:pointer;border-bottom:3px solid transparent}.of-links button.on{border-bottom-color:var(--rust)}.of-links button:hover{border-bottom-color:var(--rust)}
 .of-heart{width:18px;height:18px}.of-b-sm{min-height:46px;padding:0 24px}
@@ -2715,16 +2715,16 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-card address{font-style:normal;margin:10px 0 18px;display:flex;flex-direction:column;color:var(--mu);font-weight:700}
 .of-days{list-style:none;margin:0;padding:0}.of-days li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln);font-weight:600}.of-days li.now{font-weight:800;color:var(--g);border-bottom-color:var(--am)}
 .of-foot{background:#1F150C;color:var(--on);padding:30px 0;font-size:.92rem}
-.of-foot-in{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.of-foot b{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff}
+.of-foot-in{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.of-flogo{width:96px;height:auto}.of-motto{font-style:italic;color:var(--am)}.of-foot b{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff}
 @media (max-width:860px){
-.of-links{display:none}.of-nav-in{min-height:72px}.of-lt b{font-size:1.5rem}.of-mark{width:42px;height:42px}
+.of-links{display:none}.of-nav-in{min-height:72px}.of-logo img{height:52px}.of-mh{grid-template-columns:minmax(0,1fr);gap:24px}.of-mlogo{width:200px;justify-self:start}
 .of-hero{padding:56px 0 110px;min-height:0}.of-photo{width:100%;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60%);mask-image:linear-gradient(180deg,transparent 0,#000 60%)}
 .of-rail ul{grid-template-columns:repeat(2,1fr)}.of-rail li:nth-child(2){border-right:0}.of-rail li:nth-child(-n+2){border-bottom:1px solid var(--ln)}
 .of-sec{padding:60px 0}.of-facts{grid-template-columns:1fr}.of-facts li,.of-facts li:nth-child(even){padding:22px 0;border-left:0}
 .of-mbody{grid-template-columns:minmax(0,1fr)}.of-grp:only-child ul{columns:1}.of-says{grid-template-columns:1fr}
 .of-inv{grid-template-columns:minmax(0,1fr);gap:36px}.of-vis{grid-template-columns:minmax(0,1fr)}.of-map{min-height:300px}
 .of-tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
-@media (max-width:420px){.of-wrap{padding:0 16px}.of-lt b{font-size:1.25rem}.of-mark{width:34px;height:34px}.of-logo{gap:8px}.of-b-sm{padding:0 14px;min-height:40px;font-size:.9rem}.of-rail li{padding:16px 14px}.of-rail li b{font-size:1.6rem}.of-box,.of-card{padding:22px}.of-btn{padding:0 18px}.of-nav-in{gap:8px}.of-sw-h{margin-left:12px}}
+@media (max-width:420px){.of-wrap{padding:0 16px}.of-logo img{height:44px}.of-b-sm{padding:0 14px;min-height:40px;font-size:.9rem}.of-rail li{padding:16px 14px}.of-rail li b{font-size:1.6rem}.of-box,.of-card{padding:22px}.of-btn{padding:0 18px}.of-nav-in{gap:8px}.of-sw-h{margin-left:12px}}
 
 /* ===== Mecca Cafe (late-night neon) ===== */
 body.t-mc{background:#0C0A10;margin:0}

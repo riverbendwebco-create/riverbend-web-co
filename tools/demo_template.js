@@ -3798,6 +3798,7 @@ function ofSeo(C){
   document.title=title;
   const meta=(a,k,v)=>{ let m=document.head.querySelector('meta['+a+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(a,k); document.head.append(m); } m.setAttribute('content',v); };
   meta('name','description',desc); meta('property','og:title',title); meta('property','og:description',desc); meta('property','og:type','restaurant'); meta('property','og:site_name',name); meta('name','geo.region','US-MD'); meta('name','geo.placename','Cambridge');
+  let ic=document.head.querySelector('link[rel="icon"]'); if(!ic){ ic=document.createElement('link'); ic.rel='icon'; document.head.append(ic); } ic.href='/demo/img/overflow/logo.png';
   const f=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'); const days=[];
   DAYS.forEach((d,i)=>{ const w=mcParse(C.hours[i]); if(w) days.push({'@type':'OpeningHoursSpecification',dayOfWeek:d,opens:f(w[0]),closes:f(w[1]%1440)}); });
   const ld={'@context':'https://schema.org','@type':'CafeOrCoffeeShop',name,description:desc,telephone:C.tel?C.tel.replace('tel:',''):undefined,priceRange:'$',servesCuisine:['Soup','Sandwiches','Coffee'],
@@ -3823,9 +3824,8 @@ function overflow(C){
   const dir=cls=>C.maps?h('a',{class:'of-btn '+cls,href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null;
   const svg=(w,paths)=>{ const s='http://www.w3.org/2000/svg'; const mk=(t,a)=>{ const e=document.createElementNS(s,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
     const v=mk('svg',{viewBox:w,'aria-hidden':'true',focusable:'false'}); paths.forEach(([d,ex])=>v.append(mk('path',Object.assign({d,fill:'none',stroke:'currentColor','stroke-width':'3.2','stroke-linecap':'round','stroke-linejoin':'round'},ex||{})))); return v; };
-  const logo=()=>{ const v=svg('0 0 64 64',[['M13 28h32v12a13 13 0 0 1-13 13h-6a13 13 0 0 1-13-13z'],['M45 31h4a6 6 0 0 1 0 12h-6'],['M6 55c10 6 36 6 50-4',{'stroke-width':'2.6'}],['M24 14c-4-4 4-6 0-11M32 14c-4-4 4-6 0-11',{'stroke-width':'2.6'}],['M29 30v14M23.5 35.5h11',{'stroke-width':'3'}]]); v.setAttribute('class','of-mark'); return v; };
   const nav=h('header',{class:'of-nav'},h('div',{class:'of-wrap of-nav-in'},
-    h('a',{class:'of-logo',href:'#','aria-label':'Overflow Café, home',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},logo(),h('span',{class:'of-lt'},h('b',null,'Overflow Café'),h('i',{class:'of-sw','aria-hidden':'true'}))),
+    h('a',{class:'of-logo',href:'#','aria-label':'Overflow Cafe Ministries, home',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},h('img',{src:'/demo/img/overflow/logo.png',alt:'Overflow Cafe Ministries. A cup of Jo for the Common Flo.',width:'278',height:'179'})),
     h('nav',{class:'of-links','aria-label':'Sections'},[['','Home'],['of-menu','Menu'],['of-mission','Our Mission'],['of-involved','Get Involved'],['of-visit','Contact']].map(([id,t],i)=>h('button',{type:'button',class:i===0?'on':'',onclick:id?go(id):()=>scrollTo({top:0,behavior:RM?'auto':'smooth'})},t))),
     h('button',{type:'button',class:'of-btn of-b-dk of-b-sm',onclick:go('of-involved')},'Support Us',(()=>{ const v=svg('0 0 24 24',[['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.600-7 10-7 10z',{'stroke-width':'2'}]]); v.setAttribute('class','of-heart'); return v; })())));
   const hero=h('section',{class:'of-hero'},h('div',{class:'of-photo','aria-hidden':'true'}),h('div',{class:'of-wrap of-hero-in'},
@@ -3837,7 +3837,7 @@ function overflow(C){
   const prices=h('div',{class:'of-rail'},h('div',{class:'of-wrap'},h('ul',null,[['Coffee','$0.75'],['Hot dog','$1.00'],['Cup of vegetable soup','$1.00'],['Breakfast panini','from $1.50']].map(([a,b])=>h('li',null,h('span',null,a),h('b',null,b)))),h('p',{class:'of-fine'},'A few prices from our menu. Everything is made to be easy on the wallet.')));
   const facts=[['Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery.'],['Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['A table for everyone','Overflow Café is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
   const mission=h('section',{class:'of-sec',id:'of-mission','aria-labelledby':'of-h-mission'},h('div',{class:'of-wrap'},
-    h('div',{class:'of-head'},h('p',{class:'of-kick'},'Who we are'),h('h2',{id:'of-h-mission',class:'rv'},'A nonprofit cafe with a simple mission'),h('p',{class:'of-lead2'},'Build friendships, serve the neighborhood and bridge the gaps between neighbors, one meal at a time. Overflow Cafe calls itself a fresh expression of church for people who may not go to one.')),
+    h('div',{class:'of-head of-mh'},h('div',null,h('p',{class:'of-kick'},'Who we are'),h('h2',{id:'of-h-mission',class:'rv'},'A nonprofit cafe with a simple mission'),h('p',{class:'of-lead2'},'Build friendships, serve the neighborhood and bridge the gaps between neighbors, one meal at a time. Overflow Cafe Ministries calls itself a fresh expression of church for people who may not go to one.')),h('img',{class:'of-mlogo',src:'/demo/img/overflow/logo.png',alt:'Overflow Cafe Ministries logo',loading:'lazy',width:'278',height:'179'})),
     h('ul',{class:'of-facts'},facts.map(f=>h('li',{class:'rv'},h('h3',null,f[0]),h('p',null,f[1])))),
     h('p',{class:'of-fine'},'Nonprofit status and details to be confirmed by the cafe.')));
   let cur=0; const body=h('div',{class:'of-mbody'}), tabs=h('div',{class:'of-tabs',role:'tablist'});
@@ -3873,7 +3873,7 @@ function overflow(C){
       h('address',null,h('span',null,C.addr),h('span',null,'Cambridge, MD 21613')),
       h('ul',{class:'of-days'},DAYS.map((d,i)=>h('li',{class:i===ti?'now':''},h('span',null,d),h('span',null,mcParse(C.hours[i])?mcLbl(C.hours[i]):'Closed')))),
       h('div',{class:'of-cta l'},call('of-b-gr'),dir('of-b-gl')))));
-  const foot=h('footer',{class:'of-foot'},h('div',{class:'of-wrap of-foot-in'},h('b',null,'Overflow Cafe'),h('span',null,[C.addr,'Cambridge, MD 21613'].join(', ')),C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',null,'A ministry of Sunnyside Alliance Church')));
+  const foot=h('footer',{class:'of-foot'},h('div',{class:'of-wrap of-foot-in'},h('img',{class:'of-flogo',src:'/demo/img/overflow/logo.png',alt:'Overflow Cafe Ministries',loading:'lazy',width:'278',height:'179'}),h('b',null,'Overflow Cafe Ministries'),h('span',{class:'of-motto'},'A cup of Jo for the Common Flo'),h('span',null,[C.addr,'Cambridge, MD 21613'].join(', ')),C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',null,'A ministry of Sunnyside Alliance Church')));
   return h('div',{class:'of'},nav,h('main',null,hero,prices,mission,menu,rev,story,involved,visit),foot);
 }
 function pancho(C){
