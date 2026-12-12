@@ -25,7 +25,7 @@ const idem=()=>crypto.randomUUID();
 let c=P({action:'rest_config'});
 ok('Config: test mode uses Riverbend sandbox when the restaurant has no key yet; full menu with server prices',c.ok&&c.live&&c.test&&c.locationId==='LOC1'&&/^sandbox-/.test(c.appId)&&c.menu.length===21&&c.menu[4].name==='Spaghetti & Meatballs'&&c.menu[4].price===17,JSON.stringify(c).slice(0,300));
 ok('Unknown restaurant is refused',P({action:'rest_config',site:'nope'}).error==='site');
-ok('Delivery quote matches the page (123 Main St: DoorDash $6.99, Uber Eats $7.49)',B.restQuote_('123 Main St').doordash.fee===699&&B.restQuote_('123 Main St').uber.fee===749);
+ok('Delivery estimate matches the page (123 Main St: $7.49), delivery only, no second courier service',B.restQuote_('123 Main St').uber.fee===749&&B.restQuote_('123 Main St').doordash===undefined);
 
 const T_V='RT-2026-11-30'; const clr=()=>Object.keys(H.cache).filter(k=>/^rl_/.test(k)).forEach(k=>delete H.cache[k]);
 const code=(contact,extra)=>P(Object.assign({action:'rest_code',contact,agree:true,terms:T_V},extra||{}));
@@ -52,7 +52,7 @@ ok('No order without a phone or email code (even without a reward)',P(Object.ass
 let o=P(Object.assign({idem:idem(),mtoken:v.mtoken},base));
 ok('Order total matches the page: $35 food, -$3 reward, $2.24 tax, $7.49 Uber Eats, $5.76 tip = $47.49',o.ok&&o.order.total===47.49&&o.order.disc===3&&o.order.tax===2.24&&o.order.del===7.49&&o.order.tip===5.76,JSON.stringify(o).slice(0,400));
 const so=Object.values(SQ.orders).pop();
-ok('Square gets a paid PICKUP order (shows in POS) with items, tax, reward discount, delivery fee and courier note',so.fulfillments[0].type==='PICKUP'&&so.line_items.length===3&&so.discounts[0].amount_money.amount===300&&so.service_charges[0].amount_money.amount===749&&/DELIVERY via Uber Eats/.test(so.fulfillments[0].pickup_details.note)&&so.fulfillments[0].pickup_details.recipient.phone_number==='+15635550100');
+ok('Square gets a paid PICKUP order (shows in POS) with items, tax, reward discount, delivery fee and courier note',so.fulfillments[0].type==='PICKUP'&&so.line_items.length===3&&so.discounts[0].amount_money.amount===300&&so.service_charges[0].amount_money.amount===749&&/DELIVERY via Uber/.test(so.fulfillments[0].pickup_details.note)&&so.fulfillments[0].pickup_details.recipient.phone_number==='+15635550100');
 ok('Payment: order total plus tip, linked to the order',SQ.pays.at(-1).amount_money.amount===4173&&SQ.pays.at(-1).tip_money.amount===576&&SQ.pays.at(-1).order_id===so.id);
 ok('Points: 120 - 40 reward + 32 earned = 112',o.member.pts===112,JSON.stringify(o.member));
 ok('Sale is logged in the Restaurant Orders sheet',H.sheets['Restaurant Orders'].rows.length===2&&H.sheets['Restaurant Orders'].rows[1][14]===47.49);

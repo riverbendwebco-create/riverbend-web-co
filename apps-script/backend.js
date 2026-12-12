@@ -2197,7 +2197,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-09uber2';
+var BILL_VERSION = '2026-12-12track1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -4155,7 +4155,7 @@ var REST_REWARDS = [
   { id: 'sub', pts: 120, label: 'Free sub', group: 'Subs' },
   { id: 'pasta', pts: 180, label: 'Free pasta dinner', group: 'Pasta' }
 ];
-var REST_PROV = { doordash: 'DoorDash', uber: 'Uber Eats' };
+var REST_PROV = { uber: 'Uber' }; // all delivery runs on the Uber network; customers just choose Delivery
 var REST_TIPS = [0, 15, 18, 20];
 /* Rewards & Text Terms version shown next to the sign-in box. Any wording change on the page needs a new version here too. */
 var REST_TERMS_V = 'RT-2026-11-30';
@@ -4186,7 +4186,7 @@ function restContact_(v) {
   return d.length === 10 ? { kind: 'phone', v: d } : null;
 }
 function restHash_(s) { var x = 2166136261; Array.from(String(s)).forEach(function (c) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619); }); return x >>> 0; }
-/* Same quote the page shows. Live courier pricing replaces this when DoorDash Drive / Uber Direct keys are added. */
+/* Same estimate the page shows in test mode. Live pricing is Uber Direct's real quote for the address. */
 function restQuote_(addr) {
   addr = String(addr || '').slice(0, 120);
   if (!/\d[\dA-Za-z\-\/]*\s+\S+/.test(addr)) return null;
@@ -4194,7 +4194,7 @@ function restQuote_(addr) {
   var base = Math.min(10.99, 6.99 + Math.max(0, miles - 1.5) * 0.9);
   var r = function (f) { f = Math.floor(f) + 0.99; return Math.min(10.99, Math.max(6.49, f)); };
   var dd = r(base), ub = dd <= 6.99 ? 7.49 : Math.round((dd - 0.5) * 100) / 100;
-  return { miles: Math.round(miles * 10) / 10, doordash: { fee: Math.round(dd * 100), eta: 22 + Math.round(miles * 3.2) }, uber: { fee: Math.round(ub * 100), eta: 24 + Math.round(miles * 3.4) } };
+  return { miles: Math.round(miles * 10) / 10, uber: { fee: Math.round(ub * 100), eta: 24 + Math.round(miles * 3.4) } };
 }
 
 /* ---------- Uber Direct (real courier quote + booking) ----------
@@ -4291,6 +4291,49 @@ function restUberStatus_(S, d) {
   var r = uberApi_('get', '/deliveries/' + id); if (!r.ok) return { ok: false, error: 'uber', detail: r.status + ' ' + r.text };
   var c = r.data.courier || {};
   return { ok: true, status: String(r.data.status || ''), url: String(r.data.tracking_url || ''), courier: c.name ? String(c.name).split(' ')[0] : '', pickupEta: r.data.pickup_eta || '', dropoffEta: r.data.dropoff_eta || '' };
+}
+
+/* ---------- Live delivery tracking for the customer ----------
+   The customer's page asks for status with its private order key. If an Uber courier was booked for that order, this returns what the
+   map needs: the courier's first name, vehicle and live position, plus pickup and drop-off points. Nothing here lets a customer see
+   anyone else's order, and no phone numbers or last names are returned. Responses are cached for a few seconds so polling stays cheap. */
+function geoPoint_(addr) {
+  addr = String(addr || '').trim(); if (!addr) return null;
+  var cache = CacheService.getScriptCache(), ck = 'geo_' + sha256Hex_(addr.toLowerCase()).slice(0, 40), hit = cache.get(ck);
+  if (hit) { try { var o = JSON.parse(hit); return o.n ? null : o; } catch (e) {} }
+  var out = null;
+  try {
+    var r = UrlFetchApp.fetch('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=' + encodeURIComponent(addr), { muteHttpExceptions: true });
+    if (r.getResponseCode() === 200) {
+      var m = (((JSON.parse(r.getContentText()) || {}).result || {}).addressMatches || [])[0];
+      if (m && m.coordinates && isFinite(m.coordinates.y) && isFinite(m.coordinates.x)) out = { lat: Math.round(m.coordinates.y * 1e6) / 1e6, lng: Math.round(m.coordinates.x * 1e6) / 1e6 };
+    }
+  } catch (e) {}
+  cache.put(ck, JSON.stringify(out || { n: 1 }), out ? 21600 : 600);
+  return out;
+}
+function uberPt_(o) {
+  if (!o) return null;
+  var l = o.location || o, la = Number(l.latitude != null ? l.latitude : l.lat), ln = Number(l.longitude != null ? l.longitude : (l.lng != null ? l.lng : l.lon));
+  return isFinite(la) && isFinite(ln) && (la || ln) ? { lat: Math.round(la * 1e6) / 1e6, lng: Math.round(ln * 1e6) / 1e6 } : null;
+}
+/* Uber's status words, in the order a delivery moves through them. */
+var UBER_STAGE = { pending: 1, pickup: 2, pickup_complete: 3, dropoff: 3, delivered: 4 };
+function restDeliveryLive_(S, rec) {
+  if (!rec || !rec.uber || !rec.uber.id || !/^del_[A-Za-z0-9_\-]{6,60}$/.test(String(rec.uber.id))) return null;
+  var cache = CacheService.getScriptCache(), ck = 'ubt_' + rec.uber.id, hit = cache.get(ck);
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  var r = uberApi_('get', '/deliveries/' + rec.uber.id);
+  if (!r.ok || !r.data) return { status: String(rec.uber.status || ''), stage: UBER_STAGE[rec.uber.status] || 1, url: '', courier: null, pickup: null, dropoff: null };
+  var d = r.data, c = d.courier || {}, st = String(d.status || '').toLowerCase();
+  var pk = uberPt_(d.pickup) || geoPoint_(S && S.cfg && S.cfg.pickup && S.cfg.pickup.addr);
+  var dp = uberPt_(d.dropoff) || geoPoint_(uberDropoff_(S, rec.addr));
+  var out = { status: st, stage: st === 'canceled' || st === 'returned' ? -1 : (UBER_STAGE[st] != null ? UBER_STAGE[st] : 1),
+    url: /^https:\/\//.test(String(d.tracking_url || '')) ? String(d.tracking_url) : '',
+    courier: c.name ? { name: String(c.name).split(' ')[0].slice(0, 20), vehicle: String(c.vehicle_type || '').slice(0, 20), pos: uberPt_(c.location) } : null,
+    pickup: pk, dropoff: dp, pickupEta: d.pickup_eta || '', dropoffEta: d.dropoff_eta || '' };
+  cache.put(ck, JSON.stringify(out), st === 'delivered' || st === 'canceled' ? 300 : 8);
+  return out;
 }
 
 /* ---------- storage ---------- */
@@ -4427,7 +4470,7 @@ function restTotals_(S, d, member) {
     lines.push({ id: 'm' + m[1], group: row[0], name: row[1], price: row[2], qty: q }); sub += row[2] * q;
   });
   if (!lines.length) return { error: 'empty' };
-  var mode = d.mode === 'delivery' ? 'delivery' : 'pickup', prov = REST_PROV[d.provider] ? d.provider : 'doordash';
+  var mode = d.mode === 'delivery' ? 'delivery' : 'pickup', prov = 'uber';
   var uberOn = mode === 'delivery' && uberReady_(S);
   if (uberOn) prov = 'uber';   // only Uber is booked, so only Uber is offered once its keys are saved
   var q = mode === 'delivery' ? restQuote_(d.addr) : null;
@@ -4673,15 +4716,24 @@ function restFindOrder_(key) {
 var REST_STAGE = { PROPOSED: 0, RESERVED: 1, PREPARED: 2, COMPLETED: 3, CANCELED: -1 };
 function restStatus_(S, c, d) {
   var rec = restFindOrder_(d.key); if (!rec || rec.site !== S.id) return { ok: false, error: 'notfound' };
-  if (rec.pos === 'clover') return { ok: true, state: rec.paid || rec.payAt ? 'RESERVED' : 'PROPOSED', stage: rec.paid || rec.payAt ? 1 : 0 };
+  var live = rec.mode === 'delivery' ? restDeliveryLive_(S, rec) : null;
+  if (rec.pos === 'clover') return restWithDelivery_({ ok: true, state: rec.paid || rec.payAt ? 'RESERVED' : 'PROPOSED', stage: rec.paid || rec.payAt ? 1 : 0 }, live);
   var cache = CacheService.getScriptCache(), ck = 'rst_' + rec.order, hit = cache.get(ck);
-  if (hit) return { ok: true, state: hit, stage: REST_STAGE[hit] };
+  if (hit) return restWithDelivery_({ ok: true, state: hit, stage: REST_STAGE[hit] }, live);
   var conn = rec.env === c.env ? c : restConn_(rec.env);
   var r = restSq_(conn, 'get', '/v2/orders/' + encodeURIComponent(rec.order));
   if (!r.ok || !r.order) return { ok: false, error: 'square' };
   var f = (r.order.fulfillments || [])[0] || {}, st = r.order.state === 'CANCELED' ? 'CANCELED' : (f.state || 'PROPOSED');
   cache.put(ck, st, 12);
-  return { ok: true, state: st, stage: REST_STAGE[st] };
+  return restWithDelivery_({ ok: true, state: st, stage: REST_STAGE[st] }, live);
+}
+/* Delivery orders move on the courier's progress once an Uber courier is booked: confirmed, preparing, courier on the way to the
+   restaurant, courier on the way to you, delivered. The kitchen's own state only matters until then. */
+function restWithDelivery_(out, live) {
+  if (!live) return out;
+  out.delivery = live;
+  if (live.stage >= 2) out.stage = Math.max(out.stage, live.stage);
+  return out;
 }
 
 /* ---------- owner actions (riverbendwebco.com/restaurant) ---------- */
@@ -4798,7 +4850,7 @@ function restSummary_(S, d) {
   return { ok: true, env: env, name: S.cfg.name, settings: restSettingsView_(),
     today: bucket(function (o) { return day(o.at) === today; }), week: bucket(function (o) { return now - new Date(o.at).getTime() < 7 * 864e5; }),
     month: bucket(function (o) { return now - new Date(o.at).getTime() < 30 * 864e5; }), daily: daily,
-    split: { pickup: orders.filter(function (o) { return o.mode === 'pickup'; }).length, doordash: orders.filter(function (o) { return o.mode === 'delivery' && o.prov === 'doordash'; }).length, uber: orders.filter(function (o) { return o.mode === 'delivery' && o.prov === 'uber'; }).length },
+    split: { pickup: orders.filter(function (o) { return o.mode === 'pickup'; }).length, uber: orders.filter(function (o) { return o.mode === 'delivery' && o.prov === 'uber'; }).length },
     top: Object.keys(items).map(function (k) { return { name: k, qty: items[k] }; }).sort(function (a, b) { return b.qty - a.qty; }).slice(0, 8),
     recent: orders.slice(-40).reverse().map(function (o) { return { no: o.no, at: o.at, mode: o.mode, prov: o.prov, items: o.lines.map(function (l) { return l.qty + ' ' + l.name; }).join(', '), total: o.total / 100, reward: o.reward, order: o.order, addr: o.mode === 'delivery' ? o.addr : '', paid: !!(o.paid || o.payAt), uber: o.uber || null }; }),
     members: { count: members.length, points: members.reduce(function (t, m) { return t + m.pts; }, 0),

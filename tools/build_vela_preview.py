@@ -122,6 +122,22 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-swipe{display:none}
 .pc-then{display:block;font-size:.92rem;font-weight:800;color:#0B1220;margin-bottom:3px}
 .pc-save{display:block;font-style:normal;font-weight:800;font-size:.78rem;color:#1D4ED8;letter-spacing:.02em;margin-bottom:3px}
+/* Pricing: open columns on hairline rules. No boxes, no offset shadows, no check icons, no serif price type (owner: no default AI card look). */
+.vp-tog{border:0;border-bottom:1px solid #CBD5E1;gap:0;margin-top:28px}
+.vp-tog button{background:none;color:#475569;padding:12px 22px;border-bottom:3px solid transparent;margin-bottom:-1px;font:700 .78rem 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.vp-tog button.on{background:none;color:#0B1220;border-bottom-color:#1D4ED8}
+.vp-pcs{gap:56px;max-width:980px}
+.pc{background:none;border:0;box-shadow:none;padding:0;border-top:4px solid #0B1220;padding-top:22px}
+.pc.pc-hi{box-shadow:none;border-top-color:#1D4ED8}
+.pc h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:#0B1220}
+.pc-d{font-size:.95rem;color:#334155;line-height:1.6;margin:12px 0 22px;min-height:0}
+.vp-pcs .pc-d{min-height:0}
+.pc-big{font-family:'Manrope',sans-serif;font-weight:800;font-size:2rem;letter-spacing:-.02em;margin:0 0 22px;min-height:0}
+.pc-btn{width:auto;align-self:flex-start;padding:14px 30px;font:800 .74rem 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;border-radius:0}
+.pc ul{border-top:0;padding:0;margin:28px 0 0;gap:0}
+.pc li{display:block;padding:11px 0;border-top:1px solid #E2E8F0;font-size:.9rem;color:#0F172A}
+.pc li:last-child{border-bottom:1px solid #E2E8F0}
+.pc li svg{display:none}
 .vp-ag{position:fixed;inset:0;z-index:300;background:rgba(2,6,23,.78);backdrop-filter:blur(3px)}
 .vp-ag iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;opacity:0;transition:opacity .25s}
 .vp-ag.ready iframe{opacity:1}
@@ -129,6 +145,7 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-ag.ready .vp-ag-load{display:none}
 @media (max-width:1060px){.vp-pcs{grid-template-columns:repeat(2,1fr);max-width:720px;margin-left:auto;margin-right:auto}}
 @media (max-width:600px){.vp-price{padding:60px 0!important}.vp-tog{display:flex}.vp-tog button{flex:1;padding:11px 8px;font-size:.85rem}.vp-pcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px 0 0;padding:0 20px 14px;max-width:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}.vp-pcs::-webkit-scrollbar{display:none}.pc{flex:0 0 78%;scroll-snap-align:center}.vp-swipe{display:block;margin-top:6px!important;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}.vp-pincl{margin-top:10px!important;font-size:.8rem}}
+@media (max-width:600px){.vp-tog button{font-size:.62rem;letter-spacing:.05em;padding:12px 2px}}
 .vp-about{border-bottom:1px solid #E2E8F0;padding:80px 0!important}
 .vp-ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .vp-ab-l .o2-label{padding-top:0;margin-bottom:12px}

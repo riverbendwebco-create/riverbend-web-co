@@ -156,12 +156,12 @@ function draw(){
   $('#stats').replaceChildren(stat('Today',r.today),stat('Last 7 days',r.week),stat('Last 30 days',r.month));
   const mx=Math.max(1,...r.daily.map(d=>d.food));
   $('#bars').replaceChildren(...r.daily.map(d=>el('div',{title:d.day+': '+usd(d.food)+', '+d.orders+' orders'},el('i',{style:'height:'+Math.round(d.food/mx*100)+'%'}),el('small',null,d.day.slice(8)))));
-  $('#split').replaceChildren(el('div',{class:'row'},el('span',null,'Pickup orders'),el('b',null,String(r.split.pickup))),el('div',{class:'row'},el('span',null,'Delivery: DoorDash'),el('b',null,String(r.split.doordash))),el('div',{class:'row'},el('span',null,'Delivery: Uber Eats'),el('b',null,String(r.split.uber))),
+  $('#split').replaceChildren(el('div',{class:'row'},el('span',null,'Pickup orders'),el('b',null,String(r.split.pickup))),el('div',{class:'row'},el('span',null,'Delivery orders'),el('b',null,String(r.split.uber))),
     el('div',{class:'row'},el('span',null,'Delivery fees collected (paid to courier)'),el('b',null,usd(r.month.delivery))),el('div',{class:'row'},el('span',null,'Sales tax collected'),el('b',null,usd(r.month.tax))));
   $('#top').replaceChildren(...(r.top.length?r.top.map(t=>el('div',{class:'row'},el('span',null,t.name),el('b',null,String(t.qty)))):[el('div',{class:'note'},'No orders yet.')]));
   $('#orders').replaceChildren(...(r.recent.length?r.recent.map(o=>{ const st=stateOf[o.order];
     return el('tr',null,el('td',{class:'mono'},'#'+o.no),el('td',null,new Date(o.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})),
-      el('td',null,o.mode==='delivery'?'Delivery ('+(o.prov==='uber'?'Uber':'DoorDash')+')':'Pickup',o.mode==='delivery'&&o.addr?el('div',{class:'note'},o.addr):null,uberCell(o)),el('td',null,o.items+(o.reward?' · '+o.reward:'')),el('td',{class:'mono'},usd(o.total)),
+      el('td',null,o.mode==='delivery'?'Delivery':'Pickup',o.mode==='delivery'&&o.addr?el('div',{class:'note'},o.addr):null,uberCell(o)),el('td',null,o.items+(o.reward?' · '+o.reward:'')),el('td',{class:'mono'},usd(o.total)),
       el('td',null,el('div',{class:'acts'},st?el('span',{class:'ok'},st):null,[['preparing','Preparing'],['ready','Ready'],['done','Picked up']].map(([k,l])=>el('button',{class:'btn sm',type:'button',onclick:e=>mark(e,o.order,k,l)},l))))); })
     :[el('tr',null,el('td',{colspan:'6',class:'note'},'No orders yet. Place one on the ordering page.'))]));
   $('#memSum').textContent=r.members.count+' member'+(r.members.count===1?'':'s')+' · '+r.members.points+' points not yet used';
