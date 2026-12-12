@@ -5580,7 +5580,7 @@ body.t-mk{background:#fff;padding-bottom:0}
 .fd-nav .fd-st em{display:flex;align-items:center;padding:9px 14px;font-size:.9rem;font-weight:600;color:#fff;line-height:1;white-space:nowrap}
 }
 /* ---- Fade Babe phone: matches the supplied mockup (1 u = 1/887 of the screen width) ---- */
-.fd-burger,.fd-lead-m,.fd-dots,.fd-pk-ph{display:none}
+.fd-burger,.fd-lead-m,.fd-dots,.fd-pk-ph,.fd-bookh{display:none}
 @media (max-width:640px){
 .fd{--u:.11274vw;--cal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");--cream:#f3eee5 url(/demo/img/fade/cream-p.webp) center/520px auto}
 /* header */
@@ -5600,7 +5600,7 @@ body.t-mk{background:#fff;padding-bottom:0}
 .fd-hero{background:#0a0a0a}
 .fd-hero-ph{width:51.8%;right:0;top:0;bottom:calc(150*var(--u));opacity:1;background-image:url(/demo/img/fade/hero-p.webp)!important;background-size:cover;background-position:center top}
 .fd-hero-ph::after{background:linear-gradient(90deg,#0a0a0a 0%,rgba(10,10,10,.55) 14%,rgba(10,10,10,0) 40%),linear-gradient(0deg,#0a0a0a 0%,rgba(10,10,10,0) 24%)}
-.fd-hero-in{min-height:0;padding:calc(44*var(--u)) calc(50*var(--u)) 0 calc(56*var(--u));display:block}
+.fd-hero-in{min-height:0;padding:calc(62*var(--u)) calc(50*var(--u)) 0 calc(56*var(--u));display:block}
 .fd-hero-t{max-width:none}
 .fd-hero .fd-kick{position:relative;display:block;background:none;box-shadow:none;padding:0 0 calc(22*var(--u));margin:0 0 calc(12*var(--u));color:#fff;font-size:calc(17*var(--u));font-weight:600;letter-spacing:.32em;border-radius:0}
 .fd-hero .fd-kick::after{content:"";position:absolute;left:0;bottom:0;width:calc(70*var(--u));height:calc(4*var(--u));background:var(--rd)}
@@ -5721,6 +5721,12 @@ body.t-mk{background:#fff;padding-bottom:0}
 .fd-qa summary::after,.fd-qa details[open] summary::after{content:"";width:calc(30*var(--u));height:calc(30*var(--u));background:var(--chev) center/contain no-repeat;right:calc(4*var(--u))}
 .fd-qa details[open] summary::after{transform:translateY(-50%) rotate(180deg)}
 .fd-qa p{font-size:calc(23*var(--u));line-height:1.35}
+
+.fd-nav-r{gap:calc(18*var(--u))}
+.fd-nav .fd-bookh{display:inline-flex;align-items:center;justify-content:center;min-height:0;width:calc(112*var(--u));height:calc(52*var(--u));padding:0;border-radius:calc(6*var(--u));font-size:calc(26*var(--u));font-weight:600;color:#fff;background:transparent;border:calc(2*var(--u)) solid rgba(255,255,255,.75);box-shadow:none}
+.fd-nav .fd-btn.red.sm{width:calc(122*var(--u))}
+.fd-hero .fd-kick{font-size:calc(21*var(--u));font-weight:800;letter-spacing:.3em;color:#fff;text-shadow:0 0 18px rgba(214,40,52,.75),0 1px 2px #000;padding-bottom:calc(26*var(--u))}
+.fd-hero .fd-kick::after{width:calc(96*var(--u));height:calc(5*var(--u));box-shadow:0 0 12px rgba(214,40,52,.8)}
 @media (prefers-reduced-motion:reduce){.fd-marq-track{animation:none}}
 }
 /* ---- Fade Babe marketing page ---- */

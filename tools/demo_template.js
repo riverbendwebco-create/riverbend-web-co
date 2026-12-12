@@ -1082,7 +1082,7 @@ function fade(C){
   const nav=h('header',{class:'fd-nav'},h('div',{class:'fd-nav-in'},
     h('nav',{class:'fd-links'},links.map(([id,l])=>h('button',{type:'button',onclick:()=>scrollTo(id)},l))),
     h('a',{class:'fd-brand',href:'#',onclick:e=>{e.preventDefault();scrollTo('f-top');}},fdMark(C,'sm'),h('b',null,name)),
-    h('div',{class:'fd-nav-r'},stEl,C.tel?h('a',{class:'fd-btn red sm',href:C.tel},ico('phone',15,''),h('span',null,'Call')):null,
+    h('div',{class:'fd-nav-r'},stEl,h('button',{type:'button',class:'fd-btn ghost sm fd-bookh',onclick:()=>scrollTo('f-split')},'Book'),C.tel?h('a',{class:'fd-btn red sm',href:C.tel},ico('phone',15,''),h('span',null,'Call')):null,
       h('button',{type:'button',class:'fd-burger','aria-label':'Menu','aria-expanded':'false',onclick:e=>{ const hd=e.currentTarget.closest('.fd-nav'); const on=!hd.classList.contains('open'); hd.classList.toggle('open',on); e.currentTarget.setAttribute('aria-expanded',String(on)); }},h('i'),h('i'),h('i')))),
     h('nav',{class:'fd-mlinks','aria-label':'Sections'},links.map(([id,l])=>h('button',{type:'button',onclick:e=>{ const hd=e.currentTarget.closest('.fd-nav'); if(hd) hd.classList.remove('open'); scrollTo(id); }},l))));
 
