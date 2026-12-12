@@ -192,6 +192,10 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-sh i{flex:1;height:1px;background:#CBD5E1}
 .vp-steps figcaption{font:800 .78rem 'Manrope',sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:#0B1220!important;margin-bottom:10px}
 .vp-steps blockquote{font-family:'Manrope',sans-serif!important;font-size:1rem!important;line-height:1.65!important;color:#475569!important;font-style:normal}
+/* Contact background: photo of code on a laptop screen (Pexels 546819, free license). Darkened with a navy fade so the text and form read clearly. */
+.o2-res-bg{opacity:1!important;background-position:center!important}
+.o2-res::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,12,26,.84) 0%,rgba(7,12,26,.55) 45%,rgba(7,12,26,.18) 100%);pointer-events:none}
+.o2-res>*:not(.o2-res-bg){position:relative;z-index:2}
 /* Owner profiles: light framed card, photo inset near-square anchored to the top so heads are never cut. Square, flat. */
 .vp-ab-r{grid-template-columns:1fr 1fr;gap:16px;align-self:center}
 .vp-ab-r .vp-pc{display:flex;flex-direction:column;grid-template-columns:none;background:#fff;color:#0B1220;border:1px solid #D5DCE6;border-radius:0;box-shadow:0 14px 34px rgba(15,23,42,.08);min-height:0;overflow:hidden;padding:10px}
