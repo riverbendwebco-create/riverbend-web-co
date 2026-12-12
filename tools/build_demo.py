@@ -4992,6 +4992,22 @@ body.t-western{background:#fff}
 .bw .bw-brands{margin-top:20px;padding-top:16px}
 .bw .bw-hrs div{padding:8px 0}
 .bw .bw-ex{margin-top:12px}.bw .bw-note{margin-top:10px}
+@media (min-width:901px){
+.bw .bw-lab{grid-template-columns:1.25fr 1fr;gap:22px}
+.bw .bw-ctl{gap:10px;align-content:start}
+.bw .bw-ctl .bw-lbl{margin-bottom:5px;font-size:.68rem}
+.bw .bw-ctl .bw-seg button{padding:7px 6px;font-size:.8rem}
+.bw .bw-ctl .bw-seg.wrap{gap:6px}.bw .bw-ctl .bw-seg.wrap button{padding:6px 11px}
+.bw .bw-sw{grid-template-columns:repeat(10,1fr);gap:5px}
+.bw .bw-sw button{border-width:1px}.bw .bw-sw button.on{outline-width:2px;outline-offset:1px}
+.bw .bw-gr{grid-template-columns:repeat(4,1fr);gap:5px}
+.bw .bw-gr button{padding:6px 6px;font-size:.74rem;gap:5px}.bw .bw-gr i{width:12px;height:12px}
+.bw .bw-two{gap:10px}
+.bw .bw-tools .bw-seg button{white-space:nowrap;padding:8px 12px}
+.bw .bw-sum{font-size:.8rem;margin-top:8px}
+.bw .bw-cta2{margin-top:10px}
+.bw .bw-pre{margin-bottom:10px}
+}
 @media (max-width:900px){.bw .bw-sec{padding:34px 0}.bw .bw-hero{padding-top:104px}.bw .bw-hero-g{padding-bottom:28px;gap:20px}.bw .bw-feat{gap:14px}.bw .bw-band{padding:20px 0 14px}.bw .bw-svcs{padding-top:58px}.bw .bw-svcs .bw-svc{row-gap:20px}}
 @media (max-width:560px){.bw .bw-card{padding:16px}}
 /* ===== Diner layout (Dottie's) ===== */
