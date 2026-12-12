@@ -1038,7 +1038,12 @@ body.t-nk{background:#050505}
 .nk-sec h2{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px}
 .nk-gold{background:var(--g);color:#0b0b0b}
 .nk-gold h2{color:#0b0b0b}
-.nk-price{background:#050505 url(/demo/img/nikos/marble2.webp) center/cover no-repeat;padding:64px 0 72px;border-top:1px solid rgba(200,160,74,.4);border-bottom:1px solid rgba(200,160,74,.4)}
+.nk-price{background:#050505;padding:0}
+.nk-sv-img{display:block;margin:0 auto;max-width:1508px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.nk-sv-img img{display:block;width:100%;height:auto}
+.nk-srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nk-price .nk-wrap{display:none}
+@media (max-width:899px){.nk-price{background:#050505 url(/demo/img/nikos/marble2.webp) center/cover no-repeat;padding:48px 0 56px;border-top:1px solid rgba(200,160,74,.4);border-bottom:1px solid rgba(200,160,74,.4)}.nk-sv-img{display:none}.nk-price .nk-wrap{display:block}}
 .nk-price .nk-wrap{max-width:1180px}
 .nk-board{position:relative;background:radial-gradient(ellipse at 50% 0,#171717 0,#080808 55%,#050505 100%);border:3px solid #d9a93f;border-radius:38px;padding:30px 30px 30px;box-shadow:0 0 0 6px #060606,0 0 0 8px rgba(217,169,63,.8),0 26px 60px rgba(0,0,0,.75)}
 .nk-ico,.nk-lamp,.nk-pole{display:block;height:auto}.nk-ico svg,.nk-lamp svg,.nk-pole svg{display:block;width:100%;height:auto;overflow:visible}
