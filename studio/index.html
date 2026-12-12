@@ -141,7 +141,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .dr.lost{opacity:.82}
 
 /* Calls */
-.mainnav{display:flex;gap:4px;margin-left:10px}
+.mainnav{display:flex;gap:4px;margin-right:6px}
 .navb{font:inherit;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.7);background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer}
 .navb:hover{color:#fff}
 .navb.on{color:#fff;border-bottom-color:var(--blue2)}
@@ -166,7 +166,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .cr-n .gone{background:none;border:0;color:var(--mut);font-size:.8rem;font-weight:700;cursor:pointer;padding:6px}
 .cr-n .gone:hover{color:var(--red)}
 @media (max-width:900px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr .seg{grid-column:1/-1}.call-add{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.mainnav{margin-left:0}.top .brand div{display:none}.top-in{gap:8px}.call-add{grid-template-columns:1fr}.seg{display:grid;grid-template-columns:1fr 1fr}.cr-ph{text-align:center}}
+@media (max-width:640px){.mainnav{margin-right:0}.top .brand div{display:none}.top-in{gap:8px}.call-add{grid-template-columns:1fr}.seg{display:grid;grid-template-columns:1fr 1fr}.cr-ph{text-align:center}}
 @media (max-width:720px){
 .filters input{max-width:none;flex:1 1 100%}.filters select{flex:1 1 40%;max-width:none}
 .tab{padding:9px 9px}
@@ -359,8 +359,8 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
   <header class="top">
     <div class="top-in">
       <a class="brand" href="#" id="homeLink"><svg class="rw"><use href="#rw-dark"/></svg><div><b>Demo Studio</b><span>Riverbend Web Co.</span></div></a>
-      <nav class="mainnav" aria-label="Studio sections"><button type="button" class="navb on" id="navDemos">Demos</button><button type="button" class="navb" id="navCalls">Calls</button></nav>
       <div class="sp"></div>
+      <nav class="mainnav" aria-label="Studio sections"><button type="button" class="navb on" id="navDemos">Demos</button><button type="button" class="navb" id="navCalls">Calls</button></nav>
       <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log Out</button>
     </div>
   </header>
