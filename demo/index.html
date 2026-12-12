@@ -2897,7 +2897,6 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:100px}
 .of-logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--g)}
 .of-logo img{display:block;height:80px;width:auto}
-.of-mh{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;align-items:center}.of-mh>div{max-width:760px}.of-mlogo{width:220px;height:auto;justify-self:end}
 .of-sw{display:block;height:7px;width:78%;margin-top:2px;background:var(--g);border-radius:50%;clip-path:ellipse(50% 50% at 50% 100%);opacity:.95}
 .of-links{display:flex;gap:10px}.of-links button{background:none;border:0;padding:9px 14px;font:500 1.02rem 'Outfit',sans-serif;color:var(--ink);cursor:pointer;border-bottom:3px solid transparent}.of-links button.on{border-bottom-color:var(--rust)}.of-links button:hover{border-bottom-color:var(--rust)}
 .of-heart{width:18px;height:18px}.of-b-sm{min-height:46px;padding:0 24px}
@@ -2919,22 +2918,6 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-sec{padding:52px 0}
 .of-head{margin-bottom:22px;max-width:760px}.of-head h2{font-size:clamp(2rem,4.2vw,3.1rem)}
 .of-lead2{margin:16px 0 0;font-size:1.1rem;color:var(--mu)}
-.of-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--rust)}
-.of-facts li{padding:18px 28px 18px 0;border-bottom:1px solid var(--ln)}.of-facts li:nth-child(even){padding-left:28px;border-left:1px solid var(--ln)}
-.of-facts h3{font-size:1.5rem;color:var(--g)}.of-facts p{margin:8px 0 0;color:var(--mu)}
-.of-dark{background:var(--g);color:#fff}.of-dark .of-kick{color:var(--am)}.of-dark h2{color:#FBF4E6}.of-dark .of-lead2{color:var(--on)}
-.of-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
-.of-tabs button{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff;padding:11px 20px;font:500 .98rem 'Outfit',sans-serif;cursor:pointer;border-radius:8px}
-.of-tabs button.on{background:var(--sg);border-color:var(--sg);color:#fff}
-.of-mbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;align-items:start}
-.of-grp:only-child{grid-column:1/-1}.of-grp:only-child ul{columns:2;column-gap:56px}.of-grp:only-child li{break-inside:avoid}
-.of-grp h3{font-size:1.9rem;color:var(--am);margin-bottom:6px}
-.of-note{margin:0 0 12px;font-size:.92rem;color:var(--on)}
-.of-grp ul{list-style:none;margin:0;padding:0}
-.of-grp li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18)}
-.of-row{display:flex;align-items:baseline;gap:10px}.of-row b{font-weight:600}.of-row span{font-weight:600;white-space:nowrap;color:var(--am)}
-.of-dots{flex:1;min-width:14px;border-bottom:2px dotted rgba(255,255,255,.3);transform:translateY(-4px)}
-.of-grp li p{margin:3px 0 0;font-size:.9rem;color:var(--on)}
 .of-row2{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;max-width:none}
 .of-rate{margin:0;display:flex;align-items:baseline;gap:10px}.of-rate b{font-family:'Playfair Display',serif;font-size:3.2rem;line-height:1;color:var(--g)}.of-rate span{color:var(--mu);font-weight:700}
 .of-says{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -2962,19 +2945,16 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-foot{background:#1F150C;color:var(--on);padding:30px 0;font-size:.92rem}
 .of-foot-in{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.of-flogo{width:96px;height:auto}.of-motto{font-style:italic;color:var(--am)}.of-foot b{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff}
 @media (max-width:860px){
-.of-links{display:none}.of-nav-in{min-height:72px}.of-logo img{height:52px}.of-mh{grid-template-columns:minmax(0,1fr)}.of-mlogo{display:none}
+.of-links{display:none}.of-nav-in{min-height:72px}.of-logo img{height:52px}
 .of-hero{padding:36px 0 92px;min-height:0}.of-photo{width:100%;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60%);mask-image:linear-gradient(180deg,transparent 0,#000 60%)}
 .of-give{flex-direction:column;align-items:flex-start;gap:16px;padding:22px}
-.of-sec{padding:38px 0}.of-facts{grid-template-columns:1fr}.of-facts li,.of-facts li:nth-child(even){padding:22px 0;border-left:0}
-.of-mbody{grid-template-columns:minmax(0,1fr)}.of-grp:only-child ul{columns:1}.of-says{grid-template-columns:1fr}
+.of-sec{padding:38px 0}
 .of-inv{grid-template-columns:minmax(0,1fr);gap:36px}.of-vis{grid-template-columns:minmax(0,1fr)}.of-map{min-height:190px}
 .of-tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media (max-width:420px){.of-wrap{padding:0 16px}.of-logo img{height:44px}.of-b-sm{padding:0 14px;min-height:40px;font-size:.9rem}.of-give b{font-size:1.4rem}.of-b-or{width:100%}.of-box,.of-card{padding:22px}.of-btn{padding:0 18px}.of-nav-in{gap:8px}.of-sw-h{margin-left:12px}}
 
 @media (max-width:860px){
 .of-lead2{font-size:1rem;margin-top:10px}.of-head h2{font-size:1.9rem}.of-head{margin-bottom:16px}
-.of-facts li,.of-facts li:nth-child(even){padding:14px 0}.of-facts h3{font-size:1.25rem}.of-facts p{margin-top:4px;font-size:.96rem}
-.of-grp h3{font-size:1.6rem}.of-grp li{padding:7px 0}.of-grp li p{font-size:.85rem;margin-top:1px}.of-tabs{margin-bottom:18px}.of-tabs button{padding:9px 14px;font-size:.92rem}
 .of-says{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -16px;padding-left:16px;padding-right:16px}
 .of-says li{flex:0 0 82%;scroll-snap-align:start}
 .of-rate b{font-size:2.4rem}.of-row2{gap:8px}
@@ -2983,6 +2963,54 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-box h3{font-size:1.4rem;margin-bottom:10px}.of-f{margin-bottom:10px}.of-map{min-height:170px}.of-card{padding:16px 18px}.of-card h2{font-size:1.5rem}.of-days li{padding:3px 0}
 .of-foot{padding:22px 0}.of-foot-in{flex-direction:column;align-items:flex-start;gap:6px}.of-foot b{display:none}
 .of-give b{font-size:1.3rem}.of-give p{font-size:.95rem;margin-top:3px}}
+.of-eye{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;color:#F1E6D2}.of-eye i{flex:0 0 70px;height:1px;background:#F1E6D2;opacity:.8}
+.of-m2{padding:0;overflow:hidden}
+.of-ban{position:relative;background:linear-gradient(100deg,#2A1A0C 0%,#3A2410 50%,#46290F 100%);color:#fff;overflow:hidden}
+.of-ban-ph{position:absolute;top:0;bottom:0;right:0;width:52%;background:url(/demo/img/overflow/mission-banner.jpg) right center/auto 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 40%,#000 80%,transparent 100%)}
+.of-ban-phf{width:60%;background-image:url(/demo/img/overflow/menu-banner.jpg);background-size:cover;background-position:left center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
+.of-ban-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:32px;padding-top:44px;padding-bottom:44px;min-height:260px}
+.of-ban-t{max-width:560px}.of-ban h2{font-size:clamp(2.1rem,4.4vw,3.4rem);color:#FBF4E6;line-height:1.08}
+.of-ban-f h2{font-style:italic;font-weight:500;font-size:clamp(2.8rem,6vw,4.6rem)}
+.of-ban-p{margin:14px 0 0;font-size:1.12rem;line-height:1.55;color:#F4ECDC;max-width:34em}
+.of-mlogo{width:230px;height:auto;flex:none}
+.of-orn{display:flex;align-items:center;gap:14px;max-width:420px}.of-orn i{flex:1;height:1px;background:#F1E6D2;opacity:.7}.of-ic-o{width:44px;height:44px;color:#F4ECDC;flex:none}
+.of-sw-g{width:120px;height:6px;margin:4px 0 10px;background:#7C8B50}
+.of-ban-f .of-sw-h{margin:14px 0 0 0;width:min(240px,60%)}
+.of-note2{position:relative;flex:none;width:250px;padding:24px 22px 20px;background:#F3EBDC;color:var(--ink);border-radius:3px;box-shadow:0 12px 26px rgba(0,0,0,.35);transform:rotate(1.2deg)}
+.of-note2::before{content:'';position:absolute;top:-14px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(214,196,160,.85);transform:rotate(-2deg)}
+.of-note2 h3{font-style:italic;font-weight:500;font-size:1.6rem;text-align:center;color:var(--g);margin-bottom:10px}.of-note2 ul{list-style:none;margin:0;padding:0}.of-note2 li{padding:3px 0 3px 26px;position:relative;font-weight:500}
+.of-note2 li::before{content:'';position:absolute;left:3px;top:.55em;width:11px;height:6px;border-left:2.5px solid var(--g);border-bottom:2.5px solid var(--g);transform:rotate(-45deg)}
+.of-m2-b{position:relative;padding-top:34px;padding-bottom:40px}
+.of-sprig{display:none;position:absolute;width:90px;height:120px;color:#5B6B3B;opacity:.5;pointer-events:none}@media (min-width:1260px){.of-sprig{display:block}.of-sp-r{right:-64px;top:20px;transform:scaleX(-1)}.of-sp-l{left:-64px;top:96px}}
+.of-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--rust)}
+.of-facts li{display:flex;gap:18px;align-items:flex-start;padding:20px 24px 20px 0;border-bottom:1px solid var(--ln)}.of-facts li:nth-child(even){padding-left:28px;border-left:1px solid var(--ln)}
+.of-tile{flex:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#EADFC8;border-radius:12px;color:#5A3A1E}.of-ic{width:38px;height:38px}
+.of-facts h3{font-size:1.5rem;color:var(--g)}.of-facts p{margin:6px 0 0;color:var(--mu)}
+.of-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 26px}
+.of-tabs button{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1.5px solid #8A7B62;color:var(--ink);padding:10px 22px;font:500 1rem 'Outfit',sans-serif;cursor:pointer;border-radius:12px}.of-tabs button:hover{border-color:var(--g)}
+.of-tabs button.on{background:var(--g);border-color:var(--g);color:#fff}.of-ic-s{width:30px;height:30px}
+.of-mgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.of-mbody{min-width:0}
+.of-grp h3{font-size:2.1rem;color:var(--g)}.of-grp .of-sw-g{display:block}
+.of-note{margin:0 0 12px;font-size:.95rem;color:var(--mu)}
+.of-grp ul{list-style:none;margin:0;padding:0;columns:2;column-gap:44px;column-rule:1px solid var(--ln)}
+.of-grp li{break-inside:avoid;padding:7px 0}
+.of-row{display:flex;align-items:baseline;gap:10px}.of-row b{font-weight:600}.of-row span{font-weight:600;white-space:nowrap;color:var(--g)}
+.of-dots{flex:1;min-width:14px;border-bottom:1px dotted #8A7B62;transform:translateY(-4px)}
+.of-grp li p{margin:1px 0 0;font-size:.9rem;color:var(--mu)}
+.of-side{display:flex;flex-direction:column;padding:6px 22px;background:#EDE3CD;border-radius:10px}
+.of-sd{display:flex;align-items:flex-start;gap:16px;text-align:left;background:none;border:0;border-bottom:1px solid #D6C8AA;padding:18px 0;cursor:pointer;font:inherit;color:inherit}.of-sd:last-child{border-bottom:0}
+.of-ic-l{width:46px;height:46px;flex:none;color:#4B3F23}.of-sd b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;color:var(--g);line-height:1.15}.of-sd em{display:block;font-style:normal;margin-top:4px;color:var(--mu);font-size:.95rem}.of-sd:hover b{color:var(--rust)}
+.of-skyline{margin-top:26px;color:#5B6B3B;opacity:.6;line-height:0}.of-skyline svg{width:100%;height:60px}
+@media (max-width:860px){
+.of-ban-ph{width:100%;opacity:.22;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70%);mask-image:linear-gradient(180deg,transparent 0,#000 70%)}.of-ban-phf{width:100%}
+.of-ban-in{flex-direction:column;align-items:flex-start;gap:20px;padding-top:30px;padding-bottom:30px;min-height:0}.of-mlogo{display:none}.of-note2{width:100%;max-width:340px;transform:none}
+.of-ban-p{font-size:1rem}.of-eye i{flex-basis:40px}.of-orn{max-width:300px}
+.of-facts{grid-template-columns:1fr}.of-facts li,.of-facts li:nth-child(even){padding:14px 0;border-left:0}.of-tile{width:52px;height:52px}.of-ic{width:30px;height:30px}.of-facts h3{font-size:1.25rem}.of-facts p{font-size:.96rem;margin-top:3px}
+.of-m2-b{padding-top:22px;padding-bottom:28px}.of-sprig{display:none}
+.of-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.of-tabs button{padding:9px 10px;font-size:.88rem;gap:6px;justify-content:flex-start}.of-ic-s{width:24px;height:24px}
+.of-mgrid{grid-template-columns:minmax(0,1fr);gap:20px}.of-grp ul{columns:1}.of-grp h3{font-size:1.7rem}.of-grp li{padding:6px 0}.of-grp li p{font-size:.85rem}
+.of-side{padding:2px 16px}.of-sd{padding:12px 0}.of-ic-l{width:36px;height:36px}.of-sd b{font-size:1.15rem}.of-skyline svg{height:40px}}
 /* ===== Mecca Cafe (late-night neon) ===== */
 body.t-mc{background:#0C0A10;margin:0}
 .mc{--bg:#0C0A10;--pn:#16121E;--pn2:#1D1828;--ln:#2E2740;--rd:#FF4D5A;--am:#FFB547;--tx:#F3EEF6;--mu:#B3A9C2;font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;font-weight:400;color:var(--tx);background:var(--bg);overflow-x:hidden}
@@ -14314,18 +14342,42 @@ function overflow(C){
   const heartI=()=>{ const v=svg('0 0 24 24',[['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.600-7 10-7 10z',{'stroke-width':'2'}]]); v.setAttribute('class','of-heart'); return v; };
   const giveBtn=giveUrl?h('a',{class:'of-btn of-b-or',href:giveUrl,target:'_blank',rel:'noopener'},'Give online',heartI()):h('button',{type:'button',class:'of-btn of-b-or',onclick:go('of-involved')},'Give',heartI());
   const prices=h('div',{class:'of-rail'},h('div',{class:'of-wrap'},h('div',{class:'of-give'},h('div',null,h('b',null,'Help keep the doors open'),h('p',null,'Overflow Cafe Ministries is a nonprofit that runs on volunteers and donations. Every gift helps serve a hot meal to a neighbor.')),giveBtn)));
-  const facts=[['Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery. The church is part of the Christian and Missionary Alliance.'],['Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['A table for everyone','Overflow Café is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
-  const mission=h('section',{class:'of-sec',id:'of-mission','aria-labelledby':'of-h-mission'},h('div',{class:'of-wrap'},
-    h('div',{class:'of-head of-mh'},h('div',null,h('p',{class:'of-kick'},'Who we are'),h('h2',{id:'of-h-mission',class:'rv'},'A nonprofit cafe with a simple mission'),h('p',{class:'of-lead2'},'Build friendships, serve the neighborhood and bridge the gaps between neighbors, one meal at a time. Overflow Cafe Ministries calls itself a fresh expression of church for people who may not go to one.')),h('img',{class:'of-mlogo',src:'/demo/img/overflow/logo.png',alt:'Overflow Cafe Ministries logo',loading:'lazy',width:'278',height:'179'})),
-    h('ul',{class:'of-facts'},facts.map(f=>h('li',{class:'rv'},h('h3',null,f[0]),h('p',null,f[1])))),
-    h('p',{class:'of-fine'},'Nonprofit status and details to be confirmed by the cafe.')));
-  let cur=0; const body=h('div',{class:'of-mbody'}), tabs=h('div',{class:'of-tabs',role:'tablist'});
-  const grp=g=>h('div',{class:'of-grp'},h('h3',null,g.t),g.note?h('p',{class:'of-note'},g.note):null,h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'of-row'},h('b',null,i[0]),h('i',{class:'of-dots','aria-hidden':'true'}),i[2]?h('span',null,i[2]):null),i[1]?h('p',null,i[1]):null))));
-  const paint=()=>{ tabs.replaceChildren(...OF_TABS.map(([t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},t))); body.replaceChildren(...OF_TABS[cur][1].map(ix=>grp(OF_MENU[ix]))); };
+  const ic=(paths,cls)=>{ const v=svg('0 0 32 32',paths.map(a=>[a,{'stroke-width':'1.7'}])); v.setAttribute('class',cls||'of-ic'); return v; };
+  const ICON={
+    church:['M16 3v5M13.5 5.5h5','M16 8l-8 5v14h16V13z','M13 27v-7h6v7'],
+    people:['M16 11.5a3 3 0 1 0 .01 0','M9 14a2.4 2.4 0 1 0 .01 0','M23 14a2.4 2.4 0 1 0 .01 0','M10.5 25v-3.5a5.5 5.5 0 0 1 11 0V25','M4 23.5V21a3.5 3.5 0 0 1 4.5-3.3','M28 23.5V21a3.5 3.5 0 0 0-4.5-3.3'],
+    fork:['M9 4v8a3 3 0 0 0 6 0V4','M12 4v24','M24 28V4c-3 1.5-4.5 5-4.5 10H24'],
+    heart:['M16 27s-10-6-10-14a5.500 5.500 0 0 1 10-3.200A5.500 5.500 0 0 1 26 13c0 8-10 14-10 14z'],
+    sandwich:['M4 16h24','M5 16a11 7 0 0 1 22 0','M5 20h22','M6 20l1.500 5h17L26 20','M10 12.500h.1M16 11.500h.1M22 12.500h.1'],
+    bowl:['M4 16h24a12 12 0 0 1-12 11A12 12 0 0 1 4 16z','M11 6c-2 2 2 3.500 0 6M16 6c-2 2 2 3.500 0 6M21 6c-2 2 2 3.500 0 6'],
+    cup:['M7 13h14v7a7 7 0 0 1-7 7h0a7 7 0 0 1-7-7z','M21 15h3a3 3 0 0 1 0 6h-3','M11 5c-2 2 2 3 0 6M16 5c-2 2 2 3 0 6'],
+    leaf:['M6 27C6 14 14 7 27 6c0 13-7 21-19 21','M6 27L18 15'],
+    cookie:['M16 5a11 11 0 1 0 11 11a5 5 0 0 1-5-5a5 5 0 0 1-6-6z','M12 15h.1M17 21h.1M11 21h.1M20 16h.1']
+  };
+  const facts=[['church','Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery. The church is part of the Christian and Missionary Alliance.'],['people','Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['fork','A table for everyone','Overflow Café is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['heart','Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
+  const sprig=cls=>{ const v=svg('0 0 120 160',[['M60 158C58 110 66 60 92 6',{'stroke-width':'1.6'}],['M63 120c-18-4-30-16-34-32 18 2 30 14 34 32zM66 86c16-6 26-20 26-38-16 6-26 20-26 38zM72 56C58 50 50 38 50 22c14 4 22 16 22 34zM80 34c12-4 20-14 20-28-12 4-18 14-20 28z',{'stroke-width':'1.5'}]]); v.setAttribute('class','of-sprig '+(cls||'')); return v; };
+  const mission=h('section',{class:'of-m2',id:'of-mission','aria-labelledby':'of-h-mission'},
+    h('div',{class:'of-ban of-ban-m'},h('div',{class:'of-ban-ph','aria-hidden':'true'}),h('div',{class:'of-wrap of-ban-in'},
+      h('div',{class:'of-ban-t'},h('p',{class:'of-eye'},h('span',null,'Who we are'),h('i',null)),h('h2',{id:'of-h-mission',class:'rv'},'A nonprofit cafe with a simple mission'),h('p',{class:'of-ban-p'},'Build friendships, serve the neighborhood and bridge the gaps between neighbors, one meal at a time. Overflow Cafe Ministries calls itself a fresh expression of church for people who may not go to one.')),
+      h('img',{class:'of-mlogo',src:'/demo/img/overflow/logo.png',alt:'Overflow Cafe Ministries logo',loading:'lazy',width:'278',height:'179'}))),
+    h('div',{class:'of-wrap of-m2-b'},sprig('of-sp-r'),
+      h('ul',{class:'of-facts'},facts.map(f=>h('li',{class:'rv'},h('span',{class:'of-tile'},ic(ICON[f[0]])),h('div',null,h('h3',null,f[1]),h('p',null,f[2]))))),
+      h('p',{class:'of-fine'},'Nonprofit status and details to be confirmed by the cafe.')));
+  const TABS2=[['sandwich','Sandwiches and paninis',[0],'Sandwiches & Paninis',''],['bowl','Soups and salads',[1,2],'Soups & Salads','Homemade soups and salads.'],['cup','Coffee and drinks',[3],'Coffee & Drinks','Coffee, espresso, tea and more.'],['cookie','Whole bean',[4],'Extras','Whole bean coffee by the pound.']];
+  let cur=0; const body=h('div',{class:'of-mbody'}), tabs=h('div',{class:'of-tabs',role:'tablist'}), side=h('aside',{class:'of-side','aria-label':'Other menu sections'});
+  const grp=g=>h('div',{class:'of-grp'},h('h3',null,g.t),h('i',{class:'of-sw of-sw-g','aria-hidden':'true'}),g.note?h('p',{class:'of-note'},g.note):null,h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'of-row'},h('b',null,i[0]),h('i',{class:'of-dots','aria-hidden':'true'}),i[2]?h('span',null,i[2]):null),i[1]?h('p',null,i[1]):null))));
+  const paint=()=>{
+    tabs.replaceChildren(...TABS2.map(([k,t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},ic(ICON[k],'of-ic of-ic-s'),h('span',null,t))));
+    body.replaceChildren(...TABS2[cur][2].map(ix=>grp(OF_MENU[ix])));
+    side.replaceChildren(...TABS2.map((x,i)=>i===cur?null:h('button',{type:'button',class:'of-sd',onclick:()=>{ cur=i; paint(); const e=document.getElementById('of-menu'); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); }},ic(ICON[x[0]],'of-ic of-ic-l'),h('span',null,h('b',null,x[3]),h('em',null,x[4]||'Sandwiches, paninis and sliders.')))).filter(Boolean));
+  };
   paint();
-  const menu=h('section',{class:'of-sec of-dark',id:'of-menu','aria-labelledby':'of-h-menu'},h('div',{class:'of-wrap'},
-    h('div',{class:'of-head'},h('p',{class:'of-kick'},'The menu'),h('h2',{id:'of-h-menu',class:'rv'},'Homemade, simple and cheap'),h('p',{class:'of-lead2'},'Soups made from scratch, hot sandwiches and paninis, and good coffee. Prices may change.')),
-    tabs,body));
+  const menu=h('section',{class:'of-m2 of-menu2',id:'of-menu','aria-labelledby':'of-h-menu'},
+    h('div',{class:'of-ban of-ban-f'},h('div',{class:'of-ban-ph of-ban-phf','aria-hidden':'true'}),h('div',{class:'of-wrap of-ban-in'},
+      h('div',{class:'of-ban-t'},h('div',{class:'of-orn','aria-hidden':'true'},h('i',null),ic(ICON.bowl,'of-ic of-ic-o'),h('i',null)),h('h2',{id:'of-h-menu',class:'rv'},'Our Menu'),h('p',{class:'of-ban-p'},'Homemade food, good coffee, and simple meals served with purpose.'),h('i',{class:'of-sw of-sw-h','aria-hidden':'true'})),
+      h('div',{class:'of-note2'},h('h3',null,'Homemade and affordable'),h('ul',null,['Homemade soups','Low prices','Dine in or carry out','Coffee by the pound'].map(t=>h('li',null,t)))))),
+    h('div',{class:'of-wrap of-m2-b'},sprig('of-sp-l'),tabs,h('div',{class:'of-mgrid'},body,side),
+      h('div',{class:'of-skyline','aria-hidden':'true'},(()=>{ const v=svg('0 0 600 60',[['M0 52h600',{'stroke-width':'1.2'}],['M250 52V30l8-10 8 10v22M258 20v-9M255.500 14h5',{'stroke-width':'1.4'}],['M262 52V34h16v18M270 40h.1',{'stroke-width':'1.2'}],['M60 52V42M52 30a8 8 0 1 0 16 0a8 8 0 1 0-16 0M60 42v-4M136 52V44M129 36a7 7 0 1 0 14 0a7 7 0 1 0-14 0M438 52V42M430 31a8 8 0 1 0 16 0a8 8 0 1 0-16 0M522 52V40M513 28a9 9 0 1 0 18 0a9 9 0 1 0-18 0',{'stroke-width':'1.2'}],['M0 57h600M40 60h520',{'stroke-width':'1',opacity:'.6'}]]); v.setAttribute('preserveAspectRatio','xMidYMax meet'); return v; })())));
   const says=[['Good food, small prices','Reviewers call the food tasty and inexpensive.'],['Soups worth the trip','Homemade soups and the sandwiches get special mentions, including the bacon, egg and cheese panini.'],['Warm, welcoming owners','Guests describe friendly owners and a relaxed place to sit.']];
   const rev=h('section',{class:'of-sec','aria-labelledby':'of-h-rev'},h('div',{class:'of-wrap'},
     h('div',{class:'of-head of-row2'},h('div',null,h('p',{class:'of-kick'},'What neighbors say'),h('h2',{id:'of-h-rev',class:'rv'},'A neighborhood favorite')),x.rating?h('p',{class:'of-rate'},h('b',null,x.rating),h('span',null,'on Google'+(x.ratingCount?', about '+x.ratingCount+' reviews':''))):null),
