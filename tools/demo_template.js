@@ -44,7 +44,7 @@ const todayIx=()=>(new Date().getDay()+6)%7;
 function sentences(t){ return String(t||'').split(/(?<=[.!?])\s+/).filter(Boolean); }
 function short(t,n){ t=String(t||''); if(t.length<=n) return t; const s=sentences(t); let o=''; for(const x of s){ if((o+' '+x).trim().length>n) break; o=(o+' '+x).trim(); } return o||t.slice(0,n).replace(/\s+\S*$/,'')+'…'; }
 function groups(items,fallback){ const g=[],m={}; items.forEach(i=>{ const k=i.group||fallback; if(!m[k]){m[k]=[];g.push(k);} m[k].push(i); }); return {names:g,map:m}; }
-function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.ct-nav,.mn-nav,.pc-nav,.osl-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
+function scrollTo(id){ const t=document.getElementById(id); if(!t) return; const nav=document.querySelector('.sp-head,.m2-nav,.mt-nav,.rt-nav,.mw-nav,.zp-nav,.hc-nav,.st-nav,.ab-nav,.pub-nav,.lg-nav,.tr-nav,.hl-nav,.hl-tnav,.dn-nav,.by-nav,.bz-nav,.fd-nav,.wb-nav,.bb-nav,.bw-nav,.bl-nav,.kc-nav,.el-nav,.ct-nav,.mn-nav,.pc-nav,.osl-nav,.rd-nav,.tr-bar,.as-nav'); const y=t.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+8); window.scrollTo({top:y,behavior:'smooth'}); }
 const jump=(id,label,cls)=>h('button',{type:'button',class:cls||null,onclick:()=>scrollTo(id)},label);
 
 function fail(t,m){ root.replaceChildren(h('div',{class:'state'},h('div',null,h('h1',{text:t}),h('p',{text:m})))); }
@@ -451,37 +451,34 @@ function trailhead(C){
   const head=(kick,title,sub)=>{ secN++; return h('div',{class:'hl-head'},h('span',{class:'hl-num'},String(secN).padStart(2,'0')),h('div',null,kick?h('small',null,kick):null,h('h2',null,title),sub?h('p',null,sub):null)); };
 
   const top=first?h('div',{class:'hl-ann'},h('span',null,first.title),first.when?h('b',null,first.when):null):null;
-  const links=[['w-top','Trailhead'],['w-events','Specials'],C.x.feature?['w-feature',(C.x.feature.nav||'Trail Boss')]:null,C.items.length?['w-menu','Menu']:null,C.own.length>=3?['w-gal','Photos']:null,['w-camp','Our Story'],C.reviews.length?['w-reviews','Reviews']:null,['w-visit','Find Us']].filter(Boolean);
+  const links=[['w-top','Home'],C.items.length?['w-menu','Menu']:null,['w-events','Specials'],ride.title?['w-ride','Trail Info']:null,['w-camp','Our Story'],C.own.length>=3?['w-gal','Photos']:null,['w-visit','Contact']].filter(Boolean);
   const stopBtns=[];
-  const side=h('aside',{class:'hl-side'},
-    h('a',{class:'hl-side-logo',href:'#',onclick:e=>{e.preventDefault();scrollTo('w-top');}},C.logo?h('img',{src:C.logo,alt:C.name}):h('b',null,C.name)),
-    h('div',{class:'hl-side-lbl'},'Trail map'),
-    h('nav',{class:'hl-stops'},links.map(([id,l])=>{ const bt=h('button',{type:'button','data-id':id,onclick:()=>scrollTo(id)},h('i'),l); stopBtns.push(bt); return bt; })),
-    h('div',{class:'hl-side-foot'},
-      C.today?h('div',{class:'hl-side-today'},h('small',null,'Today'),h('b',null,openNow?C.today:'Closed')):null,
-      C.tel?h('a',{class:'hl-btn hl-rust',href:C.tel},ico('phone',16,''),C.phoneTxt):null));
-  const nav=h('header',{class:'hl-nav'},h('div',{class:'hl-nav-in'},
+  const hlIc=(d,fill)=>{ const s=h('span',{class:'hl-ic','aria-hidden':'true'}); s.innerHTML='<svg viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; return s; };
+  const IC={fork:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1.500-3 4-3 7h3v11"/>',pin:'<path d="M12 21s-6-5.600-6-10a6 6 0 0 1 12 0c0 4.400-6 10-6 10z"/><circle cx="12" cy="11" r="2.200"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tree:'<path d="M12 2l4.500 7H14l4 6h-4v6h-4v-6H6l4-6H7.500z"/>',phone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'};
+  const nav=h('header',{class:'hl-tnav'},
     h('a',{class:'hl-brand',href:'#',onclick:e=>{e.preventDefault();scrollTo('w-top');}},C.logo?h('img',{src:C.logo,alt:C.name}):h('b',null,C.name)),
-    C.tel?h('a',{class:'hl-btn hl-rust hl-sm',href:C.tel},ico('phone',16,''),'Call'):null),
-    h('nav',{class:'hl-mstops'},links.slice(1).map(([id,l])=>h('button',{type:'button',onclick:()=>scrollTo(id)},l))));
+    h('nav',{class:'hl-tlinks'},links.map(([id,l])=>{ const bt=h('button',{type:'button','data-id':id,onclick:()=>scrollTo(id)},l); stopBtns.push(bt); return bt; })));
+  if(typeof addEventListener==='function') addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>80),{passive:true});
 
   const rv=C.reviews[0];
-  const hero=bg(h('section',{class:'hl-hero ph',id:'w-top'},
-      h('span',{class:'hl-pin'},ico('pin',16,''),[city,(C.city.split(',')[1]||'').trim()].filter(Boolean).join(', ')),
-      h('div',{class:'hl-hero-t'},
-        h('div',{class:'hl-kick'},[C.cat,city].filter(Boolean).join(' / ')),
-        h('h1',null,C.name),
-        h('p',{class:'hl-slogan'},C.tag),
-        heroTxt?h('p',null,heroTxt):null,
-        h('div',{class:'hl-acts'},C.tel?h('a',{class:'hl-btn hl-rust',href:C.tel},ico('phone',18,''),C.phoneTxt):null,
-          C.items.length?h('button',{type:'button',class:'hl-btn hl-line-w',onclick:()=>scrollTo('w-menu')},'See the menu'):null)),
-      rv?heroRevRotate(C):null),
-    C.hero,'linear-gradient(0deg,rgba(8,10,10,.92) 0%,rgba(8,10,10,.55) 45%,rgba(8,10,10,.12) 100%)');
-  const strip=h('div',{class:'hl-strip'},
-    h('div',null,h('small',null,'Today'),h('b',null,C.today?(openNow?'Open '+C.today:'Closed today'):'Call for hours')),
-    (C.addr||C.city)?h('div',null,h('small',null,'Find us'),h('b',null,[C.addr,city].filter(Boolean).join(', '))):null,
-    pts[0]?h('div',null,h('small',null,'Ride in'),h('b',null,pts[0])):null,
-    C.phoneTxt?h('div',null,h('small',null,'Call'),h('b',null,C.phoneTxt)):null);
+  const hero=h('section',{class:'hl-hero',id:'w-top'},
+    h('div',{class:'hl-hero-t'},
+      h('div',{class:'hl-kick'},C.cat||city),
+      h('h1',null,C.name),
+      h('p',{class:'hl-slogan'},C.tag),
+      h('div',{class:'hl-acts'},
+        C.items.length?h('button',{type:'button',class:'hl-brush',onclick:()=>scrollTo('w-menu')},hlIc(IC.fork),'View menu'):null,
+        C.maps?h('a',{class:'hl-brush hl-brush-o',href:C.maps,target:'_blank',rel:'noopener'},hlIc(IC.pin),'Trail map'):h('button',{type:'button',class:'hl-brush hl-brush-o',onclick:()=>scrollTo('w-visit')},hlIc(IC.pin),'Trail map'))));
+  const tear=(()=>{ let s=11; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647; }; let d='M0 34'; for(let x=0;x<=1600;x+=18) d+=' L'+x+' '+(20+r()*18+(x%260<70?-7:0)).toFixed(1); for(let x=1600;x>=0;x-=14) d+=' L'+x+' '+(50+r()*13).toFixed(1); const w=h('div',{class:'hl-tear','aria-hidden':'true'}); w.innerHTML='<svg viewBox="0 0 1600 72" preserveAspectRatio="none"><path d="'+d+' Z" fill="#E7ECEA"/></svg>'; return w; })();
+  const cell=(ic,label,...v)=>h('div',{class:'hl-cell'},hlIc(ic),h('div',null,h('small',null,label),h('b',null,...v)));
+  const strip=h('div',{class:'hl-strip'},tear,
+    cell(IC.clock,C.today?(openNow?'Open today':'Closed today'):'Hours',C.today?(openNow?C.today:'Closed'):'Call for hours'),
+    (C.addr||C.city)?cell(IC.pin,'Find us',C.addr||'',C.addr?h('br'):null,C.city||''):null,
+    pts[0]?cell(IC.tree,'Ride in',pts[0]):null,
+    C.phoneTxt?h('a',{class:'hl-cell hl-cell-a',href:C.tel||'#'},hlIc(IC.phone),h('div',null,h('small',null,'Call'),h('b',null,C.phoneTxt))):null);
+  const intro=(heroTxt||rv)?h('section',{class:'hl-intro'},
+    h('div',{class:'hl-intro-t'},heroTxt?h('p',null,heroTxt):null,C.tel?h('a',{class:'hl-btn hl-rust hl-sm',href:C.tel},ico('phone',16,''),C.phoneTxt):null),
+    rv?heroRevRotate(C):null):null;
 
   /* weekly specials: day rail on the left, big stage on the right */
   const days=C.x.week.filter(w=>w&&typeof w==='object'&&w.title).slice(0,8);
@@ -542,7 +539,7 @@ function trailhead(C){
     h('div',{class:'hl-story'},bg(h('div',{class:'ph'}),C.storyPic||C.own[0]||C.hero),
       h('div',{class:'b'},h('small',null,'Our story'),h('h2',null,'Welcome to '+C.name),h('p',null,storyTxt||C.about),
         C.tel?h('a',{class:'hl-btn hl-rust hl-sm',href:C.tel},ico('phone',16,''),C.phoneTxt):null)),
-    ride.title?h('div',{class:'hl-ride'},bg(h('div',{class:'ph'}),okUrl(ride.photo)||C.hero),
+    ride.title?h('div',{class:'hl-ride',id:'w-ride'},bg(h('div',{class:'ph'}),okUrl(ride.photo)||C.hero),
       h('div',{class:'b'},h('small',null,ride.kick||'Trail riders welcome'),h('h2',null,ride.title),ride.text?h('p',null,ride.text):null,
         pts.length?h('ul',null,pts.map(t=>h('li',null,ico('check',14,''),t))):null,
         C.maps?h('a',{class:'hl-btn hl-line-w hl-sm',href:C.maps,target:'_blank',rel:'noopener'},ico('map',16,''),'Directions'):null)):null);
@@ -566,8 +563,8 @@ function trailhead(C){
 
   const foot=h('footer',{class:'hl-foot'},h('div',{class:'in'},C.logo?h('img',{src:C.logo,alt:C.name}):h('b',null,C.name),
     h('span',null,'© '+new Date().getFullYear()+' '+C.name+(C.addr?' · '+[C.addr,C.city].filter(Boolean).join(', '):'')),h('span',null,'Site by Riverbend Web Co.')));
-  const main=h('div',{class:'hl-main'},top,nav,hero,strip,week,boss,menu,gal,camp,revs,visit,foot);
-  const page=h('div',{class:'demo western on v-trail hl'},side,main);
+  const main=h('div',{class:'hl-main'},top,nav,hero,strip,intro,week,boss,menu,gal,camp,revs,visit,foot);
+  const page=h('div',{class:'demo western on v-trail hl hl2'},main);
   if('IntersectionObserver' in window) setTimeout(()=>{ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) stopBtns.forEach(b=>b.classList.toggle('on',b.dataset.id===e.target.id)); }),{rootMargin:'-45% 0px -50% 0px'}); links.forEach(([id])=>{ const el=document.getElementById(id); if(el) io.observe(el); }); },0);
   Object.keys(C.bg).forEach(k=>{ if(/^[a-z]{2,12}$/.test(k)&&okUrl(C.bg[k])) page.style.setProperty('--bg-'+k,cssUrl(C.bg[k])); });
   return page;
