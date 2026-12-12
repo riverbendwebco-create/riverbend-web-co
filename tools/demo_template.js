@@ -3884,7 +3884,9 @@ function nikos(C){
     razor:'<svg viewBox="0 0 76 34" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nkrg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9a6"/><stop offset=".5" stop-color="#e0ac43"/><stop offset="1" stop-color="#a87216"/></linearGradient></defs><path fill="url(#nkrg)" d="M2 25L46 5Q51 3 54 6L55 12L8 29Q3 30 2 25Z"/><path d="M6 24L48 7" stroke="#fff3c4" stroke-width="1" opacity=".7"/><path d="M53 8Q70 6 73 24" fill="none" stroke="#b8821f" stroke-width="5" stroke-linecap="round"/><path d="M53 8Q70 6 73 24" fill="none" stroke="#f6d77a" stroke-width="1.5" stroke-linecap="round"/></svg>'};
   const art=(n,cls)=>svg(ART[n],cls);
   const rows=grp.length?h('div',{class:'nk-svc'},grp.map((g,gi)=>h('div',{class:'nk-sg'},art('lamp','nk-lamp'),h('div',{class:'nk-pn'},g.t?h('h3',null,h('span',null,g.t)):null,g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',{class:/^\s*\$/.test(r[1])?null:'nk-ask'},r[1]):null)))))):null;
-  const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
+  const svImg=h('figure',{class:'nk-sv-img'},h('img',{src:'/demo/img/nikos/services-board.webp',alt:'Services and prices board for Nikos Barber Shop',width:1508,height:932,decoding:'async'}),
+    h('figcaption',{class:'nk-srt'},grp.map(g=>h('p',null,[g.t].concat(g.r.map(r=>r.join(' '))).filter(Boolean).join('. ')))));
+  const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},svImg,h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
     art('pole','nk-pole nk-pole-l'),art('pole','nk-pole nk-pole-r'),
     h('div',{class:'nk-ph'},art('scissors','nk-ico nk-sc'),h('h2',null,'Services & Prices'),h('p',null,h('span',null,'Haircuts, beard trims, shaves and facials')),art('mustache','nk-ico nk-mu')),
     rows,
