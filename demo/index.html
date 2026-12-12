@@ -5709,6 +5709,49 @@ body.t-mk{background:#fff;padding-bottom:0}
  .fd-ab-box{left:46%;padding:14px 16px;min-width:120px}.fd-ab-box b{font-size:1.9rem}
  .fd-stats{gap:26px}.fd-faq-grid{gap:32px}
 }
+/* ---- Fade Babe desktop refresh: status, social, pole, hours ---- */
+@media (min-width:981px){
+.fd-nav .fd-st{display:inline-grid;grid-template-columns:auto auto;grid-template-areas:"dot lab" "dot hrs";column-gap:11px;row-gap:1px;align-items:center;padding:0 2px 0 0;border:0;border-radius:0;background:none}
+.fd-nav .fd-st i{grid-area:dot;width:10px;height:10px;position:relative;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.fd-nav .fd-st.open i::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid rgba(34,197,94,.55);animation:fdping 2.4s ease-out infinite}
+.fd-nav .fd-st b{grid-area:lab;font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#4ADE80;line-height:1.1}
+.fd-nav .fd-st.soon b{color:#FBBF24}.fd-nav .fd-st.closed b{color:#FB7185}
+.fd-nav .fd-st em{grid-area:hrs;font-size:.92rem;font-weight:600;color:#fff;line-height:1.15;white-space:nowrap}
+@keyframes fdping{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.9);opacity:0}}
+
+.fd-follow{border:0;border-top:1px solid rgba(255,255,255,.14);border-radius:0;padding:26px 0 0;margin-top:40px;gap:16px 26px}
+.fd-follow b{font-size:1.15rem;letter-spacing:.01em}
+.fd-follow .fd-cta{gap:12px}
+.fd-follow .fd-btn{min-height:58px;padding:0 20px 0 10px;gap:14px;border-radius:14px;background:#141414;border:1px solid rgba(255,255,255,.14);color:#fff;font-weight:700;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.fd-follow .fd-btn:hover{transform:translateY(-2px);background:#1b1b1b;border-color:rgba(255,255,255,.4)}
+.fd-follow .fd-btn svg{width:38px;height:38px;padding:9px;box-sizing:border-box;border-radius:10px;color:#fff;flex:none}
+.fd-follow .fd-btn.red svg{background:linear-gradient(45deg,#f9a03c 0%,#e1306c 50%,#7a3fd1 100%)}
+.fd-follow .fd-btn.ghost svg{background:#1877f2}
+.fd-follow .fd-btn::after{content:"\2197";margin-left:6px;opacity:.55;font-size:1.05em}
+
+.fd-pole{position:relative;height:24px;background:repeating-linear-gradient(-45deg,#c8202f 0 18px,#f6f3ec 18px 36px,#1c3d8c 36px 54px);background-size:76.37px 76.37px;animation:fdpole 3.2s linear infinite;box-shadow:0 1px 0 rgba(0,0,0,.5),0 -1px 0 rgba(0,0,0,.5)}
+.fd-pole::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(255,255,255,.0) 22%,rgba(255,255,255,.38) 38%,rgba(255,255,255,0) 58%,rgba(0,0,0,.28) 85%,rgba(0,0,0,.6) 100%)}
+@keyframes fdpole{to{background-position:76.37px 0}}
+@media (prefers-reduced-motion:reduce){.fd-pole,.fd-nav .fd-st.open i::after{animation:none}}
+
+.fd-map{height:540px}
+.fd-vwrap{margin-top:-540px;height:540px;padding-bottom:0;display:flex;align-items:center;pointer-events:none}
+.fd-vcard{width:430px;padding:26px 28px 24px;border-radius:14px;pointer-events:auto;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.fd-vcard h2{font-size:1.7rem;margin-bottom:12px}
+.fd-week{grid-template-columns:1fr;gap:0}
+.fd-day{flex-direction:row;align-items:baseline;gap:6px;border:0;border-bottom:1px solid #E5E7EB;border-radius:0;padding:7px 8px;text-align:left}
+.fd-day:last-child{border-bottom:0}
+.fd-day small{width:50px;flex:none;font-size:.74rem}
+.fd-day b{font-size:.98rem}.fd-day span{font-size:.98rem}.fd-day span::before{content:"\2013\00a0";color:#9CA3AF}
+.fd-day.appt b,.fd-day.appt span{font-size:.95rem;font-weight:600;color:#4B5563}.fd-day.appt span::before{content:""}
+.fd-day.appt{background:none}
+.fd-day.today{background:#FDECEE;color:var(--rd);border-bottom-color:#F6C9CE;border-radius:6px}.fd-day.today small{color:var(--rd)}.fd-day.today span::before{color:var(--rd)}
+.fd-vrow{flex-direction:column;align-items:flex-start;gap:12px;margin-top:16px}
+.fd-addr{font-size:1rem}
+.fd-vrow .fd-cta{display:flex;gap:10px;width:100%}.fd-vrow .fd-cta .fd-btn{flex:1;min-height:46px;padding:0 12px;font-size:.92rem}
+.fd-note{font-size:.84rem;margin:12px 0 0}
+.fd-vcard .socials{display:none}
+}
 /* ---- Fade Babe marketing page ---- */
 .mk-fade .mp-bar{border-bottom:4px solid #121212}
 .mk-fade .mp-brand{color:#121212}
@@ -11182,7 +11225,7 @@ function fade(C){
   let openPanel=null;
 
   const stEl=h('span',{class:'fd-st'});
-  const paint=()=>{ const s=fdStatus(C); stEl.className='fd-st '+(s.state||''); stEl.replaceChildren(...(s.label?[h('i'),h('b',null,s.label),s.hrs?h('em',null,s.hrs):null].filter(Boolean):[])); };
+  const paint=()=>{ const s=fdStatus(C); stEl.className='fd-st '+(s.state||''); stEl.replaceChildren(...(s.label?[h('i'),h('b',null,s.label),s.hrs?h('em',null,String(s.hrs).replace(/:00/g,'')):null].filter(Boolean):[])); };
   paint(); setInterval(paint,60000);
   const links=[svc.length?['f-split','Services']:null,own.length?['f-gallery','Work']:null,['f-about','About'],faq.length?['f-faq','FAQ']:null,['f-visit','Visit']].filter(Boolean);
   const nav=h('header',{class:'fd-nav'},h('div',{class:'fd-nav-in'},
@@ -11296,7 +11339,7 @@ function fade(C){
 
   /* visit: week strip over a real map */
   const mapQ=encodeURIComponent([C.name,C.addr,C.city].filter(Boolean).join(', '));
-  const short=v=>{ const t=String(v||'').trim(); if(!t) return ['Closed','']; if(/appoint/i.test(t)) return ['By','appt.']; const m=t.match(/(\d{1,2}(?::\d{2})?\s*[ap]m)\s*(?:-|to|–)\s*(\d{1,2}(?::\d{2})?\s*[ap]m)/i); return m?[m[1].replace(/\s/g,''),m[2].replace(/\s/g,'')]:[t,'']; };
+  const short=v=>{ const t=String(v||'').trim(); if(!t) return ['Closed','']; if(/appoint/i.test(t)) return ['By','appt.']; const m=t.match(/(\d{1,2}(?::\d{2})?\s*[ap]m)\s*(?:-|to|–)\s*(\d{1,2}(?::\d{2})?\s*[ap]m)/i); return m?[(x=>x.replace(/\s/g,'').replace(/:00/,'').replace(/([ap]m)/i,' $1').toUpperCase())(m[1]),(x=>x.replace(/\s/g,'').replace(/:00/,'').replace(/([ap]m)/i,' $1').toUpperCase())(m[2])]:[t,'']; };
   const visit=h('section',{class:'fd-visit',id:'f-visit'},
     C.addr?h('div',{class:'fd-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'})):null,
     h('div',{class:'fd-wrap fd-vwrap'},h('div',{class:'fd-vcard'},
