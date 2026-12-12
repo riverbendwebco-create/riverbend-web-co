@@ -417,7 +417,7 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
         <b>What a key can do</b>
         <p>Use demos (see, build, update, change status), leads (find, save, update) and calls (add prospects, see the list, log a call). It works like a salesperson.</p>
         <b>What it can never do</b>
-        <p>Touch billing or payments, team members, restaurant settings, or delete a demo. You can turn off your keys here at any time (owners can turn off any key).</p>
+        <p>Touch billing or payments, team members, restaurant settings, or delete a demo. You can delete your keys here at any time (owners can delete any key).</p>
       </div>
       <form class="key-new" id="keyForm" autocomplete="off">
         <div class="fg"><label class="f" for="keyName">Name the key <small>(who will use it)</small></label><input class="i" id="keyName" maxlength="40" placeholder="Hermes" required></div>
@@ -840,7 +840,7 @@ async function loadKeys(){
   box.replaceChildren(...r.keys.map(k=>el('div',{class:'kr'},
     el('div',null,el('h3',{text:k.name}),el('div',{class:'meta',text:'Made '+whenShort(k.created)+(k.by?' by '+k.by.split(' ')[0]:'')+' · '+(k.last?'Last used '+whenShort(k.last):'Never used')})),
     el('div',{class:'sp'}),
-    el('button',{class:'btn btn-danger btn-sm',type:'button',onclick:async()=>{ if(!confirm('Turn off “'+k.name+'”? Anything using this key stops working right away.')) return; const x=await api({action:'agent_key_revoke',id:k.id}); toast(x.ok?'Key turned off':'Couldn’t turn it off',!x.ok); loadKeys(); }},document.createTextNode('Turn off'))
+    el('button',{class:'btn btn-danger btn-sm',type:'button',onclick:async()=>{ if(!confirm('Delete “'+k.name+'”? Anything using this key stops working right away. This can’t be undone.')) return; const x=await api({action:'agent_key_revoke',id:k.id}); toast(x.ok?'Key deleted':'Couldn’t delete the key',!x.ok); loadKeys(); }},document.createTextNode('Delete'))
   )));
 }
 $('#keyForm').addEventListener('submit',async e=>{
