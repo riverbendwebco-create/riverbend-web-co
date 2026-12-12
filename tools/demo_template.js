@@ -3821,23 +3821,21 @@ function overflow(C){
   else { for(let k=1;k<=7;k++){ const ix=(now.ix+k)%7, w=mcParse(C.hours[ix]); if(w){ stat='Closed now, opens '+(k===1?'tomorrow':DAYS[ix])+' at '+clk(w[0]); break; } } }
   const call=(cls,label)=>C.tel?h('a',{class:'of-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
   const dir=cls=>C.maps?h('a',{class:'of-btn '+cls,href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null;
-  const cup=()=>{ const s='http://www.w3.org/2000/svg'; const mk=(t,a)=>{ const e=document.createElementNS(s,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
-    const v=mk('svg',{viewBox:'0 0 200 200',class:'of-cup','aria-hidden':'true',focusable:'false'});
-    v.append(mk('path',{d:'M50 80h92v50a34 34 0 0 1-34 34h-24a34 34 0 0 1-34-34z',fill:'none',stroke:'currentColor','stroke-width':'6','stroke-linejoin':'round'}),mk('path',{d:'M142 94h12a18 18 0 0 1 0 36h-14',fill:'none',stroke:'currentColor','stroke-width':'6','stroke-linecap':'round'}),mk('path',{d:'M38 176h128',fill:'none',stroke:'currentColor','stroke-width':'6','stroke-linecap':'round'}),mk('path',{d:'M78 62c-8-10 8-16 0-28M104 62c-8-10 8-16 0-28M130 62c-8-10 8-16 0-28',fill:'none',stroke:'currentColor','stroke-width':'5','stroke-linecap':'round'}));
-    return v; };
-  const strip=h('div',{class:'of-strip'},h('div',{class:'of-wrap of-strip-in'},h('span',null,'A nonprofit ministry of ',h('b',null,'Sunnyside Alliance Church')),h('button',{type:'button',onclick:go('of-mission')},'Our mission')));
+  const svg=(w,paths)=>{ const s='http://www.w3.org/2000/svg'; const mk=(t,a)=>{ const e=document.createElementNS(s,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
+    const v=mk('svg',{viewBox:w,'aria-hidden':'true',focusable:'false'}); paths.forEach(([d,ex])=>v.append(mk('path',Object.assign({d,fill:'none',stroke:'currentColor','stroke-width':'3.2','stroke-linecap':'round','stroke-linejoin':'round'},ex||{})))); return v; };
+  const logo=()=>{ const v=svg('0 0 64 64',[['M13 28h32v12a13 13 0 0 1-13 13h-6a13 13 0 0 1-13-13z'],['M45 31h4a6 6 0 0 1 0 12h-6'],['M6 55c10 6 36 6 50-4',{'stroke-width':'2.6'}],['M24 14c-4-4 4-6 0-11M32 14c-4-4 4-6 0-11',{'stroke-width':'2.6'}],['M29 30v14M23.5 35.5h11',{'stroke-width':'3'}]]); v.setAttribute('class','of-mark'); return v; };
   const nav=h('header',{class:'of-nav'},h('div',{class:'of-wrap of-nav-in'},
-    h('a',{class:'of-logo',href:'#',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},h('b',null,'Overflow'),h('span',null,'Cafe')),
-    h('nav',{class:'of-links','aria-label':'Sections'},[['of-menu','Menu'],['of-mission','Mission'],['of-involved','Get involved'],['of-visit','Visit']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
-    call('of-b-sm','Call')));
-  const hero=h('section',{class:'of-hero'},cup(),h('div',{class:'of-wrap of-hero-in'},
-    h('p',{class:'of-kick'},'Nonprofit coffee shop and eatery  /  Cambridge, Maryland'),
-    h('h1',null,'Good food, low prices, and ',h('em',null,'always room'),' at the table.'),
-    h('p',{class:'of-lead'},'Overflow Cafe is run by volunteers and supported by Sunnyside Alliance Church. Come for a bowl of soup, a panini or a cup of coffee. Everyone is welcome.'),
-    h('p',{class:'of-stat'},h('i',{class:'of-dot'+(isOpen?' on':'')}),stat||'Open Tuesday to Friday'),
-    h('div',{class:'of-cta'},h('button',{type:'button',class:'of-btn of-b-am',onclick:go('of-menu')},'See the menu'),dir('of-b-ln'))));
+    h('a',{class:'of-logo',href:'#','aria-label':'Overflow Café, home',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},logo(),h('span',{class:'of-lt'},h('b',null,'Overflow Café'),h('i',{class:'of-sw','aria-hidden':'true'}))),
+    h('nav',{class:'of-links','aria-label':'Sections'},[['','Home'],['of-menu','Menu'],['of-mission','Our Mission'],['of-involved','Get Involved'],['of-visit','Contact']].map(([id,t],i)=>h('button',{type:'button',class:i===0?'on':'',onclick:id?go(id):()=>scrollTo({top:0,behavior:RM?'auto':'smooth'})},t))),
+    h('button',{type:'button',class:'of-btn of-b-dk of-b-sm',onclick:go('of-involved')},'Support Us',(()=>{ const v=svg('0 0 24 24',[['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.600-7 10-7 10z',{'stroke-width':'2'}]]); v.setAttribute('class','of-heart'); return v; })())));
+  const hero=h('section',{class:'of-hero'},h('div',{class:'of-photo','aria-hidden':'true'}),h('div',{class:'of-wrap of-hero-in'},
+    h('p',{class:'of-kick'},'A nonprofit ministry of Sunnyside Alliance Church'),
+    h('h1',null,'More Than ',h('br'),'Coffee'),h('i',{class:'of-sw of-sw-h','aria-hidden':'true'}),
+    h('p',{class:'of-lead'},'A faith-filled café serving good coffee, real food, and our community with purpose.'),
+    h('div',{class:'of-cta'},h('button',{type:'button',class:'of-btn of-b-am',onclick:go('of-menu')},'View Menu \u2192'),h('button',{type:'button',class:'of-btn of-b-ln',onclick:go('of-mission')},'Our Mission')),
+    h('p',{class:'of-stat'},h('i',{class:'of-dot'+(isOpen?' on':'')}),(stat||'Open Tuesday to Friday')+'  /  400 Muir Street, Cambridge, MD')));
   const prices=h('div',{class:'of-rail'},h('div',{class:'of-wrap'},h('ul',null,[['Coffee','$0.75'],['Hot dog','$1.00'],['Cup of vegetable soup','$1.00'],['Breakfast panini','from $1.50']].map(([a,b])=>h('li',null,h('span',null,a),h('b',null,b)))),h('p',{class:'of-fine'},'A few prices from our menu. Everything is made to be easy on the wallet.')));
-  const facts=[['Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery.'],['Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['A table for everyone','The cafe is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
+  const facts=[['Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery.'],['Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['A table for everyone','Overflow Café is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
   const mission=h('section',{class:'of-sec',id:'of-mission','aria-labelledby':'of-h-mission'},h('div',{class:'of-wrap'},
     h('div',{class:'of-head'},h('p',{class:'of-kick'},'Who we are'),h('h2',{id:'of-h-mission',class:'rv'},'A nonprofit cafe with a simple mission'),h('p',{class:'of-lead2'},'Build friendships, serve the neighborhood and bridge the gaps between neighbors, one meal at a time. Overflow Cafe calls itself a fresh expression of church for people who may not go to one.')),
     h('ul',{class:'of-facts'},facts.map(f=>h('li',{class:'rv'},h('h3',null,f[0]),h('p',null,f[1])))),
@@ -3876,7 +3874,7 @@ function overflow(C){
       h('ul',{class:'of-days'},DAYS.map((d,i)=>h('li',{class:i===ti?'now':''},h('span',null,d),h('span',null,mcParse(C.hours[i])?mcLbl(C.hours[i]):'Closed')))),
       h('div',{class:'of-cta l'},call('of-b-gr'),dir('of-b-gl')))));
   const foot=h('footer',{class:'of-foot'},h('div',{class:'of-wrap of-foot-in'},h('b',null,'Overflow Cafe'),h('span',null,[C.addr,'Cambridge, MD 21613'].join(', ')),C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',null,'A ministry of Sunnyside Alliance Church')));
-  return h('div',{class:'of'},strip,nav,h('main',null,hero,prices,mission,menu,rev,story,involved,visit),foot);
+  return h('div',{class:'of'},nav,h('main',null,hero,prices,mission,menu,rev,story,involved,visit),foot);
 }
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
