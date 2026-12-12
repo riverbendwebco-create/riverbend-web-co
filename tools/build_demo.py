@@ -8182,6 +8182,17 @@ body.t-kb .tr-hero{background:linear-gradient(180deg,#101010,#24383F)}
 .ct-step{grid-template-columns:1fr!important}
 .ck-steps li{padding-left:0!important}.ck-steps li::before{display:none!important}
 .hl-head{gap:0!important}.osl-band,.ct-band{gap:0!important}
+/* ===== Marketing pages: condensed package cards (all themes) ===== */
+.mp .mp-cover{padding-top:26px;padding-bottom:26px}
+.mp .mp-label{margin-top:26px}.mp .mp-sub{margin:4px 0 10px}
+.mp .mo-list{gap:10px;margin-top:10px}
+.mp .mo-item{padding:16px 20px;gap:6px 22px;grid-template-columns:minmax(0,1fr) auto}
+.mp .mo-body h3{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.1}
+.mp .mo-what{margin:4px 0 6px}
+.mp .mo-more{columns:2;column-gap:28px;margin-top:8px}.mp .mo-more li{break-inside:avoid;margin:0 0 4px}
+.mp .mo-price b{font-size:clamp(1.8rem,3vw,2.4rem)}
+@media (max-width:420px){.mp .mp-back{white-space:normal!important;font-size:.82rem!important;text-align:right}.mp .mo-price,.mp .mo-price *{max-width:100%;overflow-wrap:anywhere;white-space:normal!important}.mp .mo-price{width:auto!important}}
+@media (max-width:760px){.mp .mo-more{columns:1}.mp .mo-item{padding:14px 14px;grid-template-columns:minmax(0,1fr)}.mp .mp-label{margin-top:20px}}
 
 '''
 extra = extra.replace('/*@@DD_SITE_CSS@@*/', (root / 'dd' / 'code' / 'site.css').read_text().rstrip('\n'))
