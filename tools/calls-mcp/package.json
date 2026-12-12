@@ -1,0 +1,10 @@
+{
+  "name": "riverbend-calls-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server that lets Hermes, grokbot or any agent add prospects to the Riverbend Studio Calls list",
+  "bin": { "riverbend-calls-mcp": "server.mjs" },
+  "scripts": { "test": "node test.mjs" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.0.0", "zod": "^3.23.0" }
+}
