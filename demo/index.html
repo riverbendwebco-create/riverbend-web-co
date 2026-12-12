@@ -1273,20 +1273,26 @@ body.t-nk{background:#050505}
 .nk-hero h1{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.5rem,6vw,4.4rem);line-height:.96;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin:6px 0 14px;text-wrap:balance}
 .nk-sub{font-size:1.15rem;color:#E4DAC4;margin:0 0 24px;letter-spacing:.02em}
 .nk-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.nk-sec{padding:84px 0}
+.nk-sec{padding:64px 0}
 .nk-wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 .nk-sec h2{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px}
 .nk-gold{background:var(--g);color:#0b0b0b}
 .nk-gold h2{color:#0b0b0b}
-.nk-sv-g{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
-.nk-gold p{font-size:1.2rem;line-height:1.6;max-width:36em;margin:0}
-.nk-pole{display:block}
-.nk-svc{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;text-align:left}
-.nk-sg h3{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;padding-bottom:8px;border-bottom:3px solid #0b0b0b}
-.nk-sr{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.3)}
-.nk-sr b{font-family:'Barlow',sans-serif;font-weight:600;font-size:1.08rem}
-.nk-sr em{font-style:normal;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:1.4rem;white-space:nowrap}
-@media (max-width:900px){.nk-svc{grid-template-columns:1fr;gap:30px}}
+.nk-price{background:#0b0b0b;border-top:1px solid rgba(200,160,74,.55);border-bottom:1px solid rgba(200,160,74,.55);padding:46px 0 50px}
+.nk-price h2{color:#fff;margin:0;font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:.04em}
+.nk-ph{display:flex;align-items:center;justify-content:center;gap:28px;text-align:center;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid rgba(243,235,218,.18)}
+.nk-ph p{margin:6px 0 0;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.26em;text-transform:uppercase;color:var(--g)}
+.nk-pole svg{width:30px;height:100px;display:block}
+.nk-price .nk-pole [fill='#0b0b0b']{fill:#C8A04A}.nk-price .nk-pole [stroke='#0b0b0b']{stroke:#C8A04A}
+.nk-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:left}
+.nk-sg{padding:0 30px;border-left:1px solid rgba(243,235,218,.14)}
+.nk-sg:first-child{border-left:0;padding-left:0}.nk-sg:last-child{padding-right:0}
+.nk-sg h3{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin:0 0 6px}
+.nk-sr{display:flex;align-items:baseline;gap:10px;padding:8px 0;font-size:1rem;color:#F3EBDA}
+.nk-sr b{font-weight:500;white-space:nowrap}
+.nk-sr::before{content:'';order:1;flex:1;border-bottom:1px dotted rgba(243,235,218,.28);transform:translateY(-3px)}
+.nk-sr em{order:2;font-style:normal;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;font-size:1.25rem;color:var(--g2);white-space:nowrap}
+@media (max-width:900px){.nk-svc{grid-template-columns:1fr;gap:26px}.nk-sg{padding:0;border-left:0}.nk-ph{gap:16px}.nk-pole svg{width:24px;height:80px}.nk-sr b{white-space:normal}}
 .nk-dark{background:#050505}
 .nk-dark h2{color:var(--g)}
 .nk-vg{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
@@ -13707,10 +13713,9 @@ function nikos(C){
       h('div',{class:'nk-cta'},callBtn('nk-btn-g','Call now'),C.maps?h('a',{class:'nk-btn nk-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)));
   const grp=[]; svc.forEach(r=>{ if(/^#/.test(r[0])) grp.push({t:r[0].replace(/^#\s*/,''),r:[]}); else { if(!grp.length) grp.push({t:'',r:[]}); grp[grp.length-1].r.push(r); } });
   const rows=grp.length?h('div',{class:'nk-svc'},grp.map(g=>h('div',{class:'nk-sg'},g.t?h('h3',null,g.t):null,g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',null,r[1]):null))))):null;
-  const services=h('section',{class:'nk-sec nk-gold',id:'nk-services'},h('div',{class:'nk-wrap'},
-    h('div',{class:'nk-sv-g'},svg(POLE,'nk-pole'),
-      h('div',null,h('h2',null,'Services'),
-        h('p',null,'At Nikos Barber Shop'+(C.city?' in '+C.city:'')+', we do haircuts, beard trims, shaves and facials. Call or stop in and we will get you in the chair.'))),
+  const poleS=()=>svg(POLE,'nk-pole');
+  const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},h('div',{class:'nk-wrap'},
+    h('div',{class:'nk-ph'},poleS(),h('div',null,h('h2',null,'Services & Prices'),h('p',null,'Haircuts, beard trims, shaves and facials')),poleS()),
     rows));
   const DAYS_=typeof DAYS!=='undefined'?DAYS:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const hrs=C.hasHours?h('div',{class:'nk-hours'},DAYS_.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to '))))):null;
