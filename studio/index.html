@@ -424,8 +424,8 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
         <button class="btn btn-primary" type="submit">Make key</button>
       </form>
       <div class="bot-key hidden" id="keyShown">
-        <b>Your key is ready. Copy both lines below now.</b>
-        <p>The key is shown only once. Paste it into the tool's settings. Never put it in chat, email or the code.</p>
+        <b>Your key is ready.</b>
+        <p>Paste it into the tool's settings. Never put it in chat, email or the code. You can copy it again later from the list below.</p>
         <label class="f" for="keyUrl">API URL</label>
         <div class="bk-row"><input class="i" id="keyUrl" readonly aria-label="API URL"><button class="btn btn-ghost" id="urlCopy" type="button">Copy</button></div>
         <label class="f" for="keyVal" style="margin-top:10px">Key</label>
@@ -838,8 +838,10 @@ async function loadKeys(){
   if(!r.ok){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:'Couldn’t load the keys'}),el('p',{text:'Only owners can see this page.'}))); return; }
   if(!r.keys.length){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:'No keys yet'}),el('p',{text:'Name a key above and click Make key.'}))); return; }
   box.replaceChildren(...r.keys.map(k=>el('div',{class:'kr'},
-    el('div',null,el('h3',{text:k.name}),el('div',{class:'meta',text:'Made '+whenShort(k.created)+(k.by?' by '+k.by.split(' ')[0]:'')+' · '+(k.last?'Last used '+whenShort(k.last):'Never used')})),
+    el('div',null,el('h3',{text:k.name}),el('div',{class:'meta',text:'Made '+whenShort(k.created)+(k.by?' by '+k.by.split(' ')[0]:'')+' · '+(k.last?'Last used '+whenShort(k.last):'Never used')+(k.mine&&!k.key?' · Made before copying was added. Delete it and make a new one to copy it.':'')})),
     el('div',{class:'sp'}),
+    k.key?el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:async()=>{ try{ await navigator.clipboard.writeText(k.key); toast('Key copied'); }catch(_){ toast('Couldn’t copy. Select it and press Ctrl+C.',true); } }},document.createTextNode('Copy key')):null,
+    el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:async()=>{ try{ await navigator.clipboard.writeText(API); toast('URL copied'); }catch(_){ toast('Couldn’t copy',true); } }},document.createTextNode('Copy URL')),
     el('button',{class:'btn btn-danger btn-sm',type:'button',onclick:async()=>{ if(!confirm('Delete “'+k.name+'”? Anything using this key stops working right away. This can’t be undone.')) return; const x=await api({action:'agent_key_revoke',id:k.id}); toast(x.ok?'Key deleted':'Couldn’t delete the key',!x.ok); loadKeys(); }},document.createTextNode('Delete'))
   )));
 }
