@@ -1119,9 +1119,10 @@ section.nk-dark{background:#050505 url(/demo/img/nikos/marble3.webp) center/cove
 .nk-dark .nk-big{font-family:'Rye','Alfa Slab One',serif;font-weight:400;font-size:1.2rem;letter-spacing:.04em;line-height:1.25;margin:0 0 12px}
 .nk-dark .nk-l{font-family:'Montserrat','Barlow Condensed',sans-serif;font-weight:500;font-size:.95rem;letter-spacing:.04em;margin:0 0 5px;color:#F3EBDA}
 .nk-dark .nk-vg .nk-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.nk-dark .nk-vg .nk-btn{width:100%;border-radius:10px;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.nk-dark .nk-vg .nk-btn-g{grid-column:1/-1;height:52px;font-size:1.1rem;color:#14100a;background:linear-gradient(180deg,#fbe6a0 0,#e0ac43 50%,#b67d22 100%);border:1px solid #fff0b3;box-shadow:0 3px 10px rgba(0,0,0,.6)}
-.nk-dark .nk-vg .nk-btn-o{height:46px;font-size:.98rem;color:#f6d77a;background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border:1.5px solid #d9a93f;box-shadow:inset 0 0 0 1px rgba(255,226,140,.25)}
+.nk-dark .nk-vg .nk-btn{width:100%;border-radius:8px;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;justify-content:space-between;padding:0 18px}
+.nk-dark .nk-vg .nk-btn::after{content:"\2192";font-size:1.25em;letter-spacing:0}
+.nk-dark .nk-vg .nk-btn-g{grid-column:1/-1;height:60px;font-size:1.1rem;color:#0b0b0b;background:#e3b64f;border:0;box-shadow:none}
+.nk-dark .nk-vg .nk-btn-o{height:52px;font-size:.95rem;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28);box-shadow:none}
 .nk-dark .nk-vg h3{text-align:center;margin-top:24px}
 .nk-foot .nk-wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}}
 /* ===== Kalmes Restaurant & Catering ===== */
