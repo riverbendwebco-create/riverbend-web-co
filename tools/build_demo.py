@@ -1098,6 +1098,18 @@ body.t-nk{background:#050505}
 .nk-foot{background:#000;border-top:1px solid rgba(200,160,74,.35);padding:22px 0;font-size:.95rem;color:#BDB29B}
 .nk-foot .nk-wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:760px){.nk-nav-in{height:58px;padding:0 10px;gap:6px;flex-wrap:nowrap}.nk-brand{gap:5px;flex-shrink:0}.nk-brand b{font-size:1.02rem;letter-spacing:.03em}.nk-brand span{display:block;font-size:.5rem;letter-spacing:.05em;line-height:1;white-space:nowrap}.nk-links{display:flex;margin:0 0 0 auto;gap:0;order:0;width:auto;border:0}.nk-links button{padding:8px 3px;font-size:.72rem;letter-spacing:.03em;white-space:nowrap}.nk-nav-in .nk-nav-btn{margin-left:0;height:30px;padding:0 9px;font-size:.72rem;letter-spacing:.04em;flex-shrink:0}.nk-nav-in{gap:4px;padding:0 8px}.nk-sec{padding:56px 0}.nk-sv-g{grid-template-columns:1fr;gap:24px;justify-items:start}.nk-pole{width:44px}.nk-vg{grid-template-columns:1fr;gap:36px}.nk-btn{height:48px;padding:0 20px}}
+@media (max-width:760px){.nk-links button:first-child{display:none}.nk-links button{font-size:.82rem;padding:8px 9px;letter-spacing:.06em}
+section.nk-dark{background:#050505 url(/demo/img/nikos/marble3.webp) center/cover no-repeat;padding:20px 12px 24px}
+.nk-dark .nk-vg{display:block;text-align:center;padding:26px 18px 24px;border:2px solid #d9a93f;border-radius:24px;background:linear-gradient(180deg,rgba(26,26,26,.9),rgba(8,8,8,.94));box-shadow:0 0 0 3px #060606,0 0 0 4px rgba(217,169,63,.75),inset 0 0 0 5px #0a0a0a,inset 0 0 0 6px rgba(240,200,100,.55),0 12px 30px rgba(0,0,0,.6)}
+.nk-dark h2{font-family:'Playfair Display','Cinzel',serif;font-weight:800;font-size:2.3rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 12px;background:linear-gradient(180deg,#fff0b3 0,#f1c24f 45%,#b9801f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+.nk-dark .nk-big{font-family:'Rye','Alfa Slab One',serif;font-weight:400;font-size:1.2rem;letter-spacing:.04em;line-height:1.25;margin:0 0 12px}
+.nk-dark .nk-l{font-family:'Montserrat','Barlow Condensed',sans-serif;font-weight:500;font-size:.95rem;letter-spacing:.04em;margin:0 0 5px;color:#F3EBDA}
+.nk-dark .nk-vg .nk-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.nk-dark .nk-vg .nk-btn{width:100%;border-radius:10px;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.nk-dark .nk-vg .nk-btn-g{grid-column:1/-1;height:52px;font-size:1.1rem;color:#14100a;background:linear-gradient(180deg,#fbe6a0 0,#e0ac43 50%,#b67d22 100%);border:1px solid #fff0b3;box-shadow:0 3px 10px rgba(0,0,0,.6)}
+.nk-dark .nk-vg .nk-btn-o{height:46px;font-size:.98rem;color:#f6d77a;background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border:1.5px solid #d9a93f;box-shadow:inset 0 0 0 1px rgba(255,226,140,.25)}
+.nk-dark .nk-vg h3{text-align:center;margin-top:24px}
+.nk-foot .nk-wrap{flex-direction:column;align-items:center;text-align:center;gap:4px}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
