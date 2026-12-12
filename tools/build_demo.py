@@ -4954,6 +4954,20 @@ body.t-western{background:#fff}
 @media (max-width:1100px){.bw-hl{display:none}.bw-nav.bw-hn .bw-btn{margin-left:auto}}
 @media (max-width:900px){.bw .bw-hero-g{grid-template-columns:1fr;grid-template-areas:'tx' 'ft';gap:28px}.bw-feat{justify-self:start;padding:0}.bw-ph-v{width:0}.bw-ph-s{width:80%;opacity:.55}.bw-ph:after{background:rgba(24,34,36,.7)}.bw-hero{padding-top:130px}.bw-bandg{grid-template-columns:repeat(2,1fr);row-gap:16px}.bw-bandg button:nth-child(odd){border-left:0}.bw-band{clip-path:none;padding:26px 0}}
 
+/* ===== Becwar: What we do marble band ===== */
+.bw-svcs{position:relative;background:linear-gradient(135deg,#F1ECE4,#DCD3C7 70%,#E8E1D6);overflow:hidden;padding-top:90px;clip-path:none}
+.bw-svcs:before{content:"";position:absolute;left:0;right:0;top:0;height:60px;background:#243133;clip-path:ellipse(75% 100% at 50% 0)}
+.bw-svcs:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400' preserveAspectRatio='none'><path d='M0 300C150 250 250 330 400 220S650 160 800 60' fill='none' stroke='%23B8AC9C' stroke-width='1.2'/><path d='M100 400C220 330 330 380 470 290S700 250 800 190' fill='none' stroke='%23C9BFB0' stroke-width='1'/><path d='M0 120C120 90 260 140 380 70' fill='none' stroke='%23C9BFB0' stroke-width='1'/></svg>") center/cover no-repeat}
+.bw-svcs>.bw-wrap{position:relative;z-index:1}
+.bw-svcs .bw-svc{grid-template-columns:repeat(6,1fr);gap:0;margin-top:14px}
+.bw-svcs .bw-sc{background:none;border:0;border-left:1px solid var(--cu);border-radius:0;padding:6px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.bw-svcs .bw-sc:first-child{border-left:0}
+.bw-svcs .bw-sc svg{color:var(--tl);margin-bottom:12px}
+.bw-svcs .bw-sc h3{font:800 .92rem/1.25 var(--bf);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+.bw-svcs .bw-sc p{font-size:.9rem;color:#4A5A62}
+.bw-svcgo{display:flex;justify-content:center;margin:34px 0 8px}
+@media (max-width:1100px){.bw-svcs .bw-svc{grid-template-columns:repeat(3,1fr);row-gap:30px}.bw-svcs .bw-sc:nth-child(4){border-left:0}}
+@media (max-width:640px){.bw-svcs{padding-top:76px}.bw-svcs .bw-svc{grid-template-columns:1fr 1fr;row-gap:26px}.bw-svcs .bw-sc:nth-child(odd){border-left:0}.bw-svcs .bw-sc:nth-child(even){border-left:1px solid var(--cu)}.bw-svcs .bw-sc{padding:4px 10px}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
