@@ -98,18 +98,19 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-tog{display:inline-flex;margin-top:24px;border:1.5px solid #0B1220}
 .vp-tog button{border:0;background:#fff;color:#0B1220;font:600 .9rem 'Manrope',sans-serif;padding:11px 22px;cursor:pointer}
 .vp-tog button.on{background:#0B1220;color:#fff}
-.vp-pcs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;max-width:1240px}
+.vp-pcs{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px;max-width:880px}
 .pc{position:relative;display:flex;flex-direction:column;padding:22px 20px 22px;background:#fff;border:1.5px solid #0B1220;box-shadow:6px 6px 0 #E2E8F0}
 .pc.pc-hi{box-shadow:6px 6px 0 #1D4ED8}
 .pc-l{display:flex;flex-direction:column}
 .pc h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'Lora',Georgia,serif;font-weight:500;font-size:1.35rem;color:#0B1220;margin:0;line-height:1.2}
 .pc-badge{font:800 .6rem 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;background:#1D4ED8;color:#fff;padding:4px 7px}
 .pc-d{color:#475569;font-size:.82rem;line-height:1.5;margin:6px 0 14px;min-height:2.5em}
+.vp-pcs .pc-d{min-height:3.1em}
 .pc-price{display:flex;align-items:center;gap:8px}
 .pc-price b{font-family:'Lora',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#0B1220;letter-spacing:-.02em}
 .pc-price span{font-size:.7rem;font-weight:600;color:#334155;line-height:1.3}
 .pc-fine{font-size:.72rem;color:#64748B;line-height:1.4;margin:8px 0 14px;min-height:3em}
-.vp-pcs .u{display:none}.vp-pcs.once .u{display:flex}.vp-pcs.once p.u{display:block}.vp-pcs.once .z{display:none}
+.vp-pcs .pc-q.u{display:none}.vp-pcs.once .pc-q.u{display:flex}.vp-pcs .u{display:none}.vp-pcs.once .u{display:flex}.vp-pcs.once p.u{display:block}.vp-pcs.once .z{display:none}
 .pc-big{font-family:'Lora',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#0B1220;margin:0 0 14px;min-height:calc(4.26rem + 8px)}
 .pc-btn{display:block;width:100%;background:#0B1220;color:#fff;border:1.5px solid #0B1220;font:700 .85rem 'Manrope',sans-serif;padding:11px 14px;cursor:pointer;transition:background .2s}
 .pc-btn:hover{background:#1D4ED8;border-color:#1D4ED8}
