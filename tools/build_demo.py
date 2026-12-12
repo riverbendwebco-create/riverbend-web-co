@@ -1042,7 +1042,7 @@ body.t-nk{background:#050505}
 .nk-price h2{color:#fff;margin:0;font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:.04em}
 .nk-ph{display:flex;align-items:center;justify-content:center;gap:28px;text-align:center;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid rgba(243,235,218,.18)}
 .nk-ph p{margin:6px 0 0;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.26em;text-transform:uppercase;color:var(--g)}
-.nk-pole svg{width:30px;height:100px;display:block}
+.nk-pole{width:44px;height:auto;display:block;flex:none}
 .nk-price .nk-pole [fill='#0b0b0b']{fill:#C8A04A}.nk-price .nk-pole [stroke='#0b0b0b']{stroke:#C8A04A}
 .nk-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:left}
 .nk-sg{padding:0 30px;border-left:1px solid rgba(243,235,218,.14)}
@@ -1052,7 +1052,7 @@ body.t-nk{background:#050505}
 .nk-sr b{font-weight:500;white-space:nowrap}
 .nk-sr::before{content:'';order:1;flex:1;border-bottom:1px dotted rgba(243,235,218,.28);transform:translateY(-3px)}
 .nk-sr em{order:2;font-style:normal;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;font-size:1.25rem;color:var(--g2);white-space:nowrap}
-@media (max-width:900px){.nk-svc{grid-template-columns:1fr;gap:26px}.nk-sg{padding:0;border-left:0}.nk-ph{gap:16px}.nk-pole svg{width:24px;height:80px}.nk-sr b{white-space:normal}}
+@media (max-width:900px){.nk-svc{grid-template-columns:1fr;gap:26px}.nk-sg{padding:0;border-left:0}.nk-ph{gap:16px}.nk-pole{width:36px}.nk-sr b{white-space:normal}}
 .nk-dark{background:#050505}
 .nk-dark h2{color:var(--g)}
 .nk-vg{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
@@ -1064,7 +1064,7 @@ body.t-nk{background:#050505}
 .nk-hours>div.today{color:var(--g2);font-weight:700}
 .nk-foot{background:#000;border-top:1px solid rgba(200,160,74,.35);padding:22px 0;font-size:.95rem;color:#BDB29B}
 .nk-foot .nk-wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:760px){.nk-links{display:none}.nk-nav-btn{margin-left:auto}.nk-sec{padding:56px 0}.nk-sv-g{grid-template-columns:1fr;gap:24px;justify-items:start}.nk-pole svg{width:54px;height:180px}.nk-vg{grid-template-columns:1fr;gap:36px}.nk-brand span{display:none}.nk-btn{height:48px;padding:0 20px}}
+@media (max-width:760px){.nk-links{display:none}.nk-nav-btn{margin-left:auto}.nk-sec{padding:56px 0}.nk-sv-g{grid-template-columns:1fr;gap:24px;justify-items:start}.nk-pole{width:44px}.nk-vg{grid-template-columns:1fr;gap:36px}.nk-brand span{display:none}.nk-btn{height:48px;padding:0 20px}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
