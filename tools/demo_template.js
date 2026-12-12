@@ -2358,26 +2358,29 @@ function becwar(C){
   const markSvg=()=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 28 28'); s.setAttribute('class','bw-tilemark'); s.innerHTML='<rect x="1" y="1" width="12" height="12" fill="#0F5F66"/><rect x="15" y="1" width="12" height="12" fill="#C25B33"/><rect x="1" y="15" width="12" height="12" fill="#10222B"/><rect x="15" y="15" width="12" height="12" fill="#9AB3BC"/>'; return s; };
   const brand=h('a',{class:'bw-brand',href:'#',onclick:e=>{ e.preventDefault(); scrollTo('w-top'); },'aria-label':name},markSvg(),h('span',{class:'bw-wm'},h('b',null,'Becwar'),h('i',null,'Tile & Marble')));
   const nav=h('header',{class:'bw-nav'},h('div',{class:'bw-wrap bw-nav-in'},brand,
-    call('ink sm','Call')));
+    call('cu sm',C.phoneTxt)));
   const top=h('div',{class:'bw-top'},h('div',{class:'bw-wrap bw-top-in'},
     st?h('span',{class:'bw-st'},h('i',{class:'bw-dot'+(st.open?' on':'')}),h('b',null,st.text),' '+st.sub):null));
 
-  /* hero swatch board */
-  const boardCells=[['carrara','herring','m'],['navy','brick','m'],['terra','grid','m'],['oak','herring','m'],['sage','brick','s'],['slate','diag','m'],['white','stack','m'],['mist','grid','s'],['black','brick','m']];
-  const bcv=h('canvas',{role:'img','aria-label':'Tile swatch board with nine sample finishes and layouts'}), board=h('div',{class:'bw-board'},bcv);
-  setTimeout(()=>{ const dpr=Math.min(window.devicePixelRatio||1,2); bcv.width=600*dpr; bcv.height=450*dpr; const bx=bcv.getContext('2d'); bx.scale(dpr,dpr); bx.fillStyle='#E7ECEE'; bx.fillRect(0,0,600,450);
-    boardCells.forEach((c,i)=>setTimeout(()=>{ if(!bcv.isConnected) return; const m=bwMat(c[0]), X=(i%3)*200, Y=Math.floor(i/3)*150, tx=bwBuildTex(m,c[1],c[2],i%2?'light':'char','fine',.6,.45,560,i+1);
-      bx.save(); bx.beginPath(); bx.rect(X+4,Y+4,192,142); bx.clip(); bx.drawImage(tx,0,0,tx.width,tx.height,X+4,Y+4,192,142); bx.fillStyle='rgba(16,34,43,.86)'; bx.fillRect(X+4,Y+120,192,26); bx.fillStyle='#fff'; bx.font='700 11px Manrope,sans-serif'; bx.fillText(m.n+' / '+bwLay(c[1]),X+12,Y+137); bx.restore(); },i*110)); },80);
-  const hero=h('section',{class:'bw-hero',id:'w-top'},h('div',{class:'bw-wrap bw-hero-g'},
-    h('div',{class:'bw-hero-t'},
-      h('span',{class:'bw-kick'},[C.cat||'Tile store and installation',(C.city||'Dubuque, IA')].join(' \u00B7 ')),
-      h('h1',null,heads[0],heads[1]?[h('br'),h('em',null,heads[1])]:null),
-      h('p',{class:'bw-lead'},C.tag||'Becwar Tile & Marble sells and installs tile in Dubuque. Try layouts, work out how much you need and ask for an estimate, all from your phone.'),
-      h('div',{class:'bw-cta'},call('ink')),
-      h('ul',{class:'bw-facts'},h('li',null,'American Olean and Marazzi dealer'),h('li',null,'Showers, floors and backsplashes'),h('li',null,'Right on Central Ave in Dubuque'))),
-    h('div',{class:'bw-need'},h('span',{class:'bw-needhd'},'What are you looking for?'),h('span',{class:'bw-needsub'},'Tap one to jump right there'),h('div',{class:'bw-needg'},
-        [['w-design','Design a room','See tile in a room'],['w-calc','How much tile','Work out the amount'],['w-pick','Tile picker','Find a starting point'],['w-care','Care tips','Grout, stone, floors'],['w-est','Get an estimate','Send us the details'],['w-visit','Visit the store','Hours and directions']].map(([id,l,s])=>h('button',{type:'button',onclick:()=>scrollTo(id)},h('b',null,l),h('small',null,s),h('i',{class:'bw-arr','aria-hidden':'true'},ico('arrow')))))),
-    board));
+  /* hero: photo cover */
+  const bwI=(d,sz)=>{ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('width',sz||26); s.setAttribute('height',sz||26); s.setAttribute('fill','none'); s.setAttribute('stroke','currentColor'); s.setAttribute('stroke-width','1.5'); s.setAttribute('stroke-linecap','round'); s.setAttribute('stroke-linejoin','round'); s.innerHTML=d; return s; };
+  const BI={tile:'<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/>',tools:'<path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.4 2.4-2.6-.6-.6-2.6z"/>',shower:'<path d="M5 21V7a3 3 0 0 1 3-3h3"/><path d="M9 7h6l-1 3h-4z"/><path d="M10 13v2M12 13v3M14 13v2M11 18v2M13 18v2"/>',pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',grid:'<path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/>',leaf:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+  const jumps=[['w-design','Design a room','See tile in a room','tile'],['w-calc','How much tile','Work out the amount','calc'],['w-pick','Tile picker','Find a starting point','grid'],['w-care','Care tips','Grout, stone, floors','leaf'],['w-est','Get an estimate','Send us the details','cal'],['w-visit','Visit the store','Hours and directions','pin']];
+  nav.classList.add('bw-hn');
+  nav.querySelector('.bw-nav-in').insertBefore(h('nav',{class:'bw-hl','aria-label':'Sections'},[['w-top','Home'],...links].map(([id,l])=>h('a',{href:'#',onclick:e=>{ e.preventDefault(); scrollTo(id); }},l))),nav.querySelector('.bw-nav-in').lastChild);
+  const onS=()=>nav.classList.toggle('solid',window.scrollY>80); window.addEventListener('scroll',onS,{passive:true}); onS();
+  const swoosh=()=>{ const e=document.createElementNS('http://www.w3.org/2000/svg','svg'); e.setAttribute('viewBox','0 0 300 14'); e.setAttribute('class','bw-sw2'); e.setAttribute('aria-hidden','true'); e.innerHTML='<path d="M3 9c60-8 150-9 294-2-100-1-190 2-230 5" fill="none" stroke="#C25B33" stroke-width="3" stroke-linecap="round"/>'; return e; };
+  const feat=[['tile','American Olean and Marazzi dealer'],['shower','Showers, floors and backsplashes'],['pin','Right on Central Ave in Dubuque']];
+  const hero=h('section',{class:'bw-hero',id:'w-top'},
+    h('div',{class:'bw-ph'},h('i',{class:'bw-ph-v'}),h('i',{class:'bw-ph-s'}),h('i',{class:'bw-ph-w'})),
+    h('div',{class:'bw-wrap bw-hero-g'},
+      h('div',{class:'bw-hero-t'},
+        h('span',{class:'bw-kick'},[C.cat||'Tile store and installation',(C.city||'Dubuque, IA')].join(' · ')),
+        h('h1',null,h('span',{class:'bw-h1a'},heads[0]),heads[1]?h('span',{class:'bw-h1b'},heads[1]):null,swoosh()),
+        h('p',{class:'bw-lead'},C.tag||'Becwar Tile & Marble sells and installs tile in Dubuque. Try layouts, work out how much you need and ask for an estimate, all from your phone.'),
+        h('div',{class:'bw-cta'},h('button',{type:'button',class:'bw-btn cu',onclick:()=>scrollTo('w-design')},'Design a room →'),h('button',{type:'button',class:'bw-btn ol',onclick:()=>scrollTo('w-est')},bwI(BI.cal,18),'Get an estimate'))),
+      h('ul',{class:'bw-feat'},feat.map(([i,t])=>h('li',null,h('span',null,bwI(BI[i],28)),h('b',null,t))))),
+    h('div',{class:'bw-band'},h('div',{class:'bw-wrap'},h('div',{class:'bw-bandg'},jumps.map(([id,l,sub,i])=>h('button',{type:'button',onclick:()=>scrollTo(id)},bwI(BI[i],30),h('b',null,l),h('small',null,sub)))))));
 
   /* ---------- visualizer ---------- */
   const D={cur:'wall',wall:{m:'carrara',l:'brick',s:'m',g:'light',w:'fine'},back:{m:'white',l:'brick',s:'s',g:'light',w:'fine'},floor:{m:'slate',l:'grid',s:'m',g:'char',w:'fine'},touched:false};
