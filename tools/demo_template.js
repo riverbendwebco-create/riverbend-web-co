@@ -120,6 +120,7 @@ function build(d){
   if(C.variant==='trackside'){ document.body.className='t-ts'; const pg=trackside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='kalmes'){ document.body.className='t-kl'; const pg=kalmes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='pancho'){ document.body.className='t-pc'; const pg=pancho(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='nikos'){ document.body.className='t-nk'; const pg=nikos(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='monks'){ document.body.className='t-mn'; const pg=monks(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='coffeetree'){ document.body.className='t-ct'; const pg=coffeetree(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='oldschool'){ document.body.className='t-osl'; const pg=oldschool(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -3846,6 +3847,52 @@ function pancho(C){
   return h('div',{class:'pc'},nav,hero,strip,pcGallery(),menu,drinks,places,visit,pcReviews(),foot);
 }
 
+function nikos(C){
+  const x=C.x||{}, name=C.name||'Nikos Barber Shop', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
+  const okP=u=>/^\/demo\/img\/nikos\/[a-z0-9._-]+$/i.test(u||'')?u:'';
+  const P=(x.photos&&typeof x.photos==='object')?x.photos:{};
+  const LOGO=okP(P.logo)||'/demo/img/nikos/logo.jpg';
+  const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); };
+  const callBtn=(cls,label)=>C.tel?h('a',{class:'nk-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
+  const svg=(html,cls)=>{ const s=h('span',{class:cls||'nk-ic','aria-hidden':'true'}); s.innerHTML=html; return s; };
+  const IC_PH='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.600a1 1 0 0 1-.25 1z"/></svg>';
+  const POLE='<svg viewBox="0 0 60 200" width="78" height="260"><defs><clipPath id="nkp"><rect x="14" y="34" width="32" height="124" rx="4"/></clipPath></defs>'
+    +'<circle cx="30" cy="20" r="13" fill="#0b0b0b"/><rect x="12" y="28" width="36" height="9" fill="#0b0b0b"/>'
+    +'<rect x="14" y="34" width="32" height="124" rx="4" fill="#fff"/>'
+    +'<g clip-path="url(#nkp)" fill="#0b0b0b"><path d="M-20 40l80 -30v22l-80 30z"/><path d="M-20 80l80 -30v22l-80 30z"/><path d="M-20 120l80 -30v22l-80 30z"/><path d="M-20 160l80 -30v22l-80 30z"/><path d="M-20 200l80 -30v22l-80 30z"/></g>'
+    +'<rect x="14" y="34" width="32" height="124" rx="4" fill="none" stroke="#0b0b0b" stroke-width="3"/>'
+    +'<rect x="12" y="156" width="36" height="9" fill="#0b0b0b"/><path d="M18 165h24l-4 20H22z" fill="#0b0b0b"/></svg>';
+  const sp=v=>(Array.isArray(v)?v:[]).filter(t=>typeof t==='string').map(t=>t.split('|').map(a=>a.trim()));
+  const svc=sp(x.services);
+  const nav=h('header',{class:'nk-nav'},h('div',{class:'nk-nav-in'},
+    h('a',{class:'nk-brand',href:'#',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'NIKOS'),h('span',null,'Barber Shop')),
+    h('nav',{class:'nk-links'},h('button',{type:'button',onclick:go('nk-services')},'Services'),h('button',{type:'button',onclick:go('nk-visit')},'Visit')),
+    callBtn('nk-btn-g nk-nav-btn','Call now')));
+  const heroStyle=okP(P.hero)?'background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.78)),url('+okP(P.hero)+')':null;
+  const hero=h('section',{class:'nk-hero',style:heroStyle},
+    h('div',{class:'nk-hero-in'},
+      h('img',{class:'nk-logo',src:LOGO,alt:name+' logo, haircut and shave, established 2023'}),
+      h('h1',null,'Haircuts and shaves in ',C.city?C.city.split(',')[0]:'town'),
+      h('p',{class:'nk-sub'},'Nikos Barber Shop. Est. 2023.'+(C.today&&!/closed/i.test(C.today)?' Open today '+String(C.today).replace(/\s*-\s*/,' to ')+'.':'')),
+      h('div',{class:'nk-cta'},callBtn('nk-btn-g','Call now'),C.maps?h('a',{class:'nk-btn nk-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)));
+  const rows=svc.length?h('div',{class:'nk-svc'},svc.map(r=>h('div',{class:'nk-sr'},h('div',null,h('b',null,r[0]),r[2]?h('span',null,r[2]):null),r[1]?h('em',null,r[1]):null))):null;
+  const services=h('section',{class:'nk-sec nk-gold',id:'nk-services'},h('div',{class:'nk-wrap nk-sv-g'},
+    svg(POLE,'nk-pole'),
+    h('div',null,h('h2',null,'Services'),
+      h('p',null,'At Nikos Barber Shop'+(C.city?' in '+C.city:'')+', we do haircuts and shaves. Call or stop in and we will get you in the chair.'),
+      rows)));
+  const DAYS_=typeof DAYS!=='undefined'?DAYS:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const hrs=C.hasHours?h('div',{class:'nk-hours'},DAYS_.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to '))))):null;
+  const visit=h('section',{class:'nk-sec nk-dark',id:'nk-visit'},h('div',{class:'nk-wrap nk-vg'},
+    h('div',null,h('h2',null,'Visit'),
+      h('p',{class:'nk-big'},name),
+      addrTxt?h('p',{class:'nk-l'},addrTxt):null,
+      C.phoneTxt?h('p',{class:'nk-l'},C.phoneTxt):null,
+      h('div',{class:'nk-cta'},callBtn('nk-btn-g'),C.maps?h('a',{class:'nk-btn nk-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null)),
+    hrs?h('div',null,h('h3',null,'Hours'),hrs):null));
+  const foot=h('footer',{class:'nk-foot'},h('div',{class:'nk-wrap'},h('span',null,name+(C.city?' · '+C.city:'')),h('span',null,'Haircut and shave · Est. 2023')));
+  return h('div',{class:'nk'},nav,hero,services,visit,foot);
+}
 function monks(C){
   const x=C.x||{}, name=C.name||"Monk's Kaffee Pub", addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -6399,7 +6446,7 @@ function bbMkArt(){
   return h('figure',{class:'mp-photo mp-bbfig'},art,cap);
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
-function mkIsService(C){ if(['oldschool','coffeetree','monks','pancho','kalmes','trackside','countryheights','mecca'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
+function mkIsService(C){ if(['oldschool','coffeetree','monks','nikos','pancho','kalmes','trackside','countryheights','mecca'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
   if(['chakra','realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={

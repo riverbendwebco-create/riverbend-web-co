@@ -1006,6 +1006,52 @@ body.t-ck{background:#000}.ck{background:#000}.ck main{background:#2A1768}
 .mn .mn-sh h3{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:2.4rem;line-height:1;letter-spacing:.01em;text-transform:uppercase;color:#F6EBD4;text-shadow:none;margin:0 0 14px}
 .mn .mn-sh span{font-family:'Barlow','Oswald',sans-serif;font-size:1.08rem;line-height:1.6;color:#D9CFBC;max-width:30em}
 @media (max-width:900px){.mn .mn-day{border-right:0;border-bottom:1px solid rgba(246,235,212,.14)}.mn .mn-day,.mn .mn-night{padding:28px 22px 30px}.mn .mn-sh h3{font-size:2rem}}
+/* ===== Nikos Barber Shop ===== */
+body.t-nk{background:#050505}
+.nk{--g:#C8A04A;--g2:#E3BE63;font-family:'Barlow','Oswald',sans-serif;color:#F3EBDA;background:#050505}
+.nk *{box-sizing:border-box}
+.nk-nav{position:sticky;top:0;z-index:30;background:#000;border-bottom:1px solid rgba(200,160,74,.35)}
+.nk-nav-in{max-width:1200px;margin:0 auto;height:72px;padding:0 24px;display:flex;align-items:center;gap:22px}
+.nk-brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff}
+.nk-brand b{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:2rem;letter-spacing:.08em;color:var(--g)}
+.nk-brand span{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.24em;text-transform:uppercase;color:#E9E1CF}
+.nk-links{margin-left:auto;display:flex;gap:6px}
+.nk-links button{background:none;border:0;color:#F3EBDA;font:600 1rem 'Barlow',sans-serif;padding:10px 14px;cursor:pointer}
+.nk-links button:hover{color:var(--g2)}
+.nk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:4px;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--g)}
+.nk-btn-g{background:var(--g);color:#0b0b0b}.nk-btn-g:hover{background:var(--g2)}
+.nk-btn-o{background:transparent;color:var(--g2)}.nk-btn-o:hover{background:rgba(200,160,74,.14)}
+.nk-nav-btn{height:42px;padding:0 20px;font-size:1.05rem}
+.nk-hero{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;align-items:center;justify-content:center;text-align:center;padding:56px 22px;background:radial-gradient(ellipse at 50% 38%,rgba(200,160,74,.16),rgba(0,0,0,0) 62%),#000;background-size:cover;background-position:center}
+.nk-hero-in{max-width:860px;display:flex;flex-direction:column;align-items:center}
+.nk-logo{width:min(330px,70vw);height:auto;display:block;margin-bottom:10px;mix-blend-mode:screen}
+.nk-hero h1{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.5rem,6vw,4.4rem);line-height:.96;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin:6px 0 14px;text-wrap:balance}
+.nk-sub{font-size:1.15rem;color:#E4DAC4;margin:0 0 24px;letter-spacing:.02em}
+.nk-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.nk-sec{padding:84px 0}
+.nk-wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.nk-sec h2{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px}
+.nk-gold{background:var(--g);color:#0b0b0b}
+.nk-gold h2{color:#0b0b0b}
+.nk-sv-g{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.nk-gold p{font-size:1.2rem;line-height:1.6;max-width:36em;margin:0}
+.nk-pole{display:block}
+.nk-svc{margin-top:26px;max-width:640px;border-top:2px solid #0b0b0b}
+.nk-sr{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.35)}
+.nk-sr b{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.03em;text-transform:uppercase;display:block}
+.nk-sr span{font-size:1rem;opacity:.85}.nk-sr em{font-style:normal;font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:1.6rem}
+.nk-dark{background:#050505}
+.nk-dark h2{color:var(--g)}
+.nk-vg{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.nk-big{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:2.2rem;text-transform:uppercase;color:#fff;margin:0 0 8px}
+.nk-l{font-size:1.15rem;color:#E4DAC4;margin:0 0 6px}
+.nk-vg .nk-cta{justify-content:flex-start;margin-top:22px}
+.nk-vg h3{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin:0 0 12px}
+.nk-hours>div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(243,235,218,.16);font-size:1.08rem}
+.nk-hours>div.today{color:var(--g2);font-weight:700}
+.nk-foot{background:#000;border-top:1px solid rgba(200,160,74,.35);padding:22px 0;font-size:.95rem;color:#BDB29B}
+.nk-foot .nk-wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){.nk-links{display:none}.nk-nav-btn{margin-left:auto}.nk-sec{padding:56px 0}.nk-sv-g{grid-template-columns:1fr;gap:24px;justify-items:start}.nk-pole svg{width:54px;height:180px}.nk-vg{grid-template-columns:1fr;gap:36px}.nk-brand span{display:none}.nk-btn{height:48px;padding:0 20px}}
 /* ===== Kalmes Restaurant & Catering ===== */
 body.t-kl{background:#fff}
 .kl{--red:#A31621;--red2:#7F1019;--ink:#1F1B1A;--ink2:#2A2524;--mu:#5E5754;--ln:#E4DFDC;--blue:#6FB8E6;--hf:'Bitter',Georgia,serif;--bf:'Mulish',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:#fff;line-height:1.6;font-weight:500;overflow-x:clip;padding-bottom:84px}
