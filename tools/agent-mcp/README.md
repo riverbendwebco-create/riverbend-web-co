@@ -27,11 +27,13 @@ hermes mcp test riverbend
 ```
 
 ## Cloud tools (Grok Bot and anything that cannot run a program on your Mac)
-A hosted copy of this server runs on Cloudflare, so cloud agents can use the Studio with just a URL and a key:
+A hosted copy of this server runs on Cloudflare, so cloud agents can use the Studio with one link. In Studio > Agent keys, click Make key and copy the **connection link** (the address with the key built in). Paste it into the tool. Treat it like a password; Delete turns it off.
+
+For tools with separate fields, or to see the pieces:
 
 - **MCP URL:** `https://riverbend-agent-mcp.janderson-6f5.workers.dev/mcp`
-- **Key:** send it in the header `Authorization: Bearer <key>` (or `x-api-key: <key>`).
-- **Grok Bot:** make a key in Studio > Agent keys, copy the "Grok Bot" line from the panel and send it to the bot in chat ("Add a custom MCP server called riverbend at ... It needs the header Authorization with the value Bearer ...").
+- **Key:** in the link as `?key=<key>`, or send the header `Authorization: Bearer <key>` (or `x-api-key: <key>`).
+- **Grok Bot:** make a key, copy the "Grok Bot" line from the panel and send it to the bot in chat ("Add a custom MCP server called riverbend at <connection link>").
 - Do not use the raw Google Apps Script address for these tools. It ignores headers and fails on any extra path (a 404).
 
 The code is in `workers/agent-mcp-gateway/` (deploy with `cd workers/agent-mcp-gateway && npm install && npx wrangler deploy`). It stores nothing: each call is passed to the Studio backend, which checks the key and its scope.
