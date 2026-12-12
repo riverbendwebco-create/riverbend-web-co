@@ -110,7 +110,7 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .pc-price b{font-family:'Lora',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#0B1220;letter-spacing:-.02em}
 .pc-price span{font-size:.7rem;font-weight:600;color:#334155;line-height:1.3}
 .pc-fine{font-size:.72rem;color:#64748B;line-height:1.4;margin:8px 0 14px;min-height:3em}
-.vp-pcs .pc-q.u{display:none}.vp-pcs.once .pc-q.u{display:flex}.vp-pcs .u{display:none}.vp-pcs.once .u{display:flex}.vp-pcs.once p.u{display:block}.vp-pcs.once .z{display:none}
+.vp-pcs .m{display:none}.vp-pcs.mkt .m{display:flex}.vp-pcs.mkt .z,.vp-pcs.mkt .u{display:none}.vp-pcs .pc-q.u{display:none}.vp-pcs.once .pc-q.u{display:flex}.vp-pcs .u{display:none}.vp-pcs.once .u{display:flex}.vp-pcs.once p.u{display:block}.vp-pcs.once .z{display:none}
 .pc-big{font-family:'Lora',Georgia,serif;font-weight:700;font-size:2.1rem;line-height:1;color:#0B1220;margin:0 0 14px;min-height:calc(4.26rem + 8px)}
 .pc-btn{display:block;width:100%;background:#0B1220;color:#fff;border:1.5px solid #0B1220;font:700 .85rem 'Manrope',sans-serif;padding:11px 14px;cursor:pointer;transition:background .2s}
 .pc-btn:hover{background:#1D4ED8;border-color:#1D4ED8}
@@ -238,7 +238,7 @@ function el(t,c,txt){ const e=document.createElement(t); if(c) e.className=c; if
 /* Pricing: $0 down / upfront toggle */
 const pcs=$('#pcs');
 document.querySelectorAll('.vp-tog button').forEach(b=>b.addEventListener('click',()=>{ const once=b.dataset.pay==='once';
-  pcs.classList.toggle('once',once); document.querySelectorAll('.vp-tog button').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b?'true':'false'); }); }));
+  pcs.classList.toggle('once',once); pcs.classList.toggle('mkt',b.dataset.pay==='mkt'); document.querySelectorAll('.vp-tog button').forEach(x=>{ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b?'true':'false'); }); }));
 /* Get started: open the Version 3.0 service agreement right here (same agreement as /signup/, shown in a frame) */
 const agw=$('#vpAg'); let agFrame=null, agFrom=null;
 function openSignup(plan){ agFrom=document.activeElement;
@@ -249,6 +249,7 @@ function openSignup(plan){ agFrom=document.activeElement;
 function closeSignup(){ agw.hidden=true; agw.classList.remove('ready'); if(agFrame){ agFrame.remove(); agFrame=null; } document.documentElement.classList.remove('os-lock'); if(agFrom) agFrom.focus(); }
 addEventListener('message',e=>{ if(e.origin===location.origin && e.data && e.data.rb==='agree-close') closeSignup(); });
 document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{ location.href='/book/?plan='+b.dataset.plan+(pcs.classList.contains('once')?'-once':'-zero'); }));
+document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>{ location.href='/book/'; }));
 document.querySelectorAll('[data-talk]').forEach(b=>b.addEventListener('click',()=>{ const s=$('#fPlan'); if(s) s.value='Custom app or software'; document.getElementById('o2-res').scrollIntoView({behavior:'smooth',block:'start'}); }));
 
 const WORK=[
