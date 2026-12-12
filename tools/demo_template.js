@@ -3879,10 +3879,10 @@ function nikos(C){
   const rows=grp.length?h('div',{class:'nk-svc'},grp.map(g=>h('div',{class:'nk-sg'},g.t?h('h3',null,g.t):null,g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',{class:/^\s*\$/.test(r[1])?null:'nk-ask'},r[1]):null))))):null;
   const poleS=()=>h('img',{class:'nk-pole',src:'/demo/img/nikos/pole.webp',alt:'',width:260,height:Math.round(260*546/260),decoding:'async'});
   const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
-    h('i',{class:'nk-bar','aria-hidden':'true'}),h('i',{class:'nk-bulbs','aria-hidden':'true'}),h('i',{class:'nk-sweep','aria-hidden':'true'}),
+    h('i',{class:'nk-bar','aria-hidden':'true'}),
     h('div',{class:'nk-ph'},poleS(),h('div',null,h('h2',null,'Services & Prices'),h('p',null,'Haircuts, beard trims, shaves and facials')),poleS()),
     rows,
-    h('i',{class:'nk-bulbs','aria-hidden':'true'}),h('i',{class:'nk-bar','aria-hidden':'true'}))));
+    h('i',{class:'nk-bar nk-bar-b','aria-hidden':'true'}))));
   const DAYS_=typeof DAYS!=='undefined'?DAYS:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const hrs=C.hasHours?h('div',{class:'nk-hours'},DAYS_.map((day,i)=>h('div',{class:i===todayIx()?'today':null},h('span',null,day),h('span',null,(C.hours[i]||'Closed').replace(/\s*-\s*/,' to '))))):null;
   const visit=h('section',{class:'nk-sec nk-dark',id:'nk-visit'},h('div',{class:'nk-wrap nk-vg'},
