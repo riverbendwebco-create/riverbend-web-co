@@ -3879,7 +3879,9 @@ function nikos(C){
   const IMG=n=>'/demo/img/nikos/b_'+n+'.webp';
   const pic=(n,cls)=>h('img',{class:cls,src:IMG(n),alt:'',decoding:'async'});
   const rows=grp.length?h('div',{class:'nk-svc'},grp.map((g,gi)=>h('div',{class:'nk-sg'},pic('lamp'+((gi%3)+1),'nk-lamp'),h('div',{class:'nk-pn'},g.t?h('h3',null,h('span',null,g.t)):null,g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',{class:/^\s*\$/.test(r[1])?null:'nk-ask'},r[1]):null)))))):null;
-  const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
+  const mbCols=grp.length?grp.slice(0,3).map((g,gi)=>h('div',{class:'nk-mc nk-mc'+(gi+1)},g.t?h('h3',null,g.t):null,h('div',{class:'nk-mr'},g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',{class:/^\s*\$/.test(r[1])?null:'nk-ask'},r[1]):null))))):null;
+  const mb=h('div',{class:'nk-mbw'},h('div',{class:'nk-mb'},h('h2',null,'Services & Prices'),h('p',{class:'nk-mb-sub'},'Haircuts, beard trims, shaves and facials'),mbCols));
+  const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},mb,h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
     pic('pole_l','nk-pole nk-pole-l'),pic('pole_r','nk-pole nk-pole-r'),
     h('div',{class:'nk-ph'},pic('scissors','nk-ico nk-sc'),h('h2',null,'Services & Prices'),h('p',null,h('span',null,'Haircuts, beard trims, shaves and facials')),pic('mustache','nk-ico nk-mu')),
     rows,
