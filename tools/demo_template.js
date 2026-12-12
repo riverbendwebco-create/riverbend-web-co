@@ -3872,7 +3872,7 @@ function nikos(C){
   const hero=h('section',{class:'nk-hero'+(okP(P.hero)?' nk-hero-ph':''),style:heroStyle},
     h('div',{class:'nk-hero-in'},
       okP(P.hero)?null:h('img',{class:'nk-logo',src:LOGO,alt:name+' logo, haircut and shave'}),
-      h('h1',null,'Haircuts and shaves in ',C.city?C.city.split(',')[0]:'town'),
+      h('h1',null,'Haircuts and shaves in ',C.city?C.city.replace(/\s*,\s*/,', '):'town'),
       h('p',{class:'nk-sub'},'Nikos Barber Shop.'+(C.today&&!/closed/i.test(C.today)?' Open today '+String(C.today).replace(/\s*-\s*/,' to ')+'.':'')),
       h('div',{class:'nk-cta'},callBtn('nk-btn-g','Call now'),C.maps?h('a',{class:'nk-btn nk-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)));
   const grp=[]; svc.forEach(r=>{ if(/^#/.test(r[0])) grp.push({t:r[0].replace(/^#\s*/,''),r:[]}); else { if(!grp.length) grp.push({t:'',r:[]}); grp[grp.length-1].r.push(r); } });

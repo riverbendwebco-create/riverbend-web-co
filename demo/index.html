@@ -1258,8 +1258,8 @@ body.t-nk{background:#050505}
 .nk-nav{position:sticky;top:0;z-index:30;background:#000;border-bottom:1px solid rgba(200,160,74,.35)}
 .nk-nav-in{max-width:1200px;margin:0 auto;height:72px;padding:0 24px;display:flex;align-items:center;gap:22px}
 .nk-brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff}
-.nk-brand b{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:2rem;letter-spacing:.08em;color:var(--g)}
-.nk-brand span{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.24em;text-transform:uppercase;color:#E9E1CF}
+.nk-brand b{font-family:'Rye','Alfa Slab One',serif;font-weight:400;font-size:1.7rem;letter-spacing:.06em;color:var(--g)}
+.nk-brand span{font-family:'Rye','Alfa Slab One',serif;font-weight:400;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:#E9E1CF}
 .nk-links{margin-left:auto;display:flex;gap:6px}
 .nk-links button{background:none;border:0;color:#F3EBDA;font:600 1rem 'Barlow',sans-serif;padding:10px 14px;cursor:pointer}
 .nk-links button:hover{color:var(--g2)}
@@ -1270,7 +1270,7 @@ body.t-nk{background:#050505}
 .nk-hero{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;align-items:center;justify-content:center;text-align:center;padding:56px 22px;background:radial-gradient(ellipse at 50% 38%,rgba(200,160,74,.16),rgba(0,0,0,0) 62%),#000;background-size:cover;background-position:center}
 .nk-hero-in{max-width:860px;display:flex;flex-direction:column;align-items:center}
 .nk-hero-ph{min-height:0;height:clamp(470px,64vh,580px);align-items:flex-start;background-size:cover;background-position:center 18%;padding:clamp(170px,27vh,235px) 22px 28px}
-.nk-hero-ph h1{font-size:clamp(2.1rem,4.6vw,3.3rem);margin:0 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.nk-hero.nk-hero-ph h1{font-family:'Rye','Alfa Slab One',serif;font-weight:400;line-height:1.12;letter-spacing:.02em;font-size:clamp(1.7rem,3.9vw,2.9rem);margin:0 0 10px;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .nk-hero-ph .nk-sub{margin:0 0 16px;font-size:1.05rem;text-shadow:0 1px 12px rgba(0,0,0,.8);color:#F3EBDA}
 .nk-hero-ph .nk-btn{height:44px}
 @media(max-width:700px){.nk-hero-ph{height:clamp(470px,66vh,560px);background-position:50% 12%;padding-top:clamp(150px,29vh,210px)}}
@@ -13713,7 +13713,7 @@ function nikos(C){
   const hero=h('section',{class:'nk-hero'+(okP(P.hero)?' nk-hero-ph':''),style:heroStyle},
     h('div',{class:'nk-hero-in'},
       okP(P.hero)?null:h('img',{class:'nk-logo',src:LOGO,alt:name+' logo, haircut and shave'}),
-      h('h1',null,'Haircuts and shaves in ',C.city?C.city.split(',')[0]:'town'),
+      h('h1',null,'Haircuts and shaves in ',C.city?C.city.replace(/\s*,\s*/,', '):'town'),
       h('p',{class:'nk-sub'},'Nikos Barber Shop.'+(C.today&&!/closed/i.test(C.today)?' Open today '+String(C.today).replace(/\s*-\s*/,' to ')+'.':'')),
       h('div',{class:'nk-cta'},callBtn('nk-btn-g','Call now'),C.maps?h('a',{class:'nk-btn nk-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)));
   const grp=[]; svc.forEach(r=>{ if(/^#/.test(r[0])) grp.push({t:r[0].replace(/^#\s*/,''),r:[]}); else { if(!grp.length) grp.push({t:'',r:[]}); grp[grp.length-1].r.push(r); } });
