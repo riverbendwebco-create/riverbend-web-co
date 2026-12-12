@@ -186,9 +186,10 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .o2-form input::placeholder{font-family:'Manrope',sans-serif;color:#94A3B8}
 .o2-res .o2-label{display:block;margin-bottom:18px}.o2-res h2{margin-bottom:18px!important}
 /* Get started steps: icon tile + large numeral */
-.vp-steps figure{border-top:2px solid #0B1220;padding-top:26px}
-.vp-sh{margin-bottom:22px}
-.vp-num{display:block;width:84px;height:84px}
+.vp-steps figure{border-top:0;padding-top:0}
+.vp-sh{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.vp-num{display:block;width:120px;height:76px;flex:none}
+.vp-sh i{flex:1;height:1px;background:#CBD5E1}
 .vp-steps figcaption{font:800 .78rem 'Manrope',sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:#0B1220!important;margin-bottom:10px}
 .vp-steps blockquote{font-family:'Manrope',sans-serif!important;font-size:1rem!important;line-height:1.65!important;color:#475569!important;font-style:normal}
 /* Owner profiles: light framed card, photo inset near-square anchored to the top so heads are never cut. Square, flat. */
