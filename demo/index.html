@@ -5134,6 +5134,35 @@ body.t-western{background:#fff}
 .hl-ride2 .hl-brush .hl-ic svg{width:22px;height:22px}
 @media (max-width:1100px){.hl-story2{grid-template-columns:1fr;padding-right:0}.hl-polaroid{width:min(300px,78%);justify-self:center}.hl-c2grid{grid-template-columns:1fr;gap:34px}.hl-ride2{border-left:0;border-top:1px solid rgba(233,228,214,.4);padding:26px 0 0}}
 @media (max-width:900px){.hl2 .hl-camp2{padding:70px 16px 54px}.hl-cband{width:100%;opacity:.85}.hl-polaroid{width:min(240px,74%)}.hl-polaroid .ph{height:230px}.hl2 .hl-camp2 h2{font-size:2.5rem}.hl2 .hl-ride2 h2{font-size:2.5rem}.hl-ride2 li{font-size:.98rem;gap:12px}}
+/* ===== Holler Inn: reviews (sunset forest, torn paper cards) ===== */
+.hl2.v-trail #w-reviews,.hl2 .hl-revs2{background:radial-gradient(ellipse at 50% 0%,#14211F 0%,#0A1312 70%),#0A1312;color:#fff;padding:44px clamp(24px,5vw,72px) 56px;position:relative;overflow:hidden}
+.hl-rdeco i{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
+.hl-rdeco .l{left:0;top:40px;width:min(24%,340px);aspect-ratio:340/187;background-image:url(/demo/img/holler/rev-l.jpg);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+.hl-rdeco .r{right:0;top:0;width:min(15%,210px);aspect-ratio:202/303;background-image:url(/demo/img/holler/rev-r.jpg);-webkit-mask-image:linear-gradient(270deg,#000 50%,transparent);mask-image:linear-gradient(270deg,#000 50%,transparent)}
+.hl-rdeco .tl{left:0;bottom:0;width:min(30%,430px);aspect-ratio:435/176;background-image:url(/demo/img/holler/trk-l.jpg);-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent),linear-gradient(0deg,#000 55%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 45%,transparent),linear-gradient(0deg,#000 55%,transparent);mask-composite:intersect;opacity:.8}
+.hl-rdeco .tr{right:0;bottom:0;width:min(30%,430px);aspect-ratio:437/186;background-image:url(/demo/img/holler/trk-r.jpg);-webkit-mask-image:linear-gradient(270deg,#000 45%,transparent),linear-gradient(0deg,#000 55%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,#000 45%,transparent),linear-gradient(0deg,#000 55%,transparent);mask-composite:intersect;opacity:.8}
+.hl-rhead{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,64px);flex-wrap:wrap;max-width:1180px;margin:0 auto 18px}
+.hl-rtitle{text-align:center}
+.hl2 .hl-revs2 .hl-mkick{gap:14px;letter-spacing:.3em;font-size:.95rem}
+.hl2 .hl-revs2 .hl-rtitle h2{font-family:'Kaushan Script','Brush Script MT',cursive;text-transform:none;font-weight:400;letter-spacing:0;font-size:clamp(3.4rem,8vw,5.6rem);line-height:1.1;color:#F3EEDF;margin:4px 0 0}
+.hl2 .hl-revs2 .hl-rtitle h2::after{content:"";display:block;height:18px;width:min(86%,430px);margin:-4px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C60 4 150 11 300 8 S480 3 600 11 L594 15 C450 12 300 19 150 16 S40 19 0 15Z' fill='%234FB5AE'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.hl-rscore{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 38px 18px;background:linear-gradient(135deg,#EFE4CB,#E4D6B6);color:#101313;clip-path:polygon(0 12%,3% 4%,10% 8%,22% 0,40% 5%,60% 0,80% 6%,94% 1%,100% 10%,98% 45%,100% 88%,92% 100%,70% 95%,45% 100%,22% 94%,5% 100%,1% 80%,3% 50%)}
+.hl-rscore .wx-stars{color:#1E6E68;gap:6px}.hl-rscore .wx-stars svg{width:24px!important;height:24px!important}.hl2 .hl-revs2 .hl-revrow figcaption .wx-stars svg{width:18px;height:18px}
+.hl-rscore b{font-family:var(--hd);font-weight:400;font-size:2.8rem;letter-spacing:.04em;line-height:1;text-transform:uppercase}
+.hl-rscore small{font-weight:600;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#2B3535}
+.hl2 .hl-revs2 .hl-revrow{position:relative;max-width:1260px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;border:0;background:none;padding:6px 4px 12px;scrollbar-width:none}
+.hl2 .hl-revs2 .hl-revrow::-webkit-scrollbar{display:none}
+.hl2 .hl-revs2 .hl-revrow figure{scroll-snap-align:start;margin:0;padding:22px 22px 18px;border:0;background:linear-gradient(160deg,#F2E8D2,#E5D7B8);color:#101313;clip-path:polygon(0 3%,5% 0,20% 2%,38% 0,56% 2.5%,74% 0,90% 2%,100% 0,99% 30%,100% 62%,98.5% 100%,80% 97.5%,62% 100%,42% 98%,22% 100%,4% 97.5%,0 72%,1.2% 40%);display:flex;flex-direction:column;min-height:250px}
+.hl2 .hl-revs2 .hl-revrow figure:nth-child(even){clip-path:polygon(0 0,18% 2.5%,40% 0,60% 2%,82% 0,100% 3%,98.8% 35%,100% 66%,99% 97%,78% 100%,58% 97.8%,36% 100%,16% 98%,0 100%,1.2% 62%,0 30%)}
+.hl2 .hl-revs2 .hl-revrow i{display:block;font-family:Georgia,serif;font-style:normal;font-weight:700;font-size:3.4rem;line-height:.8;color:#1E7C74;margin-bottom:8px}
+.hl2 .hl-revs2 .hl-revrow blockquote{font-size:.98rem;line-height:1.45;margin:0 0 auto;color:#101313}
+.hl2 .hl-revs2 .hl-revrow figcaption{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:1.05rem;color:#101313;margin-top:12px}
+.hl2 .hl-revs2 .hl-revrow figcaption .wx-stars{color:#1E6E68}
+.hl2 .hl-revs2 .hl-c{position:relative;margin-top:18px}
+.hl-brush-lg{min-width:min(100%,430px);min-height:60px;font-size:1.15rem;gap:16px}
+.hl-g{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#06201E;color:#5CC2B8;font-weight:800;font-size:1.05rem;letter-spacing:0}
+@media (max-width:1100px){.hl2 .hl-revs2 .hl-revrow{grid-auto-columns:calc((100% - 18px)/2)}}
+@media (max-width:900px){.hl2.v-trail #w-reviews,.hl2 .hl-revs2{padding:30px 14px 40px}.hl-rhead{flex-direction:column;gap:6px}.hl-rscore{padding:16px 28px 14px}.hl-rscore b{font-size:2.3rem}.hl2 .hl-revs2 .hl-revrow{grid-auto-columns:84%}.hl-rdeco .l{width:30%;opacity:.7}.hl-rdeco .r{width:18%}.hl-rdeco .tl,.hl-rdeco .tr{width:40%;opacity:.55}.hl-brush-lg{font-size:.95rem;letter-spacing:.1em}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
@@ -11271,11 +11300,16 @@ function trailhead(C){
         C.maps?h('a',{class:'hl-brush',href:C.maps,target:'_blank',rel:'noopener'},hlIc(IC.pin,true),'Get directions',hlIc('<path d="M4 12h15M13 6l6 6-6 6"/>')):null);
         if(okUrl(ride.photo)) r.style.setProperty('--rp',cssUrl(ride.photo)); return r; })():null));
 
-  /* reviews as a swipeable row */
-  const revs=C.reviews.length?sec('w-reviews','hl-revs',
-    h('div',{class:'hl-revs-h'},head('What riders and regulars say','Reviews'),C.reviewsSource?h('div',{class:'hl-score'},stars(5),h('span',null,C.reviewsSource)):null),
+  /* reviews: sunset forest header, torn-paper score plate and review cards */
+  const rsc=C.reviewsSource||'', rsm=rsc.match(/^([\d.]+)\s*stars?\s*from\s+(.+)$/i);
+  if(C.reviews.length) secN++;
+  const revs=C.reviews.length?h('section',{class:'hl-sec hl-revs2 rv',id:'w-reviews'},
+    h('div',{class:'hl-rdeco','aria-hidden':'true'},h('i',{class:'l'}),h('i',{class:'r'}),h('i',{class:'tl'}),h('i',{class:'tr'})),
+    h('div',{class:'hl-rhead'},
+      h('div',{class:'hl-rtitle'},h('div',{class:'hl-mkick'},h('i'),h('span',null,'What riders and regulars say'),h('i')),h('h2',null,'Reviews')),
+      rsc?h('div',{class:'hl-rscore'},stars(5),h('b',null,rsm?rsm[1]+' stars':rsc),rsm?h('small',null,'From '+rsm[2]):null):null),
     h('div',{class:'hl-revrow'},C.reviews.map(r=>h('figure',null,h('i',{'aria-hidden':'true'},'“'),h('blockquote',null,r.text),h('figcaption',null,stars(r.stars||5),r.name)))),
-    C.reviewLink?h('div',{class:'hl-acts hl-c'},h('a',{class:'hl-btn hl-line hl-sm',href:C.reviewLink,target:'_blank',rel:'noopener'},'Read them on Google')):null):null;
+    C.reviewLink?h('div',{class:'hl-acts hl-c'},h('a',{class:'hl-brush hl-brush-lg',href:C.reviewLink,target:'_blank',rel:'noopener'},h('span',{class:'hl-g'},'G'),'Read more reviews on Google',hlIc('<path d="M4 12h15M13 6l6 6-6 6"/>'))):null):null;
 
   /* trailhead info board */
   const street=(C.addr.match(/\d+\s+(.+)/)||[])[1]||'MAIN ST';
