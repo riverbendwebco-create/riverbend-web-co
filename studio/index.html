@@ -139,6 +139,34 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .dr-st.Won{background:#DCFCE7;border-color:#86EFAC;color:#166534}
 .dr-st.Lost{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}
 .dr.lost{opacity:.82}
+
+/* Calls */
+.mainnav{display:flex;gap:4px;margin-left:10px}
+.navb{font:inherit;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.7);background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer}
+.navb:hover{color:#fff}
+.navb.on{color:#fff;border-bottom-color:var(--blue2)}
+.call-add{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
+.call-add .fg{margin:0}
+.cr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1.6fr);gap:10px 18px;align-items:center}
+.cr.dialed{border-color:#93C5FD;box-shadow:0 0 0 3px rgba(0,82,204,.10)}
+.cr h3{margin:0;font-size:1.02rem;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr .meta{font-size:.8rem;color:var(--mut);margin-top:2px}
+.cr-ph{font-size:1.05rem;font-weight:800;letter-spacing:.01em;color:var(--blue);text-decoration:none;white-space:nowrap;padding:8px 12px;border:1.5px solid #BFDBFE;border-radius:8px;background:#fff}
+.cr-ph:hover{background:#EFF6FF;border-color:var(--blue)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;font-size:.84rem;font-weight:700;padding:8px 12px;border-radius:8px;border:1.5px solid #CBD5E1;background:#fff;color:#334155}
+.seg label:hover span{border-color:#94A3B8}
+.seg input:focus-visible+span{outline:3px solid rgba(0,82,204,.3);outline-offset:1px}
+.seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg input[value="Lost"]:checked+span{background:var(--red);border-color:var(--red)}
+.cr-n{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+.cr-n input{flex:1;height:36px;font-size:.88rem}
+.cr-n .gone{background:none;border:0;color:var(--mut);font-size:.8rem;font-weight:700;cursor:pointer;padding:6px}
+.cr-n .gone:hover{color:var(--red)}
+@media (max-width:900px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr .seg{grid-column:1/-1}.call-add{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.mainnav{margin-left:0}.top .brand div{display:none}.top-in{gap:8px}.call-add{grid-template-columns:1fr}.seg{display:grid;grid-template-columns:1fr 1fr}.cr-ph{text-align:center}}
 @media (max-width:720px){
 .filters input{max-width:none;flex:1 1 100%}.filters select{flex:1 1 40%;max-width:none}
 .tab{padding:9px 9px}
@@ -331,6 +359,7 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
   <header class="top">
     <div class="top-in">
       <a class="brand" href="#" id="homeLink"><svg class="rw"><use href="#rw-dark"/></svg><div><b>Demo Studio</b><span>Riverbend Web Co.</span></div></a>
+      <nav class="mainnav" aria-label="Studio sections"><button type="button" class="navb on" id="navDemos">Demos</button><button type="button" class="navb" id="navCalls">Calls</button></nav>
       <div class="sp"></div>
       <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log Out</button>
     </div>
@@ -350,6 +379,25 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
       </div>
       <div class="chips" id="chipSort" role="group" aria-label="Sort demos"></div>
       <div id="cards" class="dlist"></div>
+    </section>
+
+    <!-- CALLS VIEW -->
+    <section id="callsView" class="hidden">
+      <div class="list-head">
+        <div><h1>Calls</h1><p>Tap a number to call. When you hang up, pick what happened.</p></div>
+        <div class="sp"></div>
+        <button class="btn btn-ghost" id="callsSync" type="button">Pull from leads</button>
+        <button class="btn btn-primary" id="callsAddBtn" type="button"><svg width="16" height="16"><use href="#i-plus"/></svg>Add number</button>
+      </div>
+      <form class="call-add hidden" id="callsAddForm" autocomplete="off">
+        <div class="fg"><label class="f" for="caName">Business</label><input class="i" id="caName" maxlength="120" required></div>
+        <div class="fg"><label class="f" for="caPhone">Phone</label><input class="i" id="caPhone" maxlength="30" inputmode="tel" placeholder="(563) 555-0123" required></div>
+        <div class="fg"><label class="f" for="caCity">City</label><input class="i" id="caCity" maxlength="60" placeholder="Dubuque, IA"></div>
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <div class="tabs" id="callTabs" role="tablist" aria-label="Show calls"></div>
+      <div class="filters"><input class="i" id="callQ" type="search" placeholder="Search by business, city or number" aria-label="Search calls"></div>
+      <div id="callList" class="dlist"></div>
     </section>
 
     <!-- EDITOR VIEW -->
@@ -551,11 +599,12 @@ function signOut(expired){ if(window.RBAuth&&token&&token===RBAuth.token()){ if(
   $('#pw').focus();
 }
 $('#logoutBtn').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsaved changes. Log out anyway?'))return; signOut(false); });
-function showApp(){ $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); $('#asFab').classList.remove('hidden'); showList(); }
+function showApp(){ $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); $('#asFab').classList.remove('hidden'); if(location.hash==='#calls') showCalls(); else showList(); }
 
 /* ---------- List ---------- */
 async function showList(){
-  $('#editView').classList.add('hidden'); $('#listView').classList.remove('hidden'); document.body.classList.remove('editing'); cur=null; dirty=false;
+  $('#editView').classList.add('hidden'); $('#callsView').classList.add('hidden'); $('#listView').classList.remove('hidden'); document.body.classList.remove('editing'); cur=null; dirty=false;
+  $('#navDemos').classList.add('on'); $('#navCalls').classList.remove('on');
   const wantUpd=(location.hash.match(/^#update=(.+)$/)||[])[1];
   history.replaceState(null,'',location.pathname);
   const c=$('#cards'); c.replaceChildren(el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading demos…')));
@@ -679,6 +728,77 @@ function renderCards(){
   if(q&&list.some(d=>!inTab(d,view))) out.unshift(el('div',{class:'dgroup'},document.createTextNode('Search results, all demos')));
   c.replaceChildren(...out);
 }
+
+/* ---------- Calls ---------- */
+const CALL_OUT=['Call back','Wants demo','Pricing','Lost'];
+let calls=[], callView='new', dialedId='';
+const callTabDefs=[['new','To call'],['Call back','Call back'],['Wants demo','Wants demo'],['Pricing','Pricing'],['Lost','Lost'],['all','All']];
+const fmtPh=d=>{ d=String(d||'').replace(/\D/g,''); return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):d; };
+function whenShort(t){ const d=new Date(t); return isNaN(d)?'':d.toLocaleDateString(undefined,{month:'short',day:'numeric'}); }
+async function showCalls(){
+  if(dirty&&!confirm('You have unsaved changes. Leave anyway?')) return;
+  $('#editView').classList.add('hidden'); $('#listView').classList.add('hidden'); $('#callsView').classList.remove('hidden'); document.body.classList.remove('editing'); dirty=false; cur=null;
+  $('#navCalls').classList.add('on'); $('#navDemos').classList.remove('on');
+  history.replaceState(null,'','#calls');
+  const c=$('#callList'); c.replaceChildren(el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading calls…')));
+  const r=await api({action:'calls_list'});
+  if(!r.ok){ if(r.error!=='auth') c.replaceChildren(el('div',{class:'empty'},el('h3',{text:'Couldn’t load calls'}),el('p',{text:'Check your connection and refresh.'}))); return; }
+  calls=r.calls||[]; renderCalls();
+}
+function callIn(x,t){ return t==='all'?true:t==='new'?x.status==='New':x.status===t; }
+function renderCalls(){
+  const q=$('#callQ').value.trim().toLowerCase(), digits=q.replace(/\D/g,'');
+  $('#callTabs').replaceChildren(...callTabDefs.map(([k,l])=>el('button',{class:'tab'+(callView===k?' on':''),type:'button',role:'tab','aria-selected':callView===k?'true':'false',
+    onclick:()=>{ callView=k; renderCalls(); }},document.createTextNode(l),el('span',{class:'n',text:String(calls.filter(x=>callIn(x,k)).length)}))));
+  const match=x=>(x.name+' '+x.city+' '+x.type).toLowerCase().includes(q)||(digits.length>=3&&x.phone.includes(digits));
+  const list=calls.filter(x=>q?match(x):callIn(x,callView));
+  const box=$('#callList');
+  if(!calls.length){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:'No numbers yet'}),el('p',{text:'Numbers the lead hunter finds show up here. You can also add one by hand, or pull your saved leads.'}))); return; }
+  if(!list.length){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:q?'No matches':callView==='new'?'Everyone has been called':'Nothing here'}),el('p',{text:q?'Try a different search.':'Pick another tab to see the rest.'}))); return; }
+  const rows=list.map(callRow); if(q&&list.some(x=>!callIn(x,callView))) rows.unshift(el('div',{class:'dgroup'},document.createTextNode('Search results, all calls')));
+  box.replaceChildren(...rows);
+}
+function callRow(x){
+  const radios=CALL_OUT.map(o=>{ const i=el('input',{type:'radio',name:'o-'+x.id,value:o,onclick:()=>logCall(x,o,row)}); i.checked=x.status===o; return el('label',null,i,el('span',{text:o})); });
+  const bits=[x.city,x.type,x.source&&x.source!=='Manual'?x.source:''].filter(Boolean).join(' · ');
+  const last=x.last?'Called '+whenShort(x.last)+(x.by?' by '+x.by.split(' ')[0]:'')+(x.attempts>1?' · '+x.attempts+' calls':''):'Not called yet';
+  const note=el('input',{class:'i',type:'text',maxlength:'300',placeholder:'Note (optional)','aria-label':'Note for '+x.name,value:x.note||''});
+  note.addEventListener('change',async()=>{ x.note=note.value; if(x.status==='New') return; const r=await api({action:'calls_log',id:x.id,outcome:x.status,note:note.value,noteOnly:true}); toast(r.ok?'Note saved':'Couldn’t save the note',!r.ok); });
+  const gone=el('button',{type:'button',class:'gone',onclick:async()=>{ if(!confirm('Remove '+x.name+' from the call list?')) return; const r=await api({action:'calls_remove',id:x.id}); if(r.ok){ calls=calls.filter(c=>c.id!==x.id); renderCalls(); toast('Removed'); } else toast('Couldn’t remove it',true); }},document.createTextNode('Remove'));
+  const row=el('div',{class:'cr'+(dialedId===x.id?' dialed':'')},
+    el('div',{style:'min-width:0'},el('h3',{text:x.name}),el('div',{class:'meta',text:[bits,last].filter(Boolean).join(' · ')})),
+    el('a',{class:'cr-ph',href:'tel:+1'+x.phone,onclick:()=>{ dialedId=x.id; row.classList.add('dialed'); }},document.createTextNode(fmtPh(x.phone))),
+    el('div',{class:'seg',role:'radiogroup','aria-label':'What happened on the call to '+x.name},radios),
+    el('div',{class:'cr-n'},note,gone));
+  return row;
+}
+let lastLog={id:'',o:'',t:0};
+async function logCall(x,o,row){
+  const now=Date.now(); if(lastLog.id===x.id&&lastLog.o===o&&now-lastLog.t<4000) return; lastLog={id:x.id,o,t:now};
+  const noteEl=row.querySelector('.cr-n input');
+  const r=await api({action:'calls_log',id:x.id,outcome:o,note:noteEl?noteEl.value:''});
+  if(!r.ok){ toast('Couldn’t save that call',true); renderCalls(); return; }
+  x.status=o; x.attempts=(x.attempts||0)+1; x.last=new Date().toISOString(); x.note=noteEl?noteEl.value:x.note; if(dialedId===x.id) dialedId='';
+  toast('Saved: '+o);
+  setTimeout(renderCalls,350);
+}
+$('#navDemos').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList(); });
+$('#navCalls').addEventListener('click',showCalls);
+$('#callQ').addEventListener('input',renderCalls);
+$('#callsAddBtn').addEventListener('click',()=>{ const f=$('#callsAddForm'); f.classList.toggle('hidden'); if(!f.classList.contains('hidden')) $('#caName').focus(); });
+$('#callsAddForm').addEventListener('submit',async e=>{
+  e.preventDefault(); const b=e.submitter||e.target.querySelector('button'); b.disabled=true;
+  const r=await api({action:'calls_add',call:{name:$('#caName').value,phone:$('#caPhone').value,city:$('#caCity').value,source:'Manual'}});
+  b.disabled=false;
+  if(!r.ok){ toast(r.detail||'Couldn’t add that number',true); return; }
+  toast(r.already?'That number is already on the list':'Added'); e.target.reset(); e.target.classList.add('hidden'); callView='new'; showCalls();
+});
+$('#callsSync').addEventListener('click',async e=>{
+  const b=e.currentTarget; b.disabled=true; b.textContent='Pulling…';
+  const r=await api({action:'calls_sync'}); b.disabled=false; b.textContent='Pull from leads';
+  if(!r.ok){ toast('Couldn’t pull the leads',true); return; }
+  toast(r.added?r.added+' new number'+(r.added===1?'':'s')+' added':'Nothing new to add'); showCalls();
+});
 /* ---------- Current update thread (per demo) ---------- */
 function fmtWhen(t){ const d=new Date(t); return isNaN(d)?'':d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
 async function openUpdates(d){
@@ -1045,7 +1165,7 @@ function applyFound(f,onlyEmpty){
 }
 
 /* Boot */
-if(token){ const h=location.hash.slice(1); showApp(); if(/^[a-z0-9-]{3,80}$/.test(h)) edit(h); }
+if(token){ const h=location.hash.slice(1); showApp(); if(h!=='calls'&&/^[a-z0-9-]{3,80}$/.test(h)) edit(h); }
 else $('#pw').focus();
 })();
 </script>

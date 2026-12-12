@@ -68,3 +68,15 @@ The chat in the Studio reads a business website and fills in the demo. After pas
 2. **Deploy > Manage deployments > pencil > New version > Deploy**.
 
 It reads the main page plus Menu, About and Contact pages. It can't read Facebook or Instagram (they block it), or menus that are only pictures or PDFs.
+
+
+## Calls tab (Studio)
+
+The Studio has a **Calls** tab next to Demos. It is a simple call log tied to the leads:
+
+- Numbers land in a **Calls** sheet in the Riverbend Leads spreadsheet (created automatically).
+- Every lead the lead hunter saves (`leads_save`) that has a phone number is added to Calls on its own. **Pull from leads** adds any older saved lead that has a number. **Add number** adds one by hand. A number is never added twice.
+- Tap the number to call. After the call, pick **Call back**, **Wants demo**, **Pricing** or **Lost**. That saves the result, counts the attempt and records who called and when. A note is optional.
+- Results move the lead's stage in the Prospects sheet: Call back and Wants demo set Contacted, Pricing sets Pitched, Lost sets Lost. Won and Demo built leads are never moved backwards.
+- Other bots (for example grokbot) can add numbers with the `calls_add` action: `{ action: 'calls_add', call: { name, phone, city, type, source, leadId } }`. The daily leads workflow is already allowed to call it.
+- Owners and salespeople both see the same list.
