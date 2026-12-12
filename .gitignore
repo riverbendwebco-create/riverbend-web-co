@@ -1,2 +1,4 @@
 __pycache__/
 tools/agent-mcp/node_modules/
+workers/agent-mcp-gateway/node_modules/
+workers/agent-mcp-gateway/.wrangler/

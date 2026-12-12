@@ -426,12 +426,14 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
       <div class="bot-key hidden" id="keyShown">
         <b>Your key is ready.</b>
         <p>Paste it into the tool's settings. Never put it in chat, email or the code. You can copy it again later from the list below.</p>
-        <label class="f" for="keyUrl">API URL</label>
-        <div class="bk-row"><input class="i" id="keyUrl" readonly aria-label="API URL"><button class="btn btn-ghost" id="urlCopy" type="button">Copy</button></div>
+        <label class="f" for="keyUrl">MCP URL <small>(the address to give the tool)</small></label>
+        <div class="bk-row"><input class="i" id="keyUrl" readonly aria-label="MCP URL"><button class="btn btn-ghost" id="urlCopy" type="button">Copy</button></div>
         <label class="f" for="keyVal" style="margin-top:10px">Key</label>
         <div class="bk-row"><input class="i" id="keyVal" readonly aria-label="New agent key"><button class="btn btn-ghost" id="keyCopy" type="button">Copy</button></div>
         <div class="steps"><b>Where it goes</b>
-          <p><b>grokbot or any tool with two fields:</b> API URL goes in "API URL", the key goes in "API key" or "Token".</p>
+          <p><b>Grok Bot:</b> copy this line and send it to the bot in chat. It adds the tools and asks you to confirm.</p>
+          <div class="bk-row"><input class="i" id="keyChat" readonly aria-label="Message for Grok Bot"><button class="btn btn-ghost" id="chatCopy" type="button">Copy</button></div>
+          <p><b>Any other tool that wants a URL and a key:</b> MCP URL in the URL field. Send the key in the header <code>Authorization: Bearer your-key</code> (or <code>x-api-key</code>).</p>
           <p><b>Hermes:</b> open Terminal in the website folder, run <code>cd tools/agent-mcp &amp;&amp; npm install &amp;&amp; cd ../..</code> once, then paste this:</p>
           <div class="bk-row"><input class="i" id="keyCmd" readonly aria-label="Hermes command"><button class="btn btn-ghost" id="cmdCopy" type="button">Copy</button></div>
         </div>
@@ -590,6 +592,7 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
 <script>
 (function(){
 'use strict';
+const MCP_URL='https://riverbend-agent-mcp.janderson-6f5.workers.dev/mcp';
 const API='https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec';
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const STYLE_COLORS={pub:['#F59E0B','#DC2626'],lounge:['#C9A15A','#7C2D12'],trade:['#0052CC','#16A34A'],western:['#1D2B53','#B22234']};
@@ -841,7 +844,7 @@ async function loadKeys(){
     el('div',null,el('h3',{text:k.name}),el('div',{class:'meta',text:'Made '+whenShort(k.created)+(k.by?' by '+k.by.split(' ')[0]:'')+' · '+(k.last?'Last used '+whenShort(k.last):'Never used')+(k.mine&&!k.key?' · Made before copying was added. Delete it and make a new one to copy it.':'')})),
     el('div',{class:'sp'}),
     k.key?el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:async()=>{ try{ await navigator.clipboard.writeText(k.key); toast('Key copied'); }catch(_){ toast('Couldn’t copy. Select it and press Ctrl+C.',true); } }},document.createTextNode('Copy key')):null,
-    el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:async()=>{ try{ await navigator.clipboard.writeText(API); toast('URL copied'); }catch(_){ toast('Couldn’t copy',true); } }},document.createTextNode('Copy URL')),
+    el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:async()=>{ try{ await navigator.clipboard.writeText(MCP_URL); toast('URL copied'); }catch(_){ toast('Couldn’t copy',true); } }},document.createTextNode('Copy URL')),
     el('button',{class:'btn btn-danger btn-sm',type:'button',onclick:async()=>{ if(!confirm('Delete “'+k.name+'”? Anything using this key stops working right away. This can’t be undone.')) return; const x=await api({action:'agent_key_revoke',id:k.id}); toast(x.ok?'Key deleted':'Couldn’t delete the key',!x.ok); loadKeys(); }},document.createTextNode('Delete'))
   )));
 }
@@ -849,11 +852,11 @@ $('#keyForm').addEventListener('submit',async e=>{
   e.preventDefault(); const b=e.submitter||e.target.querySelector('button'); b.disabled=true;
   const r=await api({action:'agent_key_new',name:$('#keyName').value}); b.disabled=false;
   if(!r.ok||!r.key){ toast(r.detail||'Couldn’t make the key. Only owners can.',true); return; }
-  $('#keyName').value=''; $('#keyVal').value=r.key; $('#keyUrl').value=API; $('#keyCmd').value='hermes mcp add riverbend --command node --env RIVERBEND_AGENT_KEY='+r.key+' --args "$PWD/tools/agent-mcp/server.mjs"'; $('#keyShown').classList.remove('hidden'); $('#keyShown').scrollIntoView({block:'nearest'}); loadKeys();
+  $('#keyName').value=''; $('#keyVal').value=r.key; $('#keyUrl').value=MCP_URL; $('#keyChat').value='Add a custom MCP server called riverbend at '+MCP_URL+'. It needs the header Authorization with the value Bearer '+r.key; $('#keyCmd').value='hermes mcp add riverbend --command node --env RIVERBEND_AGENT_KEY='+r.key+' --args "$PWD/tools/agent-mcp/server.mjs"'; $('#keyShown').classList.remove('hidden'); $('#keyShown').scrollIntoView({block:'nearest'}); loadKeys();
 });
 const copyFrom=(id,msg)=>async()=>{ const v=$(id); v.select(); try{ await navigator.clipboard.writeText(v.value); toast(msg); }catch(_){ toast('Press Ctrl+C to copy',true); } };
-$('#keyCopy').addEventListener('click',copyFrom('#keyVal','Key copied')); $('#urlCopy').addEventListener('click',copyFrom('#keyUrl','URL copied')); $('#cmdCopy').addEventListener('click',copyFrom('#keyCmd','Command copied'));
-$('#keyDone').addEventListener('click',()=>{ $('#keyVal').value=''; $('#keyCmd').value=''; $('#keyShown').classList.add('hidden'); });
+$('#keyCopy').addEventListener('click',copyFrom('#keyVal','Key copied')); $('#urlCopy').addEventListener('click',copyFrom('#keyUrl','URL copied')); $('#chatCopy').addEventListener('click',copyFrom('#keyChat','Message copied')); $('#cmdCopy').addEventListener('click',copyFrom('#keyCmd','Command copied'));
+$('#keyDone').addEventListener('click',()=>{ $('#keyVal').value=''; $('#keyCmd').value=''; $('#keyChat').value=''; $('#keyShown').classList.add('hidden'); });
 $('#navKeys').addEventListener('click',showKeys);
 $('#navDemos').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList(); });
 $('#navCalls').addEventListener('click',showCalls);
