@@ -1024,6 +1024,10 @@ body.t-nk{background:#050505}
 .nk-nav-btn{height:42px;padding:0 20px;font-size:1.05rem}
 .nk-hero{min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;align-items:center;justify-content:center;text-align:center;padding:56px 22px;background:radial-gradient(ellipse at 50% 38%,rgba(200,160,74,.16),rgba(0,0,0,0) 62%),#000;background-size:cover;background-position:center}
 .nk-hero-in{max-width:860px;display:flex;flex-direction:column;align-items:center}
+.nk-hero-ph{min-height:calc(100svh - 72px);align-items:flex-end;background-size:cover;background-position:center 20%;padding:56px 22px 48px}
+.nk-hero-ph h1{text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.nk-hero-ph .nk-sub{text-shadow:0 1px 12px rgba(0,0,0,.8);color:#F3EBDA}
+@media(max-width:700px){.nk-hero-ph{background-position:50% 20%}}
 .nk-logo{width:min(330px,70vw);height:auto;display:block;margin-bottom:10px;mix-blend-mode:screen}
 .nk-hero h1{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.5rem,6vw,4.4rem);line-height:.96;letter-spacing:.01em;text-transform:uppercase;color:#fff;margin:6px 0 14px;text-wrap:balance}
 .nk-sub{font-size:1.15rem;color:#E4DAC4;margin:0 0 24px;letter-spacing:.02em}
