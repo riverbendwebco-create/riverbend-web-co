@@ -6488,7 +6488,7 @@ function marketing(C){
   const dealOf=m=>{ const d=C.x.mkDeal&&typeof C.x.mkDeal==='object'?C.x.mkDeal[m.id]:null; if(!d||!m.opts) return null; const z=+d.z, up=+d.up, th=+d.then; return (z>0&&up>0&&th>0&&z>th)?{z,up,then:th}:null; };
   const dealOpts=(m,d)=>[
     h('div',{class:'mo-opt mo-deal'},h('em',null,'$0 down'),h('s',{class:'mo-was'},money(m.opts.z)+' a month'),h('b',null,money(d.z)),h('span',null,'per month'),h('small',null,m.opts.zmin+'.')),
-    h('div',{class:'mo-opt mo-opt2 mo-deal'},h('em',null,'Pay upfront and save'),h('s',{class:'mo-was'},money(m.opts.up)+' down, then '+money(m.opts.then)+' a month'),h('b',null,money(d.up)),h('span',null,'down payment'),h('small',null,'Then '+money(d.then)+' a month ('+'was '+money(m.opts.then)+'). '+m.opts.umin+'.'),h('strong',{class:'mo-sv'},'Saves '+money((d.z-d.then)*12)+' a year vs. $0 down'))];
+    h('div',{class:'mo-opt mo-opt2 mo-deal'},h('em',null,'Pay upfront and save'),h('s',{class:'mo-was'},money(m.opts.up)+' down, then '+money(m.opts.then)+' a month'),h('b',null,money(d.up)),h('span',null,'down payment'),h('small',null,'Then '+money(d.then)+' a month ('+'was '+money(m.opts.then)+'). '+m.opts.umin+'.'),h('strong',{class:'mo-sv'},'Saves '+money((d.z-d.then)*12)+' a year in monthly fees vs. $0 down'))];
   const offer=(m,ix,kind)=>{ const ov=C.x.mkIdeas&&typeof C.x.mkIdeas==='object'?C.x.mkIdeas[m.id]:''; const idea=(typeof ov==='string'&&ov)||m.idea(C);
     return h('article',{class:'mo-item mo-'+kind+(m.opts?' mo-has2':'')},
       h('div',{class:'mo-num'},String(ix+1).padStart(2,'0')),
