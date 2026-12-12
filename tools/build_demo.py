@@ -1038,7 +1038,22 @@ body.t-nk{background:#050505}
 .nk-sec h2{font-family:'Barlow Condensed','Oswald',sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px}
 .nk-gold{background:var(--g);color:#0b0b0b}
 .nk-gold h2{color:#0b0b0b}
-.nk-price{background:#050505;border-top:1px solid rgba(200,160,74,.55);border-bottom:1px solid rgba(200,160,74,.55);padding:48px 0 56px}
+.nk-price{background:#050505;padding:0}
+.nk-mbw{display:block}
+.nk-mb{position:relative;max-width:1508px;margin:0 auto;aspect-ratio:1508/932;container-type:inline-size;background:url(/demo/img/nikos/board-bg.webp) center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.nk-mb h2{position:absolute;left:0;right:0;top:19.6%;margin:0;text-align:center;font-weight:900;font-size:6cqw;line-height:1;letter-spacing:.005em}
+.nk-mb .nk-mb-sub{position:absolute;left:0;right:0;top:28.4%;margin:0;text-align:center;font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.2cqw;line-height:1.6cqw;letter-spacing:.28em;text-transform:uppercase;color:#fff}
+.nk-mc{position:absolute;top:56.3%}
+.nk-mc1{left:15.65%;width:20.55%}.nk-mc2{left:40.58%;width:20.62%}.nk-mc3{left:65.65%;width:20.49%;top:55.8%}
+.nk-mc h3{position:absolute;left:0;right:0;top:-3.55cqw;height:1.6cqw;margin:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.45cqw;letter-spacing:.005em;text-transform:uppercase;color:#2a1c05;white-space:nowrap}
+.nk-mb .nk-sr{min-height:2.55cqw;align-items:center;padding:0;gap:.5cqw}
+.nk-mb .nk-sr b{font-size:1.25cqw;line-height:1.1}
+.nk-mb .nk-sr em{font-size:1.65cqw}
+.nk-mc3 h3{top:-3.22cqw}
+.nk-mb .nk-sr em.nk-ask{font-size:.82cqw}
+.nk-mb .nk-sr::before{border-bottom:1px dotted rgba(243,235,218,.5);transform:none;min-width:1cqw}
+.nk-board{display:none}
+@media (max-width:899px){.nk-price{padding:40px 0 48px;background:#050505 url(/demo/img/nikos/board-strip.webp) center top/cover repeat-y}.nk-mbw{display:none}.nk-board{display:block}}
 .nk-board{position:relative;background:radial-gradient(ellipse at 50% 0,#1b1b1b 0,#0a0a0a 60%,#050505 100%);border:3px solid #d9a93f;border-radius:38px;padding:30px 30px 30px;box-shadow:0 0 0 7px #070707,0 0 0 9px rgba(217,169,63,.7),0 0 46px rgba(240,194,79,.3),inset 0 0 0 1px rgba(255,226,140,.45),inset 0 0 70px rgba(0,0,0,.8)}
 .nk-ico,.nk-lamp,.nk-pole{mix-blend-mode:lighten;display:block;height:auto}
 .nk-pole{position:absolute;top:22px;width:62px}.nk-pole-l{left:30px}.nk-pole-r{right:30px}
