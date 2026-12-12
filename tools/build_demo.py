@@ -2778,6 +2778,11 @@ body.t-of{background:#F5EEE1;margin:0}
 .of-vf .of-btn{grid-column:span 1;min-height:44px}.of-vf .of-out{grid-column:span 2;margin:0;align-self:center}
 .of-volsec .of-box{padding:20px 22px}
 @media (max-width:860px){.of-volsec{padding:26px 0}.of-vol{grid-template-columns:minmax(0,1fr);gap:16px}.of-vf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.of-vf .f-name,.of-vf .f-email,.of-fs,.of-vf .of-wide,.of-vf .of-out{grid-column:span 2}.of-vf .f-phone{grid-column:span 2}.of-vf .of-btn{grid-column:span 2;width:100%}.of-volsec .of-box{padding:16px}}
+.of-chcard{position:absolute;top:0;right:24px;width:300px;padding:20px 22px;background:rgba(245,238,225,.97);color:var(--ink);border-radius:10px;box-shadow:0 16px 36px rgba(0,0,0,.4);border-top:5px solid var(--rust)}
+.of-chk{margin:0;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--rust)}
+.of-chcard h3{font-size:1.4rem;color:var(--g);margin:4px 0 6px}.of-cht{margin:0;font-size:1.02rem}.of-cht b{color:var(--g)}.of-cha{margin:2px 0 14px;font-size:.88rem;color:var(--mu)}
+.of-chl{width:100%;min-height:44px}
+@media (max-width:860px){.of-chcard{position:static;width:100%;max-width:360px;margin-top:20px}}
 /* ===== Mecca Cafe (late-night neon) ===== */
 body.t-mc{background:#0C0A10;margin:0}
 .mc{--bg:#0C0A10;--pn:#16121E;--pn2:#1D1828;--ln:#2E2740;--rd:#FF4D5A;--am:#FFB547;--tx:#F3EEF6;--mu:#B3A9C2;font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;font-weight:400;color:var(--tx);background:var(--bg);overflow-x:hidden}
