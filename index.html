@@ -317,6 +317,22 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-ab{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .vp-ab-l .o2-label{padding-top:0;margin-bottom:12px}
 .vp-ab-l h2{font-family:'Bricolage Grotesque','Manrope',sans-serif!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1.05!important;font-size:clamp(2rem,3.6vw,3rem)!important;margin:0 0 18px!important}
+/* Owner profiles: framed portrait card (photo inset in a white frame, details below). Photo keeps its native 4:5 so nothing is cropped. Square, flat. */
+.vp-ab-r{grid-template-columns:1fr 1fr;gap:16px;align-self:center}
+.vp-ab-r .vp-pc{display:flex;flex-direction:column;grid-template-columns:none;background:#fff;color:#0B1220;border:1px solid #D5DCE6;border-radius:0;box-shadow:0 14px 34px rgba(15,23,42,.08);min-height:0;overflow:hidden;padding:8px}
+.vp-ab-r .vp-pc img{width:100%;height:auto;aspect-ratio:4/5;min-height:0;object-fit:cover;object-position:center;background:#0B1220;display:block}
+.vp-ab-r .vp-pc-t{padding:16px 8px 8px;display:flex;flex-direction:column;justify-content:flex-start;flex:1}
+.vp-ab-r .vp-pc-t small{color:#1D4ED8;font-size:.6rem;letter-spacing:.22em}
+.vp-ab-r .vp-pc-t b{font-size:1.2rem;line-height:1.1;margin:6px 0 8px;color:#0B1220}
+.vp-ab-r .vp-pc-t p{font-size:.78rem;line-height:1.5;color:#64748B;margin:0;flex:1}
+.vp-ab-r .vp-pc-ph{display:block;margin-top:14px;font:800 .78rem 'Manrope',sans-serif;letter-spacing:.04em;color:#0B1220}
+.vp-ab-r .vp-pc-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.vp-ab-r .vp-pc-act.one{grid-template-columns:1fr}
+.vp-ab-r .vp-pc-act a{margin:0;align-self:stretch;text-align:center;border:1px solid #0B1220;padding:11px 6px;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0B1220;text-decoration:none;background:#fff}
+.vp-ab-r .vp-pc-act a:first-child{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.vp-ab-r .vp-pc-act a:hover{background:#0B1220;color:#fff;border-color:#0B1220}
+@media (max-width:900px){.vp-ab-r{grid-template-columns:1fr 1fr;align-self:auto}.vp-ab-r .vp-pc{grid-template-columns:none}.vp-ab-r .vp-pc img{width:100%;min-height:0}.vp-ab-r .vp-pc-t{padding:12px 4px 4px}.vp-ab-r .vp-pc-t p{display:none}}
+@media (max-width:420px){.vp-ab-r{gap:10px}.vp-ab-r .vp-pc-t b{font-size:1rem}.vp-ab-r .vp-pc-act a{padding:10px 2px;letter-spacing:.08em}}
 .vp-pc-t b{font-family:'Bricolage Grotesque','Manrope',sans-serif!important;font-weight:700;letter-spacing:-.02em;font-size:1.35rem}
 .vp-orb-sec .o2-big,.vp-faq .o2-big,.o2-res h2{font-family:'Bricolage Grotesque','Manrope',sans-serif!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1.08!important;font-size:clamp(1.7rem,3vw,2.5rem)!important}
 .vp-ab-l p{color:#475569;line-height:1.75;font-size:1rem;max-width:560px}
@@ -459,8 +475,8 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
       <small class="o2-label vp-wwd">What we do</small><ul class="vp-svcs"><li><span>01</span>Custom websites</li><li><span>02</span>Hosting, security and updates</li><li><span>03</span>Google Search and Maps</li><li><span>04</span>Booking, quote and order forms</li><li><span>05</span>Apps and customer portals</li><li><span>06</span>Payments and automation</li></ul>
     </div>
     <div class="vp-ab-r">
-      <article class="vp-pc"><img src="/img/team/kruz.webp?v=4" alt="Kruz Kitelinger" width="400" height="500" loading="lazy"><div class="vp-pc-t"><small>Owner</small><b>Kruz Kitelinger</b><p>Web designer and developer. Leads the design and build of every Riverbend site.</p><a href="tel:+16083060135">(608) 306-0135</a></div></article>
-      <article class="vp-pc"><img src="/img/team/ray.webp?v=2" alt="Rayald Ally" width="400" height="500" loading="lazy"><div class="vp-pc-t"><small>Owner</small><b>Rayald Ally</b><p>Air Force veteran and cybersecurity specialist. Keeps every site and system secure.</p><a href="tel:+12402744238">(240) 274-4238</a></div></article>
+      <article class="vp-pc"><img src="/img/team/kruz.webp?v=5" alt="Kruz Kitelinger" width="400" height="500" loading="lazy"><div class="vp-pc-t"><small>Owner</small><b>Kruz Kitelinger</b><p>Web designer and developer. Leads the design and build of every Riverbend site.</p><span class="vp-pc-ph">(608) 306-0135</span><div class="vp-pc-act"><a href="tel:+16083060135">Call</a><a href="mailto:kruz@riverbendwebco.com">Email</a></div></div></article>
+      <article class="vp-pc"><img src="/img/team/ray.webp?v=3" alt="Rayald Ally" width="400" height="500" loading="lazy"><div class="vp-pc-t"><small>Owner</small><b>Rayald Ally</b><p>Air Force veteran and cybersecurity specialist. Keeps every site and system secure.</p><span class="vp-pc-ph">(240) 274-4238</span><div class="vp-pc-act one"><a href="tel:+12402744238">Call</a></div></div></article>
     </div>
   </div>
 </section>
