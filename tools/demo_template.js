@@ -559,11 +559,16 @@ function trailhead(C){
         C.maps?h('a',{class:'hl-brush',href:C.maps,target:'_blank',rel:'noopener'},hlIc(IC.pin,true),'Get directions',hlIc('<path d="M4 12h15M13 6l6 6-6 6"/>')):null);
         if(okUrl(ride.photo)) r.style.setProperty('--rp',cssUrl(ride.photo)); return r; })():null));
 
-  /* reviews as a swipeable row */
-  const revs=C.reviews.length?sec('w-reviews','hl-revs',
-    h('div',{class:'hl-revs-h'},head('What riders and regulars say','Reviews'),C.reviewsSource?h('div',{class:'hl-score'},stars(5),h('span',null,C.reviewsSource)):null),
+  /* reviews: sunset forest header, torn-paper score plate and review cards */
+  const rsc=C.reviewsSource||'', rsm=rsc.match(/^([\d.]+)\s*stars?\s*from\s+(.+)$/i);
+  if(C.reviews.length) secN++;
+  const revs=C.reviews.length?h('section',{class:'hl-sec hl-revs2 rv',id:'w-reviews'},
+    h('div',{class:'hl-rdeco','aria-hidden':'true'},h('i',{class:'l'}),h('i',{class:'r'}),h('i',{class:'tl'}),h('i',{class:'tr'})),
+    h('div',{class:'hl-rhead'},
+      h('div',{class:'hl-rtitle'},h('div',{class:'hl-mkick'},h('i'),h('span',null,'What riders and regulars say'),h('i')),h('h2',null,'Reviews')),
+      rsc?h('div',{class:'hl-rscore'},stars(5),h('b',null,rsm?rsm[1]+' stars':rsc),rsm?h('small',null,'From '+rsm[2]):null):null),
     h('div',{class:'hl-revrow'},C.reviews.map(r=>h('figure',null,h('i',{'aria-hidden':'true'},'“'),h('blockquote',null,r.text),h('figcaption',null,stars(r.stars||5),r.name)))),
-    C.reviewLink?h('div',{class:'hl-acts hl-c'},h('a',{class:'hl-btn hl-line hl-sm',href:C.reviewLink,target:'_blank',rel:'noopener'},'Read them on Google')):null):null;
+    C.reviewLink?h('div',{class:'hl-acts hl-c'},h('a',{class:'hl-brush hl-brush-lg',href:C.reviewLink,target:'_blank',rel:'noopener'},h('span',{class:'hl-g'},'G'),'Read more reviews on Google',hlIc('<path d="M4 12h15M13 6l6 6-6 6"/>'))):null):null;
 
   /* trailhead info board */
   const street=(C.addr.match(/\d+\s+(.+)/)||[])[1]||'MAIN ST';
