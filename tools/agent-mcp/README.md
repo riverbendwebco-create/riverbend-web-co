@@ -1,0 +1,48 @@
+# Riverbend Agent MCP
+
+Lets Hermes, grokbot or any MCP-capable agent work in the Riverbend Studio: **demos, leads and calls**.
+
+An agent key acts like a signed-in salesperson. It can **never** reach billing or payments, team members, restaurant settings, owner-only pages, or delete a demo. Any key can be turned off in Studio > **Agent keys**.
+
+## 1. Make a key (an owner does this once per tool)
+Studio > **Agent keys** > name it (Hermes, grokbot...) > **Make key**. Copy it right away; it is shown once and only a scrambled copy is stored. Never put the key in the repo or in chat. To stop a tool, click **Turn off** on its row.
+
+## 2. Install
+```bash
+cd tools/agent-mcp && npm install
+```
+Needs Node 18 or newer.
+
+## 3a. Hermes
+```bash
+hermes mcp add riverbend --command node --env RIVERBEND_AGENT_KEY=PASTE_KEY_HERE --args "$PWD/server.mjs"
+hermes mcp test riverbend
+```
+
+## 3b. Any other MCP agent (grokbot, Claude Code, Cursor)
+```json
+{ "mcpServers": { "riverbend": { "command": "node", "args": ["/full/path/to/tools/agent-mcp/server.mjs"], "env": { "RIVERBEND_AGENT_KEY": "PASTE_KEY_HERE" } } } }
+```
+
+## Tools
+| Area | Tool | What it does |
+|---|---|---|
+| Calls | `add_prospects` | Add a list of prospects (name + phone, plus city, type, website, note). Duplicates are skipped. |
+| Calls | `list_calls`, `log_call`, `pull_leads_into_calls` | See the list, record Call back / Wants demo / Pricing / Lost, pull saved leads in. |
+| Leads | `find_leads`, `list_leads`, `save_lead`, `update_lead` | Search for businesses, see and update saved leads. |
+| Demos | `list_demos`, `get_demo`, `save_demo`, `set_demo_status` | See, build, update and move demos (Draft, Ready, Pitched, Won, Lost). |
+| Demos | `list_demo_updates`, `add_demo_update`, `scan_website` | Read and post on a demo's thread; read a business website. |
+
+Optional settings: `RIVERBEND_AGENT_NAME` (shown as the source of added prospects), `RIVERBEND_API_URL`.
+
+## No MCP? Call the web endpoint directly
+Every action takes the key in the body:
+```bash
+curl -L -X POST 'https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec' \
+  -H 'Content-Type: text/plain;charset=utf-8' \
+  -d '{"action":"calls_ingest","key":"PASTE_KEY_HERE","source":"grokbot","prospects":[{"name":"Old School Saloon","phone":"(563) 555-0123","city":"Scales Mound, IL"}]}'
+```
+Reply: `{"ok":true,"added":1,"skipped":0,"rejected":[]}`. Allowed actions: `list get save status scan image updates_list updates_add leads_status leads_find leads_verify leads_saved leads_save leads_update leads_demo calls_list calls_add calls_log calls_sync calls_remove calls_ingest`. Anything else answers `{"ok":false,"error":"scope"}`. After 20 wrong keys the endpoint locks for 15 minutes.
+
+## Tests
+`npm test` here starts a fake backend and checks every tool end to end. The backend (keys, scope, revoking, lockout) is tested by `node tools/calls_tests/backend_calls.test.js` from the repo root.

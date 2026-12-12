@@ -1,0 +1,17 @@
+{
+  "name": "riverbend-agent-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server that lets Hermes, grokbot or any agent work in the Riverbend Studio: demos, leads and calls",
+  "bin": {
+    "riverbend-agent-mcp": "server.mjs"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  }
+}

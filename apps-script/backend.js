@@ -420,12 +420,18 @@ function studio_(d) {
   try { applySeeds_(); } catch (e) { console.error(e); }
   if (d.action === 'login') return login_(String(d.password || ''));
   if (d.action === 'bot_login') return botLogin_(String(d.jwt || ''));
-  if (d.action === 'calls_ingest') return callsIngest_(d);
   // Billing has its own owner-only login (not the Studio password).
   var me = authSession_(d.token), legacy = authLegacyOn_();
   if (d.action === 'billing_login') return legacy ? billLogin_(String(d.password || '')) : { ok: false, error: 'disabled' };
   if (d.action === 'billing_reset') return legacy ? billPwReset_() : { ok: false, error: 'disabled' };
-  if (d.action === 'calls_keygen') { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return callsKeygen_(); }
+  // Agent keys (Hermes, grokbot, any tool): act like a signed-in salesperson for demos, leads and calls. Never billing, team, payments, deleting demos.
+  if (!me && d.key) {
+    var ag = agentFor_(d);
+    if (!ag.ok) return ag;
+    if (!AGENT_OK[d.action]) return { ok: false, error: 'scope', detail: 'Agent keys can use demos, leads and calls. This action is not allowed for an agent.' };
+    me = ag.user;
+  }
+  if (/^agent_key/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return agentKeys_(d, me); }
   if (/^team_/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return team_(d, me); }
   if (d.action === 'sales_customers') { if (!me) return { ok: false, error: 'auth' }; return salesCustomers_(me); }
   if (/^billing_/.test(String(d.action))) {
@@ -440,7 +446,7 @@ function studio_(d) {
     billAudit_(d, res);
     return res;
   }
-  if (me) { if (me.role !== 'owner' && !AUTH_SALES_OK[d.action]) return { ok: false, error: 'auth' }; }
+  if (me) { if (me.role !== 'owner' && !(me.role === 'agent' ? AGENT_OK : AUTH_SALES_OK)[d.action]) return { ok: false, error: 'auth' }; }
   else if (!(legacy && authed_(d.token)) && !botAuthed_(d.token, d.action)) return { ok: false, error: 'auth' };
   if (me && me.role === 'sales' && /^leads_/.test(d.action)) return leadsForRep_(d, me);
   if (/^outreach_/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return outreach_(d, me); }
@@ -461,6 +467,7 @@ function studio_(d) {
     case 'calls_log': return callsLog_(String(d.id || ''), String(d.outcome || ''), d.note, me, d.noteOnly === true);
     case 'calls_sync': return callsSync_();
     case 'calls_remove': return callsRemove_(String(d.id || ''));
+    case 'calls_ingest': return callsIngest_(d);
     case 'leads_status': return leadsStatus_();
     case 'leads_key': return leadsSetKey_(String(d.key || ''));
     case 'leads_find': return leadsFind_(d);
@@ -1726,26 +1733,61 @@ function callsSync_() {
   });
   return { ok: true, added: added };
 }
-/* ---------- Bot intake: lets Hermes, grokbot or any agent add a list of prospects ----------
-   The key is made by an owner in the Studio (Calls > Bot key). Only its hash is stored. The key can add numbers and nothing else. */
-function callsKeygen_() {
-  var key = 'rbc_' + Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 16);
-  authProps_().setProperty('CALLS_KEY_HASH', sha256Hex_('calls:' + key));
-  return { ok: true, key: key };
-}
-function callsIngest_(d) {
+/* ---------- Agent keys: let Hermes, grokbot or any tool use the Studio ----------
+   An owner makes named keys in Studio > Agent keys. A key acts like a signed-in salesperson: demos, leads and calls only.
+   It can never reach billing, team, payments, restaurant settings or delete a demo. Only each key's hash is stored. */
+var AGENT_OK = { list: 1, get: 1, save: 1, status: 1, scan: 1, image: 1, updates_list: 1, updates_add: 1,
+  leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1,
+  calls_list: 1, calls_add: 1, calls_log: 1, calls_sync: 1, calls_remove: 1, calls_ingest: 1 };
+function agentList_() { try { var a = JSON.parse(authProps_().getProperty('AGENT_KEYS') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function agentFor_(d) {
   var cache = CacheService.getScriptCache();
-  var fails = Number(cache.get('calls_fail') || 0);
+  var fails = Number(cache.get('agent_fail') || 0);
   if (fails >= 20) return { ok: false, error: 'locked' };
-  var want = authProps_().getProperty('CALLS_KEY_HASH'), key = String(d.key || '');
-  if (!want || !/^rbc_[a-f0-9]{48}$/.test(key) || !sameHex_(sha256Hex_('calls:' + key), want)) {
-    cache.put('calls_fail', String(fails + 1), 900);
-    return { ok: false, error: 'auth' };
+  var key = String(d.key || ''), list = agentList_(), hit = null;
+  if (/^rbk_[a-f0-9]{48}$/.test(key)) {
+    var h = sha256Hex_('agent:' + key);
+    list.forEach(function (k) { if (!hit && sameHex_(k.hash, h)) hit = k; });
   }
+  if (!hit) { cache.put('agent_fail', String(fails + 1), 900); return { ok: false, error: 'auth' }; }
+  var now = Date.now();
+  if (!hit.last || now - new Date(hit.last).getTime() > 5 * 60 * 1000) {   // note when it was last used, at most every 5 minutes
+    var lock = LockService.getScriptLock(); lock.waitLock(5000);
+    try { var cur = agentList_(); cur.forEach(function (k) { if (k.id === hit.id) k.last = new Date(now).toISOString(); }); authProps_().setProperty('AGENT_KEYS', JSON.stringify(cur)); } finally { lock.releaseLock(); }
+  }
+  return { ok: true, user: { email: 'agent:' + hit.id, name: hit.name + ' (agent)', role: 'agent' } };
+}
+function agentKeys_(d, me) {
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var list = agentList_();
+    if (d.action === 'agent_keys') return { ok: true, keys: list.map(function (k) { return { id: k.id, name: k.name, created: k.created, last: k.last || '', by: k.by || '' }; }) };
+    if (d.action === 'agent_key_new') {
+      var name = clip_(d.name, 40);
+      if (!name) return { ok: false, error: 'name', detail: 'Name the key, for example Hermes or grokbot.' };
+      if (list.length >= 20) return { ok: false, error: 'toomany', detail: 'Revoke a key you no longer use first.' };
+      if (list.some(function (k) { return k.name.toLowerCase() === name.toLowerCase(); })) return { ok: false, error: 'dup', detail: 'You already have a key with that name.' };
+      var key = 'rbk_' + Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 16), hash = sha256Hex_('agent:' + key);
+      list.push({ id: hash.slice(0, 8), name: name, hash: hash, created: new Date().toISOString(), last: '', by: me.name || me.email || '' });
+      authProps_().setProperty('AGENT_KEYS', JSON.stringify(list));
+      return { ok: true, key: key, id: hash.slice(0, 8), name: name };
+    }
+    if (d.action === 'agent_key_revoke') {
+      var id = String(d.id || ''), n = list.length;
+      list = list.filter(function (k) { return k.id !== id; });
+      if (list.length === n) return { ok: false, error: 'notfound' };
+      authProps_().setProperty('AGENT_KEYS', JSON.stringify(list));
+      return { ok: true };
+    }
+    return { ok: false, error: 'bad' };
+  } finally { lock.releaseLock(); }
+}
+/* Bulk add: an agent sends a whole list of prospects (also reachable through the normal agent-key gate). */
+function callsIngest_(d) {
   var list = d.prospects;
   if (!Array.isArray(list) || !list.length) return { ok: false, error: 'bad', detail: 'Send a prospects list.' };
   if (list.length > 200) return { ok: false, error: 'toomany', detail: 'Send 200 prospects or fewer at a time.' };
-  var source = clip_(d.source, 40) || 'Bot', added = 0, skipped = 0, bad = [];
+  var source = clip_(d.source, 40) || 'Agent', added = 0, skipped = 0, bad = [];
   list.forEach(function (p, i) {
     p = p && typeof p === 'object' ? p : {};
     var note = clip_([p.note, p.website ? 'Website: ' + clip_(p.website, 120) : ''].filter(String).join(' | '), 300);
