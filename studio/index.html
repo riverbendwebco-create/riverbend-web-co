@@ -162,7 +162,9 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
 .seg input[value="Lost"]:checked+span{background:var(--red);border-color:var(--red)}
 .cr-n{grid-column:1/-1;display:flex;gap:10px;align-items:center}
-.cr-n input{flex:1;height:36px;font-size:.88rem}
+.cr-n{align-items:flex-start}
+.cr-n textarea{flex:1;min-height:36px;font-size:.88rem;line-height:1.45;padding:7px 12px;resize:none;overflow:hidden;font-family:inherit;border:1px solid var(--line,#CBD5E1);border-radius:6px;background:#fff;color:inherit;display:block}
+.cr-n .gone{margin-top:3px}
 .cr-n .gone{background:none;border:0;color:var(--mut);font-size:.8rem;font-weight:700;cursor:pointer;padding:6px}
 .cr-n .gone:hover{color:var(--red)}
 .key-note,.key-new,.bot-key{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
@@ -805,7 +807,10 @@ function callRow(x){
   const radios=CALL_OUT.map(o=>{ const i=el('input',{type:'radio',name:'o-'+x.id,value:o,onclick:()=>logCall(x,o,row)}); i.checked=x.status===o; return el('label',null,i,el('span',{text:o})); });
   const bits=[x.city,x.type,x.source&&x.source!=='Manual'?x.source:''].filter(Boolean).join(' · ');
   const last=x.last?'Called '+whenShort(x.last)+(x.by?' by '+x.by.split(' ')[0]:'')+(x.attempts>1?' · '+x.attempts+' calls':''):'Not called yet';
-  const note=el('input',{class:'i',type:'text',maxlength:'300',placeholder:'Note (optional)','aria-label':'Note for '+x.name,value:x.note||''});
+  const note=el('textarea',{class:'i',rows:'1',maxlength:'300',placeholder:'Note (optional)','aria-label':'Note for '+x.name}); note.value=x.note||'';
+  const fit=()=>{ note.style.height='auto'; note.style.height=note.scrollHeight+2+'px'; };
+  note.addEventListener('input',fit); note.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); note.blur(); } });
+  requestAnimationFrame(fit); setTimeout(fit,120); if(window.ResizeObserver) new ResizeObserver(fit).observe(note);
   note.addEventListener('change',async()=>{ x.note=note.value; if(x.status==='New') return; const r=await api({action:'calls_log',id:x.id,outcome:x.status,note:note.value,noteOnly:true}); toast(r.ok?'Note saved':'Couldn’t save the note',!r.ok); });
   const gone=el('button',{type:'button',class:'gone',onclick:async()=>{ if(!confirm('Remove '+x.name+' from the call list?')) return; const r=await api({action:'calls_remove',id:x.id}); if(r.ok){ calls=calls.filter(c=>c.id!==x.id); renderCalls(); toast('Removed'); } else toast('Couldn’t remove it',true); }},document.createTextNode('Remove'));
   const row=el('div',{class:'cr'+(dialedId===x.id?' dialed':'')},
@@ -818,7 +823,7 @@ function callRow(x){
 let lastLog={id:'',o:'',t:0};
 async function logCall(x,o,row){
   const now=Date.now(); if(lastLog.id===x.id&&lastLog.o===o&&now-lastLog.t<4000) return; lastLog={id:x.id,o,t:now};
-  const noteEl=row.querySelector('.cr-n input');
+  const noteEl=row.querySelector('.cr-n textarea');
   const r=await api({action:'calls_log',id:x.id,outcome:o,note:noteEl?noteEl.value:''});
   if(!r.ok){ toast('Couldn’t save that call',true); renderCalls(); return; }
   x.status=o; x.attempts=(x.attempts||0)+1; x.last=new Date().toISOString(); x.note=noteEl?noteEl.value:x.note; if(dialedId===x.id) dialedId='';
