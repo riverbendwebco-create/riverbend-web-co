@@ -1076,7 +1076,7 @@ function fade(C){
   let openPanel=null;
 
   const stEl=h('span',{class:'fd-st'});
-  const paint=()=>{ const s=fdStatus(C); stEl.className='fd-st '+(s.state||''); stEl.replaceChildren(...(s.label?[h('i'),h('b',null,s.label),s.hrs?h('em',null,s.hrs):null].filter(Boolean):[])); };
+  const paint=()=>{ const s=fdStatus(C); stEl.className='fd-st '+(s.state||''); stEl.replaceChildren(...(s.label?[h('i'),h('b',null,s.label),s.hrs?h('em',null,String(s.hrs).replace(/:00/g,'')):null].filter(Boolean):[])); };
   paint(); setInterval(paint,60000);
   const links=[svc.length?['f-split','Services']:null,own.length?['f-gallery','Work']:null,['f-about','About'],faq.length?['f-faq','FAQ']:null,['f-visit','Visit']].filter(Boolean);
   const nav=h('header',{class:'fd-nav'},h('div',{class:'fd-nav-in'},
@@ -1190,7 +1190,7 @@ function fade(C){
 
   /* visit: week strip over a real map */
   const mapQ=encodeURIComponent([C.name,C.addr,C.city].filter(Boolean).join(', '));
-  const short=v=>{ const t=String(v||'').trim(); if(!t) return ['Closed','']; if(/appoint/i.test(t)) return ['By','appt.']; const m=t.match(/(\d{1,2}(?::\d{2})?\s*[ap]m)\s*(?:-|to|–)\s*(\d{1,2}(?::\d{2})?\s*[ap]m)/i); return m?[m[1].replace(/\s/g,''),m[2].replace(/\s/g,'')]:[t,'']; };
+  const short=v=>{ const t=String(v||'').trim(); if(!t) return ['Closed','']; if(/appoint/i.test(t)) return ['By','appt.']; const m=t.match(/(\d{1,2}(?::\d{2})?\s*[ap]m)\s*(?:-|to|–)\s*(\d{1,2}(?::\d{2})?\s*[ap]m)/i); return m?[(x=>x.replace(/\s/g,'').replace(/:00/,'').replace(/([ap]m)/i,' $1').toUpperCase())(m[1]),(x=>x.replace(/\s/g,'').replace(/:00/,'').replace(/([ap]m)/i,' $1').toUpperCase())(m[2])]:[t,'']; };
   const visit=h('section',{class:'fd-visit',id:'f-visit'},
     C.addr?h('div',{class:'fd-map'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'})):null,
     h('div',{class:'fd-wrap fd-vwrap'},h('div',{class:'fd-vcard'},
