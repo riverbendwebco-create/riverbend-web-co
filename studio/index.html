@@ -227,6 +227,11 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .style-opt.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,82,204,.12)}
 .style-opt .sw{display:flex;gap:4px;margin-bottom:10px}
 .style-opt .sw i{width:18px;height:18px;border-radius:5px;display:block}
+.types{grid-template-columns:repeat(5,1fr);gap:10px}
+.types .style-opt{padding:12px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+.types .style-opt em{display:block;margin-top:6px;font-style:normal;font-size:.72rem;font-weight:700;color:#92400E}
+.generic{margin:0 0 16px}.generic summary{cursor:pointer;color:var(--mut);font-size:.84rem;font-weight:600;margin-bottom:10px}
+.lbl-row{font-size:.78rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
 .hours{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;align-items:center}
 .hours span{font-weight:600;font-size:.9rem}
 .rows{display:flex;flex-direction:column;gap:10px}
@@ -316,6 +321,7 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
 @media (max-width:640px){
   .grid2,.grid3{grid-template-columns:1fr}
   .styles{grid-template-columns:1fr}
+  .types{grid-template-columns:1fr 1fr}
   .row{grid-template-columns:1fr 90px}
   .row .r-group{grid-column:1/-1}
   .row .row-tools{grid-column:1/-1;justify-content:flex-end}
@@ -464,13 +470,16 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
         <form id="edForm" autocomplete="off" novalidate>
           <div class="panel" id="p-basics">
             <h2>Business</h2>
-            <p class="sub">Pick a starting style. Everything else is theirs.</p>
+            <p class="sub">Pick the kind of business. It sets the layout, starter wording and photos. Everything else is theirs.</p>
+            <div class="lbl-row">Business type</div>
+            <div class="styles types" id="types"></div>
+            <details class="generic" id="generic"><summary>Generic styles</summary>
             <div class="styles" id="styles">
               <button type="button" class="style-opt" data-style="pub"><div class="sw"><i style="background:#0B0B0D"></i><i style="background:#F59E0B"></i><i style="background:#DC2626"></i></div><b>Pub &amp; Sports Bar</b><small>Bold, loud, open tonight</small></button>
               <button type="button" class="style-opt" data-style="lounge"><div class="sw"><i style="background:#14110F"></i><i style="background:#C9A15A"></i><i style="background:#F5EFE6"></i></div><b>Lounge &amp; Eatery</b><small>Moody, upscale, experience</small></button>
               <button type="button" class="style-opt" data-style="trade"><div class="sw"><i style="background:#F8FAFC"></i><i style="background:#0052CC"></i><i style="background:#16A34A"></i></div><b>Service &amp; Trade</b><small>Clean, trust-first, estimates</small></button>
               <button type="button" class="style-opt" data-style="western"><div class="sw"><i style="background:#FFFFFF;border:1px solid #CBD5E1"></i><i style="background:#1D2B53"></i><i style="background:#B22234"></i></div><b>Western Saloon</b><small>Light, country, smokehouse</small></button>
-            </div>
+            </div></details>
             <div class="grid2">
               <div class="fg"><label class="f" for="name">Business name</label><input class="i" id="name" maxlength="80" required></div>
               <div class="fg"><label class="f" for="category">Type of business <small>(shown on site)</small></label><input class="i" id="category" maxlength="60" placeholder="Sports bar, Bakery, Roofing"></div>
@@ -479,6 +488,11 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
             <div class="fg"><label class="f" for="about">About <small>(a few sentences in their voice)</small></label><textarea class="i" id="about" maxlength="1200"></textarea></div>
           </div>
 
+          <div class="panel hidden" id="p-layout">
+            <h2>Layout details</h2>
+            <p class="sub">This layout needs a couple of facts from the business. Use only what is true.</p>
+            <div class="grid2" id="layoutFields"></div>
+          </div>
           <div class="panel" id="p-contact">
             <h2>Contact &amp; location</h2>
             <p class="sub">Used for the Call and Directions buttons.</p>
@@ -605,6 +619,64 @@ const PRESETS={
   western:['1759373247456-49cc5f02b408','1786206570633-c0907e1003a6','1759373203258-fb412835de5a','1761712826031-6456b87bd811'],
   trade:['1632759145351-1d592919f522','1635424824849-1b09bdcc55b1','1576446470246-499c738d1c8e','1594233078955-e1f73a02ebb2']
 };
+/* Business types. Each one picks a layout (style + variant), starter wording, starter list and photo.
+   Starter wording is neutral: no prices, ratings, licenses or claims. Everything is replaced by the real business. */
+const L=(g,names,d)=>names.map((n,i)=>({group:g,name:n,price:'',desc:i===0&&d?d:''}));
+const INDUSTRIES=[
+  {id:'restaurant',name:'Restaurant',sub:'Menu, hours and reservations',sw:['#14110F','#C9A15A','#F5EFE6'],style:'lounge',variant:'osteria',hero:PRESETS.lounge[1],
+   cat:'Restaurant',tag:'Fresh food, made to order.',about:'A neighborhood restaurant serving food made fresh every day. Stop in for lunch or dinner, or call ahead for a table.',
+   items:[].concat(L('Starters',['House salad','Soup of the day','Garlic bread']),L('Mains',['Chef special','Pasta of the day','Grilled chicken']),L('Desserts',['Dessert of the day']))},
+  {id:'bar',name:'Bar & Grill',sub:'Drinks, food and events',sw:['#FFFFFF','#1D2B53','#B22234'],style:'western',variant:'trail',hero:PRESETS.western[0],
+   cat:'Bar and grill',tag:'Cold drinks and good food.',about:'A neighborhood bar and grill with cold drinks, a full kitchen and a regular crowd. Stop in tonight.',
+   items:[].concat(L('Starters',['Wings','Loaded fries','Pretzel bites']),L('Burgers',['Classic burger','Bacon cheeseburger']),L('Drinks',['Draft beer','Cocktails']))},
+  {id:'realtor',name:'Real Estate',sub:'Listings, areas and contact',sw:['#F8FAFC','#0F172A','#0052CC'],style:'trade',variant:'realty',hero:PRESETS.trade[0],svc:true,
+   fields:[{k:'brokerage',label:'Brokerage',ph:'The company the agent is licensed under'},{k:'areas',label:'Towns served',ph:'Dubuque, Asbury, Peosta'}],
+   cat:'Real estate agent',tag:'Helping you buy and sell with a local agent.',about:'A local real estate agent helping buyers and sellers across the area. Reach out to talk about your plans.',items:[]},
+  {id:'painting',name:'Painting & Drywall',sub:'Services, projects and estimates',sw:['#F8FAFC','#0052CC','#0B1220'],style:'western',variant:'welborn',hero:PRESETS.trade[1],svc:true,
+   cat:'Painting contractor',tag:'Fresh paint. Flawless walls.',about:'{name} paints and finishes homes and businesses. Call or text about your project to set up an estimate.',
+   items:[].concat(L('Drywall',['Drywall hanging','Taping and finishing','Basements and additions'],'Hanging and finishing for homes and businesses.'),L('Repairs',['Cracks and nail pops','Holes and dents','Water-stained ceilings'],'Fix the cracks, holes and stains.'),L('Interior paint',['Walls, trim and ceilings','Cabinets and doors','Accent walls'],'Clean, careful work inside the home.'),L('Exterior paint',['Siding and trim','Decks and fences','Storefronts and offices'],'Siding, trim, storefronts and offices.')),
+   x:{industry:'painting',finder:false,svcTitle:'Pick your finish',svcSub:'Tell us what you need painted or repaired.',workTitle:'Our work',workSub:'Photos from recent jobs.',aboutTitle:'One crew. Careful work.',ctTitle:'Tell us about your walls.',ctText:'Call or text about your project and we will set up an estimate.',strip:'Residential and commercial',
+      faq:[{q:'What do you do?',a:'We paint and finish interiors and exteriors for homes and businesses.'},{q:'How do I get an estimate?',a:'Call or text {phone} with what you need done and a few photos.'},{q:'Where do you work?',a:'{city} and the surrounding area.'}]}},
+  {id:'salon',name:'Salon',sub:'Services, stylists and booking',sw:['#14110F','#C9A15A','#F5EFE6'],style:'lounge',hero:PRESETS.lounge[0],basic:true,svc:true,
+   cat:'Hair salon',tag:'Hair, color and style.',about:'A neighborhood salon for cuts, color and styling. Call or stop in to book your visit.',
+   items:[].concat(L('Hair',['Women’s cut','Men’s cut','Blowout and style']),L('Color',['Color','Highlights','Toner']),L('Treatments',['Conditioning treatment']))},
+  {id:'barber',name:'Barbershop',sub:'Cuts, shaves and walk-ins',sw:['#0B0B0D','#F59E0B','#DC2626'],style:'pub',hero:PRESETS.pub[2],basic:true,svc:true,
+   cat:'Barbershop',tag:'Sharp cuts. Clean shaves.',about:'A neighborhood barbershop for cuts, fades and shaves. Walk in or call ahead.',
+   items:[].concat(L('Haircuts',['Haircut','Fade','Kids’ cut']),L('Shaves and beards',['Beard trim','Hot towel shave','Line up']))},
+  {id:'tattoo',name:'Tattoo Shop',sub:'Artists, styles and booking',sw:['#0B0B0D','#DC2626','#F5F5F4'],style:'pub',hero:PRESETS.pub[3],basic:true,svc:true,
+   cat:'Tattoo studio',tag:'Custom tattoos by local artists.',about:'A tattoo studio for custom designs, flash and cover-ups. Reach out to talk through your idea.',
+   items:[].concat(L('Tattoos',['Custom designs','Flash pieces','Cover-ups','Touch-ups']))},
+  {id:'lawn',name:'Lawn Care',sub:'Mowing, cleanup and estimates',sw:['#F8FAFC','#16A34A','#0F172A'],style:'trade',hero:PRESETS.trade[2],basic:true,svc:true,
+   cat:'Lawn care',tag:'A lawn you are proud of.',about:'Lawn care for homes and businesses: mowing, cleanup and seasonal work. Call or text for an estimate.',
+   items:[].concat(L('Lawn',['Mowing and trimming','Edging','Fertilizing']),L('Seasonal',['Spring cleanup','Fall cleanup','Mulching']))},
+  {id:'hvac',name:'HVAC',sub:'Heating, cooling and service calls',sw:['#F8FAFC','#0052CC','#DC2626'],style:'trade',hero:PRESETS.trade[3],basic:true,svc:true,
+   cat:'Heating and cooling',tag:'Heating and cooling, done right.',about:'Heating and cooling service for homes and businesses. Call for repairs, tune-ups and installs.',
+   items:[].concat(L('Cooling',['AC repair','AC installation','AC tune-up']),L('Heating',['Furnace repair','Furnace installation','Furnace tune-up']),L('Indoor air',['Thermostats','Air filters']))},
+  {id:'plumbing',name:'Plumbing',sub:'Repairs, drains and installs',sw:['#F8FAFC','#0052CC','#0B1220'],style:'trade',hero:PRESETS.trade[0],basic:true,svc:true,
+   cat:'Plumbing',tag:'Plumbing repairs, done right.',about:'Plumbing service for homes and businesses. Call for leaks, drains, water heaters and fixtures.',
+   items:[].concat(L('Repairs',['Leak repair','Drain cleaning','Clogged toilets']),L('Water heaters',['Water heater repair','Water heater installation']),L('Fixtures',['Faucets and sinks','Toilets','Garbage disposals']))}
+];
+const indOf=id=>INDUSTRIES.find(t=>t.id===id);
+const fillTok=(v,d)=>typeof v==='string'?v.replace(/\{name\}/g,d.name||'').replace(/\{phone\}/g,d.phone||'our number').replace(/\{city\}/g,d.city||'our area'):Array.isArray(v)?v.map(i=>fillTok(i,d)):(v&&typeof v==='object')?Object.fromEntries(Object.entries(v).map(([k,i])=>[k,fillTok(i,d)])):v;
+/* Build the layout settings (x) from the form, so the team only edits the normal fields */
+function compileX(t,d){
+  const x=fillTok(JSON.parse(JSON.stringify(t.x||{})),d); x.industry=t.id;
+  if(t.id==='painting'){
+    const g=[],m={}; (d.items||[]).forEach(i=>{ const k=i.group||'Services'; if(!m[k]){ m[k]={g:k,d:'',t:[]}; g.push(m[k]); } if(!m[k].d&&i.desc) m[k].d=i.desc; m[k].t.push(i.name); });
+    x.svc=g.map(o=>({g:o.g,d:o.d||'',t:o.t.join('|')})); x.band=g.map(o=>o.g).slice(0,6);
+    x.short=(d.name||'').split(/\s+/)[0]||''; x.headline=String(d.tagline||'').replace(/([.!?])\s+/g,'$1|');
+  }
+  if(t.id==='realtor'){
+    x.brokerage=lx('brokerage'); x.legalName=d.name||''; x.officeCity=d.city||''; x.areas=lx('areas').split(',').map(a=>a.trim()).filter(Boolean).slice(0,12); x.follow={};
+  }
+  return x;
+}
+const lx=k=>{ const e=document.getElementById('lx-'+k); return e?e.value.trim():''; };
+function renderLayoutFields(t,x){
+  const p=$('#p-layout'), box=$('#layoutFields'); box.replaceChildren();
+  const f=(t&&t.fields)||[]; p.classList.toggle('hidden',!f.length);
+  f.forEach(o=>{ const v=Array.isArray((x||{})[o.k])?x[o.k].join(', '):((x||{})[o.k]||''); box.append(el('div',{class:'fg'},el('label',{class:'f',for:'lx-'+o.k,text:o.label}),el('input',{class:'i',id:'lx-'+o.k,maxlength:'120',placeholder:o.ph,value:v}))); });
+}
 const $=s=>document.querySelector(s);
 const el=(tag,props,...kids)=>{const n=document.createElement(tag);if(props)for(const k in props){if(k==='class')n.className=props[k];else if(k==='text')n.textContent=props[k];else if(k.startsWith('on'))n.addEventListener(k.slice(2),props[k]);else n.setAttribute(k,props[k]);}kids.flat().forEach(c=>c&&n.append(c));return n;};
 const svgUse=id=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','16');s.setAttribute('height','16');const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+id);s.append(u);return s;};
@@ -943,7 +1015,7 @@ function openDemo(slug){ window.open(freshUrl(slug),'_blank','noopener'); }
 async function copyLink(slug){ try{ await navigator.clipboard.writeText(demoUrl(slug)); toast('Demo link copied'); }catch(_){ prompt('Copy this link:',demoUrl(slug)); } }
 
 /* ---------- Editor ---------- */
-function blank(){ return {name:'',style:'pub',category:'',tagline:'',about:'',address:'',city:'Dubuque, IA',phone:'',email:'',website:'',hours:['','','','','','',''],items:[],specials:[],colors:{primary:'',accent:''},heroPreset:PRESETS.pub[0],social:{facebook:'',instagram:''},logo:'',hero:'',private:{contact:'',contactPhone:'',notes:'',status:'Draft'}}; }
+function blank(){ return {name:'',style:'lounge',category:'',tagline:'',about:'',address:'',city:'Dubuque, IA',phone:'',email:'',website:'',hours:['','','','','','',''],items:[],specials:[],colors:{primary:'',accent:''},heroPreset:PRESETS.lounge[0],social:{facebook:'',instagram:''},logo:'',hero:'',private:{contact:'',contactPhone:'',notes:'',status:'Draft'}}; }
 
 async function edit(slug){
   $('#listView').classList.add('hidden'); $('#editView').classList.remove('hidden');
@@ -963,6 +1035,7 @@ function loadEditor(d){
   const h=$('#hours'); h.replaceChildren(); DAYS.forEach((day,i)=>{ h.append(el('span',{text:day}),el('input',{class:'i',maxlength:'60','data-day':String(i),placeholder:i<5?'11am - 10pm':'Closed',value:(d.hours||[])[i]||'','aria-label':day+' hours'})); });
   $('#items').replaceChildren(); (d.items||[]).forEach(addItem);
   $('#specials').replaceChildren(); (d.specials||[]).forEach(addSpecial);
+  cur.industry=(d.x&&d.x.industry)||''; renderLayoutFields(indOf(cur.industry),d.x); cur.xTpl=(indOf(cur.industry)||{}).x?indOf(cur.industry):null;
   setStyle(d.style||'pub',true);
   setColors((d.colors||{}).primary,(d.colors||{}).accent);
   setThumb('logo',d.logo); setThumb('hero',d.hero);
@@ -980,17 +1053,45 @@ function setDirty(v){ dirty=v; const s=$('#saveState'); s.classList.toggle('dirt
 $('#edForm').addEventListener('input',()=>setDirty(true));
 window.addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
 
-function setStyle(s,quiet){
+function setStyle(s,quiet,keep){
   cur.style=s;
-  document.querySelectorAll('.style-opt').forEach(b=>b.classList.toggle('on',b.dataset.style===s));
-  const trade=s==='trade';
-  $('#itemsTitle').textContent=trade?'Services':'Menu'; $('#navItems').textContent=trade?'Services':'Menu';
-  $('#itemsSub').textContent=trade?'List what they do, like Roof Replacement or Storm Repair. Price can say Free estimate.':'Group items by section, like Burgers or Drinks. Price is optional.';
-  $('#addItem').querySelector('span').textContent=trade?'Add service':'Add item';
+  if(!quiet&&!keep&&cur.variant){ cur.variant=''; cur.x={}; cur.xTpl=null; cur.industry=''; renderLayoutFields(null); }
+  markType();
+  document.querySelectorAll('#styles .style-opt').forEach(b=>b.classList.toggle('on',b.dataset.style===s));
+  const ind=indOf(cur.industry); setItemsLabels(s==='trade'||!!(ind&&ind.svc));
   if(!quiet){ renderPresets(PRESETS[s][0]); if(!colorsCustom) setColors('',''); setDirty(true); }
 }
-document.querySelectorAll('.style-opt').forEach(b=>b.addEventListener('click',()=>setStyle(b.dataset.style)));
+document.querySelectorAll('#styles .style-opt').forEach(b=>b.addEventListener('click',()=>setStyle(b.dataset.style)));
 
+const swHtml=a=>a.map(c=>'<i style="background:'+c+(c==='#FFFFFF'||c==='#F8FAFC'?';border:1px solid #CBD5E1':'')+'"></i>').join('');
+function renderTypes(){
+  const box=$('#types'); box.replaceChildren();
+  INDUSTRIES.forEach(t=>{
+    const b=el('button',{type:'button',class:'style-opt','data-type':t.id}); b.innerHTML='<div class="sw">'+swHtml(t.sw)+'</div>';
+    b.append(el('b',{text:t.name}),el('small',{text:t.sub})); if(t.basic) b.append(el('em',{text:'Basic layout for now'}));
+    b.addEventListener('click',()=>setIndustry(t.id)); box.append(b);
+  });
+}
+function markType(){ document.querySelectorAll('#types .style-opt').forEach(b=>b.classList.toggle('on',b.dataset.type===(cur&&cur.industry))); }
+function setIndustry(id){
+  const t=indOf(id); if(!t) return;
+  cur.industry=id; cur.variant=t.variant||''; cur.xTpl=t.x?t:null; cur.x={industry:id};
+  setStyle(t.style,true,true);
+  /* fill only what is still empty, so typed details are never overwritten */
+  const fill=(k,val)=>{ const e=$('#'+k); if(!e.value.trim()) e.value=fillTok(val,{name:$('#name').value.trim(),phone:$('#phone').value.trim(),city:$('#city').value.trim()}); };
+  fill('category',t.cat); fill('tagline',t.tag); fill('about',t.about);
+  if(!document.querySelector('#items .row')) t.items.forEach(addItem);
+  if(!colorsCustom) setColors('','');
+  renderPresets(t.hero);
+  const uses=cur.style==='trade'||t.svc; setItemsLabels(uses);
+  renderLayoutFields(t,cur.x); markType(); setDirty(true);
+}
+function setItemsLabels(svc){
+  $('#itemsTitle').textContent=svc?'Services':'Menu'; $('#navItems').textContent=svc?'Services':'Menu';
+  $('#itemsSub').textContent=svc?'List what they do, like Roof Replacement or Storm Repair. Price can say Free estimate.':'Group items by section, like Burgers or Drinks. Price is optional.';
+  $('#addItem').querySelector('span').textContent=svc?'Add service':'Add item';
+}
+renderTypes();
 let colorsCustom=false;
 function setColors(p,a){
   const def=STYLE_COLORS[cur.style||'pub'];
@@ -1136,7 +1237,7 @@ async function shrink(file,maxW,type,q){
 
 function collect(){
   const v=id=>$('#'+id).value.trim();
-  return {
+  const out={
     name:v('name'),style:cur.style,category:v('category'),tagline:v('tagline'),about:$('#about').value.trim(),
     address:v('address'),city:v('city'),phone:v('phone'),email:v('email'),website:v('website'),
     hours:DAYS.map((_,i)=>$('[data-day="'+i+'"]').value.trim()),
@@ -1148,6 +1249,10 @@ function collect(){
     social:{facebook:v('facebook'),instagram:v('instagram')},
     private:{contact:v('pContact'),contactPhone:v('pPhone'),notes:$('#pNotes').value.trim(),status:$('#pStatus').value}
   };
+  const t=indOf(cur.industry);
+  if(t){ out.variant=t.variant||''; out.x=compileX(t,out); }
+  else if(cur.variant===''&&cur.x&&Object.keys(cur.x).length===0){ out.variant=''; out.x={}; }
+  return out;
 }
 
 $('#edForm').addEventListener('submit',async e=>{
@@ -1155,6 +1260,7 @@ $('#edForm').addEventListener('submit',async e=>{
   const demo=collect();
   if(!demo.name){ toast('Add the business name first',true); $('#name').focus(); return; }
   for(const k of ['website','facebook','instagram']){ const val=k==='website'?demo.website:demo.social[k]; if(val&&!/^https?:\/\//i.test(val)){ toast('Links need to start with https://',true); $('#'+k).focus(); return; } }
+  if(cur.industry==='realtor'&&!lx('brokerage')){ toast('Add the agent\u2019s brokerage first',true); $('#lx-brokerage').focus(); return; }
   const b=$('#saveBtn'); b.disabled=true; b.textContent='Saving…';
   const r=await api(Object.assign({action:'save',slug:cur.slug||'',demo},pending.logo?{logo:pending.logo}:{},pending.hero?{hero:pending.hero}:{},pending.removeLogo?{removeLogo:true}:{},pending.removeHero?{removeHero:true}:{}));
   b.disabled=false; b.textContent='Save demo';
