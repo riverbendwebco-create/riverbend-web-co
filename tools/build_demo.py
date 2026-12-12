@@ -5600,7 +5600,7 @@ body.t-mk{background:#fff;padding-bottom:0}
 .fd-hero{background:#0a0a0a}
 .fd-hero-ph{width:51.8%;right:0;top:0;bottom:calc(150*var(--u));opacity:1;background-image:url(/demo/img/fade/hero-p.webp)!important;background-size:cover;background-position:center top}
 .fd-hero-ph::after{background:linear-gradient(90deg,#0a0a0a 0%,rgba(10,10,10,.55) 14%,rgba(10,10,10,0) 40%),linear-gradient(0deg,#0a0a0a 0%,rgba(10,10,10,0) 24%)}
-.fd-hero-in{min-height:0;padding:calc(62*var(--u)) calc(50*var(--u)) 0 calc(56*var(--u));display:block}
+.fd-hero-in{min-height:0;padding:calc(104*var(--u)) calc(50*var(--u)) 0 calc(56*var(--u));display:block}
 .fd-hero-t{max-width:none}
 .fd-hero .fd-kick{position:relative;display:block;background:none;box-shadow:none;padding:0 0 calc(22*var(--u));margin:0 0 calc(12*var(--u));color:#fff;font-size:calc(17*var(--u));font-weight:600;letter-spacing:.32em;border-radius:0}
 .fd-hero .fd-kick::after{content:"";position:absolute;left:0;bottom:0;width:calc(70*var(--u));height:calc(4*var(--u));background:var(--rd)}
@@ -5727,6 +5727,7 @@ body.t-mk{background:#fff;padding-bottom:0}
 .fd-nav .fd-btn.red.sm{width:calc(122*var(--u))}
 .fd-hero .fd-kick{font-size:calc(21*var(--u));font-weight:800;letter-spacing:.3em;color:#fff;text-shadow:0 0 18px rgba(214,40,52,.75),0 1px 2px #000;padding-bottom:calc(26*var(--u))}
 .fd-hero .fd-kick::after{width:calc(96*var(--u));height:calc(5*var(--u));box-shadow:0 0 12px rgba(214,40,52,.8)}
+.fd-hero .fd-hero-t{padding-top:calc(70*var(--u))}
 @media (prefers-reduced-motion:reduce){.fd-marq-track{animation:none}}
 }
 /* ---- Fade Babe marketing page ---- */
