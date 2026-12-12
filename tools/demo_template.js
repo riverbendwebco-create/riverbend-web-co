@@ -514,19 +514,26 @@ function trailhead(C){
       h('ol',null,steps.map((t,k)=>h('li',null,h('b',null,String(k+1)),h('span',null,t)))),
       h('div',{class:'hl-acts'},f.note?h('p',{class:'hl-note'},f.note):null,okUrl(f.link)?h('a',{class:'hl-btn hl-line hl-sm',href:f.link,target:'_blank',rel:'noopener'},f.linkText||'Contest rules'):null)):null):null;
 
-  /* menu: category chips, rider picks, then a two-column board */
+  /* menu: sunset header, rider-pick photo strip, icon tabs, parchment board */
   let menu=null;
   if(C.items.length){
-    const board=h('div',{class:'hl-board2'});
-    const show=k=>{ board.replaceChildren(...G.map[k].map(i=>h('div',{class:'hl-mi'+(i.photo?' has':'')},
+    const MI={basket:'<path d="M4 9h16l-1.500 10h-13zM8 9l3-5M16 9l-3-5M9 13v3M12 13v3M15 13v3"/>',burger:'<path d="M4 11a8 6 0 0 1 16 0zM3 14h18M4 17h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>',sand:'<path d="M3 17l9-10 9 10zM6 13h12M3 20h18"/>',salad:'<path d="M4 12h16a8 7 0 0 1-16 0zM8 12c0-3 2-5 4-5s4 2 4 5M12 7c0-2 1-3 2-4"/>',pizza:'<path d="M3 5c6-3 12-3 18 0L12 21zM9 10h.01M14 9h.01M12 14h.01"/>',sauce:'<path d="M4 11h16a8 7 0 0 1-16 0zM5 11c1-3 4-4 7-4s6 1 7 4"/>'};
+    const catIc=n=>/burger/i.test(n)?MI.burger:/sandwich|wrap/i.test(n)?MI.sand:/salad/i.test(n)?MI.salad:/pizza/i.test(n)?MI.pizza:/sauce|dip/i.test(n)?MI.sauce:/appet|starter/i.test(n)?MI.basket:IC.fork;
+    const board=h('div',{class:'hl-board3'});
+    const mi=i=>h('div',{class:'hl-mi'+(i.photo?' has':'')},
       i.photo?bg(h('div',{class:'hl-mi-p ph'}),i.photo):null,
-      h('div',{class:'hl-mi-t'},h('div',{class:'r'},h('b',null,i.name),i.price?h('span',null,i.price):null),i.desc?h('p',null,heat(i.desc)):null)))); };
-    const chips=h('div',{class:'hl-chips'},G.names.slice(0,8).map((k,ix)=>{ const bt=h('button',{type:'button',class:ix?null:'on'},k); bt.addEventListener('click',()=>{ chips.querySelectorAll('button').forEach(x=>x.classList.remove('on')); bt.classList.add('on'); show(k); }); return bt; }));
+      h('div',{class:'hl-mi-t'},h('div',{class:'r'},h('b',null,i.name),i.price?h('span',null,i.price):null),i.desc?h('p',null,heat(i.desc)):null));
+    const show=k=>{ const list=G.map[k], half=Math.ceil(list.length/2);
+      board.replaceChildren(h('h3',{class:'hl-cat'},k),h('div',{class:'hl-cols'},[list.slice(0,half),list.slice(half)].filter(x=>x.length).map(col=>h('div',{class:'hl-col'},col.map(mi))))); };
+    const tabs=h('div',{class:'hl-tabs3',role:'tablist'},G.names.slice(0,8).map((k,ix)=>{ const bt=h('button',{type:'button',class:ix?null:'on'},hlIc(catIc(k)),h('span',null,k)); bt.addEventListener('click',()=>{ tabs.querySelectorAll('button').forEach(x=>x.classList.remove('on')); bt.classList.add('on'); show(k); }); return bt; }));
     show(G.names[0]);
     const picks=pickFavs(C);
-    menu=sec('w-menu','hl-menu',utvArt(),head('Food and drinks','The Menu',openNow?'Kitchen and bar open today '+C.today:null),
-      picks.length?h('div',{class:'hl-picks'},h('small',null,'Rider picks'),picks.map((i,ix)=>h('article',null,bg(h('div',{class:'ph'}),C.itemPic(i)||C.venue(ix)),h('div',null,h('b',null,i.name),i.group&&i.group!=='Menu'?h('span',null,i.group):null)))):null,
-      chips,board);
+    secN++;
+    menu=h('section',{class:'hl-sec hl-menu rv',id:'w-menu'},h('div',{class:'hl-mscene','aria-hidden':'true'}),
+      h('div',{class:'hl-mhead'},h('div',{class:'hl-mkick'},h('i'),h('span',null,'Food & drinks'),h('i')),h('h2',null,'Our Menu'),
+        openNow?h('p',{class:'hl-msub'},hlIc(IC.fork),'Kitchen and bar open today '+C.today):null),
+      picks.length?h('div',{class:'hl-strip3'},picks.map((i,ix)=>h('figure',null,bg(h('div',{class:'ph'}),C.itemPic(i)||C.venue(ix)),h('figcaption',null,h('b',null,i.name),i.group&&i.group!=='Menu'?h('span',null,i.group):null)))):null,
+      tabs,board);
   }
 
   /* photo mosaic */
