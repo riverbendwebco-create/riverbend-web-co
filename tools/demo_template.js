@@ -115,6 +115,7 @@ function build(d){
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='overflow'){ document.body.className='t-of'; const pg=overflow(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='countryheights'){ document.body.className='t-ch'; const pg=countryheights(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='trackside'){ document.body.className='t-ts'; const pg=trackside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -3780,6 +3781,103 @@ function mecca(C){
   const foot=h('footer',{class:'mc-foot'},h('div',{class:'mc-wrap mc-foot-in'},h('b',null,'MECCA CAFE'),h('span',null,[C.addr,'West Harrison, IN 47060'].join(', ')),C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',null,'Open every day, '+mcLbl(C.hours[0]||''))));
   return h('div',{class:'mc'},nav,h('main',null,hero,says,hrs,visit,hello),foot);
 }
+const OF_MENU=[
+  {t:'Sandwiches and paninis',note:'Every sandwich comes with a side: chips, grapes, apple, coleslaw, potato salad or pasta salad. Carryout adds 25 cents.',items:[
+    ['Breakfast Panini','Scrambled egg, meat and cheese','from $1.50'],['Barbecue Pulled Pork','Cranberry BBQ sauce. Slider $1.50','$4.00'],['Meatball Panini','Tomato or BBQ sauce, parmesan. Slider $1.50','$3.00'],['Chicken Salad','Chicken, celery, grapes and apple. Slider $1.50','$3.00'],['Caprese','Provolone, tomato and basil pesto','$2.50'],['Ultimate Fall','Ham, cheese and apple slices on swirl bread','$3.50'],['Overflow Club','Turkey, ham, bacon, Swiss, lettuce and tomato','$6.00'],['Corned Beef','','$4.00'],['Reuben','Corned beef, Swiss, sauerkraut and Russian dressing','$5.00'],['Turkey Reuben','Turkey, Swiss, sauerkraut and Russian dressing','$3.50'],['Cheeseburger','Swiss, provolone or cheddar','$3.75'],['Hamburger','100% Angus beef','$3.50'],['Hot Dog','','$1.00'],['Cuban','Ham, pulled pork, Swiss, pickles and spicy mustard','$5.50'],['Overflow Panini','Build your own','Price varies']]},
+  {t:'Homemade soups',note:'Prices are bowl / cup.',items:[['Chili','','$4.25 / $2.50'],['Brunswick Stew','','$4.25 / $2.50'],['Stuffed Pepper Soup','','$4.25 / $2.50'],['French Onion','','$4.25 / $2.50'],['Cream of Potato with Pulled Pork','','$3.75 / $1.90'],['Vegetarian Vegetable','','$1.75 / $1.00'],['Vegetarian Black Bean','','$1.75 / $1.00'],['Tomato Basil','','$1.75 / $1.00'],['Cream of Potato and Leek','','$1.75 / $1.00']]},
+  {t:'Salads',note:'',items:[['House Salad','','$2.00'],['Chef’s Salad','House salad with meat and cheese','from $3.75']]},
+  {t:'Coffee and espresso',note:'Prices are small / large where there are two sizes.',items:[['Coffee','','$0.75'],['Espresso','','$1.50'],['Americano','','$1.50'],['Cappuccino','','$3.00 / $3.50'],['Latte','','$3.00 / $3.50'],['Mocha','','$3.50 / $4.00'],['Hot Chocolate','','$2.00 / $2.50'],['Steamer','','$3.00 / $3.50'],['Milk','','$1.00'],['Hot or Iced Tea','','$0.75'],['Canned Soda','','$0.75']]},
+  {t:'Whole bean coffee',note:'$15.00 a pound.',items:[['Breakfast Blend','Light roast, Guatemalan and Ethiopian',''],['Ethiopian','Light roast, berry notes',''],['Costa Rica','Medium roast, citrus notes',''],['Brazil','Medium roast, nutty',''],['Honduran','Medium roast',''],['Campfire','Dark roast, smoky',''],['Mexican Dark','Dark roast, low acid','']]}
+];
+const OF_TABS=[['Sandwiches',[0]],['Soups and salads',[1,2]],['Coffee',[3]],['Whole bean',[4]]];
+function ofClock(){ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()); let H=+p.find(q=>q.type==='hour').value; if(H===24) H=0; const M=+p.find(q=>q.type==='minute').value; const wd=p.find(q=>q.type==='weekday').value; return {ix:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(wd),min:H*60+M}; }
+function ofSeo(C){
+  const x=C.x||{}, name='Overflow Cafe';
+  const title='Overflow Cafe | Nonprofit Coffee Shop and Eatery in Cambridge, Maryland';
+  const desc='Overflow Cafe is a volunteer-run nonprofit coffee shop and eatery at 400 Muir Street in Cambridge, Maryland, a ministry of Sunnyside Alliance Church. Homemade soups, sandwiches and coffee at very low prices. Open Tuesday to Friday, 8am to 4pm. Call '+C.phoneTxt+'.';
+  document.title=title;
+  const meta=(a,k,v)=>{ let m=document.head.querySelector('meta['+a+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(a,k); document.head.append(m); } m.setAttribute('content',v); };
+  meta('name','description',desc); meta('property','og:title',title); meta('property','og:description',desc); meta('property','og:type','restaurant'); meta('property','og:site_name',name); meta('name','geo.region','US-MD'); meta('name','geo.placename','Cambridge');
+  const f=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'); const days=[];
+  DAYS.forEach((d,i)=>{ const w=mcParse(C.hours[i]); if(w) days.push({'@type':'OpeningHoursSpecification',dayOfWeek:d,opens:f(w[0]),closes:f(w[1]%1440)}); });
+  const ld={'@context':'https://schema.org','@type':'CafeOrCoffeeShop',name,description:desc,telephone:C.tel?C.tel.replace('tel:',''):undefined,priceRange:'$',servesCuisine:['Soup','Sandwiches','Coffee'],
+    address:{'@type':'PostalAddress',streetAddress:C.addr,addressLocality:'Cambridge',addressRegion:'MD',postalCode:String(x.zip||'21613'),addressCountry:'US'},
+    aggregateRating:x.rating&&x.ratingCount?{'@type':'AggregateRating',ratingValue:String(x.rating),reviewCount:String(x.ratingCount)}:undefined,
+    openingHoursSpecification:days.length?days:undefined};
+  let s=document.getElementById('of-ld'); if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id='of-ld'; document.head.append(s); } s.textContent=JSON.stringify(ld);
+}
+function overflow(C){
+  const x=C.x||{}, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HEARTH=((x.hearth)||new URLSearchParams(location.search).get('hearth')||'').replace(/\/$/,'');
+  if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.append(s); }
+  ofSeo(C);
+  const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
+  const clk=n=>{ n=n%1440; const H=Math.floor(n/60), M=n%60; return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?'am':'pm'); };
+  const now=ofClock(); const wToday=mcParse(C.hours[now.ix]);
+  const isOpen=!!wToday&&now.min>=wToday[0]&&now.min<wToday[1];
+  let stat='';
+  if(isOpen) stat='Open now, until '+clk(wToday[1]);
+  else if(wToday&&now.min<wToday[0]) stat='Closed now, opens today at '+clk(wToday[0]);
+  else { for(let k=1;k<=7;k++){ const ix=(now.ix+k)%7, w=mcParse(C.hours[ix]); if(w){ stat='Closed now, opens '+(k===1?'tomorrow':DAYS[ix])+' at '+clk(w[0]); break; } } }
+  const call=(cls,label)=>C.tel?h('a',{class:'of-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
+  const dir=cls=>C.maps?h('a',{class:'of-btn '+cls,href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null;
+  const cup=()=>{ const s='http://www.w3.org/2000/svg'; const mk=(t,a)=>{ const e=document.createElementNS(s,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
+    const v=mk('svg',{viewBox:'0 0 200 200',class:'of-cup','aria-hidden':'true',focusable:'false'});
+    v.append(mk('path',{d:'M50 80h92v50a34 34 0 0 1-34 34h-24a34 34 0 0 1-34-34z',fill:'none',stroke:'currentColor','stroke-width':'6','stroke-linejoin':'round'}),mk('path',{d:'M142 94h12a18 18 0 0 1 0 36h-14',fill:'none',stroke:'currentColor','stroke-width':'6','stroke-linecap':'round'}),mk('path',{d:'M38 176h128',fill:'none',stroke:'currentColor','stroke-width':'6','stroke-linecap':'round'}),mk('path',{d:'M78 62c-8-10 8-16 0-28M104 62c-8-10 8-16 0-28M130 62c-8-10 8-16 0-28',fill:'none',stroke:'currentColor','stroke-width':'5','stroke-linecap':'round'}));
+    return v; };
+  const strip=h('div',{class:'of-strip'},h('div',{class:'of-wrap of-strip-in'},h('span',null,'A nonprofit ministry of ',h('b',null,'Sunnyside Alliance Church')),h('button',{type:'button',onclick:go('of-mission')},'Our mission')));
+  const nav=h('header',{class:'of-nav'},h('div',{class:'of-wrap of-nav-in'},
+    h('a',{class:'of-logo',href:'#',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},h('b',null,'Overflow'),h('span',null,'Cafe')),
+    h('nav',{class:'of-links','aria-label':'Sections'},[['of-menu','Menu'],['of-mission','Mission'],['of-involved','Get involved'],['of-visit','Visit']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    call('of-b-sm','Call')));
+  const hero=h('section',{class:'of-hero'},cup(),h('div',{class:'of-wrap of-hero-in'},
+    h('p',{class:'of-kick'},'Nonprofit coffee shop and eatery  /  Cambridge, Maryland'),
+    h('h1',null,'Good food, low prices, and ',h('em',null,'always room'),' at the table.'),
+    h('p',{class:'of-lead'},'Overflow Cafe is run by volunteers and supported by Sunnyside Alliance Church. Come for a bowl of soup, a panini or a cup of coffee. Everyone is welcome.'),
+    h('p',{class:'of-stat'},h('i',{class:'of-dot'+(isOpen?' on':'')}),stat||'Open Tuesday to Friday'),
+    h('div',{class:'of-cta'},h('button',{type:'button',class:'of-btn of-b-am',onclick:go('of-menu')},'See the menu'),dir('of-b-ln'))));
+  const prices=h('div',{class:'of-rail'},h('div',{class:'of-wrap'},h('ul',null,[['Coffee','$0.75'],['Hot dog','$1.00'],['Cup of vegetable soup','$1.00'],['Breakfast panini','from $1.50']].map(([a,b])=>h('li',null,h('span',null,a),h('b',null,b)))),h('p',{class:'of-fine'},'A few prices from our menu. Everything is made to be easy on the wallet.')));
+  const facts=[['Nonprofit and church-supported','Overflow Cafe is a ministry of Sunnyside Alliance Church. It opened in 2013 as a nonprofit coffee shop and eatery.'],['Run by volunteers','There are no paid staff. Neighbors and volunteers cook, serve and wash up, and the cafe runs on food sales and donations.'],['A table for everyone','The cafe is a welcoming place in downtown Cambridge to eat, make friends and talk about faith if you want to.'],['Work a shift, share a meal','Anyone in need can work a shift, like washing dishes or weeding, in exchange for a meal.']];
+  const mission=h('section',{class:'of-sec',id:'of-mission','aria-labelledby':'of-h-mission'},h('div',{class:'of-wrap'},
+    h('div',{class:'of-head'},h('p',{class:'of-kick'},'Who we are'),h('h2',{id:'of-h-mission',class:'rv'},'A nonprofit cafe with a simple mission'),h('p',{class:'of-lead2'},'Build friendships, serve the neighborhood and bridge the gaps between neighbors, one meal at a time. Overflow Cafe calls itself a fresh expression of church for people who may not go to one.')),
+    h('ul',{class:'of-facts'},facts.map(f=>h('li',{class:'rv'},h('h3',null,f[0]),h('p',null,f[1])))),
+    h('p',{class:'of-fine'},'Nonprofit status and details to be confirmed by the cafe.')));
+  let cur=0; const body=h('div',{class:'of-mbody'}), tabs=h('div',{class:'of-tabs',role:'tablist'});
+  const grp=g=>h('div',{class:'of-grp'},h('h3',null,g.t),g.note?h('p',{class:'of-note'},g.note):null,h('ul',null,g.items.map(i=>h('li',null,h('div',{class:'of-row'},h('b',null,i[0]),h('i',{class:'of-dots','aria-hidden':'true'}),i[2]?h('span',null,i[2]):null),i[1]?h('p',null,i[1]):null))));
+  const paint=()=>{ tabs.replaceChildren(...OF_TABS.map(([t],i)=>h('button',{type:'button',role:'tab','aria-selected':i===cur?'true':'false',class:i===cur?'on':'',onclick:()=>{ cur=i; paint(); }},t))); body.replaceChildren(...OF_TABS[cur][1].map(ix=>grp(OF_MENU[ix]))); };
+  paint();
+  const menu=h('section',{class:'of-sec of-dark',id:'of-menu','aria-labelledby':'of-h-menu'},h('div',{class:'of-wrap'},
+    h('div',{class:'of-head'},h('p',{class:'of-kick'},'The menu'),h('h2',{id:'of-h-menu',class:'rv'},'Homemade, simple and cheap'),h('p',{class:'of-lead2'},'Soups made from scratch, hot sandwiches and paninis, and good coffee. Prices may change.')),
+    tabs,body));
+  const says=[['Good food, small prices','Reviewers call the food tasty and inexpensive.'],['Soups worth the trip','Homemade soups and the sandwiches get special mentions, including the bacon, egg and cheese panini.'],['Warm, welcoming owners','Guests describe friendly owners and a relaxed place to sit.']];
+  const rev=h('section',{class:'of-sec','aria-labelledby':'of-h-rev'},h('div',{class:'of-wrap'},
+    h('div',{class:'of-head of-row2'},h('div',null,h('p',{class:'of-kick'},'What neighbors say'),h('h2',{id:'of-h-rev',class:'rv'},'A neighborhood favorite')),x.rating?h('p',{class:'of-rate'},h('b',null,x.rating),h('span',null,'on Google'+(x.ratingCount?', about '+x.ratingCount+' reviews':''))):null),
+    h('ul',{class:'of-says'},says.map(s=>h('li',{class:'rv'},h('h3',null,s[0]),h('p',null,s[1])))),
+    h('p',{class:'of-fine'},'Short summaries of public Google and Tripadvisor reviews.')));
+  const hist=[['2013','Overflow Cafe opens as a nonprofit coffee shop and eatery, an idea Pastor Brett Adams of Sunnyside Alliance Church had after learning about a similar coffee shop in Pennsylvania.'],['2014','Dudley and Anna Parr move to Cambridge and go on to run the cafe day to day.'],['2020','As COVID-19 closes the dining room, the cafe begins pay-what-you-can dinners to go, for neighbors who need a meal.'],['Today','Overflow Cafe serves downtown Cambridge Tuesday through Friday at 400 Muir Street.']];
+  const story=h('section',{class:'of-sec of-line','aria-labelledby':'of-h-story'},h('div',{class:'of-wrap'},
+    h('div',{class:'of-head'},h('p',{class:'of-kick'},'Our story'),h('h2',{id:'of-h-story',class:'rv'},'More than a coffee shop')),
+    h('ol',{class:'of-tl'},hist.map(e=>h('li',{class:'rv'},h('b',null,e[0]),h('p',null,e[1])))),
+    h('div',{class:'of-prog'},h('h3',null,'Beyond the counter'),h('p',null,'Over the years the cafe has hosted a Sunday afternoon Bible study called Sorta Church, AA meetings, movie nights and a weekly open mic night. Call ',C.tel?h('a',{href:C.tel},C.phoneTxt):'us',' to ask what is on this month.'))));
+  const out=h('p',{class:'of-out',hidden:'',role:'status'});
+  const form=h('form',{class:'of-form','data-hearth-form':'contact','data-hearth-thanks':'Thank you! We will be in touch soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the cafe’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
+  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['message','How would you like to help, or what would you like to ask?','textarea']].forEach(fl=>{ const id='of-f-'+fl[0]; form.append(h('div',{class:'of-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'4'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off'}))); });
+  form.append(h('label',{class:'of-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Send me news and updates from the cafe (optional)')),h('button',{type:'submit',class:'of-btn of-b-am'},'Send message'),out);
+  const involved=h('section',{class:'of-sec of-green',id:'of-involved','aria-labelledby':'of-h-inv'},h('div',{class:'of-wrap of-inv'},
+    h('div',null,h('p',{class:'of-kick'},'Get involved'),h('h2',{id:'of-h-inv',class:'rv'},'Pull up a chair, or lend a hand'),
+      h('ul',{class:'of-ways'},[['Volunteer','The cafe runs on volunteers. If you would like to cook, serve or help out, tell us.'],['Give','Overflow is a nonprofit supported by food sales and donations. Ask us how to give.'],['Come eat','Prices start at 75 cents for coffee. Bring a friend.']].map(w=>h('li',null,h('h3',null,w[0]),h('p',null,w[1])))),
+      call('of-b-am')),
+    h('div',{class:'of-box'},h('h3',null,'Send us a message'),form)));
+  const ti=now.ix; const q=encodeURIComponent(['Overflow Cafe',C.addr,'Cambridge, MD 21613'].filter(Boolean).join(', '));
+  const visit=h('section',{class:'of-sec of-visit',id:'of-visit','aria-labelledby':'of-h-visit'},h('div',{class:'of-wrap of-vis'},
+    h('iframe',{class:'of-map',src:'https://www.google.com/maps?q='+q+'&output=embed',title:'Map to Overflow Cafe in Cambridge, Maryland',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
+    h('div',{class:'of-card'},h('p',{class:'of-kick'},'Visit us'),h('h2',{id:'of-h-visit'},'400 Muir Street'),
+      h('address',null,h('span',null,C.addr),h('span',null,'Cambridge, MD 21613')),
+      h('ul',{class:'of-days'},DAYS.map((d,i)=>h('li',{class:i===ti?'now':''},h('span',null,d),h('span',null,mcParse(C.hours[i])?mcLbl(C.hours[i]):'Closed')))),
+      h('div',{class:'of-cta l'},call('of-b-gr'),dir('of-b-gl')))));
+  const foot=h('footer',{class:'of-foot'},h('div',{class:'of-wrap of-foot-in'},h('b',null,'Overflow Cafe'),h('span',null,[C.addr,'Cambridge, MD 21613'].join(', ')),C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('span',null,'A ministry of Sunnyside Alliance Church')));
+  return h('div',{class:'of'},strip,nav,h('main',null,hero,prices,mission,menu,rev,story,involved,visit),foot);
+}
 function pancho(C){
   const x=C.x||{}, name=C.name||'La Casa De Pancho', addrTxt=[C.addr,C.city].filter(Boolean).join(', ');
   const go=id=>()=>scrollTo(id);
@@ -6473,7 +6571,7 @@ function bbMkArt(){
   return h('figure',{class:'mp-photo mp-bbfig'},art,cap);
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
-function mkIsService(C){ if(['oldschool','coffeetree','monks','nikos','pancho','kalmes','trackside','countryheights','mecca'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
+function mkIsService(C){ if(['oldschool','coffeetree','monks','nikos','pancho','kalmes','trackside','countryheights','mecca','overflow'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
   if(['chakra','realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const t={
