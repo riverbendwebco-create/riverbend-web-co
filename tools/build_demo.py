@@ -4758,10 +4758,10 @@ body.t-western{background:#fff}
 .hl2 .hl-hero h1::after{content:"";display:block;height:22px;width:min(82%,680px);margin:-6px 0 0 8%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C60 4 150 11 300 8 S480 3 600 11 L594 15 C450 12 300 19 150 16 S40 19 0 15Z' fill='%234FB5AE'/%3E%3C/svg%3E") no-repeat center/100% 100%}
 .hl2 .hl-slogan{font-family:var(--hb);font-weight:600;font-size:clamp(1rem,2.1vw,1.6rem);letter-spacing:.22em;text-transform:uppercase;color:#F1EDE0;margin:26px 0 30px;line-height:1.4}
 .hl2 .hl-acts{gap:22px}
-.hl-brush{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 34px;border:0;font-family:var(--hb);font-weight:700;font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:#06201E;background:#5CC2B8;clip-path:polygon(0 14%,3% 0,38% 7%,100% 0,98% 46%,100% 100%,62% 93%,22% 100%,2% 88%)}
-.hl-brush:hover{background:#7ED6CD}
-.hl-brush-o{color:#F3EEDF;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M2 7 L38 3 L98 5 L97 21 L99 36 L56 38 L3 35 L1 20 Z' fill='none' stroke='%23F1EBDD' stroke-width='2.4' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;clip-path:none}
-.hl-brush-o:hover{background-color:rgba(255,255,255,.12)}
+.hl-brush{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;border:2px solid #5CC2B8;border-radius:3px;font-family:var(--hb);font-weight:700;font-size:1rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:#06201E;background:#5CC2B8;transition:background .15s}
+.hl-brush:hover{background:#7ED6CD;border-color:#7ED6CD}
+.hl-brush-o{color:#F3EEDF;background:rgba(8,12,12,.25);border-color:rgba(243,238,223,.85)}
+.hl-brush-o:hover{background:rgba(255,255,255,.14);border-color:#fff}
 .hl-ic{display:inline-flex;flex:none}.hl-ic svg{width:24px;height:24px}
 .hl2 .hl-strip{position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,#0F1C1B,#0B1413);color:#fff;padding:22px clamp(18px,4vw,56px) 26px}
 .hl-tear{position:absolute;left:0;right:0;top:-46px;height:72px;pointer-events:none;z-index:3}.hl-tear svg{display:block;width:100%;height:100%}
@@ -4780,8 +4780,8 @@ body.t-western{background:#fff}
 @media (max-width:1280px){.hl2 .hl-strip{grid-template-columns:1fr 1fr;row-gap:6px}.hl2 .hl-strip .hl-cell:nth-child(4){border-left:0}.hl-tlinks button{font-size:.78rem;letter-spacing:.14em}}
 @media (max-width:900px){.hl2{--nh:104px}.hl-tnav{flex-wrap:wrap;align-content:flex-start;gap:0;padding:8px 16px 0}.hl-tnav .hl-brand{height:52px}.hl-tnav .hl-brand img{height:48px}.hl-tlinks{width:100%;overflow-x:auto;gap:18px;height:42px;align-items:center;scrollbar-width:none}.hl-tlinks::-webkit-scrollbar{display:none}.hl-tlinks button{font-size:.78rem;flex:none}
  .hl2 .hl-hero{min-height:0;align-items:flex-end;padding:calc(var(--nh) + 36px) 20px 96px}.hl2 .hl-hero::before{width:100%;height:100%;aspect-ratio:auto;opacity:.7;background-size:cover;-webkit-mask-image:none;mask-image:none}
- .hl2 .hl-hero::after{background:linear-gradient(0deg,rgba(8,14,13,.9) 0%,rgba(8,12,12,.55) 55%,rgba(8,12,12,.5) 100%)}.hl2 .hl-kick{letter-spacing:.28em;font-size:.8rem}.hl2 .hl-hero h1{font-size:clamp(3.2rem,15vw,5rem)}.hl2 .hl-slogan{letter-spacing:.14em;font-size:1rem}.hl-brush{padding:0 24px;min-height:52px;font-size:.95rem;letter-spacing:.14em}
- .hl2 .hl-strip{grid-template-columns:1fr;padding-top:34px}.hl2 .hl-strip .hl-cell{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:14px 4px}.hl2 .hl-strip .hl-tear+.hl-cell{border-top:0}.hl-intro{grid-template-columns:1fr;padding:36px 20px}}
+ .hl2 .hl-hero::after{background:linear-gradient(0deg,rgba(8,14,13,.9) 0%,rgba(8,12,12,.55) 55%,rgba(8,12,12,.5) 100%)}.hl2 .hl-kick{letter-spacing:.28em;font-size:.8rem}.hl2 .hl-hero h1{font-size:clamp(3.2rem,15vw,5rem)}.hl2 .hl-slogan{letter-spacing:.14em;font-size:1rem}.hl-brush{padding:0 22px;min-height:50px;font-size:.92rem;letter-spacing:.12em}
+ .hl-tear{height:44px;top:-26px}.hl2 .hl-strip{grid-template-columns:1fr;padding-top:34px}.hl2 .hl-strip .hl-cell{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:14px 4px}.hl2 .hl-strip .hl-tear+.hl-cell{border-top:0}.hl-intro{grid-template-columns:1fr;padding:36px 20px}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
