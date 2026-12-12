@@ -165,6 +165,9 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .cr-n input{flex:1;height:36px;font-size:.88rem}
 .cr-n .gone{background:none;border:0;color:var(--mut);font-size:.8rem;font-weight:700;cursor:pointer;padding:6px}
 .cr-n .gone:hover{color:var(--red)}
+.bot-key{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
+.bot-key p{margin:4px 0 10px;color:var(--mut);font-size:.88rem}
+.bk-row{display:flex;gap:8px;flex-wrap:wrap}.bk-row input{flex:1;min-width:240px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem}
 @media (max-width:900px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr .seg{grid-column:1/-1}.call-add{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.mainnav{margin-right:0}.top .brand div{display:none}.top-in{gap:8px}.call-add{grid-template-columns:1fr}.seg{display:grid;grid-template-columns:1fr 1fr}.cr-ph{text-align:center}}
 @media (max-width:720px){
@@ -386,8 +389,14 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
       <div class="list-head">
         <div><h1>Calls</h1><p>Tap a number to call. When you hang up, pick what happened.</p></div>
         <div class="sp"></div>
+        <button class="btn btn-ghost hidden" id="botKeyBtn" type="button">Bot key</button>
         <button class="btn btn-ghost" id="callsSync" type="button">Pull from leads</button>
         <button class="btn btn-primary" id="callsAddBtn" type="button"><svg width="16" height="16"><use href="#i-plus"/></svg>Add number</button>
+      </div>
+      <div class="bot-key hidden" id="botKeyBox">
+        <b>Bot key</b>
+        <p>Give this to Hermes or grokbot so they can add prospects to this list. It can add numbers and nothing else. It is shown once, so copy it now. Making a new key turns the old one off.</p>
+        <div class="bk-row"><input class="i" id="botKeyVal" readonly aria-label="Bot key"><button class="btn btn-ghost" id="botKeyCopy" type="button">Copy</button><button class="btn btn-ghost" id="botKeyClose" type="button">Done</button></div>
       </div>
       <form class="call-add hidden" id="callsAddForm" autocomplete="off">
         <div class="fg"><label class="f" for="caName">Business</label><input class="i" id="caName" maxlength="120" required></div>
@@ -743,7 +752,7 @@ async function showCalls(){
   const c=$('#callList'); c.replaceChildren(el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading calls…')));
   const r=await api({action:'calls_list'});
   if(!r.ok){ if(r.error!=='auth') c.replaceChildren(el('div',{class:'empty'},el('h3',{text:'Couldn’t load calls'}),el('p',{text:'Check your connection and refresh.'}))); return; }
-  calls=r.calls||[]; renderCalls();
+  calls=r.calls||[]; renderCalls(); showBotKeyBtn();
 }
 function callIn(x,t){ return t==='all'?true:t==='new'?x.status==='New':x.status===t; }
 function renderCalls(){
@@ -782,6 +791,17 @@ async function logCall(x,o,row){
   toast('Saved: '+o);
   setTimeout(renderCalls,350);
 }
+
+/* owner-only: make the key that lets a bot add prospects */
+async function showBotKeyBtn(){ await ensureMe(); $('#botKeyBtn').classList.toggle('hidden',!(updMe&&updMe.role==='owner')); }
+$('#botKeyBtn').addEventListener('click',async e=>{
+  if(!confirm('Make a new bot key? Any key you made before stops working.')) return;
+  const b=e.currentTarget; b.disabled=true; const r=await api({action:'calls_keygen'}); b.disabled=false;
+  if(!r.ok||!r.key){ toast('Couldn’t make a key. Only owners can.',true); return; }
+  $('#botKeyVal').value=r.key; $('#botKeyBox').classList.remove('hidden'); $('#botKeyVal').select();
+});
+$('#botKeyCopy').addEventListener('click',async()=>{ const v=$('#botKeyVal'); v.select(); try{ await navigator.clipboard.writeText(v.value); toast('Key copied'); }catch(_){ toast('Press Ctrl+C to copy',true); } });
+$('#botKeyClose').addEventListener('click',()=>{ $('#botKeyVal').value=''; $('#botKeyBox').classList.add('hidden'); });
 $('#navDemos').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList(); });
 $('#navCalls').addEventListener('click',showCalls);
 $('#callQ').addEventListener('input',renderCalls);

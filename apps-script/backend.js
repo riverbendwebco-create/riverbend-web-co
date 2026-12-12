@@ -420,10 +420,12 @@ function studio_(d) {
   try { applySeeds_(); } catch (e) { console.error(e); }
   if (d.action === 'login') return login_(String(d.password || ''));
   if (d.action === 'bot_login') return botLogin_(String(d.jwt || ''));
+  if (d.action === 'calls_ingest') return callsIngest_(d);
   // Billing has its own owner-only login (not the Studio password).
   var me = authSession_(d.token), legacy = authLegacyOn_();
   if (d.action === 'billing_login') return legacy ? billLogin_(String(d.password || '')) : { ok: false, error: 'disabled' };
   if (d.action === 'billing_reset') return legacy ? billPwReset_() : { ok: false, error: 'disabled' };
+  if (d.action === 'calls_keygen') { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return callsKeygen_(); }
   if (/^team_/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return team_(d, me); }
   if (d.action === 'sales_customers') { if (!me) return { ok: false, error: 'auth' }; return salesCustomers_(me); }
   if (/^billing_/.test(String(d.action))) {
@@ -1683,7 +1685,7 @@ function callsAdd_(c, who) {
     var row = sh.getLastRow() + 1;
     sh.getRange(row, 4).setNumberFormat('@');
     sh.getRange(row, 1, 1, CALLS_HEADERS.length).setValues([[new Date(), Utilities.getUuid().replace(/-/g, '').slice(0, 12), safe(name), digits, safe(clip_(c.city, 60)), safe(clip_(c.type, 60)),
-      safe(clip_(c.source || (who ? 'Added by ' + who : 'Manual'), 60)), 'New', '', '', 0, '', safe(clip_(c.leadId, 200))]]);
+      safe(clip_(c.source || (who ? 'Added by ' + who : 'Manual'), 60)), 'New', safe(clip_(c.note, 300)), '', 0, '', safe(clip_(c.leadId, 200))]]);
     return { ok: true };
   } finally { lock.releaseLock(); }
 }
@@ -1723,6 +1725,36 @@ function callsSync_() {
     if (r.ok && !r.already) added++;
   });
   return { ok: true, added: added };
+}
+/* ---------- Bot intake: lets Hermes, grokbot or any agent add a list of prospects ----------
+   The key is made by an owner in the Studio (Calls > Bot key). Only its hash is stored. The key can add numbers and nothing else. */
+function callsKeygen_() {
+  var key = 'rbc_' + Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 16);
+  authProps_().setProperty('CALLS_KEY_HASH', sha256Hex_('calls:' + key));
+  return { ok: true, key: key };
+}
+function callsIngest_(d) {
+  var cache = CacheService.getScriptCache();
+  var fails = Number(cache.get('calls_fail') || 0);
+  if (fails >= 20) return { ok: false, error: 'locked' };
+  var want = authProps_().getProperty('CALLS_KEY_HASH'), key = String(d.key || '');
+  if (!want || !/^rbc_[a-f0-9]{48}$/.test(key) || !sameHex_(sha256Hex_('calls:' + key), want)) {
+    cache.put('calls_fail', String(fails + 1), 900);
+    return { ok: false, error: 'auth' };
+  }
+  var list = d.prospects;
+  if (!Array.isArray(list) || !list.length) return { ok: false, error: 'bad', detail: 'Send a prospects list.' };
+  if (list.length > 200) return { ok: false, error: 'toomany', detail: 'Send 200 prospects or fewer at a time.' };
+  var source = clip_(d.source, 40) || 'Bot', added = 0, skipped = 0, bad = [];
+  list.forEach(function (p, i) {
+    p = p && typeof p === 'object' ? p : {};
+    var note = clip_([p.note, p.website ? 'Website: ' + clip_(p.website, 120) : ''].filter(String).join(' | '), 300);
+    var r = callsAdd_({ name: p.name, phone: p.phone, city: p.city, type: p.type, note: note, source: source }, '');
+    if (!r.ok) bad.push({ index: i, name: clip_(p.name, 60), error: r.error });
+    else if (r.already) skipped++;
+    else added++;
+  });
+  return { ok: true, added: added, skipped: skipped, rejected: bad };
 }
 function callsRemove_(id) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);

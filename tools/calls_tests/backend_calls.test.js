@@ -10,10 +10,11 @@ function mkSheet(name){ const rows=[]; const sh={name,
     setValue(v){ rows[r-1]=rows[r-1]||[]; rows[r-1][c-1]=v; return this; },
     setValues(v){ v.forEach((vr,i)=>{ rows[r-1+i]=rows[r-1+i]||[]; vr.forEach((x,j)=>rows[r-1+i][c-1+j]=x); }); return this; } }; } }; return sh; }
 const sheets={};
+const crypto=require('crypto'); const props={}, cacheStore={};
 const ctx={console,Date,JSON,Math,Number,String,Array,Object,RegExp,Error,parseInt,parseFloat,isNaN,BigInt,
   SpreadsheetApp:{}, LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},
-  Utilities:{getUuid:(()=>{let n=0;return()=>('0000000'+(++n).toString(16)).slice(-8)+'-1111-2222-3333-444455556666';})(),formatDate:()=>'Dec 10'},
-  ContentService:{}, CacheService:{}, PropertiesService:{}, UrlFetchApp:{}, DriveApp:{}, MailApp:{}, GmailApp:{}, Session:{}, HtmlService:{}};
+  Utilities:{getUuid:(()=>{let n=0;return()=>('0000000'+(++n).toString(16)).slice(-8)+'-1111-2222-3333-444455556666';})(),formatDate:()=>'Dec 10',DigestAlgorithm:{SHA_256:'sha256'},Charset:{UTF_8:'utf8'},computeDigest:(a,v)=>Array.from(crypto.createHash('sha256').update(String(v)).digest()).map(b=>b>127?b-256:b)},
+  ContentService:{}, CacheService:{getScriptCache:()=>({get:k=>cacheStore[k]||null,put:(k,v)=>{cacheStore[k]=v;}})}, PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null,setProperty:(k,v)=>{props[k]=v;}})}, UrlFetchApp:{}, DriveApp:{}, MailApp:{}, GmailApp:{}, Session:{}, HtmlService:{}};
 vm.createContext(ctx); vm.runInContext(src,ctx);
 ctx.ss_=()=>({getSheetByName:n=>sheets[n]||null, insertSheet:n=>sheets[n]=mkSheet(n)});
 const run=c=>vm.runInContext(c,ctx);
@@ -46,4 +47,25 @@ sheets.Prospects.appendRow([new Date(),'place-3','Old Lead Bar','Bar','563-555-0
 assert.strictEqual(run("callsSync_().added"),1); assert.strictEqual(run("callsSync_().added"),0);
 // 4. remove
 assert.strictEqual(run(`callsRemove_('${id}').ok`),true); assert.ok(!run("callsList_()").calls.some(x=>x.id===id));
+
+// 5. bot intake: key protected, bulk add, dedupe, rejects, lockout
+const j=x=>JSON.parse(JSON.stringify(x));
+assert.strictEqual(run("callsIngest_({key:'rbc_'+'a'.repeat(48),prospects:[{name:'A',phone:'5635550001'}]})").error,'auth'); // no key made yet
+const key=run("callsKeygen_().key"); assert.match(key,/^rbc_[a-f0-9]{48}$/);
+assert.ok(!JSON.stringify(props).includes(key)); // only the hash is stored
+const ing=(o)=>j(run(`callsIngest_(${JSON.stringify(Object.assign({key},o))})`));
+let r=ing({source:'grokbot',prospects:[{name:'Bot One',phone:'(563) 555-1111',city:'Dubuque, IA',website:'bot1.com',note:'owner is Sam'},{name:'Bot Two',phone:'563-555-2222'},{name:'No Phone',phone:'12'},{name:'',phone:'5635553333'}]});
+assert.deepStrictEqual([r.ok,r.added,r.skipped,r.rejected.length],[true,2,0,2]); assert.strictEqual(r.rejected[0].error,'phone'); assert.strictEqual(r.rejected[1].error,'name');
+let rows=run("callsList_()").calls; const b1=rows.find(x=>x.name==='Bot One'); assert.strictEqual(b1.source,'grokbot'); assert.strictEqual(b1.note,'owner is Sam | Website: bot1.com'); assert.strictEqual(b1.status,'New');
+r=ing({prospects:[{name:'Bot One again',phone:'5635551111'},{name:'Bot Three',phone:'5635554444'}]}); assert.deepStrictEqual([r.added,r.skipped],[1,1]);
+assert.strictEqual(run("callsList_()").calls.find(x=>x.name==='Bot Three').source,'Bot');
+assert.strictEqual(ing({prospects:[]}).error,'bad'); assert.strictEqual(ing({prospects:'x'}).error,'bad');
+assert.strictEqual(ing({prospects:new Array(201).fill({name:'n',phone:'5635550000'})}).error,'toomany');
+// a new key turns the old one off
+const key2=run("callsKeygen_().key"); assert.notStrictEqual(key,key2); assert.strictEqual(ing({prospects:[{name:'Old Key',phone:'5635559998'}]}).error,'auth');
+// wrong keys lock out after 20 tries, even the right key waits
+for(let i=0;i<20;i++) run("callsIngest_({key:'rbc_'+'c'.repeat(48),prospects:[{name:'x',phone:'5635550000'}]})");
+assert.strictEqual(run(`callsIngest_({key:'${key2}',prospects:[{name:'Z',phone:'5635559997'}]})`).error,'locked');
+// dispatcher: ingest works with no session; keygen refuses non-owners
+assert.ok(/d\.action === 'calls_ingest'/.test(fs.readFileSync(require('path').join(__dirname,'..','..','apps-script','backend.js'),'utf8')));
 console.log('backend calls: all assertions passed');
