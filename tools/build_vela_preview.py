@@ -194,8 +194,15 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .vp-steps blockquote{font-family:'Manrope',sans-serif!important;font-size:1rem!important;line-height:1.65!important;color:#475569!important;font-style:normal}
 /* Contact background: photo of code on a laptop screen (Pexels 546819, free license). Darkened with a navy fade so the text and form read clearly. */
 .o2-res-bg{opacity:1!important;background-position:center!important}
-.o2-res::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,12,26,.84) 0%,rgba(7,12,26,.55) 45%,rgba(7,12,26,.18) 100%);pointer-events:none}
+.o2-res::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,12,26,.92) 0%,rgba(7,12,26,.8) 50%,rgba(7,12,26,.5) 100%);pointer-events:none}
+.o2-res h2,.o2-res p,.o2-res small,.o2-res a,.o2-res b,.o2-res span{text-shadow:0 1px 14px rgba(5,8,18,.9),0 0 2px rgba(5,8,18,.6)}
+.o2-res form *,.o2-res .vp-soc a,.o2-res button{text-shadow:none}
+@media (max-width:860px){.o2-res::before{background:rgba(7,12,26,.86)}}
 .o2-res>*:not(.o2-res-bg){position:relative;z-index:2}
+/* Portfolio carousel: pull the cards up under the heading and drop the dead space above and below them. */
+.vp-orb{height:410px!important;margin-top:-34px!important}
+.vp-orb-ctl{margin-top:0!important}
+@media (max-width:700px){.vp-orb{height:290px!important;margin-top:-6px!important}}
 /* Owner profiles: light framed card, photo inset near-square anchored to the top so heads are never cut. Square, flat. */
 .vp-ab-r{grid-template-columns:1fr 1fr;gap:16px;align-self:center}
 .vp-ab-r .vp-pc{display:flex;flex-direction:column;grid-template-columns:none;background:#fff;color:#0B1220;border:1px solid #D5DCE6;border-radius:0;box-shadow:0 14px 34px rgba(15,23,42,.08);min-height:0;overflow:hidden;padding:10px}
