@@ -3862,7 +3862,7 @@ function overflow(C){
     h('div',{class:'of-prog'},h('h3',null,'Beyond the counter'),h('p',null,'Over the years the cafe has hosted a Sunday afternoon Bible study called Sorta Church, AA meetings, movie nights and a weekly open mic night. Call ',C.tel?h('a',{href:C.tel},C.phoneTxt):'us',' to ask what is on this month.'))));
   const out=h('p',{class:'of-out',hidden:'',role:'status'});
   const form=h('form',{class:'of-form','data-hearth-form':'contact','data-hearth-thanks':'Thank you! We will be in touch soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the cafe’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
-  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['message','How would you like to help, or what would you like to ask?','textarea']].forEach(fl=>{ const id='of-f-'+fl[0]; form.append(h('div',{class:'of-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'4'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off'}))); });
+  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['message','How would you like to help, or what would you like to ask?','textarea']].forEach(fl=>{ const id='of-f-'+fl[0]; form.append(h('div',{class:'of-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off'}))); });
   form.append(h('label',{class:'of-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Send me news and updates from the cafe (optional)')),h('button',{type:'submit',class:'of-btn of-b-am'},'Send message'),out);
   const involved=h('section',{class:'of-sec of-green',id:'of-involved','aria-labelledby':'of-h-inv'},h('div',{class:'of-wrap of-inv'},
     h('div',null,h('p',{class:'of-kick'},'Get involved'),h('h2',{id:'of-h-inv',class:'rv'},'Pull up a chair, or lend a hand'),
@@ -6370,7 +6370,7 @@ function realty(C){
     h('div',{class:'rt-socs'},tile('fb','Facebook',F.facebook,F.facebookName),tile('ig','Instagram',F.instagram,F.instagramName),tile('tt','TikTok',F.tiktok,F.tiktokName))));
 
   /* ---------- contact ---------- */
-  const fName=inp('text','First Name *',true,{autocomplete:'given-name'}), lName=inp('text','Last Name',false,{autocomplete:'family-name'}), fMail=inp('email','Email',false,{autocomplete:'email'}), fPhone=inp('tel','Phone *',true,{autocomplete:'tel'}), fMsg=h('textarea',{rows:'4',placeholder:'Message'});
+  const fName=inp('text','First Name *',true,{autocomplete:'given-name'}), lName=inp('text','Last Name',false,{autocomplete:'family-name'}), fMail=inp('email','Email',false,{autocomplete:'email'}), fPhone=inp('tel','Phone *',true,{autocomplete:'tel'}), fMsg=h('textarea',{rows:'3',placeholder:'Message'});
   const cErr=h('p',{class:'rt-err',role:'alert'});
   const form=h('form',{class:'rt-form',onsubmit:e=>{ e.preventDefault(); if(!consentOk(form)){ cErr.textContent='Please check the consent box to send.'; return; } cErr.textContent=''; send('Website message from '+(fName.value||'a visitor'),[fMsg.value,'',[fName.value,lName.value].join(' ').trim(),fPhone.value,fMail.value]); }},
     h('div',{class:'rt-f2'},fName,lName),h('div',{class:'rt-f2'},fMail,fPhone),fMsg,consent(),cErr,h('button',{type:'submit',class:'rt-btn dark'},'Send'));
