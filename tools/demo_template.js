@@ -3866,7 +3866,11 @@ function nikos(C){
     +'<rect x="12" y="156" width="36" height="9" fill="#0b0b0b"/><path d="M18 165h24l-4 20H22z" fill="#0b0b0b"/></svg>';
   const sp=v=>(Array.isArray(v)?v:[]).filter(t=>typeof t==='string').map(t=>t.split('|').map(a=>a.trim()));
   const svc=sp(x.services);
-  const nav=h('header',{class:'nk-nav'},h('div',{class:'nk-nav-in'},
+  const hdP=h('div',{class:'nk-hd-p'},h('img',{src:'/demo/img/nikos/header-p.webp',alt:"Niko's Barber Shop. Contact. Book now.",width:1200,height:145,decoding:'async'}),
+    h('a',{class:'nk-hd-a nk-hd-brand',href:'#','aria-label':"Niko's Barber Shop, top of page",onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); }}),
+    h('a',{class:'nk-hd-a nk-hd-ct',href:'#nk-visit','aria-label':'Contact',onclick:e=>{ e.preventDefault(); go('nk-visit')(); }}),
+    bookUrl?h('a',{class:'nk-hd-a nk-hd-bk',href:bookUrl,target:'_blank',rel:'noopener','aria-label':'Book now'}):h('a',{class:'nk-hd-a nk-hd-bk',href:'#nk-visit','aria-label':'Book now',onclick:e=>{ e.preventDefault(); go('nk-visit')(); }}));
+  const nav=h('header',{class:'nk-nav'},hdP,h('div',{class:'nk-nav-in'},
     h('a',{class:'nk-brand',href:'#',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'NIKOS'),h('span',null,'Barber Shop')),
     h('nav',{class:'nk-links'},h('button',{type:'button',onclick:go('nk-services')},'Services & Pricing'),h('button',{type:'button',onclick:go('nk-visit')},'Contact')),
     bookBtn('nk-btn-g nk-nav-btn')));
@@ -3887,7 +3891,7 @@ function nikos(C){
   const rows=grp.length?h('div',{class:'nk-svc'},grp.map((g,gi)=>h('div',{class:'nk-sg'},art('lamp','nk-lamp'),h('div',{class:'nk-pn'},g.t?h('h3',null,h('span',null,g.t)):null,g.r.map(r=>h('div',{class:'nk-sr'},h('b',null,r[0]),r[1]?h('em',{class:/^\s*\$/.test(r[1])?null:'nk-ask'},r[1]):null)))))):null;
   const svImg=h('figure',{class:'nk-sv-img'},h('img',{src:'/demo/img/nikos/services-board.webp',alt:'Services and prices board for Nikos Barber Shop',width:1508,height:932,decoding:'async'}),h('i',{class:'nk-sp nk-sp-l','aria-hidden':'true'}),h('i',{class:'nk-sp nk-sp-r','aria-hidden':'true'}),h('img',{class:'nk-vn nk-vn1',src:'/demo/img/nikos/veins.webp',alt:'','aria-hidden':'true',decoding:'async'}),h('img',{class:'nk-vn nk-vn2',src:'/demo/img/nikos/veins.webp',alt:'','aria-hidden':'true',decoding:'async'}),
     h('figcaption',{class:'nk-srt'},grp.map(g=>h('p',null,[g.t].concat(g.r.map(r=>r.join(' '))).filter(Boolean).join('. ')))));
-  const svM=h('figure',{class:'nk-sv-p'},h('img',{src:'/demo/img/nikos/board-p.webp',alt:'Services and prices board for Nikos Barber Shop',width:941,height:1510,decoding:'async'}),h('i',{class:'nk-sp nk-spp nk-spp-l','aria-hidden':'true'}),h('i',{class:'nk-sp nk-spp nk-spp-r','aria-hidden':'true'}),h('img',{class:'nk-vn nk-vn1',src:'/demo/img/nikos/veins-p.webp',alt:'','aria-hidden':'true',decoding:'async'}),h('img',{class:'nk-vn nk-vn2',src:'/demo/img/nikos/veins-p.webp',alt:'','aria-hidden':'true',decoding:'async'}));
+  const svM=h('figure',{class:'nk-sv-p'},h('img',{src:'/demo/img/nikos/board-p.webp',alt:'Services and prices board for Nikos Barber Shop',width:941,height:1510,decoding:'async'}),h('i',{class:'nk-sp nk-spp nk-spp-l','aria-hidden':'true'}),h('i',{class:'nk-sp nk-spp nk-spp-r','aria-hidden':'true'}),h('i',{class:'nk-hx nk-hx1','aria-hidden':'true'}),h('i',{class:'nk-hx nk-hx2','aria-hidden':'true'}),h('i',{class:'nk-hx nk-hx3','aria-hidden':'true'}),h('img',{class:'nk-vn nk-vn1',src:'/demo/img/nikos/veins-p.webp',alt:'','aria-hidden':'true',decoding:'async'}),h('img',{class:'nk-vn nk-vn2',src:'/demo/img/nikos/veins-p.webp',alt:'','aria-hidden':'true',decoding:'async'}));
   const services=h('section',{class:'nk-sec nk-price',id:'nk-services'},h('div',{class:'nk-sv-clip'},svImg),svM,h('div',{class:'nk-wrap'},h('div',{class:'nk-board'},
     art('pole','nk-pole nk-pole-l'),art('pole','nk-pole nk-pole-r'),
     h('div',{class:'nk-ph'},art('scissors','nk-ico nk-sc'),h('h2',null,'Services & Prices'),h('p',null,h('span',null,'Haircuts, beard trims, shaves and facials')),art('mustache','nk-ico nk-mu')),
