@@ -295,6 +295,14 @@ html.os-lock,html.os-lock body{overflow:hidden}
 .o2-form input,.o2-form select,.o2-form textarea{font-family:'Manrope',sans-serif!important;font-weight:500;font-size:.98rem!important}
 .o2-form input::placeholder{font-family:'Manrope',sans-serif;color:#94A3B8}
 .o2-res .o2-label{display:block;margin-bottom:18px}.o2-res h2{margin-bottom:18px!important}
+/* Get started steps: icon tile + large numeral */
+.vp-steps figure{border-top:2px solid #0B1220;padding-top:26px}
+.vp-sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.vp-si{display:grid;place-items:center;width:58px;height:58px;background:#0B1220;color:#fff}
+.vp-si svg{width:26px;height:26px}
+.vp-sn{font-family:'Bricolage Grotesque','Manrope',sans-serif;font-weight:800;font-size:3.4rem;line-height:1;letter-spacing:-.04em;color:#1D4ED8}
+.vp-steps figcaption{font:800 .78rem 'Manrope',sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:#0B1220!important;margin-bottom:10px}
+.vp-steps blockquote{font-family:'Manrope',sans-serif!important;font-size:1rem!important;line-height:1.65!important;color:#475569!important;font-style:normal}
 /* Owner profiles: light framed card, photo inset near-square anchored to the top so heads are never cut. Square, flat. */
 .vp-ab-r{grid-template-columns:1fr 1fr;gap:16px;align-self:center}
 .vp-ab-r .vp-pc{display:flex;flex-direction:column;grid-template-columns:none;background:#fff;color:#0B1220;border:1px solid #D5DCE6;border-radius:0;box-shadow:0 14px 34px rgba(15,23,42,.08);min-height:0;overflow:hidden;padding:10px}
@@ -520,9 +528,9 @@ a.vp-crow:hover .vp-cr-go{color:#1D4ED8;transform:translate(2px,-2px)}
 </section>
 
 <section class="o2-sec vp-steps"><div class="o2-w o2-revs">
-  <figure class="rv"><figcaption>01 · Consultation</figcaption><blockquote>A short call to learn your business, your goals and your timeline. No obligation.</blockquote></figure>
-  <figure class="rv"><figcaption>02 · Design</figcaption><blockquote>We build a custom preview with your branding, content and photos, with unlimited revisions before launch.</blockquote></figure>
-  <figure class="rv"><figcaption>03 · Launch</figcaption><blockquote>Your site goes live on your own domain, configured for Google Search and Maps, with ongoing updates on request.</blockquote></figure>
+  <figure class="rv"><div class="vp-sh"><span class="vp-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span class="vp-sn">01</span></div><figcaption>Consultation</figcaption><blockquote>A short call to learn your business, your goals and your timeline. No obligation.</blockquote></figure>
+  <figure class="rv"><div class="vp-sh"><span class="vp-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 4h18v16H3z M3 9h18 M9 9v11"/></svg></span><span class="vp-sn">02</span></div><figcaption>Design</figcaption><blockquote>We build a custom preview with your branding, content and photos, with unlimited revisions before launch.</blockquote></figure>
+  <figure class="rv"><div class="vp-sh"><span class="vp-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/></svg></span><span class="vp-sn">03</span></div><figcaption>Launch</figcaption><blockquote>Your site goes live on your own domain, configured for Google Search and Maps, with ongoing updates on request.</blockquote></figure>
 </div></section>
 
 <section class="o2-res" id="o2-res">
