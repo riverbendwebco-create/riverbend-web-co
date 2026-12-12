@@ -6047,6 +6047,7 @@ function realty(C){
   const name=C.name||'Your Name';
   const first=name.split(/\s+/)[0];
   const firm=typeof C.x.brokerage==='string'?C.x.brokerage:'';
+  const firmDef=C.x.brokerage===undefined?'Keller Williams Legacy Group':(name||'Real estate'); /* only the original Keller Williams demo falls back to KW; any other agent shows their own name */
   const areaTxt=(typeof C.x.areaName==='string'&&C.x.areaName?C.x.areaName.replace(/-area$/i,''):(C.city||'').split(',')[0])||'local';
   const person=(typeof C.x.legalName==='string'&&C.x.legalName)||name.replace(/\s+Real Estate$/i,'');
   const office=(typeof C.x.officeCity==='string'&&C.x.officeCity)||'Asbury, IA';
@@ -6057,7 +6058,7 @@ function realty(C){
   const licNo=(String(C.x.license||'').match(/#\s*([A-Z0-9-]+)/)||[])[1]||'';
   const kwLogo=okUrl(C.x.kwLogo)||(/^keller williams legacy group$/i.test(firm)?'https://riverbendwebco.com/demo/img/kw-legacy-logo.png':'');
   /* official Market Center DBA logo goes in x.kwLogo (file from KW Connect, unmodified); until then a labeled placeholder */
-  const kwMark=(cls)=>h('span',{class:'rt-kw '+(cls||'')+(kwLogo?'':' ph'),},kwLogo?h('img',{src:kwLogo,alt:firm||'Keller Williams'}):(()=>{ const f=firm||'Keller Williams Legacy Group'; const m=f.match(/^(Keller Williams)\s+(.+)$/i); return m?[h('b',null,m[1]),h('small',null,m[2])]:[h('b',null,f)]; })());
+  const kwMark=(cls)=>h('span',{class:'rt-kw '+(cls||'')+(kwLogo?'':' ph'),},kwLogo?h('img',{src:kwLogo,alt:firm||'Keller Williams'}):(()=>{ const f=firm||firmDef; const m=f.match(/^(Keller Williams)\s+(.+)$/i); return m?[h('b',null,m[1]),h('small',null,m[2])]:[h('b',null,f)]; })());
   const pTitle=person+', REALTOR\u00ae';
   const photo=(u=>/\/gill-[\w-]*-bw\.jpg$/.test(u)?'https://riverbendwebco.com/demo/img/gill-4k-color.jpg':u)(okUrl(C.x.photo));
   const site=okUrl(C.x.searchUrl)||'';
@@ -6091,7 +6092,7 @@ function realty(C){
   const sel=(opts,extra)=>h('select',extra||null,opts.map(o=>h('option',{value:o},o)));
   const toggles=(list,multi)=>{ const box=h('div',{class:'rt-tg'}); list.forEach(t=>{ const b=h('button',{type:'button','aria-pressed':'false'},t); b.onclick=()=>{ if(!multi) box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true'); }; box.append(b); }); box.val=()=>[...box.querySelectorAll('[aria-pressed="true"]')].map(b=>b.textContent).join(', '); return box; };
   /* TCPA consent: unchecked, required, right above the submit button on every form that collects a phone number */
-  const consent=()=>h('label',{class:'rt-consent'},h('input',{type:'checkbox',required:true,'data-consent':'1'}),h('span',null,'By checking this box and submitting, you agree to receive calls and text messages from '+((typeof C.x.legalName==='string'&&C.x.legalName)||name.replace(/\s+Real Estate$/i,''))+' with '+(firm||'Keller Williams Legacy Group')+' regarding your real estate inquiry. Msg & data rates may apply. Reply STOP to opt out.'));
+  const consent=()=>h('label',{class:'rt-consent'},h('input',{type:'checkbox',required:true,'data-consent':'1'}),h('span',null,'By checking this box and submitting, you agree to receive calls and text messages from '+((typeof C.x.legalName==='string'&&C.x.legalName)||name.replace(/\s+Real Estate$/i,''))+' with '+(firm||firmDef)+' regarding your real estate inquiry. Msg & data rates may apply. Reply STOP to opt out.'));
   const consentOk=f=>{ const c=f.querySelector('[data-consent]'); return !c||c.checked; };
   /* a form shown one step at a time, with a progress bar */
   const stepper=(title,panels,onDone,doneMsg)=>{
@@ -6328,7 +6329,7 @@ function realty(C){
     ['How we use your information',['To respond to your inquiry and provide the real estate services you request','To send home valuations, listing alerts, market updates and other information you ask for','To schedule and confirm consultations and showings','To improve this website and our services','To comply with legal, licensing and brokerage requirements']],
     ['Calls and text messages','If you check the consent box on a form, you agree to receive calls and text messages from '+person+' with '+firm+' about your real estate inquiry, which may include automated messages. Consent is not a condition of buying or selling property. Msg & data rates may apply. Reply STOP to opt out at any time, or HELP for help.'],
     ['Email','You can unsubscribe from marketing emails at any time by using the unsubscribe link in any email or by contacting us. We will honor your request promptly.'],
-    ['How we share information','We do not sell your personal information. We may share it only:',['With '+firm+' and its affiliated Keller Williams Realty systems used to manage client relationships and transactions','With service providers who help us operate this site or send messages, who may use it only for that purpose','With other parties to your transaction (for example, a lender, title company or inspector) when you ask us to','When required by law, regulation or a valid legal request']],
+    ['How we share information','We do not sell your personal information. We may share it only:',['With '+firm+' and its affiliated '+(/keller williams/i.test(firm||firmDef)?'Keller Williams Realty ':'')+'systems used to manage client relationships and transactions','With service providers who help us operate this site or send messages, who may use it only for that purpose','With other parties to your transaction (for example, a lender, title company or inspector) when you ask us to','When required by law, regulation or a valid legal request']],
     ['Third-party services','This site may use third-party tools such as maps, listing (IDX) data providers and analytics. Those providers have their own privacy policies, and we are not responsible for their practices.'],
     ['Cookies','We may use cookies to remember your preferences and understand how visitors use the site. You can turn off cookies in your browser settings, though some features may not work as intended.'],
     ['Data security','We use reasonable safeguards to protect your information, but no method of transmission over the internet is completely secure.'],
