@@ -3868,10 +3868,10 @@ function nikos(C){
     h('a',{class:'nk-brand',href:'#',onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); }},h('b',null,'NIKOS'),h('span',null,'Barber Shop')),
     h('nav',{class:'nk-links'},h('button',{type:'button',onclick:go('nk-services')},'Services'),h('button',{type:'button',onclick:go('nk-visit')},'Visit')),
     callBtn('nk-btn-g nk-nav-btn','Call now')));
-  const heroStyle=okP(P.hero)?'background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.78)),url('+okP(P.hero)+')':null;
-  const hero=h('section',{class:'nk-hero',style:heroStyle},
+  const heroStyle=okP(P.hero)?'background-image:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.92) 100%),url('+okP(P.hero)+')':null;
+  const hero=h('section',{class:'nk-hero'+(okP(P.hero)?' nk-hero-ph':''),style:heroStyle},
     h('div',{class:'nk-hero-in'},
-      h('img',{class:'nk-logo',src:LOGO,alt:name+' logo, haircut and shave'}),
+      okP(P.hero)?null:h('img',{class:'nk-logo',src:LOGO,alt:name+' logo, haircut and shave'}),
       h('h1',null,'Haircuts and shaves in ',C.city?C.city.split(',')[0]:'town'),
       h('p',{class:'nk-sub'},'Nikos Barber Shop.'+(C.today&&!/closed/i.test(C.today)?' Open today '+String(C.today).replace(/\s*-\s*/,' to ')+'.':'')),
       h('div',{class:'nk-cta'},callBtn('nk-btn-g','Call now'),C.maps?h('a',{class:'nk-btn nk-btn-o',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null)));
