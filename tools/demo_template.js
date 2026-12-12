@@ -1082,17 +1082,19 @@ function fade(C){
   const nav=h('header',{class:'fd-nav'},h('div',{class:'fd-nav-in'},
     h('nav',{class:'fd-links'},links.map(([id,l])=>h('button',{type:'button',onclick:()=>scrollTo(id)},l))),
     h('a',{class:'fd-brand',href:'#',onclick:e=>{e.preventDefault();scrollTo('f-top');}},fdMark(C,'sm'),h('b',null,name)),
-    h('div',{class:'fd-nav-r'},stEl,C.tel?h('a',{class:'fd-btn red sm',href:C.tel},ico('phone',15,''),h('span',null,'Call')):null)),
-    h('nav',{class:'fd-mlinks','aria-label':'Sections'},links.map(([id,l])=>h('button',{type:'button',onclick:()=>scrollTo(id)},l))));
+    h('div',{class:'fd-nav-r'},stEl,C.tel?h('a',{class:'fd-btn red sm',href:C.tel},ico('phone',15,''),h('span',null,'Call')):null,
+      h('button',{type:'button',class:'fd-burger','aria-label':'Menu','aria-expanded':'false',onclick:e=>{ const hd=e.currentTarget.closest('.fd-nav'); const on=!hd.classList.contains('open'); hd.classList.toggle('open',on); e.currentTarget.setAttribute('aria-expanded',String(on)); }},h('i'),h('i'),h('i')))),
+    h('nav',{class:'fd-mlinks','aria-label':'Sections'},links.map(([id,l])=>h('button',{type:'button',onclick:e=>{ const hd=e.currentTarget.closest('.fd-nav'); if(hd) hd.classList.remove('open'); scrollTo(id); }},l))));
 
   /* hero: one big photo, serif headline, service icon row */
   const hero=h('section',{class:'fd-hero',id:'f-top'},
     bg(h('div',{class:'fd-hero-ph','aria-hidden':'true'}),pick(heroI)),
     h('div',{class:'fd-wrap fd-hero-in'},
       h('div',{class:'fd-hero-t'},
-        h('span',{class:'fd-kick'},C.category||'Barbershop and hair studio'),
-        h('h1',null,C.x.headline?String(C.x.headline):name),
-        h('p',{class:'fd-lead'},C.tag||''),
+        h('span',{class:'fd-kick'},(()=>{ const k=C.category||'Barbershop and hair studio'; return matchMedia('(max-width:640px)').matches?k.replace(/\s+and\s+/i,' & '):k; })()),
+        (()=>{ const hl=C.x.headline?String(C.x.headline):name; const m=hl.match(/^(.*\s)(\S+?)(\.?)$/); return h('h1',null,...(m?[m[1],h('span',{class:'fd-em'},m[2]),m[3]]:[hl])); })(),
+        h('p',{class:'fd-lead fd-lead-d'},C.tag||''),
+        h('p',{class:'fd-lead fd-lead-m'},String(C.tag||'').replace(/^Family[\s-]oriented/i,'A family-oriented')),
         h('div',{class:'fd-cta'},
           C.tel?h('a',{class:'fd-btn red',href:C.tel},ico('phone',16,''),'Call '+C.phoneTxt):null,
           C.maps?h('a',{class:'fd-btn ghost',href:C.maps,target:'_blank',rel:'noopener'},ico('pin',16,''),'Get directions'):null))),
@@ -1105,6 +1107,7 @@ function fade(C){
 
   /* about with overlapping photos and stats */
   const paras=String(C.about||'').split(/\n+/).filter(Boolean);
+  if(matchMedia('(max-width:640px)').matches&&paras.length) paras.splice(0,paras.length,paras[0].split(/(?<=\.)\s/)[0]);
   const about=h('section',{class:'fd-sec fd-light fd-about3',id:'f-about'},h('div',{class:'fd-wrap fd-ab-grid'},
     aboutI.length?h('div',{class:'fd-ab-ph'},
       bg(h('div',{class:'fd-ab-a'}),own[aboutI[0]]),
@@ -1152,18 +1155,21 @@ function fade(C){
     const early=[heroI,...aboutI,...sideDefs.map(d=>d.idx[0])];
     const ordered=all.filter(i=>!early.includes(i)).concat(all.filter(i=>early.includes(i)));
     const list=ordered.map(i=>own[i]), gcaps=ordered.map(i=>caps[i]||'');
-    const slide=(i,clone)=>h('figure',{class:'fd-slide','aria-hidden':clone?'true':null},
+    const slide=(i,clone)=>h('figure',{class:'fd-slide','data-i':i,'aria-hidden':clone?'true':null},
       h('button',{type:'button',tabindex:clone?'-1':null,'aria-label':'Open photo '+(i+1)+(gcaps[i]?': '+gcaps[i]:''),onclick:()=>bzLightbox(list,gcaps,i)},bg(h('span'),list[i])),
       gcaps[i]?h('figcaption',null,gcaps[i]):null);
     const idxs=list.map((u,i)=>i);
     const track=h('div',{class:'fd-marq-track'},idxs.map(i=>slide(i,false)),idxs.map(i=>slide(i,true)));
     track.style.animationDuration=Math.max(30,list.length*7)+'s';
     const marq=h('div',{class:'fd-marq'},track);
+    const nDots=Math.min(4,list.length), dots=h('div',{class:'fd-dots','aria-hidden':'true'},Array.from({length:nDots},()=>h('i')));
+    const syncDots=()=>{ if(!dots.offsetParent) return; const r=marq.getBoundingClientRect(), cx=r.left+r.width/2; let best=0,bd=1e9; marq.querySelectorAll('figure').forEach(f=>{ const b=f.getBoundingClientRect(), d=Math.abs(b.left+b.width/2-cx); if(d<bd){ bd=d; best=+f.dataset.i||0; } }); const a=Math.min(nDots-1,Math.floor(best*nDots/Math.max(1,idxs.length))); [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===a)); };
+    setInterval(syncDots,300);
     const pbtn=h('button',{type:'button',class:'fd-pause','aria-pressed':'false'},'Pause');
     pbtn.addEventListener('click',()=>{ const on=!marq.classList.contains('paused'); marq.classList.toggle('paused',on); pbtn.setAttribute('aria-pressed',String(on)); pbtn.textContent=on?'Play':'Pause'; });
     gal=h('section',{class:'fd-sec fd-dark fd-gal',id:'f-gallery'},
       h('div',{class:'fd-wrap fd-gal-h'},h('div',null,h('span',{class:'fd-kick'},'Recent work'),h('h2',null,'The work'),h('p',{class:'fd-sub'},'Cuts and color from the chair. Tap a photo to see it full size.')),pbtn),
-      marq,
+      marq,dots,
       (C.fb||C.ig)?h('div',{class:'fd-wrap'},h('div',{class:'fd-follow'},h('b',null,'See more on social'),h('div',{class:'fd-cta'},C.ig?h('a',{class:'fd-btn red',href:C.ig,target:'_blank',rel:'noopener'},ico('i-ig',18,''),'Instagram'):null,C.fb?h('a',{class:'fd-btn ghost',href:C.fb,target:'_blank',rel:'noopener'},ico('i-fb',18,''),'Facebook'):null))):null);
   }
 
@@ -1174,7 +1180,7 @@ function fade(C){
     beer:'<path d="M10 14h24v28a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M34 20h5a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-5"/><path d="M10 14c0-5 5-7 8-5 3-4 10-3 11 2 3 0 5 1 5 3"/><path d="M18 22v18M26 22v18"/>',
     tv:'<rect x="4" y="8" width="40" height="28" rx="3"/><path d="M16 44h16M24 36v8"/><path d="M10 14h12"/>',
     star:'<path d="m24 6 5.4 11 12.1 1.7-8.8 8.5 2.1 12-10.8-5.7-10.8 5.7 2.1-12-8.8-8.5L18.6 17z"/>'};
-  const pkIco=t=>{ const k=/coffee|tea|cafe/i.test(t)?'coffee':/beer|drink|bar/i.test(t)?'beer':/tv|screen|game|sport/i.test(t)?'tv':'star'; const s=h('span',{class:'fd-pk-i','aria-hidden':'true'}); s.innerHTML='<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+FD_PK[k]+'</svg>'; return s; };
+  const pkIco=t=>{ const k=/coffee|tea|cafe/i.test(t)?'coffee':/beer|drink|bar/i.test(t)?'beer':/tv|screen|game|sport/i.test(t)?'tv':'star'; const s=h('span',{class:'fd-pk-i','aria-hidden':'true'}); s.innerHTML='<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+FD_PK[k]+'</svg>'+(k!=='star'?'<img class="fd-pk-ph" alt="" src="/demo/img/fade/pk-'+k+'.webp" loading="lazy">':''); return s; };
   const band=perks.length?h('section',{class:'fd-band',id:'f-shop'},pole(),
     h('div',{class:'fd-wrap'},h('span',{class:'fd-band-k'},'While you wait'),
       h('ul',{class:'fd-band-in'},perks.map(p=>h('li',null,pkIco(String(p.t)),h('span',null,String(p.t)))))),pole()):null;
@@ -1182,7 +1188,7 @@ function fade(C){
   /* FAQ */
   const faqEl=faq.length?h('section',{class:'fd-sec fd-light fd-faq',id:'f-faq'},h('div',{class:'fd-wrap fd-faq-grid'},
     h('div',null,h('span',{class:'fd-kick dark'},'Good to know'),h('h2',null,'Frequently asked questions'),
-      h('div',{class:'fd-qa'},faq.map((f,i)=>h('details',i===0?{open:''}:null,h('summary',null,String(f.q)),h('p',null,String(f.a)))))),
+      h('div',{class:'fd-qa'},faq.map((f,i)=>h('details',(i===0&&!matchMedia('(max-width:640px)').matches)?{open:''}:null,h('summary',null,String(f.q)),h('p',null,String(f.a)))))),
     h('aside',{class:'fd-ask'},
       bg(h('div',{class:'fd-ask-ph','aria-hidden':'true'}),pick(Number.isInteger(C.x.faqPh)?C.x.faqPh:5)),
       h('div',{class:'fd-ask-in'},h('h3',null,'Have a question?'),h('p',null,'Call or stop by and we will help you out.'),
