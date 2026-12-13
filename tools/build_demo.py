@@ -5010,6 +5010,23 @@ body.t-western{background:#fff}
 }
 @media (max-width:900px){.bw .bw-sec{padding:34px 0}.bw .bw-hero{padding-top:104px}.bw .bw-hero-g{padding-bottom:28px;gap:20px}.bw .bw-feat{gap:14px}.bw .bw-band{padding:20px 0 14px}.bw .bw-svcs{padding-top:58px}.bw .bw-svcs .bw-svc{row-gap:20px}}
 @media (max-width:560px){.bw .bw-card{padding:16px}}
+/* ===== Holler Inn: phone, show every day and every menu section at once ===== */
+@media (max-width:900px){
+.hl2 .hl-rail{display:grid;grid-template-columns:repeat(12,1fr);overflow:visible;border-bottom:2px solid var(--gd)}
+.hl2 .hl-rail button{grid-column:span 3;min-width:0;flex:none;padding:9px 6px;align-items:center;text-align:center;border-left:2px solid var(--gd);border-top:0}
+.hl2 .hl-rail button:nth-child(4n+1){border-left:0}
+.hl2 .hl-rail button:nth-child(n+5){border-top:2px solid var(--gd)}
+.hl2 .hl-rail:has(button:nth-child(7):last-child) button:nth-child(n+5){grid-column:span 4}
+.hl2 .hl-rail:has(button:nth-child(7):last-child) button:nth-child(5){border-left:0}
+.hl2 .hl-rail:has(button:nth-child(7):last-child) button:nth-child(4n+1):nth-child(n+5){border-left:0}
+.hl2 .hl-rail b{font-size:1.5rem}
+.hl2 .hl-rail span{font-size:.7rem;line-height:1.2;overflow-wrap:anywhere}
+.hl2 .hl-rail small{display:none}
+.hl2 .hl-tabs3{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;padding:0 12px;row-gap:0}
+.hl2 .hl-tabs3 button{flex:none;min-width:0;padding:10px 4px;font-size:.92rem;line-height:1.15;border-left:1px solid rgba(255,255,255,.2);border-top:0}
+.hl2 .hl-tabs3 button:nth-child(3n+1){border-left:0}
+.hl2 .hl-tabs3 button:nth-child(n+4){border-top:1px solid rgba(255,255,255,.2)}
+}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
