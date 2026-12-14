@@ -1444,40 +1444,6 @@ const BB_OPT={
   drink:[['Coffee','#6B3F1D'],['Latte','#B07844'],['Cold brew','#4A2A14'],['No drink','']]};
 const BB_PRICE_DEF={meat:{'Corned beef':9.5,'Roast beef':9.5,'Turkey':9,'Chicken salad':8.75,'Veggie':8},bread:{'Pretzel roll':1,'Croissant':1,'Bagel':.75,'Wheat':0,'White':0},cheese:{'Swiss':.75,'Cheddar':.75,'Provolone':.75,'No cheese':0},tops:{'Lettuce':0,'Tomato':0,'Onion':0,'Pickles':0,'Sauerkraut':.5,'Peppers':.5},sauce:{},heat:{},side:{'Homemade chips':1.75,'Tomato soup':3.5,'Corned beef & cabbage soup':4.25,'No side':0},drink:{'Coffee':2.5,'Latte':4.25,'Cold brew':3.75,'No drink':0}};
 let BB_UID=0;
-
-const BBP='img/bigbill/sw/';
-function bbPhoto(s,cls){
-  const id='bp'+(++BB_UID)+'_', X=50, W=500, defs=[], out=[]; let y=372, k=0;
-  const col=(g,nm)=>{ const f=BB_OPT[g].find(o=>o[0]===nm); return f?f[1]:'#999'; };
-  const pre=s.bread==='Pretzel roll';
-  const bf=({'White':'brightness(1.28) saturate(.55)','Wheat':'brightness(.82) saturate(.8) hue-rotate(-6deg)','Bagel':'saturate(1.1) brightness(.95)','Croissant':'saturate(1.15) brightness(1.04)'})[s.bread]||'';
-  const bun=BBP+(pre?'pretzel.jpg':'golden.jpg');
-  const soft=(h)=>{ const m=id+'m'+(k++); defs.push('<mask id="'+m+'" maskUnits="userSpaceOnUse" x="'+(X-10)+'" y="-400" width="'+(W+20)+'" height="1200"><rect x="'+(X+4)+'" y="'+(y-h)+'" width="'+(W-8)+'" height="'+h+'" rx="'+(h*.42).toFixed(1)+'" fill="#fff" filter="url(#'+id+'bl)"/></mask>'); return m; };
-  defs.push('<filter id="'+id+'bl" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="'+id+'sh" x="-5%" y="-20%" width="110%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter><linearGradient id="'+id+'wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a26"/><stop offset="1" stop-color="#3d2312"/></linearGradient>');
-  // board + paper
-  out.push('<ellipse cx="300" cy="402" rx="292" ry="26" fill="#000" opacity=".35" filter="url(#'+id+'bl)"/><path d="M10 372h580l-14 44H24z" fill="url(#'+id+'wd)"/><path d="M10 372h580" stroke="#a9733f" stroke-width="3"/><path d="M60 374l470-2 28 30-500 4z" fill="#F1E7D3"/><path d="M60 374l470-2" stroke="#fff" stroke-width="2" opacity=".6"/>');
-  const strip=(file,h,op)=>{ op=op||{}; const m=soft(h); const yy=y-h; out.push('<g filter="url(#'+id+'sh)"><image href="'+BBP+file+'" x="'+(X+(op.in||0))+'" y="'+yy+'" width="'+(W-2*(op.in||0))+'" height="'+h+'" preserveAspectRatio="none" mask="url(#'+m+')"'+(op.f?' style="filter:'+op.f+'"':'')+'/></g>'); y-=h-(op.ov||8); };
-  // heel (flipped crust)
-  { const h=44, yy=y-h; out.push('<g filter="url(#'+id+'sh)"><clipPath id="'+id+'hc"><path d="M'+(X+8)+' '+yy+'H'+(X+W-8)+'V'+(yy+h-14)+'Q'+(X+W-8)+' '+(yy+h)+' '+(X+W-30)+' '+(yy+h)+'H'+(X+30)+'Q'+(X+8)+' '+(yy+h)+' '+(X+8)+' '+(yy+h-14)+'Z"/></clipPath><g clip-path="url(#'+id+'hc)"><image href="'+bun+'" x="'+X+'" y="'+yy+'" width="'+W+'" height="'+h+'" preserveAspectRatio="none" transform="translate(0 '+(2*yy+h)+') scale(1 -1)" style="'+(bf?'filter:'+bf+';':'')+'"/><rect x="'+X+'" y="'+yy+'" width="'+W+'" height="'+h+'" fill="url(#'+id+'wd)" opacity="0"/></g></g>'); y-=h-14; }
-  // sauce drizzle
-  if(s.sauce){ const c=col('sauce',s.sauce); let d='M'+(X+14)+' '+y; for(let i=0;i<=100;i++){ d+=' L'+(X+14+i*4.64)+' '+(y+2*Math.sin(i*.34)+Math.max(0,Math.sin(i*.52))*Math.max(0,Math.sin(i*.52))*8); } out.push('<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35" transform="translate(0 -2)"/>'); }
-  // meat
-  const MF={'Corned beef':'beef-corned.jpg','Roast beef':'beef-roast.jpg','Turkey':'turkey.jpg','Chicken salad':'chickensalad.jpg'};
-  if(MF[s.meat]) { strip(MF[s.meat],74,{in:2,ov:12}); if(s.meat!=='Corned beef') {} }
-  // cheese
-  const CF={'Swiss':'swiss.jpg','Cheddar':'cheddar.jpg','Provolone':'provolone.jpg'};
-  if(CF[s.cheese]) strip(CF[s.cheese],30,{in:6,ov:6});
-  const t=s.tops||[];
-  if(t.includes('Sauerkraut')){ const h=22; let d='M'+(X+16)+' '+(y-h/2); for(let i=0;i<=120;i++){ d+=' L'+(X+16+i*3.96)+' '+(y-h/2+5*Math.sin(i*.45)+2*Math.sin(i*1.1)); } out.push('<path d="'+d+'" fill="none" stroke="#E8EDBE" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#'+id+'sh)"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="3" opacity=".5" transform="translate(0 -3)"/>'); y-=h-6; }
-  if(t.includes('Peppers')){ const h=22; let g=''; for(let i=0;i<9;i++){ const x=X+30+i*52; g+='<path d="M'+x+' '+(y-4)+'q14 -'+(10+(i%2)*6)+' 34 0" fill="none" stroke="#B3281C" stroke-width="9" stroke-linecap="round"/><path d="M'+x+' '+(y-6)+'q14 -'+(10+(i%2)*6)+' 34 0" fill="none" stroke="#E5493A" stroke-width="3" stroke-linecap="round" opacity=".8"/>'; } out.push('<g filter="url(#'+id+'sh)">'+g+'</g>'); y-=h-4; }
-  if(t.includes('Pickles')) strip('pickle.jpg',42,{in:22,ov:6});
-  if(t.includes('Onion')) strip('onion.jpg',26,{in:34,ov:4});
-  if(t.includes('Tomato')) strip('tomato.jpg',50,{in:16,ov:8});
-  if(t.includes('Lettuce')) strip('lettuce.jpg',64,{ov:4});
-  // top bun
-  { const h=112, yy=y-h+8; out.push('<g filter="url(#'+id+'sh)"><clipPath id="'+id+'tc"><path d="M'+(X+2)+' '+(yy+h)+'C'+(X-6)+' '+(yy+34)+' '+(X+110)+' '+yy+' 300 '+yy+'C'+(X+W-110)+' '+yy+' '+(X+W+6)+' '+(yy+34)+' '+(X+W-2)+' '+(yy+h)+'Z"/></clipPath><g clip-path="url(#'+id+'tc)"><image href="'+bun+'" x="'+(X-4)+'" y="'+yy+'" width="'+(W+8)+'" height="'+h+'" preserveAspectRatio="none" style="'+(bf?'filter:'+bf+';':'')+(s.heat==='Cold'?'filter:'+(bf||'')+' brightness(1.06);':'')+'"/></g></g>'); }
-  return '<svg class="'+cls+'" viewBox="0 0 600 430" role="img" aria-label="Your sandwich"><defs>'+defs.join('')+'</defs>'+out.join('')+'</svg>';
-}
 function bbSvg(s,cls,wide){
   const id='bb'+(++BB_UID)+'_', W=300, defs=[]; let y=252, n=0; const out=[];
   const clamp=v=>Math.max(0,Math.min(255,Math.round(v)));
@@ -1485,9 +1451,7 @@ function bbSvg(s,cls,wide){
   const hx=a=>'#'+a.map(v=>clamp(v).toString(16).padStart(2,'0')).join('');
   const mix=(a,b,t)=>{ const A=rgb(a),B=rgb(b); return hx(A.map((v,i)=>v+(B[i]-v)*t)); };
   const lt=(c,t)=>mix(c,'#ffffff',t), dk=(c,t)=>mix(c,'#000000',t);
-  let gi=0, FK='b';
-  const FIL=(k,bf,disp,ss,dc,sp,spe,col2,seed)=>{ const f=id+'f'+k; defs.push('<filter id="'+f+'" x="-4%" y="-12%" width="108%" height="128%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="'+bf+'" numOctaves="3" seed="'+seed+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="'+disp+'" xChannelSelector="R" yChannelSelector="G" result="src"/><feDiffuseLighting in="n" surfaceScale="'+ss+'" diffuseConstant="'+dc+'" lighting-color="#fff" result="dl"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting><feComposite in="src" in2="dl" operator="arithmetic" k1="1.22" k2="0" k3="0" k4="0" result="lit"/><feSpecularLighting in="n" surfaceScale="'+(ss+.6)+'" specularConstant="'+sp+'" specularExponent="'+spe+'" lighting-color="'+col2+'" result="sp"><feDistantLight azimuth="225" elevation="46"/></feSpecularLighting><feComposite in="sp" in2="src" operator="in" result="spin"/><feComposite in="lit" in2="spin" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/></filter>'); };
-  FIL('b','0.012 0.03',2.2,1.1,1.08,.45,24,'#fff1cf',4); FIL('m','0.03 0.08',1.8,1.0,1.08,.32,16,'#ffe3e0',7); FIL('v','0.03 0.07',3.5,1.4,1.08,.28,18,'#f4ffd8',2); FIL('c','0.015 0.04',1.2,.6,1.04,.6,30,'#fffbe0',9); FIL('g','0.03 0.06',1,.8,1.04,.7,28,'#ffffff',5);
+  let gi=0;
   const grad=(c,a,b)=>{ const g=id+'g'+(gi++); defs.push('<linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+lt(c,a==null?.22:a)+'"/><stop offset=".55" stop-color="'+c+'"/><stop offset="1" stop-color="'+dk(c,b==null?.24:b)+'"/></linearGradient>'); return 'url(#'+g+')'; };
   const hgrad=(c)=>{ const g=id+'g'+(gi++); defs.push('<linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+dk(c,.18)+'"/><stop offset=".3" stop-color="'+lt(c,.12)+'"/><stop offset=".7" stop-color="'+c+'"/><stop offset="1" stop-color="'+dk(c,.2)+'"/></linearGradient>'); return 'url(#'+g+')'; };
   let rs=7; const rnd=()=>{ rs=(rs*9301+49297)%233280; return rs/233280; };
@@ -1495,12 +1459,12 @@ function bbSvg(s,cls,wide){
   const wave=(x0,x1,yy,amp,k,ph,steps)=>{ const P=[]; steps=steps||44; for(let i=0;i<=steps;i++){ const t=i/steps; P.push([x0+(x1-x0)*t,yy+amp*Math.sin(ph+t*Math.PI*2*k)]); } return P; };
   const pts=P=>P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
   const band=(yy,hh,amp,k,ph,x0,x1)=>{ const T=wave(x0,x1,yy,amp,k,ph), B=wave(x0,x1,yy+hh,amp,k,ph+1.7).reverse(); return {d:'M'+pts(T)+' Q'+(x1+7)+','+(yy+hh/2)+' '+B[0][0]+','+B[0][1]+' L'+pts(B)+' Q'+(x0-7)+','+(yy+hh/2)+' '+T[0][0]+','+T[0][1]+'Z', top:'M'+pts(T), bot:'M'+pts(B.slice().reverse())}; };
-  const L=(inner,h2)=>{ out.push('<g class="bbl" style="--i:'+(n++)+'" filter="url(#'+id+'f'+FK+')">'+inner+'</g>'); y-=h2; };
+  const L=(inner,h2)=>{ out.push('<g class="bbl" style="--i:'+(n++)+'">'+inner+'</g>'); y-=h2; };
   const shine=(top)=>'<path d="'+top+'" fill="none" stroke="#fff" stroke-width="1.6" opacity=".38" stroke-linecap="round"/>';
   const toasted=s.heat==='Toasted';
   const bc0=col('bread',s.bread), bc=toasted?mix(bc0,'#8A4B12',.22):bc0;
   const sliced=(s.bread==='Wheat'||s.bread==='White'), crumb=s.bread==='White'?'#FBF1D6':'#D9B27A';
-  /* heel */ FK='b';
+  /* heel */
   if(sliced){
     const h2=22, yy=y-h2; L('<rect x="44" y="'+yy+'" width="212" height="'+h2+'" rx="7" fill="'+grad(dk(bc,.25),.1,.3)+'"/><rect x="49" y="'+(yy+3)+'" width="202" height="'+(h2-7)+'" rx="4" fill="'+(toasted?mix(crumb,'#B07A2E',.45):crumb)+'"/><g fill="'+dk(crumb,.18)+'" opacity=".35">'+Array.from({length:14},()=>'<circle cx="'+(56+rnd()*188).toFixed(0)+'" cy="'+(yy+5+rnd()*(h2-10)).toFixed(0)+'" r="'+(0.8+rnd()*1.2).toFixed(1)+'"/>').join('')+'</g>',h2);
   } else {
@@ -1508,10 +1472,10 @@ function bbSvg(s,cls,wide){
     if(s.bread==='Croissant') ex='<g fill="none" stroke="'+dk(bc,.3)+'" stroke-width="2" opacity=".55">'+[70,100,130,160,190,220].map(x=>'<path d="M'+x+' '+(yy+2)+' q-6 '+(h2/2)+' 4 '+(h2-4)+'"/>').join('')+'</g>';
     L('<path d="M42 '+yy+'h216v'+(h2-16)+'q0 '+16+' -18 16H60q-18 0-18-16z" fill="'+grad(dk(bc,.12),.12,.3)+'"/>'+ex+'<path d="M52 '+(yy+h2-10)+'h196" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".16"/><path d="M42 '+yy+'h216" stroke="'+dk(bc,.35)+'" stroke-width="3" opacity=".5"/>',h2);
   }
-  /* spread */ FK='g';
+  /* spread */
   if(s.sauce){ const c=col('sauce',s.sauce), b=band(y-8,7,1.6,5,.4,38,262); const drips=[62,118,188,236].map((x,i)=>'<path d="M'+x+' '+(y-3)+'q3 '+(7+i%2*5)+' 6 0z" fill="'+grad(c,.1,.15)+'"/>').join('');
     L('<path d="'+b.d+'" fill="'+grad(c,.3,.2)+'"/>'+drips+shine(b.top),6); }
-  /* meat */ FK='m';
+  /* meat */
   if(s.meat==='Veggie'){
     const h2=14, b=band(y-h2,h2,2,6,1,40,260); const av='#8DBE4F';
     let cuc=''; for(let i=0;i<6;i++){ const cx=66+i*34; cuc+='<ellipse cx="'+cx+'" cy="'+(y-h2-3)+'" rx="17" ry="6.5" fill="'+grad('#5E9B3A',.1,.3)+'"/><ellipse cx="'+cx+'" cy="'+(y-h2-4)+'" rx="12" ry="3.6" fill="#CFE6A0" opacity=".8"/>'; }
@@ -1531,14 +1495,14 @@ function bbSvg(s,cls,wide){
       if(nm==='Turkey') g+='<g fill="none" stroke="#fff" stroke-width="1.4" opacity=".4">'+[0,1,2,3,4].map(j=>'<path d="M'+(50+j*44)+' '+(yy+4)+' q8 6 0 11"/>').join('')+'</g>'; });
     L(g,h2+9);
   }
-  /* cheese */ FK='c';
+  /* cheese */
   if(s.cheese!=='No cheese'){ const c=col('cheese',s.cheese), h2=8, b=band(y-h2,h2,0.8,2,.6,36,264);
     const m2=toasted?9:0, gg=grad(c,.1,.2);
     const dl='<path d="M36 '+y+'q-1 '+(12+m2)+' 5 '+(16+m2)+' 4-8 8-16z" fill="'+gg+'"/><path d="M264 '+y+'q1 '+(11+m2)+' -5 '+(15+m2)+' -4-8 -8-15z" fill="'+gg+'"/><path d="M142 '+y+'q4 '+(9+m2)+' 10 '+(11+m2)+' 4-6 6-11z" fill="'+gg+'"/>'+(toasted?'<path d="M96 '+y+'q3 '+(10+m2)+' 8 '+(8+m2)+' 3-6 4-8zM204 '+y+'q3 '+(12+m2)+' 8 '+(9+m2)+' 3-6 4-9z" fill="'+gg+'"/>':'');
     let holes=''; if(s.cheese==='Swiss') holes='<g fill="'+dk(c,.28)+'" opacity=".75">'+[[78,4.5],[130,3.5],[190,5],[232,3.5]].map(p=>'<ellipse cx="'+p[0]+'" cy="'+(y-4)+'" rx="'+p[1]+'" ry="'+(p[1]*.8)+'"/>').join('')+'</g>';
     L('<path d="'+b.d+'" fill="'+grad(c,.3,.22)+'"/>'+dl+holes+shine(b.top),h2-1); }
   /* toppings in the order picked */
-  s.tops.forEach(t=>{ const c=col('tops',t); FK=(t==='Lettuce'||t==='Sauerkraut')?'v':'g';
+  s.tops.forEach(t=>{ const c=col('tops',t);
     if(t==='Lettuce'){ const h2=16; const b1=band(y-h2-3,h2,5,7,0,34,266), b2=band(y-h2+2,h2-4,4,6,2.2,38,262);
       L('<path d="'+b1.d+'" fill="'+grad(dk(c,.15),.1,.3)+'"/><path d="'+b2.d+'" fill="'+grad(lt(c,.1),.3,.2)+'"/><g fill="none" stroke="#E8F7C8" stroke-width="1.3" opacity=".55">'+[60,110,160,210].map(x=>'<path d="M'+x+' '+(y-h2+4)+' q5 5 2 10"/>').join('')+'</g>'+shine(b2.top),h2-2);
     } else if(t==='Tomato'){ const h2=13; let g=''; for(let i=0;i<4;i++){ const x=46+i*48+(i%2)*4, yy=y-h2+(i%2?1:-1); g+='<rect x="'+x+'" y="'+yy+'" width="56" height="'+h2+'" rx="6.5" fill="'+grad(c,.18,.3)+'"/><rect x="'+(x+3)+'" y="'+(yy+3)+'" width="50" height="'+(h2-6)+'" rx="3.5" fill="#F26A4F" opacity=".7"/><g fill="#FFE7A8" opacity=".9"><ellipse cx="'+(x+16)+'" cy="'+(yy+h2/2)+'" rx="2.4" ry="1.4"/><ellipse cx="'+(x+30)+'" cy="'+(yy+h2/2+.5)+'" rx="2.4" ry="1.4"/><ellipse cx="'+(x+43)+'" cy="'+(yy+h2/2)+'" rx="2.4" ry="1.4"/></g>'; } L(g,h2);
@@ -1548,7 +1512,7 @@ function bbSvg(s,cls,wide){
     } else if(t==='Peppers'){ const h2=12; let g=''; for(let i=0;i<7;i++){ const x=50+i*30, cc=i%2?'#3F9B3F':'#D63A2A'; g+='<path d="M'+x+' '+(y-1)+'q10 -'+(h2+2)+' 26 0l-7 0q-6 -'+(h2-5)+' -12 0z" fill="'+grad(cc,.2,.3)+'" transform="rotate('+((i%3)-1)*4+' '+(x+13)+' '+y+')"/>'; } L(g,h2-5);
     }
   });
-  /* top */ FK='b';
+  /* top */
   if(sliced){ const h2=34, yy=y-h2; L('<path d="M44 '+y+'V'+(yy+16)+'q0 -16 20 -16h172q20 0 20 16V'+y+'z" fill="'+grad(dk(bc,.25),.12,.3)+'"/><rect x="50" y="'+(yy+6)+'" width="200" height="'+(h2-9)+'" rx="6" fill="'+(toasted?mix(crumb,'#B07A2E',.45):crumb)+'"/><path d="M60 '+(yy+4)+'q90 -6 180 0" stroke="#fff" stroke-width="3" opacity=".3" fill="none" stroke-linecap="round"/><g fill="'+dk(crumb,.18)+'" opacity=".35">'+Array.from({length:16},()=>'<circle cx="'+(58+rnd()*184).toFixed(0)+'" cy="'+(yy+9+rnd()*(h2-18)).toFixed(0)+'" r="'+(0.8+rnd()*1.2).toFixed(1)+'"/>').join('')+'</g>',h2);
   } else {
     const h2=52, yy=y-h2; let ex='';
@@ -1776,7 +1740,7 @@ function bigbill(C){
       step<STEPS.length-1?h('button',{type:'button',class:'bb-btn mu',onclick:()=>{ step++; drawBench(); }},'Next: '+STEPS[step+1][1]):h('button',{type:'button',class:'bb-btn mu',onclick:()=>{ stage.scrollIntoView({behavior:'smooth',block:'center'}); }},'See my ticket'));
   };
   const draw=()=>{
-    artBox.innerHTML=bbPhoto(S,'bb-live'); plate.classList.toggle('zoom',zoom);
+    artBox.innerHTML=bbSvg(S,'bb-live',true); plate.classList.toggle('zoom',zoom);
     nameH.textContent=sname();
     chipsUl.replaceChildren(...phrase().map(t=>h('li',null,t.charAt(0).toUpperCase()+t.slice(1))));
     priceBox.replaceChildren(h('ul',null,lines().map(l=>h('li',null,h('span',null,l[0]),h('b',null,money(l[1]))))),h('div',{class:'bb-total'},h('span',null,'Your total'),h('b',null,money(total()))));
