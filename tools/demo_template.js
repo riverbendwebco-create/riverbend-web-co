@@ -1720,7 +1720,7 @@ function bigbill(C){
       h('button',{type:'button',class:'bb-copy',onclick:()=>copyText(summary(),'Copied. Paste it into your message.')},'Copy my order'),
       h('button',{type:'button',class:'bb-copy',onclick:()=>{ saved.unshift({n:sname(),s:JSON.parse(JSON.stringify(S))}); saved=saved.slice(0,5); persist(); renderSaved(); flash('Saved on this device.'); }},'Save for next time'),
       h('button',{type:'button',class:'bb-copy',onclick:()=>{ const t='I built “'+sname()+'” at '+name+': '+phrase().join(', ')+' ('+money(total())+' est.)'; if(navigator.share){ navigator.share({title:sname(),text:t,url:location.href}).catch(()=>{}); } else copyText(t+' '+location.href,'Copied. Paste it to share.'); }},'Share it')));
-  stage.append(h('div',{class:'bb-st-h'},h('span',null,'Your sandwich'),h('i',null,'Sample')),plate,h('span',{class:'bb-zh'},'Tap the sandwich to zoom'),nameH,nameIn,chipsUl,priceBox,actions,notice,savedRow,
+  stage.append(h('div',{class:'bb-st-h'},h('span',null,'Your Sandwich'),h('i',null,'Sample')),plate,h('span',{class:'bb-zh'},'Tap the sandwich to zoom'),nameH,nameIn,chipsUl,priceBox,actions,notice,savedRow,
     h('p',{class:'bb-fine'},'Sample builder with sample prices, before tax. Real menu prices and ingredients are set with the owner. Ask the shop about allergens. In the finished site, this sends your order straight to the counter.'));
   const pick=(g,v,multi)=>{ if(multi){ const i=S.tops.indexOf(v); if(i>=0) S.tops.splice(i,1); else S.tops.push(v); } else S[g]=v; if(!multi&&custom==='') nameIn.value=''; draw(); };
   const tile=(g,o,multi)=>{ const on=multi?S.tops.includes(o[0]):S[g]===o[0], dis=!okD(g,o[0]);
@@ -1734,6 +1734,7 @@ function bigbill(C){
     const [g,,title,multi]=STEPS[step];
     if(g==='combo') panel.replaceChildren(h('h3',null,title,h('small',null,'optional')),h('h4',null,'Add a side'),h('div',{class:'bb-tiles',role:'radiogroup','aria-label':'Side'},BB_OPT.side.map(o=>tile('side',o,false))),h('h4',null,'Add a drink'),h('div',{class:'bb-tiles',role:'radiogroup','aria-label':'Drink'},BB_OPT.drink.map(o=>tile('drink',o,false))));
     else panel.replaceChildren(h('h3',null,title,multi?h('small',null,'pick as many as you like'):null),h('div',{class:'bb-tiles',role:multi?'group':'radiogroup','aria-label':title},BB_OPT[g].map(o=>tile(g,o,multi))));
+    panel.prepend(h('p',{class:'bb-step'},'Step '+(step+1)+' of '+STEPS.length));
     navb.replaceChildren(
       step>0?h('button',{type:'button',class:'bb-btn line dark',onclick:()=>{ step--; drawBench(); }},'Back'):h('span'),
       step<STEPS.length-1?h('button',{type:'button',class:'bb-btn mu',onclick:()=>{ step++; drawBench(); }},'Next: '+STEPS[step+1][1]):h('button',{type:'button',class:'bb-btn mu',onclick:()=>{ stage.scrollIntoView({behavior:'smooth',block:'center'}); }},'See my ticket'));
@@ -1750,7 +1751,7 @@ function bigbill(C){
   const dP=dly?PRESETS.find(p=>p[0]===dly.preset):null;
   const dailyEl=dly?h('div',{class:'bb-daily'},h('span',{class:'bb-tag'},'Sandwich of the day'),h('div',null,h('b',null,String(dly.name)),dly.text?h('span',null,String(dly.text)):null),dP?h('button',{type:'button',class:'bb-btn mu sm',onclick:()=>{ applyP(dP[2]); stage.scrollIntoView({behavior:'smooth',block:'center'}); }},'Build it'):null):null;
   const build=h('section',{class:'bb-sec bb-build',id:'b-build'},h('div',{class:'bb-wrap'},
-    h('div',{class:'bb-sh'},h('span',{class:'bb-tag'},'Build your own'),h('h2',null,C.x.buildTitle?String(C.x.buildTitle):'Stack your own sandwich'),h('p',null,'Pick one step at a time, or grab a favorite below. Your sandwich builds on the board while you choose, then call it in or message it to the shop.')),
+    h('div',{class:'bb-banner'},h('div',{class:'bb-bn-t'},h('h2',null,h('span',null,'Build Your Own'),h('em',null,'Sandwich')),h('i',{class:'bb-bn-u'}),h('p',null,'Pick one step at a time, or grab a favorite below. Your sandwich builds on the board while you choose, then call it in or message it to the shop.'))),
     dailyEl,
     h('div',{class:'bb-bg'},h('div',{class:'bb-bench'},mini,presetBar,dietBar,tabs,panel,navb,h('p',{class:'bb-dnote'},'Favorites are our ideas, not the shop’s recipes. Diet filter is a sample; always ask the shop about ingredients.')),stage)));
   renderSaved(); draw();
