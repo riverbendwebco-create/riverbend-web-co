@@ -121,6 +121,7 @@ function build(d){
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='titzes'){ document.body.className='t-tz'; const pg=titzes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='overflow'){ document.body.className='t-of'; const pg=overflow(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='countryheights'){ document.body.className='t-ch'; const pg=countryheights(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -3844,6 +3845,56 @@ function ofSeo(C){
     aggregateRating:x.rating&&x.ratingCount?{'@type':'AggregateRating',ratingValue:String(x.rating),reviewCount:String(x.ratingCount)}:undefined,
     openingHoursSpecification:days.length?days:undefined};
   let s=document.getElementById('of-ld'); if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id='of-ld'; document.head.append(s); } s.textContent=JSON.stringify(ld);
+}
+
+function titzes(C){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, LOGO='/demo/img/titzes/logo.jpg';
+  const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
+  const clk=n=>{ n=n%1440; const H=Math.floor(n/60), M=n%60; return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?'am':'pm'); };
+  const pc=(()=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()), g=t=>(p.find(x=>x.type===t)||{}).value; return {ix:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')), min:(+g('hour')%24)*60+(+g('minute'))}; })();
+  const prevEnd=(()=>{ const w=mcParse(C.hours[(pc.ix+6)%7]); return w&&w[1]>1440?w[1]-1440:0; })();
+  const wT=mcParse(C.hours[pc.ix]);
+  let isOpen=false, stat='';
+  if(prevEnd&&pc.min<prevEnd){ isOpen=true; stat='Open now, until '+clk(prevEnd); }
+  else if(wT&&pc.min>=wT[0]&&pc.min<wT[1]){ isOpen=true; stat='Open now, until '+clk(wT[1]); }
+  else if(wT&&pc.min<wT[0]) stat='Closed now, opens today at '+clk(wT[0]);
+  else { for(let k=1;k<=7;k++){ const ix=(pc.ix+k)%7, w=mcParse(C.hours[ix]); if(w){ stat='Closed now, opens '+(k===1?'tomorrow':DAYS[ix])+' at '+clk(w[0]); break; } } }
+  const call=(cls,label)=>C.tel?h('a',{class:'tz-btn '+cls,href:C.tel},label||('Call '+C.phoneTxt)):null;
+  const dir=cls=>C.maps?h('a',{class:'tz-btn '+cls,href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null;
+  const fbUrl=okUrl((C.fb||'')); 
+  document.title="Titze's | Bar and Grill in Elizabeth, IL";
+  const nav=h('header',{class:'tz-nav'},h('div',{class:'tz-wrap tz-nav-in'},
+    h('a',{class:'tz-brand',href:'#','aria-label':"Titze's, home",onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},h('img',{src:LOGO,alt:"Titze's logo",width:'56',height:'56'}),h('span',null,"Titze's")),
+    h('nav',{class:'tz-links','aria-label':'Sections'},[['tz-food','Food & Drink'],['tz-about','About'],['tz-visit','Hours & Location']].map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
+    call('tz-b-gold tz-b-sm','Call us')));
+  const hero=h('section',{class:'tz-hero'},h('div',{class:'tz-wrap tz-hero-in'},
+    h('div',{class:'tz-hero-t'},h('p',{class:'tz-kick'},'Main Street, Elizabeth, Illinois'),
+      h('h1',null,'Drinks.',h('br'),'Pizza.',h('br'),'Burgers.',h('br'),h('span',null,'Wings.')),
+      h('p',{class:'tz-lead'},'A small-town bar and grill with cold drinks and comfort food, right in the middle of downtown Elizabeth.'),
+      h('div',{class:'tz-cta'},call('tz-b-red'),dir('tz-b-line')),
+      h('p',{class:'tz-stat'},h('i',{class:'tz-dot'+(isOpen?' on':'')}),stat||'Hours below')),
+    h('img',{class:'tz-hero-logo',src:LOGO,alt:"Titze's logo, a pin-up portrait in front of a red heart",width:'420',height:'420'})));
+  const cats=[['Drinks','Cold drinks at the bar.'],['Pizza','Pizza on the menu.'],['Burgers','Burgers and comfort food.'],['Wings','Wings on the menu.']];
+  const food=h('section',{class:'tz-sec tz-food',id:'tz-food','aria-labelledby':'tz-h-food'},h('div',{class:'tz-wrap'},
+    h('p',{class:'tz-eye'},'Food & drink'),h('h2',{id:'tz-h-food',class:'rv'},'Come hungry, stay thirsty'),
+    h('ul',{class:'tz-cats'},cats.map(c=>h('li',{class:'rv'},h('h3',null,c[0]),h('p',null,c[1])))),
+    h('p',{class:'tz-fine'},'The full menu and prices are coming soon. Call '+C.phoneTxt+' with questions.')));
+  const about=h('section',{class:'tz-sec tz-about',id:'tz-about','aria-labelledby':'tz-h-about'},h('div',{class:'tz-wrap tz-about-in'},
+    h('div',null,h('p',{class:'tz-eye'},'About'),h('h2',{id:'tz-h-about',class:'rv'},'A new name on a familiar corner'),
+      h('p',null,"Titze's recently took over the Main Street spot that many locals know as OJ's Main Street Tap (also called Old Jug's)."),
+      h('p',null,'It is a welcoming small-town bar and a gathering place for locals and for visitors who have spent the day exploring Jo Daviess County.'),
+      fbUrl?h('p',null,h('a',{class:'tz-link',href:fbUrl,target:'_blank',rel:'noopener'},'Follow us on Facebook ↗')):null),
+    h('img',{class:'tz-about-logo',src:LOGO,alt:'',loading:'lazy',width:'320',height:'320'})));
+  const q=encodeURIComponent(["Titze's",C.addr,'Elizabeth, IL 61028'].filter(Boolean).join(', '));
+  const visit=h('section',{class:'tz-sec tz-visit',id:'tz-visit','aria-labelledby':'tz-h-visit'},h('div',{class:'tz-wrap tz-vis'},
+    h('iframe',{class:'tz-map',src:'https://www.google.com/maps?q='+q+'&output=embed',title:"Map to Titze's in Elizabeth, Illinois",loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
+    h('div',{class:'tz-card'},h('p',{class:'tz-eye'},'Visit us'),h('h2',{id:'tz-h-visit'},C.addr||'Main Street'),
+      h('address',null,h('span',null,'Elizabeth, IL 61028')),
+      h('ul',{class:'tz-days'},DAYS.map((d,i)=>h('li',{class:i===pc.ix?'now':''},h('span',null,d),h('span',null,mcParse(C.hours[i])?mcLbl(C.hours[i]):'Closed')))),
+      h('p',{class:'tz-fine'},'Hours to be confirmed with the owner.'),
+      h('div',{class:'tz-cta l'},call('tz-b-gold'),dir('tz-b-line')))));
+  const foot=h('footer',{class:'tz-foot'},h('div',{class:'tz-wrap tz-foot-in'},h('img',{src:LOGO,alt:"Titze's",loading:'lazy',width:'64',height:'64'}),h('b',null,"Titze's"),h('span',null,'200 N Main St, Elizabeth, IL 61028'),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
+  return h('div',{class:'tz'},nav,h('main',null,hero,food,about,visit),foot);
 }
 function overflow(C){
   const x=C.x||{}, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
