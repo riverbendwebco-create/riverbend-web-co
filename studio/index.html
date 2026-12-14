@@ -888,7 +888,7 @@ function callRow(x){
   const gone=el('button',{type:'button',class:'gone',onclick:async()=>{ if(!confirm('Remove '+x.name+' from the call list?')) return; const r=await api({action:'calls_remove',id:x.id}); if(r.ok){ calls=calls.filter(c=>c.id!==x.id); renderCalls(); toast('Removed'); } else toast('Couldn’t remove it',true); }},document.createTextNode('Remove'));
   const row=el('div',{class:'cr'+(dialedId===x.id?' dialed':'')},
     el('div',{style:'min-width:0'},el('h3',{text:x.name}),el('div',{class:'meta',text:[bits,last].filter(Boolean).join(' · ')})),
-    el('a',{class:'cr-ph',href:'tel:+1'+x.phone,onclick:()=>{ dialedId=x.id; row.classList.add('dialed'); }},document.createTextNode(fmtPh(x.phone))),
+    el('a',{class:'cr-ph',href:'tel:+1'+x.phone,onclick:()=>{ dialedId=x.id; row.classList.add('dialed'); try{ api({action:'calls_dial',id:x.id}); }catch(e){} }},document.createTextNode(fmtPh(x.phone))),
     el('div',{class:'seg',role:'radiogroup','aria-label':'What happened on the call to '+x.name},radios),
     el('div',{class:'cr-n'},note,x.status==='Wants demo'?el('button',{type:'button',class:'btn btn-primary btn-sm cr-start',onclick:()=>startDemoFromCall(x)},document.createTextNode('Start demo')):null,gone));
   return row;
