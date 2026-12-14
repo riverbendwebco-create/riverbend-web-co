@@ -1651,7 +1651,7 @@ function leadsUpdate_(id, d) {
 }
 
 /* ---------- Calls: a simple call log tied to the leads ---------- */
-var CALLS_HEADERS = ['Added', 'ID', 'Business', 'Phone', 'City', 'Type', 'Source', 'Status', 'Note', 'Last call', 'Attempts', 'Called by', 'Lead ID', 'Tapped by', 'Tapped at', 'Taps'];
+var CALLS_HEADERS = ['Added', 'ID', 'Business', 'Phone', 'City', 'Type', 'Source', 'Status', 'Note', 'Last call', 'Attempts', 'Called by', 'Lead ID', 'Tapped by', 'Tapped at', 'Taps', 'Tap log'];
 var CALLS_OUTCOMES = ['Call back', 'Wants demo', 'Lost', 'Pricing', 'Voicemail'];
 var CALLS_STAGE = { 'Call back': 'Contacted', 'Wants demo': 'Contacted', 'Pricing': 'Pitched', 'Voicemail': 'Contacted', 'Lost': 'Lost' };
 
@@ -1670,6 +1670,7 @@ function callsSheet_() {
     sh.getRange(1, 1, 1, CALLS_HEADERS.length).setFontWeight('bold');
     sh.getRange(1, 4, 1000, 1).setNumberFormat('@');
   }
+  try { if (sh.getMaxColumns && sh.getMaxColumns() < CALLS_HEADERS.length) sh.insertColumnsAfter(sh.getMaxColumns(), CALLS_HEADERS.length - sh.getMaxColumns()); if (!String(sh.getRange(1, CALLS_HEADERS.length).getValue())) sh.getRange(1, CALLS_HEADERS.length).setValue('Tap log'); } catch (eg) { console.error(eg); }
   return sh;
 }
 function callsList_() {
@@ -1678,10 +1679,12 @@ function callsList_() {
   var rows = sh.getRange(2, 1, n - 1, CALLS_HEADERS.length).getValues().map(function (r) {
     return { added: r[0] ? new Date(r[0]).toISOString() : '', id: String(r[1]), name: String(r[2]), phone: leadDigits_(r[3]), city: String(r[4]), type: String(r[5]),
       source: String(r[6]), status: String(r[7] || 'New'), note: String(r[8] || ''), last: r[9] ? new Date(r[9]).toISOString() : '', attempts: Number(r[10] || 0), by: String(r[11] || ''), leadId: String(r[12] || ''),
-      dialBy: String(r[13] || ''), dialAt: r[14] ? new Date(r[14]).toISOString() : '', taps: Number(r[15] || 0) };
+      dialBy: String(r[13] || ''), dialAt: r[14] ? new Date(r[14]).toISOString() : '', taps: Number(r[15] || 0), tapLog: callsTapLog_(r[16]) };
   }).filter(function (x) { return x.id; });
   return { ok: true, calls: rows.reverse(), outcomes: CALLS_OUTCOMES };
 }
+/* Last tap per person, kept as JSON in the Tap log column so every caller's time shows, not just the latest. */
+function callsTapLog_(v) { try { var o = JSON.parse(String(v || '{}')); var a = []; Object.keys(o).forEach(function (k) { a.push({ who: k, at: o[k] }); }); a.sort(function (x, y) { return String(y.at).localeCompare(String(x.at)); }); return a.slice(0, 6); } catch (e) { return []; } }
 function callsRow_(sh, id) {
   var n = sh.getLastRow();
   if (n < 2 || !id) return 0;
@@ -1748,6 +1751,7 @@ function callsDial_(id, me, legacyWho) {
   if (cache.get(key)) return { ok: true, dup: true, dialBy: who, dialAt: now.toISOString() };
   cache.put(key, '1', 120);
   // Stamp the Calls row: who tapped it last and when (shown under the business name).
+  try { var tl = {}; try { tl = JSON.parse(String(r[16] || '{}')) || {}; } catch (e3) { tl = {}; } tl[who] = now.toISOString(); sh.getRange(row, 17).setValue(JSON.stringify(tl)); } catch (e4) { console.error(e4); }
   try { if (!String(sh.getRange(1, 14).getValue())) sh.getRange(1, 14, 1, 3).setValues([['Tapped by', 'Tapped at', 'Taps']]); sh.getRange(row, 14, 1, 3).setValues([[/^[=+\-@]/.test(who) ? "'" + who : who, now, Number(sh.getRange(row, 16).getValue() || 0) + 1]]); } catch (e0) { console.error(e0); }
   try {
     var ss = ss_(), cs = ss.getSheetByName('Call Clicks');
@@ -1763,7 +1767,7 @@ function callsDial_(id, me, legacyWho) {
         body: who + (email ? ' (' + email + ')' : '') + ' tapped the phone number for ' + biz + ' ' + ph + '\n' + when + '\n\nThis shows the number was tapped in Studio Calls. It does not confirm the call connected. The full list is in the Call Clicks tab of the Riverbend Leads sheet.' });
     } catch (e2) { console.error(e2); }
   }
-  return { ok: true, dialBy: who, dialAt: now.toISOString(), taps: Number(sh.getRange(row, 16).getValue() || 0) };
+  return { ok: true, dialBy: who, dialAt: now.toISOString(), taps: Number(sh.getRange(row, 16).getValue() || 0), tapLog: callsTapLog_(sh.getRange(row, 17).getValue()) };
 }
 /* Pull every saved lead that has a phone number onto the Calls list. */
 function callsSync_() {
@@ -2240,7 +2244,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-14voicemail1';
+var BILL_VERSION = '2026-12-14taplog1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
