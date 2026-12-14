@@ -6722,6 +6722,76 @@ body.t-mk{background:#fff;padding-bottom:0}
 @media (max-width:1100px){.bb-links button{padding:10px 9px;font-size:1.1rem}.bb-t-c{display:none!important}.bb-top-in{justify-content:space-between}}
 @media (max-width:900px){.bb-hphoto{width:100%;opacity:.42;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60%);mask-image:linear-gradient(180deg,transparent 0,#000 60%)}.bb-hero{padding:96px 0 56px;min-height:0}.bb-hero-g{grid-template-columns:minmax(0,1fr)}.bb-brand{margin-bottom:-24px}.bb-logo{height:100px}.bb-nav.solid .bb-logo{height:52px}.bb-nav-in{gap:12px}.bb-call{margin-left:auto;font-size:1.2rem;padding:6px 14px}.bb-kick{letter-spacing:.2em;font-size:.8rem}.bb-t-l,.bb-t-r{font-size:.8rem}}
 @media (max-width:560px){.bb-top-in{flex-direction:column;gap:3px;align-items:center}.bb-top-in span{display:flex!important}.bb-top-in .bb-t-c{display:none!important}.bb-t-l i{width:1px;display:block}.bb-t-l,.bb-t-r{white-space:normal;justify-content:center;text-align:center}.bb-brush,.bb-outl{width:100%;justify-content:center}.bb-brush{font-size:1.2rem;padding:13px 14px;gap:8px}.bb-logo{height:84px}.bb-brand{margin-bottom:0}.bb-nav.solid .bb-logo{height:52px}.bb-call{font-size:1.1rem}.bb-hero h1{font-size:2.9rem}.bb-h1b{font-size:2.7rem}.bb-hero{padding-top:70px}.bb-nav::after{height:18px}}
+/* ===== Big Bill's: build-your-own mock ===== */
+.bb-build{background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px),linear-gradient(180deg,#2E1D14,#22150F);padding:0 0 70px}
+.bb-banner{position:relative;margin:0 calc(50% - 50vw) 30px;padding:46px 0 36px;background:linear-gradient(90deg,#1E130E 0,#1E130E 38%,rgba(30,19,14,.55) 62%,rgba(30,19,14,.1)),url(img/bigbill/build-band.jpg) right center/auto 100% no-repeat,#2A1A12;min-height:220px;display:flex;align-items:center}
+.bb-bn-t{max-width:1140px;width:100%;margin:0 auto;padding:0 24px;position:relative}
+.bb-banner h2{font:400 clamp(2.6rem,5.6vw,4.4rem)/1 Allura,'Kaushan Script',cursive;color:#F4E9DA;display:flex;flex-direction:column;gap:0;margin:0}
+.bb-banner h2 em{font-style:normal;padding-left:2.2rem}
+.bb-bn-u{display:block;width:min(300px,62%);height:4px;border-radius:4px;background:#E0661F;margin:6px 0 14px 2rem;transform:rotate(-1.2deg)}
+.bb-banner p{color:#EADFD0;max-width:30em;font-size:1.05rem;line-height:1.55}
+.bb-bg{gap:0;align-items:stretch;background:#F6EEDF;border-radius:16px;border:1px solid #D9C7A8;box-shadow:0 18px 40px rgba(0,0,0,.45);overflow:visible;position:relative}
+.bb-bench{background:transparent;border:0;box-shadow:none;padding:22px 24px 26px;border-radius:16px 0 0 16px}
+.bb-bench::after{content:"";position:absolute;top:96px;bottom:22px;left:57.5%;width:1px;background:#D9C7A8}
+.bb-tabs{margin:0 0 20px;gap:0;position:relative;padding-top:2px}
+.bb-tabs li{position:relative}.bb-tabs li:not(:last-child)::before{content:"";position:absolute;top:15px;left:50%;width:100%;height:2px;background:#CDB99A;z-index:0}
+.bb-tabs li:has(button.done):not(:last-child)::before{background:#C8531B}
+.bb-tabs button{border:0;padding:0;gap:6px;position:relative;z-index:1;font:600 .84rem var(--bf);letter-spacing:0;text-transform:none;color:#3A271B}
+.bb-tabs button span{width:30px;height:30px;background:#F6EEDF;border:2px solid #7A5C45;color:#3A271B;font:700 .9rem var(--bf)}
+.bb-tabs button.on{color:#C8531B;font-weight:800}.bb-tabs button.on span{background:#C8531B;border-color:#C8531B;color:#fff}
+.bb-tabs button.done span{background:#C8531B;border-color:#C8531B;color:#fff}
+.bb-tabs button.done{color:#3A271B}
+.bb-step{font:800 .86rem var(--bf);letter-spacing:.12em;text-transform:uppercase;color:#C8531B;margin:0 0 2px}
+.bb-panel h3{font:800 clamp(1.7rem,3.2vw,2.5rem)/1.05 'Playfair Display',Georgia,serif;color:#1A0F0A;margin-bottom:14px}
+.bb-panel h3 small{font:500 .95rem var(--bf);color:#4A3628}
+.bb-panel h4{font:800 1.1rem 'Playfair Display',serif;margin:16px 0 8px;color:#1A0F0A}
+.bb-tiles{gap:12px}
+.bb-tile{background:#FBF5EA;border:1.5px solid #C9B392;border-radius:10px;color:#2A1810;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.bb-tile:hover{border-color:#C8531B;transform:none;box-shadow:0 3px 0 rgba(120,80,40,.2)}
+.bb-ti{background:none;width:84px;height:84px}.bb-ti svg{width:72px;height:72px}
+.bb-tp{background:none;color:#7A5C45;padding:0}
+.bb-tile.on{background:#2A1A12;border-color:#E0661F;border-width:2px;color:#fff;box-shadow:0 0 0 2px rgba(224,102,31,.35);transform:none}.bb-tile.on .bb-ti{background:none}.bb-tile.on .bb-tp{background:none;color:#F5B800}
+.bb-ck{background:#C8531B;border-radius:5px;top:7px;right:7px;width:22px;height:22px}
+.bb-tile .bb-ck{display:grid;background:transparent;border:2px solid #7A5C45;color:transparent}.bb-tile.on .bb-ck{background:#C8531B;border-color:#C8531B;color:#fff}
+.bb-bnav .bb-btn.mu{background:linear-gradient(180deg,#E0661F,#B94A14);color:#fff;border:0;box-shadow:0 3px 0 #8E3510;font-size:1.15rem;min-width:200px}
+.bb-bnav .bb-btn.mu:hover{background:linear-gradient(180deg,#EB7430,#C8531B)}
+.bb-bnav .bb-btn.dark{background:transparent;color:#2A1810;border:2px solid #2A1810}.bb-bnav .bb-btn.dark:hover{background:#2A1810;color:#fff}
+.bb-presets,.bb-diet{background:none}
+.bb-stage{position:sticky;top:96px;margin:18px 18px 18px 0;border:0;border-radius:12px;background:radial-gradient(500px 300px at 50% 10%,#3A2518 0%,#22150E 75%);box-shadow:inset 0 0 0 2px #5A3C28,0 10px 24px rgba(0,0,0,.35);color:#F4E9DA}
+.bb-st-h{border-bottom:0;padding-bottom:0}.bb-st-h span{font:400 2.1rem/1.1 Allura,'Kaushan Script',cursive;letter-spacing:0;text-transform:none;color:#F4E9DA;border-bottom:2px solid #E0661F;padding:0 14px 2px 0}
+.bb-st-h i{color:#C9B392}
+.bb-cutb{background:repeating-linear-gradient(92deg,rgba(0,0,0,.1) 0 2px,transparent 2px 9px),linear-gradient(180deg,#8A5A32,#5E3A1E);box-shadow:0 12px 0 #3A2412,0 18px 20px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.18)}
+.bb-stage h3{font:800 1.5rem 'Playfair Display',Georgia,serif;color:#F4E9DA}
+.bb-tk-l li{border-color:rgba(244,233,218,.3);color:#EADFD0;border-radius:4px}
+.bb-total b,.bb-price .bb-total b{color:#F5B800}
+.bb-stage .bb-btn.mu{background:linear-gradient(180deg,#E0661F,#B94A14);color:#fff;border:0;box-shadow:0 3px 0 #8E3510}
+@media (max-width:900px){.bb-bg{border-radius:12px}.bb-bench{border-radius:12px 12px 0 0}.bb-bench::after{display:none}.bb-stage{position:static;margin:0 12px 14px}.bb-banner{background:linear-gradient(90deg,rgba(30,19,14,.94),rgba(30,19,14,.7)),url(img/bigbill/build-band.jpg) right center/cover no-repeat,#2A1A12}}
+@media (max-width:640px){.bb-bench{padding:16px 12px 20px}.bb-tabs button{font-size:.62rem;gap:4px}.bb-tabs button span{width:24px;height:24px;font-size:.75rem}.bb-tabs li:not(:last-child)::before{top:12px}.bb-tiles{grid-template-columns:repeat(2,1fr);gap:10px}.bb-ti{width:72px;height:72px}.bb-ti svg{width:60px;height:60px}.bb-bnav .bb-btn.mu{min-width:0;flex:1}.bb-banner{padding:34px 0 26px}}
+/* ===== Big Bill's: coffee builder mock ===== */
+.bb-coffee{background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px),linear-gradient(180deg,#22150F,#2E1D14);color:#F4E9DA;padding-top:64px}
+.bb-coffee .bb-sh .bb-tag{display:none}
+.bb-coffee .bb-sh h2{font:400 clamp(2.6rem,5.4vw,4rem)/1.05 Allura,'Kaushan Script',cursive;color:#F4E9DA;position:relative;display:inline-block;padding-bottom:8px}
+.bb-coffee .bb-sh h2::after{content:"";position:absolute;left:0;bottom:0;width:70%;height:4px;border-radius:4px;background:#E0661F;transform:rotate(-1.2deg)}
+.bb-coffee .bb-sh p{color:#EADFD0}
+.bb-kwrap{background:#F6EEDF;border:1px solid #D9C7A8;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:22px;gap:22px;align-items:stretch}
+.bb-kg{gap:12px;align-content:start}
+.bb-kgrp{background:transparent;border:0;border-radius:0;padding:0 0 12px;border-bottom:1px solid #D9C7A8}.bb-kgrp:last-child{border-bottom:0}
+.bb-kgrp h4{font:800 .8rem var(--bf);letter-spacing:.14em;color:#C8531B;margin:0 0 8px}
+.bb-kc{background:#FBF5EA;border:1.5px solid #C9B392;border-radius:8px;color:#2A1810;font:700 .95rem var(--bf);padding:8px 18px}
+.bb-kc i{color:#7A5C45}.bb-kc:hover{border-color:#C8531B}
+.bb-kc.on{background:#2A1A12;border-color:#2A1A12;color:#F5B800}.bb-kc.on i{color:#F5B800}
+.bb-kcard{position:sticky;top:96px;background:#FBF5EA;border:1px solid #D9C7A8;border-radius:12px;box-shadow:inset 0 0 0 4px #F6EEDF,inset 0 0 0 5px #D9C7A8;color:#2A1810;padding:22px 24px 24px}
+.bb-kcard .bb-st-h{color:#C8531B;border-bottom:1.5px dashed #C9B392;padding-bottom:10px;font:800 .9rem var(--bf);letter-spacing:.16em}.bb-kcard .bb-st-h i{color:#4A3628;font-weight:800}
+.bb-kcard .bb-st-h span,.bb-gcard .bb-st-h span{font:800 .9rem var(--bf);letter-spacing:.16em;text-transform:uppercase;color:#C8531B;border:0;padding:0}
+.bb-cupbox{background:radial-gradient(circle at 50% 35%,#4A2E1D,#1E130C 80%);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bb-kcard h3{font:800 1.45rem 'Playfair Display',Georgia,serif;color:#2A1810;text-transform:none}
+.bb-kcard li{color:#2A1810}.bb-kcard li b{color:#2A1810}
+.bb-kcard .bb-total span{color:#C8531B}.bb-kcard .bb-total b{color:#1A0F0A;font:800 1.9rem 'Playfair Display',Georgia,serif}
+.bb-kcard .bb-total{border-top-color:#C9B392}
+.bb-kcard .bb-btn.mu{background:#F5B800;color:#241406;border:0;box-shadow:0 3px 0 #B58600}
+.bb-kcard .bb-btn.line{background:transparent;color:#2A1810;border:2px solid #2A1810}.bb-kcard .bb-btn.line:hover{background:#2A1810;color:#fff}
+.bb-kcard .bb-fine{color:#6B5240;border-top-color:#D9C7A8}.bb-kcard .bb-copied{color:#C8531B}
+@media (max-width:900px){.bb-kwrap{padding:14px}.bb-kcard{position:static}}
 /* ---- Welborn marketing page ---- */
 .mk-bigbill .mp-bar{border-bottom:4px solid #0F1914}
 .mk-bigbill .mp-brand{color:#0F1914}
