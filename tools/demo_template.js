@@ -3881,15 +3881,34 @@ function titzes(C){
       h('div',{class:'tz-cta'},call('tz-b-red'),h('button',{type:'button',class:'tz-btn tz-b-line',onclick:go('tz-food')},'View Food & Drink',ic(ARW))),
       h('p',{class:'tz-stat'},h('i',{class:'tz-dot'+(isOpen?' on':'')}),stat||'Hours below'))));
   const slides=[['s1.jpg','Sliders with chips and pickles'],['s2.jpg','Pizza topped with fresh basil'],['s3.jpg','Shredded meat over toast with mashed potatoes and gravy'],['s4.jpg','Hearty beef and vegetable soup'],['s5.jpg','Baked sandwich with marinara and melted cheese, tots on the side'],['s6.jpg','Steak with corn and loaded mashed potatoes'],['s7.jpg','Reuben-style sandwich on rye with tots'],['s8.jpg','BLT with a cup of cheese soup'],['s9.jpg','Roast turkey with mashed potatoes, gravy and corn'],['s10.jpg','Colorful mixed drinks at the bar'],['s11.jpg','Noodle casserole with peas and garlic toast']];
-  const card=(s,dup)=>h('li',dup?{'aria-hidden':'true'}:null,h('img',{src:IMG+s[0],alt:dup?'':s[1]+" at Titze's",loading:'lazy',width:'720',height:'960'}),h('span',{class:'tz-cap'},s[1]));
+  const card=(s,dup)=>h('li',dup?{'aria-hidden':'true'}:null,h('img',{src:IMG+s[0],alt:dup?'':s[1]+" at Titze's",decoding:'async',width:'720',height:'960'}),h('span',{class:'tz-cap'},s[1]));
   const food=h('section',{class:'tz-sec tz-food',id:'tz-food','aria-labelledby':'tz-h-food'},
     h('div',{class:'tz-wrap'},
       h('p',{class:'tz-kick tz-kc'},h('i'),h('span',null,'Food & drink'),h('i')),h('h2',{id:'tz-h-food',class:'tz-h2c'},'Come hungry, stay thirsty.'),
       h('p',{class:'tz-ftxt'},'From pizza, burgers and wings to sandwiches, soups and hearty comfort plates, the kitchen at Titze\'s keeps it simple and filling. Grab a seat at the bar and pair it with something cold.'),
       h('p',{class:'tz-soon'},h('i'),h('span',null,'Full menu coming soon.'),h('i'))),
-    h('div',{class:'tz-mq',role:'region','aria-label':'Photos of food at Titze\'s'},
-      h('ul',{class:'tz-track'},slides.map(s=>card(s,false)).concat(slides.map(s=>card(s,true))))),
+    h('div',{class:'tz-mqw'},
+      h('button',{type:'button',class:'tz-ar tz-arl','aria-label':'Previous photos',onclick:()=>mqNudge(-1)},'‹'),
+      h('div',{class:'tz-mq',role:'region','aria-label':'Photos of food at Titze\'s',tabindex:'0'},
+        h('ul',{class:'tz-track'},slides.map(s=>card(s,false)).concat(slides.map(s=>card(s,true))))),
+      h('button',{type:'button',class:'tz-ar tz-arr','aria-label':'Next photos',onclick:()=>mqNudge(1)},'›')),
     h('div',{class:'tz-wrap'},h('p',{class:'tz-fine'},'Call '+C.phoneTxt+' with questions.')));
+  function mqEl(){return food.querySelector('.tz-mq');}
+  let mqPos=0,mqHold=0,mqLast=0;
+  function mqNudge(d){const m=mqEl();if(!m)return;mqHold=Date.now()+4000;m.scrollBy({left:d*300,behavior:'smooth'});}
+  (function mqLoop(ts){
+    const m=mqEl();
+    if(m&&m.isConnected&&m.scrollWidth>m.clientWidth*1.2){
+      const half=m.scrollWidth/2,dt=Math.min(ts-mqLast,64)||16;
+      const still=Date.now()>mqHold&&!m.matches(':hover')&&!document.hidden&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+      if(Math.abs(m.scrollLeft-mqPos)>3){mqHold=Date.now()+4000;mqPos=m.scrollLeft;}
+      else if(still){mqPos+=dt*0.04;m.scrollLeft=mqPos;}else{mqPos=m.scrollLeft;}
+      if(m.scrollLeft>=half){m.scrollLeft-=half;mqPos=m.scrollLeft;}
+      else if(m.scrollLeft<=0&&!still&&mqHold>0){m.scrollLeft+=half;mqPos=m.scrollLeft;}
+    }
+    mqLast=ts;requestAnimationFrame(mqLoop);
+  })(0);
+  ['touchstart','pointerdown','wheel','keydown'].forEach(ev=>food.addEventListener(ev,()=>{mqHold=Date.now()+4000;},{passive:true}));
   const about=h('section',{class:'tz-sec tz-about',id:'tz-about','aria-labelledby':'tz-h-about'},h('div',{class:'tz-wrap tz-about-in'},
     h('div',null,h('p',{class:'tz-kick tz-kl'},h('span',null,'About'),h('i')),h('h2',{id:'tz-h-about'},'A new name on a familiar corner'),
       h('p',null,"Titze's recently took over the Main Street spot that many locals know as OJ's Main Street Tap (also called Old Jug's)."),
