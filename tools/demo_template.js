@@ -3938,7 +3938,11 @@ function titzes(C){
       h('p',{class:'tz-note'},'Hours to be confirmed with the owner.'))));
   const foot=h('footer',{class:'tz-foot'},h('div',{class:'tz-wrap tz-foot-in'},h('img',{src:LOGO,alt:"Titze's",loading:'lazy'}),h('b',null,"Titze's"),h('span',null,'200 N Main St, Elizabeth, IL 61028'),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
   setTimeout(spy,300);
-  return h('div',{class:'tz'},nav,h('main',null,hero,food,about,visit),foot);
+  const showPromo=()=>{const ov=h('div',{class:'tz-lb',role:'dialog','aria-label':'Ugly Sweater Pub Crawl drink specials',onclick:()=>ov.remove()},h('img',{src:IMG+'promo.jpg',alt:'Ugly Sweater Pub Crawl drink specials: Spiced Wine and Bad Santa Bourbon Bomb'}),h('button',{type:'button',class:'tz-lbx','aria-label':'Close'},'×'));document.body.appendChild(ov);};
+  const promo=h('section',{class:'tz-promo','aria-label':'Ugly Sweater Pub Crawl drink specials'},h('div',{class:'tz-wrap tz-promo-in'},
+    h('button',{type:'button',class:'tz-promo-img','aria-label':'Enlarge the Ugly Sweater Pub Crawl poster',onclick:showPromo},h('img',{src:IMG+'promo.jpg',alt:'Ugly Sweater Pub Crawl drink specials poster',width:'720',height:'1080'})),
+    h('div',{class:'tz-promo-tx'},h('p',{class:'tz-kick tz-kl'},h('span',null,'Holiday drink specials'),h('i')),h('h3',null,'Ugly Sweater Pub Crawl'),h('p',null,'Spiced Wine and the Bad Santa Bourbon Bomb. Wear your ugliest sweater.'),h('p',{class:'tz-promo-sm'},'Call '+C.phoneTxt+' for details.'))));
+  return h('div',{class:'tz'},nav,h('main',null,hero,promo,food,about,visit),foot);
 }
 function overflow(C){
   const x=C.x||{}, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
