@@ -5080,11 +5080,11 @@ body.t-tz{background:#1A0C0A;margin:0}
 .tz-h2c{font-style:italic;font-weight:800;margin-bottom:28px!important}
 .tz-ftxt{max-width:640px;margin:0 auto 18px;font-size:1.12rem;line-height:1.6;color:var(--cr)}
 .tz-mqw{position:relative;margin:34px 0 28px}
-.tz-mq{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y;padding:4px 0 14px}
-.tz-mq::-webkit-scrollbar{display:none}
-.tz-track{list-style:none;margin:0;padding:0 10px;display:flex;gap:20px;width:max-content}
-.tz-track li{position:relative;flex:0 0 280px;border-radius:6px;overflow:hidden;border:2px solid rgba(232,168,30,.85);box-shadow:0 12px 28px rgba(0,0,0,.5);background:#241210}
-.tz-track img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.tz-mq{overflow:hidden;padding:4px 0 14px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tz-mq:active{cursor:grabbing}
+.tz-track{list-style:none;margin:0;padding:0;display:flex;width:max-content;will-change:transform}
+.tz-track li{position:relative;flex:0 0 280px;margin-right:20px;border-radius:6px;overflow:hidden;border:2px solid rgba(232,168,30,.85);box-shadow:0 12px 28px rgba(0,0,0,.5);background:#241210}
+.tz-track img{pointer-events:none;-webkit-user-drag:none;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .tz-track li:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,rgba(20,8,6,.8),rgba(20,8,6,0));pointer-events:none}
 .tz-cap{position:absolute;z-index:1;left:10px;right:10px;bottom:10px;padding:9px 10px;text-align:center;background:linear-gradient(#F6E8CF,#E7D2A6);color:#3A1A10;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.45);font:italic 700 1rem/1.25 'Playfair Display',Georgia,serif}
 .tz-ar{position:absolute;z-index:3;top:42%;width:46px;height:46px;border:2px solid var(--gold);border-radius:4px;background:rgba(26,12,10,.85);color:#FFE29A;font:700 2rem/1 Georgia,serif;cursor:pointer;padding:0 0 4px}
