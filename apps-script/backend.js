@@ -1701,7 +1701,7 @@ function callsAdd_(c, who) {
     var safe = function (v) { v = String(v || ''); return /^[=+\-@]/.test(v) ? "'" + v : v; };
     var row = sh.getLastRow() + 1;
     sh.getRange(row, 4).setNumberFormat('@');
-    sh.getRange(row, 1, 1, CALLS_HEADERS.length).setValues([[new Date(), Utilities.getUuid().replace(/-/g, '').slice(0, 12), safe(name), digits, safe(clip_(c.city, 60)), safe(clip_(c.type, 60)),
+    sh.getRange(row, 1, 1, 13).setValues([[new Date(), Utilities.getUuid().replace(/-/g, '').slice(0, 12), safe(name), digits, safe(clip_(c.city, 60)), safe(clip_(c.type, 60)),
       safe(clip_(c.source || (who ? 'Added by ' + who : 'Manual'), 60)), 'New', safe(clip_(c.note, 300)), '', 0, '', safe(clip_(c.leadId, 200))]]);
     return { ok: true };
   } finally { lock.releaseLock(); }
@@ -2240,7 +2240,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-14count1';
+var BILL_VERSION = '2026-12-14fixadd1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
