@@ -3888,27 +3888,40 @@ function titzes(C){
       h('p',{class:'tz-ftxt'},'From pizza, burgers and wings to sandwiches, soups and hearty comfort plates, the kitchen at Titze\'s keeps it simple and filling. Grab a seat at the bar and pair it with something cold.'),
       h('p',{class:'tz-soon'},h('i'),h('span',null,'Full menu coming soon.'),h('i'))),
     h('div',{class:'tz-mqw'},
-      h('button',{type:'button',class:'tz-ar tz-arl','aria-label':'Previous photos',onclick:()=>mqNudge(-1)},'‹'),
-      h('div',{class:'tz-mq',role:'region','aria-label':'Photos of food at Titze\'s',tabindex:'0'},
-        h('ul',{class:'tz-track'},slides.map(s=>card(s,false)).concat(slides.map(s=>card(s,true))))),
-      h('button',{type:'button',class:'tz-ar tz-arr','aria-label':'Next photos',onclick:()=>mqNudge(1)},'›')),
+      h('button',{type:'button',class:'tz-ar tz-arl','aria-label':'Previous photos',onclick:()=>mqGo(-300)},'‹'),
+      h('div',{class:'tz-mq',role:'region','aria-label':'Photos of food at Titze\'s'},
+        h('ul',{class:'tz-track'},slides.map(s=>card(s,false)).concat(slides.map(s=>card(s,true)),slides.map(s=>card(s,true))))),
+      h('button',{type:'button',class:'tz-ar tz-arr','aria-label':'Next photos',onclick:()=>mqGo(300)},'›')),
     h('div',{class:'tz-wrap'},h('p',{class:'tz-fine'},'Call '+C.phoneTxt+' with questions.')));
-  function mqEl(){return food.querySelector('.tz-mq');}
-  let mqPos=0,mqHold=0,mqLast=0;
-  function mqNudge(d){const m=mqEl();if(!m)return;mqHold=Date.now()+4000;m.scrollBy({left:d*300,behavior:'smooth'});}
+  /* Slideshow: transform-based, 3 identical copies so it can never run out. Auto drifts; drag/swipe with momentum; always resumes. */
+  let mqX=0,mqV=0,mqDrag=false,mqLX=0,mqLT=0,mqIdle=0,mqLast=0,mqHover=false,mqTarget=null;
+  function mqGo(d){mqTarget=(mqTarget===null?mqX:mqTarget)+d;mqIdle=Date.now()+2500;}
+  const mqDom=()=>{const m=food.querySelector('.tz-mq');return m?{m,tr:m.firstChild}:null;};
   (function mqLoop(ts){
-    const m=mqEl();
-    if(m&&m.isConnected&&m.scrollWidth>m.clientWidth*1.2){
-      const half=m.scrollWidth/2,dt=Math.min(ts-mqLast,64)||16;
-      const still=Date.now()>mqHold&&!m.matches(':hover')&&!document.hidden&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
-      if(Math.abs(m.scrollLeft-mqPos)>3){mqHold=Date.now()+4000;mqPos=m.scrollLeft;}
-      else if(still){mqPos+=dt*0.04;m.scrollLeft=mqPos;}else{mqPos=m.scrollLeft;}
-      if(m.scrollLeft>=half){m.scrollLeft-=half;mqPos=m.scrollLeft;}
-      else if(m.scrollLeft<=0&&!still&&mqHold>0){m.scrollLeft+=half;mqPos=m.scrollLeft;}
+    const d=mqDom();
+    if(d&&d.m.isConnected&&d.tr.children.length){
+      const k=d.tr.children,W=k[slides.length].offsetLeft-k[0].offsetLeft,dt=Math.min(ts-mqLast,64)||16;
+      if(W>0){
+        const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+        if(mqDrag){}
+        else if(mqTarget!==null){const df=mqTarget-mqX;mqX+=df*Math.min(1,dt*0.012);if(Math.abs(df)<1){mqX=mqTarget;mqTarget=null;}}
+        else if(Math.abs(mqV)>0.02){mqX+=mqV*dt;mqV*=Math.pow(0.995,dt);}
+        else if(Date.now()>mqIdle&&!mqHover&&!rm&&!document.hidden){mqX+=dt*0.045;}
+        mqX=((mqX%W)+W)%W;
+        d.tr.style.transform='translate3d('+(-(W+mqX))+'px,0,0)';
+      }
     }
     mqLast=ts;requestAnimationFrame(mqLoop);
   })(0);
-  ['touchstart','pointerdown','wheel','keydown'].forEach(ev=>food.addEventListener(ev,()=>{mqHold=Date.now()+4000;},{passive:true}));
+  const mqPD=e=>{mqDrag=true;mqV=0;mqTarget=null;mqLX=e.clientX;mqLT=performance.now();const m=food.querySelector('.tz-mq');try{m.setPointerCapture(e.pointerId);}catch(_){}};
+  const mqPM=e=>{if(!mqDrag)return;const n=performance.now(),dx=e.clientX-mqLX,dt=Math.max(1,n-mqLT);mqX-=dx;mqV=0.8*mqV+0.2*(-dx/dt);mqLX=e.clientX;mqLT=n;mqIdle=Date.now()+2500;};
+  const mqPU=()=>{if(!mqDrag)return;mqDrag=false;mqIdle=Date.now()+2000;if(performance.now()-mqLT>90)mqV=0;};
+  food.querySelector('.tz-mq').addEventListener('pointerdown',mqPD);
+  food.querySelector('.tz-mq').addEventListener('pointermove',mqPM);
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>food.querySelector('.tz-mq').addEventListener(ev,mqPU));
+  food.querySelector('.tz-mq').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')mqHover=true;});
+  food.querySelector('.tz-mq').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')mqHover=false;});
+  food.querySelector('.tz-mq').addEventListener('dragstart',e=>e.preventDefault());
   const about=h('section',{class:'tz-sec tz-about',id:'tz-about','aria-labelledby':'tz-h-about'},h('div',{class:'tz-wrap tz-about-in'},
     h('div',null,h('p',{class:'tz-kick tz-kl'},h('span',null,'About'),h('i')),h('h2',{id:'tz-h-about'},'A new name on a familiar corner'),
       h('p',null,"Titze's recently took over the Main Street spot that many locals know as OJ's Main Street Tap (also called Old Jug's)."),
