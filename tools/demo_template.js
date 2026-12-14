@@ -77,7 +77,13 @@ function trackView(s){
     if(/[?&]me=1\b/.test(location.search)){ localStorage.setItem('rbTeam','1'); return; }
     const k='rbViewed:'+s; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1');
     const dev=matchMedia('(pointer:coarse)').matches?(Math.min(screen.width,screen.height)<700?'phone':'tablet'):'computer';
-    fetch(API+'?action=demo_view&slug='+encodeURIComponent(s)+'&dev='+dev).catch(()=>{});
+    const ua=navigator.userAgent, os=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac OS X|Macintosh/.test(ua)?'Mac':/CrOS/.test(ua)?'ChromeOS':/Linux/.test(ua)?'Linux':'', br=/Edg\//.test(ua)?'Edge':/OPR\/|Opera/.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/Chrome\/|CriOS/.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'';
+    let tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+    const ref=document.referrer?(()=>{ try{ return new URL(document.referrer).hostname; }catch(e){ return ''; } })():'';
+    const send=g=>{ const q=new URLSearchParams({action:'demo_view',slug:s,dev,os,br,tz,lang:navigator.language||'',scr:screen.width+'x'+screen.height,ref}); if(g){ q.set('city',g.city||''); q.set('region',g.region||''); q.set('country',g.country||''); q.set('isp',g.isp||''); } fetch(API+'?'+q.toString()).catch(()=>{}); };
+    // Approximate place (city, region) and internet provider from the visitor's connection, looked up in the browser. The IP address itself is never sent to or stored by Riverbend.
+    const ac=window.AbortController?new AbortController():null; const to=setTimeout(()=>{ if(ac) ac.abort(); },3000);
+    fetch('https://ipwho.is/',ac?{signal:ac.signal}:{}).then(r=>r.json()).then(j=>{ clearTimeout(to); send(j&&j.success!==false?{city:j.city,region:j.region_code||j.region,country:j.country_code,isp:(j.connection&&(j.connection.isp||j.connection.org))||''}:null); }).catch(()=>{ clearTimeout(to); send(null); });
   }catch(e){}
 }
 
