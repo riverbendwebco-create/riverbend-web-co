@@ -3880,12 +3880,16 @@ function titzes(C){
       h('p',{class:'tz-lead'},'A small-town tavern and grill with cold drinks, pizza, burgers, wings and a welcoming atmosphere.'),
       h('div',{class:'tz-cta'},call('tz-b-red'),h('button',{type:'button',class:'tz-btn tz-b-line',onclick:go('tz-food')},'View Food & Drink',ic(ARW))),
       h('p',{class:'tz-stat'},h('i',{class:'tz-dot'+(isOpen?' on':'')}),stat||'Hours below'))));
-  const cats=[['Drinks','f-drinks.jpg'],['Pizza','f-pizza.jpg'],['Burgers','f-burgers.jpg'],['Wings','f-wings.jpg']];
-  const food=h('section',{class:'tz-sec tz-food',id:'tz-food','aria-labelledby':'tz-h-food'},h('div',{class:'tz-wrap'},
-    h('p',{class:'tz-kick tz-kc'},h('i'),h('span',null,'Food & drink'),h('i')),h('h2',{id:'tz-h-food',class:'tz-h2c'},'Come hungry, stay thirsty.'),
-    h('ul',{class:'tz-cats'},cats.map(c=>h('li',null,h('img',{src:IMG+c[1],alt:c[0]+' at Titze\'s',loading:'lazy'}),h('span',{class:'tz-lbl'},c[0])))),
-    h('p',{class:'tz-soon'},h('i'),h('span',null,'Full menu coming soon.'),h('i')),
-    h('p',{class:'tz-fine'},'Call '+C.phoneTxt+' with questions.')));
+  const slides=[['s1.jpg','Sliders with chips and pickles'],['s2.jpg','Pizza topped with fresh basil'],['s3.jpg','Shredded meat over toast with mashed potatoes and gravy'],['s4.jpg','Hearty beef and vegetable soup'],['s5.jpg','Baked sandwich with marinara and melted cheese, tots on the side'],['s6.jpg','Steak with corn and loaded mashed potatoes'],['s7.jpg','Reuben-style sandwich on rye with tots'],['s8.jpg','BLT with a cup of cheese soup'],['s9.jpg','Roast turkey with mashed potatoes, gravy and corn'],['s10.jpg','Colorful mixed drinks at the bar'],['s11.jpg','Noodle casserole with peas and garlic toast']];
+  const card=(s,dup)=>h('li',dup?{'aria-hidden':'true'}:null,h('img',{src:IMG+s[0],alt:dup?'':s[1]+" at Titze's",loading:'lazy',width:'720',height:'960'}),h('span',{class:'tz-cap'},s[1]));
+  const food=h('section',{class:'tz-sec tz-food',id:'tz-food','aria-labelledby':'tz-h-food'},
+    h('div',{class:'tz-wrap'},
+      h('p',{class:'tz-kick tz-kc'},h('i'),h('span',null,'Food & drink'),h('i')),h('h2',{id:'tz-h-food',class:'tz-h2c'},'Come hungry, stay thirsty.'),
+      h('p',{class:'tz-ftxt'},'From pizza, burgers and wings to sandwiches, soups and hearty comfort plates, the kitchen at Titze\'s keeps it simple and filling. Grab a seat at the bar and pair it with something cold.'),
+      h('p',{class:'tz-soon'},h('i'),h('span',null,'Full menu coming soon.'),h('i'))),
+    h('div',{class:'tz-mq',role:'region','aria-label':'Photos of food at Titze\'s'},
+      h('ul',{class:'tz-track'},slides.map(s=>card(s,false)).concat(slides.map(s=>card(s,true))))),
+    h('div',{class:'tz-wrap'},h('p',{class:'tz-fine'},'Call '+C.phoneTxt+' with questions.')));
   const about=h('section',{class:'tz-sec tz-about',id:'tz-about','aria-labelledby':'tz-h-about'},h('div',{class:'tz-wrap tz-about-in'},
     h('div',null,h('p',{class:'tz-kick tz-kl'},h('span',null,'About'),h('i')),h('h2',{id:'tz-h-about'},'A new name on a familiar corner'),
       h('p',null,"Titze's recently took over the Main Street spot that many locals know as OJ's Main Street Tap (also called Old Jug's)."),
