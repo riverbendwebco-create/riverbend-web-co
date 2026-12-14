@@ -5,7 +5,7 @@ function load(){
     getValues(){ const o=[]; for(let i=0;i<nr;i++){const row=[];for(let j=0;j<nc;j++) row.push(((sh.rows[r-1+i]||[])[c-1+j])??''); o.push(row);} return o; },
     getValue(){ return this.getValues()[0][0]; },
     setValues(v){ for(let i=0;i<nr;i++){ sh.rows[r-1+i]=sh.rows[r-1+i]||[]; for(let j=0;j<nc;j++) sh.rows[r-1+i][c-1+j]=v[i][j]; } return this; },
-    setValue(v){ return this.setValues([[v]]); }, setFontWeight(){return this}, setBackground(){return this}, setFontColor(){return this} }; }
+    setValue(v){ return this.setValues([[v]]); }, setFontWeight(){return this}, setBackground(){return this}, setFontColor(){return this}, setNumberFormat(){return this} }; }
   function Sheet(name){ const sh={name,rows:[], appendRow(r){sh.rows.push(r.slice())}, deleteRow(i){sh.rows.splice(i-1,1)}, getLastRow(){return sh.rows.length}, getRange(r,c,nr,nc){return Range(sh,r,c,nr,nc)}, setFrozenRows(){}, hideColumns(){}, setName(n){sh.name=n;return sh} }; return sh; }
   const SS={ getSheetByName(n){return H.sheets[n]||null}, insertSheet(n){return H.sheets[n]=Sheet(n)}, getUrl(){return 'https://sheet'}, getSheets(){return Object.values(H.sheets)} };
   ['Signed Agreements','Preview Requests'].forEach(n=>H.sheets[n]=Sheet(n));
