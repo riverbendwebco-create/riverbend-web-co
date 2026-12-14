@@ -1652,8 +1652,8 @@ function leadsUpdate_(id, d) {
 
 /* ---------- Calls: a simple call log tied to the leads ---------- */
 var CALLS_HEADERS = ['Added', 'ID', 'Business', 'Phone', 'City', 'Type', 'Source', 'Status', 'Note', 'Last call', 'Attempts', 'Called by', 'Lead ID', 'Tapped by', 'Tapped at', 'Taps'];
-var CALLS_OUTCOMES = ['Call back', 'Wants demo', 'Lost', 'Pricing'];
-var CALLS_STAGE = { 'Call back': 'Contacted', 'Wants demo': 'Contacted', 'Pricing': 'Pitched', 'Lost': 'Lost' };
+var CALLS_OUTCOMES = ['Call back', 'Wants demo', 'Lost', 'Pricing', 'Voicemail'];
+var CALLS_STAGE = { 'Call back': 'Contacted', 'Wants demo': 'Contacted', 'Pricing': 'Pitched', 'Voicemail': 'Contacted', 'Lost': 'Lost' };
 
 function leadDigits_(p) {
   var d = String(p || '').replace(/\D/g, '');
@@ -2240,7 +2240,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-14fixadd1';
+var BILL_VERSION = '2026-12-14voicemail1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
