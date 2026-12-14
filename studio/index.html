@@ -110,6 +110,14 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .dgroup{margin:14px 0 2px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}
 .dgroup:first-child{margin-top:0}
 .dgroup .n{font-weight:700;background:#F1F5F9;border-radius:5px;padding:2px 6px}
+.dgroup.over{color:#B91C1C}
+.cal-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px}
+.cal-day{flex:0 0 auto;min-width:92px;text-align:left;background:#fff;border:1px solid var(--line,#E2E8F0);border-radius:4px;padding:8px 10px;cursor:pointer;font:inherit;color:inherit}
+.cal-day small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.cal-day b{display:block;font-size:1rem}
+.cal-day span{font-size:.74rem;color:var(--mut)}
+.cal-day.today{border-color:#1D4ED8;box-shadow:inset 0 0 0 1px #1D4ED8}
+.cal-day.over{border-color:#B91C1C}.cal-day.over b{color:#B91C1C}
 .dr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,box-shadow .2s}
 .dr:hover{border-color:#BFDBFE;box-shadow:0 10px 24px -20px rgba(15,23,42,.45)}
 .dr-h{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:6px 14px;align-items:center}
@@ -878,8 +886,35 @@ function renderCalls(){
   const box=$('#callList');
   if(!calls.length){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:'No numbers yet'}),el('p',{text:'Numbers the lead hunter finds show up here. You can also add one by hand, or pull your saved leads.'}))); return; }
   if(!list.length){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:q?'No matches':callView==='new'?'Everyone has been called':'Nothing here'}),el('p',{text:q?'Try a different search.':'Pick another tab to see the rest.'}))); return; }
+  if(!q&&callView==='Call back'){ box.replaceChildren(...callBackByDay(list)); return; }
   const rows=list.map(callRow); if(q&&list.some(x=>!callIn(x,callView))) rows.unshift(el('div',{class:'dgroup'},document.createTextNode('Search results, all calls')));
   box.replaceChildren(...rows);
+}
+/* Call back tab, calendar style: each number sits under the day written in its note (like 12/15/26). Overdue first, then each day in order, then notes with no date. */
+function noteDay(note){
+  const re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g; let m,last=null; const t=new Date(); const y0=t.getFullYear();
+  while((m=re.exec(note||''))){ let mo=+m[1],d=+m[2],y=m[3]?+m[3]:y0; if(y<100) y+=2000; if(mo<1||mo>12||d<1||d>31) continue; const dt=new Date(y,mo-1,d); if(dt.getMonth()!==mo-1) continue; if(!m[3]&&dt<new Date(t.getFullYear(),t.getMonth(),t.getDate())) dt.setFullYear(y0+1); last=dt; }
+  return last;
+}
+function noteTime(note){ const m=/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i.exec(note||''); if(!m) return 9999; let h=(+m[1])%12; if(/pm/i.test(m[3])) h+=12; return h*60+(+(m[2]||0)); }
+function callBackByDay(list){
+  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()), DAY=86400000;
+  const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  const groups=new Map(), nodate=[];
+  list.forEach(x=>{ const d=noteDay(x.note); if(!d) nodate.push(x); else { const k=key(d); if(!groups.has(k)) groups.set(k,{d,items:[]}); groups.get(k).items.push(x); } });
+  const days=[...groups.values()].sort((a,b)=>a.d-b.d);
+  const dn=d=>d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+  const label=d=>{ const diff=Math.round((d-today)/DAY); return diff===0?'Today, '+dn(d):diff===1?'Tomorrow, '+dn(d):diff<0?dn(d)+' (overdue)':dn(d); };
+  const out=[], strip=el('div',{class:'cal-strip'});
+  const header=(text,n,id,cls)=>el('div',{class:'dgroup'+(cls?' '+cls:''),id},document.createTextNode(text),el('span',{class:'n',text:String(n)}));
+  days.forEach((g,i)=>{ const id='cal-'+key(g.d), over=g.d<today;
+    g.items.sort((a,b)=>noteTime(a.note)-noteTime(b.note)||(Date.parse(a.last)||0)-(Date.parse(b.last)||0));
+    strip.appendChild(el('button',{type:'button',class:'cal-day'+(over?' over':'')+(g.d.getTime()===today.getTime()?' today':''),onclick:()=>{ const t=document.getElementById(id); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }},
+      el('small',{text:g.d.toLocaleDateString(undefined,{weekday:'short'})}),el('b',{text:g.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}),el('span',{text:g.items.length+(g.items.length===1?' call':' calls')})));
+    out.push(header(label(g.d),g.items.length,id,over?'over':''),...g.items.map(callRow)); });
+  if(nodate.length){ strip.appendChild(el('button',{type:'button',class:'cal-day nod',onclick:()=>{ const t=document.getElementById('cal-nodate'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }},el('small',{text:'No date'}),el('b',{text:'?'}),el('span',{text:nodate.length+(nodate.length===1?' call':' calls')})));
+    out.push(header('No date in the note',nodate.length,'cal-nodate'),...nodate.map(callRow)); }
+  return [strip,...out];
 }
 function callRow(x){
   const radios=CALL_OUT.map(o=>{ const i=el('input',{type:'radio',name:'o-'+x.id,value:o,onclick:()=>logCall(x,o,row)}); i.checked=x.status===o; return el('label',null,i,el('span',{text:o})); });
