@@ -1643,26 +1643,36 @@ function bigbill(C){
   const call=(cls,label)=>C.tel?h('a',{class:'bb-btn '+cls,href:C.tel},ico('phone',16,''),label||('Call '+C.phoneTxt)):null;
   const fbBtn=(cls,label)=>C.fb?h('a',{class:'bb-btn '+cls,href:C.fb,target:'_blank',rel:'noopener'},ico('i-fb',16,''),label||'Message on Facebook'):null;
   const links=[['b-build','Build one'],['b-coffee','Coffee'],menu.length?['b-menu','Menu']:null,['b-group','Groups'],['b-visit','Visit']].filter(Boolean);
-  const logoU=okUrl(C.x.logoUrl);
-  const mark=()=>logoU?h('img',{class:'bb-logo',src:logoU,alt:name}):h('span',{class:'bb-word'},h('b',null,'Big Bill’s'),h('i',null,'Sandwich Shop & Coffee Bar'));
-  const top=h('div',{class:'bb-top'},h('div',{class:'bb-wrap bb-top-in'},h('span',null,String(C.x.strip||'Breakfast and lunch in downtown Galena')),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
+  const bbI=(d,sz)=>{ const e=document.createElementNS('http://www.w3.org/2000/svg','svg'); e.setAttribute('viewBox','0 0 24 24'); e.setAttribute('width',sz||18); e.setAttribute('height',sz||18); e.setAttribute('fill','none'); e.setAttribute('stroke','currentColor'); e.setAttribute('stroke-width','1.8'); e.setAttribute('stroke-linecap','round'); e.setAttribute('stroke-linejoin','round'); e.setAttribute('aria-hidden','true'); e.innerHTML=d; return e; };
+  const BBI={pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',burger:'<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M5 17h14a0 0 0 0 1 0 0 3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/>',cup:'<path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'};
+  const DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const closedDays=(C.hours||[]).map((t,i)=>/^\s*closed/i.test(t||'')?DAYN[i]+'s':null).filter(Boolean);
+  const closedTxt=closedDays.length?'Closed '+closedDays.join(' and '):'';
+  const logoU='img/bigbill/logo.png';
+  const mark=()=>h('img',{class:'bb-logo',src:logoU,alt:name});
+  const stNow=bbStatus(C), st=stNow;
+  const top=h('div',{class:'bb-top'},h('div',{class:'bb-wrap bb-top-in'},
+    h('span',{class:'bb-t-l'},bbI(BBI.pin,16),'The Old Blacksmith Shop',h('i',null),(C.city||'Galena, IL')),
+    h('span',{class:'bb-t-c'},['Made-to-order Sandwiches','Soups','Breakfast','Coffee'].map((t,i)=>[i?h('u'):null,t])),
+    h('span',{class:'bb-t-r'},bbI(BBI.clock,18),[stNow&&stNow.text,closedTxt].filter(Boolean).join(' \u00B7 ')||String(C.x.strip||''))));
   const nav=h('header',{class:'bb-nav'},h('div',{class:'bb-wrap bb-nav-in'},
     h('a',{class:'bb-brand',href:'#',onclick:e=>{e.preventDefault();scrollTo('b-top');},'aria-label':name},mark()),
-    h('nav',{class:'bb-links'},links.map(([id,l])=>h('button',{type:'button',onclick:()=>scrollTo(id)},l))),
-    call('mu sm','Call')),
+    h('nav',{class:'bb-links'},[['b-top','Home']].concat(links).map(([id,l],i)=>h('button',{type:'button',class:i?null:'on',onclick:()=>scrollTo(id)},l))),
+    C.tel?h('a',{class:'bb-call',href:C.tel},bbI(BBI.phone,22),C.phoneTxt):null),
     h('nav',{class:'bb-mlinks','aria-label':'Sections'},links.map(([id,l])=>h('button',{type:'button',onclick:()=>scrollTo(id)},l))));
+  const onS=()=>nav.classList.toggle('solid',window.scrollY>90); window.addEventListener('scroll',onS,{passive:true}); onS();
   const DEF={bread:'Pretzel roll',meat:'Corned beef',cheese:'Swiss',tops:['Lettuce','Pickles'],sauce:'Mustard',heat:'Toasted'};
   const art=h('div',{class:'bb-heroart','aria-hidden':'true'});
   art.innerHTML=bbSvg(DEF,'bb-stack')+'<svg class="bb-mug" viewBox="0 0 120 120"><path class="bb-steam" d="M40 28c-8 8 8 10 0 20M60 24c-8 8 8 10 0 20M80 28c-8 8 8 10 0 20" fill="none" stroke="#EAF0EC" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M24 56h72v28a26 26 0 0 1-26 26H50a26 26 0 0 1-26-26z" fill="#F5B800"/><path d="M96 64h8a14 14 0 0 1 0 28h-10" fill="none" stroke="#F5B800" stroke-width="8"/><rect x="24" y="56" width="72" height="9" fill="#000" opacity=".12"/></svg>';
-  const st=bbStatus(C);
-  const hero=h('section',{class:'bb-hero',id:'b-top'},h('div',{class:'bb-wrap bb-hero-g'},
+  const swooshBB=()=>{ const e=document.createElementNS('http://www.w3.org/2000/svg','svg'); e.setAttribute('viewBox','0 0 400 16'); e.setAttribute('class','bb-sw'); e.setAttribute('aria-hidden','true'); e.innerHTML='<path d="M4 11C90 3 230 3 396 9 290 8 160 11 70 14" fill="#F5B800" stroke="#F5B800" stroke-width="3" stroke-linecap="round"/>'; return e; };
+  const hero=h('section',{class:'bb-hero',id:'b-top'},
+    h('div',{class:'bb-hphoto','aria-hidden':'true'}),
+    h('div',{class:'bb-wrap bb-hero-g'},
     h('div',{class:'bb-hero-t'},
-      h('span',{class:'bb-tag'},C.cat||'Sandwich shop and coffee bar'),
-      h('h1',null,h('span',null,heads[0]),heads[1]?[h('br'),h('em',null,heads[1])]:null),
+      h('span',{class:'bb-kick'},h('i'),h('b',null,'Galena\u2019s neighborhood'),h('i'),h('b',null,String(C.cat||'Sandwich shop and coffee bar'))),
+      h('h1',null,h('span',{class:'bb-h1a'},heads[0]),heads[1]?h('span',{class:'bb-h1b'},heads[1]):null,swooshBB()),
       h('p',{class:'bb-lead'},C.tag||''),
-      h('div',{class:'bb-cta'},h('button',{type:'button',class:'bb-btn mu',onclick:()=>scrollTo('b-build')},'Build your sandwich'),call('ghost')),
-      st?h('p',{class:'bb-open'},h('span',{class:'bb-dot'+(st.open?' on':'')}),h('b',null,st.text),' '+st.sub):(C.today?h('p',{class:'bb-open'},h('b',null,'Open today '),C.today):null)),
-    art));
+      h('div',{class:'bb-cta'},h('button',{type:'button',class:'bb-brush',onclick:()=>scrollTo('b-build')},bbI(BBI.burger,30),'Build your sandwich \u2192'),h('button',{type:'button',class:'bb-outl',onclick:()=>scrollTo(menu.length?'b-menu':'b-build')},bbI(BBI.cup,26),'View our menu')))));
   const band=h('section',{class:'bb-band','aria-hidden':'true'},h('div',{class:'bb-wrap bb-band-in'},A('band').filter(t=>typeof t==='string'&&t).slice(0,8).map((t,i)=>[i?h('i'):null,h('span',null,t)])));
 
   /* ===== the sandwich station ===== */
