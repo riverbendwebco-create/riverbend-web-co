@@ -74,5 +74,6 @@ ok('Bad call id is refused',S({action:'calls_dial',token:owenTok,id:'nope'}).err
 ok('Not signed in is refused',S({action:'calls_dial',id:callId}).error==='auth');
 { const l2=S({action:'calls_list',token:owenTok}).calls.find(c=>c.id===callId); ok('Calls list shows who tapped last and when',l2&&l2.dialBy==='Kruz Kitelinger'&&!!l2.dialAt,JSON.stringify(l2)); }
 { H.cache={}; const t3=S({action:'calls_dial',token:owenTok,id:callId}); const l3=S({action:'calls_list',token:owenTok}).calls.find(c=>c.id===callId); ok('Owen tap stamps his name and time on the row',t3.dialBy==='Owen Seffrood'&&l3.dialBy==='Owen Seffrood'&&Math.abs(new Date(l3.dialAt)-Date.now())<5000,JSON.stringify(l3)); }
+{ const l4=S({action:'calls_list',token:owenTok}).calls.find(c=>c.id===callId); ok('Tap count adds up (Owen, owner, Owen again = 3 taps; double tap not counted)',l4.taps===3,JSON.stringify(l4)); }
 console.log("--- email body ---\n"+m[0].subject+"\n"+m[0].body+"\n---");R.filter(x=>x.c===false).forEach(x=>console.log("FAIL "+x.n));
 console.log(R.filter(x=>x.c).length+'/'+R.length+' passed');
