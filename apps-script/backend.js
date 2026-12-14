@@ -464,6 +464,7 @@ function studio_(d) {
     case 'logout': CacheService.getScriptCache().remove('tok_' + d.token); return { ok: true };
     case 'calls_list': return callsList_();
     case 'calls_add': return callsAdd_(d.call || d, me ? me.name : '');
+    case 'calls_dial': return callsDial_(String(d.id || ''), me, d._who);
     case 'calls_log': return callsLog_(String(d.id || ''), String(d.outcome || ''), d.note, me, d.noteOnly === true);
     case 'calls_sync': return callsSync_();
     case 'calls_remove': return callsRemove_(String(d.id || ''));
@@ -1722,6 +1723,37 @@ function callsLog_(id, outcome, note, me, noteOnly) {
   }
   return { ok: true };
 }
+/* Call alert: when someone taps a phone number on the Calls list, write it to the "Call Clicks" tab and email the owner only
+   (who tapped, which business and number, when). Taps by the owner are logged but not emailed. The same person tapping the same
+   number again within 2 minutes is ignored so a double tap does not send two emails. A tap is a tap on the number, not proof the call connected. */
+function callsDial_(id, me, legacyWho) {
+  var sh = callsSheet_(), row = callsRow_(sh, id);
+  if (!row) return { ok: false, error: 'notfound' };
+  var r = sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0];
+  var biz = String(r[2] || ''), digits = leadDigits_(r[3]);
+  var who = me ? String(me.name || me.email || 'Unknown') : String(legacyWho || 'Shared Studio password');
+  var email = me && me.email ? String(me.email) : '';
+  var isOwner = !!(me && me.role === 'owner');
+  var cache = CacheService.getScriptCache(), key = 'cdial_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, who + '|' + id)).slice(0, 40);
+  if (cache.get(key)) return { ok: true, dup: true };
+  cache.put(key, '1', 120);
+  var now = new Date();
+  try {
+    var ss = ss_(), cs = ss.getSheetByName('Call Clicks');
+    if (!cs) { cs = ss.insertSheet('Call Clicks'); cs.appendRow(['When', 'Who tapped', 'Their email', 'Business', 'Phone', 'Call ID']); cs.setFrozenRows(1); cs.getRange(1, 1, 1, 6).setFontWeight('bold'); cs.getRange(1, 5, 1000, 1).setNumberFormat('@'); }
+    var safe = function (v) { v = String(v || ''); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+    cs.appendRow([now, safe(who), safe(email), safe(biz), digits, id]);
+  } catch (e) { console.error(e); }
+  if (!isOwner) {
+    try {
+      var when = Utilities.formatDate(now, 'America/Chicago', "EEE MMM d, yyyy 'at' h:mm a 'Central'");
+      var ph = digits ? '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6) : '';
+      MailApp.sendEmail({ to: OWNER_EMAIL, name: 'Riverbend Studio', subject: 'Call: ' + who + ' tapped ' + biz + ' ' + ph,
+        body: who + (email ? ' (' + email + ')' : '') + ' tapped the phone number for ' + biz + ' ' + ph + '\n' + when + '\n\nThis shows the number was tapped in Studio Calls. It does not confirm the call connected. The full list is in the Call Clicks tab of the Riverbend Leads sheet.' });
+    } catch (e2) { console.error(e2); }
+  }
+  return { ok: true };
+}
 /* Pull every saved lead that has a phone number onto the Calls list. */
 function callsSync_() {
   var added = 0;
@@ -1738,7 +1770,7 @@ function callsSync_() {
    It can never reach billing, team, payments, restaurant settings or delete a demo. Each key is stored so its maker can copy it again; only the maker is ever shown it, and a key cannot make or read keys. */
 var AGENT_OK = { list: 1, get: 1, save: 1, status: 1, scan: 1, image: 1, updates_list: 1, updates_add: 1,
   leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1,
-  calls_list: 1, calls_add: 1, calls_log: 1, calls_sync: 1, calls_remove: 1, calls_ingest: 1 };
+  calls_list: 1, calls_add: 1, calls_log: 1, calls_dial: 1, calls_sync: 1, calls_remove: 1, calls_ingest: 1 };
 function agentList_() { try { var a = JSON.parse(authProps_().getProperty('AGENT_KEYS') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function agentFor_(d) {
   var cache = CacheService.getScriptCache();
@@ -2197,7 +2229,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-12track1';
+var BILL_VERSION = '2026-12-14calls1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -3598,7 +3630,7 @@ var AUTH_SEED = [
 ];
 var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, scan: 1, image: 1, logout: 1,
   leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1, sales_customers: 1, updates_list: 1, updates_add: 1,
-  calls_list: 1, calls_add: 1, calls_log: 1, calls_sync: 1, calls_remove: 1 };
+  calls_list: 1, calls_add: 1, calls_log: 1, calls_dial: 1, calls_sync: 1, calls_remove: 1 };
 
 function authProps_() { return PropertiesService.getScriptProperties(); }
 function authUsers_() { try { return JSON.parse(authProps_().getProperty('AUTH_USERS') || '{}'); } catch (e) { return {}; } }
