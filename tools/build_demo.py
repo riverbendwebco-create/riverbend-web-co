@@ -5034,6 +5034,63 @@ body.t-western{background:#fff}
 .rb-in{padding:0 10px!important;gap:8px!important;max-width:100%;box-sizing:border-box}.rb-in>*{min-width:0}.rb-in button,.rb-in a{white-space:nowrap}
 .pub-actions,.pub-stats{max-width:100%;flex-wrap:wrap}.in h2{overflow-wrap:anywhere}.live{white-space:normal;max-width:100%}
 }
+
+/* ===== Titze's (Elizabeth, IL) ===== */
+body.t-tz{background:#241210;margin:0}
+.tz{--red:#B5201C;--gold:#E8A81E;--ink:#241210;--cr:#F6E8CF;color:var(--cr);font-family:'Inter',system-ui,sans-serif;line-height:1.55}
+.tz *{box-sizing:border-box}
+.tz-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.tz-nav{position:sticky;top:0;z-index:20;background:#1A0C0A;border-bottom:3px solid var(--red)}
+.tz-nav-in{display:flex;align-items:center;gap:20px;min-height:68px}
+.tz-brand{display:flex;align-items:center;gap:12px;color:var(--cr);text-decoration:none;font-weight:800;font-size:1.2rem}
+.tz-brand img{width:48px;height:48px;border-radius:4px;display:block}
+.tz-links{display:flex;gap:6px;margin-left:auto}
+.tz-links button{background:none;border:0;color:var(--cr);font:600 .95rem/1 inherit;padding:12px 12px;cursor:pointer;border-radius:3px}
+.tz-links button:hover{background:rgba(255,255,255,.08)}
+.tz-btn{display:inline-flex;align-items:center;justify-content:center;font:700 1rem/1 inherit;text-decoration:none;padding:15px 24px;border-radius:3px;border:2px solid transparent;min-height:48px}
+.tz-b-sm{padding:11px 18px;min-height:0}
+.tz-b-red{background:var(--red);color:#fff}
+.tz-b-gold{background:var(--gold);color:#241210}
+.tz-b-line{border-color:var(--cr);color:var(--cr)}
+.tz-hero{background:radial-gradient(1000px 500px at 80% 40%,#4a1a14 0,#241210 70%);padding:56px 0 64px}
+.tz-hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.tz-kick,.tz-eye{margin:0 0 10px;color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+.tz-hero h1{margin:0 0 16px;font:900 clamp(3rem,8vw,5.6rem)/.95 'Playfair Display',Georgia,serif;color:var(--cr)}
+.tz-hero h1 span{color:var(--gold)}
+.tz-lead{font-size:1.15rem;max-width:30em;margin:0 0 24px}
+.tz-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.tz-stat{margin:0;display:flex;align-items:center;gap:10px;font-weight:600}
+.tz-dot{width:10px;height:10px;border-radius:50%;background:#8a6a5a;display:inline-block}
+.tz-dot.on{background:#3FBF6B}
+.tz-hero-logo{width:100%;max-width:440px;height:auto;justify-self:center;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.tz-sec{padding:64px 0}
+.tz h2{margin:0 0 20px;font:800 clamp(1.9rem,4vw,2.7rem)/1.1 'Playfair Display',Georgia,serif}
+.tz-food{background:var(--red)}
+.tz-food .tz-eye{color:#FFE29A}
+.tz-cats{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tz-cats li{background:#241210;border-top:4px solid var(--gold);border-radius:3px;padding:22px 20px}
+.tz-cats h3{margin:0 0 6px;font:800 1.5rem/1.1 'Playfair Display',Georgia,serif;color:var(--gold)}
+.tz-cats p{margin:0}
+.tz-fine{margin:0;font-size:.92rem;opacity:.8}
+.tz-about{background:#2E1612}
+.tz-about-in{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.tz-about p{font-size:1.08rem;max-width:36em}
+.tz-about-logo{width:100%;max-width:300px;border-radius:4px;justify-self:center}
+.tz-link{color:var(--gold);font-weight:700}
+.tz-visit{background:#1A0C0A}
+.tz-vis{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
+.tz-map{width:100%;min-height:380px;border:0;border-radius:3px;background:#3a2018}
+.tz-card{background:#2E1612;border-radius:3px;padding:28px}
+.tz-card address{font-style:normal;margin:-8px 0 16px;opacity:.9}
+.tz-days{list-style:none;margin:0 0 14px;padding:0}
+.tz-days li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(246,232,207,.15)}
+.tz-days li.now{color:var(--gold);font-weight:700}
+.tz-foot{background:#120807;padding:28px 0}
+.tz-foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.tz-foot img{width:48px;height:48px;border-radius:4px}
+.tz-foot a{color:var(--gold)}
+@media (max-width:900px){.tz-hero-in,.tz-about-in,.tz-vis{grid-template-columns:1fr}.tz-cats{grid-template-columns:repeat(2,1fr)}.tz-links{display:none}.tz-nav .tz-btn{margin-left:auto}.tz-hero-logo{max-width:300px;order:-1}.tz-sec{padding:44px 0}.tz-map{min-height:280px}}
+@media (max-width:480px){.tz-cats{grid-template-columns:1fr}.tz-hero h1{font-size:3.2rem}.tz-cta .tz-btn{flex:1 1 100%}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
