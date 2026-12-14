@@ -873,6 +873,8 @@ function renderCalls(){
     onclick:()=>{ callView=k; renderCalls(); }},document.createTextNode(l),el('span',{class:'n',text:String(calls.filter(x=>callIn(x,k)).length)}))));
   const match=x=>(x.name+' '+x.city+' '+x.type).toLowerCase().includes(q)||(digits.length>=3&&x.phone.includes(digits));
   const list=calls.filter(x=>q?match(x):callIn(x,callView));
+  /* Logged results: the most recently logged call goes to the top of its tab, so the one you just marked is right there to add a note. */
+  if(!q&&callView!=='new'&&callView!=='all'){ const tm=x=>{ const t=Date.parse(callView==='called'?x.dialAt:x.last); return isNaN(t)?0:t; }; list.sort((a,b)=>tm(b)-tm(a)); }
   const box=$('#callList');
   if(!calls.length){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:'No numbers yet'}),el('p',{text:'Numbers the lead hunter finds show up here. You can also add one by hand, or pull your saved leads.'}))); return; }
   if(!list.length){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:q?'No matches':callView==='new'?'Everyone has been called':'Nothing here'}),el('p',{text:q?'Try a different search.':'Pick another tab to see the rest.'}))); return; }
