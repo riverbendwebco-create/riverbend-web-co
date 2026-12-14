@@ -882,9 +882,9 @@ function renderCalls(){
 function callRow(x){
   const radios=CALL_OUT.map(o=>{ const i=el('input',{type:'radio',name:'o-'+x.id,value:o,onclick:()=>logCall(x,o,row)}); i.checked=x.status===o; return el('label',null,i,el('span',{text:o})); });
   const bits=[x.city,x.type,x.source&&x.source!=='Manual'?x.source:''].filter(Boolean).join(' · ');
-  const last=x.last?'Result logged '+whenShort(x.last)+(x.by?' by '+x.by.split(' ')[0]:'')+(callCount(x)>0?' · '+callCount(x)+(callCount(x)===1?' call':' calls'):''):(x.dialAt?'':'Not called yet');
-  const dialTxt=()=>x.dialAt?'Called by '+(x.dialBy||'someone')+' · '+stampFull(x.dialAt)+(callCount(x)>0?' · '+callCount(x)+(callCount(x)===1?' call':' calls'):''):'';
-  const dialEl=el('div',{class:'meta',style:'font-weight:600;color:#1D4ED8;margin-top:2px',text:dialTxt()}); if(!x.dialAt) dialEl.style.display='none';
+  const last=x.last?'Result logged '+stampFull(x.last)+(x.by?' by '+x.by.split(' ')[0]:'')+(callCount(x)>0?' · '+callCount(x)+(callCount(x)===1?' call':' calls'):''):(x.dialAt?'':'Not called yet');
+  const dialTxt=()=>{ if(!x.dialAt) return ''; const lg=(x.tapLog&&x.tapLog.length)?x.tapLog:[{who:x.dialBy||'someone',at:x.dialAt}]; return lg.map((t,i)=>'Called by '+t.who+' · '+stampFull(t.at)+(i===0&&callCount(x)>0?' · '+callCount(x)+(callCount(x)===1?' call':' calls'):'')).join('\n'); };
+  const dialEl=el('div',{class:'meta',style:'font-weight:600;color:#1D4ED8;margin-top:2px;white-space:pre-line',text:dialTxt()}); if(!x.dialAt) dialEl.style.display='none';
   const note=el('textarea',{class:'i',rows:'1',maxlength:'300',placeholder:'Note (optional)','aria-label':'Note for '+x.name}); note.value=x.note||'';
   const fit=()=>{ note.style.height='auto'; note.style.height=note.scrollHeight+2+'px'; };
   note.addEventListener('input',fit); note.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); note.blur(); } });
@@ -893,7 +893,7 @@ function callRow(x){
   const gone=el('button',{type:'button',class:'gone',onclick:async()=>{ if(!confirm('Remove '+x.name+' from the call list?')) return; const r=await api({action:'calls_remove',id:x.id}); if(r.ok){ calls=calls.filter(c=>c.id!==x.id); renderCalls(); toast('Removed'); } else toast('Couldn’t remove it',true); }},document.createTextNode('Remove'));
   const row=el('div',{class:'cr'+(dialedId===x.id?' dialed':'')},
     el('div',{style:'min-width:0'},el('h3',{text:x.name}),el('div',{class:'meta',text:[bits,last].filter(Boolean).join(' · ')}),dialEl),
-    el('a',{class:'cr-ph',href:'tel:+1'+x.phone,onclick:()=>{ dialedId=x.id; row.classList.add('dialed'); try{ api({action:'calls_dial',id:x.id}).then(r=>{ if(r&&r.ok&&r.dialAt){ x.dialAt=r.dialAt; x.dialBy=r.dialBy; if(r.taps) x.taps=r.taps; dialEl.textContent=dialTxt(); dialEl.style.display=''; setTimeout(()=>{ if($('#callsView')&&!$('#callsView').classList.contains('hidden')) renderCalls(); },1500); } }); }catch(e){} }},document.createTextNode(fmtPh(x.phone))),
+    el('a',{class:'cr-ph',href:'tel:+1'+x.phone,onclick:()=>{ dialedId=x.id; row.classList.add('dialed'); try{ api({action:'calls_dial',id:x.id}).then(r=>{ if(r&&r.ok&&r.dialAt){ x.dialAt=r.dialAt; x.dialBy=r.dialBy; if(r.taps) x.taps=r.taps; if(r.tapLog) x.tapLog=r.tapLog; dialEl.textContent=dialTxt(); dialEl.style.display=''; setTimeout(()=>{ if($('#callsView')&&!$('#callsView').classList.contains('hidden')) renderCalls(); },1500); } }); }catch(e){} }},document.createTextNode(fmtPh(x.phone))),
     el('div',{class:'seg',role:'radiogroup','aria-label':'What happened on the call to '+x.name},radios),
     el('div',{class:'cr-n'},note,x.status==='Wants demo'?el('button',{type:'button',class:'btn btn-primary btn-sm cr-start',onclick:()=>startDemoFromCall(x)},document.createTextNode('Start demo')):null,gone));
   return row;
