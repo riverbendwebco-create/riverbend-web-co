@@ -850,7 +850,7 @@ function renderCards(){
 /* ---------- Calls ---------- */
 const CALL_OUT=['Call back','Wants demo','Pricing','Lost'];
 let calls=[], callView='new', dialedId='';
-const callTabDefs=[['new','To call'],['Call back','Call back'],['Wants demo','Wants demo'],['Pricing','Pricing'],['Lost','Lost'],['all','All']];
+const callTabDefs=[['new','To call'],['Call back','Call back'],['Wants demo','Wants demo'],['Pricing','Pricing'],['Lost','Lost'],['called','Called'],['all','All']];
 const fmtPh=d=>{ d=String(d||'').replace(/\D/g,''); return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):d; };
 const callCount=x=>Math.max(x.attempts||0,x.taps||0);
 function stampFull(t){ const d=new Date(t); return isNaN(d)?'':d.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
@@ -865,7 +865,7 @@ async function showCalls(){
   if(!r.ok){ if(r.error!=='auth') c.replaceChildren(el('div',{class:'empty'},el('h3',{text:'Couldn’t load calls'}),el('p',{text:'Check your connection and refresh.'}))); return; }
   calls=r.calls||[]; renderCalls();
 }
-function callIn(x,t){ return t==='all'?true:t==='new'?x.status==='New':x.status===t; }
+function callIn(x,t){ return t==='all'?true:t==='new'?(x.status==='New'&&!x.dialAt):t==='called'?(x.status==='New'&&!!x.dialAt):x.status===t; }
 function renderCalls(){
   const q=$('#callQ').value.trim().toLowerCase(), digits=q.replace(/\D/g,'');
   $('#callTabs').replaceChildren(...callTabDefs.map(([k,l])=>el('button',{class:'tab'+(callView===k?' on':''),type:'button',role:'tab','aria-selected':callView===k?'true':'false',
@@ -892,7 +892,7 @@ function callRow(x){
   const gone=el('button',{type:'button',class:'gone',onclick:async()=>{ if(!confirm('Remove '+x.name+' from the call list?')) return; const r=await api({action:'calls_remove',id:x.id}); if(r.ok){ calls=calls.filter(c=>c.id!==x.id); renderCalls(); toast('Removed'); } else toast('Couldn’t remove it',true); }},document.createTextNode('Remove'));
   const row=el('div',{class:'cr'+(dialedId===x.id?' dialed':'')},
     el('div',{style:'min-width:0'},el('h3',{text:x.name}),el('div',{class:'meta',text:[bits,last].filter(Boolean).join(' · ')}),dialEl),
-    el('a',{class:'cr-ph',href:'tel:+1'+x.phone,onclick:()=>{ dialedId=x.id; row.classList.add('dialed'); try{ api({action:'calls_dial',id:x.id}).then(r=>{ if(r&&r.ok&&r.dialAt){ x.dialAt=r.dialAt; x.dialBy=r.dialBy; if(r.taps) x.taps=r.taps; dialEl.textContent=dialTxt(); dialEl.style.display=''; } }); }catch(e){} }},document.createTextNode(fmtPh(x.phone))),
+    el('a',{class:'cr-ph',href:'tel:+1'+x.phone,onclick:()=>{ dialedId=x.id; row.classList.add('dialed'); try{ api({action:'calls_dial',id:x.id}).then(r=>{ if(r&&r.ok&&r.dialAt){ x.dialAt=r.dialAt; x.dialBy=r.dialBy; if(r.taps) x.taps=r.taps; dialEl.textContent=dialTxt(); dialEl.style.display=''; setTimeout(()=>{ if($('#callsView')&&!$('#callsView').classList.contains('hidden')) renderCalls(); },1500); } }); }catch(e){} }},document.createTextNode(fmtPh(x.phone))),
     el('div',{class:'seg',role:'radiogroup','aria-label':'What happened on the call to '+x.name},radios),
     el('div',{class:'cr-n'},note,x.status==='Wants demo'?el('button',{type:'button',class:'btn btn-primary btn-sm cr-start',onclick:()=>startDemoFromCall(x)},document.createTextNode('Start demo')):null,gone));
   return row;
