@@ -3880,10 +3880,10 @@ function titzes(C){
       h('p',{class:'tz-lead'},'A small-town tavern and grill with cold drinks, pizza, burgers, wings and a welcoming atmosphere.'),
       h('div',{class:'tz-cta'},call('tz-b-red'),h('button',{type:'button',class:'tz-btn tz-b-line',onclick:go('tz-food')},'View Food & Drink',ic(ARW))),
       h('p',{class:'tz-stat'},h('i',{class:'tz-dot'+(isOpen?' on':'')}),stat||'Hours below'))));
-  const cats=[['Drinks','t-drinks.jpg'],['Pizza','t-pizza.jpg'],['Burgers','t-burgers.jpg'],['Wings','t-wings.jpg']];
+  const cats=[['Drinks','f-drinks.jpg'],['Pizza','f-pizza.jpg'],['Burgers','f-burgers.jpg'],['Wings','f-wings.jpg']];
   const food=h('section',{class:'tz-sec tz-food',id:'tz-food','aria-labelledby':'tz-h-food'},h('div',{class:'tz-wrap'},
     h('p',{class:'tz-kick tz-kc'},h('i'),h('span',null,'Food & drink'),h('i')),h('h2',{id:'tz-h-food',class:'tz-h2c'},'Come hungry, stay thirsty.'),
-    h('ul',{class:'tz-cats'},cats.map(c=>h('li',null,h('img',{src:IMG+c[1],alt:c[0],loading:'lazy'})))),
+    h('ul',{class:'tz-cats'},cats.map(c=>h('li',null,h('img',{src:IMG+c[1],alt:c[0]+' at Titze\'s',loading:'lazy'}),h('span',{class:'tz-lbl'},c[0])))),
     h('p',{class:'tz-soon'},h('i'),h('span',null,'Full menu coming soon.'),h('i')),
     h('p',{class:'tz-fine'},'Call '+C.phoneTxt+' with questions.')));
   const about=h('section',{class:'tz-sec tz-about',id:'tz-about','aria-labelledby':'tz-h-about'},h('div',{class:'tz-wrap tz-about-in'},
