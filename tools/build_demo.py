@@ -5027,6 +5027,13 @@ body.t-western{background:#fff}
 .hl2 .hl-tabs3 button:nth-child(3n+1){border-left:0}
 .hl2 .hl-tabs3 button:nth-child(n+4){border-top:1px solid rgba(255,255,255,.2)}
 }
+/* ===== Very narrow phones (320px): nothing may push the page sideways ===== */
+@media (max-width:900px){.bb-bg{grid-template-columns:minmax(0,1fr)}.bb-bench,.bb-presets,.bb-diet{min-width:0;max-width:100%}.bb-presets,.bb-diet{flex-wrap:wrap}}
+@media (max-width:359px){
+.by-coins{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.by-coins .by-coin{width:100%!important;height:auto!important;aspect-ratio:1}.by-coin .f,.by-coin .b{padding:12px!important}.by-coin .f b{font-size:.95rem!important}.by-coin .f small{font-size:.6rem!important;letter-spacing:.1em!important}.by-coin .f em{font-size:.85rem!important}.wb-hp{overflow-x:clip}.wb-mlinks{padding:0 4px 4px!important}.wb-mlinks button{letter-spacing:0!important;font-size:.58rem!important}.by-vip-in{grid-template-columns:minmax(0,1fr)!important}.by-vip-in>*{min-width:0;max-width:100%}
+.rb-in{padding:0 10px!important;gap:8px!important;max-width:100%;box-sizing:border-box}.rb-in>*{min-width:0}.rb-in button,.rb-in a{white-space:nowrap}
+.pub-actions,.pub-stats{max-width:100%;flex-wrap:wrap}.in h2{overflow-wrap:anywhere}.live{white-space:normal;max-width:100%}
+}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
