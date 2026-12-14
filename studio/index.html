@@ -404,6 +404,7 @@ body.editing .as{bottom:86px;height:min(620px,calc(100vh - 170px))}
         <div><h1>Calls</h1><p>Tap a number to call. When you hang up, pick what happened.</p></div>
         <div class="sp"></div>
         <button class="btn btn-ghost" id="callsSync" type="button">Pull from leads</button>
+        <button class="btn btn-ghost" id="callsRange" type="button">Remove a range</button>
         <button class="btn btn-primary" id="callsAddBtn" type="button"><svg width="16" height="16"><use href="#i-plus"/></svg>Add number</button>
       </div>
       <form class="call-add hidden" id="callsAddForm" autocomplete="off">
@@ -959,6 +960,20 @@ $('#callsAddForm').addEventListener('submit',async e=>{
   b.disabled=false;
   if(!r.ok){ toast(r.detail||'Couldn’t add that number',true); return; }
   toast(r.already?'That number is already on the list':'Added'); e.target.reset(); e.target.classList.add('hidden'); callView='new'; showCalls();
+});
+$('#callsRange').addEventListener('click',async e=>{
+  const norm=t=>String(t||'').toLowerCase().replace(/[\u2018\u2019`]/g,"'").replace(/\s+/g,' ').trim();
+  const shown=calls.filter(x=>callIn(x,callView)), tabName=(callTabDefs.find(t=>t[0]===callView)||[0,'this tab'])[1];
+  const ask=(label)=>{ const t=prompt(label+'\n(type part of the business name, as shown on the "'+tabName+'" list)'); if(!t||!norm(t)) return -1; const hits=shown.map((x,i)=>norm(x.name).includes(norm(t))?i:-1).filter(i=>i>=0); if(!hits.length){ alert('No business on the "'+tabName+'" list matches "'+t+'".'); return -1; } if(hits.length>1){ const names=hits.slice(0,8).map(i=>shown[i].name).join('\n'); alert(hits.length+' businesses match "'+t+'":\n'+names+'\n\nType more of the name so only one matches.'); return -1; } return hits[0]; };
+  const i1=ask('First business in the range:'); if(i1<0) return;
+  const i2=ask('Last business in the range:'); if(i2<0) return;
+  const lo=Math.min(i1,i2), hi=Math.max(i1,i2), pick=shown.slice(lo,hi+1);
+  const preview=pick.length<=14?pick.map(x=>x.name).join('\n'):pick.slice(0,6).map(x=>x.name).join('\n')+'\n... '+(pick.length-12)+' more ...\n'+pick.slice(-6).map(x=>x.name).join('\n');
+  if(!confirm('Remove these '+pick.length+' numbers from the call list? This cannot be undone.\n\n'+preview)) return;
+  const b=e.currentTarget; b.disabled=true; let done=0, failed=0;
+  for(const x of pick){ b.textContent='Removing '+(done+failed+1)+' of '+pick.length+'…'; let r; try{ r=await api({action:'calls_remove',id:x.id}); }catch(err){ r={ok:false}; } if(r&&r.ok){ done++; calls=calls.filter(c=>c.id!==x.id); } else failed++; }
+  b.disabled=false; b.textContent='Remove a range'; renderCalls();
+  toast(done+' removed'+(failed?', '+failed+' failed. Run it again to retry.':''),!!failed);
 });
 $('#callsSync').addEventListener('click',async e=>{
   const b=e.currentTarget; b.disabled=true; b.textContent='Pulling…';
