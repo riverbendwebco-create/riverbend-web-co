@@ -6685,6 +6685,43 @@ body.t-mk{background:#fff;padding-bottom:0}
  .bb-hero{padding:40px 0 46px}.bb-hero-g,.bb-visit-g{grid-template-columns:1fr}.bb-hero-g{gap:20px}.bb-heroart{min-height:0}.bb-sec{padding:54px 0}.bb-word b{font-size:1.4rem}.bb-word i{font-size:.52rem;letter-spacing:.14em}.bb-logo{height:46px}
 }
 @media (max-width:640px){.bb-wrap{padding:0 18px}.bb-top-in span{display:none}.bb-top-in{justify-content:center}.bb-board{grid-template-columns:1fr;padding:20px;border-width:8px}.bb-why{grid-template-columns:1fr}.bb-facts ul{grid-template-columns:1fr 1fr}.bb-foot em{margin-left:0}.bb-cta .bb-btn{flex:1 1 100%}.bb-mug{width:24%}.bb-tiles{gap:8px}.bb-ti{width:64px;height:64px}.bb-ti svg{width:48px;height:48px}.bb-tile b{font-size:.84rem}.bb-tabs button{font-size:.62rem;letter-spacing:.02em}.bb-bench{padding:14px}.bb-art{height:230px}}
+/* ===== Big Bill's: mock header and cover ===== */
+.bb-top{background:#5C1A15;border-bottom:2px solid #E3A92B;color:#F4E9DA;font-weight:600;letter-spacing:.02em}
+.bb-top-in{align-items:center;padding-top:9px;padding-bottom:9px}
+.bb-t-l,.bb-t-r{display:flex;align-items:center;gap:8px;white-space:nowrap}.bb-t-l i{width:1px;height:16px;background:rgba(244,233,218,.5);margin:0 4px}
+.bb-t-c{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}.bb-t-c u{width:4px;height:4px;border-radius:50%;background:#E3A92B;display:block}
+.bb-nav{background:#1A1310;border-bottom:0;position:sticky;overflow:visible}
+.bb-nav::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:26px;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 26' preserveAspectRatio='none'><path d='M0 0H1440V4C1000 4 700 22 0 24Z' fill='%231A1310'/><path d='M1440 4C1000 4 700 22 0 24' fill='none' stroke='%23EADFD0' stroke-width='2'/></svg>") bottom/100% 100% no-repeat}
+.bb-nav .bb-wrap,.bb-top .bb-wrap,.bb-hero .bb-wrap{max-width:1600px;padding-left:clamp(20px,3.4vw,56px);padding-right:clamp(20px,3.4vw,56px)}
+.bb-nav-in{padding-top:8px;padding-bottom:8px;gap:22px}
+.bb-brand{position:relative;z-index:3;margin-bottom:-88px;transition:margin .2s}
+.bb-logo{height:176px;background:none;padding:0;border-radius:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));transition:height .2s}
+.bb-nav.solid .bb-brand{margin-bottom:0}.bb-nav.solid .bb-logo{height:62px}
+.bb-links{margin-left:auto;margin-right:6px;gap:2px}
+.bb-links button{font:400 1.25rem 'Bebas Neue','Oswald',sans-serif;letter-spacing:.09em;color:#F4E9DA;padding:10px 16px;border-bottom:0;position:relative}
+.bb-links button.on:after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;border-radius:3px;background:#F5B800}
+.bb-links button:hover{color:#F5B800}
+.bb-call{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#F5B800;color:#241406;text-decoration:none;font:400 1.5rem 'Bebas Neue','Oswald',sans-serif;letter-spacing:.05em;padding:8px 22px;border-radius:4px;clip-path:polygon(0 8%,3% 0,97% 5%,100% 0,99% 92%,100% 100%,3% 96%,0 100%)}
+.bb-hero{background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 70px),linear-gradient(100deg,#2B1B13 0%,#1E140F 55%,#1A1210 100%);padding:96px 0 60px;min-height:0;display:flex;align-items:center}
+.bb-hero::after{display:none}.bb-hero>.bb-wrap{position:relative;z-index:1}
+.bb-hphoto{position:absolute;top:0;right:0;bottom:0;width:58%;background:url(img/bigbill/hero.jpg) right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.bb-hero-g{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);width:100%}
+.bb-hero-t{max-width:640px}
+.bb-kick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:#EADFD0;position:relative;font:600 .92rem 'Work Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;line-height:1.4}
+.bb-kick i{display:none}.bb-kick b{font-weight:600}
+.bb-hero h1{font:400 clamp(3rem,6.4vw,5.4rem)/.98 'Bebas Neue','Oswald',sans-serif;letter-spacing:.02em;color:#F4E9DA;margin:18px 0 14px;text-transform:uppercase}
+.bb-h1a{display:block}.bb-h1b{display:block;text-transform:none;font:400 clamp(3rem,6.8vw,5.4rem)/1.05 'Kaushan Script',cursive;color:#F5B800;letter-spacing:0;margin-top:-4px}
+.bb-sw{display:block;width:min(430px,76%);height:14px;margin-top:-2px}
+.bb-lead{color:#EADFD0;font-size:1.22rem;max-width:30em;line-height:1.55}
+.bb-cta{margin-top:24px;gap:18px}
+.bb-brush{display:inline-flex;align-items:center;gap:12px;background:#F5B800;color:#241406;border:0;cursor:pointer;font:400 1.4rem 'Bebas Neue','Oswald',sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:14px 26px;clip-path:polygon(0 10%,2% 0,98% 6%,100% 0,99% 90%,100% 100%,2% 95%,0 100%)}
+.bb-brush:hover{background:#FFC91F}
+.bb-outl{display:inline-flex;align-items:center;gap:12px;background:transparent;color:#F4E9DA;border:2px solid #F4E9DA;border-radius:6px;cursor:pointer;font:400 1.4rem 'Bebas Neue','Oswald',sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:12px 26px}
+.bb-outl:hover{border-color:#F5B800;color:#F5B800}
+@media (max-width:1280px){.bb-logo{height:150px}.bb-brand{margin-bottom:-70px}.bb-links button{padding:8px 9px;font-size:1.12rem;white-space:nowrap}.bb-call{font-size:1.2rem;padding:6px 14px;white-space:nowrap}.bb-nav-in{gap:12px}}
+@media (max-width:1100px){.bb-links button{padding:10px 9px;font-size:1.1rem}.bb-t-c{display:none!important}.bb-top-in{justify-content:space-between}}
+@media (max-width:900px){.bb-hphoto{width:100%;opacity:.42;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60%);mask-image:linear-gradient(180deg,transparent 0,#000 60%)}.bb-hero{padding:96px 0 56px;min-height:0}.bb-hero-g{grid-template-columns:minmax(0,1fr)}.bb-brand{margin-bottom:-24px}.bb-logo{height:100px}.bb-nav.solid .bb-logo{height:52px}.bb-nav-in{gap:12px}.bb-call{margin-left:auto;font-size:1.2rem;padding:6px 14px}.bb-kick{letter-spacing:.2em;font-size:.8rem}.bb-t-l,.bb-t-r{font-size:.8rem}}
+@media (max-width:560px){.bb-top-in{flex-direction:column;gap:3px;align-items:center}.bb-top-in span{display:flex!important}.bb-top-in .bb-t-c{display:none!important}.bb-t-l i{width:1px;display:block}.bb-t-l,.bb-t-r{white-space:normal;justify-content:center;text-align:center}.bb-brush,.bb-outl{width:100%;justify-content:center}.bb-brush{font-size:1.2rem;padding:13px 14px;gap:8px}.bb-logo{height:84px}.bb-brand{margin-bottom:0}.bb-nav.solid .bb-logo{height:52px}.bb-call{font-size:1.1rem}.bb-hero h1{font-size:2.9rem}.bb-h1b{font-size:2.7rem}.bb-hero{padding-top:70px}.bb-nav::after{height:18px}}
 /* ---- Welborn marketing page ---- */
 .mk-bigbill .mp-bar{border-bottom:4px solid #0F1914}
 .mk-bigbill .mp-brand{color:#0F1914}
