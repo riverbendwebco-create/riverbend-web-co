@@ -5324,7 +5324,10 @@ body.t-tz{background:#1A0C0A;margin:0}
 .tz-food .tz-kick i{background:#FFE29A}
 .tz-h2c{font-style:italic;font-weight:800;margin-bottom:28px!important}
 .tz-cats{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.tz-cats img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.tz-cats li{position:relative;border-radius:8px;overflow:hidden;border:2px solid rgba(232,168,30,.85);box-shadow:0 10px 26px rgba(0,0,0,.5);background:#241210}
+.tz-cats img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.tz-cats li:after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(0deg,rgba(20,8,6,.78),rgba(20,8,6,0))}
+.tz-lbl{position:absolute;z-index:1;left:12px;right:12px;bottom:12px;padding:9px 8px 10px;text-align:center;background:linear-gradient(#F6E8CF,#E7D2A6);color:#3A1A10;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.45);font:italic 800 1.45rem/1 'Playfair Display',Georgia,serif}
 .tz-soon{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 6px;font:italic 600 1.5rem 'Playfair Display',Georgia,serif;color:var(--cr)}
 .tz-soon i{display:block;height:2px;flex:0 1 150px;background:rgba(246,232,207,.55)}
 .tz-fine{margin:0;font-size:.92rem;opacity:.85}
@@ -14915,10 +14918,10 @@ function titzes(C){
       h('p',{class:'tz-lead'},'A small-town tavern and grill with cold drinks, pizza, burgers, wings and a welcoming atmosphere.'),
       h('div',{class:'tz-cta'},call('tz-b-red'),h('button',{type:'button',class:'tz-btn tz-b-line',onclick:go('tz-food')},'View Food & Drink',ic(ARW))),
       h('p',{class:'tz-stat'},h('i',{class:'tz-dot'+(isOpen?' on':'')}),stat||'Hours below'))));
-  const cats=[['Drinks','t-drinks.jpg'],['Pizza','t-pizza.jpg'],['Burgers','t-burgers.jpg'],['Wings','t-wings.jpg']];
+  const cats=[['Drinks','f-drinks.jpg'],['Pizza','f-pizza.jpg'],['Burgers','f-burgers.jpg'],['Wings','f-wings.jpg']];
   const food=h('section',{class:'tz-sec tz-food',id:'tz-food','aria-labelledby':'tz-h-food'},h('div',{class:'tz-wrap'},
     h('p',{class:'tz-kick tz-kc'},h('i'),h('span',null,'Food & drink'),h('i')),h('h2',{id:'tz-h-food',class:'tz-h2c'},'Come hungry, stay thirsty.'),
-    h('ul',{class:'tz-cats'},cats.map(c=>h('li',null,h('img',{src:IMG+c[1],alt:c[0],loading:'lazy'})))),
+    h('ul',{class:'tz-cats'},cats.map(c=>h('li',null,h('img',{src:IMG+c[1],alt:c[0]+' at Titze\'s',loading:'lazy'}),h('span',{class:'tz-lbl'},c[0])))),
     h('p',{class:'tz-soon'},h('i'),h('span',null,'Full menu coming soon.'),h('i')),
     h('p',{class:'tz-fine'},'Call '+C.phoneTxt+' with questions.')));
   const about=h('section',{class:'tz-sec tz-about',id:'tz-about','aria-labelledby':'tz-h-about'},h('div',{class:'tz-wrap tz-about-in'},

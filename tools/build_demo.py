@@ -5079,7 +5079,10 @@ body.t-tz{background:#1A0C0A;margin:0}
 .tz-food .tz-kick i{background:#FFE29A}
 .tz-h2c{font-style:italic;font-weight:800;margin-bottom:28px!important}
 .tz-cats{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.tz-cats img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.tz-cats li{position:relative;border-radius:8px;overflow:hidden;border:2px solid rgba(232,168,30,.85);box-shadow:0 10px 26px rgba(0,0,0,.5);background:#241210}
+.tz-cats img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.tz-cats li:after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(0deg,rgba(20,8,6,.78),rgba(20,8,6,0))}
+.tz-lbl{position:absolute;z-index:1;left:12px;right:12px;bottom:12px;padding:9px 8px 10px;text-align:center;background:linear-gradient(#F6E8CF,#E7D2A6);color:#3A1A10;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.45);font:italic 800 1.45rem/1 'Playfair Display',Georgia,serif}
 .tz-soon{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 6px;font:italic 600 1.5rem 'Playfair Display',Georgia,serif;color:var(--cr)}
 .tz-soon i{display:block;height:2px;flex:0 1 150px;background:rgba(246,232,207,.55)}
 .tz-fine{margin:0;font-size:.92rem;opacity:.85}
