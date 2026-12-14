@@ -5079,15 +5079,16 @@ body.t-tz{background:#1A0C0A;margin:0}
 .tz-food .tz-kick i{background:#FFE29A}
 .tz-h2c{font-style:italic;font-weight:800;margin-bottom:28px!important}
 .tz-ftxt{max-width:640px;margin:0 auto 18px;font-size:1.12rem;line-height:1.6;color:var(--cr)}
-.tz-mq{overflow:hidden;margin:34px 0 28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.tz-track{list-style:none;margin:0;padding:0;display:flex;gap:20px;width:max-content;animation:tzmq 70s linear infinite}
-.tz-mq:hover .tz-track{animation-play-state:paused}
+.tz-mqw{position:relative;margin:34px 0 28px}
+.tz-mq{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y;padding:4px 0 14px}
+.tz-mq::-webkit-scrollbar{display:none}
+.tz-track{list-style:none;margin:0;padding:0 10px;display:flex;gap:20px;width:max-content}
 .tz-track li{position:relative;flex:0 0 280px;border-radius:6px;overflow:hidden;border:2px solid rgba(232,168,30,.85);box-shadow:0 12px 28px rgba(0,0,0,.5);background:#241210}
 .tz-track img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-.tz-track li:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,rgba(20,8,6,.8),rgba(20,8,6,0))}
+.tz-track li:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,rgba(20,8,6,.8),rgba(20,8,6,0));pointer-events:none}
 .tz-cap{position:absolute;z-index:1;left:10px;right:10px;bottom:10px;padding:9px 10px;text-align:center;background:linear-gradient(#F6E8CF,#E7D2A6);color:#3A1A10;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.45);font:italic 700 1rem/1.25 'Playfair Display',Georgia,serif}
-@keyframes tzmq{to{transform:translateX(calc(-50% - 10px))}}
-@media (prefers-reduced-motion:reduce){.tz-mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tz-track{animation:none}}
+.tz-ar{position:absolute;z-index:3;top:42%;width:46px;height:46px;border:2px solid var(--gold);border-radius:4px;background:rgba(26,12,10,.85);color:#FFE29A;font:700 2rem/1 Georgia,serif;cursor:pointer;padding:0 0 4px}
+.tz-arl{left:10px}.tz-arr{right:10px}
 .tz-soon{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 6px;font:italic 600 1.5rem 'Playfair Display',Georgia,serif;color:var(--cr)}
 .tz-soon i{display:block;height:2px;flex:0 1 150px;background:rgba(246,232,207,.55)}
 .tz-fine{margin:0;font-size:.92rem;opacity:.85}
@@ -5111,7 +5112,7 @@ body.t-tz{background:#1A0C0A;margin:0}
 .tz-foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .tz-foot img{height:52px;width:auto}
 .tz-foot a{color:var(--gold)}
-@media (max-width:900px){.tz-links{display:none}.tz-nav .tz-btn{margin-left:auto}.tz-brand img{height:78px;margin-bottom:-22px}.tz-nav-in{height:64px}.tz-hero{padding:0 0 44px}.tz-hero-ph{position:relative;top:auto;bottom:auto;width:100%;height:300px;background-size:cover;background-position:center 30%}.tz-hero-ph:after{background:linear-gradient(0deg,#1F0E0B 0,rgba(31,14,11,0) 55%)}.tz-hero-in{margin-top:-30px}.tz-track li{flex-basis:220px}.tz-cap{font-size:.9rem}.tz-about-in,.tz-vis{grid-template-columns:1fr}.tz-sec{padding:46px 0}.tz-map{height:280px}.tz-kc i{flex-basis:40px}.tz-soon i{flex-basis:40px}.tz-soon{font-size:1.25rem}}
+@media (max-width:900px){.tz-links{display:none}.tz-nav .tz-btn{margin-left:auto}.tz-brand img{height:78px;margin-bottom:-22px}.tz-nav-in{height:64px}.tz-hero{padding:0 0 44px}.tz-hero-ph{position:relative;top:auto;bottom:auto;width:100%;height:300px;background-size:cover;background-position:center 30%}.tz-hero-ph:after{background:linear-gradient(0deg,#1F0E0B 0,rgba(31,14,11,0) 55%)}.tz-hero-in{margin-top:-30px}.tz-track li{flex-basis:220px}.tz-cap{font-size:.9rem}.tz-ar{display:none}.tz-about-in,.tz-vis{grid-template-columns:1fr}.tz-sec{padding:46px 0}.tz-map{height:280px}.tz-kc i{flex-basis:40px}.tz-soon i{flex-basis:40px}.tz-soon{font-size:1.25rem}}
 @media (max-width:480px){.tz-brand{font-size:1.5rem}.tz-cta .tz-btn{flex:1 1 100%}.tz-nav-in{gap:12px}.tz-wrap{padding:0 16px}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
