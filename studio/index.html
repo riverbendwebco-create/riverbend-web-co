@@ -556,7 +556,7 @@ textarea.d-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
 @container (max-width:600px){.d-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:760px){.d-stat{padding:8px 10px}.d-stat b{font-size:1.2rem}.d-stat .l{font-size:.68rem}}
 @media (max-width:1100px){.dash.has-panel{--pw:420px}.d-sel{max-width:140px}}
-@media (max-width:1000px) and (min-width:821px){.dash.has-panel .d-side{display:none}.dash.has-panel{grid-template-columns:0 minmax(0,1fr) var(--pw)}}
+@media (max-width:1300px) and (min-width:821px){.dash.has-panel .d-side{visibility:hidden;border:0}.dash.has-panel{grid-template-columns:0 minmax(0,1fr) var(--pw)}}
 @media (max-width:820px){
   .top-in{padding:0 12px;gap:8px;height:56px}.top .brand div{display:none}svg.rw{width:44px}
   .top .mainnav .navb{padding:0 10px}
@@ -599,6 +599,10 @@ textarea.d-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
   .pm-btn{padding:0 4px;height:40px}
   .d-ib,.d-seg button{min-height:40px}
 }
+.d-bloc{display:none}
+.d-biz .t b{min-width:0}.c-biz{min-width:0}
+@container (max-width:780px){.c-loc{display:none}.d-bloc{display:block;max-width:100%}.c-st{width:158px}}
+@container (max-width:640px){.c-act{width:112px}.d-open{font-size:0;gap:0;padding:0;width:38px}.d-open svg{display:block}.c-st{width:150px}}
 .as-fab{display:none!important}
 </style>
 </head>
@@ -1230,7 +1234,7 @@ function viewList(list){
   const rows=list.slice(0,shown.list).map(d=>{
     const nl=noteLine(d), fu=fuChip(d), an=d.assignee?staffName(d.assignee):'';
     return el('tr',{class:'d-row'+(stOf(d)==='Lost'?' lost':''),'data-slug':d.slug,tabindex:'0',onclick:e=>openRow(d,e),onkeydown:e=>rowKey(d,e)},
-      el('td',{class:'c-biz'},el('div',{class:'d-biz'},avatar(d),el('div',{class:'t'},el('b',{text:d.name||'Untitled',title:d.name||''}),fu))),
+      el('td',{class:'c-biz'},el('div',{class:'d-biz'},avatar(d),el('div',{class:'t'},el('b',{text:d.name||'Untitled',title:d.name||''}),el('span',{class:'sub d-bloc',text:[d._city,d._st===UNK?'':d._st].filter(Boolean).join(', ')||'Unknown location'}),fu))),
       el('td',{class:'c-loc',title:d.city||''},d._city?el('div',{class:'one',text:d._city}):null,el('div',{class:'sub',text:d._st===UNK?'—':d._st})),
       el('td',{class:'c-cat',title:d._cat},el('div',{class:'one',text:d._cat})),
       el('td',{class:'c-st'},stSelect(d)),
