@@ -97,6 +97,21 @@ ok('Owen cannot change another person\'s lead',B.studio_({action:'leads_update',
       m1&&/kruz@x\.com/.test(m1.to)&&/rayald@x\.com/.test(m1.to)&&!/owen@x\.com/.test(m1.to)&&/Signed! Card saved\./.test(m1.body)&&/\/studio\/#update=/.test(m1.body)&&
       m2&&/owen@x\.com/.test(m2.to)&&/rayald@x\.com/.test(m2.to)&&!/kruz@x\.com/.test(m2.to),JSON.stringify([m1&&m1.to,m2&&m2.to])); }
   ok('Demo list shows the update count and latest poster',li&&li.updates&&li.updates.n===2&&li.updates.role==='Owner',JSON.stringify(li&&li.updates));
+  // Demo Studio CRM: assignment and follow-ups
+  { const st=S({action:'staff_list',token:owenTok}); ok('Staff list gives active owners and salespeople (names and emails only)',st.ok&&st.staff.some(x=>x.email==='owen@x.com')&&st.staff.every(x=>Object.keys(x).sort().join()==='email,name,role'),JSON.stringify(st));
+    const m1=S({action:'demo_meta',token:owenTok,slug,assignee:'owen@x.com',followUp:{date:'2026-12-20',time:'09:30',note:'Call back about menu'}});
+    ok('A salesperson can assign a demo to themselves and set a follow-up',m1.ok&&m1.assignee==='owen@x.com'&&m1.followUp.date==='2026-12-20'&&m1.followUp.time==='09:30',JSON.stringify(m1));
+    ok('A salesperson cannot assign a demo to someone else (enforced on the server)',S({action:'demo_meta',token:owenTok,slug,assignee:'kruz@x.com'}).error==='auth');
+    ok('A person who is not on the team cannot be assigned',S({action:'demo_meta',token:kruzTok,slug,assignee:'stranger@x.com'}).error==='assignee');
+    const lm=S({action:'list',token:kruzTok}).demos.find(x=>x.slug===slug);
+    ok('Demo list returns the assignee and follow-up',lm&&lm.assignee==='owen@x.com'&&lm.followUp&&lm.followUp.note==='Call back about menu');
+    const upd0=lm.updated; S({action:'demo_meta',token:kruzTok,slug,followUp:{date:'bad'}});
+    const lm2=S({action:'list',token:kruzTok}).demos.find(x=>x.slug===slug); ok('A bad follow-up date clears the follow-up and does not change Last Updated',lm2.followUp===null&&lm2.updated===upd0&&lm2.assignee==='owen@x.com');
+    S({action:'demo_meta',token:kruzTok,slug,followUp:{date:'2026-12-22',note:'x'}});
+    const g=S({action:'get',token:kruzTok,slug}); const dm=g.demo; dm.name='Update Test Tap 2';
+    S({action:'save',token:kruzTok,slug,demo:dm}); const lm3=S({action:'list',token:kruzTok}).demos.find(x=>x.slug===slug);
+    ok('Editing a demo in the editor keeps its assignee and follow-up',lm3&&lm3.assignee==='owen@x.com'&&lm3.followUp&&lm3.followUp.date==='2026-12-22',JSON.stringify(lm3));
+    ok('A new demo records when it was created',/^\d{4}-\d{2}-\d{2}T/.test(String(lm3.created||'')),JSON.stringify(lm3)); }
   H.cache['tok_'+'d'.repeat(64)]=H.props.STUDIO_PW_GEN||'1';
   const lg=S({action:'updates_add',token:'d'.repeat(64),slug,text:'x'});
   ok('Old shared Studio password cannot post (no name to show), empty and unknown-demo posts refused',!lg.ok&&S({action:'updates_add',token:owenTok,slug,text:'   '}).error==='empty'&&S({action:'updates_add',token:owenTok,slug:'nope',text:'hi'}).error==='notfound',JSON.stringify(lg));
