@@ -588,13 +588,10 @@ html,body{overflow-x:clip;max-width:100%}
    DESKTOP REDESIGN (1024px and wider only). Phones and tablets keep the
    original styling above; nothing below applies under 1024px.
    ===================================================================== */
-.d-only{display:none}
 .ft-desk,.ft-credit{display:none}
-.contact-line .addr,#week .fbi{display:none}
-@media(min-width:1024px){
+@media(min-width:1px){
 html{scroll-padding-top:96px}
 .m-only{display:none}.d-only{display:inline}
-.contact-line .addr{display:inline}#week .fbi{display:inline-block}
 
 /* ---- header: walnut bar ---- */
 nav{background:linear-gradient(rgba(18,9,4,.28),rgba(18,9,4,.5)),url(/demo/titzes-brick/tex/walnut-trim.jpg) center/cover;
@@ -726,3 +723,25 @@ footer .ft-mob{display:none}
 .posters{grid-template-columns:repeat(2,1fr)!important;max-width:860px;margin-inline:auto}
 @media(max-width:900px){.coasters{grid-template-columns:repeat(2,1fr)!important}.coaster:last-child{grid-column:1/-1;width:calc(50% - .5rem);justify-self:center}.posters{grid-template-columns:1fr!important;max-width:420px}}
 @media(min-width:1024px){.coasters{max-width:900px;margin-inline:auto}.poster:nth-child(2)::before{left:-18px;margin-left:0;transform:rotate(-35deg)}.poster:nth-child(2)::after{display:block}}
+
+/* ===== phone: same look as the computer version ===== */
+@media(max-width:900px){
+nav{flex-wrap:wrap;justify-content:space-between;row-gap:0;padding:.35rem .9rem .3rem}
+nav ul{display:flex!important;position:static;transform:none;order:3;width:100%;justify-content:space-between;gap:.4rem;font-size:.95rem;letter-spacing:.1em;border-top:1px solid #f1e2c01f;margin-top:.3rem;padding:0 .3rem}
+nav ul a{padding:.55rem .15rem .5rem}
+nav .brand img{height:46px}
+nav>.btn{padding:.45rem 1rem!important;font-size:.9rem!important}
+.hero{padding-top:340px;min-height:0;padding-bottom:70px}
+.coaster{width:100%;max-width:none}
+.coasters{gap:1rem;justify-items:center;padding-inline:.2rem}
+.coaster .face .lg-el{width:min(30vw,112px)}
+.coaster h3{font-size:1.45rem}
+.awning{top:96px;height:86px}.rig{top:176px}
+.page-hero{padding-top:300px}
+.ft-desk{grid-template-columns:1fr 1fr;gap:1.8rem 1.4rem;padding:2.6rem 1.3rem 1.6rem}
+.ft-brand{grid-column:1/-1}
+.coasters{flex-wrap:wrap}
+.merch-area .page-hero{padding-top:150px}
+.hero h1{font-size:clamp(2.6rem,11vw,3.6rem)}
+}
+@media(max-width:900px){html{scroll-padding-top:120px}}
