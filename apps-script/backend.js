@@ -459,6 +459,8 @@ function studio_(d) {
     case 'save': return saveDemo_(d);
     case 'delete': return deleteDemo_(String(d.slug || ''));
     case 'status': return setDemoStatus_(String(d.slug || ''), String(d.status || ''));
+    case 'demo_meta': return setDemoMeta_(d, me);
+    case 'staff_list': return staffList_();
     case 'scan': return scanSite_(String(d.url || ''));
     case 'image': return grabImage_(String(d.url || ''));
     case 'logout': CacheService.getScriptCache().remove('tok_' + d.token); return { ok: true };
@@ -633,8 +635,9 @@ function listDemos_() {
   var last = sh.getLastRow();
   if (last < 2) return [];
   return sh.getRange(2, 1, last - 1, 7).getValues().map(function (r) {
-    var cat = ''; try { cat = String((JSON.parse(r[6] || '{}') || {}).category || '').slice(0, 60); } catch (e) {}
-    return { slug: r[0], name: r[1], style: r[2], city: r[3], status: r[4], updated: r[5] ? new Date(r[5]).toISOString() : '', category: cat };
+    var cat = '', pv = {}; try { var j = JSON.parse(r[6] || '{}') || {}; cat = String(j.category || '').slice(0, 60); pv = j.private || {}; } catch (e) {}
+    return { slug: r[0], name: r[1], style: r[2], city: r[3], status: r[4], updated: r[5] ? new Date(r[5]).toISOString() : '', category: cat,
+      assignee: String(pv.assignee || ''), followUp: pv.followUp || null, created: String(pv.created || '') };
   }).filter(function (r) { return r.slug; }).sort(function (a, b) { return a.updated < b.updated ? 1 : -1; });
 }
 
@@ -721,6 +724,9 @@ function saveDemo_(d) {
 
     ['reviews', 'reviewsSource', 'reviewLink', 'heroUrl', 'storyPhoto', 'variant', 'x'].forEach(function (k) { if (src[k] === undefined && prev[k] !== undefined) demo[k] = prev[k]; });
     if (d.hero || d.removeHero) demo.heroUrl = '';
+    demo.private = demo.private || {};
+    ['assignee', 'followUp', 'created'].forEach(function (k) { if (!demo.private[k] && prev.private && prev.private[k]) demo.private[k] = prev.private[k]; });
+    if (!demo.private.created && !row) demo.private.created = new Date().toISOString();
     demo.logoId = prev.logoId || '';
     demo.heroId = prev.heroId || '';
     if (d.removeLogo) { trash_(demo.logoId); demo.logoId = ''; }
@@ -802,6 +808,44 @@ function demoUpdateNotify_(slug, biz, text, me) {
     body: me.name + ' (' + role + ') posted on ' + (biz || 'a demo') + ':\n\n' + text + '\n\nOpen the thread to reply:\n' + link +
       '\n\nReplies to this email are not posted. Reply in the Demo Studio so the whole team sees it.\n\nRiverbend Web Co.' });
   return to.length;
+}
+/* Follow-up (internal reminder only; nothing is ever sent): { date: 'YYYY-MM-DD', time: 'HH:MM' or '', note } or null. */
+function fuClean_(f) {
+  if (!f || typeof f !== 'object' || !/^\d{4}-\d{2}-\d{2}$/.test(String(f.date || ''))) return null;
+  var t = /^([01]\d|2[0-3]):[0-5]\d$/.test(String(f.time || '')) ? String(f.time) : '';
+  var n = String(f.note || '').replace(/\r\n?/g, '\n').slice(0, 300);
+  return { date: String(f.date), time: t, note: n };
+}
+/* Team members a demo can be assigned to (active accounts only). Names and emails only. */
+function staffList_() {
+  var u = authUsers_();
+  return { ok: true, staff: Object.keys(u).map(function (k) { return u[k]; }).filter(function (x) { return x.status === 'active' && x.email && (x.role === 'owner' || x.role === 'sales'); })
+    .map(function (x) { return { email: x.email, name: x.name || x.email, role: x.role === 'owner' ? 'Owner' : 'Salesperson' }; })
+    .sort(function (a, b) { return a.name.localeCompare(b.name); }) };
+}
+/* Assignment and follow-up for one demo. Does not touch the demo's other fields or its Last Updated time.
+   Owners can assign anyone. A salesperson can only assign a demo to themselves or clear it. */
+function setDemoMeta_(d, me) {
+  var slug = String(d.slug || '');
+  var lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    var sh = demoSheet_(), row = findRow_(sh, slug);
+    if (!row) return { ok: false, error: 'notfound' };
+    var demo = JSON.parse(sh.getRange(row, 7).getValue() || '{}');
+    demo.private = demo.private || {};
+    if (d.assignee !== undefined) {
+      var a = String(d.assignee || '').toLowerCase();
+      if (a) {
+        var users = authUsers_(), x = users[a];
+        if (!x || x.status !== 'active' || (x.role !== 'owner' && x.role !== 'sales')) return { ok: false, error: 'assignee', detail: 'That person is not an active team member.' };
+        if (me && me.role !== 'owner' && me.email !== a) return { ok: false, error: 'auth', detail: 'Salespeople can only assign a demo to themselves.' };
+      } else if (me && me.role !== 'owner' && demo.private.assignee && demo.private.assignee !== me.email) return { ok: false, error: 'auth', detail: 'Only the owner or the assigned person can clear an assignment.' };
+      demo.private.assignee = a;
+    }
+    if (d.followUp !== undefined) demo.private.followUp = d.followUp === null ? null : fuClean_(d.followUp);
+    sh.getRange(row, 7).setValue(JSON.stringify(demo));
+    return { ok: true, slug: slug, assignee: demo.private.assignee || '', followUp: demo.private.followUp || null };
+  } finally { lock.releaseLock(); }
 }
 function setDemoStatus_(slug, status) {
   if (DEMO_STATUS.indexOf(status) < 0) return { ok: false, error: 'status' };
@@ -887,7 +931,10 @@ function normalizeDemo_(s) {
       contact: t(p.contact, 80),
       contactPhone: t(p.contactPhone, 40),
       notes: t(p.notes, 2000, true),
-      status: DEMO_STATUS.indexOf(p.status) >= 0 ? p.status : 'Draft'
+      status: DEMO_STATUS.indexOf(p.status) >= 0 ? p.status : 'Draft',
+      assignee: /^[^\s@]{1,64}@[^\s@]{1,120}$/.test(String(p.assignee || '')) ? String(p.assignee).toLowerCase() : '',
+      followUp: fuClean_(p.followUp),
+      created: /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(String(p.created || '')) ? String(p.created) : ''
     }
   };
 }
@@ -2244,7 +2291,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-14taplog1';
+var BILL_VERSION = '2026-12-15studio2';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -3643,7 +3690,7 @@ var AUTH_SEED = [
   { h: 'd0b3e44b09b0f60236fe183a733e85fa4fbd3fa0c38333314cfdf1ac8fd94665', n: 'Rayald Ally', r: 'owner' },
   { h: 'faa43f33df3c63840f5072e806cb39b91db17dc4984acf0cf7447b08c9ce04dd', n: 'Owen Seffrood', r: 'sales' }
 ];
-var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, scan: 1, image: 1, logout: 1,
+var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, demo_meta: 1, staff_list: 1, scan: 1, image: 1, logout: 1,
   leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1, sales_customers: 1, updates_list: 1, updates_add: 1,
   calls_list: 1, calls_add: 1, calls_log: 1, calls_dial: 1, calls_sync: 1, calls_remove: 1 };
 
