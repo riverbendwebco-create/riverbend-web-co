@@ -712,3 +712,11 @@ footer .ft-mob{display:none}
 }
 /* reduced motion: stop the sign sway and ticker */
 @media(prefers-reduced-motion:reduce){.hanging{animation:none!important}.ticker div{animation:none!important}}
+
+/* merch page: one compact walnut section (header, photos, Available at the bar) */
+.merch-area{background:linear-gradient(rgba(12,6,3,.3),rgba(12,6,3,.5)),url(/demo/titzes-brick/tex/walnut-bar.jpg) center/cover;box-shadow:inset 0 14px 22px #000a}
+.merch-area .page-hero{padding:130px 1rem 1.6rem;background:none}
+.merch-area .page-hero h1{font-size:clamp(2.8rem,5vw,4.4rem);transform:none;animation:none}
+.merch-area .page-hero p{margin-top:.6rem;font-size:1.2rem}
+.merch-area #merch{padding-top:2rem;padding-bottom:3.5rem;background:none;box-shadow:none}
+@media(min-width:1024px){.merch-area .page-hero{padding-top:140px}}
