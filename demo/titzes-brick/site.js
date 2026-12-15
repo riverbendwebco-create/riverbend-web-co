@@ -81,7 +81,7 @@
 
 /* ---- Ticker ---- */
 (function(){
-  const items=['New Menu','Flag Crawl Tees','Koozies Are Back','Cold Drinks','Good Neighbors'];
+  const items=['New Menu','Koozies Are Back','Cold Drinks','Good Neighbors'];
   const one=items.map(t=>`${t}<b>/</b>`).join('');
   const t=document.getElementById('tick');if(t)t.innerHTML=one.repeat(4);
 })();
