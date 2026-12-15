@@ -121,6 +121,7 @@ function build(d){
   if(style==='western'){ C.navy=hexOnLight(p)||'#1D2B53'; C.red=hexOnLight(a)||'#B22234'; }
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='magdas'){ document.body.className='t-mg'; const pg=magdas(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='titzes'){ document.body.className='t-tz'; const pg=titzes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='overflow'){ document.body.className='t-of'; const pg=overflow(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -3943,6 +3944,65 @@ function titzes(C){
     h('button',{type:'button',class:'tz-promo-img','aria-label':'Enlarge the Ugly Sweater Pub Crawl poster',onclick:showPromo},h('img',{src:IMG+'promo.jpg',alt:'Ugly Sweater Pub Crawl drink specials poster',width:'720',height:'1080'})),
     h('div',{class:'tz-promo-tx'},h('p',{class:'tz-kick tz-kl'},h('span',null,'Holiday drink specials'),h('i')),h('h3',null,'Ugly Sweater Pub Crawl'),h('p',null,'Spiced Wine and the Bad Santa Bourbon Bomb. Wear your ugliest sweater.'),h('p',{class:'tz-promo-sm'},'Call '+C.phoneTxt+' for details.'))));
   return h('div',{class:'tz'},nav,h('main',null,hero,promo,food,about,visit),foot);
+}
+function magdas(C){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BOOK='https://booksy.com/en-us/1761906_magdas-beauty-zone_hair-salon_22212_springfield';
+  const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
+  const NS='http://www.w3.org/2000/svg';
+  const ic=(d)=>{ const v=document.createElementNS(NS,'svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('class','mg-i'); v.setAttribute('aria-hidden','true'); const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke','currentColor'); p.setAttribute('stroke-width','1.8'); p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round'); v.append(p); return v; };
+  const PH='M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z', PIN='M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', CAL='M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', STAR='M12 3l2.600 5.600 6.100.8-4.500 4.200 1.100 6-5.300-3-5.300 3 1.100-6L3.300 9.400l6.100-.8z', CHK='M5 12.500l4.500 4.500L19 7.500';
+  document.title="Magda's Beauty Zone | Hair Salon in Springfield, MA";
+  const book=(cls,label)=>h('a',{class:'mg-btn '+cls,href:BOOK,target:'_blank',rel:'noopener'},ic(CAL),label||'Book online');
+  const call=(cls,label)=>C.tel?h('a',{class:'mg-btn '+cls,href:C.tel},ic(PH),label||('Call '+C.phoneTxt)):null;
+  const dir=cls=>C.maps?h('a',{class:'mg-btn '+cls,href:C.maps,target:'_blank',rel:'noopener'},ic(PIN),'Get directions'):null;
+  const IDS=['mg-svc','mg-about','mg-visit']; const links=[['mg-svc','Services'],['mg-about','About'],['mg-visit','Visit']];
+  const lb=links.map(([id,t])=>h('button',{type:'button','data-t':id,onclick:go(id)},t));
+  const nav=h('header',{class:'mg-nav'},h('div',{class:'mg-wrap mg-nav-in'},
+    h('a',{class:'mg-brand',href:'#','aria-label':"Magda's Beauty Zone, home",onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},h('span',{class:'mg-mono','aria-hidden':'true'},'M'),h('span',null,"Magda's ",h('em',null,'Beauty Zone'))),
+    h('nav',{class:'mg-links','aria-label':'Sections'},lb),
+    book('mg-b-rose mg-b-sm','Book now')));
+  const spy=()=>{ let cur=''; IDS.forEach(id=>{ const e=document.getElementById(id); if(e&&e.getBoundingClientRect().top<innerHeight*.4) cur=id; }); lb.forEach(b=>b.classList.toggle('on',b.dataset.t===cur)); };
+  addEventListener('scroll',spy,{passive:true});
+  const hero=h('section',{class:'mg-hero'},h('i',{class:'mg-arc mg-a1','aria-hidden':'true'}),h('i',{class:'mg-arc mg-a2','aria-hidden':'true'}),h('div',{class:'mg-wrap mg-hero-in'},
+    h('p',{class:'mg-kick'},h('i'),h('span',null,'Orange Street, Springfield, MA')),
+    h('h1',null,'Hair that feels',h('br'),h('em',null,'like you.')),
+    h('p',{class:'mg-lead'},'Cuts, color, highlights, balayage, Brazilian Blowouts, braids and updos, with online booking whenever you are ready.'),
+    h('div',{class:'mg-cta'},book('mg-b-rose'),call('mg-b-ghost')),
+    h('ul',{class:'mg-trust','aria-label':'At a glance'},
+      h('li',null,ic(STAR),h('b',null,'4.9'),h('span',null,'on Booksy, 13 reviews')),
+      h('li',null,ic(CAL),h('b',null,'Online'),h('span',null,'booking, new clients start with a consultation')),
+      h('li',null,ic(PIN),h('b',null,'348'),h('span',null,'Orange St, parking available')))));
+  const G=[
+    ['Cuts & styling',[['Female haircut and wash','$55','30 min'],['Wash, cut, blow dry (full service)','$85','1 h 40 min'],['Wash and blow dry','$65+','1 h 30 min'],['Wash and set','$55+','1 h 30 min'],['Updos','$75+','1 h'],['Hair braids','$120','2 h 30 min'],['Flat iron style','$15+','30 min'],['Shampoo','$10','30 min'],['Kid\'s haircut','$25','30 min'],['Clipper haircut','$30','30 min'],['Haircut and beard','$35','45 min'],['Senior citizens and veterans','$25','30 min']]],
+    ['Color',[['Hair color','$75+','2 h 30 min'],['Root touch-up','$125','1 h 30 min'],['Balayage','$250','4 h 30 min'],['Partial highlight and toner','$185','3 h 30 min'],['Full highlights, toner, haircut, treatment','$285','4 h 30 min'],['Face-framing highlight','$55','1 h 30 min'],['Lowlights','$65','1 h 30 min'],['Toner or gloss','$60','30 min'],['Color or long hair changes','$35','30 min'],['Hair color removal','$75','1 h 30 min']]],
+    ['Treatments',[['Brazilian Blowout','$95+','1 h 30 min'],['Deep conditioning treatment','$35','1 h'],['Relaxer','$110','2 h 30 min']]],
+    ['Brows & waxing',[['Eyebrow','$10','10 min'],['Full-face waxing','$40','45 min']]]
+  ];
+  const panes=G.map((g,i)=>h('ul',{class:'mg-list',id:'mg-p'+i,role:'tabpanel',hidden:i?true:null},g[1].map(r=>h('li',null,h('span',{class:'mg-sn'},r[0],h('small',null,r[2])),h('i',{'aria-hidden':'true'}),h('b',null,r[1])))));
+  const tabs=G.map((g,i)=>h('button',{type:'button',role:'tab',id:'mg-t'+i,'aria-controls':'mg-p'+i,'aria-selected':i?'false':'true',class:i?'':'on',onclick:()=>{ tabs.forEach((b,j)=>{ b.classList.toggle('on',j===i); b.setAttribute('aria-selected',j===i?'true':'false'); panes[j].hidden=j!==i; }); }},g[0]));
+  const svc=h('section',{class:'mg-sec mg-svc',id:'mg-svc','aria-labelledby':'mg-h-svc'},h('div',{class:'mg-wrap'},
+    h('p',{class:'mg-kick mg-kc'},h('i'),h('span',null,'Services & prices'),h('i')),h('h2',{id:'mg-h-svc',class:'mg-hc'},'Find your service'),
+    h('div',{class:'mg-tabs',role:'tablist','aria-label':'Service categories'},tabs),
+    h('div',{class:'mg-panel'},panes),
+    h('p',{class:'mg-fine'},'Prices and times from the salon\'s Booksy page. "+" means the price starts there or varies. Confirm when you book.'),
+    h('div',{class:'mg-cta mg-cc'},book('mg-b-plum','Book an appointment'))));
+  const about=h('section',{class:'mg-sec mg-about',id:'mg-about','aria-labelledby':'mg-h-about'},h('div',{class:'mg-wrap mg-about-in'},
+    h('div',null,h('p',{class:'mg-kick'},h('i'),h('span',null,'About')),h('h2',{id:'mg-h-about'},'A Springfield salon with Magda at the chair'),
+      h('p',null,"Magda's Beauty Zone is a hair salon on Orange Street in Springfield, Massachusetts. Appointments range from a 30 minute cut to a 4 and a half hour balayage or full highlight service."),
+      h('p',null,'New clients start with a consultation, so you can talk through your hair and what you want before you book. Booksy shows 4.9 stars from 13 reviews, and the salon replies to them.')),
+    h('ul',{class:'mg-facts'},['Online booking, any time','Consultation for new clients','Parking available','Cards accepted','Wheelchair accessible','Kid-friendly'].map(t=>h('li',null,ic(CHK),t)))));
+  const q=encodeURIComponent(["Magda's Beauty Zone",C.addr,'Springfield, MA 01108'].filter(Boolean).join(', '));
+  const visit=h('section',{class:'mg-sec mg-visit',id:'mg-visit','aria-labelledby':'mg-h-visit'},h('div',{class:'mg-wrap mg-vis'},
+    h('div',{class:'mg-card'},h('p',{class:'mg-kick'},h('i'),h('span',null,'Visit')),h('h2',{id:'mg-h-visit'},C.addr||'Orange Street'),
+      h('address',null,'Springfield, MA 01108'),
+      h('p',{class:'mg-hrs'},'Open times change by day. See live availability and book on Booksy, or call.'),
+      h('div',{class:'mg-cta'},book('mg-b-rose'),call('mg-b-line'),dir('mg-b-line')),
+      h('p',{class:'mg-note'},'Hours to be confirmed with the owner.')),
+    h('div',{class:'mg-mapw'},h('iframe',{class:'mg-map',src:'https://www.google.com/maps?q='+q+'&output=embed',title:"Map to Magda's Beauty Zone in Springfield, Massachusetts",loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}))));
+  const foot=h('footer',{class:'mg-foot'},h('div',{class:'mg-wrap mg-foot-in'},h('b',null,"Magda's Beauty Zone"),h('span',null,'348 Orange St, Springfield, MA 01108'),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
+  setTimeout(spy,300);
+  return h('div',{class:'mg'},nav,h('main',null,hero,svc,about,visit),foot);
 }
 function overflow(C){
   const x=C.x||{}, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
