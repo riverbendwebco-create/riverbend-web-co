@@ -583,3 +583,132 @@ html,body{overflow-x:clip;max-width:100%}
 @media(max-width:900px){.merch{grid-template-columns:1fr!important;max-width:420px!important}.card .pic.tee-pic,.card .pic.koozie-pic{height:230px}.merch+.note{font-size:1.3rem!important}}
 .card .pic.koozie-pic img{height:280px!important;max-height:none!important;width:auto!important;max-width:100%!important}
 @media(max-width:900px){.card .pic.koozie-pic img{height:210px!important}}
+
+/* =====================================================================
+   DESKTOP REDESIGN (1024px and wider only). Phones and tablets keep the
+   original styling above; nothing below applies under 1024px.
+   ===================================================================== */
+.d-only{display:none}
+.ft-desk,.ft-credit{display:none}
+.contact-line .addr,#week .fbi{display:none}
+@media(min-width:1024px){
+html{scroll-padding-top:96px}
+.m-only{display:none}.d-only{display:inline}
+.contact-line .addr{display:inline}#week .fbi{display:inline-block}
+
+/* ---- header: walnut bar ---- */
+nav{background:linear-gradient(rgba(18,9,4,.28),rgba(18,9,4,.5)),url(/demo/titzes-brick/tex/walnut-trim.jpg) center/cover;
+  backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:3px solid var(--gold);
+  box-shadow:0 10px 22px #000a,inset 0 1px 0 #ffffff1c,inset 0 -2px 0 #0007;padding:.3rem clamp(1.5rem,4vw,4rem)}
+nav .brand img{height:70px;filter:drop-shadow(0 3px 4px #000a)}
+nav ul{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(1.6rem,3vw,3rem);font-size:1.12rem;letter-spacing:.17em}
+nav ul a{color:#f3e6c9;padding:.55rem .1rem;transition:color .2s}
+nav ul a:hover,nav ul a[aria-current]{color:var(--gold)}
+nav ul a::after{height:3px;bottom:0;border-radius:0}
+nav ul a[aria-current]::after{transform:scaleX(1)}
+nav a:focus-visible,.btn:focus-visible,.coaster:focus-visible,.poster a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+nav>.btn{padding:.6rem 1.5rem!important;font-size:1.05rem!important;letter-spacing:.16em;
+  background:linear-gradient(#c11b22,#9c1218);border:2px solid #f2b02a;border-radius:3px;
+  box-shadow:inset 0 1px 0 #ffffff33,inset 0 -3px 0 #00000030,0 3px 0 #5e0a0d,0 8px 14px #0008}
+nav>.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 0 #00000030,0 4px 0 #5e0a0d,0 10px 16px #0008}
+nav>.btn:active{transform:translateY(3px);box-shadow:inset 0 2px 4px #0006,0 0 0 #5e0a0d}
+
+/* ---- hero ---- */
+.hero{padding-top:clamp(330px,30vh,380px);min-height:min(100vh,1040px)}
+.awning{top:80px}
+.rig{top:172px}
+.hero .awning,.hero .rig{z-index:5}
+.page-hero{padding-top:clamp(370px,32vh,420px)}
+.hero h1{font-size:clamp(3.2rem,4.6vw,5.4rem);line-height:1.04;letter-spacing:.005em;
+  text-shadow:0 2px 0 #7d0e12,0 3px 0 #4a0a0c,0 10px 22px rgba(0,0,0,.5)}
+.hero h1 em{text-shadow:0 2px 0 #7d0e12,0 3px 0 #4a0a0c,0 10px 22px rgba(0,0,0,.5)}
+.hero p.lead{font-size:clamp(1.15rem,1.25vw,1.4rem);max-width:31rem;line-height:1.55;color:#f6ead0;text-shadow:0 1px 3px #000c,0 3px 14px #000a}
+.hero .cta{gap:1.1rem}
+.hero .cta .btn{min-width:13.5rem;text-align:center;padding:.85rem 1.6rem;font-size:1.05rem;border-radius:3px}
+.hero .cta .btn:not(.ghost){background:linear-gradient(#c11b22,#9c1218);box-shadow:inset 0 1px 0 #ffffff33,inset 0 -3px 0 #00000030,0 4px 0 #5e0a0d,0 10px 18px #0009}
+.hero .cta .btn.ghost{background:rgba(20,10,5,.35);border:2px solid #f1e2c0cc;box-shadow:inset 0 0 0 1px #0004,0 6px 14px #0006}
+.hero .cta .btn.ghost:hover{background:rgba(241,226,192,.14)}
+/* calmer light: no big pulsing halos */
+.lights circle.bulb{animation:none}
+@keyframes glow{50%{opacity:.88}}
+.neon{animation:none}
+/* sign: heavier frame, real chain links, near-still sway */
+.bracket{height:14px;background:linear-gradient(#6c6862 0,#3d3934 35%,#15110e 100%);box-shadow:inset 0 1px 0 #ffffff40,0 5px 9px #000a;border-radius:2px}
+.hanging{animation:swingD 12s ease-in-out infinite,dropin 1.2s .7s cubic-bezier(.2,.9,.3,1.1) backwards}
+@keyframes swingD{0%,100%{transform:rotate(-.22deg)}50%{transform:rotate(.22deg)}}
+.hanging::before,.hanging::after{width:13px;margin-left:-3px;background:
+  radial-gradient(ellipse 5.6px 4.6px at 50% 50%,transparent 50%,#c9c4bb 58%,#6a655e 78%,#2c2824 92%,transparent 100%) 0 0/13px 11px repeat-y;filter:drop-shadow(1px 2px 1px #000a)}
+.frame{background:linear-gradient(135deg,#f6ebcd,#e2cd9e 60%,#d3b985);border:16px solid transparent;padding:16px;border-radius:5px;
+  background:linear-gradient(135deg,#f6ebcd,#e2cd9e 60%,#d3b985) padding-box,url(/demo/titzes-brick/tex/walnut-trim.jpg) 40% 50%/cover border-box;
+  box-shadow:inset 0 0 0 2px #1a0d06,inset 0 0 0 3px #ffffff22,inset 0 0 30px #8a6a3466,0 0 0 2px #120a05,0 26px 38px #000b,0 8px 0 -2px #21120a}
+.frame img{filter:drop-shadow(0 2px 2px #0003)}
+.sign-wrap::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:38px;background:radial-gradient(ellipse at 50% 0,#000a,transparent 70%);filter:blur(6px);z-index:-1}
+
+/* ---- ticker: painted enamel strip ---- */
+.ticker{background:linear-gradient(#f4b52c,#e4a11f 55%,#d28f15);border-block:3px solid #2a1710;box-shadow:inset 0 2px 0 #ffffff55,inset 0 -2px 0 #00000026,0 12px 24px #000b}
+.ticker div{padding:.55rem 0;font-size:1.2rem;letter-spacing:.22em;animation-duration:46s;color:#2a1710}
+.ticker b{margin:0 1.9rem;color:#a8141a}
+
+/* ---- coasters on a walnut bar ---- */
+.explore.bartop{background:linear-gradient(rgba(10,5,2,.18),rgba(10,5,2,.34)),url(/demo/titzes-brick/tex/walnut-bar.jpg) center/cover;
+  border-top:7px solid #4a2a16;box-shadow:inset 0 18px 26px #000b,inset 0 -26px 30px #0007;padding-block:6rem 7rem}
+.explore.bartop .sec-head h2{font-size:clamp(3rem,4.4vw,4.4rem);color:#f6e8c8;text-shadow:0 2px 0 #8c1016,0 3px 0 #4a0a0c,0 12px 22px #000a}
+.coasters{flex-wrap:nowrap;gap:clamp(1.4rem,3vw,3.2rem);align-items:center;justify-content:center}
+.coaster{width:clamp(190px,17vw,270px);box-shadow:0 1px 0 #ffffff22,0 2px 2px #000c,0 10px 14px #000c,0 22px 30px #0009,inset 0 0 0 7px var(--bg),inset 0 0 0 9px var(--rim),inset 0 0 0 12px var(--bg),inset 0 0 24px #0004,inset 0 -3px 5px #0003;
+  transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s}
+.coaster.in:hover,.coaster.in:focus-visible{transform:translateY(-10px) rotate(calc(var(--r) * .45)) scale(1.02);
+  box-shadow:0 1px 0 #ffffff22,0 4px 4px #0008,0 22px 24px #000b,0 40px 44px #0008,inset 0 0 0 7px var(--bg),inset 0 0 0 9px var(--rim),inset 0 0 0 12px var(--bg),inset 0 0 24px #0004}
+.coaster .face .lg-el{width:clamp(96px,8.6vw,138px)}
+.coaster h3{font-size:clamp(1.4rem,1.7vw,1.9rem)}
+
+/* ---- posted on the wall: paper and tape ---- */
+.poster{background-color:#f3e6c6;background-image:
+  linear-gradient(105deg,rgba(255,255,255,.35),transparent 30%,transparent 70%,rgba(120,80,30,.1)),
+  radial-gradient(#00000009 1px,transparent 1.4px);background-size:auto,4px 4px;
+  box-shadow:0 1px 1px #0006,0 6px 8px #0007,0 18px 26px #0008,inset 0 0 36px #b08a4a40;border-radius:2px;padding:2.2rem 1.7rem 1.9rem}
+.poster::before,.poster::after{width:96px;height:30px;top:-14px;border-radius:1px;
+  background:linear-gradient(100deg,#e9dcae99,#f2e8c4b0 40%,#e2d39ca8);
+  box-shadow:inset 0 0 0 1px #ffffff40,0 1px 2px #0006;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+  clip-path:polygon(0 8%,3% 0,7% 12%,12% 2%,100% 0,97% 30%,100% 55%,96% 78%,100% 100%,10% 96%,6% 84%,0 100%,3% 50%)}
+.poster:nth-child(2)::before{left:50%;margin-left:-48px;transform:rotate(-3deg)}
+.poster:nth-child(2)::after{display:none}
+.poster.in:hover{transform:rotate(0) translateY(-6px);box-shadow:0 2px 2px #0006,0 12px 14px #0008,0 28px 36px #000a,inset 0 0 36px #b08a4a40}
+#week .wrap>p a{display:inline-flex;align-items:center;gap:.6rem;font-size:1.15rem;padding:.7rem 1.3rem;border:2px solid var(--gold);background:rgba(20,10,5,.55);border-radius:3px;transition:background .2s}
+#week .wrap>p a:hover{background:rgba(242,165,22,.18)}
+#week .wrap>p a{border-bottom:2px solid var(--gold)}
+
+/* ---- chalkboard menu frame uses real walnut ---- */
+#menu .board{background:url(/demo/titzes-brick/tex/walnut-trim.jpg) center/cover;box-shadow:0 30px 60px #000d,inset 0 0 0 2px #1a0d06,inset 0 2px 0 #ffffff26,inset 0 0 0 10px #00000022}
+#menu{background:linear-gradient(rgba(12,6,3,.55),rgba(12,6,3,.7)),url(/demo/titzes-brick/tex/walnut-bar.jpg) center/cover}
+
+/* ---- merch counter ---- */
+#merch{background:linear-gradient(rgba(12,6,3,.3),rgba(12,6,3,.5)),url(/demo/titzes-brick/tex/walnut-bar.jpg) center/cover;box-shadow:inset 0 16px 24px #000a}
+.counter-sign{display:table!important;margin:2.8rem auto 0!important;padding:.7rem 2.4rem!important;background:linear-gradient(#f3e6c6,#e2d0a2);color:#7d0e12!important;border:3px solid #7d0e12;outline:2px solid #f2a516;outline-offset:-9px;
+  border-radius:3px;opacity:1!important;font-size:1.6rem!important;letter-spacing:.24em!important;box-shadow:0 10px 18px #000a,inset 0 0 0 1px #fff8}
+
+/* ---- about: warm, quiet gingham and enamel placards ---- */
+.white{background:#f5ead0;background-image:linear-gradient(90deg,rgba(179,22,28,.07) 50%,transparent 50%),linear-gradient(rgba(179,22,28,.07) 50%,transparent 50%);background-size:48px 48px;padding-top:9rem;
+  box-shadow:inset 0 22px 26px -10px #0009}
+.white h2{font-size:clamp(3rem,4.4vw,4.2rem);color:var(--red);text-shadow:0 2px 0 var(--gold),0 3px 0 #7d0e12}
+.white p{color:#3d2a20}
+.feat{background:linear-gradient(#fbf3de,#f1e3bf);border:2px solid #7d0e12;border-radius:3px;box-shadow:inset 0 0 0 5px #f1e3bf,inset 0 0 0 6px #b3161c55,0 8px 14px #3a1a0a44;padding:1.25rem 1.6rem}
+.feat:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 5px #f1e3bf,inset 0 0 0 6px #b3161c55,0 14px 20px #3a1a0a55}
+.contact-line{gap:.8rem 1.8rem;padding-top:1.1rem;border-top:2px solid #b3161c33}
+.contact-line a{border-bottom-color:#b3161c}
+.contact-line .addr{order:-1}
+
+/* ---- footer ---- */
+footer{padding:0;text-align:left;background:linear-gradient(rgba(14,7,3,.72),rgba(14,7,3,.9)),url(/demo/titzes-brick/tex/walnut-bar.jpg) center/cover;border-top:5px solid var(--gold);box-shadow:inset 0 12px 20px #0009;text-transform:none;letter-spacing:0;font-weight:500;font-size:1rem;color:#e9dcbc}
+footer .ft-mob{display:none}
+.ft-desk{display:grid;grid-template-columns:1.5fr .8fr 1.1fr 1fr;gap:3rem;max-width:1180px;margin:auto;padding:3.6rem clamp(1.5rem,4vw,3rem) 2.2rem}
+.ft-col h4{font-family:var(--label);font-weight:700;letter-spacing:.26em;text-transform:uppercase;font-size:1rem;color:var(--gold);margin-bottom:1rem}
+.ft-col a,.ft-col p{display:block;margin:0 0 .6rem;border:0;color:#efe2c2;font-family:var(--body);font-size:1.02rem;line-height:1.45;transition:color .2s}
+.ft-col a:hover{color:var(--gold)}
+.ft-brand img{width:112px;height:112px;margin:0 0 1rem;object-fit:contain}
+.ft-brand p{max-width:24rem;color:#d9c9a6}
+.ft-col .ft-fb{display:inline-flex;align-items:center;gap:.5rem}
+.ft-credit{display:block;text-align:center;padding:1.1rem 1rem 1.4rem;border-top:1px solid #f1e2c01f;font-family:var(--label);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.82rem;color:#e9dcbcaa}
+}
+/* reduced motion: stop the sign sway and ticker */
+@media(prefers-reduced-motion:reduce){.hanging{animation:none!important}.ticker div{animation:none!important}}
