@@ -5779,7 +5779,7 @@ html{scroll-padding-top:60px}
 .mgv-seg{width:100%;box-sizing:border-box}
 .mgv-map{width:100%;box-sizing:border-box}
 .mgv-card{width:100%}
-.mgv-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(199,164,106,.4);margin:0 0 8px}
+.mgv-seg{display:none!important;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(199,164,106,.4);margin:0 0 8px}
 .mgv-seg button{height:40px;border:0;border-radius:9px;background:none;color:#EBDDEB;font:600 .92rem 'Outfit',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s}
 .mgv-seg button.on{background:#FBF4EA;color:#461B43}
 .mgv-map{position:relative;height:224px;min-height:0;border-radius:12px;overflow:hidden;border:1px solid rgba(199,164,106,.5);background:#2A0E29}
