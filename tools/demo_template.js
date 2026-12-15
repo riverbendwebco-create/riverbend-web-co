@@ -3995,6 +3995,10 @@ function magdas(C){
     h('div',{class:'mg-panel'},panes),
     h('p',{class:'mg-fine'},'Prices and times from the salon\'s Booksy page. "+" means the price starts there or varies. Confirm when you book.'),
     h('div',{class:'mg-cta mg-cc'},book('mg-b-plum','Book an appointment'))));
+  const WK=[['w1.jpg','Curly hair with golden highlights'],['w2.jpg','Long, smooth brown hair with soft highlights'],['w3.jpg','Short layered cut with warm highlights'],['w4.jpg','Bold split color, black and red']];
+  const work=h('section',{class:'mg-sec mg-work','aria-labelledby':'mg-h-work'},h('div',{class:'mg-wrap'},
+    h('p',{class:'mg-kick mg-kc'},h('i'),h('span',null,'Recent work'),h('i')),h('h2',{id:'mg-h-work',class:'mg-hc'},'Color, cuts and curls'),
+    h('ul',{class:'mg-gal'},WK.map(w=>h('li',null,h('img',{src:'/demo/img/magdas/'+w[0],alt:w[1]+' by Magda\'s Beauty Zone',loading:'lazy',width:'640',height:'800'}))))));
   const about=h('section',{class:'mg-sec mg-about',id:'mg-about','aria-labelledby':'mg-h-about'},h('div',{class:'mg-wrap mg-about-in'},
     h('div',null,h('p',{class:'mg-kick'},h('i'),h('span',null,'About')),h('h2',{id:'mg-h-about'},'A Springfield salon with Magda at the chair'),
       h('p',null,"Magda's Beauty Zone is a hair salon on Orange Street in Springfield, Massachusetts. Appointments range from a 30 minute cut to a 4 and a half hour balayage or full highlight service."),
@@ -4011,7 +4015,7 @@ function magdas(C){
     h('div',{class:'mg-mapw'},h('iframe',{class:'mg-map',src:'https://www.google.com/maps?q='+q+'&output=embed',title:"Map to Magda's Beauty Zone in Springfield, Massachusetts",loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}))));
   const foot=h('footer',{class:'mg-foot'},h('div',{class:'mg-wrap mg-foot-in'},h('b',null,"Magda's Beauty Zone"),h('span',null,'348 Orange St, Springfield, MA 01108'),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
   setTimeout(spy,300);
-  return h('div',{class:'mg'},nav,h('main',null,hero,svc,about,visit),foot);
+  return h('div',{class:'mg'},nav,h('main',null,hero,svc,work,about,visit),foot);
 }
 function overflow(C){
   const x=C.x||{}, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

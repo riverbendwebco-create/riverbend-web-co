@@ -5193,6 +5193,10 @@ body.t-mg{background:#FBF7F8}
 .mg-note{margin:18px 0 0;font-size:.86rem;font-style:italic;color:var(--mu)}
 .mg-mapw{border:1px solid var(--ln);border-radius:3px;overflow:hidden;background:#F1E8ED;min-height:340px}
 .mg-map{display:block;width:100%;height:100%;min-height:340px;border:0}
+.mg-work{padding-bottom:70px}
+.mg-gal{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mg-gal li{border-radius:3px;overflow:hidden;background:#EADCE3;box-shadow:0 10px 24px rgba(43,20,49,.14)}
+.mg-gal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .mg-stat{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-weight:500;color:#E9DDEB}
 .mg-dot{width:10px;height:10px;border-radius:50%;background:#8C7A92}.mg-dot.on{background:#5BD08A;box-shadow:0 0 0 4px rgba(91,208,138,.2)}
 .mg-days{list-style:none;margin:0 0 14px;padding:0;max-width:420px}
@@ -5203,7 +5207,7 @@ body.t-mg{background:#FBF7F8}
 .mg-foot-in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 .mg-foot b{font:600 1.3rem 'Cormorant Garamond',Georgia,serif;color:#fff}
 .mg-foot a{color:#E4A3B4}
-@media (max-width:900px){.mg-links{display:none}.mg-nav .mg-b-sm{margin-left:auto}.mg-hero{padding:64px 0 48px}.mg-trust{grid-template-columns:1fr;gap:16px}.mg-sec{padding:56px 0}.mg-about-in,.mg-vis{grid-template-columns:1fr;gap:30px}.mg-a1{width:380px;height:380px}.mg-a2{display:none}}
+@media (max-width:900px){.mg-links{display:none}.mg-nav .mg-b-sm{margin-left:auto}.mg-hero{padding:64px 0 48px}.mg-trust{grid-template-columns:1fr;gap:16px}.mg-sec{padding:56px 0}.mg-about-in,.mg-vis{grid-template-columns:1fr;gap:30px}.mg-gal{grid-template-columns:repeat(2,1fr);gap:12px}.mg-a1{width:380px;height:380px}.mg-a2{display:none}}
 @media (max-width:480px){.mg-wrap{padding:0 18px}.mg-btn{width:100%}.mg-nav .mg-btn{width:auto}.mg-brand{font-size:1.05rem;gap:9px}.mg-mono{width:32px;height:32px;font-size:1.1rem}.mg-kick{letter-spacing:.12em;font-size:.72rem}.mg-kick i{width:24px}.mg-list li{gap:10px}.mg-sn{font-size:.98rem}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
