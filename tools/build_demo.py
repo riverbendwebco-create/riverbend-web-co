@@ -5229,6 +5229,14 @@ body.t-mg{background:#FAF1F1}
 @media (max-width:900px){.mg-nav:not(.s) .mg-brand{margin-left:0}.mg-links{display:none}.mg-nav .mg-b-sm{margin-left:auto}.mg-nav-in{height:84px}.mg-brand b{font-size:2.6rem}.mg-lotus{width:26px;height:26px;left:40%}.mg-hero{padding:120px 0 70px;min-height:0}.mg-sec{padding:56px 0}.mg-g1{display:none}.mg-band ul{gap:26px}}
 @media (max-width:720px){.mg-about-in,.mg-vis{grid-template-columns:1fr;gap:30px}.mg-facts{grid-template-columns:1fr}}
 @media (max-width:480px){.mg-wrap{padding:0 18px}.mg-btn{width:100%}.mg-nav .mg-btn{width:auto}.mg-kick{letter-spacing:.12em;font-size:.72rem}.mg-kick i{width:22px}.mg-list li{gap:10px}.mg-sn{font-size:.98rem}.mg-brand b{font-size:2.3rem}.mg-bz em{font-size:.55rem;letter-spacing:.3em}.mg-bz i{width:14px}.mg-fl-tl{width:130px}.mg-fl-br{width:150px}.mg-hero h1{font-size:2.9rem}.mg-band ul{gap:18px}.mg-band li button{font-size:1rem}.mg-bi{width:28px;height:28px}}
+/* Magda's hero banner: the owner's banner is the hero image, the headline sits under it on matching lavender */
+.mg-hero{display:block;min-height:0;padding:132px 0 78px}
+.mg-hero .mg-hero-in{max-width:1240px}
+.mg-ban{margin:0 auto 40px;border-radius:3px;overflow:hidden;box-shadow:0 22px 60px rgba(40,28,90,.38),0 0 0 1px rgba(255,255,255,.35)}
+.mg-ban img{display:block;width:100%;height:auto}
+.mg-hero h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+@media (max-width:900px){.mg-hero{padding:104px 0 60px}.mg-ban{margin-bottom:30px}}
+@media (max-width:600px){.mg-ban{margin-left:-18px;margin-right:-18px;border-radius:0;aspect-ratio:2.25/1}.mg-ban img{height:100%;object-fit:cover;object-position:50% 50%}}
 /* ===== Magda's marketing page (cover theme) ===== */
 body.t-mk:has(.mk-magdas){background:#FAF1F1}
 .mk-magdas{--pl:#4B2142;--mv:#A24F6E;--mu:#6E5266;--ln:#E9D8DC;font-family:'Outfit',system-ui,sans-serif;background:#FAF1F1;color:#3A1A33}

@@ -3976,10 +3976,8 @@ function magdas(C){
   const spy=()=>{ let cur=''; IDS.forEach(id=>{ const e=document.getElementById(id); if(e&&e.getBoundingClientRect().top<innerHeight*.4) cur=id; }); lb.forEach(b=>b.classList.toggle('on',b.dataset.t===cur)); nav.classList.toggle('s',scrollY>40); };
   addEventListener('scroll',spy,{passive:true});
   const hero=h('section',{class:'mg-hero'},
-    h('img',{class:'mg-fl mg-fl-tl',src:IMG+'fl-tl.jpg',alt:'','aria-hidden':'true',width:'456',height:'1280'}),
-    h('img',{class:'mg-fl mg-fl-br',src:IMG+'fl-br.jpg',alt:'','aria-hidden':'true',width:'710',height:'1090'}),
-    h('i',{class:'mg-gold mg-g1','aria-hidden':'true'}),h('i',{class:'mg-gold mg-g2','aria-hidden':'true'}),
     h('div',{class:'mg-wrap mg-hero-in'},
+      h('figure',{class:'mg-ban'},h('img',{src:IMG+'hero-banner.webp',srcset:IMG+'hero-banner-1200.webp 1200w, '+IMG+'hero-banner.webp 2076w',sizes:'(max-width:900px) 100vw, 1180px',alt:"Magda's Beauty Zone, 413-340-4737. Lavender rose and pink spring flowers.",width:'2076',height:'459',fetchpriority:'high',decoding:'async'})),
       h('p',{class:'mg-kick'},h('i'),h('span',null,'Orange Street, Springfield, MA'),h('i')),
       h('h1',null,'Hair that feels',h('br'),h('em',null,'like you.')),
       h('p',{class:'mg-lead'},'Cuts, color, highlights, balayage, Brazilian Blowouts, braids and updos, with online booking whenever you are ready.'),
