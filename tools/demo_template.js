@@ -4064,14 +4064,18 @@ function magdas(C){
         const box=h('div',{class:'mgv-map'});
         const tg=h('button',{type:'button',class:'mgv-tg','aria-pressed':'false'},'View photo');
         const bS=h('button',{type:'button',role:'tab'},'Storefront'), bM=h('button',{type:'button',role:'tab'},'Map');
-        const mode=ph=>{ box.classList.toggle('ph',ph); fr.hidden=ph; if(!ph&&!fr.src) fr.src=SRC; tg.setAttribute('aria-pressed',ph?'true':'false'); tg.textContent=ph?'View map':'View photo'; bS.setAttribute('aria-selected',ph?'true':'false'); bM.setAttribute('aria-selected',ph?'false':'true'); bS.classList.toggle('on',ph); bM.classList.toggle('on',!ph); };
+        const load=()=>{ if(!fr.src) fr.src=SRC; };
+        const mode=ph=>{ box.classList.toggle('ph',ph); fr.hidden=ph&&DESK(); if(!ph||!DESK()) load(); tg.setAttribute('aria-pressed',ph?'true':'false'); tg.textContent=ph?'View map':'View photo'; bS.setAttribute('aria-selected',ph?'true':'false'); bM.setAttribute('aria-selected',ph?'false':'true'); bS.classList.toggle('on',ph); bM.classList.toggle('on',!ph); };
         tg.onclick=()=>mode(!box.classList.contains('ph')); bS.onclick=()=>mode(true); bM.onclick=()=>mode(false);
         const sf=h('img',{class:'mgv-sf',src:IMG+'storefront.jpg',alt:"The storefront of Magda's Beauty Zone, 348 Orange St, Springfield",loading:'lazy',width:'480',height:'640'});
         sf.onclick=()=>{ if(!DESK()) lbox(0,[['storefront.jpg',"The storefront of Magda's Beauty Zone, 348 Orange St, Springfield"]]); };
         box.append(sf,fr,tg,
           h('a',{class:'mgv-op',href:MAPS,target:'_blank',rel:'noopener'},'Open in Google Maps'),
           h('div',{class:'mgv-chip'},h('span',null,h('b',null,"Magda's Beauty Zone"),h('small',null,(C.addr||'348 Orange St')+', Springfield, MA')),h('a',{href:MAPS,target:'_blank',rel:'noopener'},'Open in Google Maps')));
+        const sh=h('button',{type:'button',class:'mgv-sh','aria-label':'Tap to move and zoom the map'},h('span',null,'Tap to explore the map'));
+        sh.onclick=()=>sh.remove(); box.appendChild(sh);
         mode(!DESK());
+        if(!DESK()&&'IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ load(); io.disconnect(); } },{rootMargin:'700px 0px'}); io.observe(box); }
         return h('div',{class:'mgv-mw'},h('div',{class:'mgv-seg',role:'tablist','aria-label':'Storefront or map'},bS,bM),box);
       })())
   );
