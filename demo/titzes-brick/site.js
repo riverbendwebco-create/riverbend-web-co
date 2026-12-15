@@ -145,22 +145,20 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
   });
 })();
 
-/* place the Everybody Loves Titze's logo centered in the gap between the buttons and the hanging sign, a little above */
+/* place the Everybody Loves Titze's logo: horizontally midway between the Bar & Grill tag and the hanging sign, up at the tag's level */
 (function(){
   const logo=document.getElementById('elLogo'); if(!logo) return;
-  const hero=logo.parentElement, cta=hero.querySelector('.cta'), sw=hero.querySelector('.sign-wrap'), hg=hero.querySelector('.hanging');
+  const hero=logo.parentElement, copy=hero.querySelector('.hero-copy'), sw=hero.querySelector('.sign-wrap'), hg=hero.querySelector('.hanging'), kick=copy.querySelector('.kicker'), l1=copy.querySelector('h1 span');
   function place(){
-    if(innerWidth<=900){ logo.style.left=logo.style.top=''; logo.style.removeProperty('--elw'); return; }
-    const hr=hero.getBoundingClientRect(), copy=hero.querySelector('.hero-copy');
-    let right=0; copy.querySelectorAll('.btn').forEach(b=>{ right=Math.max(right,b.offsetLeft+b.offsetWidth); });
-    right+=copy.offsetLeft;
-    const lead=copy.querySelector('.lead'); if(lead){ const rg=document.createRange(); rg.selectNodeContents(lead); const cr=copy.getBoundingClientRect(); [].forEach.call(rg.getClientRects(),r=>{ right=Math.max(right,r.right-hr.left); }); }
-    copy.querySelectorAll('h1 span').forEach(sp=>{ const rg=document.createRange(); rg.selectNodeContents(sp); [].forEach.call(rg.getClientRects(),r=>{ right=Math.max(right,r.right-hr.left); }); });
-    const signLeft=sw.offsetLeft+(sw.offsetWidth-hg.offsetWidth)/2;
-    const gap=signLeft-right; if(gap<150){ logo.style.display='none'; return; } logo.style.display='';
-    const w=Math.min(380,gap-84); logo.style.setProperty('--elw',w+'px');
-    const h=w*707/1400, mid=copy.offsetTop+cta.offsetTop+cta.offsetHeight/2;
-    logo.style.left=(right+gap/2-w/2)+'px'; logo.style.top=(mid-h/2-60)+'px';
+    if(innerWidth<=900){ logo.style.left=logo.style.top=''; logo.style.removeProperty('--elw'); logo.style.display=''; return; }
+    const hr=hero.getBoundingClientRect(), R=e=>{ const r=e.getBoundingClientRect(); return {l:r.left-hr.left,r:r.right-hr.left,t:r.top-hr.top,b:r.bottom-hr.top}; };
+    const k=R(kick), signLeft=sw.offsetLeft+(sw.offsetWidth-hg.offsetWidth)/2+14;
+    const rg=document.createRange(); rg.selectNodeContents(l1); let l1r=k.r; [].forEach.call(rg.getClientRects(),r=>{ l1r=Math.max(l1r,r.right-hr.left); });
+    const cx=(k.r+signLeft)/2;
+    const w=Math.min(300,2*(cx-(l1r+18)),2*(signLeft-26-cx));
+    if(w<150){ logo.style.display='none'; return; } logo.style.display='';
+    logo.style.setProperty('--elw',w+'px');
+    logo.style.left=(cx-w/2)+'px'; logo.style.top=(k.t-26)+'px';
   }
   addEventListener('resize',place); addEventListener('load',place); place();
 })();
