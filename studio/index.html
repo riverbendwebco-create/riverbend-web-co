@@ -1317,11 +1317,16 @@ async function setStatus(d,st){
 let menuEl=null;
 function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl=null; document.removeEventListener('click',closeMenu); document.removeEventListener('keydown',menuKey); $('#dBody').removeEventListener('scroll',closeMenu); } }
 function menuKey(e){ if(e.key==='Escape'){ closeMenu(); } }
+/* One-off agreements that are signed on a private page. Matches the demo by business name. */
+const AGREEMENTS=[{test:/^titze/i,id:'titzes-2026-12-15',url:'/sign/titzes/',label:'Service Agreement'}];
+const agreementOf=d=>AGREEMENTS.find(a=>a.test.test(d.name||''))||null;
+function openAgreement(a){ window.open(a.url,'_blank','noopener'); }
+function agreementStatus(a,btn){ api({action:'agreement_status',id:a.id}).then(r=>{ if(r&&r.ok&&r.signed&&btn.isConnected) btn.textContent=a.label+' (signed)'; }).catch(()=>{}); }
 function openMenu(btn,d){
   closeMenu();
   const item=(l,fn)=>el('button',{type:'button',role:'menuitem',onclick:e=>{ e.stopPropagation(); closeMenu(); fn(); },text:l});
   menuEl=el('div',{class:'d-menu',role:'menu','aria-label':'Actions for '+(d.name||'demo')},
-    item('Open Demo',()=>openDemo(d.slug)),item('Edit',()=>edit(d.slug)),item('Copy Link',()=>copyLink(d.slug)),item('Marketing',()=>openMarketing(d.slug)),el('hr'),item('Add Note',()=>openPanel(d.slug,'notes',true)),item('View Activity',()=>openPanel(d.slug,'notes')));
+    item('Open Demo',()=>openDemo(d.slug)),item('Edit',()=>edit(d.slug)),item('Copy Link',()=>copyLink(d.slug)),item('Marketing',()=>openMarketing(d.slug)),...(()=>{ const a=agreementOf(d); if(!a) return []; const b=item(a.label,()=>openAgreement(a)); agreementStatus(a,b); return [b]; })(),el('hr'),item('Add Note',()=>openPanel(d.slug,'notes',true)),item('View Activity',()=>openPanel(d.slug,'notes')));
   document.body.append(menuEl);
   const r=btn.getBoundingClientRect(), w=menuEl.offsetWidth, h=menuEl.offsetHeight;
   menuEl.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px'; menuEl.style.top=(r.bottom+h+12>innerHeight?Math.max(8,r.top-h-4):r.bottom+4)+'px';
@@ -1360,7 +1365,8 @@ function renderPanel(){
         el('button',{type:'button',class:'btn btn-primary btn-sm',onclick:()=>openDemo(d.slug)},svgUse('i-ext'),document.createTextNode('Open Demo')),
         el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>edit(d.slug)},document.createTextNode('Edit')),
         el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>copyLink(d.slug)},svgUse('i-link'),document.createTextNode('Copy Link')),
-        el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>openMarketing(d.slug)},document.createTextNode('Marketing')))),
+        el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>openMarketing(d.slug)},document.createTextNode('Marketing')),
+        ...(()=>{ const a=agreementOf(d); if(!a) return []; const b=el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>openAgreement(a)},document.createTextNode(a.label)); agreementStatus(a,b); return [b]; })())),
     el('div',{class:'d-ptabs',role:'tablist'},PTABS.map(([k,l])=>el('button',{type:'button',role:'tab',class:P.tab===k?'on':'','aria-selected':P.tab===k?'true':'false',onclick:()=>{ P.tab=k; renderPanel(); }},document.createTextNode(l),k==='notes'&&d.updates&&d.updates.n?el('span',{class:'n',text:String(d.updates.n)}):null))),
     el('div',{class:'d-pbody',role:'tabpanel'},P.tab==='overview'?tabOverview(d):P.tab==='notes'?tabNotes(d):P.tab==='marketing'?tabMarketing(d):tabInfo(d)));
   const nb=pn.querySelector('.d-pbody'); nb.scrollTop=st;

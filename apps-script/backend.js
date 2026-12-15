@@ -29,6 +29,7 @@ function doPost(e) {
     if (data._honey) return json_({ ok: true }); // bot trap: pretend success
     if (!throttle_()) return json_({ ok: false, error: 'busy' });
     if (data.kind === 'booking') return json_(bookCall_(data.fields || {})); // /book/ page: pick a date and time
+    if (data.kind === 'custom_agreement') return json_(customAgreement_(data)); // /sign/<client>/ e-sign page for a one-off agreement
 
     var kind = data.kind === 'agreement' ? 'agreement' : data.kind === 'custom' ? 'custom' : 'lead';
     var f = clean_(data.fields || {});
@@ -461,6 +462,7 @@ function studio_(d) {
     case 'status': return setDemoStatus_(String(d.slug || ''), String(d.status || ''));
     case 'demo_meta': return setDemoMeta_(d, me);
     case 'staff_list': return staffList_();
+    case 'agreement_status': return customAgreementStatus_(String(d.id || ''));
     case 'scan': return scanSite_(String(d.url || ''));
     case 'image': return grabImage_(String(d.url || ''));
     case 'logout': CacheService.getScriptCache().remove('tok_' + d.token); return { ok: true };
@@ -2291,7 +2293,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-15studio2';
+var BILL_VERSION = '2026-12-15esign1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -3578,6 +3580,71 @@ function agreementToClient_(f, pdf) {
     attachments: [pdf] });
 }
 
+/* ---------- One-off client agreements signed on a private page (/sign/<client>/) ----------
+   Owner-approved wording only: each agreement is listed here with its template (built from the same
+   body as the page by tools/titzes_agreement.py). The client draws or types a signature; the server
+   fills the template, saves the PDF to Drive > Signed Agreements, logs it, emails the client and
+   Riverbend, and refuses a second signature. The server never takes prices or wording from the page. */
+var CUSTOM_AGREEMENTS = {
+  'titzes-2026-12-15': { business: "Titze's", version: '2026-12-15 / Rev. 3', url: 'https://' + SITE + '/apps-script/agreement-titzes.html', needle: 'Agreement version: 2026-12-15 / Rev. 3', riverbend: 'Kruz Kitelinger, Owner, December 15, 2026' }
+};
+function customAgreementTemplate_(A) {
+  var c = CacheService.getScriptCache(), ck = 'rb_cagr_' + A.version.replace(/\W+/g, ''), t = c.get(ck);
+  if (t) return t;
+  var r = UrlFetchApp.fetch(A.url + '?t=' + Date.now(), { muteHttpExceptions: true });
+  t = r.getResponseCode() === 200 ? r.getContentText() : '';
+  if (t.indexOf('{{SIGNATURES}}') < 0 || t.indexOf('{{CLIENT}}') < 0 || t.indexOf(A.needle) < 0) throw new Error('custom agreement template missing');
+  if (t.length < 95000) c.put(ck, t, 3600);
+  return t;
+}
+function customAgreementStatus_(id) {
+  var A = CUSTOM_AGREEMENTS[id]; if (!A) return { ok: false, error: 'unknown' };
+  var v = PropertiesService.getScriptProperties().getProperty('CA_' + id);
+  if (!v) return { ok: true, signed: false };
+  try { var o = JSON.parse(v); return { ok: true, signed: true, at: o.at, signer: o.signer, marketing: o.marketing, url: o.url || '' }; } catch (e) { return { ok: true, signed: true }; }
+}
+function customAgreement_(d) {
+  var id = String(d.id || ''), A = CUSTOM_AGREEMENTS[id];
+  if (!A) return { ok: false, error: 'unknown' };
+  var raw = d.fields || {}, f = clean_({ business: raw.business, address: raw.address, email: raw.email, phone: raw.phone, marketing: raw.marketing, signer: raw.signer, title: raw.title, clientTime: raw.clientTime });
+  var email = unesc_(f.email), digits = unesc_(f.phone).replace(/\D/g, '');
+  var sig = String(d.signature || '');
+  if (!f.business || !f.address || !f.signer || !f.title || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || digits.length < 10 || !/^(YES|NO)$/.test(unesc_(f.marketing))) return { ok: false, error: 'missing' };
+  if (!/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(sig) || sig.length > 700000) return { ok: false, error: 'signature' };
+  var P = PropertiesService.getScriptProperties(), lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    if (P.getProperty('CA_' + id)) return { ok: false, error: 'signed' };
+    var tz = 'America/Chicago', now = new Date();
+    var signedAt = Utilities.formatDate(now, tz, 'MMMM d, yyyy h:mm a') + ' Central';
+    var mk = unesc_(f.marketing);
+    var row = function (k, v) { return v ? '<tr><td>' + k + '</td><td>' + v + '</td></tr>' : ''; };
+    var client = '<table class="kv">' + row('Client legal business name', f.business + ' (doing business as Titze&#39;s)') + row('Business address', f.address) + row('Email for notices and invoices', f.email) + row('Phone', f.phone) +
+      row('Marketing election', mk === 'YES' ? 'YES: add marketing ($49/month)' : 'NO: website service only') + '</table>';
+    var sigBytes = Utilities.base64Decode(sig.replace(/^data:image\/png;base64,/, ''));
+    var sigs = '<table class="kv sig">' + row('Client signature', '<img src="data:image/png;base64,' + Utilities.base64Encode(sigBytes) + '" alt="Signature">') + row('Client signer', f.signer + ', ' + f.title + ', for ' + f.business) +
+      row('Signed electronically', signedAt + (d.sigMode === 'type' ? ' (typed signature)' : ' (drawn signature)')) + row('Client device time', f.clientTime ? f.clientTime : '') +
+      row('Riverbend Web Co. / Outlaw Nightfall LLC', esc_(A.riverbend) + ' (signed electronically)') + '</table>';
+    var html = customAgreementTemplate_(A).replace('{{CLIENT}}', client).replace('{{SIGNATURES}}', sigs);
+    var name = 'Riverbend-Web-Co-Service-Agreement-' + (unesc_(f.business).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'Client') + '-' + Utilities.formatDate(now, tz, 'yyyy-MM-dd') + '.pdf';
+    var pdf = Utilities.newBlob(html, 'text/html', 'agreement.html').getAs('application/pdf').setName(name);
+    var fileUrl = '';
+    try { fileUrl = folder_('Signed Agreements').createFile(pdf.copyBlob().setName(name)).getUrl(); } catch (e2) { console.error(e2); }
+    P.setProperty('CA_' + id, JSON.stringify({ at: signedAt, signer: unesc_(f.signer), business: unesc_(f.business), email: email, marketing: mk, url: fileUrl }));
+    try {
+      var ss = ss_(), sh = ss.getSheetByName('Custom Agreements');
+      var safe = function (v) { v = unesc_(String(v || '')); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+      if (!sh) { sh = ss.insertSheet('Custom Agreements'); sh.appendRow(['Time', 'Agreement', 'Version', 'Business', 'Address', 'Email', 'Phone', 'Marketing', 'Signer', 'Title', 'Signature', 'Client device time', 'PDF']); sh.setFrozenRows(1); sh.getRange(1, 1, 1, 13).setFontWeight('bold'); }
+      sh.appendRow([now, id, A.version, safe(f.business), safe(f.address), safe(email), safe(f.phone), mk, safe(f.signer), safe(f.title), d.sigMode === 'type' ? 'typed' : 'drawn', safe(f.clientTime), fileUrl]);
+    } catch (e3) { console.error(e3); }
+    try {
+      MailApp.sendEmail({ to: email, bcc: OWNER_EMAIL, subject: 'Your signed Riverbend Web Co. service agreement (' + unesc_(f.business) + ')', name: 'Riverbend Web Co.',
+        body: 'Hi ' + first_(unesc_(f.signer)) + ',\n\nThank you for choosing Riverbend Web Co. Your signed service agreement is attached for your records.\n\nMarketing: ' + (mk === 'YES' ? 'added ($49/month)' : 'not added') + '\nNext step: we will send a secure Square link to pay the $200 design fee and save a card for the monthly payments.\n\nQuestions? Reply to this email or call (608) 306-0135.\n\nRiverbend Web Co.', attachments: [pdf] });
+    } catch (e4) { console.error(e4); try { MailApp.sendEmail({ to: OWNER_EMAIL, subject: 'Signed agreement saved, client email failed: ' + unesc_(f.business), body: 'The agreement was signed and saved to Drive, but the copy to ' + email + ' could not be sent.\n' + fileUrl, attachments: [pdf] }); } catch (e5) { console.error(e5); } }
+    return { ok: true, name: name, pdf: Utilities.base64Encode(pdf.getBytes()) };
+  } finally { lock.releaseLock(); }
+}
+
 /* ---------- Owner-only billing login (separate from the Studio password) ----------
    The password is generated on the server and emailed only to the owner inbox. Only a salted
    hash is stored (Script Properties). "Email me a new password" on /billing replaces it. */
@@ -3690,7 +3757,7 @@ var AUTH_SEED = [
   { h: 'd0b3e44b09b0f60236fe183a733e85fa4fbd3fa0c38333314cfdf1ac8fd94665', n: 'Rayald Ally', r: 'owner' },
   { h: 'faa43f33df3c63840f5072e806cb39b91db17dc4984acf0cf7447b08c9ce04dd', n: 'Owen Seffrood', r: 'sales' }
 ];
-var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, demo_meta: 1, staff_list: 1, scan: 1, image: 1, logout: 1,
+var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, demo_meta: 1, staff_list: 1, agreement_status: 1, scan: 1, image: 1, logout: 1,
   leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1, sales_customers: 1, updates_list: 1, updates_add: 1,
   calls_list: 1, calls_add: 1, calls_log: 1, calls_dial: 1, calls_sync: 1, calls_remove: 1 };
 
