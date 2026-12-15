@@ -524,16 +524,20 @@ html,body{overflow-x:clip;max-width:100%}
 @media(min-width:901px){.hero>.el-logo{position:absolute;left:20%;top:55%;width:var(--elw,340px)}}
 @media(max-width:900px){.el-logo{margin:1rem 0 0}}
 
-/* computer version: Everybody Loves Titze's moves off the hero onto the coasters and beside Plan Your Visit */
-.lg-el,.el-side{display:none}
-@media(min-width:901px){
-  .hero>.el-logo{display:none!important}
-  .coaster .face .lg-old{display:none}
-  .coaster .face .lg-el{display:block;flex:none;width:128px;max-width:100%;height:auto;margin:0 0 .5rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
-  .coaster.c2 .lg-el,.coaster.c3 .lg-el{filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
-  .visit-row{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
-  .el-side{display:block;width:210px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
-}
+/* Everybody Loves Titze's on the coasters and beside Plan Your Visit (computer and phone); hero logo hidden on computer only */
+.coaster .face .lg-old{display:none}
+.coaster .face .lg-el{display:block;flex:none;width:128px;max-width:100%;height:auto;margin:0 0 .5rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.coaster.c2 .lg-el,.coaster.c3 .lg-el{filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+@media(max-width:480px){.coaster .face .lg-el{width:84px;margin-bottom:.3rem}}
+@media(min-width:901px){.hero>.el-logo{display:none!important}}
+.visit-row{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.el-side{display:block;width:210px;max-width:46%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.contact-line{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.6rem;margin-top:1.1rem}
+.contact-line a{font-family:var(--slab);font-weight:600;font-size:1.1rem;color:var(--red-d);text-decoration:none;border-bottom:2px solid var(--gold)}
+.contact-line a:hover{color:var(--red)}
+.contact-line .fb{display:grid;place-items:center;width:40px;height:40px;background:#1877f2;border:0;border-radius:4px;margin-left:.2rem;transition:transform .2s}
+.contact-line .fb:hover{transform:translateY(-2px);background:#0f63d0}
+@media(max-width:480px){.contact-line a{font-size:1rem}.contact-line .fb{margin-left:0}}
 
 /* ---------- Menu board polish ---------- */
 #menu .board{max-width:980px;padding:26px;background:linear-gradient(135deg,#6b4527,#4e2f18 55%,#63401f);box-shadow:0 34px 70px #000d,inset 0 0 0 3px #2e190c,inset 0 0 0 7px #8a5e36,inset 0 0 0 9px #3a2112}
