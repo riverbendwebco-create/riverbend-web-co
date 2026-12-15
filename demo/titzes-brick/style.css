@@ -763,3 +763,5 @@ nav>.btn{padding:.45rem 1rem!important;font-size:.9rem!important}
 .hero .frame{padding:9px 9px 11px}
 .hero .sign-wrap::after{display:none}
 }
+#merch .counter-sign{margin:0 auto 2rem!important}
+@media(max-width:600px){#merch .counter-sign{white-space:nowrap;padding:.6rem 1.2rem!important;font-size:.95rem!important;letter-spacing:.12em!important}}
