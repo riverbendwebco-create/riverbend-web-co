@@ -5656,7 +5656,7 @@ body.t-mg{background:#FAF1F1}
 }
 @media (max-width:900px){.mgv h2 br{display:none}.mgv-sf,.mgv-tg,.mgv-op,.mgf-cr{display:none}.mgv-map iframe{position:static}}
 /* ===== Magda MOBILE redesign (Dec 15): compact luxury phone layout; desktop untouched ===== */
-.mg-contact,.mgs-more,.mgs-pcta,.mgv-vz,.mgv-seg,.mgv .mg-btn.mgv-call{display:none}
+.mgv-sh,.mg-contact,.mgs-more,.mgs-pcta,.mgv-vz,.mgv-seg,.mgv .mg-btn.mgv-call{display:none}
 @media (max-width:900px){
 html{scroll-padding-top:60px}
 #mg-svc,#mg-about,#mg-visit{scroll-margin-top:60px}
@@ -5784,8 +5784,13 @@ html{scroll-padding-top:60px}
 .mgv-seg button.on{background:#FBF4EA;color:#461B43}
 .mgv-map{position:relative;height:224px;min-height:0;border-radius:12px;overflow:hidden;border:1px solid rgba(199,164,106,.5);background:#2A0E29}
 .mgv-sf{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;cursor:zoom-in}
-.mgv-map iframe{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;z-index:1}
-.mgv-map iframe[hidden]{display:none}
+.mgv-map iframe{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;z-index:1;background:#E9E4EC}
+.mgv-map.ph iframe{visibility:hidden}
+.mgv-map:not(.ph) .mgv-sf{visibility:hidden}
+.mgv-map.ph .mgv-sf{z-index:2}
+.mgv .mgv-map.ph .mgv-sh{display:none}
+.mgv .mgv-sh{position:absolute;inset:0;z-index:3;border:0;margin:0;padding:0;background:transparent;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mgv-sh span{margin-bottom:10px;padding:7px 14px;border-radius:4px;background:rgba(50,19,47,.88);color:#FBF4EA;font:600 .8rem 'Outfit',sans-serif;letter-spacing:.02em}
 .mgv-tg,.mgv-op,.mgv-chip{display:none!important}
 /* footer */
 .mgf-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding:20px 16px 18px;height:auto}
