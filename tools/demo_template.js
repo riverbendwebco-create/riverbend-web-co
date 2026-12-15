@@ -128,7 +128,7 @@ function build(d){
   if(C.variant==='trackside'){ document.body.className='t-ts'; const pg=trackside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='kalmes'){ document.body.className='t-kl'; const pg=kalmes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='pancho'){ document.body.className='t-pc'; const pg=pancho(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
-  if(C.variant==='nikos'){ document.body.className='t-nk'; const pg=nikos(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='nikos'){ (function(){ const hd=document.head; hd.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon],meta[property="og:image"]').forEach(e=>e.remove()); const put=(t,a)=>{ const e=document.createElement(t); for(const k in a) e.setAttribute(k,a[k]); hd.appendChild(e); }; const base=location.origin+'/demo/img/nikos/'; put('link',{rel:'apple-touch-icon',sizes:'180x180',href:base+'icon-180.png'}); put('link',{rel:'icon',type:'image/png',href:base+'icon-512.png'}); put('meta',{property:'og:image',content:base+'icon-512.png'}); })(); document.body.className='t-nk'; const pg=nikos(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='monks'){ document.body.className='t-mn'; const pg=monks(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='coffeetree'){ document.body.className='t-ct'; const pg=coffeetree(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='oldschool'){ document.body.className='t-osl'; const pg=oldschool(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
