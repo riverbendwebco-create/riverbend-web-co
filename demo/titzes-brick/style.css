@@ -561,8 +561,6 @@ html,body{overflow-x:clip;max-width:100%}
 @media(max-width:700px){#menu .chalk::before{inset:8px}#menu .item .row{font-size:1.8rem}}
 
 /* T-shirt card with front/back photo */
-.merch .card:first-child{grid-column:1/-1}
-.merch .card:nth-child(2){grid-column:1/-1}
 .card .pic.tee-pic{height:auto;padding:0;overflow:hidden;background:#e4e4e4}
 .card .pic.tee-pic img{display:block;width:100%;height:auto;transition:transform .5s}
 .card:hover .pic.tee-pic img{transform:scale(1.03)}
@@ -570,3 +568,14 @@ html,body{overflow-x:clip;max-width:100%}
 .card .pic.koozie-pic{height:auto;padding:1rem}
 .card .pic.koozie-pic img{display:block;width:auto;max-width:100%;max-height:440px;height:auto;transition:transform .5s}
 .card:hover .pic.koozie-pic img{transform:scale(1.03)}
+
+/* merch: two cards side by side */
+.merch{max-width:1020px!important;grid-template-columns:repeat(2,1fr)!important;gap:1.6rem;align-items:stretch}
+.card .pic.tee-pic,.card .pic.koozie-pic{height:300px;padding:0;display:grid;place-items:center}
+.card .pic.tee-pic img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.card .pic.koozie-pic{padding:.6rem}
+.card .pic.koozie-pic img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.merch+.note{font-size:1.7rem!important;opacity:1!important;color:#ffd774;letter-spacing:.2em!important;margin-top:2.6rem!important}
+@media(max-width:900px){.merch{grid-template-columns:1fr!important;max-width:420px!important}.card .pic.tee-pic,.card .pic.koozie-pic{height:230px}.merch+.note{font-size:1.3rem!important}}
+.card .pic.koozie-pic img{height:280px!important;max-height:none!important;width:auto!important;max-width:100%!important}
+@media(max-width:900px){.card .pic.koozie-pic img{height:210px!important}}
