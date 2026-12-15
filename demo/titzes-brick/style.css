@@ -720,3 +720,9 @@ footer .ft-mob{display:none}
 .merch-area .page-hero p{margin-top:.6rem;font-size:1.2rem}
 .merch-area #merch{padding-top:2rem;padding-bottom:3.5rem;background:none;box-shadow:none}
 @media(min-width:1024px){.merch-area .page-hero{padding-top:140px}}
+
+/* Flag Crawl hidden from the site (crawl.html kept on the back end): three coasters, two notices */
+.coasters{grid-template-columns:repeat(3,1fr)!important}
+.posters{grid-template-columns:repeat(2,1fr)!important;max-width:860px;margin-inline:auto}
+@media(max-width:900px){.coasters{grid-template-columns:repeat(2,1fr)!important}.coaster:last-child{grid-column:1/-1;width:calc(50% - .5rem);justify-self:center}.posters{grid-template-columns:1fr!important;max-width:420px}}
+@media(min-width:1024px){.coasters{max-width:900px;margin-inline:auto}.poster:nth-child(2)::before{left:-18px;margin-left:0;transform:rotate(-35deg)}.poster:nth-child(2)::after{display:block}}
