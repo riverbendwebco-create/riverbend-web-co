@@ -5279,6 +5279,80 @@ body.t-mk:has(.mk-magdas){background:#FAF1F1}
 .mk-magdas .mo-ex{background:#F4EEFB;border-radius:8px}.mk-magdas .mo-ex span{color:#6B5BB0}
 .mk-magdas .mp-fine{color:#6E5266}
 @media (max-width:720px){.mk-magdas .mp-cover{padding:64px 0 56px}.mk-magdas .mp-cover::before{width:110px}.mk-magdas .mp-cover::after{width:130px}.mk-magdas .mp-word{font-size:3.2rem}}
+/* ===== Dora's Sale Barn Cafe (Pocahontas, AR) ===== */
+body.t-dr{background:#fff}
+.dr{--rd:#8C2A1E;--rd2:#6F1F16;--ink:#231F1C;--mu:#5E5650;--ln:#E4DED8;--gd:#E8A920;--wh:#FBF8F4;font-family:'Work Sans',system-ui,sans-serif;color:var(--ink);line-height:1.6}
+.dr *{box-sizing:border-box}
+.dr-wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.dr-i{width:1.2em;height:1.2em;flex:0 0 auto}
+.dr-btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:3px;font:700 16px/1 'Work Sans',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.dr-btn:hover{transform:translateY(-1px)}
+.dr-b-gold{background:var(--gd);color:#231F1C}.dr-b-gold:hover{background:#F2B72A}
+.dr-b-ln{border-color:#FBF8F4;color:#FBF8F4}.dr-b-ln:hover{background:rgba(251,248,244,.12)}
+.dr-b-sm{padding:10px 16px;font-size:15px}
+.dr-nav{position:sticky;top:0;z-index:20;background:var(--rd2);color:#FBF8F4;border-bottom:3px solid var(--gd)}
+.dr-nav-in{display:flex;align-items:center;gap:20px;min-height:68px}
+.dr-brand{display:flex;align-items:center;gap:10px;color:#FBF8F4;text-decoration:none}
+.dr-logo{width:44px;height:38px;color:#FBF8F4}
+.dr-brand b{font:400 26px/1 'Alfa Slab One',serif;letter-spacing:.01em}
+.dr-brand span{font:600 12px/1.1 'Work Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F2C46A;max-width:70px}
+.dr-links{margin-left:auto;display:flex;gap:6px}
+.dr-links button{background:none;border:0;color:#FBF8F4;font:600 15px 'Work Sans',sans-serif;padding:10px 12px;cursor:pointer}
+.dr-links button:hover{color:var(--gd)}
+.dr-hero{background:var(--rd);color:#FBF8F4;padding:68px 0 72px;overflow:hidden}
+.dr-hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.dr-kick{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:700 13px/1.3 'Work Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gd)}
+.dr-kick i{display:block;width:34px;height:2px;background:currentColor;flex:0 0 auto}
+.dr-kc{justify-content:center}
+.dr-hero h1{font:400 clamp(40px,6vw,74px)/1.04 'Alfa Slab One',serif;margin:0 0 22px}
+.dr-hero h1 em{font-style:normal;color:var(--gd)}
+.dr-lead{font-size:19px;max-width:520px;margin:0 0 28px;color:#F6E7DF}
+.dr-cta{display:flex;flex-wrap:wrap;gap:12px}
+.dr-stat{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-weight:600}
+.dr-dot{width:11px;height:11px;border-radius:50%;background:#9A8F88;display:inline-block}.dr-dot.on{background:#4ADE80}
+.dr-hb{display:flex;justify-content:center}
+.dr-barn{width:100%;max-width:380px;height:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.18))}
+.dr-spots{height:56px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='56' viewBox='0 0 220 56'%3E%3Cpath fill='%23231F1C' d='M12 18c8-10 24-8 28 2s-6 22-18 20S4 28 12 18zM88 8c10-6 26 0 26 12s-14 16-24 10S80 14 88 8zM150 24c6-8 22-8 26 4s-8 24-20 20-12-16-6-24zM196 4c8-4 20 2 18 12s-14 12-20 6-2-14 2-18z'/%3E%3C/svg%3E");background-size:220px 56px;border-bottom:3px solid var(--ink)}
+.dr-sec{padding:76px 0}
+.dr-sec h2{font:400 clamp(30px,4vw,44px)/1.1 'Alfa Slab One',serif;margin:0 0 16px;color:var(--rd2)}
+.dr-hc{text-align:center}
+.dr .dr-kick{color:var(--rd)}
+.dr .dr-hero .dr-kick,.dr .dr-visit .dr-kick{color:var(--gd)}
+.dr-eat{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dr-eat li{border:2px solid var(--ink);border-radius:4px;padding:22px 22px 24px;background:#fff;box-shadow:5px 5px 0 var(--rd)}
+.dr-n{display:block;font:400 15px 'Alfa Slab One',serif;color:var(--rd);margin-bottom:8px}
+.dr-eat h3{font:800 20px/1.2 'Work Sans',sans-serif;margin:0 0 8px}
+.dr-eat p{margin:0;color:var(--mu)}
+.dr-fine{text-align:center;color:var(--mu);margin:28px 0 0;font-size:15px}
+.dr-rate{background:var(--ink);color:#FBF8F4;padding:34px 0}
+.dr-rate-in{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.dr-big{display:flex;align-items:center;gap:14px}
+.dr-star{width:34px;height:34px;color:var(--gd);fill:var(--gd)}
+.dr-big b{font:400 52px/1 'Alfa Slab One',serif;color:var(--gd)}
+.dr-big span{max-width:150px;line-height:1.3}
+.dr-rate ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.dr-rate li b{display:block;font:400 28px 'Alfa Slab One',serif}
+.dr-rate li span{color:#CFC6BE;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.dr-ab{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+.dr-ab p{font-size:18px;color:var(--mu);margin:0 0 14px}
+.dr-facts{list-style:none;margin:0;padding:24px;background:var(--wh);border:2px solid var(--ink);border-radius:4px;display:grid;gap:14px}
+.dr-facts li{display:flex;gap:12px;align-items:center;font-weight:600}
+.dr-facts .dr-i{color:var(--rd)}
+.dr-visit{background:var(--rd2);color:#FBF8F4;padding:72px 0}
+.dr-vis{display:grid;grid-template-columns:1fr 1fr;gap:36px 48px}
+.dr-vl h2{font:400 clamp(28px,3.6vw,40px)/1.1 'Alfa Slab One',serif;margin:0 0 6px}
+.dr-vl address{font-style:normal;margin:0 0 24px;font-size:18px;color:#F6E7DF}
+.dr-days{list-style:none;margin:0;padding:0}
+.dr-days li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(251,248,244,.2)}
+.dr-days li.now{color:var(--gd);font-weight:700}
+.dr-hrs{margin:14px 0 0;color:#F6E7DF;font-size:15px}
+.dr-mapw{grid-column:1/-1}
+.dr-map{width:100%;height:340px;border:0;border-radius:4px;background:#3a1812}
+.dr-foot{background:var(--ink);color:#CFC6BE;padding:26px 0;font-size:15px}
+.dr-foot-in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+.dr-foot b{color:#FBF8F4;font-family:'Alfa Slab One',serif;font-weight:400}
+.dr-foot a{color:var(--gd)}
+@media (max-width:900px){.dr-links{display:none}.dr-nav-in{justify-content:space-between}.dr-hero-in{grid-template-columns:1fr}.dr-hb{order:-1}.dr-barn{max-width:210px}.dr-hero{padding:40px 0 52px}.dr-eat{grid-template-columns:1fr}.dr-ab,.dr-vis{grid-template-columns:1fr}.dr-sec{padding:54px 0}.dr-rate ul{gap:22px}.dr-brand span{display:none}.dr-btn{width:100%;justify-content:center}.dr-b-sm{width:auto}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
