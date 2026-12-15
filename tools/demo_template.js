@@ -122,6 +122,7 @@ function build(d){
   if(new URLSearchParams(location.search).get('view')==='marketing'){ document.title='Marketing plan for '+(C.name||'your business')+' | Riverbend Web Co.'; document.body.className='t-mk'; root.replaceChildren(marketing(C)); return; }
   if(C.variant==='chakra'){ document.body.className='t-ck'; const pg=chakra(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='magdas'){ document.body.className='t-mg'; const pg=magdas(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='titzes'&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/titzes-brick/'); return; }
   if(C.variant==='titzes'){ document.body.className='t-tz'; const pg=titzes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='overflow'){ document.body.className='t-of'; const pg=overflow(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }

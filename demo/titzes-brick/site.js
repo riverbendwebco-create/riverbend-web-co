@@ -95,11 +95,11 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 
 /* ---- active nav link + page transitions ---- */
 (function(){
-  const here=location.pathname.split('/').pop()||'index.html';
-  document.querySelectorAll('nav ul a').forEach(a=>{if(a.getAttribute('href')===here)a.classList.add('on')});
+  const here=location.pathname.split('/').pop()||'index.html';const base=h=>h.split('#')[0].split('/').pop();
+  document.querySelectorAll('nav ul a').forEach(a=>{if(base(a.getAttribute('href'))===here)a.classList.add('on')});
   document.querySelectorAll('a[href]').forEach(a=>{
     const h=a.getAttribute('href');
-    if(!/^[\w-]+\.html(#.*)?$/.test(h)||a.target)return;
+    if(!/^(\/demo\/titzes-brick\/)?[\w-]+\.html(#.*)?$/.test(h)||a.target)return;
     a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();
       document.body.classList.add('leaving');setTimeout(()=>location.href=h,260)});
   });
