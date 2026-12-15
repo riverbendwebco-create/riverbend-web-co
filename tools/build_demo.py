@@ -5059,9 +5059,10 @@ body.t-tz{background:#1A0C0A;margin:0}
 .tz-kl i{flex:0 0 90px}
 .tz-kc{justify-content:center}
 .tz-kc i{flex:0 0 110px}
-.tz-hero{position:relative;background:#1F0E0B;padding:64px 0 76px;overflow:hidden;border-bottom:5px solid var(--red)}
-.tz-hero-ph{position:absolute;top:0;bottom:0;right:0;width:min(62%,760px);background:#1F0E0B url(/demo/img/titzes/hero.jpg) right center/auto 100% no-repeat}
-.tz-hero-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1F0E0B 0,#1F0E0B 36.5%,rgba(31,14,11,0) 68%)}
+.tz-hero{position:relative;background:#280F07;padding:64px 0 190px;overflow:hidden;border-bottom:0}
+.tz-hero-ph{position:absolute;top:44px;right:0;width:min(46%,640px);aspect-ratio:620/526;background:url(/demo/img/titzes/hero-girl.jpg) center/100% 100% no-repeat;-webkit-mask-image:radial-gradient(ellipse 78% 82% at 62% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 78% 82% at 62% 50%,#000 45%,transparent 100%)}
+.tz-wave{position:absolute;left:0;right:0;bottom:0;height:clamp(120px,26vw,330px);pointer-events:none}
+.tz-wave svg{display:block;width:100%;height:100%}
 .tz-hero-in{position:relative}
 .tz-hero-t{max-width:560px}
 .tz-hero h1{margin:0 0 8px;font:900 clamp(2.9rem,7vw,4.9rem)/.98 'Playfair Display',Georgia,serif;color:var(--cr);text-shadow:0 3px 14px rgba(0,0,0,.5)}
@@ -5123,7 +5124,7 @@ body.t-tz{background:#1A0C0A;margin:0}
 .tz-foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .tz-foot img{height:52px;width:auto}
 .tz-foot a{color:var(--gold)}
-@media (max-width:900px){.tz-links{display:none}.tz-nav .tz-btn{margin-left:auto}.tz-brand img{height:78px;margin-bottom:-22px}.tz-nav-in{height:64px}.tz-hero{padding:0 0 44px}.tz-hero-ph{position:relative;top:auto;bottom:auto;width:100%;height:300px;background-size:cover;background-position:center 30%}.tz-hero-ph:after{background:linear-gradient(0deg,#1F0E0B 0,rgba(31,14,11,0) 55%)}.tz-hero-in{margin-top:-30px}.tz-promo-img{flex-basis:92px}.tz-promo-tx h3{font-size:1.35rem}.tz-track li{flex-basis:220px}.tz-cap{font-size:.9rem}.tz-ar{display:none}.tz-about-in,.tz-vis{grid-template-columns:1fr}.tz-sec{padding:46px 0}.tz-map{height:280px}.tz-kc i{flex-basis:40px}.tz-soon i{flex-basis:40px}.tz-soon{font-size:1.25rem}}
+@media (max-width:900px){.tz-links{display:none}.tz-nav .tz-btn{margin-left:auto}.tz-brand img{height:78px;margin-bottom:-22px}.tz-nav-in{height:64px}.tz-hero{padding:46px 0 150px}.tz-hero-ph{top:12px;width:86%;opacity:.8}.tz-wave{height:clamp(90px,30vw,150px)}.tz-promo-img{flex-basis:92px}.tz-promo-tx h3{font-size:1.35rem}.tz-track li{flex-basis:220px}.tz-cap{font-size:.9rem}.tz-ar{display:none}.tz-about-in,.tz-vis{grid-template-columns:1fr}.tz-sec{padding:46px 0}.tz-map{height:280px}.tz-kc i{flex-basis:40px}.tz-soon i{flex-basis:40px}.tz-soon{font-size:1.25rem}}
 @media (max-width:480px){.tz-brand{font-size:1.5rem}.tz-cta .tz-btn{flex:1 1 100%}.tz-nav-in{gap:12px}.tz-wrap{padding:0 16px}}
 /* ===== Magda's Beauty Zone (Springfield, MA) ===== */
 body.t-mg{background:#FAF1F1}
