@@ -3966,17 +3966,18 @@ function magdas(C){
   const IDS=['mg-svc','mg-about','mg-visit']; const links=[['mg-svc','Services'],['mg-about','About'],['mg-visit','Visit']];
   const lb=links.map(([id,t])=>h('button',{type:'button','data-t':id,onclick:go(id)},t));
   const nav=h('header',{class:'mg-nav'},h('div',{class:'mg-wrap mg-nav-in'},
-    h('a',{class:'mg-brand',href:'#','aria-label':"Magda's Beauty Zone, home",onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},h('span',{class:'mg-mono','aria-hidden':'true'},'M'),h('span',null,"Magda's ",h('em',null,'Beauty Zone'))),
+    h('a',{class:'mg-brand',href:'#','aria-label':"Magda's Beauty Zone, home",onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},h('b',null,"Magda's"),h('em',null,'Beauty Zone')),
     h('nav',{class:'mg-links','aria-label':'Sections'},lb),
     book('mg-b-rose mg-b-sm','Book now')));
   const spy=()=>{ let cur=''; IDS.forEach(id=>{ const e=document.getElementById(id); if(e&&e.getBoundingClientRect().top<innerHeight*.4) cur=id; }); lb.forEach(b=>b.classList.toggle('on',b.dataset.t===cur)); };
   addEventListener('scroll',spy,{passive:true});
-  const hero=h('section',{class:'mg-hero'},h('i',{class:'mg-arc mg-a1','aria-hidden':'true'}),h('i',{class:'mg-arc mg-a2','aria-hidden':'true'}),h('div',{class:'mg-wrap mg-hero-in'},
+  const hero=h('section',{class:'mg-hero'},h('i',{class:'mg-arc mg-a1','aria-hidden':'true'}),h('i',{class:'mg-arc mg-a2','aria-hidden':'true'}),h('div',{class:'mg-wrap mg-hero-in'},h('div',{class:'mg-hero-l'},
     h('p',{class:'mg-kick'},h('i'),h('span',null,'Orange Street, Springfield, MA')),
     h('h1',null,'Hair that feels',h('br'),h('em',null,'like you.')),
     h('p',{class:'mg-lead'},'Cuts, color, highlights, balayage, Brazilian Blowouts, braids and updos, with online booking whenever you are ready.'),
     h('div',{class:'mg-cta'},book('mg-b-rose'),call('mg-b-ghost')),
-    stat?h('p',{class:'mg-stat'},h('i',{class:'mg-dot'+(isOpen?' on':'')}),stat):null,
+    stat?h('p',{class:'mg-stat'},h('i',{class:'mg-dot'+(isOpen?' on':'')}),stat):null),
+    h('figure',{class:'mg-sf'},h('img',{src:'/demo/img/magdas/storefront.jpg',alt:"The storefront of Magda's Beauty Zone at 348 Orange St, Springfield",width:'480',height:'640'}),h('figcaption',null,'348 Orange St, Springfield')),
     h('ul',{class:'mg-trust','aria-label':'At a glance'},
       h('li',null,ic(STAR),h('b',null,'4.9'),h('span',null,'on Booksy, 13 reviews')),
       h('li',null,ic(CAL),h('b',null,'Online'),h('span',null,'booking, new clients start with a consultation')),
