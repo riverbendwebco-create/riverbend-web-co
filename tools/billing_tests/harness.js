@@ -20,7 +20,7 @@ function load(){
       computeHmacSignature:(alg,msg,key)=>Array.from(crypto.createHmac(alg,Buffer.from(key.map(b=>b&255))).update(Buffer.from(msg.map(b=>b&255))).digest()).map(b=>b>127?b-256:b),
       base64Decode:s=>Array.from(Buffer.from(s,'base64')), base64Encode:b=>Buffer.from(b).toString('base64'),
       newBlob:(b,t,n)=>{ const o={b,t,n,getDataAsString:()=>Buffer.from(b).toString(),getContentType:()=>t,getBytes:()=>Array.from(Buffer.from(b)),setName(x){o.n=x;return o},copyBlob(){return o},getName:()=>o.n,
-        getAs:(m)=>{ H.lastPdfHtml=String(b); const pdf={pdf:true,n:o.n,setName(x){pdf.n=x;return pdf},copyBlob(){return pdf},getName:()=>pdf.n}; return pdf; }}; return o; },
+        getAs:(m)=>{ H.lastPdfHtml=String(b); const pdf={pdf:true,n:o.n,setName(x){pdf.n=x;return pdf},copyBlob(){return pdf},getName:()=>pdf.n,getBytes:()=>Array.from(Buffer.from(String(b)))}; return pdf; }}; return o; },
       base64EncodeWebSafe:s=>Buffer.from(String(s)).toString('base64url'), base64DecodeWebSafe:s=>Array.from(Buffer.from(s,'base64url')) },
     MailApp:{sendEmail:o=>H.mails.push(o)},
     ContentService:{createTextOutput:t=>({t,setMimeType(){return this},text:t}),MimeType:{JSON:1}},
