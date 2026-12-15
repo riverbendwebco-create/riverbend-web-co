@@ -5628,6 +5628,30 @@ body.t-mg{background:#FAF1F1}
 .mgs-head .mgs-kick{display:none}
 .mgs-silk,.mgs-rose{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 55%,transparent),linear-gradient(180deg,transparent,#000 35%,#000 55%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 55%,transparent),linear-gradient(180deg,transparent,#000 35%,#000 55%,transparent)}
 .mgs-rose{-webkit-mask-image:linear-gradient(270deg,transparent,#000 30%,#000 60%,transparent),linear-gradient(180deg,transparent,#000 35%,#000 55%,transparent);mask-image:linear-gradient(270deg,transparent,#000 30%,#000 60%,transparent),linear-gradient(180deg,transparent,#000 35%,#000 55%,transparent)}
+/* ===== Magda desktop header: deep plum, ivory type, spotlight hover (Dec 15) ===== */
+@media (min-width:901px){
+.mg-nav:not(.s),.mg-nav.s{background:linear-gradient(180deg,#4A1E47 0%,#461B43 55%,#421940 100%);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-bottom:1px solid rgba(214,181,121,.7)}
+.mg-nav-in,.mg-nav.s .mg-nav-in{height:62px}
+.mg-nav .mg-brand{padding-top:11px;color:#FBF4EA}
+.mg-nav .mg-brand b,.mg-nav.s .mg-brand b{color:#FBF4EA;font-size:2rem}
+.mg-nav .mg-bz em{color:#FBF4EA}.mg-nav .mg-bz i{background:#FBF4EA;opacity:.7}
+.mg-nav .mg-lotus{color:#D6B579;top:0;width:22px;height:22px;display:block}
+.mg-nav.s .mg-lotus{display:block}
+.mg-nav:not(.s) .mg-links,.mg-nav .mg-links{gap:6px;margin-left:auto;margin-right:12px}
+.mg-nav:not(.s) .mg-links button,.mg-nav.s .mg-links button{position:relative;isolation:isolate;padding:0 18px;height:40px;color:#FBF4EA;font:600 1.05rem 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em;border:0;border-bottom:0;background:none;transition:color .3s ease}
+.mg-nav .mg-links button::before{content:"";position:absolute;z-index:-1;left:-14px;right:-14px;top:-12px;bottom:-12px;background:radial-gradient(closest-side,rgba(246,234,208,.30),rgba(246,234,208,.12) 55%,transparent);opacity:0;transform:scale(.72);transition:opacity .3s ease,transform .35s ease;pointer-events:none}
+.mg-nav .mg-links button::after{left:18px;right:18px;bottom:6px;height:1px;background:#D6B579;transform:scaleX(0);transform-origin:50% 50%;transition:transform .3s ease}
+.mg-nav .mg-links button:hover::before,.mg-nav .mg-links button:focus-visible::before,.mg-nav .mg-links button.on::before{opacity:1;transform:scale(1)}
+.mg-nav .mg-links button.on::before{opacity:.55}.mg-nav .mg-links button:hover::before{opacity:1}
+.mg-nav .mg-links button:hover::after,.mg-nav .mg-links button:focus-visible::after,.mg-nav .mg-links button.on::after{transform:scaleX(1)}
+.mg-nav .mg-links button:hover{color:#fff}
+.mg-nav .mg-links button:focus-visible{outline:none}
+.mg-nav .mg-b-sm{position:relative;overflow:hidden;height:40px;padding:0 20px;border-radius:10px;background:#FBF4EA;color:#461B43;font:600 1rem 'Cormorant Garamond',Georgia,serif;border:1px solid rgba(214,181,121,.5);box-shadow:none;transition:background .3s ease,color .3s ease,border-color .3s ease;filter:none}
+.mg-nav .mg-b-sm .mg-i{color:#461B43}
+.mg-nav .mg-b-sm::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:left .35s ease;pointer-events:none}
+.mg-nav .mg-b-sm:hover,.mg-nav .mg-b-sm:focus-visible{background:linear-gradient(180deg,#E8D3A4,#D9BC84);border-color:#E8D3A4;color:#32132F;filter:none}
+.mg-nav .mg-b-sm:hover::before,.mg-nav .mg-b-sm:focus-visible::before{left:130%}
+@media (prefers-reduced-motion:reduce){.mg-nav .mg-links button::before,.mg-nav .mg-links button::after,.mg-nav .mg-b-sm,.mg-nav .mg-b-sm::before{transition:none}}
 }
 @media (max-width:900px){.mgv h2 br{display:none}.mgv-sf,.mgv-tg,.mgv-op,.mgf-cr{display:none}.mgv-map iframe{position:static}}
 /* ===== Magda's marketing page (cover theme) ===== */
