@@ -996,3 +996,8 @@ footer{background:linear-gradient(rgba(14,7,3,.6),rgba(14,7,3,.82)),url(/demo/ti
 .hero .frame{border-width:4px!important;padding:0!important;line-height:0}
 .hero .frame img{display:block;width:100%;height:auto;filter:none!important}
 }
+
+/* phone: Everybody Loves logo centered in the header bar */
+@media(max-width:767px){
+nav>.nav-el{display:block!important;position:absolute;left:50%;top:50%;margin-top:-18px;transform:translate(-50%,-50%);height:44px;width:auto;pointer-events:none;filter:drop-shadow(0 2px 3px #000a)}
+}
