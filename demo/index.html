@@ -5438,6 +5438,12 @@ body.t-mg{background:#FBF7F8}
 .mg-note{margin:18px 0 0;font-size:.86rem;font-style:italic;color:var(--mu)}
 .mg-mapw{border:1px solid var(--ln);border-radius:3px;overflow:hidden;background:#F1E8ED;min-height:340px}
 .mg-map{display:block;width:100%;height:100%;min-height:340px;border:0}
+.mg-stat{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-weight:500;color:#E9DDEB}
+.mg-dot{width:10px;height:10px;border-radius:50%;background:#8C7A92}.mg-dot.on{background:#5BD08A;box-shadow:0 0 0 4px rgba(91,208,138,.2)}
+.mg-days{list-style:none;margin:0 0 14px;padding:0;max-width:420px}
+.mg-days li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--ln);color:var(--mu)}
+.mg-days li.now{color:var(--pl);font-weight:600}
+.mg-hrs{font-size:.9rem;color:var(--mu)!important;margin:0 0 22px}
 .mg-foot{background:var(--pl);color:#D9C8DE;padding:30px 0 90px}
 .mg-foot-in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 .mg-foot b{font:600 1.3rem 'Cormorant Garamond',Georgia,serif;color:#fff}
@@ -15078,6 +15084,13 @@ function magdas(C){
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BOOK='https://booksy.com/en-us/1761906_magdas-beauty-zone_hair-salon_22212_springfield';
   const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
+  const clk=n=>{ n=n%1440; const H=Math.floor(n/60), M=n%60; return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?'am':'pm'); };
+  const pc=(()=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()), g=t=>(p.find(x=>x.type===t)||{}).value; return {ix:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')), min:(+g('hour')%24)*60+(+g('minute'))}; })();
+  const wT=mcParse(C.hours[pc.ix]);
+  let isOpen=false, stat='';
+  if(wT&&pc.min>=wT[0]&&pc.min<wT[1]){ isOpen=true; stat='Open now, until '+clk(wT[1]); }
+  else if(wT&&pc.min<wT[0]) stat='Closed now, opens today at '+clk(wT[0]);
+  else { for(let k=1;k<=7;k++){ const ix=(pc.ix+k)%7, w=mcParse(C.hours[ix]); if(w){ stat='Closed now, opens '+(k===1?'tomorrow':DAYS[ix])+' at '+clk(w[0]); break; } } }
   const NS='http://www.w3.org/2000/svg';
   const ic=(d)=>{ const v=document.createElementNS(NS,'svg'); v.setAttribute('viewBox','0 0 24 24'); v.setAttribute('class','mg-i'); v.setAttribute('aria-hidden','true'); const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke','currentColor'); p.setAttribute('stroke-width','1.8'); p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round'); v.append(p); return v; };
   const PH='M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z', PIN='M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z', CAL='M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', STAR='M12 3l2.600 5.600 6.100.8-4.500 4.200 1.100 6-5.300-3-5.300 3 1.100-6L3.300 9.400l6.100-.8z', CHK='M5 12.500l4.500 4.500L19 7.500';
@@ -15098,6 +15111,7 @@ function magdas(C){
     h('h1',null,'Hair that feels',h('br'),h('em',null,'like you.')),
     h('p',{class:'mg-lead'},'Cuts, color, highlights, balayage, Brazilian Blowouts, braids and updos, with online booking whenever you are ready.'),
     h('div',{class:'mg-cta'},book('mg-b-rose'),call('mg-b-ghost')),
+    stat?h('p',{class:'mg-stat'},h('i',{class:'mg-dot'+(isOpen?' on':'')}),stat):null,
     h('ul',{class:'mg-trust','aria-label':'At a glance'},
       h('li',null,ic(STAR),h('b',null,'4.9'),h('span',null,'on Booksy, 13 reviews')),
       h('li',null,ic(CAL),h('b',null,'Online'),h('span',null,'booking, new clients start with a consultation')),
@@ -15125,9 +15139,10 @@ function magdas(C){
   const visit=h('section',{class:'mg-sec mg-visit',id:'mg-visit','aria-labelledby':'mg-h-visit'},h('div',{class:'mg-wrap mg-vis'},
     h('div',{class:'mg-card'},h('p',{class:'mg-kick'},h('i'),h('span',null,'Visit')),h('h2',{id:'mg-h-visit'},C.addr||'Orange Street'),
       h('address',null,'Springfield, MA 01108'),
-      h('p',{class:'mg-hrs'},'Open times change by day. See live availability and book on Booksy, or call.'),
+      h('ul',{class:'mg-days'},DAYS.map((d,i)=>h('li',{class:i===pc.ix?'now':''},h('span',null,d),h('span',null,mcParse(C.hours[i])?mcLbl(C.hours[i]):'Closed')))),
+      h('p',{class:'mg-hrs'},'Mondays the salon pauses from 3:20 to 3:40pm. Closed December 22, 2026. Book on Booksy to see open appointment times.'),
       h('div',{class:'mg-cta'},book('mg-b-rose'),call('mg-b-line'),dir('mg-b-line')),
-      h('p',{class:'mg-note'},'Hours to be confirmed with the owner.')),
+      ),
     h('div',{class:'mg-mapw'},h('iframe',{class:'mg-map',src:'https://www.google.com/maps?q='+q+'&output=embed',title:"Map to Magda's Beauty Zone in Springfield, Massachusetts",loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}))));
   const foot=h('footer',{class:'mg-foot'},h('div',{class:'mg-wrap mg-foot-in'},h('b',null,"Magda's Beauty Zone"),h('span',null,'348 Orange St, Springfield, MA 01108'),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
   setTimeout(spy,300);

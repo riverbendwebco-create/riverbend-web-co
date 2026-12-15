@@ -5193,6 +5193,12 @@ body.t-mg{background:#FBF7F8}
 .mg-note{margin:18px 0 0;font-size:.86rem;font-style:italic;color:var(--mu)}
 .mg-mapw{border:1px solid var(--ln);border-radius:3px;overflow:hidden;background:#F1E8ED;min-height:340px}
 .mg-map{display:block;width:100%;height:100%;min-height:340px;border:0}
+.mg-stat{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-weight:500;color:#E9DDEB}
+.mg-dot{width:10px;height:10px;border-radius:50%;background:#8C7A92}.mg-dot.on{background:#5BD08A;box-shadow:0 0 0 4px rgba(91,208,138,.2)}
+.mg-days{list-style:none;margin:0 0 14px;padding:0;max-width:420px}
+.mg-days li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--ln);color:var(--mu)}
+.mg-days li.now{color:var(--pl);font-weight:600}
+.mg-hrs{font-size:.9rem;color:var(--mu)!important;margin:0 0 22px}
 .mg-foot{background:var(--pl);color:#D9C8DE;padding:30px 0 90px}
 .mg-foot-in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 .mg-foot b{font:600 1.3rem 'Cormorant Garamond',Georgia,serif;color:#fff}
