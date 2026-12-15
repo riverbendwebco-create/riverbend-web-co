@@ -4970,7 +4970,7 @@ function bloomTattoo(C){
   const top=h('div',{class:'bl-top'},h('div',{class:'bl-wrap bl-top-in'},st?h('span',{class:'bl-st'},h('i',{class:'bl-dot'+(st.open?' on':'')}),h('b',null,st.text),' '+st.sub):null,h('span',{class:'bl-age'},'18+ only')));
   const nav=h('header',{class:'bl-nav'},h('div',{class:'bl-wrap bl-nav-in'},
     h('a',{class:'bl-brand',href:'#',onclick:e=>{ e.preventDefault(); scrollTo('b-top'); }},blSvg(BLA.flower(6,44,22),'bl-mk'),h('b',null,'BLOOM'),h('i',null,'TATTOO')),
-    h('nav',{class:'bl-links'},[['b-gal','Gallery'],['b-try','Try it on'],['b-care','Healing'],['b-faq','FAQ'],['b-visit','Visit']].map(([id,l])=>h('button',{type:'button',onclick:go(id)},l))),
+    h('nav',{class:'bl-links'},[['b-gal','Gallery'],['b-care','Healing'],['b-faq','FAQ'],['b-visit','Visit']].map(([id,l])=>h('button',{type:'button',onclick:go(id)},l))),
     h('div',{class:'bl-nav-r'},callBtn('ghost sm','Call'),bookBtn('hot sm','Book'))));
 
   /* ---- cover: flash wall ---- */
@@ -4982,9 +4982,6 @@ function bloomTattoo(C){
     h('h1',null,h('span',null,heads[0]),heads[1]?h('span',{class:'ol'},heads[1]):null),
     h('p',{class:'bl-lead'},C.tag||'Josh Clicquennoi works with you on the design, from first idea to finished piece.'),
     h('div',{class:'bl-cta'},bookBtn('hot'),callBtn('ghost')),rvSlot));
-  const MQ=['Black and grey realism','Neo-traditional','Illustrative color','Ornamental','Custom designs','Dubuque, Iowa'];
-  const mqItems=()=>MQ.map(t=>h('span',null,t));
-  const marquee=h('div',{class:'bl-mq','aria-hidden':'true'},h('div',{class:'bl-mq-in'},mqItems(),mqItems(),mqItems(),mqItems()));
 
   /* ---- gallery slideshow (auto-advancing) ---- */
   const real=(Array.isArray(x.gallery)?x.gallery:[]).filter(u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)).slice(0,12);
@@ -5014,22 +5011,13 @@ function bloomTattoo(C){
   let sx=null; stage.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true}); stage.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){ show(cur+(dx<0?1:-1)); restart(); } sx=null; },{passive:true});
   setTimeout(()=>{ if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(e=>{ inView=e.isIntersecting; if(inView) restart(); else clearTimeout(tick); })).observe(stage); } restart(); },200);
   const galBox=h('div',{class:'bl-gal rv'+(reduce?' paused':'')},stage,h('div',{class:'bl-gbar'},h('button',{type:'button',class:'bl-nb','aria-label':'Previous slide',onclick:()=>{ show(cur-1); restart(); }},ico('arrow',18,'')),h('div',{class:'bl-dots'},dots),count,h('button',{type:'button',class:'bl-nb nxt','aria-label':'Next slide',onclick:()=>{ show(cur+1); restart(); }},ico('arrow',18,''))),h('span',{class:'bl-track'},bar));
-  const gal=sec('b-gal','bl-dk',hd('01','The work, rolling.','Moves on its own. Hover or tap to hold a slide.'),galBox,
+  const gal=sec('b-gal','bl-dk',hd('01','The work.'),galBox,
     real.length?null:h('p',{class:'bl-note'},'Sample flash art for the preview, not Bloom Tattoo’s tattoos. Josh’s real photos replace these once the shop sends them.'));
-
-  /* ---- styles: four panels ---- */
-  const STY=[
-    {k:'Black and grey realism',a:'sphere',d:'Smooth shading and fine detail in black and grey ink. Josh’s main emphasis, done large.'},
-    {k:'Neo-traditional',a:'dagger',d:'Bold outlines and rich color with more depth and detail than old-school flash.'},
-    {k:'Illustrative color',a:'rose',d:'Line and color that read like an illustration, with room for custom ideas.'},
-    {k:'Ornamental',a:'orn',d:'Patterns, symmetry and decorative detail that follow the body.'}];
-  const styles=sec('b-styles','bl-lt',hd('02','Four ways Josh works.','Simple sample drawings, not finished tattoos.'),
-    h('div',{class:'bl-sty'},STY.map((s,i)=>h('div',{class:'bl-sc rv'},h('span',{class:'bl-n'},'0'+(i+1)),h('div',{class:'bl-sa'},blSvg(BLA[s.a](),'bl-draw2')),h('h3',null,s.k),h('p',null,s.d)))));
 
   /* ---- artist ---- */
   const stats=Array.isArray(x.stats)&&x.stats.length?x.stats:[['11+','years tattooing'],['5.0','on Google, about 120 reviews'],['18+','studio, no children'],['1:1','design work with you']];
   const artist=sec('b-artist','bl-hot',h('div',{class:'bl-2c'},
-    h('div',{class:'rv'},h('span',{class:'bl-num'},'03'),h('h2',null,'Josh Clicquennoi'),
+    h('div',{class:'rv'},h('span',{class:'bl-num'},'02'),h('h2',null,'Josh Clicquennoi'),
       h('p',null,'Josh has been tattooing for over eleven years, most of them in Dubuque. He believes in a collaborative approach: he works with you on the creative side so the tattoo ends up as good as it can be.'),
       h('p',null,'His main emphasis is large-scale black and grey realism, along with neo-traditional, illustrative color and ornamental work.'),bookBtn('blk')),
     h('div',{class:'bl-stats rv'},stats.slice(0,4).map(([n,l])=>h('div',null,h('b',null,n),h('span',null,l))))));
@@ -5049,105 +5037,22 @@ function bloomTattoo(C){
   setTimeout(()=>{ if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(e=>{ rvIn=e.isIntersecting; if(rvIn) rvRestart(); else clearTimeout(rvT); })).observe(rvBox); } rvRestart(); },250);
   rvSlot.append(h('div',{class:'bl-rvtop'},h('b',null,'5.0'),h('span',{class:'bl-stars'},[0,1,2,3,4].map(star)),h('strong',null,'Josh makes it work.'),h('em',null,'About 120 Google reviews')),rvBox,h('p',{class:'bl-note'},'Summarized from public Google reviews.'));
 
-  /* ---- TRY IT ON: body visualizer ---- */
-  const SKIN=['#F3D9C6','#E2B089','#B98760','#8B5D3F','#5A3A29'], INK=[['Black','#0b0b0c'],['Red','#C0182C'],['Teal','#0B7F86'],['Purple','#6B2D91']];
-  const LV=['','Usually milder','Moderate','Often intense'];
-  const UPI=6.06;
-  const ZF=[['Neck',100,76,1.6,0,2],['Chest',100,120,5.5,0,3],['Shoulder',146,102,3.6,-20,1,1],['Upper arm',151,128,4.6,8,1,1],['Ribs',126,152,4.4,90,3,1],['Forearm',148,202,5.2,6,1,1],['Hand',148,262,2.2,0,3,1],['Thigh',123,264,8,0,1,1],['Calf',120,352,6,0,1,1],['Ankle and foot',115,410,2.6,0,3,1]];
-  const ZB=[['Neck',100,76,1.6,0,2],['Upper back',100,122,7,0,1],['Shoulder blade',124,118,4,-15,1,1],['Spine',100,168,8,0,3],['Lower back',100,206,5,0,2],['Back of upper arm',151,128,4.6,8,1,1],['Back of forearm',148,202,5.2,6,2,1],['Back of thigh',123,264,8,0,2,1],['Calf',120,352,6,0,1,1],['Ankle and foot',115,410,2.6,0,3,1]];
-  const expand=Z=>{ const o=[]; Z.forEach(([n,px,py,s,r,l,m])=>{ o.push({n,x:px,y:py,s,r,l}); if(m) o.push({n,x:200-px,y:py,s,r:-r,l}); }); return o; };
-  const ZS={front:expand(ZF),back:expand(ZB)};
-  const T={view:'front',art:'rose',ink:0,skin:1,size:ZS.front[5].s,rot:ZS.front[5].r,x:ZS.front[5].x,y:ZS.front[5].y};
-  const NS='http://www.w3.org/2000/svg';
-  const closeCv=h('canvas',{class:'bl-close',width:'520',height:'380',role:'img','aria-label':'Close-up of the design wrapped around the skin'});
-  const DIA=n=>/Neck/.test(n)?4:/Forearm/.test(n)?2.9:/Upper arm/.test(n)?3.6:/Hand/.test(n)?3.2:/Thigh/.test(n)?6:/Calf/.test(n)?4.2:/Ankle/.test(n)?3.2:/Shoulder$/.test(n)?5.4:12;
-  let ccRaf=0; const paintClose=()=>{ cancelAnimationFrame(ccRaf); ccRaf=requestAnimationFrame(()=>{ const n=nearest(); const nm=n.d<=40?n.z.n:'Spine'; const dia0=DIA(nm), flat=dia0>=12; const dia=flat?Math.max(9,T.size*1.9):dia0; blLimb(closeCv,{art:T.art,ink:INK[T.ink][1],skin:SKIN[T.skin],ang:90,cx:.5,cy:.5,R0:flat?420:128,R1:flat?420:128,len:600,dia,size:T.size,rot:T.rot,flat,hair:/Forearm|Calf|Thigh|Upper arm/.test(nm),vein:/Forearm/.test(nm)}); }); };
-  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 200 440'); svg.setAttribute('class','bl-body'); svg.setAttribute('role','img'); svg.setAttribute('aria-label','Body. Drag the design to place it.');
-  const bodySvg=h('div',{class:'bl-fig'},svg);
-  const bodyG=document.createElementNS(NS,'g');
-  const tatG=document.createElementNS(NS,'g');
-  svg.append(bodyG,tatG);
-  const paintBody=()=>{ bodyG.innerHTML=blFigure(T.view,SKIN[T.skin]); };
-  const readName=h('b',null,''), readMeta=h('span',null,''), meter=h('span',{class:'bl-meter'},h('i'),h('i'),h('i'));
-  const nearest=()=>{ let b=null,d=1e9; ZS[T.view].forEach(z=>{ const q=Math.hypot(z.x-T.x,z.y-T.y); if(q<d){ d=q; b=z; } }); return {z:b,d}; };
-  const side=()=>(T.x<100)===(T.view==='front')?'right':'left';
-  const placeText=()=>{ const n=nearest(); if(n.d>40) return 'Between spots'; const zn=n.z.n, lat=/^(Neck|Chest|Spine|Upper back|Lower back)$/.test(zn)?'':(side()+' '); return (lat+zn).replace(/^./,c=>c.toUpperCase()); };
-  const artName=()=>(ART.find(a=>a[0]===T.art)||ART[0])[1];
-  const sizeTxt=()=>{ const v=T.size; return (Math.round(v*2)/2).toString()+' in'; };
-  const drawTat=()=>{ const sc=T.size*UPI/160, k=T.art, ink=INK[T.ink][1]; tatG.setAttribute('class','bl-tat'); tatG.style.setProperty('--ink',ink);
-    tatG.innerHTML='<g transform="translate('+T.x.toFixed(1)+' '+T.y.toFixed(1)+') rotate('+T.rot+') scale('+sc.toFixed(4)+') translate(-100 -100)"><rect x="0" y="0" width="200" height="200" fill="transparent" style="cursor:grab"/>'+artM(k)+'</g>'; };
-  const paintRead=()=>{ const n=nearest(); readName.textContent=artName()+' on '+placeText().toLowerCase(); readMeta.textContent='About '+sizeTxt()+' tall'+(n.d<=40?'. '+LV[n.z.l]+' area for most people':''); meter.className='bl-meter l'+(n.d<=40?n.z.l:0); msgPre.textContent=msg(); };
-  const msg=()=>{ const n=nearest(), where=n.d<=40?placeText().toLowerCase():'(not sure yet)'; return 'Hi Josh, I’d like to book a tattoo at Bloom Tattoo.\nIdea: '+artName().toLowerCase()+' design, about '+sizeTxt()+', '+INK[T.ink][0].toLowerCase()+' ink\nPlacement: '+where+'\nI am 18 or older.'; };
-  const msgPre=h('pre',{class:'bl-msg'}), mActs=h('div',{class:'bl-cta'});
-  function pt(ev){ const p=svg.createSVGPoint(); p.x=ev.clientX; p.y=ev.clientY; const m=svg.getScreenCTM(); return m?p.matrixTransform(m.inverse()):{x:T.x,y:T.y}; }
-  let drag=null;
-  tatG.addEventListener('pointerdown',e=>{ const q=pt(e); drag={dx:T.x-q.x,dy:T.y-q.y}; try{ tatG.setPointerCapture(e.pointerId); }catch(_){} tatG.classList.add('drag'); e.preventDefault(); });
-  tatG.addEventListener('pointermove',e=>{ if(!drag) return; const q=pt(e); T.x=Math.max(8,Math.min(192,q.x+drag.dx)); T.y=Math.max(14,Math.min(430,q.y+drag.dy)); drawTat(); paintRead(); paintClose(); });
-  const endDrag=()=>{ drag=null; tatG.classList.remove('drag'); }; tatG.addEventListener('pointerup',endDrag); tatG.addEventListener('pointercancel',endDrag);
-  function full(){ paintBody(); paintSpots(); drawTat(); paintRead(); paintActs(); paintHeal(); paintClose(); }
-  function paintActs(){ const m=msg(), sms=smsHref(m); mActs.replaceChildren(...[sms?h('a',{class:'bl-btn hot',href:sms},'Text this idea'):null,h('button',{type:'button',class:'bl-btn ghost',onclick:e=>{ const b=e.currentTarget; (navigator.clipboard?navigator.clipboard.writeText(msg()):Promise.reject()).then(()=>{ b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1600); }).catch(()=>{ const r=document.createRange(); r.selectNodeContents(msgPre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }); }},'Copy'),bookBtn('ghost','Book on Vagaro')].filter(Boolean)); }
-  const syncCtl=()=>{ sizeIn.value=T.size; rotIn.value=T.rot; sizeOut.textContent=sizeTxt(); };
-  const sizeOut=h('b',null,''), rotOut=h('b',null,'');
-  const sizeIn=h('input',{type:'range',min:'1',max:'16',step:'0.5',value:String(T.size),'aria-label':'Size in inches',oninput:e=>{ T.size=+e.target.value; sizeOut.textContent=sizeTxt(); drawTat(); paintRead(); paintActs(); paintClose(); }});
-  const rotIn=h('input',{type:'range',min:'-180',max:'180',step:'5',value:String(T.rot),'aria-label':'Rotation',oninput:e=>{ T.rot=+e.target.value; drawTat(); paintClose(); }});
-  const designs=h('div',{class:'bl-des'},ART.map(([k,n])=>h('button',{type:'button',class:k===T.art?'on':'','aria-label':n,title:n,onclick:e=>{ T.art=k; designs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.currentTarget)); drawTat(); paintRead(); paintActs(); paintClose(); }},blSvg(artM(k)))));
-  const inkRow=h('div',{class:'bl-sw'},INK.map(([n,c],i)=>h('button',{type:'button',class:i===T.ink?'on':'','aria-label':n+' ink',style:'--c:'+c,onclick:e=>{ T.ink=i; inkRow.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i)); drawTat(); paintRead(); paintActs(); paintClose(); }})));
-  const skinRow=h('div',{class:'bl-sw'},SKIN.map((c,i)=>h('button',{type:'button',class:i===T.skin?'on':'','aria-label':'Skin tone '+(i+1),style:'--c:'+c,onclick:e=>{ T.skin=i; skinRow.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i)); paintBody(); paintHeal(); paintClose(); }})));
-  const viewRow=h('div',{class:'bl-seg'},['front','back'].map(v=>h('button',{type:'button',class:v===T.view?'on':'',onclick:e=>{ T.view=v; const z=ZS[v][v==='front'?5:3]; T.x=z.x; T.y=z.y; T.rot=z.r; T.size=z.s; viewRow.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.currentTarget)); syncCtl(); full(); }},v==='front'?'Front':'Back')));
-  const ctl=(l,...k)=>h('div',{class:'bl-ctl'},h('span',{class:'bl-lbl'},l),k);
-  const spotRow=h('div',{class:'bl-chips2'}); let lastSpot='', flip=false;
-  const paintSpots=()=>{ spotRow.replaceChildren(...[...new Set(ZS[T.view].map(z=>z.n))].map(nm=>h('button',{type:'button',onclick:()=>{ const c=ZS[T.view].filter(z=>z.n===nm); if(nm===lastSpot&&c.length>1) flip=!flip; else flip=false; lastSpot=nm; const z=c[flip?1:0]; T.x=z.x; T.y=z.y; T.rot=z.r; T.size=z.s; syncCtl(); full(); }},nm))); };
-  const tryIt=sec('b-try','bl-dk',hd('04','Try it on.','Pick a design, then drag it onto the body or tap a dot. Resize it, turn it and see roughly how big it will sit. Sample art only.'),
-    h('div',{class:'bl-lab rv'},
-      h('div',{class:'bl-stage2'},bodySvg,h('p',{class:'bl-hint'},'Drag the design to place it. Use Jump to a spot for quick moves.'),h('div',{class:'bl-cl'},h('span',{class:'bl-lbl'},'Close-up on skin'),closeCv)),
-      h('div',{class:'bl-panel'},
-        ctl('Design',designs),
-        h('div',{class:'bl-two'},ctl('Size',sizeIn,h('span',{class:'bl-ro'},sizeOut,' tall')),ctl('Turn',rotIn)),
-        h('div',{class:'bl-two'},ctl('Ink',inkRow),ctl('Skin tone',skinRow)),
-        ctl('View',viewRow),ctl('Jump to a spot',spotRow),
-        h('div',{class:'bl-read'},readName,readMeta,meter),
-        h('span',{class:'bl-lbl'},'Send it to Josh'),msgPre,mActs,
-        h('p',{class:'bl-note'},'Sizes are approximate, based on an average adult. How a spot feels is a general guide, and everyone is different.'))));
-
-  /* ---- healing slider ---- */
   const HS=[[0,2,'Fresh','Covered the way your artist tells you. The skin is red and tender, like a sunburn.','Wash gently with mild, fragrance-free soap and pat dry.'],[3,6,'Settling in','Redness fades. It may start to feel tight.','Wash a couple of times a day and use a thin layer of unscented moisturizer. Do not scrub.'],[7,14,'Flaking','Light flaking and itching. The art can look cloudy under the peel.','Do not pick or scratch. Keep moisturizing lightly.'],[15,28,'Settled','The surface looks smooth and the lines sharpen up. Deeper healing keeps going.','Skip soaking in pools, baths and hot tubs until fully healed. Keep it out of direct sun.']];
-  const healBox=h('div',{class:'bl-skin'},h('div',{class:'bl-skin-art'}),h('div',{class:'bl-red'}),h('div',{class:'bl-flk'}));
-  const healArt=blSvg(BLA.rosebud(),'bl-hart'); healBox.querySelector('.bl-skin-art').append(healArt);
-  const dayOut=h('b',null,'Day 0'), stOut=h('h3',null,''), whatOut=h('p',null,''), tipOut=h('p',{class:'bl-tip'},'');
-  const flk=healBox.querySelector('.bl-flk'); flk.innerHTML=Array.from({length:26},(_,i)=>'<i style="left:'+((i*37)%92+3)+'%;top:'+((i*53)%86+6)+'%;width:'+(4+(i*7)%9)+'px;height:'+(3+(i*5)%6)+'px;transform:rotate('+(i*41%90)+'deg)"></i>').join('');
-  function paintHeal(){ const d=+dayIn.value, s=HS.find(a=>d>=a[0]&&d<=a[1])||HS[3]; dayOut.textContent='Day '+d; stOut.textContent=s[2]; whatOut.textContent=s[3]; tipOut.textContent=s[4];
-    healBox.style.background=SKIN[T.skin]; healBox.style.setProperty('--ink',INK[T.ink][1]);
-    const red=Math.max(0,1-d/7)*.55, flake=d<4?0:d<=14?Math.min(1,(d-3)/4)*(d>10?Math.max(0,(15-d)/5):1):0, cloud=d<3?1:d<=14?1-.5*Math.min(1,(d-2)/5)*(d>10?Math.max(0,(15-d)/5):1):1;
-    healBox.querySelector('.bl-red').style.opacity=red; flk.style.opacity=flake; healBox.querySelector('.bl-skin-art').style.opacity=cloud.toFixed(2); healBox.querySelector('.bl-skin-art').style.filter=d>=3&&d<=14?'blur('+(1.2*(d>10?Math.max(0,(15-d)/5):1)).toFixed(1)+'px)':'none'; }
-  const dayIn=h('input',{type:'range',min:'0',max:'28',step:'1',value:'0','aria-label':'Days since your appointment',oninput:paintHeal});
-  const care=sec('b-care','bl-lt',hd('05','Watch it heal.','Slide through the first four weeks. General guidance for most tattoos. Always follow the instructions Josh gives you, since they come first.'),
-    h('div',{class:'bl-heal rv'},healBox,h('div',{class:'bl-hr'},h('div',{class:'bl-day'},dayOut),dayIn,h('div',{class:'bl-ticks'},h('span',null,'Day 0'),h('span',null,'Week 1'),h('span',null,'Week 2'),h('span',null,'Week 4')),stOut,whatOut,tipOut)));
-
-  /* ---- before you go ---- */
-  const pdate=h('input',{type:'datetime-local',id:'bl-dt','aria-label':'Appointment date and time'}), pout=h('div',{class:'bl-out'},'Pick your appointment time to see your deadline.');
-  pdate.addEventListener('input',()=>{ const v=pdate.value; if(!v){ pout.textContent='Pick your appointment time to see your deadline.'; return; } const d=new Date(v); if(isNaN(d)) return; const dl=new Date(d.getTime()-72*3600*1000), f=o=>o.toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}); const left=dl.getTime()-Date.now(), tot=d.getTime()-Date.now(); const pct=tot>0?Math.max(0,Math.min(100,(left/tot)*100)):0;
-    pout.replaceChildren(h('span',{class:'bl-lbl'},'Last chance to keep your deposit'),h('b',null,f(dl)),h('span',{class:'bl-tbar'},h('i',{style:'width:'+(100-pct)+'%'}),h('em',{style:'left:'+(100-pct)+'%'})),h('small',null,left<0?'That time has passed. Changes now would forfeit the deposit, so call the shop.':'Rescheduling or canceling after this time forfeits the deposit (72 hours before your appointment).')); });
-  const PREP=['Moisturize your skin before and after','Arrive well rested','Eat a meal beforehand','Wear comfortable clothing that gives access to the spot'];
-  const prog=h('b',{class:'bl-prog'},'0 of '+PREP.length+' ready'), pbar=h('i',{class:'bl-pfill'});
-  const checks=PREP.map(t=>h('label',{class:'bl-chk'},h('input',{type:'checkbox',onchange:()=>{ const n=checks.filter(c=>c.querySelector('input').checked).length; prog.textContent=n+' of '+PREP.length+' ready'+(n===PREP.length?'. You’re set.':''); pbar.style.width=(n/PREP.length*100)+'%'; }}),h('span',null,t)));
-  const prep=sec('b-prep','bl-dk',hd('06','Before you go.'),
-    h('div',{class:'bl-2c bl-tools'},
-      h('div',{class:'bl-card rv'},h('h3',null,'Deposit deadline'),h('p',{class:'bl-sm'},'Changes need 3 days’ notice to keep your deposit.'),h('label',{class:'bl-lbl',for:'bl-dt'},'Appointment date and time'),pdate,pout),
-      h('div',{class:'bl-card rv'},h('h3',null,'Prep checklist'),h('p',{class:'bl-sm'},'From the shop’s own tips.'),checks,h('span',{class:'bl-ptrack'},pbar),prog)));
+  const care=sec('b-care','bl-lt',hd('03','Healing, week by week.','General guidance for most tattoos. Always follow the instructions Josh gives you, since they come first.'),
+    h('div',{class:'bl-hs rv'},HS.map(s=>h('div',null,h('span',{class:'bl-lbl'},s[0]===15?'Weeks 3 to 4':s[0]===7?'Week 2':s[0]===3?'Days 3 to 6':'Days 0 to 2'),h('h3',null,s[2]),h('p',null,s[3]),h('p',{class:'bl-tip'},s[4])))));
 
   /* ---- faq ---- */
   const FAQ=[['Can I reschedule my appointment?','Changes need 3 days’ notice to keep your deposit. If you cancel or reschedule within 72 hours of your appointment, the deposit is forfeited.'],['What payment options are there?','Cash is accepted, along with debit and credit cards from Visa, MasterCard, Discover and American Express.'],['Can I bring someone for support?','Yes. You’re welcome to bring a guest or two, and there is seating for them.'],['Is Bloom Tattoo LGBTQIA+ friendly?','Yes. The studio is an inclusive, nonjudgmental space.'],['Are children allowed in the studio?','No. Clients must be 18 to get tattooed, and everyone who enters the studio must be an adult.'],['How can I prepare for my appointment?','Moisturize before and after, arrive well rested, eat a meal beforehand and wear comfortable clothing that gives access to the area.']];
-  const faq=sec('b-faq','bl-lt',hd('07','Good to know.'),h('div',{class:'bl-faq rv'},FAQ.map(([q,a])=>h('details',null,h('summary',null,q),h('p',null,a)))));
+  const faq=sec('b-faq','bl-lt',hd('04','Good to know.'),h('div',{class:'bl-faq rv'},FAQ.map(([q,a])=>h('details',null,h('summary',null,q),h('p',null,a)))));
 
   /* ---- visit ---- */
-  const visit=sec('b-visit','bl-hot',hd('08','Come meet Josh.'),
+  const visit=sec('b-visit','bl-hot',hd('05','Come meet Josh.'),
     h('div',{class:'bl-2c'},
       h('div',{class:'bl-card inv rv'},h('span',{class:'bl-lbl'},'Bloom Tattoo'),addrTxt?h('p',{class:'bl-addr'},ico('pin',18,''),addrTxt):null,C.tel?h('p',{class:'bl-addr'},ico('phone',18,''),h('a',{href:C.tel},C.phoneTxt)):null,
         h('div',{class:'bl-cta'},bookBtn('hot'),C.maps?h('a',{class:'bl-btn ghost',href:C.maps,target:'_blank',rel:'noopener'},'Get directions'):null),h('p',{class:'bl-note'},'18 and over only. Bring a photo ID.')),
       h('div',{class:'bl-card inv bl-hrs rv'},h('span',{class:'bl-lbl'},'Studio hours'),hoursRows(C),h('p',{class:'bl-note'},'Hours are as listed online. Work is by appointment, so call to confirm.'))));
   const foot=h('footer',{class:'bl-foot'},h('div',{class:'bl-wrap bl-foot-in'},h('b',null,'BLOOM TATTOO'),addrTxt?h('span',null,addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,h('em',null,'© '+new Date().getFullYear()+' '+name)));
-  const pg=h('div',{class:'demo bl on'},top,nav,hero,marquee,gal,styles,artist,tryIt,care,prep,faq,visit,foot);
-  full(); syncCtl(); paintHeal();
+  const pg=h('div',{class:'demo bl on'},top,nav,hero,gal,artist,care,faq,visit,foot);
   return pg;
 }
 
