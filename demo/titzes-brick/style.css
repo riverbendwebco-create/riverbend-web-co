@@ -412,3 +412,11 @@ body{overflow-x:hidden}
 .page-hero .flag-us{position:absolute;right:6%;top:300px;z-index:3;filter:drop-shadow(0 8px 8px #0007)}
 @media(max-width:900px){.page-hero .flag-us{display:none}.rooftop-flag{right:4%}}
 @media(prefers-reduced-motion:reduce){.wv{animation:none}}
+/* coaster text fit */
+.coaster{width:min(270px,74vw)}
+.coaster .face{width:60%;gap:.05rem}
+.coaster .face img{width:44px;height:44px}
+.coaster .n{display:none}
+.coaster h3{font-size:1.45rem}
+.coaster p{font-size:.78rem;line-height:1.15;max-width:9rem;overflow-wrap:anywhere}
+.coaster .go{font-size:.8rem;margin-top:.25rem}
