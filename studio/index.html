@@ -548,11 +548,11 @@ textarea.d-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
 .d-n.sys .bd{background:none;border:0;padding:4px 0}.d-n .sysdot{background:#CBD5E1;width:30px;height:30px}
 .d-n .who{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:.82rem}.d-n .who span{color:var(--mut);font-size:.74rem}.d-n .who time{margin-left:auto;color:var(--mut);font-size:.74rem}
 .d-n .txt{margin-top:4px;font-size:.86rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-/* responsive: the table gives up columns as the workspace narrows */
-@container (max-width:1180px){.c-cat{display:none}}
-@container (max-width:1020px){.c-note{display:none}.c-loc{width:130px}}
-@container (max-width:800px){.c-asg{display:none}}
-@container (max-width:780px){.c-upd{display:none}.c-loc{width:120px}.c-st{width:152px}.c-act{width:150px}.d-open svg{display:none}}
+/* responsive: the table gives up columns as the workspace narrows; the business name always keeps 240px+ */
+@container (max-width:1400px){.c-note{display:none}}
+@container (max-width:1250px){.c-cat{display:none}}
+@container (max-width:1100px){.c-asg{display:none}}
+@container (max-width:930px){.c-upd{display:none}.c-st{width:160px}.c-act{width:160px}}
 @container (max-width:600px){.d-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (max-width:760px){.d-stat{padding:8px 10px}.d-stat b{font-size:1.2rem}.d-stat .l{font-size:.68rem}}
 @media (max-width:1100px){.dash.has-panel{--pw:420px}.d-sel{max-width:140px}}
@@ -600,9 +600,10 @@ textarea.d-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
   .d-ib,.d-seg button{min-height:40px}
 }
 .d-bloc{display:none}
-.d-biz .t b{min-width:0}.c-biz{min-width:0}
+.d-biz .t b{min-width:0}.c-biz{min-width:240px}
 @container (max-width:780px){.c-loc{display:none}.d-bloc{display:block;max-width:100%}.c-st{width:158px}}
 @container (max-width:640px){.c-act{width:112px}.d-open{font-size:0;gap:0;padding:0;width:38px}.d-open svg{display:block}.c-st{width:150px}}
+@container (max-width:560px){.c-st{width:124px}.d-st{padding:0 20px 0 6px;font-size:.74rem}.c-act{width:100px}.d-table td,.d-table thead th{padding:0 8px}}
 .as-fab{display:none!important}
 </style>
 </head>
