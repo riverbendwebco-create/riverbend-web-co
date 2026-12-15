@@ -5126,96 +5126,108 @@ body.t-tz{background:#1A0C0A;margin:0}
 @media (max-width:900px){.tz-links{display:none}.tz-nav .tz-btn{margin-left:auto}.tz-brand img{height:78px;margin-bottom:-22px}.tz-nav-in{height:64px}.tz-hero{padding:0 0 44px}.tz-hero-ph{position:relative;top:auto;bottom:auto;width:100%;height:300px;background-size:cover;background-position:center 30%}.tz-hero-ph:after{background:linear-gradient(0deg,#1F0E0B 0,rgba(31,14,11,0) 55%)}.tz-hero-in{margin-top:-30px}.tz-promo-img{flex-basis:92px}.tz-promo-tx h3{font-size:1.35rem}.tz-track li{flex-basis:220px}.tz-cap{font-size:.9rem}.tz-ar{display:none}.tz-about-in,.tz-vis{grid-template-columns:1fr}.tz-sec{padding:46px 0}.tz-map{height:280px}.tz-kc i{flex-basis:40px}.tz-soon i{flex-basis:40px}.tz-soon{font-size:1.25rem}}
 @media (max-width:480px){.tz-brand{font-size:1.5rem}.tz-cta .tz-btn{flex:1 1 100%}.tz-nav-in{gap:12px}.tz-wrap{padding:0 16px}}
 /* ===== Magda's Beauty Zone (Springfield, MA) ===== */
-body.t-mg{background:#F6F7FD}
-.mg{--pl:#14205A;--pl2:#26358A;--rose:#B8467A;--rg:#5B6CB8;--ink:#1B2150;--mu:#59608A;--ln:#DDE0F3;font-family:'Outfit',system-ui,sans-serif;color:var(--ink);line-height:1.6}
+body.t-mg{background:#FAF1F1}
+.mg{--pl:#4B2142;--band:#59294C;--btn:#6B2F55;--mv:#A24F6E;--ink:#3A1A33;--mu:#6E5266;--ln:#E9D8DC;--lav:#C9B8EE;font-family:'Outfit',system-ui,sans-serif;color:var(--ink);line-height:1.6}
 .mg *{box-sizing:border-box}
-.mg-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mg-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .mg-i{width:1.15em;height:1.15em;flex:0 0 auto}
-.mg-nav{position:sticky;top:0;z-index:50;background:rgba(246,247,253,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
-.mg-nav-in{display:flex;align-items:center;gap:28px;height:70px}
-.mg-brand{display:flex;flex-direction:column;align-items:flex-start;gap:0;color:var(--pl);text-decoration:none;line-height:1}
-.mg-brand b{font:400 2.5rem/.8 'Allura',cursive;color:var(--pl);padding-top:6px}.mg-brand em{font:500 .62rem 'Outfit',sans-serif;font-style:normal;letter-spacing:.32em;text-transform:uppercase;color:var(--rg);margin:3px 0 0 3px}
-.mg-mono{display:none;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--rg);color:var(--rg);font:italic 600 1.35rem/1 'Cormorant Garamond',Georgia,serif}
-.mg-links{display:flex;gap:6px;margin-left:auto}
-.mg-links button{background:none;border:0;padding:10px 14px;font:500 .95rem 'Outfit',sans-serif;color:var(--mu);cursor:pointer;border-bottom:2px solid transparent}
-.mg-links button:hover,.mg-links button.on{color:var(--pl);border-bottom-color:var(--rose)}
-.mg-btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:3px;font:500 1rem 'Outfit',sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background .2s,color .2s,transform .2s}
-.mg-btn:hover{transform:translateY(-1px)}
-.mg-b-sm{padding:10px 20px;font-size:.92rem}
-.mg-b-rose{background:var(--rose);color:#fff}.mg-b-rose:hover{background:#9C376A}
-.mg-b-plum{background:var(--pl);color:#fff}.mg-b-plum:hover{background:var(--pl2)}
-.mg-b-ghost{border-color:var(--pl);color:var(--pl)}.mg-b-ghost:hover{background:rgba(255,255,255,.35)}
-.mg-b-line{border-color:var(--pl);color:var(--pl)}.mg-b-line:hover{background:var(--pl);color:#fff}
-.mg-nav .mg-b-sm{margin-left:0}
-.mg-hero{position:relative;overflow:hidden;background:radial-gradient(800px 480px at 88% 6%,rgba(255,255,255,.5) 0,transparent 70%),linear-gradient(160deg,#9AA7E6,#B8BEF0 55%,#A3AEEA);color:var(--pl);padding:86px 0 64px}
-.mg-arc{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);pointer-events:none}
-.mg-a1{width:620px;height:620px;right:-140px;top:-170px}
-.mg-a2{width:420px;height:420px;right:-30px;top:-60px;border-color:rgba(255,255,255,.4)}
-.mg-hero-in{position:relative}
-.mg-kick{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:500 .8rem 'Outfit',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rg)}
+.mg-nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s,box-shadow .25s}
+.mg-nav.s{background:rgba(250,241,241,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--ln)}
+.mg-nav-in{display:flex;align-items:center;gap:28px;height:104px;transition:height .25s}
+.mg-nav:not(.s) .mg-brand{margin-left:clamp(0px,11vw,170px)}
+.mg-nav.s .mg-nav-in{height:74px}
+.mg-brand{position:relative;display:flex;flex-direction:column;align-items:center;color:#3A1A55;text-decoration:none;line-height:1;padding-top:14px}
+.mg-lotus{position:absolute;top:-4px;left:42%;width:34px;height:34px;color:#B98F4E}
+.mg-brand b{font:400 3.3rem/.85 'Allura',cursive;color:#3A1A55;transition:font-size .25s}
+.mg-nav.s .mg-brand b{font-size:2.5rem}.mg-nav.s .mg-lotus{display:none}.mg-nav.s .mg-brand{padding-top:4px}
+.mg-bz{display:flex;align-items:center;gap:10px;margin-top:2px}
+.mg-bz i{display:block;width:26px;height:1px;background:#3A1A55;opacity:.6}
+.mg-bz em{font:500 .66rem 'Outfit',sans-serif;font-style:normal;letter-spacing:.38em;text-transform:uppercase;color:#3A1A55}
+.mg-links{display:flex;gap:10px;margin-left:auto}
+.mg-links button{background:none;border:0;padding:10px 16px;font:500 1.1rem 'Cormorant Garamond',Georgia,serif;font-weight:600;color:#3A1A55;cursor:pointer;border-bottom:2px solid transparent}
+.mg-links button:hover,.mg-links button.on{border-bottom-color:var(--mv)}
+.mg-btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:10px;font:500 1rem 'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.12rem;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:filter .2s,transform .2s,background .2s}
+.mg-btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.mg-b-sm{padding:11px 22px;font-size:1.05rem}
+.mg-b-plum{background:linear-gradient(180deg,#5A2A55,#3E1A3C);color:#fff;box-shadow:0 6px 14px rgba(58,26,85,.28)}
+.mg-b-lav{background:linear-gradient(180deg,#A58FDA,#8872C9);color:#fff;box-shadow:0 8px 20px rgba(40,25,90,.35)}
+.mg-b-ghost{border-color:rgba(255,255,255,.8);color:#fff;background:rgba(255,255,255,.06)}.mg-b-ghost:hover{background:rgba(255,255,255,.18)}
+.mg-b-cream{background:#FAF1F1;color:var(--pl)}
+.mg-hero{position:relative;overflow:hidden;min-height:min(100svh,820px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:150px 0 90px;background:radial-gradient(900px 480px at 14% 0,#DCCBE6 0,transparent 68%),radial-gradient(900px 420px at 50% 108%,#5C5390 0,transparent 70%),radial-gradient(600px 380px at 85% 40%,#A59ACB 0,transparent 70%),linear-gradient(180deg,#B3A6D6,#8E84BC 42%,#7E74AE)}
+.mg-fl{position:absolute;pointer-events:none;height:auto}
+.mg-fl-tl{left:0;top:0;width:clamp(150px,22vw,330px);-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 38%,transparent 96%);mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 38%,transparent 96%)}
+.mg-fl-br{right:0;bottom:0;width:clamp(170px,26vw,430px);-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 38%,transparent 96%);mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 38%,transparent 96%)}
+.mg-gold{position:absolute;display:block;height:1.5px;pointer-events:none;background:linear-gradient(90deg,transparent,#C9A15F 30%,#E7C98F 60%,transparent);opacity:.8}
+.mg-g1{left:46%;right:-4%;top:150px;transform:rotate(-4deg)}
+.mg-g2{left:-2%;right:30%;bottom:34px;transform:rotate(1.2deg)}
+.mg-hero-in{position:relative;z-index:2}
+.mg-kick{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:500 .8rem 'Outfit',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mv)}
 .mg-kick i{display:block;width:44px;height:1.5px;background:currentColor}
-.mg-hero .mg-kick{color:var(--pl)}
-.mg-hero h1{margin:0 0 20px;font:600 clamp(3rem,8vw,5.6rem)/1.02 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
-.mg-hero h1 em{font:400 1.25em/.9 'Allura',cursive;color:var(--rose)}
-.mg-lead{max-width:520px;margin:0 0 30px;font-size:1.15rem;color:#1F2A6B}
+.mg-hero .mg-kick{justify-content:center;color:#EDE4FA}
+.mg-hero h1{margin:0 0 18px;font:500 clamp(3rem,8vw,5.8rem)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.005em;text-shadow:0 2px 18px rgba(50,35,100,.35)}
+.mg-hero h1 em{display:block;font:400 1.15em/.95 'Allura',cursive;color:var(--lav);margin-top:6px}
+.mg-lead{text-shadow:0 1px 12px rgba(50,35,100,.45);max-width:600px;margin:0 auto 30px;font-size:1.15rem;color:#F1EAFB}
 .mg-cta{display:flex;flex-wrap:wrap;gap:14px}
-.mg-trust{list-style:none;margin:54px 0 0;padding:26px 0 0;border-top:1px solid rgba(20,32,90,.25);display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.mg-trust li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;color:var(--rose)}
-.mg-trust b{font:600 1.7rem/1 'Cormorant Garamond',Georgia,serif;color:var(--pl)}
-.mg-trust span{grid-column:2;color:#26307A;font-size:.9rem;line-height:1.35}
-.mg-trust .mg-i{grid-row:1/3;width:1.6em;height:1.6em}
+.mg-hero .mg-cta{justify-content:center}
+.mg-stat{display:flex;align-items:center;justify-content:center;gap:10px;margin:24px 0 0;font-weight:500;color:#F1EAFB}
+.mg-dot{width:10px;height:10px;border-radius:50%;background:#BDB2DE}.mg-dot.on{background:#7BE0A4;box-shadow:0 0 0 4px rgba(123,224,164,.25)}
+.mg-band{background:var(--band);color:#fff;padding:26px 0 28px}
+.mg-band-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 46px}
+.mg-band .mg-kick{flex:0 0 100%;justify-content:center;margin:0;color:#F1DCEB}
+.mg-kc{justify-content:center}
+.mg-band ul{list-style:none;margin:0;padding:0;display:flex;gap:44px;flex-wrap:wrap;justify-content:center}
+.mg-band li button{background:none;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 1.1rem 'Cormorant Garamond',Georgia,serif}
+.mg-bi{width:34px;height:34px}
 .mg-sec{padding:84px 0}
-.mg h2{margin:0 0 18px;font:600 clamp(2rem,4.6vw,3.1rem)/1.1 'Cormorant Garamond',Georgia,serif;color:var(--pl)}
-.mg-kc{justify-content:center}.mg-hc{text-align:center}
+.mg h2{margin:0 0 18px;font:600 clamp(2rem,4.2vw,2.9rem)/1.1 'Cormorant Garamond',Georgia,serif;color:var(--pl)}
+.mg-hc{text-align:center}
 .mg-svc{background:#fff;border-bottom:1px solid var(--ln)}
 .mg-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 30px}
-.mg-tabs button{padding:11px 22px;border:1.5px solid var(--ln);border-radius:3px;background:#fff;font:500 .98rem 'Outfit',sans-serif;color:var(--mu);cursor:pointer}
-.mg-tabs button.on{background:var(--pl);border-color:var(--pl);color:#fff}
+.mg-tabs button{padding:11px 22px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;font:600 1.08rem 'Cormorant Garamond',Georgia,serif;color:var(--mu);cursor:pointer}
+.mg-tabs button.on{background:var(--btn);border-color:var(--btn);color:#fff}
 .mg-panel{max-width:820px;margin:0 auto}
 .mg-list{list-style:none;margin:0;padding:0}
 .mg-list li{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--ln)}
 .mg-list[hidden]{display:none}
 .mg-sn{font:500 1.05rem 'Outfit',sans-serif;color:var(--ink)}
 .mg-sn small{display:block;font-size:.82rem;color:var(--mu);font-weight:400}
-.mg-list i{flex:1;border-bottom:1.5px dotted #BBC2E4;transform:translateY(-5px)}
-.mg-list b{font:600 1.5rem/1 'Cormorant Garamond',Georgia,serif;color:var(--rg)}
+.mg-list i{flex:1;border-bottom:1.5px dotted #D9BFC8;transform:translateY(-5px)}
+.mg-list b{font:600 1.5rem/1 'Cormorant Garamond',Georgia,serif;color:var(--mv)}
 .mg-fine{max-width:820px;margin:20px auto 26px;font-size:.88rem;color:var(--mu);text-align:center}
 .mg-cc{justify-content:center}
-.mg-about-in{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
-.mg-about p{color:var(--mu);font-size:1.05rem}
-.mg-facts{list-style:none;margin:0;padding:28px 30px;background:#fff;border:1px solid var(--ln);border-left:4px solid var(--rose);border-radius:3px;display:grid;gap:14px}
-.mg-facts li{display:flex;align-items:center;gap:12px;font-weight:500;color:var(--pl)}
-.mg-facts .mg-i{color:var(--rose)}
-.mg-visit{background:#fff;border-top:1px solid var(--ln)}
-.mg-vis{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:stretch}
-.mg-card address{font-style:normal;color:var(--mu);margin:0 0 14px}
-.mg-hrs{color:var(--ink);margin:0 0 22px}
-.mg-note{margin:18px 0 0;font-size:.86rem;font-style:italic;color:var(--mu)}
-.mg-mapw{border:1px solid var(--ln);border-radius:3px;overflow:hidden;background:#E6E9F8;min-height:340px}
-.mg-map{display:block;width:100%;height:100%;min-height:340px;border:0}
-.mg-work{padding-bottom:70px}
-.mg-gal{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.mg-gal li{border-radius:3px;overflow:hidden;background:#DDE0F3;box-shadow:0 10px 24px rgba(20,32,90,.16)}
-.mg-gal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.mg-stat{display:flex;align-items:center;gap:10px;margin:22px 0 0;font-weight:500;color:var(--pl)}
-.mg-dot{width:10px;height:10px;border-radius:50%;background:#6C77B5}.mg-dot.on{background:#5BD08A;box-shadow:0 0 0 4px rgba(91,208,138,.2)}
-.mg-days{list-style:none;margin:0 0 14px;padding:0;max-width:420px}
-.mg-days li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--ln);color:var(--mu)}
-.mg-days li.now{color:var(--pl);font-weight:600}
-.mg-hrs{font-size:.9rem;color:var(--mu)!important;margin:0 0 22px}
-.mg-foot{background:var(--pl);color:#C9D0F2;padding:30px 0 90px}
+.mg-about{background:linear-gradient(180deg,#FAF1F1,#F6E8EA)}
+.mg-about-in{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:40px;align-items:start}
+.mg-gal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mg-gal li{border-radius:6px;overflow:hidden;background:#EBD8DE;box-shadow:0 8px 20px rgba(75,33,66,.14)}
+.mg-gal img{display:block;width:100%;height:auto;aspect-ratio:3/5;object-fit:cover}
+.mg-sf{margin:22px 0 0;padding:8px 8px 4px;background:#fff;border-radius:4px;box-shadow:0 14px 30px rgba(75,33,66,.2);transform:rotate(-1.2deg);max-width:420px}
+.mg-sf img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 38%}
+.mg-sf figcaption{padding:8px 4px 4px;text-align:center;font:italic 600 1rem 'Cormorant Garamond',Georgia,serif;color:var(--pl)}
+.mg-ab p{color:var(--mu);font-size:1rem;margin:0 0 12px}
+.mg-ab h2{font-size:clamp(1.7rem,3vw,2.2rem)}
+.mg-facts{list-style:none;margin:0;padding:0 0 0 30px;border-left:1px solid var(--ln);display:grid;gap:14px}
+.mg-facts li{display:flex;align-items:center;gap:12px;font-weight:400;color:var(--pl)}
+.mg-facts .mg-i{color:var(--mv)}
+.mg-visit{background:linear-gradient(180deg,#5E2C50,#47193F);color:#fff;padding:70px 0}
+.mg-visit .mg-kick{color:#F1DCEB}
+.mg-vis{display:grid;grid-template-columns:1fr .9fr 1.2fr;gap:40px;align-items:start}
+.mg-visit h2{color:#fff}
+.mg-visit address{font-style:normal;color:#E8D3E2;margin:0 0 20px}
+.mg-visit .mg-cta{align-items:flex-start}.mg-visit .mg-btn{padding:12px 20px}
+.mg-days{list-style:none;margin:0 0 12px;padding:0}
+.mg-days li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.18);color:#E8D3E2}
+.mg-days li.now{color:#fff;font-weight:600}
+.mg-hrs{font-size:.86rem;color:#D9C0D2;margin:0}
+.mg-mapw{border-radius:10px;overflow:hidden;background:#E9DDE6;min-height:320px;box-shadow:0 14px 32px rgba(0,0,0,.3)}
+.mg-map{display:block;width:100%;height:100%;min-height:320px;border:0}
+.mg-foot{background:#2F0F29;color:#D9C0D2;padding:28px 0 90px}
 .mg-foot-in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 .mg-foot b{font:600 1.3rem 'Cormorant Garamond',Georgia,serif;color:#fff}
-.mg-foot a{color:#F2A9C6}
-@media (max-width:900px){.mg-links{display:none}.mg-nav .mg-b-sm{margin-left:auto}.mg-hero{padding:64px 0 48px}.mg-trust{grid-template-columns:1fr;gap:16px}.mg-sec{padding:56px 0}.mg-about-in,.mg-vis{grid-template-columns:1fr;gap:30px}.mg-gal{grid-template-columns:repeat(2,1fr);gap:12px}.mg-a1{width:380px;height:380px}.mg-a2{display:none}}
-@media (max-width:480px){.mg-wrap{padding:0 18px}.mg-btn{width:100%}.mg-nav .mg-btn{width:auto}.mg-brand{font-size:1.05rem;gap:9px}.mg-mono{width:32px;height:32px;font-size:1.1rem}.mg-kick{letter-spacing:.12em;font-size:.72rem}.mg-kick i{width:24px}.mg-list li{gap:10px}.mg-sn{font-size:.98rem}}
-.mg-hero-in{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-.mg-hero-l{min-width:0}
-.mg-sf{margin:0;justify-self:end;width:min(100%,360px);padding:10px;background:#fff;border-radius:3px;box-shadow:0 20px 46px rgba(20,32,90,.3);transform:rotate(1.5deg)}
-.mg-sf img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
-.mg-sf figcaption{padding:10px 4px 2px;font:italic 500 1rem 'Cormorant Garamond',Georgia,serif;color:var(--pl);text-align:center}
-.mg-trust{grid-column:1/-1}
-@media (max-width:900px){.mg-hero-in{grid-template-columns:1fr;gap:34px}.mg-sf{justify-self:center;width:min(100%,230px);padding:8px}}
+.mg-foot a{color:#E7C98F}
+@media (max-width:1060px){.mg-about-in{grid-template-columns:1fr 1fr}.mg-facts{grid-column:1/-1;padding:24px 0 0;border-left:0;border-top:1px solid var(--ln);grid-template-columns:repeat(2,1fr)}.mg-vis{grid-template-columns:1fr 1fr}.mg-mapw{grid-column:1/-1}}
+@media (max-width:900px){.mg-nav:not(.s) .mg-brand{margin-left:0}.mg-links{display:none}.mg-nav .mg-b-sm{margin-left:auto}.mg-nav-in{height:84px}.mg-brand b{font-size:2.6rem}.mg-lotus{width:26px;height:26px;left:40%}.mg-hero{padding:120px 0 70px;min-height:0}.mg-sec{padding:56px 0}.mg-g1{display:none}.mg-band ul{gap:26px}}
+@media (max-width:720px){.mg-about-in,.mg-vis{grid-template-columns:1fr;gap:30px}.mg-facts{grid-template-columns:1fr}}
+@media (max-width:480px){.mg-wrap{padding:0 18px}.mg-btn{width:100%}.mg-nav .mg-btn{width:auto}.mg-kick{letter-spacing:.12em;font-size:.72rem}.mg-kick i{width:22px}.mg-list li{gap:10px}.mg-sn{font-size:.98rem}.mg-brand b{font-size:2.3rem}.mg-bz em{font-size:.55rem;letter-spacing:.3em}.mg-bz i{width:14px}.mg-fl-tl{width:130px}.mg-fl-br{width:150px}.mg-hero h1{font-size:2.9rem}.mg-band ul{gap:18px}.mg-band li button{font-size:1rem}.mg-bi{width:28px;height:28px}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
