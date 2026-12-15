@@ -4029,6 +4029,7 @@ function magdas(C){
 }
 function doras(C){
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IMG='/demo/img/doras/';
   const go=id=>()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); };
   const clk=n=>{ n=n%1440; const H=Math.floor(n/60), M=n%60; return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?'am':'pm'); };
   const pc=(()=>{ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()), g=t=>(p.find(x=>x.type===t)||{}).value; return {ix:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')), min:(+g('hour')%24)*60+(+g('minute'))}; })();
@@ -4040,63 +4041,68 @@ function doras(C){
   document.title="Dora's Sale Barn Cafe | Homemade Food in Pocahontas, AR";
   const NS='http://www.w3.org/2000/svg';
   const sv=(vb,inner,cls)=>{ const d=document.createElement('div'); d.innerHTML='<svg xmlns="'+NS+'" viewBox="'+vb+'" class="'+(cls||'dr-i')+'" aria-hidden="true" focusable="false">'+inner+'</svg>'; return d.firstChild; };
-  const ST='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const ST='fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  const P=d=>'<path '+ST+' d="'+d+'"/>';
   const I={
-    ph:'<path '+ST+' d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
-    pin:'<path '+ST+' d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/>',
-    star:'<path '+ST+' d="M12 3l2.600 5.600 6 .7-4.500 4.100 1.300 6L12 16.400 6.600 19.400l1.300-6L3.400 9.300l6-.7z"/>'
+    ph:P('M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'),
+    pin:P('M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'),
+    star:P('M12 3l2.600 5.600 6 .7-4.500 4.100 1.300 6L12 16.400 6.600 19.400l1.300-6L3.400 9.300l6-.7z'),
+    bowl:P('M3 12h18a9 7 0 0 1-18 0zM9 8c0-1.500 1-1.500 1-3M14 8c0-1.500 1-1.500 1-3'),
+    burger:P('M4 10a8 6 0 0 1 16 0zM3 13h18M4 16h16M5 16v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1'),
+    loaf:P('M3 16c0-4 3-8 9-8s9 4 9 8v2H3zM7 12.500v2.500M12 11.500v3M17 12.500v2.500'),
+    stack:P('M5 7c0-1.500 3-2 7-2s7 .5 7 2-3 2-7 2-7-.5-7-2zM5 7v10c0 1.500 3 2 7 2s7-.5 7-2V7M5 12c0 1.500 3 2 7 2s7-.5 7-2'),
+    plate:P('M12 5.500a6.500 6.500 0 1 0 .01 0zM12 9a3 3 0 1 0 .01 0zM3 4v5a1.500 1.500 0 0 0 3 0V4M4.500 4v16M21 4c-2.500 1-3 4-3 7h3v9'),
+    salad:P('M3 12h18a9 6 0 0 1-18 0zM7 12c0-3 2-5 4-5.500M11 12c0-3 2-5 5-4.500M15 12c.5-2 1.500-3 3-3.500M9 7.500c-1-1.500 0-3 1.500-3.500'),
+    chk:P('m5 12.500 4.500 4.500L19 7.500')
   };
-  const call=cls=>C.tel?h('a',{class:'dr-btn '+cls,href:C.tel},sv('0 0 24 24',I.ph),'Call '+C.phoneTxt):null;
+  const call=cls=>C.tel?h('a',{class:'dr-btn '+cls,href:C.tel},sv('0 0 24 24',I.ph),'Call',h('span',{class:'dr-cn'},' '+C.phoneTxt)):null;
   const dir=cls=>C.maps?h('a',{class:'dr-btn '+cls,href:C.maps,target:'_blank',rel:'noopener'},sv('0 0 24 24',I.pin),'Get directions'):null;
-  const links=[['dr-eat','What to eat'],['dr-about','The barn'],['dr-visit','Hours & visit']];
+  const links=[['dr-eat','What to eat'],['dr-eat','The barn'],['dr-visit','Hours & visit']];
   const nav=h('header',{class:'dr-nav'},h('div',{class:'dr-wrap dr-nav-in'},
     h('a',{class:'dr-brand',href:'#','aria-label':"Dora's Sale Barn Cafe, home",onclick:e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); }},
-      sv('0 0 48 40','<path d="M4 20 10 8h28l6 12v18H4z" fill="currentColor"/><path d="M17 38V24h14v14M17 24l14 14M31 24 17 38" fill="none" stroke="#8C2A1E" stroke-width="2"/><path d="M14 14h20" stroke="#8C2A1E" stroke-width="2"/>','dr-logo'),
+      sv('0 0 48 40','<path d="M4 20 10 8h28l6 12v18H4z" fill="currentColor"/><path d="M17 38V24h14v14M17 24l14 14M31 24 17 38" fill="none" stroke="#3F1E10" stroke-width="2"/><path d="M14 14h20" stroke="#3F1E10" stroke-width="2"/>','dr-logo'),
       h('b',null,"Dora's"),h('span',null,'Sale Barn Cafe')),
     h('nav',{class:'dr-links','aria-label':'Sections'},links.map(([id,t])=>h('button',{type:'button',onclick:go(id)},t))),
     call('dr-b-gold dr-b-sm')));
-  const barn=sv('0 0 360 300','<g><path d="M30 130 80 40h200l50 90v160H30z" fill="#FBF8F4"/><path d="M30 130 80 40h200l50 90" fill="none" stroke="#231F1C" stroke-width="6" stroke-linejoin="round"/><rect x="120" y="150" width="120" height="140" fill="#8C2A1E" stroke="#231F1C" stroke-width="6"/><path d="M120 150l120 140M240 150 120 290" stroke="#FBF8F4" stroke-width="8"/><rect x="150" y="62" width="60" height="44" fill="#231F1C"/><path d="M150 84h60M180 62v44" stroke="#FBF8F4" stroke-width="4"/><path d="M10 290h340" stroke="#231F1C" stroke-width="6" stroke-linecap="round"/></g>','dr-barn');
   const hero=h('section',{class:'dr-hero'},h('div',{class:'dr-wrap dr-hero-in'},
     h('div',{class:'dr-ht'},
-      h('p',{class:'dr-kick'},h('i'),h('span',null,'Townsend Drive, Pocahontas, Arkansas')),
+      h('p',{class:'dr-kick'},h('i'),h('span',null,'Townsend Drive, Pocahontas, Arkansas'),h('i')),
       h('h1',null,'Homemade food,',h('br'),h('em',null,'right inside'),h('br'),'the sale barn.'),
       h('p',{class:'dr-lead'},'Come hungry. A homemade buffet and salad bar, burgers made fresh, and hot fries, served for breakfast and lunch.'),
       h('div',{class:'dr-cta'},call('dr-b-gold'),dir('dr-b-ln')),
-      stat?h('p',{class:'dr-stat'},h('i',{class:'dr-dot'+(isOpen?' on':'')}),stat):null),
-    h('div',{class:'dr-hb','aria-hidden':'true'},barn)));
-  const spots=h('div',{class:'dr-spots','aria-hidden':'true'});
+      stat?h('p',{class:'dr-stat'},h('i',{class:'dr-dot'+(isOpen?' on':'')}),stat):null)));
   const EAT=[
-    ['Lunch buffet and salad bar','Homemade dishes on the buffet, with a salad bar alongside. Reviewers keep coming back for it.'],
-    ['Fresh burgers and hot fries','Burgers made fresh to order. The double cheeseburger gets the praise.'],
-    ['Meatloaf','Home-style, and a reviewer favorite.'],
-    ['Biscuits and gravy','Breakfast starts at 6am, and diners mention the biscuits and gravy.'],
-    ['Liver and green beans','Popular on the buffet line, with dinner rolls on the side.'],
-    ['Salads','Fresh salads, plus the salad bar at lunch.']
+    ['bowl','Lunch buffet and salad bar','Homemade dishes on the buffet, with a salad bar alongside. Reviewers keep coming back for it.'],
+    ['burger','Fresh burgers and hot fries','Burgers made fresh to order. The double cheeseburger gets the praise.'],
+    ['loaf','Meatloaf','Home-style, and a reviewer favorite.'],
+    ['stack','Biscuits and gravy','Breakfast starts at 6am, and diners mention the biscuits and gravy.'],
+    ['plate','Liver and green beans','Popular on the buffet line, with dinner rolls on the side.'],
+    ['salad','Salads','Fresh salads, plus the salad bar at lunch.']
   ];
-  const eat=h('section',{class:'dr-sec',id:'dr-eat','aria-labelledby':'dr-h-eat'},h('div',{class:'dr-wrap'},
-    h('p',{class:'dr-kick dr-kc'},h('i'),h('span',null,'What folks come for'),h('i')),
-    h('h2',{id:'dr-h-eat',class:'dr-hc'},'Good cooking, no fuss'),
-    h('ul',{class:'dr-eat'},EAT.map((e,i)=>h('li',null,h('span',{class:'dr-n'},String(i+1).padStart(2,'0')),h('h3',null,e[0]),h('p',null,e[1])))),
-    h('p',{class:'dr-fine'},'Dishes are the ones reviewers mention most. Call ',C.phoneTxt||'the cafe',' to ask what is on the buffet today.')));
-  const rate=h('section',{class:'dr-rate','aria-label':'Ratings'},h('div',{class:'dr-wrap dr-rate-in'},
-    h('div',{class:'dr-big'},sv('0 0 24 24',I.star,'dr-star'),h('b',null,'4.6'),h('span',null,'on Restaurantji, from 78 ratings')),
-    h('ul',null,[['4.6','Food'],['4.7','Atmosphere'],['4.7','Service']].map(r=>h('li',null,h('b',null,r[0]),h('span',null,r[1]))))));
-  const about=h('section',{class:'dr-sec dr-about',id:'dr-about','aria-labelledby':'dr-h-about'},h('div',{class:'dr-wrap dr-ab'},
-    h('div',null,h('p',{class:'dr-kick'},h('i'),h('span',null,'The barn')),h('h2',{id:'dr-h-about'},'A cafe with cows on the walls'),
+  const mid=h('section',{class:'dr-mid',id:'dr-eat','aria-labelledby':'dr-h-eat'},h('div',{class:'dr-wrap dr-mid-in'},
+    h('div',{class:'dr-eatw'},
+      h('p',{class:'dr-kick dr-kc'},h('i'),h('span',null,'What folks come for'),h('i')),
+      h('h2',{id:'dr-h-eat',class:'dr-sr'},'What folks come for'),
+      h('ul',{class:'dr-eat'},EAT.map(e=>h('li',null,h('div',{class:'dr-eh'},sv('0 0 24 24',I[e[0]],'dr-ei'),h('h3',null,e[1])),h('p',null,e[2])))),
+      h('p',{class:'dr-fine'},'Dishes are the ones reviewers mention most. Call ',C.phoneTxt||'the cafe',' to ask what is on the buffet today.')),
+    h('div',{class:'dr-abw'},
+      h('img',{class:'dr-cow',src:IMG+'cow.jpg',alt:'',loading:'lazy',width:'816',height:'880'}),
+      h('p',{class:'dr-kick'},h('i'),h('span',null,'The barn')),
+      h('h2',{id:'dr-about'},'A cafe with cows on the walls'),
       h('p',null,"Dora's Sale Barn Cafe sits inside the sale barn on Townsend Drive in Pocahontas. Folks describe a cozy room with cow-themed decor, a lunch buffet, and food that tastes like it came out of a home kitchen."),
-      h('p',null,'The cafe also gives back. It donates meals to people in need in the community.')),
-    h('ul',{class:'dr-facts'},['Breakfast and lunch','Buffet and salad bar','Burgers made fresh','Cozy, cow-themed room','Donates meals to neighbors in need'].map(t=>h('li',null,sv('0 0 24 24','<path '+ST+' d="m5 12.500 4.500 4.500L19 7.500"/>'),t)))));
+      h('p',null,'The cafe also gives back. It donates meals to people in need in the community.'),
+      h('p',{class:'dr-rt'},sv('0 0 24 24',I.star,'dr-star'),h('b',null,'4.6'),h('span',null,'on Restaurantji, from 78 ratings. Food 4.6, atmosphere 4.7, service 4.7.')))));
   const q=encodeURIComponent(["Dora's Sale Barn Cafe",C.addr,'Pocahontas, AR 72455'].filter(Boolean).join(', '));
   const visit=h('section',{class:'dr-visit',id:'dr-visit','aria-labelledby':'dr-h-visit'},h('div',{class:'dr-wrap dr-vis'},
-    h('div',{class:'dr-vl'},h('p',{class:'dr-kick'},h('i'),h('span',null,'Visit us')),h('h2',{id:'dr-h-visit'},C.addr||'Townsend Drive'),
+    h('div',{class:'dr-vl'},h('p',{class:'dr-kick'},h('i'),h('span',null,'Visit us'),h('i')),h('h2',{id:'dr-h-visit'},C.addr||'Townsend Drive'),
       h('address',null,'Pocahontas, AR 72455'),
-      h('div',{class:'dr-cta'},call('dr-b-gold'),dir('dr-b-ln'))),
-    h('div',{class:'dr-vm'},h('p',{class:'dr-kick'},h('span',null,'Hours')),
+      h('div',{class:'dr-cta dr-cta-c'},call('dr-b-gold'),dir('dr-b-ln'))),
+    h('div',{class:'dr-vm'},h('p',{class:'dr-kick'},h('span',null,'Hours'),h('i')),
       h('ul',{class:'dr-days'},DAYS.map((d,i)=>h('li',{class:i===pc.ix?'now':''},h('span',null,d),h('span',null,mcParse(C.hours[i])?mcLbl(C.hours[i]):'Closed')))),
       h('p',{class:'dr-hrs'},'Tuesday is the late day, open until 8pm. Saturday is breakfast only.')),
     h('div',{class:'dr-mapw'},h('iframe',{class:'dr-map',src:'https://www.google.com/maps?q='+q+'&output=embed',title:"Map to Dora's Sale Barn Cafe in Pocahontas, Arkansas",loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}))));
   const foot=h('footer',{class:'dr-foot'},h('div',{class:'dr-wrap dr-foot-in'},h('b',null,"Dora's Sale Barn Cafe"),h('span',null,'706 Townsend Dr, Pocahontas, AR 72455'),C.tel?h('a',{href:C.tel},C.phoneTxt):null));
-  return h('div',{class:'dr'},nav,h('main',null,hero,spots,eat,rate,about,visit),foot);
+  return h('div',{class:'dr'},nav,h('main',null,hero,mid,visit),foot);
 }
 function overflow(C){
   const x=C.x||{}, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
