@@ -5863,6 +5863,17 @@ body.t-mg{background:#FAF1F1}
 .mga-ft{gap:14px}.mga-ft li{grid-template-columns:34px minmax(0,1fr);column-gap:10px}
 .mga-ft span{width:34px;height:34px}.mga-ft b{font-size:.92rem}
 }
+/* ===== Magda desktop: hero without the services bar, seamless into services (Dec 15) ===== */
+@media (min-width:901px){
+.mg-hero .mg-band{display:none}
+.mg-hero{height:clamp(560px,45.5vw,660px);background:#F9F1F5}
+.mg-hero-bg img{object-position:84% 45%}
+.mg-hero-bg{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 84px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 84px),transparent)}
+.mgs{padding-top:36px;margin-top:-1px}
+.mgs-head .mgs-kick{display:none}
+.mgs-silk,.mgs-rose{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 55%,transparent),linear-gradient(180deg,transparent,#000 35%,#000 55%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 55%,transparent),linear-gradient(180deg,transparent,#000 35%,#000 55%,transparent)}
+.mgs-rose{-webkit-mask-image:linear-gradient(270deg,transparent,#000 30%,#000 60%,transparent),linear-gradient(180deg,transparent,#000 35%,#000 55%,transparent);mask-image:linear-gradient(270deg,transparent,#000 30%,#000 60%,transparent),linear-gradient(180deg,transparent,#000 35%,#000 55%,transparent)}
+}
 @media (max-width:900px){.mgv h2 br{display:none}.mgv-sf,.mgv-tg,.mgv-op,.mgf-cr{display:none}.mgv-map iframe{position:static}}
 /* ===== Magda's marketing page (cover theme) ===== */
 body.t-mk:has(.mk-magdas){background:#FAF1F1}
