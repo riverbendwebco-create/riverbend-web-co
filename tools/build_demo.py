@@ -5228,6 +5228,48 @@ body.t-mg{background:#FAF1F1}
 @media (max-width:900px){.mg-nav:not(.s) .mg-brand{margin-left:0}.mg-links{display:none}.mg-nav .mg-b-sm{margin-left:auto}.mg-nav-in{height:84px}.mg-brand b{font-size:2.6rem}.mg-lotus{width:26px;height:26px;left:40%}.mg-hero{padding:120px 0 70px;min-height:0}.mg-sec{padding:56px 0}.mg-g1{display:none}.mg-band ul{gap:26px}}
 @media (max-width:720px){.mg-about-in,.mg-vis{grid-template-columns:1fr;gap:30px}.mg-facts{grid-template-columns:1fr}}
 @media (max-width:480px){.mg-wrap{padding:0 18px}.mg-btn{width:100%}.mg-nav .mg-btn{width:auto}.mg-kick{letter-spacing:.12em;font-size:.72rem}.mg-kick i{width:22px}.mg-list li{gap:10px}.mg-sn{font-size:.98rem}.mg-brand b{font-size:2.3rem}.mg-bz em{font-size:.55rem;letter-spacing:.3em}.mg-bz i{width:14px}.mg-fl-tl{width:130px}.mg-fl-br{width:150px}.mg-hero h1{font-size:2.9rem}.mg-band ul{gap:18px}.mg-band li button{font-size:1rem}.mg-bi{width:28px;height:28px}}
+/* ===== Magda's marketing page (cover theme) ===== */
+body.t-mk:has(.mk-magdas){background:#FAF1F1}
+.mk-magdas{--pl:#4B2142;--mv:#A24F6E;--mu:#6E5266;--ln:#E9D8DC;font-family:'Outfit',system-ui,sans-serif;background:#FAF1F1;color:#3A1A33}
+.mk-magdas .mp-bar{background:rgba(250,241,241,.96);border-bottom:1px solid #E9D8DC}
+.mk-magdas .mp-brand{color:#4B2142;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.3rem;letter-spacing:.02em}
+.mk-magdas .mp-back{color:#A24F6E;font-weight:600}
+.mk-magdas .mp-cover{position:relative;overflow:hidden;color:#fff;text-align:center;padding:84px 0 70px;border-bottom:0;background:radial-gradient(900px 420px at 14% 0,#DCCBE6 0,transparent 68%),radial-gradient(900px 380px at 50% 108%,#5C5390 0,transparent 70%),linear-gradient(180deg,#B3A6D6,#8E84BC 45%,#7E74AE)}
+.mk-magdas .mp-cover::before,.mk-magdas .mp-cover::after{content:"";position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
+.mk-magdas .mp-cover::before{left:0;top:0;width:clamp(120px,20vw,300px);aspect-ratio:456/1280;max-height:100%;background-image:url(/demo/img/magdas/fl-tl.jpg);-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 38%,transparent 96%);mask-image:radial-gradient(ellipse 100% 100% at 0 0,#000 38%,transparent 96%)}
+.mk-magdas .mp-cover::after{right:0;bottom:0;width:clamp(140px,24vw,380px);aspect-ratio:710/1090;max-height:100%;background-image:url(/demo/img/magdas/fl-br.jpg);-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 38%,transparent 96%);mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 38%,transparent 96%)}
+.mk-magdas .mp-cover .mp-in{position:relative;z-index:2;display:block;max-width:820px}
+.mk-magdas .mp-cover-l{display:flex;flex-direction:column;align-items:center}
+.mk-magdas .mp-word{font:400 4rem/1 'Allura',cursive;color:#fff;margin-bottom:4px;text-shadow:0 2px 18px rgba(50,35,100,.35)}
+.mk-magdas .mp-eyebrow{display:flex;align-items:center;gap:12px;font:500 .8rem 'Outfit',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#EDE4FA;margin-bottom:14px}
+.mk-magdas .mp-eyebrow::before,.mk-magdas .mp-eyebrow::after{content:"";width:40px;height:1.5px;background:currentColor}
+.mk-magdas .mp-cover h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;letter-spacing:0;color:#fff;text-shadow:0 2px 18px rgba(50,35,100,.35)}
+.mk-magdas .mp-cover p{color:#F1EAFB;max-width:600px;text-shadow:0 1px 12px rgba(50,35,100,.45)}
+.mk-magdas .mp-pick{margin-top:26px;width:min(100%,460px);text-align:left;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);border-radius:10px;color:#fff;backdrop-filter:blur(3px)}
+.mk-magdas .mp-pick li{border-color:rgba(255,255,255,.28)}
+.mk-magdas .mp-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;margin:34px 0 0;border-top:1px solid rgba(255,255,255,.4);padding-top:18px}
+.mk-magdas .mp-meta div{border:0;padding:0;text-align:center}
+.mk-magdas .mp-meta dt{color:#E4D9F5}.mk-magdas .mp-meta dd{color:#fff}.mk-magdas .mp-meta a{color:#fff}
+.mk-magdas .mp-label{color:#4B2142;border-top:0;font:600 clamp(1.7rem,3.4vw,2.3rem)/1.1 'Cormorant Garamond',Georgia,serif;padding-top:8px;align-items:center}
+.mk-magdas .mp-label span,.mk-magdas .mo-num{font:600 1.2rem 'Cormorant Garamond',Georgia,serif;color:#A24F6E}
+.mk-magdas .mp-sub{color:#6E5266}
+.mk-magdas .mo-list{border-top:0}
+.mk-magdas .mo-item{background:#fff;border:1px solid #E9D8DC;border-left:6px solid #A58FDA;border-radius:10px;margin-bottom:14px;padding:26px 24px;box-shadow:0 8px 20px rgba(75,33,66,.07)}
+.mk-magdas .mo-item:nth-child(2n){border-left-color:#A24F6E}
+.mk-magdas .mo-body h3{color:#4B2142;font:600 1.6rem 'Cormorant Garamond',Georgia,serif}
+.mk-magdas .mo-what{color:#6E5266}
+.mk-magdas .mo-price b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;color:#A24F6E}
+.mk-magdas .mo-price span,.mk-magdas .mo-price small{color:#6E5266}
+.mk-magdas .mo-opt em{font-family:'Outfit',sans-serif;color:#6B5BB0}
+.mk-magdas .mo-has2 .mo-opt{border:1.5px solid #E1D6F0;border-radius:10px;background:#FBF8FF}
+.mk-magdas .mo-opt+.mo-opt{border-top-color:#E9D8DC}
+.mk-magdas .mo-more li{color:#4B2142}.mk-magdas .mo-more li::before{background:#A58FDA}
+.mk-magdas .mo-badge{border-color:#A24F6E;color:#A24F6E;border-radius:6px}
+.mk-magdas .mo-note{border-left:0;border-radius:10px;background:linear-gradient(180deg,#A58FDA,#8872C9);color:#fff;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;text-align:center;padding:16px 20px}
+.mk-magdas .mo-deal .mo-was{color:#8A7490}
+.mk-magdas .mo-ex{background:#F4EEFB;border-radius:8px}.mk-magdas .mo-ex span{color:#6B5BB0}
+.mk-magdas .mp-fine{color:#6E5266}
+@media (max-width:720px){.mk-magdas .mp-cover{padding:64px 0 56px}.mk-magdas .mp-cover::before{width:110px}.mk-magdas .mp-cover::after{width:130px}.mk-magdas .mp-word{font-size:3.2rem}}
 /* ===== Diner layout (Dottie's) ===== */
 .dn{--red:#B3202A;--red2:#8E1620;--ink:#1E1A1A;--mint:#DDF1EA;--chrome:#C9CED3;--muted:#5E5757;--ds:'Pacifico',cursive;--db:'Work Sans',system-ui,sans-serif;background:#fff;color:var(--ink);font-family:var(--db)}
 .dn .ph{background-size:cover;background-position:center}
