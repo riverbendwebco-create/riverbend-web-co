@@ -1001,3 +1001,28 @@ footer{background:linear-gradient(rgba(14,7,3,.6),rgba(14,7,3,.82)),url(/demo/ti
 @media(max-width:767px){
 nav>.nav-el{display:block!important;position:static;flex:1 1 0;min-width:0;height:44px;width:auto;margin:0 6px;object-fit:contain;object-position:center;pointer-events:none;filter:drop-shadow(0 2px 3px #000a)}
 }
+
+/* Visit page on computers and tablets: same layout as the phone version */
+@media(min-width:768px){
+.visit-pg .page-hero{padding:130px 1.5rem 26px!important;min-height:0!important}
+.visit-pg .page-hero>.awning,.visit-pg .page-hero>.rig,.visit-pg .page-hero>.glow{display:none!important}
+.visit-pg .page-hero .kicker{font-size:.8rem!important;letter-spacing:.18em!important;padding:7px 14px!important;margin:0 0 10px!important;border-width:1px!important;background:rgba(24,12,6,.78)!important}
+.visit-pg .page-hero h1{transform:none!important;animation:none!important;opacity:1!important;font-size:clamp(2.6rem,4.4vw,3.4rem)!important;line-height:1.05!important}
+.visit-pg .page-hero p{font-size:1.1rem!important;margin:10px auto 0!important}
+.visit-pg .edge{height:9px!important;border-block-width:2px!important}
+.visit-pg #visit{padding:30px 1.5rem 60px!important}
+.visit-pg #visit .wrap{max-width:820px;padding:0!important}
+.visit-pg .visit{display:block!important}
+.visit-pg .visit .door{display:none!important}
+.visit-pg .info{background:rgba(24,12,6,.86);border:1px solid #f2a51666;border-radius:3px;padding:24px 28px!important;box-shadow:0 6px 14px #0008}
+.visit-pg .info h3{font-size:2.3rem!important;margin-bottom:10px!important}
+.visit-pg .info p{font-size:1.08rem!important;margin-bottom:8px!important;line-height:1.45}
+.visit-pg .info p[style]{margin-bottom:0!important}
+.visit-pg .vbtns{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0 12px}
+.visit-pg .vbtns .btn,.visit-pg .info>.btn{min-height:50px;display:flex!important;align-items:center;justify-content:center;padding:0 10px!important;font-size:.92rem!important;letter-spacing:.1em!important;box-shadow:0 2px 0 var(--red-d),0 4px 8px rgba(0,0,0,.35)!important}
+.visit-pg .vbtns .btn.alt,.visit-pg .info>.btn{background:rgba(22,11,5,.4);border-color:var(--cream);box-shadow:none!important}
+.visit-pg .info>.btn{width:100%}
+.visit-pg .mapbox{margin-top:22px!important;border-width:3px!important;box-shadow:0 0 0 3px #4a2a18,0 8px 16px #000a!important}
+.visit-pg .mapbox iframe{height:380px!important}
+.visit-pg .mapcard{display:none!important}
+}
