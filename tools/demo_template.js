@@ -4074,7 +4074,7 @@ function magdas(C){
           h('div',{class:'mgv-chip'},h('span',null,h('b',null,"Magda's Beauty Zone"),h('small',null,(C.addr||'348 Orange St')+', Springfield, MA')),h('a',{href:MAPS,target:'_blank',rel:'noopener'},'Open in Google Maps')));
         const sh=h('button',{type:'button',class:'mgv-sh','aria-label':'Tap to move and zoom the map'},h('span',null,'Tap to explore the map'));
         sh.onclick=()=>sh.remove(); box.appendChild(sh);
-        mode(!DESK());
+        mode(false);
         if(!DESK()&&'IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ load(); io.disconnect(); } },{rootMargin:'700px 0px'}); io.observe(box); }
         return h('div',{class:'mgv-mw'},h('div',{class:'mgv-seg',role:'tablist','aria-label':'Storefront or map'},bS,bM),box);
       })())
