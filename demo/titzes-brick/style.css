@@ -523,3 +523,14 @@ html,body{overflow-x:clip;max-width:100%}
 .el-logo{display:block;width:min(340px,78vw);height:auto;justify-self:center;position:relative;z-index:4;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));opacity:0;animation:rise .9s 1s forwards}
 @media(min-width:901px){.hero>.el-logo{position:absolute;left:20%;top:55%;width:var(--elw,340px)}}
 @media(max-width:900px){.el-logo{margin:1rem 0 0}}
+
+/* computer version: Everybody Loves Titze's moves off the hero onto the coasters and beside Plan Your Visit */
+.lg-el,.el-side{display:none}
+@media(min-width:901px){
+  .hero>.el-logo{display:none!important}
+  .coaster .face .lg-old{display:none}
+  .coaster .face .lg-el{display:block;flex:none;width:128px;max-width:100%;height:auto;margin:0 0 .5rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  .coaster.c2 .lg-el,.coaster.c3 .lg-el{filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+  .visit-row{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+  .el-side{display:block;width:210px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+}
