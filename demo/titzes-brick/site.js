@@ -94,8 +94,9 @@
 
 /* ---- Menu tabs ---- */
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.items').forEach(i=>i.classList.toggle('on',i.id===b.dataset.t));
+  const sc=b.closest('.chalk')||document;
+  sc.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  sc.querySelectorAll('.items').forEach(i=>i.classList.toggle('on',i.id===b.dataset.t));
 }));
 
 /* ---- Passport stamps ---- */
