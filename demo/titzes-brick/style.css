@@ -559,3 +559,14 @@ html,body{overflow-x:clip;max-width:100%}
 #menu .item p{font-size:1.3rem;margin-top:.3rem}
 #menu .note{margin-top:2rem;padding-top:1.2rem;border-top:2px dashed #f4f1e640;font-size:1.25rem;color:#fffdf4bb}
 @media(max-width:700px){#menu .chalk::before{inset:8px}#menu .item .row{font-size:1.8rem}}
+
+/* T-shirt card with front/back photo */
+.merch .card:first-child{grid-column:1/-1}
+.merch .card:nth-child(2){grid-column:1/-1}
+.card .pic.tee-pic{height:auto;padding:0;overflow:hidden;background:#e4e4e4}
+.card .pic.tee-pic img{display:block;width:100%;height:auto;transition:transform .5s}
+.card:hover .pic.tee-pic img{transform:scale(1.03)}
+
+.card .pic.koozie-pic{height:auto;padding:1rem}
+.card .pic.koozie-pic img{display:block;width:auto;max-width:100%;max-height:440px;height:auto;transition:transform .5s}
+.card:hover .pic.koozie-pic img{transform:scale(1.03)}
