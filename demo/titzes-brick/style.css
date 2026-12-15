@@ -1026,3 +1026,15 @@ nav>.nav-el{display:block!important;position:static;flex:1 1 0;min-width:0;heigh
 .visit-pg .mapbox iframe{height:380px!important}
 .visit-pg .mapcard{display:none!important}
 }
+
+/* About section top trim: red and cream striped awning edge (replaces the dark scalloped band), computer and phone */
+.white::before{height:30px!important;top:-1px!important;
+  background:linear-gradient(rgba(0,0,0,0) 35%,rgba(70,40,10,.42)),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--red) 0 40px,var(--cream) 40px 80px)!important;
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% 10px no-repeat,radial-gradient(circle at 20px 0,#000 19.5px,transparent 20px) 0 10px/40px 20px repeat-x!important;
+  mask:linear-gradient(#000,#000) 0 0/100% 10px no-repeat,radial-gradient(circle at 20px 0,#000 19.5px,transparent 20px) 0 10px/40px 20px repeat-x!important}
+@media(max-width:767px){
+.white::before{height:20px!important;
+  background:linear-gradient(rgba(0,0,0,0) 35%,rgba(70,40,10,.42)),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--red) 0 28px,var(--cream) 28px 56px)!important;
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% 6px no-repeat,radial-gradient(circle at 14px 0,#000 13.5px,transparent 14px) 0 6px/28px 14px repeat-x!important;
+  mask:linear-gradient(#000,#000) 0 0/100% 6px no-repeat,radial-gradient(circle at 14px 0,#000 13.5px,transparent 14px) 0 6px/28px 14px repeat-x!important}
+}
