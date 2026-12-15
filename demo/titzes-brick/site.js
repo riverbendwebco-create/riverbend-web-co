@@ -145,20 +145,20 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
   });
 })();
 
-/* place the Everybody Loves Titze's logo: horizontally midway between the Bar & Grill tag and the hanging sign, up at the tag's level */
+/* place the Everybody Loves Titze's logo: centered between the end of 'Warm neighbors.' and the hanging sign, level with that line */
 (function(){
   const logo=document.getElementById('elLogo'); if(!logo) return;
-  const hero=logo.parentElement, copy=hero.querySelector('.hero-copy'), sw=hero.querySelector('.sign-wrap'), hg=hero.querySelector('.hanging'), kick=copy.querySelector('.kicker'), l1=copy.querySelector('h1 span');
+  const hero=logo.parentElement, copy=hero.querySelector('.hero-copy'), sw=hero.querySelector('.sign-wrap'), hg=hero.querySelector('.hanging'), kick=copy.querySelector('.kicker'), l2=copy.querySelectorAll('h1 span')[1];
   function place(){
     if(innerWidth<=900){ logo.style.left=logo.style.top=''; logo.style.removeProperty('--elw'); logo.style.display=''; return; }
     const hr=hero.getBoundingClientRect(), R=e=>{ const r=e.getBoundingClientRect(); return {l:r.left-hr.left,r:r.right-hr.left,t:r.top-hr.top,b:r.bottom-hr.top}; };
     const k=R(kick), signLeft=sw.offsetLeft+(sw.offsetWidth-hg.offsetWidth)/2+14;
-    const rg=document.createRange(); rg.selectNodeContents(l1); let l1r=k.r; [].forEach.call(rg.getClientRects(),r=>{ l1r=Math.max(l1r,r.right-hr.left); });
-    const cx=(k.r+signLeft)/2;
-    const w=Math.min(300,2*(cx-(l1r+18)),2*(signLeft-26-cx));
+    const rg=document.createRange(); rg.selectNodeContents(l2); let l1r=k.r, l2t=0, l2b=0; [].forEach.call(rg.getClientRects(),r=>{ l1r=Math.max(l1r,r.right-hr.left); l2t=r.top-hr.top; l2b=r.bottom-hr.top; });
+    const cx=(l1r+signLeft)/2;
+    const w=Math.min(270,2*(cx-(l1r+18)),2*(signLeft-26-cx));
     if(w<150){ logo.style.display='none'; return; } logo.style.display='';
     logo.style.setProperty('--elw',w+'px');
-    logo.style.left=(cx-w/2)+'px'; logo.style.top=(k.t-26)+'px';
+    logo.style.left=(cx-w/2)+'px'; logo.style.top=((l2t+l2b)/2-w*505/1000/2)+'px';
   }
   addEventListener('resize',place); addEventListener('load',place); place();
 })();
