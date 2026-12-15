@@ -4992,10 +4992,12 @@ function bloomTattoo(C){
     ['sphere','Black and grey realism','Soft shading on an upper arm',{skin:1,ang:-72,cx:.36,cy:.5,R0:150,R1:166,bulge:[40,30,200],dia:3.6,size:3.8,rot:0,ink:'#1b1b1b',hair:1}],
     ['orn','Ornamental','Sun ornament on a forearm',{skin:0,ang:-6,cx:.64,cy:.5,R0:152,R1:120,bulge:[-380,22,230],dia:2.8,size:2.9,rot:0,ink:'#1c1613',vein:1}],
     ['snake','Illustrative color','Snake on a thigh',{skin:4,ang:78,cx:.36,cy:.5,R0:230,R1:190,bulge:[-100,26,260],dia:6,size:5.6,rot:12,ink:'#0c0b0b',hair:1}]];
-  const slides=real.length?real.map((u,i)=>({img:u,cap:'Work by Josh Clicquennoi',sub:'Photo '+(i+1)})):SAMPLE.map(([k,sty,t,sc])=>({art:k,cap:t,sub:sty,sc}));
+  const LOCAL=[['Swirl and leaf','Black linework'],['Mandala sun','Black linework'],['Snake','Bold black'],['Dagger','Neo-traditional'],['Butterfly','Fine line']].map((c,i)=>({img:'/demo/img/bloom/w'+(i+1)+'.jpg',cap:c[0],sub:c[1],alt:c[0]+' tattoo'}));
+  const slides=real.length?real.map((u,i)=>({img:u,cap:'Work by Josh Clicquennoi',sub:'Photo '+(i+1)})):LOCAL;
+  void SAMPLE.map(([k,sty,t,sc])=>({art:k,cap:t,sub:sty,sc}));
   const stage=h('div',{class:'bl-stage',tabindex:'0','aria-roledescription':'carousel','aria-label':'Tattoo gallery'});
   const slEls=slides.map((s,i)=>{ const el=h('figure',{class:'bl-slide'+(i===0?' on':''),'aria-hidden':i===0?'false':'true',style:s.bg?'background:'+s.bg:null},
-      s.img?h('img',{src:s.img,alt:'Tattoo by Josh Clicquennoi, photo '+(i+1),loading:i?'lazy':'eager'}):(s.cv=h('canvas',{class:'bl-slcv',width:'960',height:'540',role:'img','aria-label':s.cap+', sample art'})),
+      s.img?h('img',{src:s.img,alt:s.alt||('Tattoo by Josh Clicquennoi, photo '+(i+1)),loading:i?'lazy':'eager'}):(s.cv=h('canvas',{class:'bl-slcv',width:'960',height:'540',role:'img','aria-label':s.cap+', sample art'})),
       h('figcaption',null,h('b',null,s.cap),h('span',null,s.sub))); stage.append(el); return el; });
   setTimeout(()=>{ paintSlide(0); paintSlide(1); },0);
   const bar=h('i',{class:'bl-bar'}), count=h('span',{class:'bl-count'},'01 / '+String(slides.length).padStart(2,'0'));
@@ -5012,7 +5014,7 @@ function bloomTattoo(C){
   setTimeout(()=>{ if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(e=>{ inView=e.isIntersecting; if(inView) restart(); else clearTimeout(tick); })).observe(stage); } restart(); },200);
   const galBox=h('div',{class:'bl-gal rv'+(reduce?' paused':'')},stage,h('div',{class:'bl-gbar'},h('button',{type:'button',class:'bl-nb','aria-label':'Previous slide',onclick:()=>{ show(cur-1); restart(); }},ico('arrow',18,'')),h('div',{class:'bl-dots'},dots),count,h('button',{type:'button',class:'bl-nb nxt','aria-label':'Next slide',onclick:()=>{ show(cur+1); restart(); }},ico('arrow',18,''))),h('span',{class:'bl-track'},bar));
   const gal=sec('b-gal','bl-dk',hd('01','The work.'),galBox,
-    real.length?null:h('p',{class:'bl-note'},'Sample flash art for the preview, not Bloom Tattoo’s tattoos. Josh’s real photos replace these once the shop sends them.'));
+    (real.length||LOCAL.length)?null:h('p',{class:'bl-note'},'Sample flash art for the preview, not Bloom Tattoo’s tattoos. Josh’s real photos replace these once the shop sends them.'));
 
   /* ---- artist ---- */
   const stats=Array.isArray(x.stats)&&x.stats.length?x.stats:[['11+','years tattooing'],['5.0','on Google, about 120 reviews'],['18+','studio, no children'],['1:1','design work with you']];
