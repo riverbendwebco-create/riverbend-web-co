@@ -455,3 +455,66 @@ body{overflow-x:hidden}
 .rooftop-flag{right:auto;left:3%;bottom:-8px;transform:rotate(22deg);transform-origin:bottom left}
 .rooftop-flag::after{content:"";position:absolute;left:-12px;bottom:-4px;width:30px;height:14px;background:#2a2724;border-radius:2px}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* ===== mobile pass ===== */
+html,body{overflow-x:clip;max-width:100%}
+.rig,.rig svg{overflow:hidden}
+.reveal{max-width:100%}
+@media(max-width:900px){
+  nav{padding:.5rem 1rem}
+  nav .brand img{height:44px}
+  nav .btn{padding:.5rem .9rem!important;font-size:.95rem!important}
+  .awning{height:70px}.awning .top{height:44px}.awning .scallop{height:26px}
+  .rig{top:72px;height:150px}
+  .neon{font-size:2.1rem;top:14px}
+  .hero{grid-template-columns:1fr;padding:215px 1.2rem 70px;gap:2.5rem}
+  .page-hero{padding:225px 1.2rem 60px}
+  .hero h1{font-size:2.4rem}
+  .hero .cta .btn{flex:1 1 100%;text-align:center}
+  .kicker,.sec-head small{font-size:1.1rem;letter-spacing:.16em}
+  section{padding:4rem 1.2rem}
+  .sec-head{margin-bottom:2.2rem}
+  .sec-head h2{font-size:2.6rem}
+  .sign-wrap{padding-top:50px;margin-top:0}
+  .hanging{width:min(320px,82vw)}
+  .frame{padding:20px 20px 24px}
+  .coasters{gap:1rem}
+  .explore.bartop{padding-top:3rem}
+  .posters{gap:2rem}
+  .poster h3{font-size:2rem}
+  .white{padding:5rem 1.2rem 4rem}
+  .white h2{font-size:2.6rem}
+  .feat{padding:1rem}
+  .crawl-grid{gap:2rem}
+  .passport{transform:none}
+  .slots{gap:.6rem}
+  .visit{gap:2rem}
+  .door{width:min(240px,70%)}
+  .mapbox{margin-top:2.5rem}
+  .info h3{font-size:2.2rem}
+  .crawl-grid h3{font-size:2.2rem}
+  footer{padding:2.5rem 1rem 3rem}
+}
+@media(max-width:480px){
+  .neon{font-size:1.8rem;padding:.05rem 1.2rem .2rem}
+  .coaster{max-width:100%}
+  .coaster .rim text{font-size:9.5px}
+  .coaster h3{font-size:1.3rem}
+  .coaster .go{font-size:.8rem}
+  .ticker div{font-size:1.1rem}
+  .tabs button{font-size:1.6rem;padding:.2rem .6rem}
+  .item .row{font-size:1.6rem}.item p{font-size:1.15rem}
+  .board{padding:12px}.chalk{padding:1.4rem 1rem 1.8rem}
+  .merch{gap:1.4rem}
+  .card .pic{height:190px}
+}
+/* menu rows have no price tag any more */
+.item .row span,.item .row span:last-child{background:none;color:inherit;padding:0;transform:none;font-size:inherit;line-height:inherit;font-family:inherit}
+.item .row span::before,.item .row span:last-child::before{content:none}
+@media(max-width:900px){
+  .door{width:170px;box-shadow:0 0 0 7px #6b3f25,0 0 0 10px #1a0d07,0 20px 30px #000c}
+  .hanging{width:min(270px,74vw)}
+  .visit .door{margin-bottom:.5rem}
+}
+.card .pic svg{width:auto;height:min(180px,80%);max-width:90%}
+.door .inside{font-size:1.9rem;overflow:hidden}
