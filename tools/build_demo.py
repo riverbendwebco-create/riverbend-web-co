@@ -5905,6 +5905,16 @@ body.t-dr{background:#EFD6B7}
 .dr-rt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 0;font-size:15px;color:var(--mu)}
 .dr-rt b{font:800 26px 'Bitter',serif;color:var(--rd)}
 .dr-star{width:26px;height:26px;color:var(--gd);fill:var(--gd)}
+.dr-strip{background:var(--pp);padding:6px 0 38px}
+.dr-strip .dr-kick{margin-bottom:14px}
+.dr-mqw{position:relative}
+.dr-mq{overflow:hidden;padding-bottom:10px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dr-mq:active{cursor:grabbing}
+.dr-track{list-style:none;margin:0;padding:0;display:flex;width:max-content;will-change:transform}
+.dr-track li{flex:0 0 270px;margin-right:16px;border-radius:8px;overflow:hidden;border:2px solid #C9A97F;box-shadow:0 6px 16px rgba(58,30,18,.25);background:#3A1D10}
+.dr-track img{pointer-events:none;-webkit-user-drag:none;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.dr-ar{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:2px solid #FBF1DF;background:rgba(58,30,18,.82);color:#FBF1DF;font:700 26px/1 'Work Sans',sans-serif;cursor:pointer;padding:0 0 4px}
+.dr-arl{left:14px}.dr-arr{right:14px}
 .dr-visit{background:#3A1D10 url(/demo/img/doras/wood-visit.jpg) center/cover;color:var(--cr);padding:70px 0 64px;position:relative;overflow:hidden}
 .dr-visit::after{content:'';position:absolute;right:0;bottom:0;width:min(36%,520px);aspect-ratio:1062/588;background:url(/demo/img/doras/barn.jpg) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:.85;pointer-events:none}
 .dr-visit .dr-kick{color:var(--gd)}
@@ -5922,7 +5932,7 @@ body.t-dr{background:#EFD6B7}
 .dr-foot-in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 .dr-foot b{color:var(--cr);font:800 18px 'Bitter',serif}
 .dr-foot a{color:var(--gd)}
-@media (max-width:900px){.dr-links{display:none}.dr-nav-in{justify-content:space-between;min-height:68px}.dr-brand b{font-size:30px}.dr-brand span{display:none}.dr-logo{width:44px;height:38px}
+@media (max-width:900px){.dr-links{display:none}.dr-track li{flex-basis:210px;margin-right:12px}.dr-ar{display:none}.dr-strip{padding:2px 0 30px}.dr-nav-in{justify-content:space-between;min-height:68px}.dr-brand b{font-size:30px}.dr-brand span{display:none}.dr-logo{width:44px;height:38px}
 .dr-hero{background-position:80% bottom;background-size:auto 100%;padding:36px 0 280px;min-height:0}
 .dr-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(238,213,182,.97) 0,rgba(238,213,182,.93) 48%,rgba(238,213,182,0) 80%);pointer-events:none}
 .dr-b-sm .dr-cn{display:none}
