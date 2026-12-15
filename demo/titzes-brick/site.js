@@ -162,3 +162,18 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
   }
   addEventListener('resize',place); addEventListener('load',place); place();
 })();
+
+/* ---- phone only: tap a merch photo to enlarge ---- */
+(function(){
+  document.addEventListener('click',function(e){
+    if(!window.matchMedia('(max-width:767px)').matches)return;
+    var img=e.target.closest&&e.target.closest('.card .pic img');if(!img)return;
+    var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Enlarged photo');
+    var big=document.createElement('img');big.src=img.currentSrc||img.src;big.alt=img.alt;
+    var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Close photo');x.textContent='×';
+    function close(){lb.remove();document.removeEventListener('keydown',key);}
+    function key(ev){if(ev.key==='Escape')close();}
+    lb.addEventListener('click',close);x.addEventListener('click',close);document.addEventListener('keydown',key);
+    lb.appendChild(big);lb.appendChild(x);document.body.appendChild(lb);x.focus();
+  });
+})();
