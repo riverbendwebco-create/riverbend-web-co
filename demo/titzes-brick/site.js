@@ -144,3 +144,23 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
     host.innerHTML=`<svg viewBox="0 0 ${W+12} ${Fh+P+3}" width="${W+12}" aria-hidden="true" style="overflow:visible"><defs><g id="usf${n}">${src}</g></defs><rect x="0" y="0" width="4.5" height="${Fh+P+3}" fill="#cfc6b0" stroke="#40464a" stroke-width=".6"/><circle cx="2.2" cy="0" r="4.2" fill="#f2a516" stroke="#8a5a08" stroke-width=".6"/>${sl}</svg>`;
   });
 })();
+
+/* place the Everybody Loves Titze's logo centered in the gap between the buttons and the hanging sign, a little above */
+(function(){
+  const logo=document.getElementById('elLogo'); if(!logo) return;
+  const hero=logo.parentElement, cta=hero.querySelector('.cta'), sw=hero.querySelector('.sign-wrap'), hg=hero.querySelector('.hanging');
+  function place(){
+    if(innerWidth<=900){ logo.style.left=logo.style.top=''; logo.style.removeProperty('--elw'); return; }
+    const hr=hero.getBoundingClientRect(), copy=hero.querySelector('.hero-copy');
+    let right=0; copy.querySelectorAll('.btn').forEach(b=>{ right=Math.max(right,b.offsetLeft+b.offsetWidth); });
+    right+=copy.offsetLeft;
+    const lead=copy.querySelector('.lead'); if(lead){ const rg=document.createRange(); rg.selectNodeContents(lead); const cr=copy.getBoundingClientRect(); [].forEach.call(rg.getClientRects(),r=>{ right=Math.max(right,r.right-hr.left); }); }
+    copy.querySelectorAll('h1 span').forEach(sp=>{ const rg=document.createRange(); rg.selectNodeContents(sp); [].forEach.call(rg.getClientRects(),r=>{ right=Math.max(right,r.right-hr.left); }); });
+    const signLeft=sw.offsetLeft+(sw.offsetWidth-hg.offsetWidth)/2;
+    const gap=signLeft-right; if(gap<150){ logo.style.display='none'; return; } logo.style.display='';
+    const w=Math.min(380,gap-84); logo.style.setProperty('--elw',w+'px');
+    const h=w*707/1400, mid=copy.offsetTop+cta.offsetTop+cta.offsetHeight/2;
+    logo.style.left=(right+gap/2-w/2)+'px'; logo.style.top=(mid-h/2-60)+'px';
+  }
+  addEventListener('resize',place); addEventListener('load',place); place();
+})();
