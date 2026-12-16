@@ -2831,7 +2831,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-16chat';
+var BILL_VERSION = '2026-12-16chat2';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -5691,7 +5691,7 @@ var STUDIO_CHAT_V = '2026-12-16a';
 function studioChatKey_(d, me) {
   if (!me || me.role !== 'owner') return { ok: false, error: 'auth', detail: 'Only an owner can save the AI key.' };
   var key = String(d.key || '').trim();
-  if (!/^[A-Za-z0-9_\-]{30,60}$/.test(key)) return { ok: false, error: 'key', detail: 'That does not look like a Gemini API key.' };
+  if (!/^[A-Za-z0-9_.\-]{30,200}$/.test(key)) return { ok: false, error: 'key', detail: 'That does not look like a Gemini API key.' };
   var t = studioGemini_(key, { contents: [{ role: 'user', parts: [{ text: 'Reply with the word ok.' }] }] });
   if (!t.ok) return { ok: false, error: 'key', detail: 'Google did not accept that key (' + (t.detail || t.error) + ').' };
   PropertiesService.getScriptProperties().setProperty('GEMINI_KEY', key);
