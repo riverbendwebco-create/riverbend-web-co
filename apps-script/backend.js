@@ -2831,7 +2831,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-16chat2';
+var BILL_VERSION = '2026-12-16chat3';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -5692,8 +5692,13 @@ function studioChatKey_(d, me) {
   if (!me || me.role !== 'owner') return { ok: false, error: 'auth', detail: 'Only an owner can save the AI key.' };
   var key = String(d.key || '').trim();
   if (!/^[A-Za-z0-9_.\-]{30,200}$/.test(key)) return { ok: false, error: 'key', detail: 'That does not look like a Gemini API key.' };
-  var t = studioGemini_(key, { contents: [{ role: 'user', parts: [{ text: 'Reply with the word ok.' }] }] });
-  if (!t.ok) return { ok: false, error: 'key', detail: 'Google did not accept that key (' + (t.detail || t.error) + ').' };
+  // Quick check: list one model (no AI generation, answers in about a second). AQ. auth keys and AIza keys both use x-goog-api-key.
+  var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { method: 'get', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true });
+  var code = r.getResponseCode();
+  if (code !== 200) {
+    var m = ''; try { m = (JSON.parse(r.getContentText() || '{}').error || {}).message || ''; } catch (e) {}
+    return { ok: false, error: 'key', detail: code === 401 || code === 403 ? 'Google turned that key down (' + code + (m ? ': ' + m.slice(0, 120) : '') + '). In AI Studio, make sure the key is for the Gemini API, then try a new key.' : 'Google did not answer the check (HTTP ' + code + '). Try again in a minute.' };
+  }
   PropertiesService.getScriptProperties().setProperty('GEMINI_KEY', key);
   try { authLog_(me, 'saved the Studio assistant (Gemini) key'); } catch (e) {}
   return { ok: true };

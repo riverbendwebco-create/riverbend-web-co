@@ -20,7 +20,7 @@ const res=(code,j)=>({getResponseCode:()=>code,getContentText:()=>JSON.stringify
 // demo to work on
 // Fake Gemini: a scripted series of replies; records what the server sent
 let script=[], sent=[];
-H.fetch=(u,o)=>{ if(!/generativelanguage/.test(u)) return null; sent.push({u,body:JSON.parse(o.payload),key:o.headers['x-goog-api-key']}); const nx=script.shift(); return nx||res(200,{candidates:[{content:{role:'model',parts:[{text:'ok'}]}}]}); };
+H.fetch=(u,o)=>{ if(!/generativelanguage/.test(u)) return null; sent.push({u,body:o.payload?JSON.parse(o.payload):{},key:o.headers['x-goog-api-key']}); const nx=script.shift(); return nx||res(200,{candidates:[{content:{role:'model',parts:[{text:'ok'}]}}]}); };
 const fc=(name,args)=>res(200,{candidates:[{content:{role:'model',parts:[{functionCall:{name,args}}]}}]});
 const txt=t=>res(200,{candidates:[{content:{role:'model',parts:[{text:t}]}}]});
 r=S(Object.assign({action:'studio_chat',token:O,messages:[{role:'me',text:'hi'}]},T)); ok('No key yet: tells the user (and that only an owner can add it)',r.error==='nokey'&&r.owner===false);

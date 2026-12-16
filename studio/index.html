@@ -2430,6 +2430,7 @@ $('#asBtn').addEventListener('click',()=>asOpen());
 const scEl=$('#sc'), scLog=$('#scLog'); let scHist=[], scBusy=false;
 try{ scHist=JSON.parse(sessionStorage.getItem('rbStudioChat')||'[]').slice(-20); }catch(_){ scHist=[]; }
 function scMsg(who,nodes){ const m=el('div',{class:'as-m '+who}); (Array.isArray(nodes)?nodes:[nodes]).forEach(n=>m.append(typeof n==='string'?document.createTextNode(n):n)); scLog.append(m); scLog.scrollTop=scLog.scrollHeight; return m; }
+function scTimed(p,ms){ return Promise.race([p,new Promise(res=>setTimeout(()=>res({ok:false,error:'timeout'}),ms))]); }
 function scSave(){ try{ sessionStorage.setItem('rbStudioChat',JSON.stringify(scHist.slice(-20))); }catch(_){} }
 function scOpen(){ scEl.classList.remove('hidden'); asClose(); if(!scLog.children.length){ scMsg('bot','Tell me what to change and I will do it. For example:\n- Move Woolly Bear Taphouse to January 12 at 2pm\n- Callback for Alpha Pizza tomorrow at 10\n- Note on Shade Tree: owner is out until Monday\n- What follow-ups do we have this week?'); scHist.forEach(m=>scMsg(m.role==='bot'?'bot':'me',m.text)); } setTimeout(()=>$('#scIn').focus(),50); }
 function scClose(){ scEl.classList.add('hidden'); }
@@ -2439,15 +2440,17 @@ async function scRefresh(){ try{
   if(!$('#callsView').classList.contains('hidden')){ cReload(); return; }
 }catch(_){} }
 function scKeyForm(){ const inp=el('input',{type:'password',placeholder:'Paste the Gemini API key','aria-label':'Gemini API key',autocomplete:'off'});
-  const b=el('button',{type:'button',class:'btn btn-primary btn-sm',onclick:async()=>{ if(!inp.value.trim()) return; b.disabled=true; b.textContent='Checking…'; const r=await api({action:'studio_chat_key',key:inp.value.trim()}); inp.value=''; b.disabled=false; b.textContent='Save key';
-    if(r.ok) scMsg('bot','Connected. Send your message again.'); else scMsg('bot',(r&&r.detail)||'That key did not work.'); }},document.createTextNode('Save key'));
+  const b=el('button',{type:'button',class:'btn btn-primary btn-sm',onclick:async()=>{ if(!inp.value.trim()||b.disabled) return; b.disabled=true; b.textContent='Checking with Google…';
+    const r=await scTimed(api({action:'studio_chat_key',key:inp.value.trim()}),30000); b.disabled=false; b.textContent='Save key';
+    if(r.ok){ inp.value=''; scMsg('bot','Connected. Send your message again.'); } else scMsg('bot',r.error==='timeout'?'Google is taking too long to answer. Tap Save key again in a moment.':r.error==='network'?'Could not reach the server. Check your connection and try again.':(r.detail||'That key did not work.')); }},document.createTextNode('Save key'));
   return el('div',{class:'as-key'},el('span',{text:'Get a free key at aistudio.google.com/apikey (sign in with the Riverbend Google account, then Create API key). Paste it here once. It is stored on the server only.'}),inp,b); }
 async function scSend(text){
   if(scBusy) return; scBusy=true; scMsg('me',text); scHist.push({role:'me',text}); scSave();
   const t=scMsg('bot typing',[el('div',{class:'spin'}),'Working on it…']);
   const n=new Date(), pad=x=>String(x).padStart(2,'0');
-  let r; try{ r=await api({action:'studio_chat',messages:scHist.slice(-12),today:n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate()),hm:pad(n.getHours())+':'+pad(n.getMinutes())}); }catch(e){ r={ok:false}; }
+  let r; try{ r=await scTimed(api({action:'studio_chat',messages:scHist.slice(-12),today:n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate()),hm:pad(n.getHours())+':'+pad(n.getMinutes())}),90000); }catch(e){ r={ok:false}; }
   t.remove(); scBusy=false;
+  if(r&&r.error==='timeout'){ scHist.pop(); scSave(); scMsg('bot','That is taking too long. Check the calendar in a minute to see if it went through, or try again.'); return; }
   if(r&&r.ok){ scMsg('bot',r.reply); scHist.push({role:'bot',text:r.reply}); scSave(); if(r.changed&&r.changed.length){ toast(r.changed.length===1?'1 change saved':r.changed.length+' changes saved'); scRefresh(); } return; }
   scHist.pop(); scSave();
   if(r&&r.error==='nokey'){ if(r.owner) scMsg('bot',['The assistant needs a free Google Gemini key before it can work.',scKeyForm()]); else scMsg('bot','The assistant is not connected yet. Ask Kruz or Ray to add the free AI key.'); return; }
