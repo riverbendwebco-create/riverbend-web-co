@@ -770,6 +770,8 @@ textarea.d-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
         <div class="d-sidescroll">
           <div class="d-sec">Workspace</div>
           <nav id="wsNav" class="d-nav"></nav>
+          <div class="d-sec d-sec2">Follow-ups <button type="button" class="d-clear" id="fuClear" hidden>Clear</button></div>
+          <nav id="fuNav" class="d-nav" aria-label="Follow-ups"></nav>
           <div class="d-sec d-sec2">States <button type="button" class="d-clear" id="stClear" hidden>Clear</button></div>
           <div class="d-ssearch" id="stSearchBox" hidden><input class="d-in" id="stSearch" type="search" placeholder="Search states" aria-label="Search states"></div>
           <nav id="stNav" class="d-nav d-states"></nav>
@@ -777,6 +779,7 @@ textarea.d-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
       </aside>
       <div class="d-scrim" id="dScrim"></div>
       <div class="d-work" id="dWork">
+        <div id="dDue" class="c-due hidden"></div>
         <div class="d-stats" id="dStats" role="group" aria-label="Pipeline overview"></div>
         <div class="d-tb" id="dTb">
           <button type="button" class="d-ib" id="sideBtn" aria-label="Show or hide the sidebar" aria-expanded="true"><svg width="18" height="18"><use href="#i-menu"/></svg></button>
@@ -1174,14 +1177,31 @@ function prep(d){
   d._upd=+new Date(d.updated)||0; d._cre=+new Date(d.created)||d._upd;
   const u=d.updates, last=u&&u.recent&&u.recent.length?u.recent[u.recent.length-1]:null; d._note=last;
   d._hay=[d.name,d.city,d._st,d.category,d._type,last&&last.text,u&&u.recent&&u.recent.map(m=>m.text).join(' ')].filter(Boolean).join(' ').toLowerCase();
+  d._fuNote=null; if(!(d.followUp&&d.followUp.date)&&u&&u.recent){ for(let i=u.recent.length-1;i>=0;i--){ const f=noteFollow(u.recent[i]); if(f){ d._fuNote=f; break; } } }
+  d._fu=(d.followUp&&d.followUp.date)?d.followUp:d._fuNote;
   return d;
+}
+/* Owen writes dates in his notes ("call back 12/18 2pm"). Like the Calls tab, the newest date on or after the day the note was written
+   becomes the follow-up when none is set; older dates in a note are history. */
+function noteFollow(m){
+  const txt=String(m&&m.text||''), wrote=m&&m.t?new Date(m.t):new Date(); if(isNaN(wrote)) return null;
+  const pad=n=>String(n).padStart(2,'0'), wd=wrote.getFullYear()+'-'+pad(wrote.getMonth()+1)+'-'+pad(wrote.getDate());
+  const re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g; let x, best=null;
+  while((x=re.exec(txt))){ const mo=+x[1], dd=+x[2]; let y=x[3]?+x[3]:wrote.getFullYear(); if(y<100) y+=2000;
+    if(mo<1||mo>12||dd<1||dd>31) continue; const dt=new Date(y,mo-1,dd); if(dt.getMonth()!==mo-1) continue;
+    let iso=y+'-'+pad(mo)+'-'+pad(dd); if(!x[3]&&iso<wd&&(wrote-dt)>60*864e5) iso=(y+1)+iso.slice(4); // "1/5" written in December means next January
+    if(iso>=wd&&(!best||iso>best)) best=iso; }
+  if(!best) return null;
+  const tm=/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i.exec(txt); let time='';
+  if(tm){ let h=(+tm[1])%12; if(/pm/i.test(tm[3])) h+=12; time=pad(h)+':'+(tm[2]||'00'); }
+  return {date:best,time,note:txt.slice(0,300),fromNote:true,by:m.name||''};
 }
 function nowParts(){
   const f=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
   const g=t=>f.find(p=>p.type===t).value; return {date:g('year')+'-'+g('month')+'-'+g('day'),time:g('hour')+':'+g('minute')};
 }
 function fuState(d){
-  const f=d.followUp; if(!f||!f.date) return 'none';
+  const f=d._fu; if(!f||!f.date) return 'none';
   const n=nowParts();
   if(f.date<n.date||(f.date===n.date&&f.time&&f.time<n.time)) return 'overdue';
   return f.date===n.date?'today':'upcoming';
@@ -1244,7 +1264,7 @@ function match(d,skip){
   if(skip!=='state'&&FILT.state&&d._st!==FILT.state) return false;
   if(FILT.cat&&d._type!==FILT.cat) return false;
   if(FILT.asg){ if(FILT.asg==='_none'){ if(d.assignee) return false; } else if(d.assignee!==FILT.asg) return false; }
-  if(FILT.fu){ const s=fuState(d); if(FILT.fu==='none'?s!=='none':FILT.fu==='due'?s!=='today':FILT.fu==='over'?s!=='overdue':s!=='upcoming') return false; }
+  if(skip!=='fu'&&FILT.fu){ const s=fuState(d); if(FILT.fu==='none'?s!=='none':FILT.fu==='due'?s!=='today':FILT.fu==='over'?s!=='overdue':s!=='upcoming') return false; }
   if(FILT.q){ const q=FILT.q.toLowerCase(); if(!q.split(/\s+/).every(w=>d._hay.includes(w)||staffName(d.assignee).toLowerCase().includes(w))) return false; }
   return true;
 }
@@ -1254,7 +1274,7 @@ function sorted(list){
   const f={upd:(a,b)=>(a._upd-b._upd)*m||nm(a,b),cre:(a,b)=>(a._cre-b._cre)*m||nm(a,b),name:(a,b)=>nm(a,b)*m,
     state:(a,b)=>(a._st===UNK?'~':a._st).localeCompare(b._st===UNK?'~':b._st)*m||nm(a,b),
     status:(a,b)=>(ST_ORDER.indexOf(stOf(a))-ST_ORDER.indexOf(stOf(b)))*m||nm(a,b),
-    fu:(a,b)=>{ const x=a.followUp?a.followUp.date+(a.followUp.time||'00:00'):'~', y=b.followUp?b.followUp.date+(b.followUp.time||'00:00'):'~'; return x.localeCompare(y)*m||nm(a,b); }}[k]||nm;
+    fu:(a,b)=>{ const x=a._fu?a._fu.date+(a._fu.time||'00:00'):'~', y=b._fu?b._fu.date+(b._fu.time||'00:00'):'~'; return x.localeCompare(y)*m||nm(a,b); }}[k]||nm;
   return list.slice().sort(f);
 }
 const filtersOn=()=>!!(FILT.q||FILT.status||FILT.state||FILT.cat||FILT.asg||FILT.fu);
@@ -1273,6 +1293,15 @@ function renderSide(){
   if(FILT.state&&!by[FILT.state]) items.push(navBtn(FILT.state,0,true,()=>{}));
   if(q&&items.length===1) items.push(el('div',{class:'d-none',text:'No states match.'}));
   $('#stNav').replaceChildren(...items); $('#stClear').hidden=!FILT.state;
+  // Follow-ups, the same queues as the Calls tab (Won and Lost demos are left out)
+  const open=demos.filter(d=>match(d,'fu')&&stOf(d)!=='Won'&&stOf(d)!=='Lost'), cnt=k=>open.filter(d=>fuState(d)===k).length;
+  const fq=[['over','Overdue','overdue'],['due','Due Today','today'],['up','Upcoming','upcoming'],['none','No Follow-up','none']];
+  $('#fuNav').replaceChildren(...fq.map(([k,l,s])=>navBtn(l,cnt(s),FILT.fu===k,()=>{ FILT.fu=FILT.fu===k?'':k; if(FILT.fu==='up'&&PREF.sort.split(':')[0]!=='fu') PREF.sort='fu:1'; shown=Object.assign({},SHOW); render(); if(MOB()) setSide(false); })));
+  $('#fuClear').hidden=!FILT.fu;
+  const nO=cnt('overdue'), nT=cnt('today'), due=$('#dDue');
+  if(!nO&&!nT) due.className='c-due hidden';
+  else { due.className='c-due'+(nO?' over':''); due.replaceChildren(el('span',{text:(nO?nO+' overdue follow-up'+(nO===1?'':'s'):'')+(nO&&nT?' and ':'')+(nT?nT+' due today':'')}),
+    el('button',{class:'btn btn-ghost',type:'button',onclick:()=>{ FILT.fu=nO?'over':'due'; PREF.sort='fu:1'; shown=Object.assign({},SHOW); render(); }},document.createTextNode(nO?'Show overdue':'Show due today'))); }
 }
 function statDefs(){
   const c=k=>demos.filter(d=>stOf(d)===k).length;
@@ -1335,7 +1364,7 @@ function stSelect(d){
   const s=el('select',{class:'d-st st-'+stOf(d),'aria-label':'Status for '+(d.name||'this demo'),onclick:e=>e.stopPropagation(),onkeydown:e=>e.stopPropagation(),onchange:e=>setStatus(d,e.target.value)},ST_ORDER.map(x=>el('option',{value:x,text:stLabel(x)}))); s.value=stOf(d); return s;
 }
 function stBadge(d){ return el('span',{class:'d-badge st-'+stOf(d),text:stLabel(stOf(d))}); }
-function fuChip(d){ const s=fuState(d); if(s==='none'||stOf(d)==='Won'||stOf(d)==='Lost') return null; return el('span',{class:'d-fu '+s,title:(d.followUp.note?d.followUp.note+' · ':'')+'Follow-up '+fuText(d.followUp)},s==='overdue'?'Overdue · ':s==='today'?'Today · ':'',fuText(d.followUp)); }
+function fuChip(d){ const s=fuState(d); if(s==='none'||stOf(d)==='Won'||stOf(d)==='Lost') return null; const f=d._fu; return el('span',{class:'d-fu '+s,title:(f.fromNote?'From a note'+(f.by?' by '+f.by:'')+': ':'')+(f.note?f.note+' · ':'')+'Follow-up '+fuText(f)},s==='overdue'?'Overdue · ':s==='today'?'Today · ':'',fuText(f)); }
 function noteLine(d){ const n=d._note; if(!n) return null; return (n.name?n.name.split(' ')[0]+': ':'')+String(n.text||'').replace(/\s+/g,' ').trim(); }
 function openRow(d,e){ if(e.target.closest('button,select,a,input,textarea,[data-act]')) return; openPanel(d.slug); }
 function rowKey(d,e){ if((e.key==='Enter'||e.key===' ')&&e.target===e.currentTarget){ e.preventDefault(); openPanel(d.slug); } }
@@ -1490,15 +1519,19 @@ function renderPanel(){
 const field=(l,v,href)=>v?el('div',{class:'d-f'},el('dt',{text:l}),el('dd',null,href?el('a',{href,target:'_blank',rel:'noopener',text:v}):document.createTextNode(v))):null;
 function tabOverview(d){
   const x=P.demo, pv=(x&&x.private)||{};
-  const fu=d.followUp||null, fs=fuState(d);
+  const fu=d._fu||null, fs=fuState(d);
   const asgSel=el('select',{class:'d-in',id:'pAsg','aria-label':'Assigned team member',onchange:e=>saveMeta(d,{assignee:e.target.value})});
   const opts=[['','Unassigned']]; (isOwner()?staff:staff.filter(s=>updMe&&s.email===updMe.email)).forEach(s=>opts.push([s.email,s.name+(updMe&&s.email===updMe.email?' (me)':'')]));
   if(d.assignee&&!opts.some(o=>o[0]===d.assignee)) opts.push([d.assignee,staffName(d.assignee)]);
   asgSel.replaceChildren(...opts.map(([v,l])=>opt(v,l))); asgSel.value=d.assignee||''; if(!updMe) asgSel.disabled=true;
   const fd=el('input',{class:'d-in',id:'fuD',type:'date',value:fu?fu.date:'','aria-label':'Follow-up date'}), ft=el('input',{class:'d-in',id:'fuT',type:'time',value:fu&&fu.time||'','aria-label':'Follow-up time (optional)'});
   const fn=el('textarea',{class:'d-in',id:'fuN',rows:'2',maxlength:'300',placeholder:'What to do or say on the follow-up','aria-label':'Follow-up instructions'}); fn.value=fu&&fu.note||'';
+  const pad=n=>String(n).padStart(2,'0'), isoOf=t=>t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+  const qd=(label,fn2)=>el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>{ const t=fn2(new Date()); fd.value=isoOf(t); if(!ft.value) ft.value='09:00'; }},document.createTextNode(label));
+  const quick=el('div',{class:'d-btns',style:'margin:0 0 8px'},qd('Tomorrow',t=>{ t.setDate(t.getDate()+1); return t; }),
+    qd('Next business day',t=>{ do{ t.setDate(t.getDate()+1); }while(t.getDay()===0||t.getDay()===6); return t; }),qd('Next week',t=>{ t.setDate(t.getDate()+7); return t; }),qd('In 2 weeks',t=>{ t.setDate(t.getDate()+14); return t; }));
   const save=el('button',{type:'button',class:'btn btn-primary btn-sm',onclick:async e=>{ if(!fd.value){ fd.focus(); toast('Pick a follow-up date first.',true); return; } e.currentTarget.disabled=true; await saveMeta(d,{followUp:{date:fd.value,time:ft.value,note:fn.value}}); }},document.createTextNode('Save follow-up'));
-  const clr=fu?el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>saveMeta(d,{followUp:null})},document.createTextNode('Clear')):null;
+  const clr=fu&&!fu.fromNote?el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>saveMeta(d,{followUp:null})},document.createTextNode('Clear')):null;
   const ph=x&&x.phone, em=x&&x.email, web=x&&x.website, adr=x&&[x.address,x.city].filter(Boolean).join(', ');
   return el('div',null,
     P.err?el('div',{class:'d-warn',text:P.err}):null,
@@ -1506,10 +1539,10 @@ function tabOverview(d){
       el('dl',{class:'d-fl'},
         el('div',{class:'d-f'},el('dt',{text:'Status'}),el('dd',null,stBadge(d))),
         el('div',{class:'d-f'},el('dt',{text:'Assigned to'}),el('dd',null,asgSel)),
-        el('div',{class:'d-f'},el('dt',{text:'Next follow-up'}),el('dd',null,fu?el('span',{class:'d-fu '+(fs==='none'?'':fs)},(fs==='overdue'?'Overdue · ':fs==='today'?'Today · ':'')+fuText(fu)):el('span',{class:'dash-',text:'None scheduled'}))))),
+        el('div',{class:'d-f'},el('dt',{text:'Next follow-up'}),el('dd',null,fu?el('span',{class:'d-fu '+(fs==='none'?'':fs)},(fs==='overdue'?'Overdue · ':fs==='today'?'Today · ':'')+fuText(fu)+(fu.fromNote?' (from a note)':'')):el('span',{class:'dash-',text:'None scheduled'}))))),
     el('div',{class:'d-card'},el('h3',{text:'Follow-up reminder'}),
-      el('p',{class:'d-help',text:'An internal reminder for the team. Nothing is sent to the business.'}),
-      el('div',{class:'d-two'},fd,ft),fn,el('div',{class:'d-btns'},save,clr)),
+      el('p',{class:'d-help',text:fu&&fu.fromNote?'This date was read from a note'+(fu.by?' by '+fu.by:'')+'. Save it to keep it, or pick another date. Nothing is sent to the business.':'An internal reminder for the team. Nothing is sent to the business.'}),
+      quick,el('div',{class:'d-two'},fd,ft),fn,el('div',{class:'d-btns'},save,clr)),
     el('div',{class:'d-card'},el('h3',{text:'Business'}),
       !x&&!P.err?el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading…')):
       el('dl',{class:'d-fl'},field('Address',adr),field('Phone',ph,ph?'tel:'+String(ph).replace(/[^\d+]/g,''):''),field('Email',em,em?'mailto:'+em:''),field('Website',web,/^https?:\/\//i.test(web||'')?web:''),
@@ -1571,6 +1604,7 @@ $('#q').addEventListener('input',e=>{ clearTimeout(qT); qT=setTimeout(()=>{ FILT
 $('#fSort').addEventListener('change',e=>{ PREF.sort=e.target.value; savePref(); render(); });
 $('#clearF').addEventListener('click',clearFilters);
 $('#stClear').addEventListener('click',()=>{ FILT.state=''; render(); });
+$('#fuClear').addEventListener('click',()=>{ FILT.fu=''; render(); });
 $('#stSearch').addEventListener('input',renderSide);
 $$('#viewSw button').forEach(b=>b.addEventListener('click',()=>{ PREF.mode=b.dataset.v; savePref(); shown=Object.assign({},SHOW); render(); }));
 $('#sideBtn').addEventListener('click',()=>{ const on=$('#listView').classList.contains('side-off'); if(MOB()){ $('#listView').classList.toggle('side-open',on); $('#listView').classList.toggle('side-off',!on); $('#sideBtn').setAttribute('aria-expanded',on?'true':'false'); } else setSide(on); });
