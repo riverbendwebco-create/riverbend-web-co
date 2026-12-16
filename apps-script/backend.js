@@ -654,7 +654,8 @@ function listDemos_() {
   return sh.getRange(2, 1, last - 1, 7).getValues().map(function (r) {
     var cat = '', pv = {}; try { var j = JSON.parse(r[6] || '{}') || {}; cat = String(j.category || '').slice(0, 60); pv = j.private || {}; } catch (e) {}
     return { slug: r[0], name: r[1], style: r[2], city: r[3], status: r[4], updated: r[5] ? new Date(r[5]).toISOString() : '', category: cat,
-      assignee: String(pv.assignee || ''), followUp: pv.followUp || null, created: String(pv.created || '') };
+      assignee: String(pv.assignee || ''), followUp: pv.followUp || null, created: String(pv.created || ''),
+      pnote: /\b\d{1,2}\/\d{1,2}\b/.test(String(pv.notes || '')) ? String(pv.notes).slice(0, 600) : '' }; // internal notes, only when they hold a date (calendar)
   }).filter(function (r) { return r.slug; }).sort(function (a, b) { return a.updated < b.updated ? 1 : -1; });
 }
 
@@ -785,11 +786,13 @@ function demoUpdatesAll_() {
 function demoUpdateCounts_(demos) {
   try {
     var by = {};
-    demoUpdatesAll_().forEach(function (u) { var b = by[u.slug] = by[u.slug] || { n: 0, last: null, recent: [] }; b.n++; b.last = u; b.recent.push(u); if (b.recent.length > 3) b.recent.shift(); });
+    demoUpdatesAll_().forEach(function (u) { var b = by[u.slug] = by[u.slug] || { n: 0, last: null, recent: [], dated: [] }; b.n++; b.last = u; b.recent.push(u); if (b.recent.length > 3) b.recent.shift();
+      if (/\b\d{1,2}\/\d{1,2}\b/.test(u.text)) { b.dated.push(u); if (b.dated.length > 25) b.dated.shift(); } }); // every note with a date in it, for the Studio calendar
     (demos || []).forEach(function (d) {
       var b = by[d.slug];
       if (b) d.updates = { n: b.n, t: b.last.t, name: b.last.name, role: b.last.role,
-        recent: b.recent.map(function (u) { return { t: u.t, name: u.name, role: u.role, text: String(u.text).slice(0, 600) }; }) };
+        recent: b.recent.map(function (u) { return { t: u.t, name: u.name, role: u.role, text: String(u.text).slice(0, 600) }; }),
+        dated: b.dated.map(function (u) { return { t: u.t, name: u.name, text: String(u.text).slice(0, 300) }; }) };
     });
   } catch (e) { console.error(e); }
   return demos;

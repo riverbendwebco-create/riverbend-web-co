@@ -715,7 +715,7 @@ main:has(#calView:not(.hidden)){max-width:none}
 .cal-n{font-size:.8rem;font-weight:800;color:var(--ink)}
 .cal-day.today .cal-n{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--blue);color:#fff;border-radius:4px}
 .cal-it{display:block;width:100%;text-align:left;font:inherit;font-size:.74rem;font-weight:700;line-height:1.25;padding:3px 6px;border-radius:4px;border:0;cursor:pointer;background:#E0F2FE;color:#075985;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cal-it.overdue{background:#FEE2E2;color:#991B1B}.cal-it.today{background:#FEF3C7;color:#92400E}
+.cal-it.overdue{background:#FEE2E2;color:#991B1B}.cal-it.noted{background:#F1F5F9;color:#475569;font-weight:600}.cal-it.today{background:#FEF3C7;color:#92400E}
 .cal-it:hover{filter:brightness(.96)}
 .cal-more{font-size:.72rem;font-weight:700;color:var(--blue);background:none;border:0;cursor:pointer;text-align:left;padding:0 4px}
 .cal-list{display:grid;gap:14px}
@@ -1221,12 +1221,27 @@ function prep(d){
   d._upd=+new Date(d.updated)||0; d._cre=+new Date(d.created)||d._upd;
   const u=d.updates, last=u&&u.recent&&u.recent.length?u.recent[u.recent.length-1]:null; d._note=last;
   d._hay=[d.name,d.city,d._st,d.category,d._type,last&&last.text,u&&u.recent&&u.recent.map(m=>m.text).join(' ')].filter(Boolean).join(' ').toLowerCase();
-  d._fuNote=null; if(!(d.followUp&&d.followUp.date)&&u&&u.recent){ for(let i=u.recent.length-1;i>=0;i--){ const f=noteFollow(u.recent[i]); if(f){ d._fuNote=f; break; } } }
+  // every note that mentions a date: activity notes (all of them, newest last) plus the internal notes field
+  const notes=((u&&(u.dated||u.recent))||[]).slice(); if(d.pnote) notes.unshift({t:d.updated||d.created,name:'Internal notes',text:d.pnote,internal:true});
+  notes.sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+  d._dates=[]; notes.forEach(m=>noteDates(m).forEach(x=>d._dates.push(x)));
+  d._fuNote=null; if(!(d.followUp&&d.followUp.date)){ for(let i=notes.length-1;i>=0;i--){ const f=noteFollow(notes[i]); if(f){ d._fuNote=f; break; } } }
   d._fu=(d.followUp&&d.followUp.date)?d.followUp:d._fuNote;
   return d;
 }
 /* Owen writes dates in his notes ("call back 12/18 2pm"). Like the Calls tab, the newest date on or after the day the note was written
    becomes the follow-up when none is set; older dates in a note are history. */
+/* Every m/d date written in a note, on its real day (for the calendar), with the note's time if it has one. */
+function noteDates(m){
+  const txt=String(m&&m.text||''), wrote=m&&m.t?new Date(m.t):new Date(); if(isNaN(wrote)) return [];
+  const pad=n=>String(n).padStart(2,'0'), out=[], re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g; let x;
+  const tm=/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i.exec(txt); let time=''; if(tm){ let h=(+tm[1])%12; if(/pm/i.test(tm[3])) h+=12; time=pad(h)+':'+(tm[2]||'00'); }
+  while((x=re.exec(txt))){ const mo=+x[1], dd=+x[2]; let y=x[3]?+x[3]:wrote.getFullYear(); if(y<100) y+=2000;
+    if(mo<1||mo>12||dd<1||dd>31) continue; const dt=new Date(y,mo-1,dd); if(dt.getMonth()!==mo-1) continue;
+    let iso=y+'-'+pad(mo)+'-'+pad(dd); if(!x[3]&&(wrote-dt)>60*864e5) iso=(y+1)+iso.slice(4);
+    if(!out.some(o=>o.date===iso)) out.push({date:iso,time,note:txt.slice(0,300),by:m.name||'',internal:!!m.internal}); }
+  return out;
+}
 function noteFollow(m){
   const txt=String(m&&m.text||''), wrote=m&&m.t?new Date(m.t):new Date(); if(isNaN(wrote)) return null;
   const pad=n=>String(n).padStart(2,'0'), wd=wrote.getFullYear()+'-'+pad(wrote.getMonth()+1)+'-'+pad(wrote.getDate());
@@ -2419,16 +2434,19 @@ async function showCal(){
     demos=(r.demos||[]).map(prep); await ensureMe(); }
   calRender();
 }
-function calItems(){ return demos.filter(d=>d._fu&&d._fu.date&&stOf(d)!=='Won'&&stOf(d)!=='Lost').map(d=>({d,f:d._fu,s:fuState(d)}))
-  .sort((a,b)=>(a.f.date+(a.f.time||'00:00')).localeCompare(b.f.date+(b.f.time||'00:00'))||(a.d.name||'').localeCompare(b.d.name||'')); }
+function calItems(all){
+  const out=[]; demos.forEach(d=>{ const st=stOf(d), done=st==='Won'||st==='Lost';
+    if(d._fu&&d._fu.date&&!done) out.push({d,f:d._fu,s:fuState(d)});
+    if(all) (d._dates||[]).forEach(x=>{ if(d._fu&&x.date===d._fu.date&&!done) return; out.push({d,f:x,s:'noted'}); }); });
+  return out.sort((a,b)=>(a.f.date+(a.f.time||'00:00')).localeCompare(b.f.date+(b.f.time||'00:00'))||(a.d.name||'').localeCompare(b.d.name||'')); }
 function calTime(f){ if(!f.time) return ''; const [h,mi]=f.time.split(':').map(Number); return new Date(2000,0,1,h,mi).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }
 async function calOpen(slug){ await showList(); openPanel(slug,'overview'); }
 function calRender(){
-  const items=calItems(), iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'), today=iso(new Date());
+  const items=calItems(false), every=calItems(true), iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'), today=iso(new Date());
   $('#calVM').setAttribute('aria-pressed',CAL.view==='month'); $('#calVL').setAttribute('aria-pressed',CAL.view==='list');
   const nO=items.filter(x=>x.s==='overdue').length, nT=items.filter(x=>x.s==='today').length, due=$('#calDue');
-  if(!nO&&!nT) due.className='c-due hidden'; else { due.className='c-due'+(nO?' over':''); due.replaceChildren(el('span',{text:(nO?nO+' overdue':'')+(nO&&nT?' and ':'')+(nT?nT+' due today':'')+'. Overdue follow-ups stay listed under today until you pick a new date.'})); }
-  $('#calSub').textContent=items.length+' business'+(items.length===1?'':'es')+' with a follow-up date, from the Demos tab and the dates in notes.';
+  if(!nO&&!nT) due.className='c-due hidden'; else { due.className='c-due'+(nO?' over':''); due.replaceChildren(el('span',{text:(nO?nO+' overdue':'')+(nO&&nT?' and ':'')+(nT?nT+' due today':'')+'. Pick a new date on each one once you reach out.'})); }
+  $('#calSub').textContent=items.length+' upcoming or overdue follow-up'+(items.length===1?'':'s')+'. Gray entries are other dates written in notes.';
   const tip=x=>x.d.name+(x.f.time?' · '+calTime(x.f):'')+(x.d.assignee?' · '+staffName(x.d.assignee):'')+(x.f.note?' · '+x.f.note:'')+(x.f.fromNote?' (from a note)':'');
   const body=$('#calBody');
   if(CAL.view==='list'){
@@ -2442,7 +2460,7 @@ function calRender(){
     return;
   }
   const y=CAL.m.getFullYear(), m=CAL.m.getMonth(), start=new Date(y,m,1-new Date(y,m,1).getDay()), by={};
-  items.forEach(x=>{ const k=x.s==='overdue'?today:x.f.date; (by[k]=by[k]||[]).push(x); });
+  every.forEach(x=>{ (by[x.f.date]=by[x.f.date]||[]).push(x); });
   const cells=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(t=>el('div',{class:'cal-dow',text:t}));
   for(let i=0;i<42;i++){ const t=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i), k=iso(t), list=by[k]||[];
     if(i===35&&t.getMonth()!==m) break;
