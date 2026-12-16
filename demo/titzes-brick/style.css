@@ -1112,3 +1112,17 @@ nav>.nav-el{display:block!important;position:static;flex:1 1 0;min-width:0;heigh
 }
 @media(max-width:700px){#menu .tabs:has([data-t^="sp-"]){flex-wrap:nowrap;gap:.25rem}#menu .tabs:has([data-t^="sp-"]) button{flex:1 1 0;min-width:0;padding:.3rem 0;font-size:1.05rem;text-align:center}}
 @media(max-width:700px){#menu .tabs:has([data-t^="sp-"]){grid-template-columns:repeat(7,1fr)!important;gap:4px!important}#menu .tabs:has([data-t^="sp-"]) button{min-height:40px;font-size:.95rem!important;padding:0!important}}
+
+/* ---- pizza tab, special photo slots, anchors ---- */
+#menu{scroll-margin-top:84px}
+#menu .pz{grid-column:1/-1}
+#menu .pz-top{grid-column:1/-1;text-align:center;color:#fffdf4bb;margin-top:.4rem}
+#menu .sp-w{display:grid;grid-template-columns:1fr 17rem;gap:1.2rem;align-items:center}
+#menu .sp-ph{margin:0;border:2px solid #f4f1e655;border-radius:3px;overflow:hidden;aspect-ratio:4/3;background:#0003;position:relative}
+#menu .sp-ph img{display:block;width:100%;height:100%;object-fit:cover}
+#menu .sp-ph figcaption{display:none}
+#menu .sp-ph.empty{border-style:dashed;display:flex;align-items:center;justify-content:center;text-align:center}
+#menu .sp-ph.empty figcaption{display:block;padding:.6rem;font-size:1.05rem;color:#fffdf488}
+@media(max-width:700px){#menu .sp-w{grid-template-columns:1fr}#menu .sp-ph{aspect-ratio:16/9}#menu .sp-ph.empty{aspect-ratio:auto;min-height:64px}}
+#menu{padding-top:2.5rem;padding-bottom:3rem;scroll-margin-top:72px}
+@media(max-width:700px){#menu{padding-top:1.4rem;padding-bottom:2rem;scroll-margin-top:64px}}
