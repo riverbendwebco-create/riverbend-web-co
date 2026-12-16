@@ -17585,6 +17585,7 @@ function abAuto(C){
   const rv=C.reviews; let reviews=null;
   if(rv.length){ let ri=0; const per=()=>innerWidth<760?1:3;
     const track=h('div',{class:'ab-revs'});
+    const put=(el,...k)=>el.replaceChildren(...k.flat(9).filter(x=>x!=null&&x!==false));
     const draw=()=>{ const n=per(); put(track,...Array.from({length:Math.min(n,rv.length)},(_,k)=>rv[(ri+k)%rv.length]).map(r=>h('figure',{class:'ab-rev'},h('div',{class:'ab-rev-h'},h('span',{class:'ab-stars','aria-label':(r.stars||5)+' stars'},[0,1,2,3,4].slice(0,r.stars||5).map(()=>abI('star'))),abI('quote')),h('blockquote',null,short(r.text,260)),h('figcaption',null,h('span',{class:'ab-av'},r.name.trim()[0]),h('span',null,r.name,h('small',null,C.reviewsSource?C.reviewsSource+' review':'Customer review')))))); };
     draw(); let rt=setInterval(()=>{ if(!track.isConnected) return; ri=(ri+1)%rv.length; draw(); },5000); const restart=()=>{ clearInterval(rt); rt=setInterval(()=>{ if(!track.isConnected) return; ri=(ri+1)%rv.length; draw(); },5000); };
     reviews=h('section',{class:'ab-sec ab-light',id:'ab-reviews'},h('div',{class:'ab-w'},h('h2',{class:'ab-h2'},'Customer reviews'),h('p',{class:'ab-mut'},C.reviewsSource==='Google'?'5-star reviews from drivers on Google.':'What drivers say about '+name+'.'),
