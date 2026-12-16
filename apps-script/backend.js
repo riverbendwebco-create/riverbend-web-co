@@ -85,6 +85,7 @@ function doPost(e) {
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.action === 'version') return json_({ ok: true, billing: BILL_VERSION, restaurant: REST_V, book: BOOK_V });
+  if (p.action === 'cal') { try { return calFeedGet_(p.k); } catch (ec) { console.error(ec); return ContentService.createTextOutput('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Riverbend Web Co.//Studio Calendar//EN\r\nEND:VCALENDAR\r\n').setMimeType(ContentService.MimeType.ICAL); } }
   if (p.action === 'book_taken') { try { return json_(bookTaken_()); } catch (eb) { console.error(eb); return json_({ ok: false, error: 'server' }); } }
   if (p.action === 'unsub') { try { return json_(outUnsub_(String(p.t || ''))); } catch (eu) { console.error(eu); return json_({ ok: false, error: 'server' }); } }
   if (p.action === 'demo_view') { try { return json_(demoView_(String(p.slug || ''), String(p.dev || ''), p)); } catch (ev) { console.error(ev); return json_({ ok: false }); } }
@@ -475,6 +476,7 @@ function studio_(d) {
     case 'calls_calendar': return callsCalendar_(d);
     case 'studio_chat': return studioChat_(d, me);
     case 'studio_chat_key': return studioChatKey_(d, me);
+    case 'cal_feed': return calFeedLink_(d, me);
     case 'calls_get': return callsGet_(d, me);
     case 'calls_update': return callsUpdate_(d, me);
     case 'calls_follow': return callsFollow_(d, me);
@@ -2831,7 +2833,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-16chat3';
+var BILL_VERSION = '2026-12-16cal1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -4298,7 +4300,7 @@ var AUTH_SEED = [
 var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, demo_meta: 1, staff_list: 1, agreement_status: 1, scan: 1, image: 1, logout: 1,
   leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1, sales_customers: 1, updates_list: 1, updates_add: 1,
   calls_list: 1, calls_add: 1, calls_log: 1, calls_dial: 1, calls_sync: 1, calls_remove: 1, calls_note: 1, calls_query: 1, calls_get: 1, calls_update: 1, calls_follow: 1, calls_dnc: 1, calls_reserve: 1,
-  calls_bulk: 1, calls_calendar: 1, studio_chat: 1, studio_chat_key: 1, calls_demo_check: 1, calls_demo_link: 1, calls_perf: 1, calls_goals: 1, calls_goals_set: 1, calls_script: 1, calls_script_set: 1 };
+  calls_bulk: 1, calls_calendar: 1, studio_chat: 1, studio_chat_key: 1, cal_feed: 1, calls_demo_check: 1, calls_demo_link: 1, calls_perf: 1, calls_goals: 1, calls_goals_set: 1, calls_script: 1, calls_script_set: 1 };
 
 function authProps_() { return PropertiesService.getScriptProperties(); }
 function authUsers_() { try { return JSON.parse(authProps_().getProperty('AUTH_USERS') || '{}'); } catch (e) { return {}; } }
@@ -5799,3 +5801,103 @@ function studioChat_(d, me) {
   return { ok: true, reply: 'I made the changes I could. Check the calendar to confirm.', changed: changed };
 }
 
+
+/* ---------- Phone calendar feed (Studio Calendar on iPhone / any calendar app) ----------
+   Each signed-in person gets a private link (cal_feed). Their phone subscribes to it and shows every
+   calendar item (demo follow-ups, callbacks, dates written in notes) with an alert 30 minutes before.
+   Items without a time are all-day with an alert at 8:30 AM that day. Only a hash of the link's key is
+   stored (Script Property CAL_FEEDS, email -> hash). "New link" replaces it; disabled accounts get nothing. */
+var CAL_TZ = 'America/Chicago';
+function calFeedLink_(d, me) {
+  var p = PropertiesService.getScriptProperties(), all = {}; try { all = JSON.parse(p.getProperty('CAL_FEEDS') || '{}'); } catch (e) {}
+  var key = '';
+  if (d.reset || !all[me.email]) {
+    for (var i = 0; i < 2; i++) key += Utilities.getUuid().replace(/-/g, '');
+    all[me.email] = sha256Hex_('cal:' + key); p.setProperty('CAL_FEEDS', JSON.stringify(all));
+    authLog_(me, d.reset ? 'made a new phone calendar link' : 'made a phone calendar link');
+    return { ok: true, key: key };
+  }
+  return { ok: true, has: true }; // a link exists; only its hash is kept, so the page asks for a new one to show it again
+}
+function calFeedUser_(key) {
+  if (!/^[a-f0-9]{64}$/.test(key)) return null;
+  var all = {}; try { all = JSON.parse(PropertiesService.getScriptProperties().getProperty('CAL_FEEDS') || '{}'); } catch (e) {}
+  var h = sha256Hex_('cal:' + key), users = authUsers_();
+  for (var em in all) if (all[em] === h) { var u = users[em]; return u && u.status === 'active' ? u : null; }
+  return null;
+}
+function calNoteDates_(m, latestOnly) {
+  var txt = String(m && m.text || ''), wrote = m && m.t ? new Date(m.t) : new Date(); if (isNaN(wrote)) return [];
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; }, wd = wrote.getFullYear() + '-' + pad(wrote.getMonth() + 1) + '-' + pad(wrote.getDate());
+  var tm = /(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i.exec(txt), time = '';
+  if (tm) { var h = (+tm[1]) % 12; if (/pm/i.test(tm[3])) h += 12; time = pad(h) + ':' + (tm[2] || '00'); }
+  var re = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g, x, out = [], best = '';
+  while ((x = re.exec(txt))) {
+    var mo = +x[1], dd = +x[2], y = x[3] ? +x[3] : wrote.getFullYear(); if (y < 100) y += 2000;
+    if (mo < 1 || mo > 12 || dd < 1 || dd > 31) continue; var dt = new Date(y, mo - 1, dd); if (dt.getMonth() !== mo - 1) continue;
+    var iso = y + '-' + pad(mo) + '-' + pad(dd); if (!x[3] && (wrote - dt) > 60 * 864e5) iso = (y + 1) + iso.slice(4);
+    if (out.indexOf(iso) < 0) out.push(iso); if (iso >= wd && iso > best) best = iso;
+  }
+  if (latestOnly) return best ? [{ date: best, time: time, note: txt.slice(0, 300), fromNote: true }] : [];
+  return out.map(function (iso) { return { date: iso, time: time, note: txt.slice(0, 300), fromNote: true }; });
+}
+/* The same items the Studio Calendar shows, for the feed. */
+function calFeedItems_(today) {
+  var items = [], staff = {}; var users = authUsers_(); for (var em in users) staff[em] = users[em].name || em;
+  var add = function (kind, id, name, f, who, city, extra, noted) { if (f && f.date) items.push({ kind: kind, id: id, name: name, date: f.date, time: f.time || '', note: f.note || '', who: who ? (staff[who] || who) : '', city: city || '', extra: extra || '', noted: !!noted, fromNote: !!f.fromNote }); };
+  demoUpdateCounts_(listDemos_()).forEach(function (d) {
+    if (/^(won|lost)$/i.test(String(d.status || ''))) return;
+    var u = d.updates || {}, notes = (u.dated || u.recent || []).slice(); if (d.pnote) notes.unshift({ t: d.updated || d.created, name: 'Internal notes', text: d.pnote });
+    var fu = d.followUp && d.followUp.date ? d.followUp : null;
+    if (!fu) for (var i = notes.length - 1; i >= 0 && !fu; i--) fu = calNoteDates_(notes[i], true)[0] || null;
+    var who = d.assignee || '';
+    if (fu) add('demo', d.slug, d.name, fu, who, d.city, d.status);
+    notes.forEach(function (m) { calNoteDates_(m).forEach(function (x) { if (!fu || x.date !== fu.date) add('demo', d.slug, d.name, x, who, d.city, d.status, true); }); });
+  });
+  (callsCalendar_({ today: today }).leads || []).forEach(function (c) {
+    if (c.follow) add('call', c.id, c.name, c.follow, c.assignee, c.city, c.status, false);
+    (c.notes || []).forEach(function (m) { calNoteDates_(m).forEach(function (x) { if (!c.follow || x.date !== c.follow.date) add('call', c.id, c.name, x, c.assignee, c.city, c.status, true); }); });
+  });
+  return items;
+}
+function calEsc_(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function calFold_(line) { var out = '', s = line; while (s.length > 73) { out += s.slice(0, 73) + '\r\n '; s = s.slice(73); } return out + s; }
+function calIcs_(items, today, stamp) {
+  var t0 = new Date(today + 'T12:00:00Z'), lo = new Date(t0 - 7 * 864e5).toISOString().slice(0, 10), hi = new Date(+t0 + 365 * 864e5).toISOString().slice(0, 10);
+  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Riverbend Web Co.//Studio Calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'X-WR-CALNAME:Riverbend Studio', 'X-WR-TIMEZONE:' + CAL_TZ, 'REFRESH-INTERVAL;VALUE=DURATION:PT15M', 'X-PUBLISHED-TTL:PT15M',
+    'BEGIN:VTIMEZONE', 'TZID:' + CAL_TZ,
+    'BEGIN:DAYLIGHT', 'TZOFFSETFROM:-0600', 'TZOFFSETTO:-0500', 'TZNAME:CDT', 'DTSTART:19700308T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU', 'END:DAYLIGHT',
+    'BEGIN:STANDARD', 'TZOFFSETFROM:-0500', 'TZOFFSETTO:-0600', 'TZNAME:CST', 'DTSTART:19701101T020000', 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU', 'END:STANDARD',
+    'END:VTIMEZONE'];
+  var seen = {};
+  items.forEach(function (x) {
+    if (x.date < lo || x.date > hi) return;
+    var uid = 'rb-' + x.kind + '-' + String(x.id).replace(/[^A-Za-z0-9_-]/g, '') + '-' + x.date.replace(/-/g, '') + (x.noted ? '-n' + sha256Hex_(x.note).slice(0, 8) : '-f');
+    if (seen[uid]) return; seen[uid] = 1;
+    var day = x.date.replace(/-/g, ''), title = (x.kind === 'call' ? 'Call: ' : 'Demo: ') + x.name + (x.noted ? ' (from a note)' : '');
+    var desc = [x.who ? 'Assigned: ' + x.who : '', x.city, x.extra ? 'Status: ' + x.extra : '', x.note, 'Open the Studio: https://riverbendwebco.com/studio/#calendar'].filter(Boolean).join('\n');
+    L.push('BEGIN:VEVENT', 'UID:' + uid + '@riverbendwebco.com', 'DTSTAMP:' + stamp);
+    if (x.time) {
+      L.push('DTSTART;TZID=' + CAL_TZ + ':' + day + 'T' + x.time.replace(':', '') + '00', 'DURATION:PT30M');
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + calEsc_('In 30 minutes: ' + title), 'TRIGGER:-PT30M', 'END:VALARM');
+    } else {
+      var nx = new Date(Date.UTC(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8) + 1)).toISOString().slice(0, 10).replace(/-/g, '');
+      L.push('DTSTART;VALUE=DATE:' + day, 'DTEND;VALUE=DATE:' + nx, 'TRANSP:TRANSPARENT');
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + calEsc_('Today: ' + title), 'TRIGGER:PT8H30M', 'END:VALARM'); // 8:30 AM that day
+    }
+    L.push(calFold_('SUMMARY:' + calEsc_(title)), calFold_('DESCRIPTION:' + calEsc_(desc)), 'URL:https://riverbendwebco.com/studio/#calendar', 'END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.join('\r\n') + '\r\n';
+}
+function calFeedGet_(key) {
+  var u = calFeedUser_(String(key || '').toLowerCase());
+  if (!u) return ContentService.createTextOutput('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Riverbend Web Co.//Studio Calendar//EN\r\nX-WR-CALNAME:Riverbend Studio (link turned off)\r\nEND:VCALENDAR\r\n').setMimeType(ContentService.MimeType.ICAL);
+  var c = CacheService.getScriptCache(), hit = c.get('calfeed'); // shared for 5 minutes: every phone polls, the sheets are read once
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.ICAL);
+  var today = Utilities.formatDate(new Date(), CAL_TZ, 'yyyy-MM-dd'), stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  var ics = calIcs_(calFeedItems_(today), today, stamp);
+  try { if (ics.length < 95000) c.put('calfeed', ics, 300); } catch (e) {}
+  return ContentService.createTextOutput(ics).setMimeType(ContentService.MimeType.ICAL);
+}

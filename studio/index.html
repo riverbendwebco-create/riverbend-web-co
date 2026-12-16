@@ -705,7 +705,7 @@ main:has(#calView:not(.hidden)){max-width:none}
 .cal-wrap{max-width:1280px;margin:0 auto;padding:20px 24px 40px}
 .cal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .cal-head h1{font-size:1.5rem;margin:0}.cal-head p{margin:4px 0 0;color:var(--mut);font-size:.88rem}
-.cal-acts{display:flex;gap:8px;align-items:center}
+.cal-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .cal-mon{font-size:1.15rem;font-weight:800;margin:0 0 10px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
 .cal-dow{padding:8px 10px;font-size:.75rem;font-weight:800;color:var(--mut);border-bottom:1px solid var(--line);background:#fff}
@@ -727,6 +727,7 @@ main:has(#calView:not(.hidden)){max-width:none}
 .cal-empty{padding:40px 16px;text-align:center;color:var(--mut);border:1px solid var(--line);border-radius:4px;background:#fff}
 @media (max-width:760px){.cal-wrap{padding:14px 12px 30px}.cal-day{min-height:64px;padding:4px}.cal-it{font-size:0;padding:0;height:6px;width:6px;display:inline-block;margin-right:2px}.cal-day .cal-its{display:flex;flex-wrap:wrap;gap:2px}.cal-more{display:none}.cal-row{grid-template-columns:70px 1fr}.cal-row .st{display:none}}
 .sc{z-index:46}.sc .as-key{display:grid;gap:8px;margin-top:8px}.sc .as-key input{height:38px;border:1px solid var(--line);border-radius:4px;padding:0 10px;font:inherit}
+.cal-steps{margin:10px 0 12px 18px;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.45}.cal-plinks{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -874,6 +875,7 @@ main:has(#calView:not(.hidden)){max-width:none}
             <div class="d-seg" role="group" aria-label="Show"><button type="button" data-src="all" aria-pressed="true">All</button><button type="button" data-src="demo" aria-pressed="false">Demos</button><button type="button" data-src="call" aria-pressed="false">Calls</button></div>
             <div class="d-seg" role="group" aria-label="Calendar view"><button type="button" id="calVM" aria-pressed="true">Month</button><button type="button" id="calVL" aria-pressed="false">List</button></div>
             <button class="d-ib" id="calPrev" type="button" aria-label="Previous month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="btn btn-ghost btn-sm" id="calPhone" type="button">Phone alerts</button>
             <button class="btn btn-ghost btn-sm" id="calToday" type="button">Today</button>
             <button class="d-ib" id="calNext" type="button" aria-label="Next month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
           </div>
@@ -2529,6 +2531,19 @@ document.querySelectorAll('#calView [data-src]').forEach(b=>b.addEventListener('
 $('#calVL').addEventListener('click',()=>{ CAL.view='list'; calRender(); });
 $('#calPrev').addEventListener('click',()=>{ CAL.m=new Date(CAL.m.getFullYear(),CAL.m.getMonth()-1,1); CAL.view='month'; calRender(); });
 $('#calNext').addEventListener('click',()=>{ CAL.m=new Date(CAL.m.getFullYear(),CAL.m.getMonth()+1,1); CAL.view='month'; calRender(); });
+/* Phone alerts: a private calendar link the phone subscribes to. Alerts 30 minutes before each item (8:30 AM for items with no time). */
+async function calPhone(reset){
+  const r=await scTimed(api({action:'cal_feed',reset:!!reset}),30000);
+  if(!r||!r.ok){ toast(r&&r.error==='timeout'?'That took too long. Try again.':'Could not make the link. Try again.',true); return; }
+  const steps=el('ol',{class:'cal-steps'},['Open this page on your iPhone and tap Add to iPhone Calendar, then Subscribe.','On the next screen, make sure Remove Alerts is OFF, then tap Done.','Every calendar item now shows in your phone calendar with an alert 30 minutes before. Items with no time alert at 8:30 AM that day.'].map(t=>el('li',{text:t})));
+  if(r.has&&!r.key){ const m=cModal('Phone alerts',el('div',null,el('p',{class:'d-help',text:'You already made a phone calendar link, and it keeps working. For safety it can only be shown once. Make a new link to add the calendar to another phone (the old link stops working).'}),steps),{confirm:'Make a new link',onOk:async c=>{ c(); calPhone(true); return true; }}); return; }
+  const https=API+'?action=cal&k='+r.key, webcal=https.replace(/^https:/,'webcal:');
+  cModal('Phone alerts',el('div',null,el('p',{class:'d-help',text:'This is your private calendar link. Anyone with it can see the calendar, so do not share it. Making a new link turns this one off.'}),steps,
+    el('div',{class:'cal-plinks'},el('a',{class:'btn btn-primary btn-sm',href:webcal},document.createTextNode('Add to iPhone Calendar')),
+      el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:async()=>{ try{ await navigator.clipboard.writeText(https); toast('Link copied'); }catch(_){ prompt('Copy this link:',https); } }},document.createTextNode('Copy link'))),
+    el('p',{class:'d-help',text:'If the button does nothing: iPhone Settings, Calendar, Accounts, Add Account, Other, Add Subscribed Calendar, then paste the copied link.'})));
+}
+$('#calPhone').addEventListener('click',()=>calPhone(false));
 $('#calToday').addEventListener('click',()=>{ const t=new Date(); CAL.m=new Date(t.getFullYear(),t.getMonth(),1); calRender(); });
 /* ---------- Current update thread (per demo) ---------- */
 function fmtWhen(t){ const d=new Date(t); return isNaN(d)?'':d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
