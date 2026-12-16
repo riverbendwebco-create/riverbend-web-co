@@ -9,9 +9,9 @@ jobs:
       - run: |
           API='https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec'
           for i in $(seq 1 30); do
-            n=$(curl -s "https://riverbendwebco.com/studio/?v=$RANDOM" | grep -c 'function noteDates' || true)
+            n=$(curl -s "https://riverbendwebco.com/studio/?v=$RANDOM" | grep -c 'data-src="call"' || true)
             [ "$n" -gt 0 ] && break; sleep 10
           done
           echo "PAGE $n"
-          for i in $(seq 1 40); do v=$(curl -sL "$API?action=version"); echo "$v" | grep -q '2026-12-16cal' && break; sleep 15; done
+          for i in $(seq 1 40); do v=$(curl -sL "$API?action=version"); echo "$v" | grep -q '2026-12-16cal2' && break; sleep 15; done
           echo "BACKEND $v"
