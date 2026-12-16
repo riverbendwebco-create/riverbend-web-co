@@ -96,6 +96,7 @@ Key reminders:
 - Passwords: PBKDF2-SHA256 600,000 rounds in the browser with a per-user salt, then SHA-256 with a per-user server salt; only hashes stored (Script Properties AUTH_USERS). Owners need TOTP (authenticator) plus 8 hashed recovery codes. Sessions: random 256-bit tokens stored hashed (AUTH_S_*), 12 h or 30 days trusted; password reset, role change or disable ends them. Setup links 72 h, reset links 1 h, single use, hashed.
 - First accounts: AUTH_SEED holds SHA-256 of approved emails with name and role; auth_bootstrap({emails}) sends their setup links once. Add more people from /sales (owners).
 - The old shared Studio password and billing password keep working until an owner clicks "Turn off the shared Studio and billing passwords" on /sales (needs both owners set up). After that login_ and billing_login return disabled.
+- Per-person pay: /sales > Team > Edit pay (`team_user_commission`, owners only) saves a salesperson's own commission on their account (u.commission); "Use standard settings" removes it. Anyone without their own pay uses Commission settings (AUTH_COMMISSION). salesCustomers_ uses the rep's own pay for their customers. Tests: tools/billing_tests/pay_test.js.
 - Tests: node tools/billing_tests/auth_test.js (accounts, roles, direct-endpoint checks for Owen).
 
 ## Restaurant online ordering (/restaurant, Test Restaurant Demo)

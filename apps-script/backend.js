@@ -2833,7 +2833,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-16cal2';
+var BILL_VERSION = '2026-12-16pay1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -4479,7 +4479,7 @@ function authBootstrap_(d) {
 function team_(d, me) {
   var users = authUsers_(), e = authEmail_(d.email), u = users[e];
   switch (d.action) {
-    case 'team_list': return { ok: true, users: Object.keys(users).map(function (k) { var x = users[k]; return { email: x.email, name: x.name, role: x.role, roleName: AUTH_ROLES[x.role], status: x.status, mfa: !!x.totpOn, lastLogin: x.lastLogin || '', recoveryLeft: (x.recovery || []).length }; }), commission: authCommission_(), legacy: authLegacyOn_() };
+    case 'team_list': return { ok: true, users: Object.keys(users).map(function (k) { var x = users[k]; return { email: x.email, name: x.name, role: x.role, roleName: AUTH_ROLES[x.role], status: x.status, pay: x.commission || null, mfa: !!x.totpOn, lastLogin: x.lastLogin || '', recoveryLeft: (x.recovery || []).length }; }), commission: authCommission_(), legacy: authLegacyOn_() };
     case 'team_invite':
       if (!e || !AUTH_ROLES[d.role] || !clip_(d.name, 80)) return { ok: false, error: 'bad' };
       if (u) return { ok: false, error: 'exists' };
@@ -4503,10 +4503,14 @@ function team_(d, me) {
       u.role = d.role; authEndSessions_(u); authSaveUsers_(users); authLog_(me, 'changed role of ' + e + ' to ' + AUTH_ROLES[d.role]);
       return { ok: true };
     case 'team_commission':
-      var cents = function (v) { return Math.max(0, Math.round(Number(v || 0) * 100)); };
-      var cm = { bonus: { starter: cents(d.bStarter), custom: cents(d.bCustom), premium: cents(d.bPremium) }, setupPct: Math.max(0, Math.min(100, Number(d.setupPct || 0))), monthlyPct: Math.max(0, Math.min(100, Number(d.monthlyPct || 0))), months: Math.max(0, Math.min(120, Math.round(Number(d.months == null || d.months === '' ? 12 : d.months)))) }; // months 0 = every monthly payment while the customer stays
+      var cm = authCmClean_(d);
       authProps_().setProperty('AUTH_COMMISSION', JSON.stringify(cm)); authLog_(me, 'changed commission settings: ' + JSON.stringify(cm));
       return { ok: true, commission: cm };
+    case 'team_user_commission': // one person's own pay; useDefault goes back to the standard settings
+      if (!u) return { ok: false, error: 'notfound' };
+      if (d.useDefault) delete u.commission; else u.commission = authCmClean_(d);
+      authSaveUsers_(users); authLog_(me, 'changed commission for ' + e + ': ' + (u.commission ? JSON.stringify(u.commission) : 'standard settings'));
+      return { ok: true, commission: u.commission || null };
     case 'team_legacy_off':
       var owners = Object.keys(users).map(function (k) { return users[k]; }).filter(function (x) { return x.role === 'owner' && x.status === 'active' && x.totpOn && x.lastLogin; });
       if (owners.length < 2) return { ok: false, error: 'owners', detail: 'Both owner accounts must be set up (password and authenticator) and signed in once first.' };
@@ -4515,6 +4519,12 @@ function team_(d, me) {
   }
   return { ok: false, error: 'unknown' };
 }
+function authCmClean_(d) {
+  var cents = function (v) { return Math.max(0, Math.round(Number(v || 0) * 100)); }, pct = function (v) { var n = Number(v || 0); return isFinite(n) ? Math.max(0, Math.min(100, n)) : 0; };
+  return { bonus: { starter: cents(d.bStarter), custom: cents(d.bCustom), premium: cents(d.bPremium) }, setupPct: pct(d.setupPct), monthlyPct: pct(d.monthlyPct), months: Math.max(0, Math.min(120, Math.round(Number(d.months == null || d.months === '' ? 12 : d.months) || 0))) }; // months 0 = every monthly payment while the customer stays
+}
+/* A person's own pay if an owner set one, else the standard settings. */
+function authCommissionFor_(email) { var u = email ? authUsers_()[String(email).toLowerCase()] : null; return (u && u.commission) || authCommission_(); }
 function authCommission_() { try { return JSON.parse(authProps_().getProperty('AUTH_COMMISSION') || ''); } catch (e) { return { bonus: { starter: 0, custom: 0, premium: 0 }, setupPct: 0, monthlyPct: 0, months: 12 }; } }
 function authLog_(u, what) {
   try {
@@ -4526,7 +4536,8 @@ function authLog_(u, what) {
 
 /* ---- salesperson view: own customers, progress and commission (no company totals) ---- */
 function salesCustomers_(me) {
-  var cm = authCommission_();
+  var std = authCommission_(), users = authUsers_(), mine = (users[me.email] && users[me.email].commission) || std;
+  var cmFor = function (a) { var u = a.rep ? users[String(a.rep).toLowerCase()] : null; return me.role === 'owner' ? ((u && u.commission) || std) : mine; };
   var list = billAll_().filter(function (a) { return !(a.flags && (a.flags.selftest || a.flags.postest)) && (me.role === 'owner' || a.rep === me.email); });
   var progress = function (a) {
     if (a.status === 'ended') return 'Ended';
@@ -4535,6 +4546,7 @@ function salesCustomers_(me) {
     return 'Website live';
   };
   var rows = list.map(function (a) {
+    var cm = cmFor(a);
     var counted = function (c) { return c.status === 'paid' && !c.refunded && !c.disputed; };
     var monthly = (a.charges || []).filter(function (c) { return (c.kind === 'full' || c.kind === 'prorated' || c.kind === 'final') && counted(c); });
     var monthsPaid = monthly.filter(function (c) { return c.kind === 'full'; }).length;
@@ -4545,7 +4557,7 @@ function salesCustomers_(me) {
     return { id: a.id, business: a.business, contact: a.owner, phone: a.phone, email: a.email, packageName: billT_(a).n, optionName: billOptName_(a),
       signed: (a.agreement && a.agreement.signed) || String(a.created || '').slice(0, 10), progress: progress(a), launch: a.launch || '', monthsPaid: monthsPaid, commission: com, rep: me.role === 'owner' ? (a.rep || '') : undefined, test: a.env !== 'production' };
   });
-  return { ok: true, customers: rows, commission: cm, totalCommission: rows.reduce(function (s, r) { return s + r.commission; }, 0) };
+  return { ok: true, customers: rows, commission: me.role === 'owner' ? std : mine, totalCommission: rows.reduce(function (s, r) { return s + r.commission; }, 0) };
 }
 
 /* Leads for a salesperson: unassigned leads plus their own; saving or updating a lead assigns it to them. */

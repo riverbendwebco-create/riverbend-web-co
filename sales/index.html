@@ -38,6 +38,7 @@ h2{font-size:1rem;margin:0 0 10px}
 .user{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0}.user:first-of-type{border-top:0}
 .msg{min-height:18px;margin-top:8px;font-size:.86rem;color:var(--mut)}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
 @media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.payed{border:1px solid var(--line2);border-radius:4px;padding:14px;margin:6px 0 10px;background:var(--card2)}
 </style>
 </head>
 <body>
@@ -56,7 +57,7 @@ h2{font-size:1rem;margin:0 0 10px}
   <div class="panel"><h2 id="custTitle">My customers</h2><div id="custs"><div class="msg">Loading...</div></div></div>
   <div class="hidden" id="ownerOnly">
     <div class="panel"><h2>Commission settings</h2>
-      <p class="msg" style="margin-top:0">Used for every salesperson's commission. The package bonus is earned once the customer's website goes live (first launch payment). Months 0 means every monthly payment for as long as the customer stays.</p>
+      <p class="msg" style="margin-top:0">Used for every salesperson without their own pay (set with Edit pay under Team). The package bonus is earned once the customer's website goes live (first launch payment). Months 0 means every monthly payment for as long as the customer stays.</p>
       <div class="row"><label>Starter bonus $ <input class="field" id="cBS" type="number" min="0" step="1" style="width:80px"></label>
         <label>Custom bonus $ <input class="field" id="cBC" type="number" min="0" step="1" style="width:80px"></label>
         <label>Premium bonus $ <input class="field" id="cBP" type="number" min="0" step="1" style="width:80px"></label></div>
@@ -99,13 +100,30 @@ async function load(){
 async function team(){
   const r=await api({action:'team_list'}); if(!r.ok) return;
   const c=r.commission||{}; const bo=c.bonus||{starter:c.flat||0,custom:c.flat||0,premium:c.flat||0}; $('#cBS').value=(bo.starter||0)/100; $('#cBC').value=(bo.custom||0)/100; $('#cBP').value=(bo.premium||0)/100; $('#cSetup').value=c.setupPct||0; $('#cMonthly').value=c.monthlyPct||0; $('#cMonths').value=c.months==null?12:c.months;
-  $('#users').replaceChildren(...r.users.map(u=>el('div',{class:'user'},el('div',null,el('b',{text:u.name}),el('div',{class:'msg',style:'margin:2px 0 0',text:u.email+' · '+u.roleName+' · '+(u.status==='invited'?'invite sent':u.status)+(u.role==='owner'?(u.mfa?' · two-step on ('+u.recoveryLeft+' recovery codes left)':' · two-step not set up'):'')+(u.lastLogin?' · last sign-in '+u.lastLogin.slice(0,10):'')})),
+  $('#users').replaceChildren(...r.users.map(u=>el('div',{class:'user'},el('div',null,el('b',{text:u.name}),el('div',{class:'msg',style:'margin:2px 0 0',text:u.email+' · '+u.roleName+' · '+(u.status==='invited'?'invite sent':u.status)+(u.role==='owner'?(u.mfa?' · two-step on ('+u.recoveryLeft+' recovery codes left)':' · two-step not set up'):'')+(u.lastLogin?' · last sign-in '+u.lastLogin.slice(0,10):'')}),u.role==='sales'?el('div',{class:'msg',style:'margin:2px 0 0',text:'Pay: '+payText(u.pay||r.commission)+(u.pay?'':' (standard settings)')}):null),
     u.email===me.email?el('span',{class:'msg',text:'You'}):el('div',{class:'row'},
+      u.role==='sales'?el('button',{class:'btn',type:'button',text:'Edit pay',onclick:ev=>payEdit(u,r.commission,ev.currentTarget.closest('.user'))}):null,
       el('button',{class:'btn',type:'button',text:u.status==='invited'?'Resend setup link':'Send reset link',onclick:()=>act({action:'team_resend',email:u.email},'Link sent.')}),
       u.role==='owner'&&u.mfa?el('button',{class:'btn',type:'button',text:'Reset two-step',onclick:()=>confirm('Reset two-step sign-in for '+u.name+'? They set it up again at their next sign-in.')&&act({action:'team_mfa_reset',email:u.email},'Two-step reset.')}):null,
       el('button',{class:'btn danger',type:'button',text:u.status==='disabled'?'Enable':'Disable',onclick:()=>act({action:'team_disable',email:u.email,on:u.status!=='disabled'},'Saved.')})))));
   $('#legacyBox').classList.toggle('hidden',!r.legacy);
   $('#legacyText').textContent='The shared Studio password and the billing password still work. Turn them off once both owners have signed in with their own accounts and two-step sign-in. After that, only individual accounts work.';
+}
+function payText(c){ c=c||{}; const b=c.bonus||{}, $$=v=>'$'+Math.round((v||0)/100); return (c.setupPct||0)+'% of setup fee, '+(c.monthlyPct||0)+'% of monthly payments '+(c.months?'for '+c.months+' months':'while the customer stays')+', bonus '+$$(b.starter)+' / '+$$(b.custom)+' / '+$$(b.premium); }
+function payEdit(u,std,row){
+  const old=document.querySelector('.payed'); if(old){ const same=old.dataset.e===u.email; old.remove(); if(same) return; }
+  const c=u.pay||std||{}, b=c.bonus||{}, f=(lab,id,v,w,mx,st)=>el('label',null,document.createTextNode(lab+' '),el('input',{class:'field',id,type:'number',min:'0',max:mx||'',step:st||'1',value:String(v),style:'width:'+(w||80)+'px'}));
+  const msg=el('div',{class:'msg'});
+  const box=el('div',{class:'payed','data-e':u.email},el('b',{text:'Pay for '+u.name}),
+    el('div',{class:'row',style:'margin-top:8px'},f('% of setup fee','pS',c.setupPct||0,80,'100','0.5'),f('% of monthly payments','pM',c.monthlyPct||0,80,'100','0.5'),f('for months','pN',c.months==null?12:c.months,70,'120')),
+    el('div',{class:'row',style:'margin-top:8px'},f('Starter bonus $','pB1',(b.starter||0)/100),f('Custom bonus $','pB2',(b.custom||0)/100),f('Premium bonus $','pB3',(b.premium||0)/100)),
+    el('p',{class:'msg',text:'Months 0 means every monthly payment for as long as the customer stays. Changes apply to all of their customers, past and future.'}),
+    el('div',{class:'row'},el('button',{class:'btn primary',type:'button',text:'Save pay',onclick:async()=>{ const v=id=>box.querySelector('#'+id).value;
+        const r=await api({action:'team_user_commission',email:u.email,setupPct:v('pS'),monthlyPct:v('pM'),months:v('pN'),bStarter:v('pB1'),bCustom:v('pB2'),bPremium:v('pB3')});
+        if(r.ok){ box.remove(); team(); load(); } else { msg.className='msg err'; msg.textContent='Could not save ('+(r.detail||r.error)+').'; } }}),
+      u.pay?el('button',{class:'btn',type:'button',text:'Use standard settings',onclick:async()=>{ const r=await api({action:'team_user_commission',email:u.email,useDefault:true}); if(r.ok){ box.remove(); team(); load(); } else { msg.className='msg err'; msg.textContent='Could not save.'; } }}):null,
+      el('button',{class:'btn',type:'button',text:'Cancel',onclick:()=>box.remove()})),msg);
+  row.after(box); box.querySelector('input').focus();
 }
 async function act(b,okText){ const r=await api(b); const m=$('#tMsg'); m.className='msg '+(r.ok?'ok':'err'); m.textContent=r.ok?okText:(r.detail||({exists:'That email already has an account.',bad:'Check the name, email and role.',self:'You cannot do that to your own account.'}[r.error]||'Error: '+r.error)); team(); }
 $('#iSend').addEventListener('click',()=>act({action:'team_invite',name:$('#iName').value.trim(),email:$('#iEmail').value.trim(),role:$('#iRole').value},'Setup link sent.'));
