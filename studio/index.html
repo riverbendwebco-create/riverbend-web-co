@@ -1619,7 +1619,7 @@ async function saveMeta(d,body){
   const prev={assignee:d.assignee,followUp:d.followUp};
   const r=await api(Object.assign({action:'demo_meta',slug:d.slug},body)).catch(()=>null);
   if(!r||!r.ok){ toast((r&&r.detail)||'Could not save. Try again.',true); renderPanel(); return; }
-  d.assignee=r.assignee||''; d.followUp=r.followUp||null; if(P&&P.demo&&P.demo.private){ P.demo.private.assignee=d.assignee; P.demo.private.followUp=d.followUp; }
+  d.assignee=r.assignee||''; d.followUp=r.followUp||null; prep(d); if(P&&P.demo&&P.demo.private){ P.demo.private.assignee=d.assignee; P.demo.private.followUp=d.followUp; }
   toast(body.followUp===null?'Follow-up cleared.':body.followUp?'Follow-up saved.':d.assignee?'Assigned to '+staffName(d.assignee)+'.':'Unassigned.');
   render(); renderPanel();
 }
