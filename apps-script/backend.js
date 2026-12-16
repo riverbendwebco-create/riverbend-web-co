@@ -472,6 +472,7 @@ function studio_(d) {
     case 'calls_log': return callsLog_(d, me);
     case 'calls_note': return callsLog_({ id: d.id, note: d.text, noteOnly: true }, me);
     case 'calls_query': return callsQuery_(d, me);
+    case 'calls_calendar': return callsCalendar_(d);
     case 'calls_get': return callsGet_(d, me);
     case 'calls_update': return callsUpdate_(d, me);
     case 'calls_follow': return callsFollow_(d, me);
@@ -2073,6 +2074,27 @@ function callsHistFor_(id) {
     out.push({ at: callsIso_(r[0]), type: String(r[3]), who: String(r[4]), outcome: String(r[6]), note: String(r[7]), follow: String(r[8]), seconds: r[9] ? Number(r[9]) : 0 });
   }
   return out;
+}
+/* Studio Calendar: every callback date (set dates and dates read from notes) plus every note in the call history
+   that mentions a date, for leads that are not archived or on Do Not Call. Read fresh each time the calendar opens. */
+function callsCalendar_(d) {
+  var ctx = callsCtx_(d), dated = /\b\d{1,2}\/\d{1,2}\b/, notes = {};
+  var hs = callsHistSheet_(), hn = hs.getLastRow();
+  if (hn >= 2) hs.getRange(2, 1, hn - 1, CALLS_HIST_HEADERS.length).getValues().forEach(function (r) {
+    var note = String(r[7] || ''); if (!dated.test(note)) return;
+    var id = String(r[1]); (notes[id] = notes[id] || []).push({ t: callsIso_(r[0]), name: String(r[4] || ''), text: note.slice(0, 300) });
+    if (notes[id].length > 15) notes[id].shift();
+  });
+  var out = [];
+  callsAll_(ctx).forEach(function (o) {
+    if (o.archived || o.dnc) return;
+    var ns = notes[o.id] || [];
+    if (dated.test(o.note)) ns = [{ t: o.updated || o.last || o.added, name: 'Lead notes', text: o.note.slice(0, 300) }].concat(ns);
+    if (!o.follow && !ns.length) return;
+    out.push({ id: o.id, name: o.name, city: o.city, state: o.state, status: o.status, assignee: o.assignee, assigneeName: o.assigneeName, phone: o.phone,
+      follow: o.follow, followState: o.followState, notes: ns });
+  });
+  return { ok: true, leads: out };
 }
 function callsDemoInfo_(slug) {
   if (!slug) return null;
@@ -4274,7 +4296,7 @@ var AUTH_SEED = [
 var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, demo_meta: 1, staff_list: 1, agreement_status: 1, scan: 1, image: 1, logout: 1,
   leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1, sales_customers: 1, updates_list: 1, updates_add: 1,
   calls_list: 1, calls_add: 1, calls_log: 1, calls_dial: 1, calls_sync: 1, calls_remove: 1, calls_note: 1, calls_query: 1, calls_get: 1, calls_update: 1, calls_follow: 1, calls_dnc: 1, calls_reserve: 1,
-  calls_bulk: 1, calls_demo_check: 1, calls_demo_link: 1, calls_perf: 1, calls_goals: 1, calls_goals_set: 1, calls_script: 1, calls_script_set: 1 };
+  calls_bulk: 1, calls_calendar: 1, calls_demo_check: 1, calls_demo_link: 1, calls_perf: 1, calls_goals: 1, calls_goals_set: 1, calls_script: 1, calls_script_set: 1 };
 
 function authProps_() { return PropertiesService.getScriptProperties(); }
 function authUsers_() { try { return JSON.parse(authProps_().getProperty('AUTH_USERS') || '{}'); } catch (e) { return {}; } }

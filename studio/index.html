@@ -715,7 +715,7 @@ main:has(#calView:not(.hidden)){max-width:none}
 .cal-n{font-size:.8rem;font-weight:800;color:var(--ink)}
 .cal-day.today .cal-n{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--blue);color:#fff;border-radius:4px}
 .cal-it{display:block;width:100%;text-align:left;font:inherit;font-size:.74rem;font-weight:700;line-height:1.25;padding:3px 6px;border-radius:4px;border:0;cursor:pointer;background:#E0F2FE;color:#075985;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cal-it.overdue{background:#FEE2E2;color:#991B1B}.cal-it.noted{background:#F1F5F9;color:#475569;font-weight:600}.cal-it.today{background:#FEF3C7;color:#92400E}
+.cal-it.overdue{background:#FEE2E2;color:#991B1B}.cal-it.call{box-shadow:inset 3px 0 0 #0052CC}.cal-it.noted{background:#F1F5F9;color:#475569;font-weight:600}.cal-it.today{background:#FEF3C7;color:#92400E}
 .cal-it:hover{filter:brightness(.96)}
 .cal-more{font-size:.72rem;font-weight:700;color:var(--blue);background:none;border:0;cursor:pointer;text-align:left;padding:0 4px}
 .cal-list{display:grid;gap:14px}
@@ -869,6 +869,7 @@ main:has(#calView:not(.hidden)){max-width:none}
         <div class="cal-head">
           <div><h1>Calendar</h1><p id="calSub">Every business with a follow-up date, from the Demos tab and the dates in Owen's notes.</p></div>
           <div class="cal-acts">
+            <div class="d-seg" role="group" aria-label="Show"><button type="button" data-src="all" aria-pressed="true">All</button><button type="button" data-src="demo" aria-pressed="false">Demos</button><button type="button" data-src="call" aria-pressed="false">Calls</button></div>
             <div class="d-seg" role="group" aria-label="Calendar view"><button type="button" id="calVM" aria-pressed="true">Month</button><button type="button" id="calVL" aria-pressed="false">List</button></div>
             <button class="d-ib" id="calPrev" type="button" aria-label="Previous month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
             <button class="btn btn-ghost btn-sm" id="calToday" type="button">Today</button>
@@ -2422,7 +2423,7 @@ $('#navKeys').addEventListener('click',showKeys);
 $('#navDemos').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList(); });
 $('#navCalls').addEventListener('click',showCalls);
 /* ---------- Calendar: follow-up dates from the Demos tab (set dates and dates read from notes) ---------- */
-const CAL={view:matchMedia('(max-width:760px)').matches?'list':'month',m:null};
+const CAL={view:matchMedia('(max-width:760px)').matches?'list':'month',m:null,src:'all',calls:[]};
 function calHide(){ const v=$('#calView'); if(v) v.classList.add('hidden'); const b=$('#navCal'); if(b) b.classList.remove('on'); }
 async function showCal(){
   if(dirty&&!confirm('You have unsaved changes. Leave anyway?')) return;
@@ -2433,20 +2434,28 @@ async function showCal(){
     const r=await api({action:'list'}); if(!r.ok){ $('#calBody').replaceChildren(el('div',{class:'cal-empty',text:'Couldn’t load the demos. Check your connection and try again.'})); return; }
     demos=(r.demos||[]).map(prep); await ensureMe(); }
   calRender();
+  // callbacks from the Calls tab, read fresh each time
+  try{ const n=new Date(), pad=x=>String(x).padStart(2,'0'); const c=await api({action:'calls_calendar',today:n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate()),hm:pad(n.getHours())+':'+pad(n.getMinutes())});
+    if(c&&c.ok){ CAL.calls=(c.leads||[]).map(x=>{ const ds=[]; (x.notes||[]).forEach(m=>noteDates(m).forEach(q=>{ if(!ds.some(o=>o.date===q.date)) ds.push(q); })); return Object.assign(x,{_dates:ds}); }); calRender(); } }catch(_){}
 }
 function calItems(all){
-  const out=[]; demos.forEach(d=>{ const st=stOf(d), done=st==='Won'||st==='Lost';
+  const out=[];
+  if(CAL.src!=='call') demos.forEach(d=>{ const st=stOf(d), done=st==='Won'||st==='Lost';
     if(d._fu&&d._fu.date&&!done) out.push({d,f:d._fu,s:fuState(d)});
     if(all) (d._dates||[]).forEach(x=>{ if(d._fu&&x.date===d._fu.date&&!done) return; out.push({d,f:x,s:'noted'}); }); });
+  if(CAL.src!=='demo') CAL.calls.forEach(c=>{ const d={slug:'',call:c.id,name:c.name,_city:String(c.city||'').split(',')[0],assignee:c.assignee,status:c.status};
+    const s=c.followState==='overdue'?'overdue':c.followState==='today'?'today':'upcoming';
+    if(c.follow&&c.follow.date) out.push({d,f:Object.assign({fromNote:!!c.follow.legacy},c.follow),s,call:true});
+    if(all) (c._dates||[]).forEach(x=>{ if(c.follow&&x.date===c.follow.date) return; out.push({d,f:x,s:'noted',call:true}); }); });
   return out.sort((a,b)=>(a.f.date+(a.f.time||'00:00')).localeCompare(b.f.date+(b.f.time||'00:00'))||(a.d.name||'').localeCompare(b.d.name||'')); }
 function calTime(f){ if(!f.time) return ''; const [h,mi]=f.time.split(':').map(Number); return new Date(2000,0,1,h,mi).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }
-async function calOpen(slug){ await showList(); openPanel(slug,'overview'); }
+async function calOpen(slug,x){ if(x&&x.call){ await showCalls(); cOpen(x.d.call); return; } await showList(); openPanel(slug,'overview'); }
 function calRender(){
   const items=calItems(false), every=calItems(true), iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'), today=iso(new Date());
   $('#calVM').setAttribute('aria-pressed',CAL.view==='month'); $('#calVL').setAttribute('aria-pressed',CAL.view==='list');
   const nO=items.filter(x=>x.s==='overdue').length, nT=items.filter(x=>x.s==='today').length, due=$('#calDue');
   if(!nO&&!nT) due.className='c-due hidden'; else { due.className='c-due'+(nO?' over':''); due.replaceChildren(el('span',{text:(nO?nO+' overdue':'')+(nO&&nT?' and ':'')+(nT?nT+' due today':'')+'. Pick a new date on each one once you reach out.'})); }
-  $('#calSub').textContent=items.length+' upcoming or overdue follow-up'+(items.length===1?'':'s')+'. Gray entries are other dates written in notes.';
+  $('#calSub').textContent=items.length+' upcoming or overdue follow-up'+(items.length===1?'':'s')+' from demos and callbacks. Gray entries are other dates written in notes.';
   const tip=x=>x.d.name+(x.f.time?' · '+calTime(x.f):'')+(x.d.assignee?' · '+staffName(x.d.assignee):'')+(x.f.note?' · '+x.f.note:'')+(x.f.fromNote?' (from a note)':'');
   const body=$('#calBody');
   if(CAL.view==='list'){
@@ -2455,8 +2464,8 @@ function calRender(){
     const rest=items.filter(x=>x.s!=='overdue'), by={}; rest.forEach(x=>{ (by[x.f.date]=by[x.f.date]||[]).push(x); });
     Object.keys(by).sort().forEach(k=>{ const [y,m,dd]=k.split('-').map(Number); groups.push([(k===today?'Today · ':'')+new Date(y,m-1,dd).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}),by[k],false]); });
     body.replaceChildren(el('div',{class:'cal-list'},groups.map(([h,list,isO])=>el('div',{class:'cal-grp'},el('h3',{class:isO?'over':'',text:h+' ('+list.length+')'}),
-      list.map(x=>el('button',{type:'button',class:'cal-row',title:tip(x),onclick:()=>calOpen(x.d.slug)},el('span',{class:'t',text:isO?fuText(x.f):(calTime(x.f)||'Any time')}),
-        el('span',{class:'b'},el('b',{text:x.d.name}),el('span',{text:[x.d._city,x.d.assignee?staffName(x.d.assignee):'',x.f.note].filter(Boolean).join(' · ')})),el('span',{class:'st'},stBadge(x.d))))))));
+      list.map(x=>el('button',{type:'button',class:'cal-row',title:tip(x),onclick:()=>calOpen(x.d.slug,x)},el('span',{class:'t',text:isO?fuText(x.f):(calTime(x.f)||'Any time')}),
+        el('span',{class:'b'},el('b',{text:(x.call?'Call: ':'')+x.d.name}),el('span',{text:[x.d._city,x.d.assignee?staffName(x.d.assignee):'',x.f.note].filter(Boolean).join(' · ')})),el('span',{class:'st'},x.call?el('span',{class:'d-badge',text:x.d.status||'Call back'}):stBadge(x.d))))))));
     return;
   }
   const y=CAL.m.getFullYear(), m=CAL.m.getMonth(), start=new Date(y,m,1-new Date(y,m,1).getDay()), by={};
@@ -2466,13 +2475,14 @@ function calRender(){
     if(i===35&&t.getMonth()!==m) break;
     const shown=list.slice(0,4);
     cells.push(el('div',{class:'cal-day'+(t.getMonth()!==m?' out':'')+(k===today?' today':'')},el('span',{class:'cal-n',text:String(t.getDate())}),
-      el('div',{class:'cal-its'},shown.map(x=>el('button',{type:'button',class:'cal-it '+x.s,title:tip(x),onclick:()=>calOpen(x.d.slug)},document.createTextNode((x.f.time?calTime(x.f)+' ':'')+x.d.name)))),
+      el('div',{class:'cal-its'},shown.map(x=>el('button',{type:'button',class:'cal-it '+x.s+(x.call?' call':''),title:tip(x),onclick:()=>calOpen(x.d.slug,x)},document.createTextNode((x.call?'Call: ':'')+(x.f.time?calTime(x.f)+' ':'')+x.d.name)))),
       list.length>4?el('button',{type:'button',class:'cal-more',onclick:()=>{ CAL.view='list'; calRender(); }},document.createTextNode('+'+(list.length-4)+' more')):null)); }
   body.replaceChildren(el('div',{class:'cal-mon',text:CAL.m.toLocaleDateString(undefined,{month:'long',year:'numeric'})}),el('div',{class:'cal-grid'},cells),
     items.length?null:el('div',{class:'cal-empty',style:'margin-top:12px',text:'No follow-ups scheduled. Add a date on a demo, or write one in a note (like "call back 1/5").'}));
 }
 $('#navCal').addEventListener('click',showCal);
 $('#calVM').addEventListener('click',()=>{ CAL.view='month'; calRender(); });
+document.querySelectorAll('#calView [data-src]').forEach(b=>b.addEventListener('click',()=>{ CAL.src=b.dataset.src; document.querySelectorAll('#calView [data-src]').forEach(x=>x.setAttribute('aria-pressed',x===b)); calRender(); }));
 $('#calVL').addEventListener('click',()=>{ CAL.view='list'; calRender(); });
 $('#calPrev').addEventListener('click',()=>{ CAL.m=new Date(CAL.m.getFullYear(),CAL.m.getMonth()-1,1); CAL.view='month'; calRender(); });
 $('#calNext').addEventListener('click',()=>{ CAL.m=new Date(CAL.m.getFullYear(),CAL.m.getMonth()+1,1); CAL.view='month'; calRender(); });

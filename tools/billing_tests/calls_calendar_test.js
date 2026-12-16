@@ -1,0 +1,30 @@
+// Studio Calendar: callbacks and dated call notes (calls_calendar).
+const {load}=require('./harness'); const crypto=require('crypto');
+const R=[]; const ok=(n,c,i='')=>R.push({n,c:!!c,i:String(i)});
+const {B,H}=load(); const S=b=>B.studio_(b);
+const sha=v=>crypto.createHash('sha256').update(v).digest('hex');
+const users={}, mk=(email,name,role)=>{ users[email]={email,name,role,status:'active',gen:1}; const t=crypto.randomBytes(32).toString('hex'); H.props['AUTH_S_'+sha('s:'+t)]=JSON.stringify({e:email,x:Date.now()+36e5,g:1,t:false}); return t; };
+const K=mk('kruz@x.com','Kruz Kitelinger','owner'), O=mk('owen@x.com','Owen Seffrood','sales'), P=mk('pat@x.com','Pat Rep','sales');
+H.props.AUTH_USERS=JSON.stringify(users);
+const T={today:'2026-12-15',hm:'10:00'};
+const q=(tok,o={})=>S(Object.assign({action:'calls_query',token:tok},T,o));
+const add=(tok,c)=>S({action:'calls_add',token:tok,call:c});
+// seed
+const seed=[['Alpha Pizza','5635550101','Dubuque, IA','Restaurant'],['Bravo Barber','5635550102','Madison, WI','Barber'],['Charlie Auto','3045550103','Morgantown, WV','Auto'],['Delta Diner','5635550104','Dubuque, Iowa','Restaurant'],['Echo Salon','5635550105','Somewhere','Salon']];
+seed.forEach(s=>add(K,{name:s[0],phone:s[1],city:s[2],type:s[3]}));
+let r=q(K); ok('Query returns every lead with server counts',r.ok&&r.total===5&&r.counts.all===5&&r.counts.new===5,JSON.stringify(r.counts));
+ok('States are standardized to full names from "City, ST" and full names; unknown stays unknown',r.counts.states['Iowa']===2&&r.counts.states['Wisconsin']===1&&r.counts.states['West Virginia']===1&&r.counts.states['Unknown location']===1,JSON.stringify(r.counts.states));
+ok('Row carries no big text (compact), but a preview field',r.rows.every(x=>x.research===undefined&&'preview' in x));
+const id=n=>q(K,{filters:{q:n}}).rows[0].id;
+S({action:'calls_log',token:O,id:id('Alpha'),outcome:'Call back',note:'Owner back from vacation',followUp:{date:'2026-12-18',time:'14:00',note:'Ask for Maria'}});
+S({action:'calls_log',token:O,id:id('Bravo'),outcome:'Voicemail',note:'Left a message, try again 1/6'});
+S({action:'calls_log',token:K,id:id('Charlie'),outcome:'Call back',note:'call back 12/16 at 2pm'});
+const c=S(Object.assign({action:'calls_calendar',token:O},T));
+const by=n=>(c.leads||[]).find(x=>x.name===n);
+ok('Salesperson can read callbacks',c.ok);
+ok('Set callback date included',by('Alpha Pizza')&&by('Alpha Pizza').follow.date==='2026-12-18');
+ok('A date written in a call note is included',by('Bravo Barber')&&by('Bravo Barber').notes.some(n=>/1\/6/.test(n.text)));
+ok('Callback date read from a note',by('Charlie Auto')&&by('Charlie Auto').follow&&by('Charlie Auto').follow.date==='2026-12-16');
+ok('Leads with no dates are left out',!by('Delta Diner'));
+ok('Not signed in is refused',S(Object.assign({action:'calls_calendar'},T)).error==='auth');
+const PASS=R.filter(r=>r.c).length; R.forEach(r=>console.log((r.c?'PASS ':'FAIL ')+r.n+(r.c?'':' :: '+r.i))); console.log(PASS+'/'+R.length+' passed'); if(PASS!==R.length) process.exit(1);
