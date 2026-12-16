@@ -467,11 +467,26 @@ function studio_(d) {
     case 'image': return grabImage_(String(d.url || ''));
     case 'logout': CacheService.getScriptCache().remove('tok_' + d.token); return { ok: true };
     case 'calls_list': return callsList_();
-    case 'calls_add': return callsAdd_(d.call || d, me ? me.name : '');
+    case 'calls_add': return callsAdd_(d.call || d, me ? me.name : '', me);
     case 'calls_dial': return callsDial_(String(d.id || ''), me, d._who);
-    case 'calls_log': return callsLog_(String(d.id || ''), String(d.outcome || ''), d.note, me, d.noteOnly === true);
-    case 'calls_sync': return callsSync_();
-    case 'calls_remove': return callsRemove_(String(d.id || ''));
+    case 'calls_log': return callsLog_(d, me);
+    case 'calls_note': return callsLog_({ id: d.id, note: d.text, noteOnly: true }, me);
+    case 'calls_query': return callsQuery_(d, me);
+    case 'calls_get': return callsGet_(d, me);
+    case 'calls_update': return callsUpdate_(d, me);
+    case 'calls_follow': return callsFollow_(d, me);
+    case 'calls_dnc': return callsDnc_(d, me);
+    case 'calls_reserve': return callsReserve_(d, me);
+    case 'calls_bulk': return callsBulk_(d, me);
+    case 'calls_demo_check': return callsDemoCheck_(d);
+    case 'calls_demo_link': return callsDemoLink_(d, me);
+    case 'calls_perf': return callsPerf_(d, me);
+    case 'calls_goals': return { ok: true, goals: callsGoals_() };
+    case 'calls_goals_set': return callsGoalsSet_(d, me);
+    case 'calls_script': return { ok: true, script: callsScript_() };
+    case 'calls_script_set': return callsScriptSet_(d, me);
+    case 'calls_sync': return callsSync_(d);
+    case 'calls_remove': return callsRemove_(String(d.id || ''), me);
     case 'calls_ingest': return callsIngest_(d);
     case 'leads_status': return leadsStatus_();
     case 'leads_key': return leadsSetKey_(String(d.key || ''));
@@ -1700,9 +1715,10 @@ function leadsUpdate_(id, d) {
 }
 
 /* ---------- Calls: a simple call log tied to the leads ---------- */
-var CALLS_HEADERS = ['Added', 'ID', 'Business', 'Phone', 'City', 'Type', 'Source', 'Status', 'Note', 'Last call', 'Attempts', 'Called by', 'Lead ID', 'Tapped by', 'Tapped at', 'Taps', 'Tap log'];
-var CALLS_OUTCOMES = ['Call back', 'Wants demo', 'Lost', 'Pricing', 'Voicemail'];
-var CALLS_STAGE = { 'Call back': 'Contacted', 'Wants demo': 'Contacted', 'Pricing': 'Pitched', 'Voicemail': 'Contacted', 'Lost': 'Lost' };
+var CALLS_HEADERS = ['Added', 'ID', 'Business', 'Phone', 'City', 'Type', 'Source', 'Status', 'Note', 'Last call', 'Attempts', 'Called by', 'Lead ID', 'Tapped by', 'Tapped at', 'Taps', 'Tap log',
+  'Assigned email', 'Assigned name', 'Follow-up', 'Contact name', 'Email', 'Website', 'Address', 'State', 'Research', 'Do not call', 'DNC note', 'Demo slug', 'Reserved by', 'Reserved at', 'Archived', 'Updated'];
+var CALLS_OUTCOMES = ['Call back', 'Wants demo', 'Lost', 'Pricing', 'Voicemail', 'Called'];
+var CALLS_STAGE = { 'Call back': 'Contacted', 'Wants demo': 'Contacted', 'Pricing': 'Pitched', 'Voicemail': 'Contacted', 'Called': 'Contacted', 'Lost': 'Lost' };
 
 function leadDigits_(p) {
   var d = String(p || '').replace(/\D/g, '');
@@ -1719,13 +1735,13 @@ function callsSheet_() {
     sh.getRange(1, 1, 1, CALLS_HEADERS.length).setFontWeight('bold');
     sh.getRange(1, 4, 1000, 1).setNumberFormat('@');
   }
-  try { if (sh.getMaxColumns && sh.getMaxColumns() < CALLS_HEADERS.length) sh.insertColumnsAfter(sh.getMaxColumns(), CALLS_HEADERS.length - sh.getMaxColumns()); if (!String(sh.getRange(1, CALLS_HEADERS.length).getValue())) sh.getRange(1, CALLS_HEADERS.length).setValue('Tap log'); } catch (eg) { console.error(eg); }
+  try { callsEnsureCols_(sh); } catch (eg) { console.error(eg); }
   return sh;
 }
 function callsList_() {
   var sh = callsSheet_(), n = sh.getLastRow();
   if (n < 2) return { ok: true, calls: [], outcomes: CALLS_OUTCOMES };
-  var rows = sh.getRange(2, 1, n - 1, CALLS_HEADERS.length).getValues().map(function (r) {
+  var rows = sh.getRange(2, 1, n - 1, CALLS_HEADERS.length).getValues().filter(function (r) { return !callsIso_(r[26]) && !callsIso_(r[31]); }).map(function (r) {
     return { added: r[0] ? new Date(r[0]).toISOString() : '', id: String(r[1]), name: String(r[2]), phone: leadDigits_(r[3]), city: String(r[4]), type: String(r[5]),
       source: String(r[6]), status: String(r[7] || 'New'), note: String(r[8] || ''), last: r[9] ? new Date(r[9]).toISOString() : '', attempts: Number(r[10] || 0), by: String(r[11] || ''), leadId: String(r[12] || ''),
       dialBy: String(r[13] || ''), dialAt: r[14] ? new Date(r[14]).toISOString() : '', taps: Number(r[15] || 0), tapLog: callsTapLog_(r[16]) };
@@ -1740,49 +1756,6 @@ function callsRow_(sh, id) {
   var ids = sh.getRange(2, 2, n - 1, 1).getValues();
   for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) return i + 2;
   return 0;
-}
-/* Add one number. The same phone number is never added twice. */
-function callsAdd_(c, who) {
-  var name = clip_(c.name, 120), digits = leadDigits_(c.phone);
-  if (!name) return { ok: false, error: 'name', detail: 'Add the business name.' };
-  if (!digits) return { ok: false, error: 'phone', detail: 'That phone number needs 10 digits.' };
-  var lock = LockService.getScriptLock(); lock.waitLock(10000);
-  try {
-    var sh = callsSheet_(), n = sh.getLastRow();
-    if (n >= 2 && sh.getRange(2, 4, n - 1, 1).getValues().some(function (r) { return leadDigits_(r[0]) === digits; })) return { ok: true, already: true };
-    var safe = function (v) { v = String(v || ''); return /^[=+\-@]/.test(v) ? "'" + v : v; };
-    var row = sh.getLastRow() + 1;
-    sh.getRange(row, 4).setNumberFormat('@');
-    sh.getRange(row, 1, 1, 13).setValues([[new Date(), Utilities.getUuid().replace(/-/g, '').slice(0, 12), safe(name), digits, safe(clip_(c.city, 60)), safe(clip_(c.type, 60)),
-      safe(clip_(c.source || (who ? 'Added by ' + who : 'Manual'), 60)), 'New', safe(clip_(c.note, 300)), '', 0, '', safe(clip_(c.leadId, 200))]]);
-    return { ok: true };
-  } finally { lock.releaseLock(); }
-}
-/* Log a call: sets the result, counts the attempt, remembers who called, and moves the lead's stage along. */
-function callsLog_(id, outcome, note, me, noteOnly) {
-  if (!noteOnly && CALLS_OUTCOMES.indexOf(outcome) < 0) return { ok: false, error: 'outcome' };
-  var lock = LockService.getScriptLock(); lock.waitLock(10000);
-  var leadId = '';
-  try {
-    var sh = callsSheet_(), row = callsRow_(sh, id);
-    if (!row) return { ok: false, error: 'notfound' };
-    var cur = sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0];
-    var text = note === undefined || note === null ? String(cur[8] || '') : clip_(note, 300);
-    var safeText = /^[=+\-@]/.test(text) ? "'" + text : text;
-    if (noteOnly) { sh.getRange(row, 9).setValue(safeText); return { ok: true }; }
-    sh.getRange(row, 8, 1, 5).setValues([[outcome, safeText, new Date(), Number(cur[10] || 0) + 1, me ? me.name : String(cur[11] || '')]]);
-    leadId = String(cur[12] || '');
-  } finally { lock.releaseLock(); }
-  if (leadId) {
-    try {
-      var ls = leadsSheet_(), lr = leadsRow_(ls, leadId);
-      if (lr) {
-        var stage = String(ls.getRange(lr, 11).getValue() || 'New');
-        if (stage !== 'Won' && stage !== 'Demo built' && !(stage === 'Pitched' && CALLS_STAGE[outcome] === 'Contacted')) ls.getRange(lr, 11).setValue(CALLS_STAGE[outcome]);
-      }
-    } catch (e) { console.error(e); }
-  }
-  return { ok: true };
 }
 /* Call alert: when someone taps a phone number on the Calls list, write it to the "Call Clicks" tab and email the owner only
    (who tapped, which business and number, when). Taps by the owner are logged but not emailed. The same person tapping the same
@@ -1817,17 +1790,6 @@ function callsDial_(id, me, legacyWho) {
     } catch (e2) { console.error(e2); }
   }
   return { ok: true, dialBy: who, dialAt: now.toISOString(), taps: Number(sh.getRange(row, 16).getValue() || 0), tapLog: callsTapLog_(sh.getRange(row, 17).getValue()) };
-}
-/* Pull every saved lead that has a phone number onto the Calls list. */
-function callsSync_() {
-  var added = 0;
-  leadsSaved_().reverse().forEach(function (l) {
-    if (!leadDigits_(l.phone)) return;
-    var city = String(l.address || '').split(',').slice(-2).join(',').trim();
-    var r = callsAdd_({ name: l.name, phone: l.phone, city: city, type: l.type, source: 'Leads', leadId: l.id }, '');
-    if (r.ok && !r.already) added++;
-  });
-  return { ok: true, added: added };
 }
 /* ---------- Agent keys: let Hermes, grokbot or any tool use the Studio ----------
    An owner makes named keys in Studio > Agent keys. A key acts like a signed-in salesperson: demos, leads and calls only.
@@ -1896,14 +1858,563 @@ function callsIngest_(d) {
   });
   return { ok: true, added: added, skipped: skipped, rejected: bad };
 }
-function callsRemove_(id) {
+/* ---------- Calls v2 (Dec 15 2026): history, follow-ups, assignment, Do Not Call, reservations, performance ----------
+   Everything here is additive. The Calls sheet keeps its first 17 columns exactly as before; new details live in columns 18+ and in the
+   append-only "Call History" tab. Nothing is ever rewritten or reset. Permissions are enforced here, not just in the page. */
+var CALLS_RES_MIN = 15;        // a reservation expires after this many minutes without a heartbeat
+var CALLS_HIST_HEADERS = ['When', 'Call ID', 'Business', 'Type', 'Employee', 'Email', 'Outcome', 'Note', 'Follow-up', 'Seconds'];
+var CALLS_STATES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
+function callsIso_(v) { if (v instanceof Date) return isNaN(v) ? '' : v.toISOString(); return String(v || ''); }
+function callsSafe_(v) { v = String(v == null ? '' : v); return /^[=+\-@]/.test(v) ? "'" + v : v; }
+function callsState_(s) {
+  s = String(s || '').replace(/\s+/g, ' ').trim(); if (!s) return '';
+  var up = s.toUpperCase(); if (CALLS_STATES[up]) return CALLS_STATES[up];
+  for (var k in CALLS_STATES) if (CALLS_STATES[k].toLowerCase() === s.toLowerCase()) return CALLS_STATES[k];
+  return '';
+}
+/* State from the stored value, else the end of "City, ST" or "City, ST 12345" in the city or address. Never guessed beyond that. */
+function callsStateOf_(stored, city, address) {
+  var st = callsState_(stored); if (st) return st;
+  var from = function (t) {
+    var parts = String(t || '').split(','); if (parts.length < 2) return '';
+    var last = parts[parts.length - 1].trim().replace(/\s+\d{5}(-\d{4})?$/, '').replace(/\.$/, '');
+    return callsState_(last) || (parts.length > 2 ? callsState_(parts[parts.length - 2]) : '');
+  };
+  return from(city) || from(address);
+}
+function callsWho_(me) { return me ? String(me.name || me.email || 'Unknown') : 'Shared Studio password'; }
+function callsKey_(me) { return me ? String(me.email || me.name || '') : 'shared'; }
+function callsIsOwner_(me) { return !!(me && me.role === 'owner'); }
+function callsHistSheet_() {
+  var ss = ss_(), sh = ss.getSheetByName('Call History');
+  if (!sh) { sh = ss.insertSheet('Call History'); sh.appendRow(CALLS_HIST_HEADERS); sh.setFrozenRows(1); sh.getRange(1, 1, 1, CALLS_HIST_HEADERS.length).setFontWeight('bold'); }
+  return sh;
+}
+/* One line in the append-only history. type: call | note | status | follow | assign | dnc | demo | edit */
+function callsHist_(id, biz, type, me, outcome, note, follow, seconds) {
+  try {
+    callsHistSheet_().appendRow([new Date(), String(id), callsSafe_(biz), type, callsSafe_(callsWho_(me)), callsSafe_(me && me.email || ''), outcome || '', callsSafe_(clip2_(note, 1000)), callsSafe_(follow || ''), seconds || '']);
+  } catch (e) { console.error(e); }
+}
+function clip2_(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, ' ').replace(/\r\n?/g, '\n').trim().slice(0, n); }
+function callsFollowClean_(f) {
+  if (!f || typeof f !== 'object' || !/^\d{4}-\d{2}-\d{2}$/.test(String(f.date || ''))) return null;
+  return { date: String(f.date), time: /^([01]\d|2[0-3]):[0-5]\d$/.test(String(f.time || '')) ? String(f.time) : '', tz: clip_(f.tz, 40), note: clip2_(f.note, 300),
+    contact: clip_(f.contact, 80), reminder: f.reminder === true, assignee: clip_(f.assignee, 120).toLowerCase() };
+}
+/* Callbacks written by the old page live as a date inside the note (12/15 or 12/15/26). Read them as a follow-up so nothing disappears. */
+function callsNoteFollow_(note, today) {
+  var re = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g, m, last = null, y0 = Number(String(today).slice(0, 4));
+  while ((m = re.exec(String(note || '')))) {
+    var mo = +m[1], d = +m[2], y = m[3] ? +m[3] : y0; if (y < 100) y += 2000;
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) continue;
+    var dt = new Date(Date.UTC(y, mo - 1, d)); if (dt.getUTCMonth() !== mo - 1) continue;
+    var iso = dt.toISOString().slice(0, 10);
+    if (!m[3] && iso < today) iso = (y0 + 1) + iso.slice(4);
+    last = iso;
+  }
+  if (!last) return null;
+  var tm = /(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i.exec(String(note || '')), time = '';
+  if (tm) { var h = (+tm[1]) % 12; if (/pm/i.test(tm[3])) h += 12; time = (h < 10 ? '0' : '') + h + ':' + (tm[2] || '00'); }
+  return { date: last, time: time, tz: '', note: '', contact: '', reminder: false, legacy: true };
+}
+function callsWebStatus_(o, lead) {
+  var w = lead ? String(lead.website || '') : '', issues = lead ? String(lead.lead || '').toLowerCase() : '';
+  if (lead) {
+    if (!w) return 'none';
+    if (/facebook\.com|fb\.com|instagram\.com/i.test(w) || /facebook|only a social/.test(issues)) return 'social';
+    return issues ? 'weak' : 'has';
+  }
+  return o.website ? 'listed' : 'unknown';
+}
+function callsLeadMap_() {
+  var m = {}; try { leadsSaved_().forEach(function (l) { m[l.id] = l; }); } catch (e) { console.error(e); }
+  return m;
+}
+function callsEnsureCols_(sh) {
+  var need = CALLS_HEADERS.length;
+  try { if (sh.getMaxColumns && sh.getMaxColumns() < need) sh.insertColumnsAfter(sh.getMaxColumns(), need - sh.getMaxColumns()); } catch (e) { console.error(e); }
+  var hdr = sh.getRange(1, 1, 1, need).getValues()[0], fix = false;
+  for (var i = 0; i < need; i++) if (!String(hdr[i])) { hdr[i] = CALLS_HEADERS[i]; fix = true; }
+  if (fix) sh.getRange(1, 1, 1, need).setValues([hdr]);
+}
+/* One sheet row -> a clean object. ctx = { today:'YYYY-MM-DD', hm:'HH:MM', leads:{} } */
+function callsObj_(r, row, ctx) {
+  while (r.length < CALLS_HEADERS.length) r.push('');
+  var fu = null; try { fu = r[19] ? JSON.parse(String(r[19])) : null; } catch (e) { fu = null; }
+  var status = String(r[7] || 'New');
+  if (!fu && status === 'Call back') fu = callsNoteFollow_(r[8], ctx.today);
+  var city = String(r[4] || ''), address = String(r[23] || ''), website = String(r[22] || '');
+  var nm = /Website:\s*(\S+)/i.exec(String(r[8] || '')); if (!website && nm) website = nm[1];
+  var lead = r[12] ? ctx.leads[String(r[12])] : null;
+  if (lead && !website) website = String(lead.website || '');
+  var o = { row: row, id: String(r[1]), name: String(r[2]), phone: leadDigits_(r[3]), city: city, type: String(r[5]), source: String(r[6]), status: status, note: String(r[8] || ''),
+    last: callsIso_(r[9]), attempts: Number(r[10] || 0), by: String(r[11] || ''), leadId: String(r[12] || ''), dialBy: String(r[13] || ''), dialAt: callsIso_(r[14]), taps: Number(r[15] || 0),
+    added: callsIso_(r[0]), assignee: String(r[17] || '').toLowerCase(), assigneeName: String(r[18] || ''), follow: fu, contact: String(r[20] || ''), email: String(r[21] || ''), website: website,
+    address: address || (lead ? String(lead.address || '') : ''), research: String(r[25] || ''), dnc: callsIso_(r[26]), dncNote: String(r[27] || ''), demo: String(r[28] || ''), resBy: String(r[29] || ''),
+    resAt: callsIso_(r[30]), archived: callsIso_(r[31]), updated: callsIso_(r[32]) };
+  o.state = callsStateOf_(r[24], city, o.address);
+  o.web = callsWebStatus_(o, lead);
+  o.lead = lead || null;
+  o.followState = '';
+  if (fu) { var late = fu.date < ctx.today || (fu.date === ctx.today && fu.time && fu.time < ctx.hm); o.followState = late ? 'overdue' : fu.date === ctx.today ? 'today' : 'upcoming'; }
+  else if (status === 'Call back') o.followState = 'none';
+  o.reserved = !!(o.resBy && o.resAt && Date.now() - new Date(o.resAt).getTime() < CALLS_RES_MIN * 60000);
+  return o;
+}
+function callsCtx_(d) {
+  var today = /^\d{4}-\d{2}-\d{2}$/.test(String(d.today || '')) ? String(d.today) : new Date().toISOString().slice(0, 10);
+  var hm = /^\d{2}:\d{2}$/.test(String(d.hm || '')) ? String(d.hm) : '00:00';
+  return { today: today, hm: hm, leads: callsLeadMap_() };
+}
+function callsAll_(ctx) {
+  var sh = callsSheet_(), n = sh.getLastRow();
+  if (n < 2) return [];
+  var vals = sh.getRange(2, 1, n - 1, CALLS_HEADERS.length).getValues(), out = [];
+  for (var i = 0; i < vals.length; i++) if (vals[i][1]) out.push(callsObj_(vals[i], i + 2, ctx));
+  return out;
+}
+function callsCanWork_(o, me) { return callsIsOwner_(me) || !o.assignee || (me && me.role === 'agent') || (me && o.assignee === String(me.email || '').toLowerCase()); }
+function callsHeldByOther_(o, me) { return o.reserved && o.resBy !== callsKey_(me); }
+var CALLS_QUEUES = { 'new': 1, 'Call back': 1, 'Wants demo': 1, 'Pricing': 1, 'Voicemail': 1, 'called': 1, 'Lost': 1 };
+function callsInQueue_(o, q) {
+  if (q === 'all') return true;
+  if (q === 'new') return o.status === 'New' && !o.dialAt;
+  if (q === 'called') return o.status === 'Called' || (o.status === 'New' && !!o.dialAt);
+  return o.status === q;
+}
+function callsSearchMatch_(o, q) {
+  var t = String(q || '').toLowerCase().trim(); if (!t) return true;
+  var digits = t.replace(/\D/g, '');
+  var hay = (o.name + ' ' + o.city + ' ' + o.state + ' ' + o.type + ' ' + o.contact + ' ' + o.address).toLowerCase();
+  return hay.indexOf(t) >= 0 || (digits.length >= 3 && o.phone.indexOf(digits) >= 0);
+}
+function callsCompact_(o) {
+  var prev = o.research || (o.lead ? String(o.lead.lead || '') : '') || '';
+  return { id: o.id, name: o.name, phone: o.phone, city: o.city, state: o.state, type: o.type, status: o.status, last: o.last, dialAt: o.dialAt, attempts: o.attempts, taps: o.taps, by: o.by,
+    assignee: o.assignee, assigneeName: o.assigneeName, follow: o.follow, followState: o.followState, web: o.web, preview: prev.slice(0, 110), note: o.note.slice(0, 120), dnc: !!o.dnc,
+    demo: o.demo, reserved: o.reserved ? o.resBy : '', source: o.source, contact: o.contact, added: o.added, archived: !!o.archived };
+}
+function callsSortKey_(o, s) {
+  var t = function (v) { var x = Date.parse(v); return isNaN(x) ? 0 : x; };
+  switch (s) {
+    case 'oldest': return t(o.added);
+    case 'contacted': return t(o.last) || t(o.dialAt);
+    case 'stale': return t(o.last) || t(o.dialAt);
+    case 'az': case 'za': return o.name.toLowerCase();
+    case 'callback': return o.follow ? o.follow.date + ' ' + (o.follow.time || '23:59') : '';
+    case 'state': return (o.state || '~') + ' ' + o.city.toLowerCase();
+    default: return t(o.added);
+  }
+}
+function callsSort_(list, s) {
+  s = s || 'recent';
+  var asc = { oldest: 1, stale: 1, az: 1, state: 1, callback: 1 }[s] === 1;
+  list.forEach(function (o, i) { o._i = i; });
+  list.sort(function (a, b) {
+    var x = callsSortKey_(a, s), y = callsSortKey_(b, s), c;
+    if (s === 'callback') { if (!x && !y) c = 0; else if (!x) return 1; else if (!y) return -1; else c = x < y ? -1 : x > y ? 1 : 0; return c || a._i - b._i; }
+    if (s === 'contacted' || s === 'stale') { var ax = x, by = y; if (!ax && !by) c = 0; else if (!ax) return s === 'stale' ? -1 : 1; else if (!by) return s === 'stale' ? 1 : -1; else c = ax < by ? -1 : ax > by ? 1 : 0; if (s === 'contacted') c = -c; return c || a._i - b._i; }
+    c = x < y ? -1 : x > y ? 1 : 0; if (!asc) c = -c;
+    return c || a._i - b._i;
+  });
+  return list;
+}
+/* The big read: filters, counts, sort and one page, all on the server. */
+function callsQuery_(d, me) {
+  var ctx = callsCtx_(d), all = callsAll_(ctx), mine = me ? String(me.email || '').toLowerCase() : '';
+  var live = all.filter(function (o) { return !o.archived; });
+  var inCall = function (o) { return !o.dnc; };
+  var counts = { all: live.length, dnc: 0, archived: all.length - live.length, follow: { overdue: 0, today: 0, upcoming: 0, none: 0 }, team: { mine: 0, none: 0, people: {} }, states: {}, types: {}, sources: {}, web: {}, attempts: 0 };
+  ['new', 'Call back', 'Wants demo', 'Pricing', 'Voicemail', 'called', 'Lost'].forEach(function (q) { counts[q] = 0; });
+  live.forEach(function (o) {
+    counts.attempts += o.attempts;
+    if (o.dnc) { counts.dnc++; return; }
+    Object.keys(CALLS_QUEUES).forEach(function (q) { if (callsInQueue_(o, q)) counts[q]++; });
+    if (o.followState && counts.follow[o.followState] !== undefined) counts.follow[o.followState]++;
+    if (o.assignee) { counts.team.people[o.assignee] = (counts.team.people[o.assignee] || 0) + 1; if (o.assignee === mine) counts.team.mine++; } else counts.team.none++;
+    var st = o.state || 'Unknown location'; counts.states[st] = (counts.states[st] || 0) + 1;
+    if (o.type) counts.types[o.type] = (counts.types[o.type] || 0) + 1;
+    if (o.source) counts.sources[o.source] = (counts.sources[o.source] || 0) + 1;
+    counts.web[o.web] = (counts.web[o.web] || 0) + 1;
+  });
+  var q = String(d.queue || 'all'), list;
+  if (q === 'dnc') list = live.filter(function (o) { return o.dnc; });
+  else if (q === 'archived') list = all.filter(function (o) { return o.archived; });
+  else list = live.filter(function (o) { return inCall(o) && callsInQueue_(o, q); });
+  var f = d.filters && typeof d.filters === 'object' ? d.filters : {};
+  if (f.state) list = list.filter(function (o) { return (o.state || 'Unknown location') === f.state; });
+  if (f.type) list = list.filter(function (o) { return o.type === f.type; });
+  if (f.source) list = list.filter(function (o) { return o.source === f.source; });
+  if (f.web) list = list.filter(function (o) { return o.web === f.web; });
+  if (f.status) list = list.filter(function (o) { return callsInQueue_(o, f.status); });
+  if (f.follow) list = list.filter(function (o) { return f.follow === 'unscheduled' ? o.status === 'Call back' && !o.follow : f.follow === 'due' ? (o.followState === 'overdue' || o.followState === 'today') : o.followState === f.follow; });
+  if (f.team === 'mine') list = list.filter(function (o) { return mine && o.assignee === mine; });
+  else if (f.team === 'none') list = list.filter(function (o) { return !o.assignee; });
+  else if (f.team) list = list.filter(function (o) { return o.assignee === String(f.team).toLowerCase(); });
+  if (f.q) list = list.filter(function (o) { return callsSearchMatch_(o, f.q); });
+  if (d.eligible) list = list.filter(function (o) { return !o.dnc && !o.archived && callsCanWork_(o, me) && !callsHeldByOther_(o, me); });
+  callsSort_(list, String(d.sort || 'recent'));
+  var total = list.length, out = { ok: true, total: total, counts: counts };
+  if (d.idsOnly) { out.ids = list.slice(0, 20000).map(function (o) { return { id: o.id, name: o.name }; }); if (d.full) out.rows = list.slice(0, 5000).map(callsCompact_); return out; }
+  var size = Math.max(10, Math.min(100, Number(d.pageSize) || 50)), page = Math.max(1, Number(d.page) || 1);
+  out.page = page; out.pageSize = size; out.rows = list.slice((page - 1) * size, page * size).map(callsCompact_);
+  return out;
+}
+function callsHistFor_(id) {
+  var sh = callsHistSheet_(), n = sh.getLastRow(), out = [];
+  if (n < 2) return out;
+  var ids = sh.getRange(2, 2, n - 1, 1).getValues();
+  for (var i = ids.length - 1; i >= 0 && out.length < 150; i--) if (String(ids[i][0]) === id) {
+    var r = sh.getRange(i + 2, 1, 1, CALLS_HIST_HEADERS.length).getValues()[0];
+    out.push({ at: callsIso_(r[0]), type: String(r[3]), who: String(r[4]), outcome: String(r[6]), note: String(r[7]), follow: String(r[8]), seconds: r[9] ? Number(r[9]) : 0 });
+  }
+  return out;
+}
+function callsDemoInfo_(slug) {
+  if (!slug) return null;
+  try { var sh = demoSheet_(), row = findRow_(sh, slug); if (!row) return { slug: slug, missing: true }; var r = sh.getRange(row, 1, 1, 6).getValues()[0]; return { slug: slug, name: String(r[1]), status: String(r[4]), updated: callsIso_(r[5]) }; } catch (e) { return null; }
+}
+function callsGet_(d, me) {
+  var ctx = callsCtx_(d), sh = callsSheet_(), row = callsRowIn_(sh, String(d.id || ''));
+  if (!row) return { ok: false, error: 'notfound' };
+  var o = callsObj_(sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0], row, ctx);
+  var tl = []; try { var raw = sh.getRange(row, 17).getValue(); tl = callsTapLog_(raw); } catch (e) {}
+  var lead = o.lead ? { website: o.lead.website, issues: o.lead.lead, notes: o.lead.notes, maps: o.lead.maps, rating: o.lead.rating, reviews: o.lead.reviews, saved: o.lead.saved, stage: o.lead.stage, address: o.lead.address } : null;
+  var hist = callsHistFor_(o.id), items = hist.map(function (h) { return h; });
+  if (!hist.some(function (h) { return h.type === 'call'; }) && o.last) items.push({ at: o.last, type: 'call', who: o.by, outcome: o.status, note: o.note, legacy: true });
+  var full = callsCompact_(o);
+  full.note = o.note; full.dncNote = o.dncNote; full.contact = o.contact; full.email = o.email; full.website = o.website; full.address = o.address; full.research = o.research;
+  full.dncAt = o.dnc; full.demoInfo = callsDemoInfo_(o.demo); full.reservedAt = o.resAt; full.lead = lead; full.tapLog = tl; full.history = items; full.canWork = callsCanWork_(o, me); full.heldByOther = callsHeldByOther_(o, me);
+  return { ok: true, call: full };
+}
+function callsRowIn_(sh, id) { return callsRow_(sh, id); }
+function callsMark_(sh, row, o) { sh.getRange(row, 33).setValue(new Date()); }
+
+/* ---- writes ---- */
+function callsPhone_(v) { return leadDigits_(v); }
+function callsNorm_(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+function callsSameBiz_(a, b) { a = callsNorm_(a); b = callsNorm_(b); return !!a && !!b && (a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0); }
+
+function callsLog_(d, me) {
+  var id = String(d.id || ''), outcome = String(d.outcome || ''), noteOnly = d.noteOnly === true;
+  if (!noteOnly && CALLS_OUTCOMES.indexOf(outcome) < 0) return { ok: false, error: 'outcome' };
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  var leadId = '', biz = '', fuText = '';
+  try {
+    var sh = callsSheet_(), row = callsRow_(sh, id);
+    if (!row) return { ok: false, error: 'notfound' };
+    var ctx = { today: '0000-00-00', hm: '00:00', leads: {} }, cur = sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0], o = callsObj_(cur.slice(), row, ctx);
+    if (o.dnc) return { ok: false, error: 'dnc', detail: 'This business asked not to be called.' };
+    if (!noteOnly) {
+      if (!callsCanWork_(o, me)) return { ok: false, error: 'assigned', detail: 'This lead is assigned to ' + (o.assigneeName || o.assignee) + '.' };
+      if (callsHeldByOther_(o, me) && !(callsIsOwner_(me) && d.force === true)) return { ok: false, error: 'reserved', detail: o.resBy + ' is working on this lead right now.' };
+    }
+    biz = o.name; leadId = o.leadId;
+    var text = d.note === undefined || d.note === null ? String(cur[8] || '') : clip_(d.note, 300);
+    if (noteOnly) {
+      sh.getRange(row, 9).setValue(callsSafe_(text));
+      if (d.note !== undefined && String(d.note).trim() && String(d.note).trim() !== o.note.trim()) callsHist_(id, biz, 'note', me, '', d.note, '', '');
+      return { ok: true };
+    }
+    sh.getRange(row, 8, 1, 5).setValues([[outcome, callsSafe_(text), new Date(), Number(cur[10] || 0) + 1, me ? me.name : String(cur[11] || '')]]);
+    if (outcome === 'Call back') {
+      var fu = callsFollowClean_(d.followUp);
+      if (fu) { fu.by = callsWho_(me); fu.set = new Date().toISOString(); sh.getRange(row, 20).setValue(JSON.stringify(fu)); fuText = fu.date + (fu.time ? ' ' + fu.time : '') + (fu.note ? ' ' + fu.note : ''); }
+    } else if (cur[19]) { sh.getRange(row, 20).setValue(''); }
+    if (o.resBy === callsKey_(me) || callsIsOwner_(me)) sh.getRange(row, 30, 1, 2).setValues([['', '']]);
+    if (me && me.role !== 'agent' && !o.assignee && d.claim === true) sh.getRange(row, 18, 1, 2).setValues([[String(me.email || '').toLowerCase(), me.name || '']]);
+    callsMark_(sh, row);
+  } finally { lock.releaseLock(); }
+  callsHist_(id, biz, 'call', me, outcome, d.note === undefined ? '' : d.note, fuText, Number(d.seconds) > 0 ? Math.round(Number(d.seconds)) : '');
+  if (leadId) {
+    try {
+      var ls = leadsSheet_(), lr = leadsRow_(ls, leadId);
+      if (lr) {
+        var stage = String(ls.getRange(lr, 11).getValue() || 'New');
+        if (stage !== 'Won' && stage !== 'Demo built' && !(stage === 'Pitched' && CALLS_STAGE[outcome] === 'Contacted')) ls.getRange(lr, 11).setValue(CALLS_STAGE[outcome]);
+      }
+    } catch (e) { console.error(e); }
+  }
+  return { ok: true };
+}
+function callsAdd_(c, who, me) {
+  var name = clip_(c.name, 120), digits = leadDigits_(c.phone);
+  if (!name) return { ok: false, error: 'name', detail: 'Add the business name.' };
+  if (!digits) return { ok: false, error: 'phone', detail: 'That phone number needs 10 digits.' };
+  var email = clip_(c.email, 120); if (email && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return { ok: false, error: 'email', detail: 'That email address does not look right.' };
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = callsSheet_(), n = sh.getLastRow();
+    if (n >= 2) {
+      var ex = sh.getRange(2, 1, n - 1, 13).getValues();
+      for (var i = 0; i < ex.length; i++) {
+        if (leadDigits_(ex[i][3]) !== digits) continue;
+        var sameLead = c.leadId && String(ex[i][12]) === String(c.leadId);
+        // Same number and the same (or clearly similar) business is a duplicate. A different business on the same number is only added when the person confirms it.
+        if (sameLead || callsSameBiz_(ex[i][2], name) || c.force !== true) return { ok: true, already: true, existing: { id: String(ex[i][1]), name: String(ex[i][2]) }, sameBusiness: !!(sameLead || callsSameBiz_(ex[i][2], name)) };
+      }
+    }
+    var row = sh.getLastRow() + 1, id = Utilities.getUuid().replace(/-/g, '').slice(0, 12), st = callsState_(c.state);
+    sh.getRange(row, 4).setNumberFormat('@');
+    sh.getRange(row, 1, 1, 13).setValues([[new Date(), id, callsSafe_(name), digits, callsSafe_(clip_(c.city, 60)), callsSafe_(clip_(c.type, 60)),
+      callsSafe_(clip_(c.source || (who ? 'Added by ' + who : 'Manual'), 60)), 'New', callsSafe_(clip_(c.note, 300)), '', 0, '', callsSafe_(clip_(c.leadId, 200))]]);
+    var extra = [[c.assignTo ? String(c.assignTo).toLowerCase() : '', c.assignName ? String(c.assignName) : '', '', callsSafe_(clip_(c.contact, 80)), callsSafe_(email), callsSafe_(clip_(c.website, 200)), callsSafe_(clip_(c.address, 160)),
+      st, callsSafe_(clip2_(c.research, 4000)), '', '', '', '', '', '', new Date()]];
+    sh.getRange(row, 18, 1, 16).setValues(extra);
+    return { ok: true, id: id };
+  } finally { lock.releaseLock(); }
+}
+function callsRemove_(id, me) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var sh = callsSheet_(), row = callsRow_(sh, id);
     if (!row) return { ok: false, error: 'notfound' };
+    if (callsIso_(sh.getRange(row, 27).getValue())) return { ok: false, error: 'dnc', detail: 'A Do Not Call business is archived instead of deleted so the restriction is kept.' };
     sh.deleteRow(row);
     return { ok: true };
   } finally { lock.releaseLock(); }
+}
+/* Pull saved leads onto the list. dryRun only counts. Duplicates (same phone) are never added twice and never touch history. */
+function callsSync_(d) {
+  d = d || {};
+  var states = Array.isArray(d.states) ? d.states.map(String) : [], types = Array.isArray(d.types) ? d.types.map(String) : [];
+  var sh = callsSheet_(), n = sh.getLastRow(), have = {}, haveLead = {};
+  if (n >= 2) sh.getRange(2, 1, n - 1, 13).getValues().forEach(function (r) { var p = leadDigits_(r[3]); if (p) have[p] = 1; if (r[12]) haveLead[String(r[12])] = 1; });
+  var res = { ok: true, available: 0, added: 0, duplicates: 0, skipped: 0, noPhone: 0, errors: 0, byState: {}, byType: {}, dryRun: d.dryRun === true };
+  leadsSaved_().reverse().forEach(function (l) {
+    var digits = leadDigits_(l.phone);
+    if (!digits) { res.noPhone++; return; }
+    var city = String(l.address || '').split(',').slice(-2).join(',').trim(), st = callsStateOf_('', city, l.address) || 'Unknown location';
+    if (states.length && states.indexOf(st) < 0) { res.skipped++; return; }
+    if (types.length && types.indexOf(String(l.type || '')) < 0) { res.skipped++; return; }
+    res.available++;
+    if (have[digits] || haveLead[l.id]) { res.duplicates++; return; }
+    res.byState[st] = (res.byState[st] || 0) + 1; if (l.type) res.byType[l.type] = (res.byType[l.type] || 0) + 1;
+    if (d.dryRun === true) return;
+    var r = callsAdd_({ name: l.name, phone: l.phone, city: city, type: l.type, source: 'Leads', leadId: l.id, website: l.website, address: l.address }, '', null);
+    if (!r.ok) res.errors++; else if (r.already) res.duplicates++; else { res.added++; have[digits] = 1; }
+  });
+  res.willAdd = Object.keys(res.byState).reduce(function (s, k) { return s + res.byState[k]; }, 0);
+  return res;
+}
+
+/* Edit a lead's details. Owners and whoever the lead is assigned to (or anyone, if it is unassigned). History is never touched. */
+function callsUpdate_(d, me) {
+  var id = String(d.id || ''), f = d.fields && typeof d.fields === 'object' ? d.fields : {};
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = callsSheet_(), row = callsRow_(sh, id);
+    if (!row) return { ok: false, error: 'notfound' };
+    var cur = sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0], o = callsObj_(cur.slice(), row, { today: '0000-00-00', hm: '00:00', leads: {} });
+    if (!callsCanWork_(o, me)) return { ok: false, error: 'assigned', detail: 'This lead is assigned to ' + (o.assigneeName || o.assignee) + '.' };
+    var changed = [], set = function (col, v, label) { sh.getRange(row, col).setValue(v); changed.push(label); };
+    if (f.name !== undefined) { var nm = clip_(f.name, 120); if (!nm) return { ok: false, error: 'name', detail: 'Add the business name.' }; if (nm !== o.name) set(3, callsSafe_(nm), 'name'); }
+    if (f.phone !== undefined) {
+      var dg = leadDigits_(f.phone); if (!dg) return { ok: false, error: 'phone', detail: 'That phone number needs 10 digits.' };
+      if (dg !== o.phone) {
+        var n = sh.getLastRow(), dup = n >= 2 && sh.getRange(2, 1, n - 1, 4).getValues().some(function (r, i) { return i + 2 !== row && leadDigits_(r[3]) === dg && callsSameBiz_(r[2], f.name !== undefined ? f.name : o.name); });
+        if (dup) return { ok: false, error: 'dup', detail: 'That number is already on the list for a business with the same name.' };
+        sh.getRange(row, 4).setNumberFormat('@'); set(4, dg, 'phone');
+      }
+    }
+    if (f.city !== undefined && clip_(f.city, 60) !== o.city) set(5, callsSafe_(clip_(f.city, 60)), 'city');
+    if (f.type !== undefined && clip_(f.type, 60) !== o.type) set(6, callsSafe_(clip_(f.type, 60)), 'category');
+    if (f.state !== undefined) { var st = f.state === '' ? '' : callsState_(f.state); if (f.state !== '' && !st) return { ok: false, error: 'state', detail: 'Pick a US state.' }; set(25, st, 'state'); }
+    if (f.contact !== undefined) set(21, callsSafe_(clip_(f.contact, 80)), 'contact');
+    if (f.email !== undefined) { var em = clip_(f.email, 120); if (em && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)) return { ok: false, error: 'email', detail: 'That email address does not look right.' }; set(22, callsSafe_(em), 'email'); }
+    if (f.website !== undefined) set(23, callsSafe_(clip_(f.website, 200)), 'website');
+    if (f.address !== undefined) set(24, callsSafe_(clip_(f.address, 160)), 'address');
+    if (f.research !== undefined) { if (!callsIsOwner_(me)) return { ok: false, error: 'auth', detail: 'Only owners can edit lead research.' }; set(26, callsSafe_(clip2_(f.research, 4000)), 'research'); }
+    if (changed.length) { callsMark_(sh, row); callsHist_(id, o.name, 'edit', me, '', 'Edited: ' + changed.join(', '), '', ''); }
+    return { ok: true, changed: changed };
+  } finally { lock.releaseLock(); }
+}
+function callsFollowSet_(sh, row, o, fu, me) {
+  sh.getRange(row, 20).setValue(fu ? JSON.stringify(Object.assign(fu, { by: callsWho_(me), set: new Date().toISOString() })) : '');
+  callsMark_(sh, row);
+  callsHist_(o.id, o.name, 'follow', me, '', fu ? fu.note : 'Follow-up cleared', fu ? fu.date + (fu.time ? ' ' + fu.time : '') : '', '');
+}
+function callsFollow_(d, me) {
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = callsSheet_(), row = callsRow_(sh, String(d.id || ''));
+    if (!row) return { ok: false, error: 'notfound' };
+    var o = callsObj_(sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0], row, { today: '0000-00-00', hm: '00:00', leads: {} });
+    if (o.dnc) return { ok: false, error: 'dnc' };
+    if (!callsCanWork_(o, me)) return { ok: false, error: 'assigned', detail: 'This lead is assigned to ' + (o.assigneeName || o.assignee) + '.' };
+    var fu = d.followUp === null ? null : callsFollowClean_(d.followUp);
+    if (d.followUp !== null && !fu) return { ok: false, error: 'date', detail: 'Pick a callback date.' };
+    callsFollowSet_(sh, row, o, fu, me);
+    return { ok: true, follow: fu };
+  } finally { lock.releaseLock(); }
+}
+/* Do Not Call: any signed-in person can record a request. Only an owner can lift it. It is not the same as Lost. */
+function callsDnc_(d, me) {
+  var on = d.on !== false;
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = callsSheet_(), row = callsRow_(sh, String(d.id || ''));
+    if (!row) return { ok: false, error: 'notfound' };
+    var o = callsObj_(sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0], row, { today: '0000-00-00', hm: '00:00', leads: {} });
+    if (!on && !callsIsOwner_(me)) return { ok: false, error: 'auth', detail: 'Only an owner can lift a Do Not Call.' };
+    if (on) { sh.getRange(row, 27, 1, 2).setValues([[new Date(), callsSafe_(clip_(d.note, 200))]]); sh.getRange(row, 30, 1, 2).setValues([['', '']]); }
+    else sh.getRange(row, 27, 1, 2).setValues([['', '']]);
+    callsMark_(sh, row);
+    callsHist_(o.id, o.name, 'dnc', me, '', on ? 'Do Not Call recorded. ' + clip_(d.note, 200) : 'Do Not Call lifted', '', '');
+    return { ok: true, dnc: on };
+  } finally { lock.releaseLock(); }
+}
+/* A short hold so two people do not call the same business. It expires on its own, so a closed tab never locks a lead. */
+function callsReserve_(d, me) {
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = callsSheet_(), row = callsRow_(sh, String(d.id || ''));
+    if (!row) return { ok: false, error: 'notfound' };
+    var o = callsObj_(sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0], row, { today: '0000-00-00', hm: '00:00', leads: {} }), key = callsKey_(me);
+    if (d.release === true) { if (o.resBy === key || callsIsOwner_(me)) sh.getRange(row, 30, 1, 2).setValues([['', '']]); return { ok: true }; }
+    if (o.dnc) return { ok: false, error: 'dnc' };
+    if (!callsCanWork_(o, me)) return { ok: false, error: 'assigned', detail: 'Assigned to ' + (o.assigneeName || o.assignee) + '.' };
+    if (callsHeldByOther_(o, me)) return { ok: false, error: 'reserved', by: o.resBy, detail: o.resBy + ' is working on this lead.' };
+    sh.getRange(row, 30, 1, 2).setValues([[callsSafe_(key), new Date()]]);
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+function callsAssignCheck_(to, me) {
+  if (!to) return { ok: true, email: '', name: '' };
+  var u = authUsers_()[String(to).toLowerCase()];
+  if (!u || u.status !== 'active' || (u.role !== 'owner' && u.role !== 'sales')) return { ok: false, error: 'assignee', detail: 'That person is not an active team member.' };
+  if (!callsIsOwner_(me) && String(me && me.email || '').toLowerCase() !== u.email) return { ok: false, error: 'auth', detail: 'Salespeople can only assign a lead to themselves.' };
+  return { ok: true, email: u.email, name: u.name || u.email };
+}
+/* Several leads at once. Owners can do everything. Salespeople can change status and follow-ups on leads they may work, and claim or release their own. */
+function callsBulk_(d, me) {
+  var ids = Array.isArray(d.ids) ? d.ids.map(String).slice(0, 500) : [], op = String(d.op || '');
+  if (!ids.length) return { ok: false, error: 'none', detail: 'Select at least one lead.' };
+  var owner = callsIsOwner_(me);
+  if ((op === 'remove' || op === 'archive' || op === 'unarchive') && !owner) return { ok: false, error: 'auth', detail: 'Only owners can archive or remove leads.' };
+  var asg = null;
+  if (op === 'assign') { asg = callsAssignCheck_(d.to, me); if (!asg.ok) return asg; }
+  var fu = null;
+  if (op === 'followup') { fu = callsFollowClean_(d.followUp); if (!fu) return { ok: false, error: 'date', detail: 'Pick a follow-up date.' }; }
+  if (op === 'status' && d.status !== 'New' && CALLS_OUTCOMES.indexOf(String(d.status)) < 0) return { ok: false, error: 'outcome' };
+  if (['assign', 'status', 'followup', 'archive', 'unarchive', 'remove', 'dnc'].indexOf(op) < 0) return { ok: false, error: 'bad' };
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var res = { ok: true, done: 0, skipped: 0, reasons: {} }, skip = function (why) { res.skipped++; res.reasons[why] = (res.reasons[why] || 0) + 1; };
+  try {
+    var sh = callsSheet_(), n = sh.getLastRow(), rows = {};
+    if (n >= 2) sh.getRange(2, 2, n - 1, 1).getValues().forEach(function (r, i) { rows[String(r[0])] = i + 2; });
+    var del = [];
+    ids.forEach(function (id) {
+      var row = rows[id]; if (!row) { skip('not found'); return; }
+      var o = callsObj_(sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0], row, { today: '0000-00-00', hm: '00:00', leads: {} });
+      if (op === 'remove') { if (o.dnc) { skip('Do Not Call (archive instead)'); return; } del.push(row); res.done++; return; }
+      if (op === 'archive' || op === 'unarchive') { sh.getRange(row, 32).setValue(op === 'archive' ? new Date() : ''); callsMark_(sh, row); callsHist_(id, o.name, 'edit', me, '', op === 'archive' ? 'Archived' : 'Restored from archive', '', ''); res.done++; return; }
+      if (op === 'dnc') { sh.getRange(row, 27, 1, 2).setValues([[new Date(), callsSafe_(clip_(d.note, 200))]]); sh.getRange(row, 30, 1, 2).setValues([['', '']]); callsMark_(sh, row); callsHist_(id, o.name, 'dnc', me, '', 'Do Not Call recorded. ' + clip_(d.note, 200), '', ''); res.done++; return; }
+      if (op === 'assign') {
+        if (!owner && o.assignee && o.assignee !== String(me && me.email || '').toLowerCase()) { skip('assigned to someone else'); return; }
+        sh.getRange(row, 18, 1, 2).setValues([[asg.email, callsSafe_(asg.name)]]); callsMark_(sh, row);
+        callsHist_(id, o.name, 'assign', me, '', asg.email ? 'Assigned to ' + asg.name : 'Unassigned', '', ''); res.done++; return;
+      }
+      if (o.dnc) { skip('Do Not Call'); return; }
+      if (!callsCanWork_(o, me)) { skip('assigned to someone else'); return; }
+      if (op === 'status') {
+        sh.getRange(row, 8).setValue(String(d.status)); if (String(d.status) !== 'Call back' && sh.getRange(row, 20).getValue()) sh.getRange(row, 20).setValue('');
+        callsMark_(sh, row); callsHist_(id, o.name, 'status', me, String(d.status), 'Status changed (not a call)', '', ''); res.done++; return;
+      }
+      if (op === 'followup') {
+        var f2 = Object.assign({}, fu); f2.by = callsWho_(me); f2.set = new Date().toISOString();
+        sh.getRange(row, 20).setValue(JSON.stringify(f2)); if (o.status !== 'Call back') sh.getRange(row, 8).setValue('Call back');
+        callsMark_(sh, row); callsHist_(id, o.name, 'follow', me, '', f2.note, f2.date + (f2.time ? ' ' + f2.time : ''), ''); res.done++; return;
+      }
+    });
+    del.sort(function (a, b) { return b - a; }).forEach(function (r) { sh.deleteRow(r); });
+  } finally { lock.releaseLock(); }
+  return res;
+}
+/* Linking a call to a Demo Studio demo. The demo is created in the normal Demo Studio editor; here we only remember the link and avoid duplicates. */
+function callsDemoCheck_(d) {
+  var sh = callsSheet_(), row = callsRow_(sh, String(d.id || ''));
+  if (!row) return { ok: false, error: 'notfound' };
+  var o = callsObj_(sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0], row, { today: '0000-00-00', hm: '00:00', leads: {} });
+  var linked = callsDemoInfo_(o.demo), matches = [];
+  if (!linked || linked.missing) listDemos_().forEach(function (x) { if (callsSameBiz_(x.name, o.name)) matches.push({ slug: x.slug, name: x.name, status: x.status, city: x.city }); });
+  return { ok: true, linked: linked && !linked.missing ? linked : null, matches: matches.slice(0, 5) };
+}
+function callsDemoLink_(d, me) {
+  var slug = String(d.slug || '');
+  var dm = callsDemoInfo_(slug); if (!dm || dm.missing) return { ok: false, error: 'demo', detail: 'That demo was not found.' };
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = callsSheet_(), row = callsRow_(sh, String(d.id || ''));
+    if (!row) return { ok: false, error: 'notfound' };
+    var o = callsObj_(sh.getRange(row, 1, 1, CALLS_HEADERS.length).getValues()[0], row, { today: '0000-00-00', hm: '00:00', leads: {} });
+    if (o.demo && o.demo !== slug && callsDemoInfo_(o.demo) && !callsDemoInfo_(o.demo).missing) return { ok: false, error: 'linked', detail: 'This lead already has a demo.' };
+    sh.getRange(row, 29).setValue(slug); callsMark_(sh, row);
+    callsHist_(o.id, o.name, 'demo', me, '', 'Linked to demo ' + dm.name, '', '');
+    if (o.assignee) { try { var dsh = demoSheet_(), dr = findRow_(dsh, slug), dj = JSON.parse(dsh.getRange(dr, 7).getValue() || '{}'); dj.private = dj.private || {}; if (!dj.private.assignee) { dj.private.assignee = o.assignee; dsh.getRange(dr, 7).setValue(JSON.stringify(dj)); } } catch (e) { console.error(e); } }
+    return { ok: true, demo: dm };
+  } finally { lock.releaseLock(); }
+}
+
+/* ---- performance, goals, script ---- */
+var CALLS_GOAL_KEYS = ['calls', 'demos', 'callbacks'];
+function callsGoals_() { try { var g = JSON.parse(authProps_().getProperty('CALLS_GOALS') || '{}'); return g && typeof g === 'object' ? g : {}; } catch (e) { return {}; } }
+function callsGoalsSet_(d, me) {
+  if (!callsIsOwner_(me)) return { ok: false, error: 'auth' };
+  var src = d.goals && typeof d.goals === 'object' ? d.goals : {}, clean = function (o) { var r = {}; CALLS_GOAL_KEYS.forEach(function (k) { var v = Math.round(Number(o && o[k])); if (v > 0 && v <= 100000) r[k] = v; }); return r; };
+  var out = { team: clean(src.team), people: {}, by: callsWho_(me), at: new Date().toISOString() };
+  var users = authUsers_(); Object.keys(src.people || {}).slice(0, 40).forEach(function (e) { var k = String(e).toLowerCase(); if (users[k]) { var c = clean(src.people[e]); if (Object.keys(c).length) out.people[k] = c; } });
+  authProps_().setProperty('CALLS_GOALS', JSON.stringify(out));
+  return { ok: true, goals: out };
+}
+function callsHistRange_(fromMs, toMs, who) {
+  var sh = callsHistSheet_(), n = sh.getLastRow(), out = [];
+  if (n < 2) return out;
+  sh.getRange(2, 1, n - 1, CALLS_HIST_HEADERS.length).getValues().forEach(function (r) {
+    if (String(r[3]) !== 'call') return;
+    var t = r[0] instanceof Date ? r[0].getTime() : Date.parse(r[0]);
+    if (isNaN(t) || t < fromMs || t >= toMs) return;
+    if (who && String(r[5]).toLowerCase() !== who) return;
+    out.push({ t: t, id: String(r[1]), who: String(r[4]), email: String(r[5]).toLowerCase(), outcome: String(r[6]) });
+  });
+  return out;
+}
+function callsPerf_(d, me) {
+  var owner = callsIsOwner_(me), mine = me ? String(me.email || '').toLowerCase() : '';
+  var who = owner ? String(d.who || '').toLowerCase() : mine;
+  if (!owner && !mine) return { ok: false, error: 'auth' };
+  var from = Date.parse(d.from), to = Date.parse(d.to);
+  if (isNaN(from) || isNaN(to) || to <= from) return { ok: false, error: 'range', detail: 'Pick a valid date range.' };
+  var b = d.buckets || {}, bt = function (k) { var t = Date.parse(b[k]); return isNaN(t) ? 0 : t; };
+  var rows = callsHistRange_(Math.min(from, bt('month') || from, bt('week') || from, bt('today') || from), Math.max(to, Date.now() + 86400000), who);
+  var inR = rows.filter(function (r) { return r.t >= from && r.t < to; });
+  var tally = function (list) { var o = { calls: list.length, 'Call back': 0, 'Wants demo': 0, 'Pricing': 0, 'Voicemail': 0, 'Called': 0, 'Lost': 0 }; list.forEach(function (r) { if (o[r.outcome] !== undefined) o[r.outcome]++; }); return o; };
+  var uniq = function (list) { var m = {}; list.forEach(function (r) { m[r.id] = 1; }); return Object.keys(m).length; };
+  var t = tally(inR), conv = t.calls - t.Voicemail;
+  var people = {}; inR.forEach(function (r) { var k = r.email || r.who; (people[k] = people[k] || { name: r.who, email: r.email, list: [] }).list.push(r); });
+  var team = Object.keys(people).map(function (k) { var p = people[k], tt = tally(p.list); return { name: p.name, email: p.email, calls: tt.calls, unique: uniq(p.list), callbacks: tt['Call back'], demos: tt['Wants demo'], pricing: tt.Pricing, voicemails: tt.Voicemail, lost: tt.Lost }; }).sort(function (a, c) { return c.calls - a.calls; });
+  var since = function (k) { var s = bt(k); return s ? rows.filter(function (r) { return r.t >= s; }) : []; };
+  var wk = since('week'), wkT = tally(wk);
+  // Won, where verifiable: linked demos whose status is Won. Demos carry no win date, so this is all-time, never tied to the date range.
+  var ctx = { today: '0000-00-00', hm: '00:00', leads: {} }, linked = 0, won = 0, contacted = 0;
+  callsAll_(ctx).forEach(function (o) { if (who && o.assignee !== who && o.by.toLowerCase() !== (me ? String(me.name || '').toLowerCase() : '')) return; if (o.attempts > 0) contacted++; if (o.demo) { linked++; var di = callsDemoInfo_(o.demo); if (di && di.status === 'Won') won++; } });
+  var goals = callsGoals_(), g = (who && goals.people && goals.people[who]) || (!who && goals.team) || null;
+  var weekPerson = {}; wk.forEach(function (r) { var k = r.email || r.who; weekPerson[k] = weekPerson[k] || []; weekPerson[k].push(r); });
+  return { ok: true, range: { from: d.from, to: d.to }, who: who, totals: { attempts: t.calls, unique: uniq(inR), callbacks: t['Call back'], demos: t['Wants demo'], pricing: t.Pricing, voicemails: t.Voicemail, called: t.Called, lost: t.Lost, conversations: conv },
+    buckets: { today: since('today').length, week: wk.length, month: since('month').length }, team: owner ? team : team.filter(function (x) { return x.email === mine; }),
+    rates: { demo: conv ? t['Wants demo'] / conv : null, callback: conv ? t['Call back'] / conv : null, pricing: conv ? t.Pricing / conv : null, conversations: conv, attempts: t.calls },
+    allTime: { contacted: contacted, linkedDemos: linked, won: won, leadToCustomer: contacted ? won / contacted : null, demoToCustomer: linked ? won / linked : null },
+    goals: { team: goals.team || {}, people: goals.people || {}, week: { calls: wkT.calls, demos: wkT['Wants demo'], callbacks: wkT['Call back'] }, applied: g, weekByPerson: owner ? Object.keys(weekPerson).map(function (k) { var tt = tally(weekPerson[k]); return { email: k, name: weekPerson[k][0].who, calls: tt.calls, demos: tt['Wants demo'], callbacks: tt['Call back'] }; }) : [] } };
+}
+var CALLS_SCRIPT_SECTIONS = ['opening', 'owner', 'opportunity', 'services', 'demo', 'pricing', 'objections', 'closing', 'callback'];
+function callsScript_() { try { var s = JSON.parse(authProps_().getProperty('CALLS_SCRIPT') || '{}'); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } }
+function callsScriptSet_(d, me) {
+  if (!callsIsOwner_(me)) return { ok: false, error: 'auth' };
+  var src = d.sections && typeof d.sections === 'object' ? d.sections : {}, out = { sections: {}, by: callsWho_(me), at: new Date().toISOString() };
+  CALLS_SCRIPT_SECTIONS.forEach(function (k) { out.sections[k] = clip2_(src[k], 3000); });
+  authProps_().setProperty('CALLS_SCRIPT', JSON.stringify(out));
+  return { ok: true, script: out };
 }
 
 function leadsDemo_(l) {
@@ -2293,7 +2804,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-15esign1';
+var BILL_VERSION = '2026-12-15calls2';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -3759,7 +4270,8 @@ var AUTH_SEED = [
 ];
 var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, demo_meta: 1, staff_list: 1, agreement_status: 1, scan: 1, image: 1, logout: 1,
   leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1, sales_customers: 1, updates_list: 1, updates_add: 1,
-  calls_list: 1, calls_add: 1, calls_log: 1, calls_dial: 1, calls_sync: 1, calls_remove: 1 };
+  calls_list: 1, calls_add: 1, calls_log: 1, calls_dial: 1, calls_sync: 1, calls_remove: 1, calls_note: 1, calls_query: 1, calls_get: 1, calls_update: 1, calls_follow: 1, calls_dnc: 1, calls_reserve: 1,
+  calls_bulk: 1, calls_demo_check: 1, calls_demo_link: 1, calls_perf: 1, calls_goals: 1, calls_goals_set: 1, calls_script: 1, calls_script_set: 1 };
 
 function authProps_() { return PropertiesService.getScriptProperties(); }
 function authUsers_() { try { return JSON.parse(authProps_().getProperty('AUTH_USERS') || '{}'); } catch (e) { return {}; } }
