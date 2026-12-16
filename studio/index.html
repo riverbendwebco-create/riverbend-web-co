@@ -726,6 +726,7 @@ main:has(#calView:not(.hidden)){max-width:none}
 .cal-row .b span{display:block;color:var(--mut);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal-empty{padding:40px 16px;text-align:center;color:var(--mut);border:1px solid var(--line);border-radius:4px;background:#fff}
 @media (max-width:760px){.cal-wrap{padding:14px 12px 30px}.cal-day{min-height:64px;padding:4px}.cal-it{font-size:0;padding:0;height:6px;width:6px;display:inline-block;margin-right:2px}.cal-day .cal-its{display:flex;flex-wrap:wrap;gap:2px}.cal-more{display:none}.cal-row{grid-template-columns:70px 1fr}.cal-row .st{display:none}}
+.sc{z-index:46}.sc .as-key{display:grid;gap:8px;margin-top:8px}.sc .as-key input{height:38px;border:1px solid var(--line);border-radius:4px;padding:0 10px;font:inherit}
 </style>
 </head>
 <body>
@@ -781,6 +782,7 @@ main:has(#calView:not(.hidden)){max-width:none}
       <a class="brand" href="#" id="homeLink"><svg class="rw"><use href="#rw-dark"/></svg><div><b>Demo Studio</b><span>Riverbend Web Co.</span></div></a>
       <nav class="mainnav" aria-label="Studio sections"><button type="button" class="navb on" id="navDemos">Demos</button><button type="button" class="navb" id="navCalls">Calls</button><button type="button" class="navb" id="navCal">Calendar</button><button type="button" class="navb hidden" id="navKeys">Agent Keys</button></nav>
       <div class="sp"></div>
+      <button class="btn btn-ghost btn-sm hd hidden" id="scBtn" type="button" aria-label="Open the Studio assistant"><svg width="16" height="16"><use href="#i-note"/></svg><span class="lb">Assistant</span></button>
       <button class="btn btn-ghost btn-sm hd" id="asBtn" type="button" aria-label="Pull info from a website"><svg width="16" height="16"><use href="#i-link"/></svg><span class="lb">Pull Info From a Website</span></button>
       <button class="btn btn-primary btn-sm" id="newBtn" type="button"><svg width="16" height="16"><use href="#i-plus"/></svg><span class="lb">New Demo</span></button>
       <div class="pm">
@@ -1066,6 +1068,11 @@ main:has(#calView:not(.hidden)){max-width:none}
   <div class="as-head"><span class="av"><svg viewBox="0 0 1115 562" aria-hidden="true"><use href="#rw-light"/></svg></span><div><b>Website Assistant</b><small>Paste a link, I'll fill in the demo</small></div><button type="button" id="asClose" aria-label="Close assistant"><svg><use href="#i-x"/></svg></button></div>
   <div class="as-log" id="asLog" aria-live="polite"></div>
   <form class="as-form" id="asForm" autocomplete="off"><input class="i" id="asIn" maxlength="300" placeholder="Paste their website, like thegoosedbq.com" aria-label="Website link"><button class="btn btn-primary" type="submit">Read</button></form>
+</section>
+<section class="as sc hidden" id="sc" role="dialog" aria-label="Studio assistant">
+  <div class="as-head"><span class="av"><svg viewBox="0 0 1115 562" aria-hidden="true"><use href="#rw-light"/></svg></span><div><b>Studio Assistant</b><small>Moves follow-ups, callbacks and notes for you</small></div><button type="button" id="scClose" aria-label="Close assistant"><svg><use href="#i-x"/></svg></button></div>
+  <div class="as-log" id="scLog" aria-live="polite"></div>
+  <form class="as-form" id="scForm" autocomplete="off"><input class="i" id="scIn" maxlength="600" placeholder="Like: move Woolly Bear to Jan 12 at 2pm" aria-label="Message the assistant"><button class="btn btn-primary" type="submit">Send</button></form>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2379,7 +2386,7 @@ matchMedia('(max-width:820px)').addEventListener('change',()=>{ if(CS.loaded&&!$
 
 
 /* ---------- Agent keys (owners) ---------- */
-async function showKeysNav(){ await ensureMe(); fillProfile(); $('#navKeys').classList.toggle('hidden',!(updMe&&(updMe.role==='owner'||updMe.role==='sales'))); }
+async function showKeysNav(){ await ensureMe(); fillProfile(); $('#navKeys').classList.toggle('hidden',!(updMe&&(updMe.role==='owner'||updMe.role==='sales'))); $('#scBtn').classList.toggle('hidden',!(updMe&&(updMe.role==='owner'||updMe.role==='sales'))); }
 async function showKeys(){
   calHide();
   if(dirty&&!confirm('You have unsaved changes. Leave anyway?')) return;
@@ -2419,6 +2426,39 @@ function pmOut(e){ if(!e.target.closest('.pm')) pmClose(); }
 $('#pmBtn').addEventListener('click',e=>{ e.stopPropagation(); const m=$('#pmMenu'), open=m.classList.contains('hidden'); m.classList.toggle('hidden',!open); $('#pmBtn').setAttribute('aria-expanded',open?'true':'false'); if(open){ document.addEventListener('click',pmOut); m.querySelector('button').focus(); } });
 $('#pmMenu').addEventListener('keydown',e=>{ if(e.key==='Escape'){ pmClose(); $('#pmBtn').focus(); } });
 $('#asBtn').addEventListener('click',()=>asOpen());
+/* ---------- Studio Assistant: Gemini moves follow-ups, callbacks and notes (runs on the server with your own permissions) ---------- */
+const scEl=$('#sc'), scLog=$('#scLog'); let scHist=[], scBusy=false;
+try{ scHist=JSON.parse(sessionStorage.getItem('rbStudioChat')||'[]').slice(-20); }catch(_){ scHist=[]; }
+function scMsg(who,nodes){ const m=el('div',{class:'as-m '+who}); (Array.isArray(nodes)?nodes:[nodes]).forEach(n=>m.append(typeof n==='string'?document.createTextNode(n):n)); scLog.append(m); scLog.scrollTop=scLog.scrollHeight; return m; }
+function scSave(){ try{ sessionStorage.setItem('rbStudioChat',JSON.stringify(scHist.slice(-20))); }catch(_){} }
+function scOpen(){ scEl.classList.remove('hidden'); asClose(); if(!scLog.children.length){ scMsg('bot','Tell me what to change and I will do it. For example:\n- Move Woolly Bear Taphouse to January 12 at 2pm\n- Callback for Alpha Pizza tomorrow at 10\n- Note on Shade Tree: owner is out until Monday\n- What follow-ups do we have this week?'); scHist.forEach(m=>scMsg(m.role==='bot'?'bot':'me',m.text)); } setTimeout(()=>$('#scIn').focus(),50); }
+function scClose(){ scEl.classList.add('hidden'); }
+async function scRefresh(){ try{
+  if(!$('#calView').classList.contains('hidden')){ const r=await api({action:'list'}); if(r.ok){ demos=(r.demos||[]).map(prep); } await showCal(); return; }
+  if(!$('#listView').classList.contains('hidden')){ const r=await api({action:'list'}); if(r.ok){ demos=(r.demos||[]).map(prep); render(); } return; }
+  if(!$('#callsView').classList.contains('hidden')){ cReload(); return; }
+}catch(_){} }
+function scKeyForm(){ const inp=el('input',{type:'password',placeholder:'Paste the Gemini API key','aria-label':'Gemini API key',autocomplete:'off'});
+  const b=el('button',{type:'button',class:'btn btn-primary btn-sm',onclick:async()=>{ if(!inp.value.trim()) return; b.disabled=true; b.textContent='Checking…'; const r=await api({action:'studio_chat_key',key:inp.value.trim()}); inp.value=''; b.disabled=false; b.textContent='Save key';
+    if(r.ok) scMsg('bot','Connected. Send your message again.'); else scMsg('bot',(r&&r.detail)||'That key did not work.'); }},document.createTextNode('Save key'));
+  return el('div',{class:'as-key'},el('span',{text:'Get a free key at aistudio.google.com/apikey (sign in with the Riverbend Google account, then Create API key). Paste it here once. It is stored on the server only.'}),inp,b); }
+async function scSend(text){
+  if(scBusy) return; scBusy=true; scMsg('me',text); scHist.push({role:'me',text}); scSave();
+  const t=scMsg('bot typing',[el('div',{class:'spin'}),'Working on it…']);
+  const n=new Date(), pad=x=>String(x).padStart(2,'0');
+  let r; try{ r=await api({action:'studio_chat',messages:scHist.slice(-12),today:n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate()),hm:pad(n.getHours())+':'+pad(n.getMinutes())}); }catch(e){ r={ok:false}; }
+  t.remove(); scBusy=false;
+  if(r&&r.ok){ scMsg('bot',r.reply); scHist.push({role:'bot',text:r.reply}); scSave(); if(r.changed&&r.changed.length){ toast(r.changed.length===1?'1 change saved':r.changed.length+' changes saved'); scRefresh(); } return; }
+  scHist.pop(); scSave();
+  if(r&&r.error==='nokey'){ if(r.owner) scMsg('bot',['The assistant needs a free Google Gemini key before it can work.',scKeyForm()]); else scMsg('bot','The assistant is not connected yet. Ask Kruz or Ray to add the free AI key.'); return; }
+  if(r&&r.error==='account'){ scMsg('bot','Sign in with your own Riverbend account (not the shared Studio password) to use the assistant.'); return; }
+  if(r&&r.changed&&r.changed.length) scRefresh();
+  scMsg('bot',(r&&r.detail)||'Something went wrong. Try again.');
+}
+$('#scBtn').addEventListener('click',()=>scEl.classList.contains('hidden')?scOpen():scClose());
+$('#scClose').addEventListener('click',scClose);
+$('#scForm').addEventListener('submit',e=>{ e.preventDefault(); const v=$('#scIn').value.trim(); if(!v) return; $('#scIn').value=''; scSend(v); });
+
 $('#navKeys').addEventListener('click',showKeys);
 $('#navDemos').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList(); });
 $('#navCalls').addEventListener('click',showCalls);

@@ -473,6 +473,8 @@ function studio_(d) {
     case 'calls_note': return callsLog_({ id: d.id, note: d.text, noteOnly: true }, me);
     case 'calls_query': return callsQuery_(d, me);
     case 'calls_calendar': return callsCalendar_(d);
+    case 'studio_chat': return studioChat_(d, me);
+    case 'studio_chat_key': return studioChatKey_(d, me);
     case 'calls_get': return callsGet_(d, me);
     case 'calls_update': return callsUpdate_(d, me);
     case 'calls_follow': return callsFollow_(d, me);
@@ -2829,7 +2831,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-16cal2';
+var BILL_VERSION = '2026-12-16chat';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -4296,7 +4298,7 @@ var AUTH_SEED = [
 var AUTH_SALES_OK = { agent_keys: 1, agent_key_new: 1, agent_key_revoke: 1, list: 1, get: 1, save: 1, delete: 1, status: 1, demo_meta: 1, staff_list: 1, agreement_status: 1, scan: 1, image: 1, logout: 1,
   leads_status: 1, leads_find: 1, leads_verify: 1, leads_saved: 1, leads_save: 1, leads_update: 1, leads_demo: 1, sales_customers: 1, updates_list: 1, updates_add: 1,
   calls_list: 1, calls_add: 1, calls_log: 1, calls_dial: 1, calls_sync: 1, calls_remove: 1, calls_note: 1, calls_query: 1, calls_get: 1, calls_update: 1, calls_follow: 1, calls_dnc: 1, calls_reserve: 1,
-  calls_bulk: 1, calls_calendar: 1, calls_demo_check: 1, calls_demo_link: 1, calls_perf: 1, calls_goals: 1, calls_goals_set: 1, calls_script: 1, calls_script_set: 1 };
+  calls_bulk: 1, calls_calendar: 1, studio_chat: 1, studio_chat_key: 1, calls_demo_check: 1, calls_demo_link: 1, calls_perf: 1, calls_goals: 1, calls_goals_set: 1, calls_script: 1, calls_script_set: 1 };
 
 function authProps_() { return PropertiesService.getScriptProperties(); }
 function authUsers_() { try { return JSON.parse(authProps_().getProperty('AUTH_USERS') || '{}'); } catch (e) { return {}; } }
@@ -5678,5 +5680,117 @@ function bookCall_(raw) {
     } catch (ec) { console.error(ec); }
   }
   return { ok: true, when: local };
+}
+
+/* ===================== STUDIO ASSISTANT (Demo Studio chat, Google Gemini free tier) =====================
+   Owners and salespeople type things like "move Woolly Bear to Jan 12 at 2" or "note on Alpha Pizza: owner is Maria".
+   Gemini picks the tool; the tools below run here with the signed-in person's own permissions (the same checks as the
+   buttons). The key lives only in Script Property GEMINI_KEY, saved by an owner from the chat panel, never in the repo.
+   Model: Script Property GEMINI_MODEL, default gemini-flash-latest. Chat history stays in the page. */
+var STUDIO_CHAT_V = '2026-12-16a';
+function studioChatKey_(d, me) {
+  if (!me || me.role !== 'owner') return { ok: false, error: 'auth', detail: 'Only an owner can save the AI key.' };
+  var key = String(d.key || '').trim();
+  if (!/^[A-Za-z0-9_\-]{30,60}$/.test(key)) return { ok: false, error: 'key', detail: 'That does not look like a Gemini API key.' };
+  var t = studioGemini_(key, { contents: [{ role: 'user', parts: [{ text: 'Reply with the word ok.' }] }] });
+  if (!t.ok) return { ok: false, error: 'key', detail: 'Google did not accept that key (' + (t.detail || t.error) + ').' };
+  PropertiesService.getScriptProperties().setProperty('GEMINI_KEY', key);
+  try { authLog_(me, 'saved the Studio assistant (Gemini) key'); } catch (e) {}
+  return { ok: true };
+}
+function studioGemini_(key, body) {
+  var pr = PropertiesService.getScriptProperties(), models = [pr.getProperty('GEMINI_MODEL') || 'gemini-flash-latest', 'gemini-3.8-flash'];
+  var last = { ok: false, error: 'ai' };
+  for (var i = 0; i < models.length; i++) {
+    var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(models[i]) + ':generateContent', {
+      method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, payload: JSON.stringify(body), muteHttpExceptions: true });
+    var code = r.getResponseCode(), j = {}; try { j = JSON.parse(r.getContentText() || '{}'); } catch (e) {}
+    if (code === 200) return { ok: true, data: j };
+    last = { ok: false, error: code === 429 ? 'busy' : code === 400 || code === 403 ? 'key' : 'ai', detail: (j.error && j.error.message || ('HTTP ' + code)).slice(0, 160) };
+    if (code !== 404) break;
+  }
+  return last;
+}
+function studioChatTools_() {
+  var S = function (props, req) { return { type: 'OBJECT', properties: props, required: req || [] }; };
+  var str = function (d) { return { type: 'STRING', description: d }; };
+  return [{ functionDeclarations: [
+    { name: 'find_business', description: 'Search demos and call leads by business name. Always call this first to get the id before changing anything.', parameters: S({ query: str('Part of the business name') }, ['query']) },
+    { name: 'list_followups', description: 'List scheduled follow-ups and callbacks between two dates (inclusive).', parameters: S({ from: str('YYYY-MM-DD'), to: str('YYYY-MM-DD') }, ['from', 'to']) },
+    { name: 'set_followup', description: 'Schedule or move the follow-up date for a demo or the callback date for a call lead.', parameters: S({ kind: str('demo or call'), id: str('demo slug or call lead id from find_business'), date: str('YYYY-MM-DD'), time: str('HH:MM 24-hour, optional'), note: str('What to do on the follow-up, optional') }, ['kind', 'id', 'date']) },
+    { name: 'clear_followup', description: 'Remove the scheduled follow-up or callback.', parameters: S({ kind: str('demo or call'), id: str('id') }, ['kind', 'id']) },
+    { name: 'add_note', description: 'Add a note to a demo (Activity & Notes) or a call lead.', parameters: S({ kind: str('demo or call'), id: str('id'), text: str('The note') }, ['kind', 'id', 'text']) },
+    { name: 'set_demo_status', description: 'Change a demo status.', parameters: S({ id: str('demo slug'), status: str('Draft, Ready, Pitched, Won or Lost') }, ['id', 'status']) }
+  ] }];
+}
+function studioChatRun_(name, a, me, ctx) {
+  a = a || {};
+  var kind = String(a.kind || '').toLowerCase(), id = String(a.id || '');
+  if (name === 'find_business') {
+    var q = String(a.query || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(); if (!q) return { error: 'empty query' };
+    var words = q.split(/\s+/).filter(function (w) { return w.length > 1 && ['the', 'and', 'llc', 'inc', 'co'].indexOf(w) < 0; });
+    var hit = function (n) { n = String(n || '').toLowerCase(); return words.length && words.every(function (w) { return n.indexOf(w) >= 0; }); };
+    var demos = listDemos_().filter(function (x) { return hit(x.name) || hit(x.slug); }).slice(0, 8).map(function (x) { return { kind: 'demo', id: x.slug, name: x.name, city: x.city, status: x.status, followUp: x.followUp }; });
+    var calls = callsAll_(ctx).filter(function (o) { return !o.archived && hit(o.name); }).slice(0, 8).map(function (o) { return { kind: 'call', id: o.id, name: o.name, city: o.city, status: o.status, callback: o.follow, doNotCall: !!o.dnc }; });
+    return { demos: demos, calls: calls };
+  }
+  if (name === 'list_followups') {
+    var from = String(a.from || ''), to = String(a.to || ''), out = [];
+    listDemos_().forEach(function (x) { var f = x.followUp; if (f && f.date >= from && f.date <= to && x.status !== 'Won' && x.status !== 'Lost') out.push({ kind: 'demo', id: x.slug, name: x.name, date: f.date, time: f.time, note: f.note }); });
+    callsAll_(ctx).forEach(function (o) { var f = o.follow; if (!o.archived && !o.dnc && f && f.date >= from && f.date <= to) out.push({ kind: 'call', id: o.id, name: o.name, date: f.date, time: f.time, note: f.note }); });
+    return { items: out.sort(function (x, y) { return (x.date + (x.time || '')).localeCompare(y.date + (y.time || '')); }).slice(0, 60) };
+  }
+  if (name === 'set_followup' || name === 'clear_followup') {
+    var fu = name === 'clear_followup' ? null : { date: String(a.date || ''), time: String(a.time || ''), note: String(a.note || '') };
+    if (fu && !/^\d{4}-\d{2}-\d{2}$/.test(fu.date)) return { error: 'date must be YYYY-MM-DD' };
+    if (kind === 'demo') return setDemoMeta_({ slug: id, followUp: fu }, me);
+    if (kind === 'call') return callsFollow_({ id: id, followUp: fu }, me);
+    return { error: 'kind must be demo or call' };
+  }
+  if (name === 'add_note') {
+    var text = String(a.text || '').slice(0, 1500);
+    if (kind === 'demo') return demoUpdateAdd_(id, text, me);
+    if (kind === 'call') return callsLog_({ id: id, note: text, noteOnly: true }, me);
+    return { error: 'kind must be demo or call' };
+  }
+  if (name === 'set_demo_status') return setDemoStatus_(id, String(a.status || ''));
+  return { error: 'unknown tool' };
+}
+function studioChat_(d, me) {
+  if (!me) return { ok: false, error: 'account', detail: 'Sign in with your own Riverbend account to use the assistant.' };
+  var key = PropertiesService.getScriptProperties().getProperty('GEMINI_KEY');
+  if (!key) return { ok: false, error: 'nokey', owner: me.role === 'owner' };
+  var c = CacheService.getScriptCache(), rk = 'schat_' + String(me.email || ''), n = Number(c.get(rk) || 0);
+  if (n >= 12) return { ok: false, error: 'busy', detail: 'Give it a minute. The free AI plan allows a limited number of messages per minute.' };
+  c.put(rk, String(n + 1), 60);
+  var ctx = callsCtx_(d), msgs = (Array.isArray(d.messages) ? d.messages : []).slice(-12);
+  var contents = msgs.map(function (m) { return { role: m.role === 'bot' ? 'model' : 'user', parts: [{ text: String(m.text || '').slice(0, 2000) }] }; }).filter(function (m) { return m.parts[0].text; });
+  if (!contents.length || contents[contents.length - 1].role !== 'user') return { ok: false, error: 'empty' };
+  var sys = 'You are the Riverbend Web Co. Demo Studio assistant for ' + (me.name || me.email) + ' (' + me.role + '). Today is ' + ctx.today + ' (' + Utilities.formatDate(new Date(ctx.today + 'T12:00:00'), 'America/Chicago', 'EEEE') + '), time ' + ctx.hm + ', Central Time. '
+    + 'You help the sales team keep the calendar, follow-ups, callbacks and notes up to date for demos (websites built for prospects) and call leads. '
+    + 'Always use find_business to get the exact id first. If more than one business matches, ask which one; never guess. Turn words like tomorrow, next Tuesday or 1/12 into a YYYY-MM-DD date in the future. '
+    + 'Times are 24-hour HH:MM. When the user asks to move or reschedule, use set_followup. After making changes, reply in one or two short sentences saying exactly what you changed. '
+    + 'Never invent businesses, dates or facts. Do not send messages to customers; you only change Riverbend\'s own records. No emoji.';
+  var changed = [], tools = studioChatTools_();
+  for (var round = 0; round < 6; round++) {
+    var r = studioGemini_(key, { systemInstruction: { parts: [{ text: sys }] }, contents: contents, tools: tools, generationConfig: { temperature: 0.2 } });
+    if (!r.ok) return { ok: false, error: r.error, detail: r.error === 'busy' ? 'The free AI plan is busy. Try again in a minute.' : 'The AI could not answer (' + (r.detail || r.error) + ').', changed: changed };
+    var cand = (r.data.candidates || [])[0], parts = cand && cand.content && cand.content.parts || [];
+    var calls = parts.filter(function (p) { return p.functionCall; });
+    if (!calls.length) {
+      var text = parts.map(function (p) { return p.text || ''; }).join('').trim();
+      return { ok: true, reply: text || 'Done.', changed: changed };
+    }
+    contents.push({ role: 'model', parts: parts });
+    var resp = calls.map(function (p) {
+      var fc = p.functionCall, out;
+      try { out = studioChatRun_(fc.name, fc.args, me, ctx); } catch (e) { out = { error: String(e.message || e).slice(0, 200) }; }
+      if (/^(set_followup|clear_followup|add_note|set_demo_status)$/.test(fc.name) && out && out.ok) changed.push({ tool: fc.name, kind: (fc.args || {}).kind || 'demo', id: (fc.args || {}).id });
+      try { authLog_(me, 'Studio assistant ' + fc.name + ' ' + JSON.stringify(fc.args || {}).slice(0, 300) + (out && out.ok === false ? ' -> ' + (out.error || '') : '')); } catch (e) {}
+      return { functionResponse: { name: fc.name, response: { result: out } } };
+    });
+    contents.push({ role: 'user', parts: resp });
+  }
+  return { ok: true, reply: 'I made the changes I could. Check the calendar to confirm.', changed: changed };
 }
 
