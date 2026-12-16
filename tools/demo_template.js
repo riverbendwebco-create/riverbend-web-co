@@ -5591,7 +5591,7 @@ function abAuto(C){
   const go=id=>e=>{ if(e) e.preventDefault(); menu.hidden=true; scrollTo(id); };
   const A=(id,t)=>h('a',{href:'#'+id,onclick:go(id)},t);
   const items=C.items.slice(0,8);
-  const links=()=>[/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-what','What We Do'):null,A('ab-service','Service'),A('ab-sales','Vehicle Sales'),A('ab-about','About'),/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-creds','Areas Served'):null,A('ab-how','How It Works'),C.reviews.length?A('ab-reviews','Reviews'):null,/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-faq','FAQ'):null,A('ab-contact','Contact')];
+  const links=()=>[/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-what','What We Do'):null,A('ab-service','Service'),A('ab-sales','Vehicle Sales'),C.reviews.length?A('ab-reviews','Reviews'):null,/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-faq','FAQ'):null,A('ab-contact','Contact')];
   const isAB=/^a\s*(&|and|n)\s*b\s+auto/i.test(name);
   const logo=isAB?'https://riverbendwebco.com/demo/img/ab-logo.png':(ok(x.logoUrl)||C.logo);
   const brand=h('a',{class:'ab-brand'+(logo?' has-logo':''),href:'#',onclick:e=>{e.preventDefault();scrollTo('ab-top');}},logo?h('img',{src:logo,alt:name}):isAB?h('span',{class:'ab-logo'},h('b',null,'A'),h('i',null,'&'),h('b',null,'B')):h('span',{class:'ab-logo'},h('b',null,(name.match(/\b[A-Za-z]/g)||['A']).slice(0,2).join('').toUpperCase())),
@@ -5635,9 +5635,7 @@ function abAuto(C){
     ['Flexible Scheduling','clock','https://riverbendwebco.com/demo/img/ab-shop2.jpg','We know it can be difficult to fit vehicle service into a busy schedule, which is why we offer flexible appointment options, including Saturdays and Sundays by appointment. Our goal is to make maintaining and repairing your vehicle as convenient as possible, providing service when it works best for you.',null,null]]:[];
   const what=WHAT.length?h('section',{class:'ab-sec',id:'ab-what'},h('div',{class:'ab-w'},
     h('div',{class:'ab-head rv'},h('h2',{class:'ab-h2'},'What we do'),h('p',{class:'ab-mut'},'Used car sales, full auto repair, specialty vehicles, tires and towing, all from one local shop.')),
-    h('div',{class:'ab-what'},WHAT.map(([t,ic,img,d,href,lab],i)=>h('article',{class:'ab-wr rv'+(i%2?' flip':'')},bg(h('div',{class:'ab-wr-img'}),img),
-      h('div',{class:'ab-wr-t'},h('span',{class:'ab-wr-i'},abI(ic)),h('h3',null,t),h('p',null,d),
-        h('div',{class:'ab-row'},href?h('a',{class:'ab-link',href:href,onclick:go(href.slice(1))},lab,abI('arrow')):null,C.tel?h('a',{class:'ab-link',href:C.tel},'Call '+C.phoneTxt,abI('phone')):null))))))):null;
+    h('div',{class:'ab-what ab-wg'},WHAT.map(([t,ic,img,d],i)=>h('article',{class:'ab-wc rv'},h('span',{class:'ab-wr-i'},abI(ic)),h('div',null,h('h3',null,t),h('p',null,String(d).split(/(?<=[.!?])\s/)[0]))))))):null;
   const feats=[['wrench','Repairs and maintenance','1615906655593-ad0386982a0f'],['tire','Tires and brakes','1760317890314-e964ffd7e6a6'],['car','Cars, trucks and SUVs','1792010025571-58898f12dc49'],['tag','Pre-owned vehicle sales','1794208709613-1750c1a0483e'],[isAB?'clock':'chat',isAB?'Saturday and Sunday appointments':'Call or stop in with questions','1792793176006-a7b35e29c7e1'],['hand','Friendly, local service',isAB?'SHOP':'1517524206127-48bbd363f3d7']];
   const why=h('section',{class:'ab-sec'},h('div',{class:'ab-w ab-why'},
     h('div',{class:'ab-why-t rv'},h('h2',{class:'ab-h2'},'Why drivers choose ',h('br'),name),h('p',{class:'ab-mut'},'One stop for keeping your vehicle running and finding your next one, with people who treat you like a neighbor.'),
@@ -5688,7 +5686,7 @@ function abAuto(C){
   const faqSec=FAQ.length?h('section',{class:'ab-sec ab-light',id:'ab-faq'},h('div',{class:'ab-w ab-faq'},
     h('div',{class:'ab-faq-h rv'},h('h2',{class:'ab-h2'},'Frequently asked questions'),h('p',{class:'ab-mut'},'Quick answers about service, payment and vehicle sales. Still have a question? Give us a call.'),
       C.tel?h('a',{class:'ab-btn',href:C.tel},abI('phone'),C.phoneTxt):null),
-    h('div',{class:'ab-faq-l'},FAQ.map(([q,a],i)=>h('details',{class:'ab-q',open:i===0?true:null},h('summary',null,h('span',null,q),h('i',null,abI('arrow'))),h('p',null,a)))))):null;
+    h('div',{class:'ab-faq-l'},FAQ.slice(0,5).map(([q,a],i)=>h('details',{class:'ab-q',open:i===0?true:null},h('summary',null,h('span',null,q),h('i',null,abI('arrow'))),h('p',null,a)))))):null;
   const mapQ=encodeURIComponent([name,addrTxt].filter(Boolean).join(', '));
   const contact=h('section',{class:'ab-sec',id:'ab-contact'},h('div',{class:'ab-w ab-contact'},
     h('div',{class:'rv'},h('h2',{class:'ab-h2'},'Come see us'),h('p',{class:'ab-mut'},'Stop in for service or a test drive.'),
@@ -5702,7 +5700,7 @@ function abAuto(C){
     h('div',null,brand.cloneNode(true),h('small',null,'© '+new Date().getFullYear()+' '+name)),
     h('div',null,h('b',null,'Contact'),C.tel?h('a',{href:C.tel},C.phoneTxt):null,addrTxt?h('span',null,addrTxt):null,C.email?h('a',{href:'mailto:'+C.email},C.email):null),
     h('div',null,h('b',null,'Company'),links())),isAB?h('div',{class:'ab-w ab-foot-x'},h('span',null,'ASE Certified'),h('span',null,'NFIB member'),h('span',null,'BBB'),h('span',null,'Serving '+AREAS.join(' \u00b7 '))):null);
-  return h('div',{class:'ab'},nav,hero,about,what,why,creds,cta1,service,how,sales,cta2,reviews,faqSec,contact,foot);
+  return h('div',{class:'ab'},nav,hero,what,service,sales,reviews,faqSec,contact,foot);
 }
 
 /* ===================== MUTUAL WHEEL (truck parts & service, red/blue on charcoal) ===================== */
