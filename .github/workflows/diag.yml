@@ -13,5 +13,5 @@ jobs:
             [ "$n" -gt 0 ] && break; sleep 10
           done
           echo "PAGE $n"
-          for i in $(seq 1 40); do v=$(curl -sL "$API?action=version"); echo "$v" | grep -q '2026-12-16chat' && break; sleep 15; done
+          for i in $(seq 1 40); do v=$(curl -sL "$API?action=version"); echo "$v" | grep -q '2026-12-16chat2' && break; sleep 15; done
           echo "BACKEND $v"
