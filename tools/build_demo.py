@@ -3876,6 +3876,16 @@ body.t-mt{background:#fff}
 .ab-tl:before{left:20px}.ab-tl li,.ab-tl li.r{width:auto;margin-left:0;padding:0 0 30px 64px;text-align:left;flex-direction:row}.ab-tl li>span,.ab-tl li.r>span{left:0;right:auto}
 .ab-sales{grid-template-columns:1fr;gap:30px}.ab-sales-pic{min-height:260px;order:-1}.ab-revs{grid-template-columns:1fr}.ab-arr{display:none}
 .ab-contact{grid-template-columns:1fr;gap:30px}.ab-map,.ab-map iframe{min-height:300px}.ab-foot-in{grid-template-columns:1fr 1fr}.ab-foot-in>div:first-child{grid-column:1/-1}}
+/* A & B condensed */
+.ab-sec{padding:48px 0}.ab-sec.tight{padding:26px 0}.ab-head{margin-bottom:0}.ab-h2{margin-bottom:10px}.ab-mut{margin-bottom:16px}
+.ab-hero{padding-top:44px}.ab-cards{margin-top:34px;gap:14px}.ab-card{min-height:170px}.ab-card .ab-card-t p{display:none}
+.ab-wg{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.ab-wc{display:flex;gap:14px;align-items:flex-start;background:var(--light);border-radius:12px;padding:18px 18px}
+.ab-wc .ab-wr-i{flex:none;margin:0}.ab-wc h3{font-size:1.05rem;font-weight:800;text-transform:uppercase;margin:0 0 4px}.ab-wc p{color:#44464D;line-height:1.5;margin:0;font-size:.95rem}
+.ab-svc-img{display:none}.ab-svc{gap:10px}.ab-svc-i{box-shadow:none;border:1px solid #E4E5E8}.ab-svc-b{padding:12px 14px}.ab-also{margin-top:16px}
+.ab-sales-pic{min-height:260px}.ab-sales{gap:34px}
+@media(max-width:980px){.ab-wg{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.ab-sec{padding:30px 0}.ab-wg{grid-template-columns:1fr}.ab-cards{margin-top:24px;gap:10px}.ab-card{min-height:120px}.ab-svc{grid-template-columns:1fr 1fr;gap:8px}.ab-svc-b{padding:10px 10px;gap:6px}.ab-svc-b b{font-size:.9rem}.ab-sales-pic{min-height:170px}.ab-map,.ab-map iframe{min-height:220px}}
 .st{--g:#0C6B33;--g-d:#06401F;--lime:#B9E26B;--lime-d:#A3D14E;--ink:#0F1A12;--mut:#5E6B62;--soft:#F3F6F1;--line:#E3E9E2;background:#fff;color:var(--ink);font-family:'Outfit','Inter',system-ui,sans-serif;padding-bottom:80px;overflow-x:hidden}
 .st *{box-sizing:border-box}.st svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .st-w{width:min(1200px,100% - 40px);margin:0 auto}

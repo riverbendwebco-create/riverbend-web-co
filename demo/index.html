@@ -4121,6 +4121,16 @@ body.t-mt{background:#fff}
 .ab-tl:before{left:20px}.ab-tl li,.ab-tl li.r{width:auto;margin-left:0;padding:0 0 30px 64px;text-align:left;flex-direction:row}.ab-tl li>span,.ab-tl li.r>span{left:0;right:auto}
 .ab-sales{grid-template-columns:1fr;gap:30px}.ab-sales-pic{min-height:260px;order:-1}.ab-revs{grid-template-columns:1fr}.ab-arr{display:none}
 .ab-contact{grid-template-columns:1fr;gap:30px}.ab-map,.ab-map iframe{min-height:300px}.ab-foot-in{grid-template-columns:1fr 1fr}.ab-foot-in>div:first-child{grid-column:1/-1}}
+/* A & B condensed */
+.ab-sec{padding:48px 0}.ab-sec.tight{padding:26px 0}.ab-head{margin-bottom:0}.ab-h2{margin-bottom:10px}.ab-mut{margin-bottom:16px}
+.ab-hero{padding-top:44px}.ab-cards{margin-top:34px;gap:14px}.ab-card{min-height:170px}.ab-card .ab-card-t p{display:none}
+.ab-wg{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.ab-wc{display:flex;gap:14px;align-items:flex-start;background:var(--light);border-radius:12px;padding:18px 18px}
+.ab-wc .ab-wr-i{flex:none;margin:0}.ab-wc h3{font-size:1.05rem;font-weight:800;text-transform:uppercase;margin:0 0 4px}.ab-wc p{color:#44464D;line-height:1.5;margin:0;font-size:.95rem}
+.ab-svc-img{display:none}.ab-svc{gap:10px}.ab-svc-i{box-shadow:none;border:1px solid #E4E5E8}.ab-svc-b{padding:12px 14px}.ab-also{margin-top:16px}
+.ab-sales-pic{min-height:260px}.ab-sales{gap:34px}
+@media(max-width:980px){.ab-wg{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.ab-sec{padding:30px 0}.ab-wg{grid-template-columns:1fr}.ab-cards{margin-top:24px;gap:10px}.ab-card{min-height:120px}.ab-svc{grid-template-columns:1fr 1fr;gap:8px}.ab-svc-b{padding:10px 10px;gap:6px}.ab-svc-b b{font-size:.9rem}.ab-sales-pic{min-height:170px}.ab-map,.ab-map iframe{min-height:220px}}
 .st{--g:#0C6B33;--g-d:#06401F;--lime:#B9E26B;--lime-d:#A3D14E;--ink:#0F1A12;--mut:#5E6B62;--soft:#F3F6F1;--line:#E3E9E2;background:#fff;color:var(--ink);font-family:'Outfit','Inter',system-ui,sans-serif;padding-bottom:80px;overflow-x:hidden}
 .st *{box-sizing:border-box}.st svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .st-w{width:min(1200px,100% - 40px);margin:0 auto}
@@ -17506,7 +17516,7 @@ function abAuto(C){
   const go=id=>e=>{ if(e) e.preventDefault(); menu.hidden=true; scrollTo(id); };
   const A=(id,t)=>h('a',{href:'#'+id,onclick:go(id)},t);
   const items=C.items.slice(0,8);
-  const links=()=>[/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-what','What We Do'):null,A('ab-service','Service'),A('ab-sales','Vehicle Sales'),A('ab-about','About'),/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-creds','Areas Served'):null,A('ab-how','How It Works'),C.reviews.length?A('ab-reviews','Reviews'):null,/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-faq','FAQ'):null,A('ab-contact','Contact')];
+  const links=()=>[/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-what','What We Do'):null,A('ab-service','Service'),A('ab-sales','Vehicle Sales'),C.reviews.length?A('ab-reviews','Reviews'):null,/^a\s*(&|and|n)\s*b\s+auto/i.test(name)?A('ab-faq','FAQ'):null,A('ab-contact','Contact')];
   const isAB=/^a\s*(&|and|n)\s*b\s+auto/i.test(name);
   const logo=isAB?'https://riverbendwebco.com/demo/img/ab-logo.png':(ok(x.logoUrl)||C.logo);
   const brand=h('a',{class:'ab-brand'+(logo?' has-logo':''),href:'#',onclick:e=>{e.preventDefault();scrollTo('ab-top');}},logo?h('img',{src:logo,alt:name}):isAB?h('span',{class:'ab-logo'},h('b',null,'A'),h('i',null,'&'),h('b',null,'B')):h('span',{class:'ab-logo'},h('b',null,(name.match(/\b[A-Za-z]/g)||['A']).slice(0,2).join('').toUpperCase())),
@@ -17550,9 +17560,7 @@ function abAuto(C){
     ['Flexible Scheduling','clock','https://riverbendwebco.com/demo/img/ab-shop2.jpg','We know it can be difficult to fit vehicle service into a busy schedule, which is why we offer flexible appointment options, including Saturdays and Sundays by appointment. Our goal is to make maintaining and repairing your vehicle as convenient as possible, providing service when it works best for you.',null,null]]:[];
   const what=WHAT.length?h('section',{class:'ab-sec',id:'ab-what'},h('div',{class:'ab-w'},
     h('div',{class:'ab-head rv'},h('h2',{class:'ab-h2'},'What we do'),h('p',{class:'ab-mut'},'Used car sales, full auto repair, specialty vehicles, tires and towing, all from one local shop.')),
-    h('div',{class:'ab-what'},WHAT.map(([t,ic,img,d,href,lab],i)=>h('article',{class:'ab-wr rv'+(i%2?' flip':'')},bg(h('div',{class:'ab-wr-img'}),img),
-      h('div',{class:'ab-wr-t'},h('span',{class:'ab-wr-i'},abI(ic)),h('h3',null,t),h('p',null,d),
-        h('div',{class:'ab-row'},href?h('a',{class:'ab-link',href:href,onclick:go(href.slice(1))},lab,abI('arrow')):null,C.tel?h('a',{class:'ab-link',href:C.tel},'Call '+C.phoneTxt,abI('phone')):null))))))):null;
+    h('div',{class:'ab-what ab-wg'},WHAT.map(([t,ic,img,d],i)=>h('article',{class:'ab-wc rv'},h('span',{class:'ab-wr-i'},abI(ic)),h('div',null,h('h3',null,t),h('p',null,String(d).split(/(?<=[.!?])\s/)[0]))))))):null;
   const feats=[['wrench','Repairs and maintenance','1615906655593-ad0386982a0f'],['tire','Tires and brakes','1760317890314-e964ffd7e6a6'],['car','Cars, trucks and SUVs','1792010025571-58898f12dc49'],['tag','Pre-owned vehicle sales','1794208709613-1750c1a0483e'],[isAB?'clock':'chat',isAB?'Saturday and Sunday appointments':'Call or stop in with questions','1792793176006-a7b35e29c7e1'],['hand','Friendly, local service',isAB?'SHOP':'1517524206127-48bbd363f3d7']];
   const why=h('section',{class:'ab-sec'},h('div',{class:'ab-w ab-why'},
     h('div',{class:'ab-why-t rv'},h('h2',{class:'ab-h2'},'Why drivers choose ',h('br'),name),h('p',{class:'ab-mut'},'One stop for keeping your vehicle running and finding your next one, with people who treat you like a neighbor.'),
@@ -17603,7 +17611,7 @@ function abAuto(C){
   const faqSec=FAQ.length?h('section',{class:'ab-sec ab-light',id:'ab-faq'},h('div',{class:'ab-w ab-faq'},
     h('div',{class:'ab-faq-h rv'},h('h2',{class:'ab-h2'},'Frequently asked questions'),h('p',{class:'ab-mut'},'Quick answers about service, payment and vehicle sales. Still have a question? Give us a call.'),
       C.tel?h('a',{class:'ab-btn',href:C.tel},abI('phone'),C.phoneTxt):null),
-    h('div',{class:'ab-faq-l'},FAQ.map(([q,a],i)=>h('details',{class:'ab-q',open:i===0?true:null},h('summary',null,h('span',null,q),h('i',null,abI('arrow'))),h('p',null,a)))))):null;
+    h('div',{class:'ab-faq-l'},FAQ.slice(0,5).map(([q,a],i)=>h('details',{class:'ab-q',open:i===0?true:null},h('summary',null,h('span',null,q),h('i',null,abI('arrow'))),h('p',null,a)))))):null;
   const mapQ=encodeURIComponent([name,addrTxt].filter(Boolean).join(', '));
   const contact=h('section',{class:'ab-sec',id:'ab-contact'},h('div',{class:'ab-w ab-contact'},
     h('div',{class:'rv'},h('h2',{class:'ab-h2'},'Come see us'),h('p',{class:'ab-mut'},'Stop in for service or a test drive.'),
@@ -17617,7 +17625,7 @@ function abAuto(C){
     h('div',null,brand.cloneNode(true),h('small',null,'© '+new Date().getFullYear()+' '+name)),
     h('div',null,h('b',null,'Contact'),C.tel?h('a',{href:C.tel},C.phoneTxt):null,addrTxt?h('span',null,addrTxt):null,C.email?h('a',{href:'mailto:'+C.email},C.email):null),
     h('div',null,h('b',null,'Company'),links())),isAB?h('div',{class:'ab-w ab-foot-x'},h('span',null,'ASE Certified'),h('span',null,'NFIB member'),h('span',null,'BBB'),h('span',null,'Serving '+AREAS.join(' \u00b7 '))):null);
-  return h('div',{class:'ab'},nav,hero,about,what,why,creds,cta1,service,how,sales,cta2,reviews,faqSec,contact,foot);
+  return h('div',{class:'ab'},nav,hero,what,service,sales,reviews,faqSec,contact,foot);
 }
 
 /* ===================== MUTUAL WHEEL (truck parts & service, red/blue on charcoal) ===================== */
