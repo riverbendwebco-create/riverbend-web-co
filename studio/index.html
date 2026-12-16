@@ -2534,7 +2534,7 @@ $('#calNext').addEventListener('click',()=>{ CAL.m=new Date(CAL.m.getFullYear(),
 /* Phone alerts: a private calendar link the phone subscribes to. Alerts 30 minutes before each item (8:30 AM for items with no time). */
 async function calPhone(reset){
   const r=await scTimed(api({action:'cal_feed',reset:!!reset}),30000);
-  if(!r||!r.ok){ toast(r&&r.error==='timeout'?'That took too long. Try again.':'Could not make the link. Try again.',true); return; }
+  if(!r||!r.ok){ toast(r&&r.error==='timeout'?'That took too long. Try again.':r&&r.error==='network'?'Could not reach the server. Check the connection and try again.':r&&r.error==='auth'?'Your sign-in ran out. Sign in again, then tap Phone alerts.':'Could not make the link ('+((r&&(r.detail||r.error))||'no answer')+'). Send this to Kruz.',true); return; }
   const steps=el('ol',{class:'cal-steps'},['Open this page on your iPhone and tap Add to iPhone Calendar, then Subscribe.','On the next screen, make sure Remove Alerts is OFF, then tap Done.','Every calendar item now shows in your phone calendar with an alert 30 minutes before. Items with no time alert at 8:30 AM that day.'].map(t=>el('li',{text:t})));
   if(r.has&&!r.key){ const m=cModal('Phone alerts',el('div',null,el('p',{class:'d-help',text:'You already made a phone calendar link, and it keeps working. For safety it can only be shown once. Make a new link to add the calendar to another phone (the old link stops working).'}),steps),{confirm:'Make a new link',onOk:async c=>{ c(); calPhone(true); return true; }}); return; }
   const https=API+'?action=cal&k='+r.key, webcal=https.replace(/^https:/,'webcal:');

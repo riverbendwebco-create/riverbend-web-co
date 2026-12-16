@@ -2833,7 +2833,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-16cal1';
+var BILL_VERSION = '2026-12-16cal2';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -5810,11 +5810,11 @@ function studioChat_(d, me) {
 var CAL_TZ = 'America/Chicago';
 function calFeedLink_(d, me) {
   var p = PropertiesService.getScriptProperties(), all = {}; try { all = JSON.parse(p.getProperty('CAL_FEEDS') || '{}'); } catch (e) {}
-  var key = '';
-  if (d.reset || !all[me.email]) {
+  var key = '', who = me && me.email ? me.email : 'studio'; // 'studio' = signed in with the shared Studio password (works only while that password is on)
+  if (d.reset || !all[who]) {
     for (var i = 0; i < 2; i++) key += Utilities.getUuid().replace(/-/g, '');
-    all[me.email] = sha256Hex_('cal:' + key); p.setProperty('CAL_FEEDS', JSON.stringify(all));
-    authLog_(me, d.reset ? 'made a new phone calendar link' : 'made a phone calendar link');
+    all[who] = sha256Hex_('cal:' + key); p.setProperty('CAL_FEEDS', JSON.stringify(all));
+    authLog_(me || { email: 'shared Studio password' }, d.reset ? 'made a new phone calendar link' : 'made a phone calendar link');
     return { ok: true, key: key };
   }
   return { ok: true, has: true }; // a link exists; only its hash is kept, so the page asks for a new one to show it again
@@ -5823,7 +5823,7 @@ function calFeedUser_(key) {
   if (!/^[a-f0-9]{64}$/.test(key)) return null;
   var all = {}; try { all = JSON.parse(PropertiesService.getScriptProperties().getProperty('CAL_FEEDS') || '{}'); } catch (e) {}
   var h = sha256Hex_('cal:' + key), users = authUsers_();
-  for (var em in all) if (all[em] === h) { var u = users[em]; return u && u.status === 'active' ? u : null; }
+  for (var em in all) if (all[em] === h) { if (em === 'studio') return authLegacyOn_() ? { email: 'studio', status: 'active' } : null; var u = users[em]; return u && u.status === 'active' ? u : null; }
   return null;
 }
 function calNoteDates_(m, latestOnly) {

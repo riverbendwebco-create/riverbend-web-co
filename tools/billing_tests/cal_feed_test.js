@@ -33,4 +33,10 @@ const k2=S({action:'cal_feed',token:O,reset:true}).key; H.cache={};
 ok('New link turns the old one off',k2&&k2!==k1&&!/VEVENT/.test(get(k1))&&/VEVENT/.test(get(k2)));
 users['owen@x.com'].status='disabled'; H.props.AUTH_USERS=JSON.stringify(users); H.cache={};
 ok('A disabled account gets nothing',!/VEVENT/.test(get(k2)));
+// Shared Studio password (no personal account)
+users['owen@x.com'].status='active'; H.props.AUTH_USERS=JSON.stringify(users); H.cache={};
+const LT='d'.repeat(64); H.cache['tok_'+LT]='3';
+if(LT){ const rs=S({action:'cal_feed',token:LT}); ok('Shared Studio password can make a link too',rs.ok&&rs.key,JSON.stringify(rs)); ok('Shared link shows the calendar',/VEVENT/.test(get(rs.key)));
+  const owenStill=/VEVENT/.test(get(S({action:'cal_feed',token:O,reset:true}).key)); ok('Shared link is separate from Owen\'s own',owenStill&&/VEVENT/.test(get(rs.key))); }
+else ok('Shared Studio password login available in harness',false,JSON.stringify(lt));
 const PASS=R.filter(r=>r.c).length; R.forEach(r=>console.log((r.c?'PASS ':'FAIL ')+r.n+(r.c?'':' :: '+r.i.slice(0,1500)))); console.log(PASS+'/'+R.length+' passed'); if(PASS!==R.length) process.exit(1);
