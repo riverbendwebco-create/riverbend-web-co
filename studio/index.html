@@ -153,29 +153,123 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .navb{font:inherit;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.7);background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer}
 .navb:hover{color:#fff}
 .navb.on{color:#fff;border-bottom-color:var(--blue2)}
-.call-add{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
-.call-add .fg{margin:0}
-.cr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1.6fr);gap:10px 18px;align-items:center}
-.cr.dialed{border-color:#93C5FD;box-shadow:0 0 0 3px rgba(0,82,204,.10)}
-.cr h3{margin:0;font-size:1.02rem;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cr .meta{font-size:.8rem;color:var(--mut);margin-top:2px}
-.cr-ph{font-size:1.05rem;font-weight:800;letter-spacing:.01em;color:var(--blue);text-decoration:none;white-space:nowrap;padding:8px 12px;border:1.5px solid #BFDBFE;border-radius:8px;background:#fff}
-.cr-ph:hover{background:#EFF6FF;border-color:var(--blue)}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg label{position:relative;cursor:pointer}
-.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span{display:block;font-size:.84rem;font-weight:700;padding:8px 12px;border-radius:8px;border:1.5px solid #CBD5E1;background:#fff;color:#334155}
-.seg label:hover span{border-color:#94A3B8}
-.seg input:focus-visible+span{outline:3px solid rgba(0,82,204,.3);outline-offset:1px}
-.seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
-.seg input[value="Lost"]:checked+span{background:var(--red);border-color:var(--red)}
-.cr-n{grid-column:1/-1;display:flex;gap:10px;align-items:center}
-.cr-n{align-items:flex-start}
-.cr-n textarea{flex:1;min-height:36px;font-size:.88rem;line-height:1.45;padding:7px 12px;resize:none;overflow:hidden;font-family:inherit;border:1px solid var(--line,#CBD5E1);border-radius:6px;background:#fff;color:inherit;display:block}
-.cr-n .gone{margin-top:3px}
-.cr-n .cr-start{white-space:nowrap;margin-top:1px}
-.cr-n .gone{background:none;border:0;color:var(--mut);font-size:.8rem;font-weight:700;cursor:pointer;padding:6px}
-.cr-n .gone:hover{color:var(--red)}
+/* ===== Calls: Sales Command Center (Dec 15 2026). Shares the Demo Studio workspace styles above. ===== */
+main:has(#callsView:not(.hidden)){max-width:none;padding:0}
+.c-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;flex:none}
+.c-title{min-width:0;flex:1 1 220px}.c-title h1{margin:0;font-size:1.35rem;letter-spacing:-.02em}.c-title p{margin:2px 0 0;font-size:.82rem;color:var(--mut)}
+.c-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.c-acts .btn{height:38px}
+.c-lv{display:flex;flex-direction:column;min-height:0;flex:1}
+.d-stats.c-stats{grid-template-columns:repeat(8,minmax(0,1fr))}
+.c-stats .d-stat{padding:8px 12px}.c-stats .d-stat b{font-size:1.25rem}
+.d-stat.s-new{border-left-color:#94A3B8}.d-stat.s-cb{border-left-color:#D97706}.d-stat.s-dm{border-left-color:#0055CC}.d-stat.s-pr{border-left-color:#7C3AED}.d-stat.s-vm{border-left-color:#64748B}.d-stat.s-cd{border-left-color:#0D9488}.d-stat.s-ls{border-left-color:#DC2626}
+@media (min-width:821px){.dash.has-panel .d-stats.c-stats{display:none}}
+#cTb .d-sel{flex:1 1 118px;max-width:200px;min-width:0}#cTb .d-search{flex:1 1 240px}
+/* call statuses: label + dot, never color alone */
+.cs-New{--sb:#F1F5F9;--sf:#475569;--sd:#94A3B8}.cs-Call\ back{--sb:#FEF3C7;--sf:#92400E;--sd:#D97706}.cs-Wants\ demo{--sb:#DBEAFE;--sf:#1E40AF;--sd:#0055CC}.cs-Pricing{--sb:#EDE9FE;--sf:#5B21B6;--sd:#7C3AED}.cs-Voicemail{--sb:#E2E8F0;--sf:#334155;--sd:#64748B}.cs-Called{--sb:#CCFBF1;--sf:#115E59;--sd:#0D9488}.cs-Lost{--sb:#FEE2E2;--sf:#991B1B;--sd:#DC2626}
+.c-due{display:flex;gap:10px;align-items:center;background:#FEF3C7;border:1px solid #FCD34D;color:#92400E;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:.86rem;font-weight:600;flex:none}
+.c-due.over{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}.c-due .btn{margin-left:auto;height:30px}
+.c-bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:8px 12px;margin-bottom:10px;flex:none;font-size:.86rem}
+.c-bulk b{margin-right:4px}.c-bulk .sp{flex:1}
+.c-bulk .btn{height:32px;padding:0 12px;font-size:.82rem}
+.c-chk{width:40px;padding-right:0!important}.c-chk input,.c-sel input{width:17px;height:17px;accent-color:var(--blue);cursor:pointer}
+.c-phone{width:150px}.c-last{width:118px;color:#475569;font-size:.82rem}.c-fu{width:122px}
+.c-biz .sub.pv{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-biz .tags{display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:nowrap;overflow:hidden}
+.c-web{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:4px;background:#F1F5F9;color:#475569;white-space:nowrap;flex:none}
+.c-web::before{content:"";width:6px;height:6px;border-radius:50%;background:#94A3B8}
+.c-web.none{background:#FEF3C7;color:#92400E}.c-web.none::before{background:#D97706}.c-web.weak,.c-web.social{background:#FFEDD5;color:#9A3412}.c-web.weak::before,.c-web.social::before{background:#EA580C}.c-web.has{background:#DCFCE7;color:#166534}.c-web.has::before{background:#16A34A}
+.c-ph{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}.c-ph:hover{color:var(--blue);text-decoration:underline}
+.c-call{white-space:nowrap}.c-call.off{background:#F1F5F9;color:#64748B;border:1px solid #E2E8F0;pointer-events:none}
+.c-dnc{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:5px;background:#111827;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+.c-held{font-size:.72rem;color:#92400E;font-weight:700}
+.c-pager{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 4px 0;font-size:.84rem;color:var(--mut);flex-wrap:wrap}
+.c-pager .btn{height:32px}
+.c-all{font-weight:700;color:var(--blue);background:none;border:0;cursor:pointer;padding:0 4px}
+@container (min-width:1031px){.c-bloc{display:none}}
+.c-bloc{font-size:.76rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+@container (max-width:1440px){.c-cat{display:none}}
+@container (max-width:1300px){.c-last{display:none}}
+@container (max-width:1180px){.c-asg{display:none}}
+@container (max-width:1030px){.c-loc{display:none}}
+@container (max-width:900px){.c-fu{display:none}}
+@container (max-width:820px){.d-table .c-act{width:92px}.c-act .c-call{font-size:0;gap:0;padding:0 10px}.c-act .c-call svg{width:16px;height:16px}}
+@container (max-width:900px){.d-stats.c-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.d-table td.c-act{width:176px}
+/* modal */
+.c-modal{position:fixed;inset:0;z-index:95;background:rgba(15,23,42,.5);display:grid;place-items:center;padding:16px;overflow:auto}
+.c-mbox{background:#fff;border-radius:10px;width:100%;max-width:520px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;box-shadow:0 24px 60px -20px rgba(15,23,42,.6)}
+.c-mbox.wide{max-width:760px}
+.c-mh{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}.c-mh h2{margin:0;font-size:1.05rem;flex:1}
+.c-mb{padding:16px 18px;overflow-y:auto;min-height:0}
+.c-mf{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);background:#F8FAFC;border-radius:0 0 10px 10px;flex-wrap:wrap}
+.c-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.c-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.c-fg{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;min-width:0}.c-fg label,.c-lab{font-size:.76rem;font-weight:700;color:#475569}
+.c-fg .d-in,.c-fg .d-sel{max-width:none;width:100%}
+.c-hint{font-size:.78rem;color:var(--mut);margin:4px 0 0}
+.c-chips{display:flex;gap:6px;flex-wrap:wrap}.c-chip{height:32px;padding:0 12px;border:1px solid #CBD5E1;border-radius:6px;background:#fff;font-size:.82rem;font-weight:600;cursor:pointer;color:#334155}
+.c-chip:hover{border-color:var(--blue);color:var(--blue)}.c-chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.c-chip[disabled]{opacity:.45;cursor:not-allowed}
+.c-box{border:1px solid var(--line);border-radius:8px;padding:12px;background:#F8FAFC;font-size:.86rem}
+.c-box.warn{background:#FFFBEB;border-color:#FCD34D;color:#78350F}.c-box.bad{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+.c-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.84rem}
+.c-sw{display:flex;align-items:center;gap:8px;font-size:.86rem;margin:6px 0}.c-sw input{width:17px;height:17px;accent-color:var(--blue)}
+/* outcome buttons */
+.c-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.c-ob{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid #CBD5E1;border-radius:8px;background:#fff;font-size:.88rem;font-weight:700;color:#334155;cursor:pointer;text-align:left}
+.c-ob svg{flex:none;color:var(--sd)}.c-ob:hover{border-color:var(--sd)}
+.c-ob[aria-pressed=true]{background:var(--sb);border-color:var(--sd);color:var(--sf);box-shadow:0 0 0 2px var(--sb)}
+.c-ob:focus-visible{outline:3px solid rgba(0,85,204,.3);outline-offset:1px}
+/* detail panel extras */
+.d-phead .row2 select.d-sel{max-width:170px}
+.c-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.c-hi{display:flex;gap:10px}.c-hi .ic{width:28px;height:28px;border-radius:50%;background:#E2E8F0;display:grid;place-items:center;flex:none;color:#475569}
+.c-hi .bd{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.86rem}
+.c-hi .who{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem}.c-hi time{margin-left:auto;font-size:.74rem;color:var(--mut)}
+.c-hi .tx{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.c-hi .fu{margin-top:4px;font-size:.78rem;color:#92400E;font-weight:600}
+.c-fuc{display:flex;flex-direction:column;gap:4px}.c-fuc .big{font-size:1.02rem;font-weight:800}
+.c-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;line-height:1.55;margin:0}
+/* performance */
+.c-perf{padding:4px 24px 28px!important}
+.c-prange{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.c-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.c-kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px}.c-kpi .l{font-size:.74rem;color:var(--mut);font-weight:600}.c-kpi b{display:block;font-size:1.5rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.c-kpi small{display:block;font-size:.7rem;color:var(--mut);margin-top:2px}
+.c-sec{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}.c-sec h3{margin:0 0 10px;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.c-bar{height:10px;background:#E2E8F0;border-radius:5px;overflow:hidden}.c-bar i{display:block;height:100%;background:var(--blue)}.c-bar i.done{background:var(--green)}
+.c-goal{margin-bottom:12px}.c-goal .t{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:4px}
+.c-tbl{width:100%;border-collapse:collapse;font-size:.86rem}.c-tbl th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}.c-tbl td{padding:8px;border-bottom:1px solid #EEF2F6;font-variant-numeric:tabular-nums}.c-tbl th.n,.c-tbl td.n{text-align:right}
+/* calling workspace */
+.cm{position:fixed;inset:60px 0 0 0;z-index:60;background:#F5F7FA;display:flex;flex-direction:column;min-height:0}
+.cm-top{display:flex;align-items:center;gap:14px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap;flex:none}
+.cm-st{display:flex;gap:16px;flex-wrap:wrap;flex:1;min-width:0}.cm-st div{display:flex;flex-direction:column;font-size:.7rem;color:var(--mut);font-weight:600}.cm-st b{font-size:1.05rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.cm-body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px}
+.cm-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;max-width:1500px;margin:0 auto}
+.cm-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.cm-card h3{margin:0 0 10px;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.cm-name{margin:0;font-size:1.5rem;letter-spacing:-.02em}.cm-meta{color:var(--mut);font-size:.9rem;margin:4px 0 10px}
+.cm-phone{display:inline-block;font-size:2.1rem;font-weight:800;letter-spacing:.01em;color:var(--blue);text-decoration:none;margin:4px 0}
+.cm-phone:hover{text-decoration:underline}
+.cm-callrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}.cm-callrow .btn{height:48px;font-size:1rem;padding:0 22px}
+.cm-nav{display:flex;gap:8px;flex-wrap:wrap}
+.cm-save{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.cm-save .btn-primary{height:48px;font-size:1rem;padding:0 24px;flex:1 1 200px}
+.cm-script{max-height:46vh;overflow-y:auto}.cm-script h4{margin:12px 0 4px;font-size:.8rem;color:var(--blue)}.cm-script p{margin:0;white-space:pre-wrap;font-size:.9rem;line-height:1.5}
+.cm-empty{max-width:520px;margin:60px auto;text-align:center}
+@media (max-width:1000px){.cm-grid{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .cm{inset:56px 0 0 0}.cm-top{padding:8px 12px;gap:8px}.cm-body{padding:10px 12px 90px}.cm-name{font-size:1.25rem}.cm-phone{font-size:1.8rem}
+  .cm-st{gap:12px;flex:1 1 100%;order:3;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.cm-st div{flex:none;white-space:nowrap}.cm-st b{font-size:.95rem}.cm-top>div:first-child{flex:1 1 auto}.cm-top .btn{height:34px;padding:0 10px;font-size:.8rem}
+  .cm-grid .cm-research{order:3}.c-out{grid-template-columns:1fr 1fr}
+  .cm-callrow .btn{flex:1 1 100%}
+  .cm-savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;z-index:5}
+  .cm-savebar{margin:0;border-radius:0;border-width:1px 0 0}.cm-save{margin-top:0;gap:6px}.cm-save .btn{height:40px;padding:0 10px;font-size:.84rem;flex:1 1 30%}.cm-save .btn-primary{flex:1 1 100%;height:46px}
+  .c-head{gap:8px}.c-acts{width:100%}.c-acts .btn span{display:inline}
+  .c-g3{grid-template-columns:1fr 1fr}
+  .c-stats{display:flex!important}
+  .c-perf{padding:4px 12px 28px!important}
+  .c-mbox{max-height:100dvh;border-radius:10px 10px 0 0;align-self:end}.c-modal{padding:0;place-items:end center}
+}
+@media (max-width:520px){.c-acts .btn{flex:1 1 auto}.c-acts #cStart{flex:1 1 100%;height:46px}.c-g2,.c-g3{grid-template-columns:1fr}.c-out{grid-template-columns:1fr 1fr}}
+.d-mc.c-card2{gap:10px}.c-mc-ph{display:flex;gap:8px;align-items:center}.c-mc-ph .btn{flex:1;height:44px}.c-mc-ph .c-ph{font-size:1.05rem}
+
 .key-note,.key-new,.bot-key{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
 .key-note p{margin:3px 0 10px;color:var(--mut);font-size:.9rem}.key-note p:last-child{margin-bottom:0}
 .key-new{display:flex;gap:12px;align-items:flex-end}.key-new .fg{margin:0;flex:1;max-width:360px}
@@ -184,8 +278,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
 .bk-row{display:flex;gap:8px;flex-wrap:wrap}.bk-row input{flex:1;min-width:240px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem}
 .kr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:14px;align-items:center}
 .kr h3{margin:0;font-size:1.02rem}.kr .meta{font-size:.8rem;color:var(--mut);margin-top:2px}.kr .sp{flex:1}
-@media (max-width:900px){.cr{grid-template-columns:minmax(0,1fr) auto}.cr .seg{grid-column:1/-1}.call-add{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){#navKeys{display:none}.key-new{flex-direction:column;align-items:stretch}.key-new .fg{max-width:none}.mainnav{margin-right:0}.top .brand div{display:none}.top-in{gap:8px}.call-add{grid-template-columns:1fr}.seg{display:grid;grid-template-columns:1fr 1fr}.cr-ph{text-align:center}}
+@media (max-width:640px){#navKeys{display:none}.key-new{flex-direction:column;align-items:stretch}.key-new .fg{max-width:none}.mainnav{margin-right:0}.top .brand div{display:none}.top-in{gap:8px}}
 @media (max-width:720px){
 .filters input{max-width:none;flex:1 1 100%}.filters select{flex:1 1 40%;max-width:none}
 .tab{padding:9px 9px}
@@ -527,6 +620,7 @@ textarea.d-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
 .d-ptabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}
 .d-ptabs button{height:42px;padding:0 10px;border:0;border-bottom:2px solid transparent;background:none;font-size:.84rem;font-weight:700;color:var(--mut);cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
 .d-ptabs button:hover{color:var(--ink)}.d-ptabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+#cPanel .d-ptabs{padding:0 8px;gap:0}#cPanel .d-ptabs button{padding:0 8px;font-size:.78rem}
 .d-ptabs .n{font-size:.7rem;background:#F1F5F9;border-radius:9px;padding:1px 7px;color:#475569}
 .d-pbody{flex:1;min-height:0;overflow-y:auto;padding:16px 18px 28px;background:#F8FAFC}
 .d-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
@@ -624,6 +718,14 @@ textarea.d-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
     <symbol id="i-board" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3h3l1.4 4.2-2 1.3a11 11 0 0 0 5.5 5.5l1.3-2L20 13.4v3A2.6 2.6 0 0 1 17.4 19 14.4 14.4 0 0 1 5 6.6 2.6 2.6 0 0 1 6.6 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-demo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5h7.7l9 9a1.6 1.6 0 0 1 0 2.2l-5.5 5.5a1.6 1.6 0 0 1-2.2 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="9" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-vm" viewBox="0 0 24 24"><circle cx="7" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 15.5h10" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.5h10l4 4v13H5z M15 3.5v4h4 M8 12h8M8 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4 11-11 3 3L8 19z M14.5 6.5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></symbol>
   </defs>
 </svg>
@@ -700,23 +802,35 @@ textarea.d-in{height:auto;padding:8px 10px;resize:vertical;line-height:1.45}
     </section>
 
     <!-- CALLS VIEW -->
+    <!-- CALLS VIEW (Sales Command Center) -->
     <section id="callsView" class="hidden">
-      <div class="list-head">
-        <div><h1>Calls</h1><p>Tap a number to call. When you hang up, pick what happened.</p></div>
-        <div class="sp"></div>
-        <button class="btn btn-ghost" id="callsSync" type="button">Pull from leads</button>
-        <button class="btn btn-ghost" id="callsRange" type="button">Remove a range</button>
-        <button class="btn btn-primary" id="callsAddBtn" type="button"><svg width="16" height="16"><use href="#i-plus"/></svg>Add number</button>
+      <div class="dash" id="cdash">
+        <aside class="d-side" aria-label="Call queues and filters"><div class="d-sidescroll" id="cSide"></div></aside>
+        <div class="d-scrim" id="cScrim"></div>
+        <div class="d-work" id="cWork">
+          <div class="c-head">
+            <div class="c-title"><h1>Calls</h1><p id="cSub"></p></div>
+            <div class="c-acts">
+              <div class="d-seg" role="group" aria-label="Calls view"><button type="button" id="cvLeads" aria-pressed="true">Leads</button><button type="button" id="cvPerf" aria-pressed="false">Performance</button></div>
+              <button class="btn btn-primary" id="cStart" type="button"><svg width="16" height="16"><use href="#i-phone"/></svg><span>Start Calling</span></button>
+              <button class="btn btn-ghost" id="cPull" type="button">Pull from leads</button>
+              <button class="btn btn-ghost" id="cAdd" type="button"><svg width="16" height="16"><use href="#i-plus"/></svg><span>Add number</span></button>
+              <button class="d-ib" id="cMore" type="button" aria-label="More Calls actions" aria-haspopup="menu"><svg width="18" height="18"><use href="#i-dots"/></svg></button>
+            </div>
+          </div>
+          <div id="cLeadsView" class="c-lv">
+            <div id="cDue" class="c-due hidden"></div>
+            <div class="d-stats c-stats" id="cStats"></div>
+            <div class="d-tb" id="cTb"></div>
+            <div id="cBulk" class="c-bulk hidden"></div>
+            <div class="d-body" id="cBody" tabindex="-1"></div>
+          </div>
+          <div id="cPerfView" class="d-body c-perf hidden"></div>
+        </div>
+        <aside class="d-panel" id="cPanel" hidden aria-label="Lead details"></aside>
       </div>
-      <form class="call-add hidden" id="callsAddForm" autocomplete="off">
-        <div class="fg"><label class="f" for="caName">Business</label><input class="i" id="caName" maxlength="120" required></div>
-        <div class="fg"><label class="f" for="caPhone">Phone</label><input class="i" id="caPhone" maxlength="30" inputmode="tel" placeholder="(563) 555-0123" required></div>
-        <div class="fg"><label class="f" for="caCity">City</label><input class="i" id="caCity" maxlength="60" placeholder="Dubuque, IA"></div>
-        <button class="btn btn-primary" type="submit">Add</button>
-      </form>
-      <div class="tabs" id="callTabs" role="tablist" aria-label="Show calls"></div>
-      <div class="filters"><input class="i" id="callQ" type="search" placeholder="Search by business, city or number" aria-label="Search calls"></div>
-      <div id="callList" class="dlist"></div>
+      <!-- Calling workspace -->
+      <div id="cMode" class="cm hidden" role="dialog" aria-label="Calling workspace"></div>
     </section>
 
     <!-- AGENT KEYS VIEW (owners) -->
@@ -981,6 +1095,7 @@ function renderLayoutFields(t,x){
 }
 const $=s=>document.querySelector(s);
 const el=(tag,props,...kids)=>{const n=document.createElement(tag);if(props)for(const k in props){if(k==='class')n.className=props[k];else if(k==='text')n.textContent=props[k];else if(k.startsWith('on'))n.addEventListener(k.slice(2),props[k]);else n.setAttribute(k,props[k]);}kids.flat().forEach(c=>c&&n.append(c));return n;};
+{ const _rc=Element.prototype.replaceChildren; Element.prototype.replaceChildren=function(...k){ return _rc.apply(this,k.flat().filter(c=>c!=null&&c!==false)); }; }
 const svgUse=id=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','16');s.setAttribute('height','16');const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+id);s.append(u);return s;};
 
 let token=''; try{ token=(window.RBAuth&&RBAuth.token())||sessionStorage.getItem('rbStudio')||''; }catch(_){}
@@ -1463,104 +1578,704 @@ $('#dScrim').addEventListener('click',()=>setSide(false,true));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&P&&!menuEl&&!$('#listView').classList.contains('hidden')&&!/input|textarea|select/i.test((document.activeElement||{}).tagName||'')) closePanel(); });
 matchMedia('(max-width:820px)').addEventListener('change',()=>{ if(demos.length){ applyPref(); render(); if(P){ document.body.classList.toggle('panel-open',MOB()); } } });
 
-/* ---------- Calls ---------- */
-const CALL_OUT=['Call back','Wants demo','Pricing','Voicemail','Lost'];
-let calls=[], callView='new', dialedId='';
-const callTabDefs=[['new','To call'],['Call back','Call back'],['Wants demo','Wants demo'],['Pricing','Pricing'],['Lost','Lost'],['called','Called'],['Voicemail','Voicemail'],['all','All']];
+/* ---------- Calls: Sales Command Center ---------- */
+const C_STATUS=[['New','To call'],['Call back','Call back'],['Wants demo','Wants demo'],['Pricing','Pricing'],['Voicemail','Voicemail'],['Called','Called'],['Lost','Lost']];
+const C_OUT=[['Call back','Call back','i-clock'],['Wants demo','Wants demo','i-demo'],['Pricing','Pricing','i-tag'],['Voicemail','Voicemail','i-vm'],['Called','Called','i-phone'],['Lost','Lost','i-x']];
+const C_QUEUES=[['all','All Leads'],['new','To Call'],['Call back','Call Back'],['Wants demo','Wants Demo'],['Pricing','Pricing'],['Voicemail','Voicemail'],['called','Called'],['Lost','Lost']];
+const C_STATS=[['all','Total Leads','s-tot'],['new','To Call','s-new'],['Call back','Call Back','s-cb'],['Wants demo','Wants Demo','s-dm'],['Pricing','Pricing','s-pr'],['Voicemail','Voicemail','s-vm'],['called','Called','s-cd'],['Lost','Lost','s-ls']];
+const C_WEB={none:'No website',social:'Social page only',weak:'Weak website',has:'Has website',listed:'Website listed',unknown:'Website unknown'};
+const C_WEBTIP={none:'Google lists no website for this business (from the lead record).',social:'Only a social media page was found (from the lead record).',weak:'A website exists but the lead check flagged problems.',has:'A website is listed and the lead check found no problems.',listed:'A website address is saved for this lead, but nobody has reviewed it yet.',unknown:'Website status has not been checked for this lead.'};
+const C_TZ=['','Eastern','Central','Mountain','Pacific','Alaska','Hawaii'];
+const C_ICON_HIST={call:'i-phone',note:'i-note',status:'i-tag',follow:'i-clock',assign:'i-user',dnc:'i-x',demo:'i-demo',edit:'i-edit'};
+const CS={queue:'new',f:{},sort:'recent',page:1,size:50,sel:new Set(),rows:[],total:0,counts:null,panel:'',view:'leads',tok:0,tab:'overview',det:null,statesOpen:true,sq:'',loaded:false,load:false,staffOk:false,perf:null};
+try{ const s=JSON.parse(sessionStorage.getItem('rbCS')||'null'); if(s){ CS.queue=s.queue||'new'; CS.f=s.f||{}; CS.sort=s.sort||'recent'; } }catch(_){}
+const cSave=()=>{ try{ sessionStorage.setItem('rbCS',JSON.stringify({queue:CS.queue,f:CS.f,sort:CS.sort})); }catch(_){} };
+const cOwner=()=>!!(updMe&&updMe.role==='owner');
+const cMe=()=>updMe?String(updMe.email||'').toLowerCase():'';
 const fmtPh=d=>{ d=String(d||'').replace(/\D/g,''); return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):d; };
-const callCount=x=>Math.max(x.attempts||0,x.taps||0);
+const pad2=n=>(n<10?'0':'')+n;
+const ymd=(d=new Date())=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const hmNow=(d=new Date())=>pad2(d.getHours())+':'+pad2(d.getMinutes());
+const tctx=()=>({today:ymd(),hm:hmNow()});
 function stampFull(t){ const d=new Date(t); return isNaN(d)?'':d.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
 function whenShort(t){ const d=new Date(t); return isNaN(d)?'':d.toLocaleDateString(undefined,{month:'short',day:'numeric'}); }
+function relDay(t){ const d=new Date(t); if(isNaN(d)) return ''; const n=new Date(), a=new Date(n.getFullYear(),n.getMonth(),n.getDate()), b=new Date(d.getFullYear(),d.getMonth(),d.getDate()), diff=Math.round((a-b)/864e5); if(diff===0) return 'Today'; if(diff===1) return 'Yesterday'; if(diff<7) return diff+' days ago'; return whenShort(t); }
+function fuText(f){ if(!f) return ''; const d=new Date(f.date+'T12:00:00'); let t=isNaN(d)?f.date:d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); if(f.time){ const [h,m]=f.time.split(':'); const hh=((+h+11)%12)+1; t+=' '+hh+':'+m+(+h<12?' AM':' PM'); } return t; }
+const dispStatus=x=>x.status==='New'&&x.dialAt?'Called':x.status;
+const stLab=s=>(C_STATUS.find(c=>c[0]===s)||[0,s])[1];
+const cWho=email=>{ const p=staff.find(s=>s.email===email); return p?p.name:email; };
+const cCanWork=x=>cOwner()||!x.assignee||x.assignee===cMe();
+const tel=p=>'tel:+1'+String(p||'').replace(/\D/g,'');
+const isPhoneW=()=>matchMedia('(max-width:820px)').matches;
+function cStatusSelect(x,onDone){
+  const cur=dispStatus(x);
+  const s=el('select',{class:'d-st cs-'+cur,'aria-label':'Status for '+x.name,onclick:e=>e.stopPropagation(),onkeydown:e=>e.stopPropagation(),
+    onchange:async e=>{ const v=e.target.value; e.target.value=cur; if(v===cur) return; cSetStatus(x,v,onDone); }},C_STATUS.map(([k,l])=>el('option',{value:k,text:l}))); s.value=cur; return s;
+}
+async function cSetStatus(x,v,done){
+  if(x.dnc){ toast('This business is on Do Not Call.',true); return; }
+  if(!cCanWork(x)){ toast('This lead is assigned to '+(x.assigneeName||cWho(x.assignee))+'.',true); return; }
+  if(v==='New'){ const r=await api({action:'calls_bulk',ids:[x.id],op:'status',status:'New'}); if(r.ok&&r.done){ toast('Moved back to To call'); } else toast('Couldn’t change that status',true); cReload(); if(done) done(); return; }
+  if(v==='Call back'){ cFollowModal(x,{title:'Call back: '+x.name,confirm:'Save call back',onSave:async fu=>{ const r=await api({action:'calls_log',id:x.id,outcome:'Call back',followUp:fu}); if(!r.ok){ toast(r.detail||'Couldn’t save that call',true); return false; } toast('Saved: Call back, '+fuText(fu)); cReload(); if(done) done(); return true; }}); return; }
+  const r=await api({action:'calls_log',id:x.id,outcome:v}); if(!r.ok){ toast(r.detail||'Couldn’t save that call',true); cReload(); return; }
+  toast('Saved: '+stLab(v)); cReload(); if(done) done();
+}
+/* ---------- Load ---------- */
 async function showCalls(){
   if(dirty&&!confirm('You have unsaved changes. Leave anyway?')) return;
-  $('#editView').classList.add('hidden'); $('#listView').classList.add('hidden'); $('#keysView').classList.add('hidden'); $('#callsView').classList.remove('hidden'); document.body.classList.remove('editing'); dirty=false; cur=null;
-  $('#navCalls').classList.add('on'); $('#navDemos').classList.remove('on'); $('#navKeys').classList.remove('on');
-  history.replaceState(null,'','#calls');
-  const c=$('#callList'); c.replaceChildren(el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading calls…')));
-  const r=await api({action:'calls_list'});
-  if(!r.ok){ if(r.error!=='auth') c.replaceChildren(el('div',{class:'empty'},el('h3',{text:'Couldn’t load calls'}),el('p',{text:'Check your connection and refresh.'}))); return; }
-  calls=r.calls||[]; renderCalls();
+  ['editView','listView','keysView'].forEach(i=>$('#'+i).classList.add('hidden')); $('#callsView').classList.remove('hidden'); document.body.classList.remove('editing'); dirty=false; cur=null;
+  $('#navCalls').classList.add('on'); $('#navDemos').classList.remove('on'); $('#navKeys').classList.remove('on'); history.replaceState(null,'','#calls');
+  await ensureMe(); loadStaff(); cChrome();
+  if(CS.view==='perf') return cPerf();
+  if(!CS.loaded) $('#cBody').replaceChildren(el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading calls…')));
+  cReload();
 }
-function callIn(x,t){ return t==='all'?true:t==='new'?(x.status==='New'&&!x.dialAt):t==='called'?(x.status==='New'&&!!x.dialAt):x.status===t; }
-function renderCalls(){
-  const q=$('#callQ').value.trim().toLowerCase(), digits=q.replace(/\D/g,'');
-  $('#callTabs').replaceChildren(...callTabDefs.map(([k,l])=>el('button',{class:'tab'+(callView===k?' on':''),type:'button',role:'tab','aria-selected':callView===k?'true':'false',
-    onclick:()=>{ callView=k; renderCalls(); }},document.createTextNode(l),el('span',{class:'n',text:String(calls.filter(x=>callIn(x,k)).length)}))));
-  const match=x=>(x.name+' '+x.city+' '+x.type).toLowerCase().includes(q)||(digits.length>=3&&x.phone.includes(digits));
-  const list=calls.filter(x=>q?match(x):callIn(x,callView));
-  /* Logged results: the most recently logged call goes to the top of its tab, so the one you just marked is right there to add a note. */
-  if(!q&&callView!=='new'&&callView!=='all'){ const tm=x=>{ const t=Date.parse(callView==='called'?x.dialAt:x.last); return isNaN(t)?0:t; }; list.sort((a,b)=>tm(b)-tm(a)); }
-  const box=$('#callList');
-  if(!calls.length){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:'No numbers yet'}),el('p',{text:'Numbers the lead hunter finds show up here. You can also add one by hand, or pull your saved leads.'}))); return; }
-  if(!list.length){ box.replaceChildren(el('div',{class:'empty'},el('h3',{text:q?'No matches':callView==='new'?'Everyone has been called':'Nothing here'}),el('p',{text:q?'Try a different search.':'Pick another tab to see the rest.'}))); return; }
-  if(!q&&callView==='Call back'){ box.replaceChildren(...callBackByDay(list)); return; }
-  const rows=list.map(callRow); if(q&&list.some(x=>!callIn(x,callView))) rows.unshift(el('div',{class:'dgroup'},document.createTextNode('Search results, all calls')));
-  box.replaceChildren(...rows);
+function cChrome(){
+  const own=cOwner();
+  $('#cvPerf').classList.toggle('hidden',!(updMe&&(updMe.role==='owner'||updMe.role==='sales')));
+  $('#cvLeads').setAttribute('aria-pressed',CS.view==='leads'?'true':'false'); $('#cvPerf').setAttribute('aria-pressed',CS.view==='perf'?'true':'false');
+  $('#cLeadsView').classList.toggle('hidden',CS.view!=='leads'); $('#cPerfView').classList.toggle('hidden',CS.view!=='perf');
 }
-/* Call back tab, calendar style: each number sits under the day written in its note (like 12/15/26). Overdue first, then each day in order, then notes with no date. */
-function noteDay(note){
-  const re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g; let m,last=null; const t=new Date(); const y0=t.getFullYear();
-  while((m=re.exec(note||''))){ let mo=+m[1],d=+m[2],y=m[3]?+m[3]:y0; if(y<100) y+=2000; if(mo<1||mo>12||d<1||d>31) continue; const dt=new Date(y,mo-1,d); if(dt.getMonth()!==mo-1) continue; if(!m[3]&&dt<new Date(t.getFullYear(),t.getMonth(),t.getDate())) dt.setFullYear(y0+1); last=dt; }
-  return last;
+let cDeb=0;
+function cReload(){ const tok=++CS.tok; CS.load=true;
+  return api(Object.assign({action:'calls_query',queue:CS.queue,filters:CS.f,sort:CS.sort,page:CS.page,pageSize:CS.size},tctx())).then(r=>{
+    if(tok!==CS.tok) return; CS.load=false;
+    if(!r.ok){ if(r.error!=='auth') $('#cBody').replaceChildren(el('div',{class:'d-empty'},el('h3',{text:'Couldn’t load calls'}),el('p',{text:'Check your connection and try again.'}),el('button',{class:'btn btn-ghost',type:'button',onclick:cReload},document.createTextNode('Try again')))); return; }
+    CS.rows=r.rows; CS.total=r.total; CS.counts=r.counts; CS.loaded=true;
+    const maxPage=Math.max(1,Math.ceil(CS.total/CS.size)); if(CS.page>maxPage){ CS.page=maxPage; return cReload(); }
+    cRender();
+  }).catch(()=>{ if(tok===CS.tok) $('#cBody').replaceChildren(el('div',{class:'d-empty'},el('h3',{text:'Couldn’t reach the server'}),el('button',{class:'btn btn-ghost',type:'button',onclick:cReload},document.createTextNode('Try again')))); });
 }
-function noteTime(note){ const m=/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i.exec(note||''); if(!m) return 9999; let h=(+m[1])%12; if(/pm/i.test(m[3])) h+=12; return h*60+(+(m[2]||0)); }
-function callBackByDay(list){
-  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()), DAY=86400000;
-  const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-  const groups=new Map(), nodate=[];
-  list.forEach(x=>{ const d=noteDay(x.note); if(!d) nodate.push(x); else { const k=key(d); if(!groups.has(k)) groups.set(k,{d,items:[]}); groups.get(k).items.push(x); } });
-  const days=[...groups.values()].sort((a,b)=>a.d-b.d);
-  const dn=d=>d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-  const label=d=>{ const diff=Math.round((d-today)/DAY); return diff===0?'Today, '+dn(d):diff===1?'Tomorrow, '+dn(d):diff<0?dn(d)+' (overdue)':dn(d); };
-  const out=[], strip=el('div',{class:'cal-strip'});
-  const header=(text,n,id,cls)=>el('div',{class:'dgroup'+(cls?' '+cls:''),id},document.createTextNode(text),el('span',{class:'n',text:String(n)}));
-  days.forEach((g,i)=>{ const id='cal-'+key(g.d), over=g.d<today;
-    g.items.sort((a,b)=>noteTime(a.note)-noteTime(b.note)||(Date.parse(a.last)||0)-(Date.parse(b.last)||0));
-    strip.appendChild(el('button',{type:'button',class:'cal-day'+(over?' over':'')+(g.d.getTime()===today.getTime()?' today':''),onclick:()=>{ const t=document.getElementById(id); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }},
-      el('small',{text:g.d.toLocaleDateString(undefined,{weekday:'short'})}),el('b',{text:g.d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}),el('span',{text:g.items.length+(g.items.length===1?' call':' calls')})));
-    out.push(header(label(g.d),g.items.length,id,over?'over':''),...g.items.map(callRow)); });
-  if(nodate.length){ strip.appendChild(el('button',{type:'button',class:'cal-day nod',onclick:()=>{ const t=document.getElementById('cal-nodate'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }},el('small',{text:'No date'}),el('b',{text:'?'}),el('span',{text:nodate.length+(nodate.length===1?' call':' calls')})));
-    out.push(header('No date in the note',nodate.length,'cal-nodate'),...nodate.map(callRow)); }
-  return [strip,...out];
+function cSet(patch,resetPage=true){ Object.assign(CS,patch); if(resetPage) CS.page=1; CS.sel.clear(); cSave(); cReload(); }
+function cFilter(k,v){ const f=Object.assign({},CS.f); if(v) f[k]=v; else delete f[k]; CS.f=f; CS.page=1; CS.sel.clear(); cSave(); cReload(); }
+function cClear(){ CS.f={}; CS.queue='all'; CS.page=1; CS.sel.clear(); cSave(); cReload(); }
+function cRender(){ cSide(); cStats(); cToolbar(); cDue(); cList(); cBulkBar(); $('#cSub').textContent=CS.counts?CS.counts.all.toLocaleString()+' leads · '+CS.counts.attempts.toLocaleString()+' call attempts recorded':''; }
+/* ---------- Sidebar ---------- */
+function cSide(){
+  const c=CS.counts, box=$('#cSide'); if(!c) return;
+  const ni=(label,n,on,fn,extra)=>el('button',{type:'button',class:'d-ni'+(on?' on':''),onclick:()=>{ fn(); closeSide(); },'aria-current':on?'true':'false'},el('span',{class:'l',text:label}),n==null?null:el('span',{class:'n',text:String(n)}),extra);
+  const sec=(t,right)=>el('div',{class:'d-sec'+(box.children.length?' d-sec2':'')},el('span',{text:t}),right||null);
+  const out=[];
+  out.push(el('div',{class:'d-sec'},el('span',{text:'Call queues'}),(Object.keys(CS.f).length||CS.queue!=='all')?el('button',{type:'button',class:'d-clear',onclick:cClear},document.createTextNode('Clear')):null));
+  out.push(el('nav',{class:'d-nav','aria-label':'Call queues'},C_QUEUES.map(([k,l])=>ni(l,c[k],CS.queue===k&&!CS.f.follow,()=>cSet({queue:k,f:Object.assign({},CS.f,{follow:undefined})})))));
+  out.push(el('div',{class:'d-sec d-sec2'},el('span',{text:'Follow-ups'})));
+  const fu=[['overdue','Overdue',c.follow.overdue],['today','Due Today',c.follow.today],['upcoming','Upcoming',c.follow.upcoming],['unscheduled','Unscheduled Callbacks',c.follow.none]];
+  out.push(el('nav',{class:'d-nav','aria-label':'Follow-ups'},fu.map(([k,l,n])=>ni(l,n,CS.f.follow===k,()=>{ const f=Object.assign({},CS.f); if(f.follow===k) delete f.follow; else f.follow=k; CS.f=f; cSet({queue:CS.f.follow?'all':CS.queue,f}); }))));
+  out.push(el('div',{class:'d-sec d-sec2'},el('span',{text:'Team'})));
+  const people=Object.keys(c.team.people).map(e=>[e,c.team.people[e]]).sort((a,b)=>cWho(a[0]).localeCompare(cWho(b[0])));
+  const tm=[el('nav',{class:'d-nav','aria-label':'Team'},ni('My Leads',c.team.mine,CS.f.team==='mine',()=>cFilter('team',CS.f.team==='mine'?'':'mine')),ni('Unassigned Leads',c.team.none,CS.f.team==='none',()=>cFilter('team',CS.f.team==='none'?'':'none')),
+    people.map(([e,n])=>ni(cWho(e),n,CS.f.team===e,()=>cFilter('team',CS.f.team===e?'':e))))];
+  out.push(...tm);
+  const sts=Object.keys(c.states).sort((a,b)=>a==='Unknown location'?1:b==='Unknown location'?-1:a.localeCompare(b));
+  out.push(el('div',{class:'d-sec d-sec2'},el('button',{type:'button',class:'d-clear',style:'color:inherit;font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase',onclick:()=>{ CS.statesOpen=!CS.statesOpen; cSide(); },'aria-expanded':CS.statesOpen?'true':'false'},document.createTextNode('Locations '+(CS.statesOpen?'▾':'▸'))),CS.f.state?el('button',{type:'button',class:'d-clear',onclick:()=>cFilter('state','')},document.createTextNode('Clear')):null));
+  if(CS.statesOpen){
+    const q=CS.sq.toLowerCase(), list=sts.filter(s=>!q||s.toLowerCase().includes(q));
+    if(sts.length>7){ const inp=el('input',{class:'d-in',type:'search',placeholder:'Find a state','aria-label':'Find a state',value:CS.sq,oninput:e=>{ CS.sq=e.target.value; const pos=e.target.selectionStart; cSide(); const n=$('#cSide input[type=search]'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } }}); out.push(el('div',{class:'d-ssearch'},inp)); }
+    out.push(el('nav',{class:'d-nav d-states','aria-label':'States',style:'max-height:300px;overflow-y:auto'},list.length?list.map(s=>ni(s,c.states[s],CS.f.state===s,()=>cFilter('state',CS.f.state===s?'':s))):el('div',{class:'d-none',text:'No matching state'})));
+  }
+  if(c.dnc||c.archived||cOwner()){ out.push(el('div',{class:'d-sec d-sec2'},el('span',{text:'Other'}))); out.push(el('nav',{class:'d-nav'},ni('Do Not Call',c.dnc,CS.queue==='dnc',()=>cSet({queue:'dnc',f:{}})),cOwner()?ni('Archived',c.archived,CS.queue==='archived',()=>cSet({queue:'archived',f:{}})):null)); }
+  const keep=box.scrollTop; box.replaceChildren(...out); box.scrollTop=keep;
 }
-function callRow(x){
-  const radios=CALL_OUT.map(o=>{ const i=el('input',{type:'radio',name:'o-'+x.id,value:o,onclick:()=>logCall(x,o,row)}); i.checked=x.status===o; return el('label',null,i,el('span',{text:o})); });
-  const bits=[x.city,x.type,x.source&&x.source!=='Manual'?x.source:''].filter(Boolean).join(' · ');
-  const last=x.last?'Result logged '+stampFull(x.last)+(x.by?' by '+x.by.split(' ')[0]:'')+(callCount(x)>0?' · '+callCount(x)+(callCount(x)===1?' call':' calls'):''):(x.dialAt?'':'Not called yet');
-  const dialTxt=()=>{ if(!x.dialAt) return ''; const lg=(x.tapLog&&x.tapLog.length)?x.tapLog:[{who:x.dialBy||'someone',at:x.dialAt}]; return lg.map((t,i)=>'Called by '+t.who+' · '+stampFull(t.at)+(i===0&&callCount(x)>0?' · '+callCount(x)+(callCount(x)===1?' call':' calls'):'')).join('\n'); };
-  const dialEl=el('div',{class:'meta',style:'font-weight:600;color:#1D4ED8;margin-top:2px;white-space:pre-line',text:dialTxt()}); if(!x.dialAt) dialEl.style.display='none';
-  const note=el('textarea',{class:'i',rows:'1',maxlength:'300',placeholder:'Note (optional)','aria-label':'Note for '+x.name}); note.value=x.note||'';
-  const fit=()=>{ note.style.height='auto'; note.style.height=note.scrollHeight+2+'px'; };
-  note.addEventListener('input',fit); note.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); note.blur(); } });
-  requestAnimationFrame(fit); setTimeout(fit,120); if(window.ResizeObserver) new ResizeObserver(fit).observe(note);
-  note.addEventListener('change',async()=>{ x.note=note.value; if(x.status==='New') return; const r=await api({action:'calls_log',id:x.id,outcome:x.status,note:note.value,noteOnly:true}); toast(r.ok?'Note saved':'Couldn’t save the note',!r.ok); });
-  const gone=el('button',{type:'button',class:'gone',onclick:async()=>{ if(!confirm('Remove '+x.name+' from the call list?')) return; const r=await api({action:'calls_remove',id:x.id}); if(r.ok){ calls=calls.filter(c=>c.id!==x.id); renderCalls(); toast('Removed'); } else toast('Couldn’t remove it',true); }},document.createTextNode('Remove'));
-  const row=el('div',{class:'cr'+(dialedId===x.id?' dialed':'')},
-    el('div',{style:'min-width:0'},el('h3',{text:x.name}),el('div',{class:'meta',text:[bits,last].filter(Boolean).join(' · ')}),dialEl),
-    el('a',{class:'cr-ph',href:'tel:+1'+x.phone,onclick:()=>{ dialedId=x.id; row.classList.add('dialed'); try{ api({action:'calls_dial',id:x.id}).then(r=>{ if(r&&r.ok&&r.dialAt){ x.dialAt=r.dialAt; x.dialBy=r.dialBy; if(r.taps) x.taps=r.taps; if(r.tapLog) x.tapLog=r.tapLog; dialEl.textContent=dialTxt(); dialEl.style.display=''; setTimeout(()=>{ if($('#callsView')&&!$('#callsView').classList.contains('hidden')) renderCalls(); },1500); } }); }catch(e){} }},document.createTextNode(fmtPh(x.phone))),
-    el('div',{class:'seg',role:'radiogroup','aria-label':'What happened on the call to '+x.name},radios),
-    el('div',{class:'cr-n'},note,x.status==='Wants demo'?el('button',{type:'button',class:'btn btn-primary btn-sm cr-start',onclick:()=>startDemoFromCall(x)},document.createTextNode('Start demo')):null,gone));
-  return row;
+function closeSide(){ $('#cdash').classList.remove('side-open'); }
+/* ---------- Stats ---------- */
+function cStats(){
+  const c=CS.counts; $('#cStats').replaceChildren(...C_STATS.map(([k,l,cl])=>el('button',{type:'button',class:'d-stat '+cl+(CS.queue===k&&!CS.f.follow?' on':''),'aria-pressed':CS.queue===k&&!CS.f.follow?'true':'false',onclick:()=>cSet({queue:k,f:Object.assign({},CS.f,{follow:undefined})})},el('span',{class:'l',text:l}),el('b',{text:(c[k]||0).toLocaleString()}))));
 }
-function startDemoFromCall(x){
-  const d=blank(); d.name=x.name||''; d.city=x.city||d.city; d.phone=fmtPh(x.phone); d.category=x.type||'';
-  d.private.notes=('Started from the call list. '+(x.note||'')).trim();
-  d.private.contactPhone=fmtPh(x.phone);
-  $('#callsView').classList.add('hidden'); $('#keysView').classList.add('hidden');
-  $('#navCalls').classList.remove('on'); $('#navKeys').classList.remove('on'); $('#navDemos').classList.add('on');
-  history.replaceState(null,'','#');
-  loadEditor(d);
+function cDue(){
+  const c=CS.counts, n=c.follow.overdue, t=c.follow.today, box=$('#cDue');
+  if(!n&&!t){ box.classList.add('hidden'); return; }
+  box.className='c-due'+(n?' over':''); box.replaceChildren(el('span',{text:(n?n+' overdue callback'+(n===1?'':'s'):'')+(n&&t?' and ':'')+(t?t+' due today':'')}),el('button',{class:'btn btn-ghost',type:'button',onclick:()=>cStartModal('due')},document.createTextNode('Work due callbacks')));
 }
-let lastLog={id:'',o:'',t:0};
-async function logCall(x,o,row){
-  const now=Date.now(); if(lastLog.id===x.id&&lastLog.o===o&&now-lastLog.t<4000) return; lastLog={id:x.id,o,t:now};
-  const noteEl=row.querySelector('.cr-n textarea');
-  const r=await api({action:'calls_log',id:x.id,outcome:o,note:noteEl?noteEl.value:''});
-  if(!r.ok){ toast('Couldn’t save that call',true); renderCalls(); return; }
-  x.status=o; x.attempts=(x.attempts||0)+1; x.last=new Date().toISOString(); x.note=noteEl?noteEl.value:x.note; if(dialedId===x.id) dialedId='';
-  toast('Saved: '+o);
-  setTimeout(renderCalls,350);
+/* ---------- Toolbar ---------- */
+function cSelect(label,key,opts,cur,fn){ const s=el('select',{class:'d-sel'+(cur?' on':''),'aria-label':label,onchange:e=>fn(e.target.value)},el('option',{value:'',text:label}),opts.map(([v,l])=>el('option',{value:v,text:l}))); s.value=cur||''; return s; }
+function cToolbar(){
+  const c=CS.counts, f=CS.f;
+  const topN=(o,n)=>Object.keys(o).sort((a,b)=>o[b]-o[a]).slice(0,n).sort((a,b)=>a.localeCompare(b));
+  const stOpts=C_QUEUES.filter(q=>q[0]!=='all').map(([k,l])=>[k,l+' ('+(c[k]||0)+')']);
+  const people=Object.keys(c.team.people).map(e=>[e,cWho(e)]).sort((a,b)=>a[1].localeCompare(b[1]));
+  const sorts=[['recent','Recently added'],['oldest','Oldest added'],['contacted','Recently contacted'],['stale','Least recently contacted'],['az','Business name A–Z'],['za','Business name Z–A'],['callback','Next callback'],['state','State']];
+  const search=el('div',{class:'d-search'},svgUse('i-search'),el('input',{class:'d-in',type:'search',id:'cQ',placeholder:'Search name, city, state, phone, category','aria-label':'Search leads',value:f.q||'',oninput:e=>{ clearTimeout(cDeb); const v=e.target.value; cDeb=setTimeout(()=>{ const ff=Object.assign({},CS.f); if(v.trim()) ff.q=v.trim(); else delete ff.q; CS.f=ff; CS.page=1; CS.sel.clear(); cSave(); cReload(); },280); }}));
+  const sts=Object.keys(c.states).sort((a,b)=>a==='Unknown location'?1:a.localeCompare(b));
+  const webOpts=['none','social','weak','has','listed','unknown'].filter(k=>c.web[k]).map(k=>[k,C_WEB[k]+' ('+c.web[k]+')']);
+  const has=Object.keys(f).length||CS.queue!=='all';
+  const tb=$('#cTb'), wasOpen=tb.classList.contains('fopen'), focusId=document.activeElement&&document.activeElement.id;
+  tb.replaceChildren(
+    el('button',{type:'button',class:'d-ib',id:'cSideBtn','aria-label':'Queues and locations',onclick:()=>$('#cdash').classList.toggle('side-open')},svgUse('i-menu')),
+    search,
+    el('button',{type:'button',class:'d-ib d-filtbtn','aria-label':'Show filters',onclick:()=>$('#cTb').classList.toggle('fopen')},svgUse('i-filter')),
+    cSelect('Status','status',stOpts,CS.queue!=='all'&&CS.queue!=='dnc'&&CS.queue!=='archived'?CS.queue:'',v=>cSet({queue:v||'all'})),
+    cSelect('State','state',sts.map(s=>[s,s+' ('+c.states[s]+')']),f.state,v=>cFilter('state',v)),
+    cSelect('Category','type',topN(c.types,150).map(t=>[t,t+' ('+c.types[t]+')']),f.type,v=>cFilter('type',v)),
+    cSelect('Assigned','team',[['mine','My leads'],['none','Unassigned'],...people],f.team,v=>cFilter('team',v)),
+    cSelect('Website','web',webOpts,f.web,v=>cFilter('web',v)),
+    cSelect('Source','source',topN(c.sources,60).map(t=>[t,t+' ('+c.sources[t]+')']),f.source,v=>cFilter('source',v)),
+    cSelect('Follow-up','follow',[['overdue','Overdue'],['today','Due today'],['upcoming','Upcoming'],['unscheduled','Unscheduled callbacks']],f.follow,v=>cFilter('follow',v)),
+    el('select',{class:'d-sel',id:'cSort','aria-label':'Sort by',onchange:e=>cSet({sort:e.target.value})},sorts.map(([k,l])=>el('option',{value:k,text:'Sort: '+l}))),
+    has?el('button',{type:'button',class:'d-clearf',onclick:cClear},document.createTextNode('Clear filters')):null,
+    el('span',{class:'d-count',role:'status',text:CS.total.toLocaleString()+(CS.total===1?' lead':' leads')}));
+  $('#cSort').value=CS.sort; tb.classList.toggle('fopen',wasOpen);
+  if(focusId==='cQ'){ const n=$('#cQ'); if(n){ n.focus(); const l=n.value.length; n.setSelectionRange(l,l); } }
 }
+/* ---------- List ---------- */
+function cWebTag(x){ const k=x.web||'unknown'; return el('span',{class:'c-web '+k,title:C_WEBTIP[k],text:C_WEB[k]}); }
+function cFuChip(x){ if(!x.follow) return x.status==='Call back'?el('span',{class:'d-fu',text:'No date set'}):null; const s=x.followState; return el('span',{class:'d-fu '+s,title:(x.follow.note||'')+(x.follow.legacy?' (date read from the note)':'')},s==='overdue'?'Overdue · ':s==='today'?'Today · ':'',fuText(x.follow)); }
+function cCallBtn(x,cls){
+  if(x.dnc) return el('span',{class:'c-dnc',text:'DO NOT CALL'});
+  const can=cCanWork(x);
+  const a=el('a',{class:'btn btn-primary btn-sm c-call'+(can?'':' off'),href:can?tel(x.phone):'#','data-act':'1','aria-label':'Call '+x.name+' '+fmtPh(x.phone),title:can?'':'Assigned to '+(x.assigneeName||cWho(x.assignee)),onclick:e=>{ e.stopPropagation(); if(!can){ e.preventDefault(); return; } cDial(x); }},svgUse('i-phone'),document.createTextNode('Call')); return a;
+}
+function cDial(x){
+  api({action:'calls_reserve',id:x.id}).then(r=>{ if(r&&!r.ok&&r.error==='reserved') toast(r.detail||'Someone else is working on this lead',true); }).catch(()=>{});
+  api({action:'calls_dial',id:x.id}).then(r=>{ if(r&&r.ok&&r.dialAt){ x.dialAt=r.dialAt; x.dialBy=r.dialBy; } }).catch(()=>{});
+}
+function cMenu(btn,x){
+  closeMenu();
+  const item=(l,fn)=>el('button',{type:'button',role:'menuitem',onclick:e=>{ e.stopPropagation(); closeMenu(); fn(); },text:l});
+  const items=[item('View details',()=>cOpen(x.id)),item('Edit lead',()=>cEditModal(x.id)),item('Copy phone number',()=>cCopy(x.phone)),item('Schedule follow-up',()=>cFollowModal(x,{title:'Schedule follow-up',confirm:'Save follow-up',onSave:async fu=>{ const r=await api({action:'calls_follow',id:x.id,followUp:fu}); if(!r.ok){ toast(r.detail||'Couldn’t save the follow-up',true); return false; } toast('Follow-up saved'); cReload(); if(CS.panel===x.id) cOpen(x.id,true); return true; }})),
+    item('Request demo',()=>cDemoFlow(x.id)),el('hr'),item(x.dnc?'Do Not Call…':'Mark Do Not Call…',()=>cDncModal(x.id,x.name,!!x.dnc)),
+    item('Remove from list…',()=>cRemoveOne(x))];
+  menuEl=el('div',{class:'d-menu',role:'menu','aria-label':'Actions for '+x.name},items);
+  document.body.append(menuEl);
+  const r=btn.getBoundingClientRect(), w=menuEl.offsetWidth, h=menuEl.offsetHeight;
+  menuEl.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px'; menuEl.style.top=(r.bottom+h+12>innerHeight?Math.max(8,r.top-h-4):r.bottom+4)+'px';
+  setTimeout(()=>{ document.addEventListener('click',closeMenu); document.addEventListener('keydown',menuKey); },0); menuEl.querySelector('button').focus();
+}
+async function cRemoveOne(x){
+  const ok=await cConfirm('Remove '+x.name+'?',el('div',null,el('p',{text:'This removes the number from the Calls list. Its call history stays in the history log, and any linked demo is not touched.'}),el('p',{class:'c-hint',text:cOwner()?'You can archive it instead, which keeps the lead and lets you restore it.':'This cannot be undone.'})),'Remove',true,cOwner()?'Archive instead':null);
+  if(ok==='alt'){ const r=await api({action:'calls_bulk',ids:[x.id],op:'archive'}); toast(r.ok&&r.done?'Archived':'Couldn’t archive it',!(r.ok&&r.done)); CS.sel.delete(x.id); cReload(); return; }
+  if(!ok) return; const r=await api({action:'calls_remove',id:x.id}); if(r.ok){ toast('Removed'); if(CS.panel===x.id) cClosePanel(); CS.sel.delete(x.id); cReload(); } else toast(r.detail||'Couldn’t remove it',true);
+}
+async function cCopy(p){ const t=fmtPh(p); try{ await navigator.clipboard.writeText(t); toast('Copied '+t); }catch(_){ prompt('Copy this number:',t); } }
+function cRowOpen(x,e){ if(e.target.closest('button,select,a,input,textarea,[data-act]')) return; cOpen(x.id); }
+function cRowKey(x,e){ if((e.key==='Enter'||e.key===' ')&&e.target===e.currentTarget){ e.preventDefault(); cOpen(x.id); } }
+function cDots(x){ return el('button',{type:'button',class:'d-ib d-dots','data-act':'1','aria-label':'More actions for '+x.name,'aria-haspopup':'menu',onclick:e=>{ e.stopPropagation(); cMenu(e.currentTarget,x); }},svgUse('i-dots')); }
+function cChk(x){ const i=el('input',{type:'checkbox','aria-label':'Select '+x.name,'data-act':'1',onclick:e=>{ e.stopPropagation(); cToggle(x.id,e.target.checked,e.shiftKey); }}); i.checked=CS.sel.has(x.id); return i; }
+let cLastSel='';
+function cToggle(id,on,shift){
+  if(shift&&cLastSel){ const ids=CS.rows.map(r=>r.id), a=ids.indexOf(cLastSel), b=ids.indexOf(id); if(a>=0&&b>=0) ids.slice(Math.min(a,b),Math.max(a,b)+1).forEach(i=>on?CS.sel.add(i):CS.sel.delete(i)); }
+  else on?CS.sel.add(id):CS.sel.delete(id);
+  cLastSel=id; cBulkBar(); cList(true);
+}
+const C_COLS=[['c-chk',''],['c-biz','Business'],['c-loc','Location'],['c-cat','Category'],['c-phone','Phone'],['c-st','Status'],['c-asg','Assigned'],['c-last','Last contact'],['c-fu','Follow-up'],['c-act','']];
+function cList(keepScroll){
+  const body=$('#cBody'), keep=body.scrollTop; let node;
+  if(!CS.total){ const filtered=Object.keys(CS.f).length; node=el('div',{class:'d-empty'},el('h3',{text:CS.counts&&CS.counts.all?'No leads match':'No numbers yet'}),el('p',{text:CS.counts&&CS.counts.all?(filtered?'Try clearing a filter.':'Nothing in this queue.'):'Numbers the lead hunter finds show up here. You can also add one by hand, or pull your saved leads.'}),filtered||CS.queue!=='all'?el('button',{class:'btn btn-ghost',type:'button',onclick:cClear},document.createTextNode('Clear filters')):el('button',{class:'btn btn-primary',type:'button',onclick:()=>$('#cAdd').click()},document.createTextNode('Add a number'))); }
+  else if(isPhoneW()) node=el('div',{class:'d-mcards'},CS.rows.map(cCard));
+  else {
+    const all=el('input',{type:'checkbox','aria-label':'Select all leads on this page'}); all.checked=CS.rows.length&&CS.rows.every(r=>CS.sel.has(r.id)); all.addEventListener('change',e=>{ CS.rows.forEach(r=>e.target.checked?CS.sel.add(r.id):CS.sel.delete(r.id)); cBulkBar(); cList(true); });
+    const th=C_COLS.map(([c,l],i)=>el('th',{class:c,scope:'col'},i===0?all:document.createTextNode(l)));
+    node=el('div',{class:'d-listwrap'},el('table',{class:'d-table'},el('thead',null,el('tr',null,th)),el('tbody',null,CS.rows.map(cRow))));
+  }
+  const pages=Math.max(1,Math.ceil(CS.total/CS.size)), from=CS.total?(CS.page-1)*CS.size+1:0, to=Math.min(CS.total,CS.page*CS.size);
+  const pager=CS.total>CS.size?el('div',{class:'c-pager'},el('span',{text:from+'–'+to+' of '+CS.total.toLocaleString()}),el('div',{style:'display:flex;gap:8px;align-items:center'},el('button',{class:'btn btn-ghost',type:'button',disabled:CS.page<=1?'':null,onclick:()=>{ CS.page--; cReload(); body.scrollTop=0; }},document.createTextNode('Previous')),el('span',{text:'Page '+CS.page+' of '+pages}),el('button',{class:'btn btn-ghost',type:'button',onclick:()=>{ CS.page++; cReload(); body.scrollTop=0; }},document.createTextNode('Next')))):null;
+  if(pager){ const [pv,nx]=pager.querySelectorAll('button'); pv.disabled=CS.page<=1; nx.disabled=CS.page>=pages; }
+  body.replaceChildren(...(pager?[node,pager]:[node])); body.scrollTop=keepScroll?keep:0;
+}
+function cRow(x){
+  const pv=x.preview||x.note, loc=[x.city.split(',')[0],x.state].filter(Boolean);
+  const tr=el('tr',{class:'d-row'+(x.status==='Lost'?' lost':'')+(CS.sel.has(x.id)?' sel':'')+(CS.panel===x.id?' sel':''),'data-id':x.id,tabindex:'0',onclick:e=>cRowOpen(x,e),onkeydown:e=>cRowKey(x,e)},
+    el('td',{class:'c-chk c-sel'},cChk(x)),
+    el('td',{class:'c-biz'},el('div',{class:'d-biz'},el('span',{class:'d-av',style:'background:'+cHue(x.name),'aria-hidden':'true',text:(x.name||'?').trim().charAt(0).toUpperCase()}),el('div',{class:'t'},el('b',{text:x.name,title:x.name}),el('div',{class:'tags'},el('span',{class:'c-bloc',text:[(x.city||'').split(',')[0].trim(),x.state].filter(Boolean).join(', ')}),cWebTag(x),x.reserved&&x.reserved!==cMe()?el('span',{class:'c-held',text:'Being handled'}):null),pv?el('span',{class:'sub pv',text:pv,title:pv}):null))),
+    el('td',{class:'c-loc',title:x.city},x.city?el('div',{class:'one',text:x.city.split(',')[0]}):null,el('div',{class:'sub',text:x.state||'—'})),
+    el('td',{class:'c-cat',title:x.type},el('div',{class:'one',text:x.type||'—'})),
+    el('td',{class:'c-phone'},el('a',{class:'c-ph','data-act':'1',href:cCanWork(x)&&!x.dnc?tel(x.phone):'#',onclick:e=>{ e.stopPropagation(); if(!cCanWork(x)||x.dnc){ e.preventDefault(); return; } cDial(x); }},document.createTextNode(fmtPh(x.phone)))),
+    el('td',{class:'c-st'},x.dnc?el('span',{class:'c-dnc',text:'DO NOT CALL'}):cStatusSelect(x)),
+    el('td',{class:'c-asg',title:x.assigneeName},x.assignee?el('span',{class:'d-who'},el('i',{text:initials(x.assigneeName||cWho(x.assignee))}),el('span',{text:x.assigneeName||cWho(x.assignee)})):el('span',{class:'dash-',text:'Unassigned'})),
+    el('td',{class:'c-last',title:x.last?new Date(x.last).toLocaleString():''},x.last||x.dialAt?el('div',{text:relDay(x.last||x.dialAt)}):el('span',{class:'dash-',text:'Never'}),x.attempts?el('div',{class:'sub',text:x.attempts+(x.attempts===1?' call':' calls')}):null),
+    el('td',{class:'c-fu'},cFuChip(x)||el('span',{class:'dash-',text:'—'})),
+    el('td',{class:'c-act'},el('div',{class:'d-acts'},cCallBtn(x),cDots(x))));
+  return tr;
+}
+function cHue(n){ let h=0; for(const c of String(n)) h=(h*31+c.charCodeAt(0))%360; return 'hsl('+h+' 45% 38%)'; }
+function cCard(x){
+  const pv=x.preview||x.note, loc=[x.city.split(',')[0],x.state].filter(Boolean).join(', ');
+  return el('article',{class:'d-mc c-card2'+(x.status==='Lost'?' lost':''),'data-id':x.id,tabindex:'0',onclick:e=>cRowOpen(x,e),onkeydown:e=>cRowKey(x,e)},
+    el('div',{class:'tp'},cChk(x),el('div',{class:'t'},el('b',{text:x.name}),el('span',{text:[loc,x.type].filter(Boolean).join(' · ')||'No location'})),cDots(x)),
+    el('div',{class:'mid'},x.dnc?el('span',{class:'c-dnc',text:'DO NOT CALL'}):cStatusSelect(x),cWebTag(x),cFuChip(x),x.last?el('span',{class:'d-upd',text:relDay(x.last)}):null),
+    pv?el('div',{class:'note',text:pv}):null,
+    x.assignee?el('div',{class:'sub',text:'Assigned: '+(x.assigneeName||cWho(x.assignee))}):null,
+    el('div',{class:'c-mc-ph'},el('a',{class:'c-ph','data-act':'1',href:cCanWork(x)&&!x.dnc?tel(x.phone):'#',onclick:e=>{ e.stopPropagation(); if(!cCanWork(x)||x.dnc) e.preventDefault(); else cDial(x); }},document.createTextNode(fmtPh(x.phone))),cCallBtn(x)));
+}
+
+/* ---------- Bulk actions ---------- */
+function cBulkBar(){
+  const n=CS.sel.size, box=$('#cBulk'); if(!n){ box.classList.add('hidden'); box.replaceChildren(); return; }
+  const own=cOwner(), ids=()=>[...CS.sel];
+  const run=async(label,body,okmsg)=>{ const r=await api(Object.assign({action:'calls_bulk',ids:ids()},body)); if(!r.ok){ toast(r.detail||'That didn’t work',true); return; } toast((okmsg||label)+': '+r.done+' lead'+(r.done===1?'':'s')+(r.skipped?', '+r.skipped+' skipped ('+Object.keys(r.reasons).join('; ')+')':''),!r.done&&!!r.skipped); CS.sel.clear(); cReload(); };
+  const more=CS.total>CS.rows.length&&CS.rows.every(r=>CS.sel.has(r.id))&&CS.sel.size<CS.total;
+  box.className='c-bulk'; box.replaceChildren(
+    el('b',{text:n+' selected'}),
+    more?el('button',{class:'c-all',type:'button',onclick:async()=>{ const r=await api(Object.assign({action:'calls_query',queue:CS.queue,filters:CS.f,sort:CS.sort,idsOnly:true},tctx())); if(r.ok){ r.ids.forEach(i=>CS.sel.add(i.id)); cBulkBar(); cList(true); toast('Selected all '+CS.sel.size+' matching leads'); } }},document.createTextNode('Select all '+CS.total.toLocaleString()+' matching')):null,
+    el('button',{class:'btn btn-ghost',type:'button',onclick:()=>cAssignModal(ids(),run)},document.createTextNode(own?'Assign…':'Take selected')),
+    el('button',{class:'btn btn-ghost',type:'button',onclick:()=>cStatusModal(run)},document.createTextNode('Change status…')),
+    el('button',{class:'btn btn-ghost',type:'button',onclick:()=>cFollowModal(null,{title:'Schedule follow-up for '+n+' lead'+(n===1?'':'s'),confirm:'Schedule',onSave:async fu=>{ await run('Follow-up scheduled',{op:'followup',followUp:fu}); return true; }})},document.createTextNode('Schedule follow-up…')),
+    own?el('button',{class:'btn btn-ghost',type:'button',onclick:cExport},document.createTextNode('Export')):null,
+    own?el('button',{class:'btn btn-ghost',type:'button',onclick:async()=>{ if(await cConfirm('Archive '+n+' lead'+(n===1?'':'s')+'?',el('p',{text:'Archived leads leave every queue but keep their history, and the numbers stay blocked from being added twice. You can restore them from the Archived list.'}),'Archive')) run('Archived',{op:'archive'}); }},document.createTextNode('Archive')):null,
+    own?el('button',{class:'btn btn-danger',type:'button',onclick:()=>cRemoveSelected(ids())},document.createTextNode('Remove…')):null,
+    el('span',{class:'sp'}),el('button',{class:'btn btn-ghost',type:'button',onclick:()=>{ CS.sel.clear(); cBulkBar(); cList(true); }},document.createTextNode('Clear selection')));
+}
+function cStatusModal(run){
+  const s=el('select',{class:'d-sel','aria-label':'New status'},C_STATUS.map(([k,l])=>el('option',{value:k,text:l})));
+  cModal('Change status',el('div',null,el('div',{class:'c-fg'},el('label',{text:'Set the selected leads to'}),s),el('p',{class:'c-hint',text:'This changes the current status only. It is not recorded as a call, and each lead’s call history stays as it is.'})),{confirm:'Change status',onOk:async()=>{ await run('Status changed',{op:'status',status:s.value}); return true; }});
+}
+function cAssignModal(ids,run){
+  const own=cOwner(), people=staff.filter(p=>own||p.email===cMe());
+  const s=el('select',{class:'d-sel','aria-label':'Assign to'},own?el('option',{value:'',text:'Unassigned'}):null,people.map(p=>el('option',{value:p.email,text:p.name+(p.email===cMe()?' (me)':'')}))); if(!own) s.value=cMe();
+  cModal(own?'Assign leads':'Take leads',el('div',null,el('div',{class:'c-fg'},el('label',{text:own?'Assign '+ids.length+' lead'+(ids.length===1?'':'s')+' to':'Take '+ids.length+' lead'+(ids.length===1?'':'s')+' for yourself'}),s),el('p',{class:'c-hint',text:own?'Leads already assigned can be reassigned. Only the assigned person or an owner can log calls on a lead.':'Leads assigned to someone else are skipped.'})),{confirm:own?'Assign':'Take leads',onOk:async()=>{ await run('Assigned',{op:'assign',to:s.value}); return true; }});
+}
+async function cExport(){
+  const r=await api(Object.assign({action:'calls_query',queue:CS.queue,filters:CS.f,sort:CS.sort,idsOnly:true,full:true},tctx())); if(!r.ok){ toast('Couldn’t export',true); return; }
+  const rows=r.rows.filter(x=>CS.sel.has(x.id)), q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const lines=[['Business','Phone','City','State','Category','Status','Assigned','Last contact','Next follow-up','Website'].join(',')].concat(rows.map(x=>[x.name,fmtPh(x.phone),x.city,x.state,x.type,stLab(dispStatus(x)),x.assigneeName||x.assignee,x.last,x.follow?x.follow.date+(x.follow.time?' '+x.follow.time:''):'',C_WEB[x.web]||''].map(v=>q(String(v).replace(/^([=+\-@])/,"'$1"))).join(',')));
+  const a=el('a',{href:URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})),download:'riverbend-leads.csv'}); document.body.append(a); a.click(); a.remove(); toast('Exported '+rows.length+' lead'+(rows.length===1?'':'s'));
+}
+async function cRemoveSelected(ids){
+  const n=ids.length;
+  const ch=await cConfirm('Remove '+n+' lead'+(n===1?'':'s')+'?',el('div',null,el('p',{text:'Choose what happens to the '+n+' selected lead'+(n===1?'':'s')+'.'}),
+    el('ul',{class:'c-list'},el('li',{text:'Archive: hides them everywhere, keeps their history, can be undone.'}),el('li',{text:'Delete permanently: removes them from the Calls list for good (cannot be undone). Their call history log is kept, linked demos are not touched, and Do Not Call leads are skipped.'}))),'Delete permanently',true,'Archive instead');
+  if(ch==='alt'){ const r=await api({action:'calls_bulk',ids,op:'archive'}); toast('Archived '+(r.done||0)+' lead'+(r.done===1?'':'s'),!r.ok); }
+  else if(ch){ const r=await api({action:'calls_bulk',ids,op:'remove'}); toast('Deleted '+(r.done||0)+(r.skipped?', skipped '+r.skipped+' (Do Not Call: archive instead)':''),!r.ok); }
+  else return; CS.sel.clear(); cReload();
+}
+/* ---------- Modal helpers ---------- */
+function cModal(title,body,o={}){
+  const root=el('div',{class:'c-modal',role:'dialog','aria-modal':'true','aria-label':title}), prev=document.activeElement; let busy=false;
+  const close=()=>{ document.removeEventListener('keydown',key); root.remove(); try{ prev&&prev.focus&&prev.focus(); }catch(_){} if(o.onClose) o.onClose(); };
+  const key=e=>{ if(e.key==='Escape'&&!busy){ e.stopPropagation(); close(); } };
+  const ok=o.confirm?el('button',{class:'btn '+(o.danger?'btn-danger':'btn-primary'),type:'button',onclick:async()=>{ if(busy) return; busy=true; ok.disabled=true; const old=ok.textContent; ok.textContent='Working…'; let res=false; try{ res=await o.onOk(close); }catch(e){ res=false; toast('Something went wrong. Nothing was lost.',true); } busy=false; ok.disabled=false; ok.textContent=old; if(res) close(); }},document.createTextNode(o.confirm)):null;
+  const feet=[o.alt?el('button',{class:'btn btn-ghost',type:'button',onclick:()=>{ if(o.onAlt) o.onAlt(close); }},document.createTextNode(o.alt)):null,el('button',{class:'btn btn-ghost',type:'button',onclick:()=>{ if(!busy) close(); }},document.createTextNode(o.cancel||'Cancel')),ok];
+  root.append(el('div',{class:'c-mbox'+(o.wide?' wide':'')},el('div',{class:'c-mh'},el('h2',{text:title}),el('button',{class:'d-ib',type:'button','aria-label':'Close',onclick:()=>{ if(!busy) close(); }},svgUse('i-x'))),el('div',{class:'c-mb'},body),o.confirm||o.alt?el('div',{class:'c-mf'},feet):null));
+  root.addEventListener('mousedown',e=>{ if(e.target===root&&!busy) close(); });
+  document.body.append(root); document.addEventListener('keydown',key);
+  const f=root.querySelector('input:not([type=checkbox]),select,textarea'); if(f&&!o.noFocus) setTimeout(()=>f.focus(),30);
+  return {close,root,setBusy:b=>{ busy=b; }};
+}
+function cConfirm(title,body,confirm,danger,alt){
+  return new Promise(res=>{ let done=false; const fin=v=>{ if(!done){ done=true; res(v); } };
+    cModal(title,body,{confirm,danger,alt,noFocus:true,onOk:async c=>{ fin(true); return true; },onAlt:c=>{ fin('alt'); c(); },onClose:()=>fin(false)}); });
+}
+/* ---------- Follow-up form (callback scheduling) ---------- */
+function followForm(init,x){
+  init=init||{}; const own=cOwner();
+  const d=el('input',{class:'d-in',type:'date',id:'ffD','aria-label':'Callback date'}), t=el('input',{class:'d-in',type:'time',id:'ffT','aria-label':'Callback time'});
+  const tz=el('select',{class:'d-sel','aria-label':'Business timezone'},C_TZ.map(z=>el('option',{value:z,text:z||'Not set'}))), con=el('input',{class:'d-in',maxlength:'80',placeholder:'Who to ask for','aria-label':'Contact name'}), nt=el('textarea',{class:'d-in',rows:'2',maxlength:'300',placeholder:'What to cover on the callback','aria-label':'Callback instructions'});
+  const rem=el('input',{type:'checkbox'}), asg=el('select',{class:'d-sel','aria-label':'Assigned salesperson'},el('option',{value:'',text:'Keep current'}),staff.map(p=>el('option',{value:p.email,text:p.name})));
+  d.value=init.date||''; t.value=init.time||''; tz.value=init.tz||''; con.value=init.contact||(x&&x.contact)||''; nt.value=init.note||''; rem.checked=init.reminder!==false;
+  const setAt=(dt,time)=>{ d.value=ymd(dt); t.value=time; mark(); };
+  const now=new Date(), later=new Date(now.getTime()+2*3600e3); later.setMinutes(Math.ceil(later.getMinutes()/15)*15,0,0);
+  const lateOk=later.getDate()===now.getDate()&&later.getHours()<=20;
+  const nb=new Date(now); do{ nb.setDate(nb.getDate()+1); }while(nb.getDay()===0||nb.getDay()===6);
+  const tom=new Date(now); tom.setDate(tom.getDate()+1); const nw=new Date(now); nw.setDate(nw.getDate()+7);
+  const chips=[['Later Today',()=>setAt(later,hmNow(later)),!lateOk],['Tomorrow',()=>setAt(tom,'09:00')],['Next Business Day',()=>setAt(nb,'09:00')],['Next Week',()=>setAt(nw,'09:00')],['Custom',()=>{ d.focus(); try{ d.showPicker&&d.showPicker(); }catch(_){} }]]
+    .map(([l,fn,off])=>{ const b=el('button',{type:'button',class:'c-chip','aria-pressed':'false',onclick:()=>{ fn(); chips.forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false')); }},document.createTextNode(l)); if(off){ b.disabled=true; b.title='Too late today'; } return b; });
+  function mark(){ chips.forEach(c=>c.setAttribute('aria-pressed','false')); }
+  d.addEventListener('input',mark);
+  const root=el('div',null,el('div',{class:'c-fg'},el('span',{class:'c-lab',text:'When'}),el('div',{class:'c-chips'},chips)),
+    el('div',{class:'c-g3'},el('div',{class:'c-fg'},el('label',{for:'ffD',text:'Date'}),d),el('div',{class:'c-fg'},el('label',{for:'ffT',text:'Time (optional)'}),t),el('div',{class:'c-fg'},el('label',{text:'Business timezone'}),tz)),
+    el('div',{class:'c-g2'},el('div',{class:'c-fg'},el('label',{text:'Contact name'}),con),own?el('div',{class:'c-fg'},el('label',{text:'Assigned salesperson'}),asg):null),
+    el('div',{class:'c-fg'},el('label',{text:'Callback instructions'}),nt),
+    el('label',{class:'c-sw'},rem,document.createTextNode('Remind me when it is due (internal reminder, nobody outside the team is contacted)')));
+  return {root,get:()=>({date:d.value,time:t.value,tz:tz.value,contact:con.value,note:nt.value,reminder:rem.checked,assignee:asg.value}),valid:()=>!!d.value};
+}
+function cFollowModal(x,o){
+  const ff=followForm(x&&x.follow?x.follow:null,x), err=el('div',{class:'d-err',role:'alert'});
+  cModal(o.title,el('div',null,ff.root,err),{confirm:o.confirm,onOk:async()=>{ if(!ff.valid()){ err.textContent='Pick a callback date.'; return false; } const v=ff.get(); err.textContent=''; const ok=await o.onSave(v); if(ok!==false&&v.assignee&&x){ await api({action:'calls_bulk',ids:[x.id],op:'assign',to:v.assignee}); cReload(); } return ok!==false; }});
+}
+/* ---------- Do Not Call ---------- */
+function cDncModal(id,name,on){
+  if(on){ if(!cOwner()){ toast('Only an owner can lift a Do Not Call.',true); return; }
+    cModal('Lift Do Not Call?',el('p',{text:name+' asked not to be called. Only lift this if they have said it is okay to call again.'}),{confirm:'Lift Do Not Call',onOk:async()=>{ const r=await api({action:'calls_dnc',id,on:false}); if(!r.ok){ toast(r.detail||'Couldn’t lift it',true); return false; } toast('Do Not Call lifted'); cReload(); if(CS.panel===id) cOpen(id,true); return true; }}); return; }
+  const nt=el('input',{class:'d-in',maxlength:'200',placeholder:'Optional note, like who asked and when','aria-label':'Do Not Call note'});
+  cModal('Mark Do Not Call',el('div',null,el('p',{text:name+' will be removed from every queue and calling session, and a re-imported copy of the same number will stay blocked.'}),el('p',{class:'c-hint',text:'Use this only when the business asks not to be contacted again. If they just said no thanks, mark the lead Lost instead. Only an owner can undo this.'}),el('div',{class:'c-fg'},el('label',{text:'Note'}),nt)),{confirm:'Mark Do Not Call',danger:true,onOk:async()=>{ const r=await api({action:'calls_dnc',id,on:true,note:nt.value}); if(!r.ok){ toast(r.detail||'Couldn’t save that',true); return false; } toast('Marked Do Not Call'); cReload(); if(CS.panel===id) cOpen(id,true); return true; }});
+}
+/* ---------- Detail panel ---------- */
+function cClosePanel(){ CS.panel=''; CS.det=null; $('#cPanel').hidden=true; $('#cdash').classList.remove('has-panel'); document.querySelectorAll('#cBody .d-row.sel,#cBody .d-mc').forEach(r=>r.classList.toggle('sel',CS.sel.has(r.dataset.id))); }
+async function cOpen(id,keepTab){
+  CS.panel=id; if(!keepTab) CS.tab='overview';
+  const p=$('#cPanel'); p.hidden=false; $('#cdash').classList.add('has-panel');
+  document.querySelectorAll('#cBody .d-row').forEach(r=>r.classList.toggle('sel',r.dataset.id===id||CS.sel.has(r.dataset.id)));
+  const row=CS.rows.find(r=>r.id===id); if(!CS.det||CS.det.id!==id) p.replaceChildren(el('div',{class:'d-phead'},el('h2',{text:row?row.name:'Loading…'})),el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading lead…')));
+  const r=await api(Object.assign({action:'calls_get',id},tctx())); if(CS.panel!==id) return;
+  if(!r.ok){ p.replaceChildren(el('div',{class:'d-phead'},el('div',{class:'row1'},el('div',{class:'t'},el('h2',{text:'Couldn’t load this lead'})),el('button',{class:'d-ib',type:'button','aria-label':'Close',onclick:cClosePanel},svgUse('i-x')))),el('div',{class:'d-pbody'},el('p',{text:r.error==='notfound'?'This lead was removed.':'Check your connection and try again.'}))); return; }
+  CS.det=r.call; cPanel();
+}
+function cInfoCard(title,rows){ const f=rows.filter(r=>r&&r[1]); return el('div',{class:'d-card'},el('h3',{text:title}),f.length?el('dl',{class:'d-fl'},f.map(([k,v])=>el('div',{class:'d-f'},el('dt',{text:k}),el('dd',null,v)))):el('p',{class:'d-help',text:'Nothing saved yet.'})); }
+function cLink(href,txt){ return el('a',{href,target:'_blank',rel:'noopener noreferrer',text:txt}); }
+function cUrl(u){ u=String(u||'').trim(); if(!u) return ''; return /^https?:\/\//i.test(u)?u:'https://'+u; }
+const C_TABS=[['overview','Overview'],['research','Lead Research'],['history','Call History'],['notes','Notes'],['follow','Follow-Ups'],['demo','Demo']];
+function cPanel(){
+  const x=CS.det, p=$('#cPanel'); if(!x) return;
+  const own=cOwner(), can=cCanWork(x), me=cMe();
+  const asg=own?el('select',{class:'d-sel','aria-label':'Assigned salesperson',onchange:async e=>{ const r=await api({action:'calls_bulk',ids:[x.id],op:'assign',to:e.target.value}); toast(r.ok&&r.done?'Assignment saved':(r.detail||'Couldn’t assign'),!(r.ok&&r.done)); cOpen(x.id,true); cReload(); }},el('option',{value:'',text:'Unassigned'}),staff.map(s=>el('option',{value:s.email,text:s.name}))):null;
+  if(asg) asg.value=x.assignee;
+  const claim=!own?(!x.assignee?el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:async()=>{ const r=await api({action:'calls_bulk',ids:[x.id],op:'assign',to:me}); toast(r.done?'Lead assigned to you':'Couldn’t take it',!r.done); cOpen(x.id,true); cReload(); }},document.createTextNode('Take this lead')):x.assignee===me?el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:async()=>{ const r=await api({action:'calls_bulk',ids:[x.id],op:'assign',to:''}); toast(r.done?'Released':'Couldn’t release',!r.done); cOpen(x.id,true); cReload(); }},document.createTextNode('Release')):null):null;
+  const head=el('div',{class:'d-phead'},
+    el('div',{class:'row1'},el('span',{class:'d-av lg','aria-hidden':'true',style:'background:'+cHue(x.name),text:x.name.trim().charAt(0).toUpperCase()}),el('div',{class:'t'},el('h2',{text:x.name,title:x.name}),el('p',{text:[x.type,[x.city.split(',')[0],x.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')||'No location saved'}),el('p',{class:'c',text:fmtPh(x.phone)})),el('button',{class:'d-ib',type:'button','aria-label':'Close details',onclick:cClosePanel},svgUse('i-x'))),
+    x.dnc?el('div',{class:'d-warn',style:'margin:10px 0 0'},el('b',{text:'Do Not Call. '}),document.createTextNode((x.dncNote||'This business asked not to be contacted.')+' (since '+whenShort(x.dncAt)+')')):null,
+    el('div',{class:'row2'},x.dnc?el('span',{class:'c-dnc',text:'DO NOT CALL'}):cStatusSelect(x,()=>cOpen(x.id,true)),asg||el('span',{class:'d-who'},el('i',{text:initials(x.assigneeName||'—')}),el('span',{text:x.assignee?(x.assigneeName||cWho(x.assignee)):'Unassigned'})),claim),
+    el('div',{class:'row3'},
+      x.dnc?null:el('a',{class:'btn btn-primary btn-sm c-call'+(can?'':' off'),href:can?tel(x.phone):'#',onclick:e=>{ if(!can){ e.preventDefault(); return; } cDial(x); }},svgUse('i-phone'),document.createTextNode('Call Business')),
+      el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>cEditModal(x.id)},document.createTextNode('Edit Lead')),
+      el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>cCopy(x.phone)},document.createTextNode('Copy Phone Number')),
+      x.dnc?null:el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>cFollowModal(x,{title:'Schedule follow-up',confirm:'Save follow-up',onSave:async fu=>{ const r=await api({action:'calls_follow',id:x.id,followUp:fu}); if(!r.ok){ toast(r.detail||'Couldn’t save the follow-up',true); return false; } toast('Follow-up saved'); cReload(); cOpen(x.id,true); return true; }})},document.createTextNode('Schedule Follow-Up')),
+      el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>cDemoFlow(x.id)},document.createTextNode(x.demoInfo&&!x.demoInfo.missing?'View Demo':'Request Demo'))));
+  const tabs=el('div',{class:'d-ptabs',role:'tablist'},C_TABS.map(([k,l])=>el('button',{type:'button',role:'tab',class:CS.tab===k?'on':'','aria-selected':CS.tab===k?'true':'false',onclick:()=>{ CS.tab=k; cPanel(); }},document.createTextNode(l),k==='history'&&x.attempts?el('span',{class:'n',text:String(x.attempts)}):null)));
+  const bodies={overview:cTabOverview,research:cTabResearch,history:cTabHistory,notes:cTabNotes,follow:cTabFollow,demo:cTabDemo};
+  const body=el('div',{class:'d-pbody',role:'tabpanel'},bodies[CS.tab](x));
+  const keep=p.querySelector('.d-pbody')?p.querySelector('.d-pbody').scrollTop:0;
+  p.replaceChildren(head,tabs,body); body.scrollTop=keep;
+}
+function cTabOverview(x){
+  const web=x.web||'unknown';
+  return el('div',null,
+    cInfoCard('Contact',[['Phone',cLink(tel(x.phone),fmtPh(x.phone))],['Address',x.address],['Website',x.website?cLink(cUrl(x.website),x.website.replace(/^https?:\/\//,'')):''],['Email',x.email?cLink('mailto:'+x.email,x.email):''],['Contact',x.contact],['Category',x.type],['Location',[(x.city||'').split(',')[0].trim(),x.state].filter(Boolean).join(', ')]]),
+    cInfoCard('Lead',[['Source',x.source],['Assigned to',x.assignee?(x.assigneeName||cWho(x.assignee)):'Unassigned'],['Added',x.added?new Date(x.added).toLocaleDateString():''],['Last contact',x.last?stampFull(x.last)+(x.by?' by '+x.by:''):''],['Call attempts',String(x.attempts||0)],x.reserved?['Right now',el('span',{class:'c-held',text:x.reserved+' is working on this lead'})]:null]),
+    el('div',{class:'d-card'},el('h3',{text:'Website opportunity'}),el('div',{style:'display:flex;gap:8px;align-items:center;flex-wrap:wrap'},cWebTag(x),el('span',{class:'d-help',style:'margin:0',text:C_WEBTIP[web]})),x.lead&&x.lead.issues?el('p',{class:'c-pre',style:'margin-top:8px',text:x.lead.issues}):null),
+    x.follow?el('div',{class:'d-card'},el('h3',{text:'Next follow-up'}),el('div',{class:'c-fuc'},el('span',{class:'big',text:fuText(x.follow)}),cFuChip(x),x.follow.note?el('span',{class:'d-help',style:'margin:0',text:x.follow.note}):null)):null,
+    el('div',{class:'d-card'},el('h3',{text:'Contact preference'}),x.dnc?el('div',null,el('p',{class:'d-help',text:'Do Not Call since '+whenShort(x.dncAt)+'. '+(x.dncNote||'')}),cOwner()?el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>cDncModal(x.id,x.name,true)},document.createTextNode('Lift Do Not Call')):el('p',{class:'d-help',text:'Only an owner can lift this.'})):el('div',null,el('p',{class:'d-help',text:'Only use this when the business asks not to be called again. It is separate from Lost.'}),el('button',{class:'btn btn-danger btn-sm',type:'button',onclick:()=>cDncModal(x.id,x.name,false)},document.createTextNode('Mark Do Not Call…')))));
+}
+function cTabResearch(x){
+  const L=x.lead, parts=[];
+  if(x.research) parts.push(el('div',{class:'d-card'},el('h3',{text:'Lead research'}),el('p',{class:'c-pre',text:x.research})));
+  if(L){
+    parts.push(cInfoCard('Website findings',[['Website',L.website?cLink(cUrl(L.website),L.website.replace(/^https?:\/\//,'')):'None listed on Google'],['Findings',L.issues?el('span',{class:'c-pre',text:L.issues}):''],['Rating',L.rating?L.rating+' stars'+(L.reviews?' · '+L.reviews+' reviews':''):''],['Google Maps',L.maps?cLink(cUrl(L.maps),'Open map'):'']]));
+    if(L.notes) parts.push(el('div',{class:'d-card'},el('h3',{text:'Research notes'}),el('p',{class:'c-pre',text:L.notes})));
+    parts.push(cInfoCard('Source',[['Lead source',x.source],['Research date',L.saved],['Lead stage',L.stage]]));
+  }
+  if(!parts.length) parts.push(el('div',{class:'d-card'},el('p',{class:'d-help',style:'margin:0',text:'No research is saved for this lead. Notes from the call list are under the Notes tab.'})));
+  parts.push(el('div',{class:'d-card'},el('h3',{text:'Potential website opportunity'}),el('div',{style:'display:flex;gap:8px;align-items:center;flex-wrap:wrap'},cWebTag(x),el('span',{class:'d-help',style:'margin:0',text:C_WEBTIP[x.web||'unknown']}))));
+  if(cOwner()) parts.push(el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>cEditModal(x.id)},document.createTextNode('Edit research')));
+  return el('div',null,parts);
+}
+function histIcon(t){ return el('span',{class:'ic','aria-hidden':'true'},svgUse(C_ICON_HIST[t]||'i-note')); }
+function histItem(h){
+  const lab={call:'Call',note:'Note',status:'Status change',follow:'Follow-up',assign:'Assignment',dnc:'Do Not Call',demo:'Demo',edit:'Edit'}[h.type]||h.type;
+  return el('li',{class:'c-hi'},histIcon(h.type),el('div',{class:'bd'},el('div',{class:'who'},el('b',{text:h.who||'Someone'}),h.type==='call'||h.type==='status'?el('span',{class:'d-badge cs-'+h.outcome,text:stLab(h.outcome)}):el('span',{class:'sub',text:lab}),h.legacy?el('span',{class:'sub',text:'earlier record'}):null,el('time',{text:stampFull(h.at)})),
+    h.note?el('div',{class:'tx',text:h.note}):null,h.follow?el('div',{class:'fu',text:'Follow-up: '+h.follow}):null,h.seconds?el('div',{class:'sub',text:'Duration '+Math.floor(h.seconds/60)+'m '+h.seconds%60+'s'}):null));
+}
+function cTabHistory(x){
+  const logs=x.history.filter(h=>h.type==='call'||h.type==='status');
+  return el('div',null,x.dnc?null:cLogComposer(x),
+    x.tapLog&&x.tapLog.length?el('div',{class:'d-card'},el('h3',{text:'Number taps'}),el('p',{class:'d-help',text:'Someone tapped the number. This does not confirm a call connected.'}),el('ul',{class:'c-list'},x.tapLog.map(t=>el('li',{text:t.who+' · '+stampFull(t.at)})))):null,
+    el('div',{class:'d-card'},el('h3',{text:'Call history ('+logs.length+')'}),logs.length?el('ul',{class:'c-hist'},logs.map(histItem)):el('p',{class:'d-help',style:'margin:0',text:'No calls recorded yet.'})),
+    x.history.length>logs.length?el('details',{class:'d-card'},el('summary',{text:'Other activity ('+(x.history.length-logs.length)+')',style:'cursor:pointer;font-weight:700'}),el('ul',{class:'c-hist',style:'margin-top:10px'},x.history.filter(h=>h.type!=='call'&&h.type!=='status').map(histItem))):null);
+}
+/* Log a call from the panel (same as the calling workspace: manual outcome, never assumed). */
+function cLogComposer(x){
+  let out='', ff=null; const nt=el('textarea',{class:'d-in',rows:'3',maxlength:'1000',placeholder:'Call notes (optional)','aria-label':'Call notes'}), fuBox=el('div',{class:'hidden',style:'margin-top:10px'}), err=el('div',{class:'d-err',role:'alert'});
+  const btns=C_OUT.map(([k,l,ic])=>{ const b=el('button',{type:'button',class:'c-ob cs-'+k,'aria-pressed':'false',onclick:()=>{ out=k; btns.forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false')); if(k==='Call back'&&!ff){ ff=followForm(x.follow,x); fuBox.replaceChildren(ff.root); } fuBox.classList.toggle('hidden',k!=='Call back'); }},svgUse(ic),document.createTextNode(l)); return b; });
+  const save=el('button',{class:'btn btn-primary',type:'button',onclick:async()=>{ err.textContent=''; if(!out){ err.textContent='Choose what happened on the call.'; return; } if(out==='Call back'&&!ff.valid()){ err.textContent='Pick a callback date.'; return; }
+    save.disabled=true; const r=await api({action:'calls_log',id:x.id,outcome:out,note:nt.value,followUp:out==='Call back'?ff.get():undefined}); save.disabled=false;
+    if(!r.ok){ err.textContent=r.detail||'Couldn’t save that call. Your notes are still here.'; return; } toast('Saved: '+stLab(out)); cReload(); cOpen(x.id,true); }},document.createTextNode('Save call'));
+  return el('div',{class:'d-card'},el('h3',{text:'Log a call'}),el('p',{class:'d-help',text:'After you finish the call, choose what happened. Tapping a number never counts as a completed call.'}),el('div',{class:'c-out'},btns),fuBox,el('div',{style:'margin-top:10px'},nt),err,el('div',{class:'d-btns'},save));
+}
+function cTabNotes(x){
+  const notes=x.history.filter(h=>h.type==='note'||(h.type==='call'&&h.note));
+  const nt=el('textarea',{class:'d-in',rows:'3',maxlength:'1000',placeholder:'Add a note about this business','aria-label':'New note'}), err=el('div',{class:'d-err',role:'alert'});
+  const add=el('button',{class:'btn btn-primary btn-sm',type:'button',onclick:async()=>{ if(!nt.value.trim()){ err.textContent='Write a note first.'; return; } add.disabled=true; const r=await api({action:'calls_note',id:x.id,text:nt.value}); add.disabled=false; if(!r.ok){ err.textContent=r.detail||'Couldn’t save the note. Your text is still here.'; return; } toast('Note added'); cReload(); cOpen(x.id,true); }},document.createTextNode('Add note'));
+  const legacy=x.note&&!notes.some(n=>n.note&&x.note.startsWith(n.note.slice(0,40)));
+  return el('div',null,el('div',{class:'d-card d-comp'},el('h3',{text:'New note'}),nt,err,el('div',{class:'d-btns'},add)),
+    el('div',{class:'d-card'},el('h3',{text:'Notes ('+(notes.length+(legacy?1:0))+')'}),(notes.length||legacy)?el('ul',{class:'c-hist'},notes.map(histItem),legacy?el('li',{class:'c-hi'},histIcon('note'),el('div',{class:'bd'},el('div',{class:'who'},el('b',{text:'Earlier note'}),el('span',{class:'sub',text:'from the previous call list'})),el('div',{class:'tx',text:x.note}))):null):el('p',{class:'d-help',style:'margin:0',text:'No notes yet.'})));
+}
+function cTabFollow(x){
+  const fl=x.history.filter(h=>h.type==='follow');
+  return el('div',null,el('div',{class:'d-card'},el('h3',{text:'Scheduled follow-up'}),x.follow?el('div',{class:'c-fuc'},el('span',{class:'big',text:fuText(x.follow)}),cFuChip(x),x.follow.contact?el('span',{text:'Ask for '+x.follow.contact}):null,x.follow.tz?el('span',{class:'sub',text:'Business timezone: '+x.follow.tz}):null,x.follow.note?el('span',{class:'c-pre',text:x.follow.note}):null,x.follow.legacy?el('span',{class:'d-help',text:'This date was read from the note on the old call list.'}):null):el('p',{class:'d-help',text:x.status==='Call back'?'This is marked Call back but has no date yet.':'No follow-up scheduled.'}),
+      x.dnc?null:el('div',{class:'d-btns'},el('button',{class:'btn btn-primary btn-sm',type:'button',onclick:()=>cFollowModal(x,{title:x.follow?'Reschedule follow-up':'Schedule follow-up',confirm:'Save follow-up',onSave:async fu=>{ const r=await api({action:'calls_follow',id:x.id,followUp:fu}); if(!r.ok){ toast(r.detail||'Couldn’t save the follow-up',true); return false; } toast('Follow-up saved'); cReload(); cOpen(x.id,true); return true; }})},document.createTextNode(x.follow?'Reschedule':'Schedule follow-up')),
+        x.follow&&!x.follow.legacy?el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:async()=>{ const r=await api({action:'calls_follow',id:x.id,followUp:null}); toast(r.ok?'Follow-up cleared':'Couldn’t clear it',!r.ok); cReload(); cOpen(x.id,true); }},document.createTextNode('Clear')):null)),
+    fl.length?el('div',{class:'d-card'},el('h3',{text:'Follow-up history'}),el('ul',{class:'c-hist'},fl.map(histItem))):null);
+}
+function cTabDemo(x){
+  const di=x.demoInfo&&!x.demoInfo.missing?x.demoInfo:null;
+  if(di) return el('div',null,el('div',{class:'d-card'},el('h3',{text:'Linked demo'}),el('div',{class:'c-fuc'},el('b',{text:di.name}),el('span',{class:'d-badge st-'+di.status,text:di.status}),el('span',{class:'d-help',style:'margin:0',text:'Demo status is separate from the call status ('+stLab(dispStatus(x))+').'})),el('div',{class:'d-btns'},el('button',{class:'btn btn-primary btn-sm',type:'button',onclick:()=>openDemo(di.slug)},svgUse('i-ext'),document.createTextNode('Open Demo')),el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>{ cLeaveToEditor(); edit(di.slug); }},document.createTextNode('Edit in Demo Studio')))));
+  return el('div',null,el('div',{class:'d-card'},el('h3',{text:'Demo'}),el('p',{class:'d-help',text:x.demoInfo&&x.demoInfo.missing?'The linked demo was deleted. You can create a new one.':'No demo is linked to this lead yet.'}),el('div',{class:'d-btns'},el('button',{class:'btn btn-primary btn-sm',type:'button',onclick:()=>cDemoFlow(x.id)},document.createTextNode('Request Demo')))),
+    el('p',{class:'d-help',text:'Creating a demo opens the normal Demo Studio editor with this lead’s contact info, research and notes filled in. Saving it links it back here.'}));
+}
+function cLeaveToEditor(){ $('#callsView').classList.add('hidden'); $('#navCalls').classList.remove('on'); $('#navDemos').classList.add('on'); history.replaceState(null,'','#'); }
+
+/* ---------- Add / edit lead ---------- */
+const C_ST_ABBR={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+function leadForm(v){
+  v=v||{}; const own=cOwner();
+  const fld=(id,label,props)=>{ const i=el('input',Object.assign({class:'d-in',id:'lf'+id,maxlength:'120'},props||{})); i.value=v[id]||''; return {id,i,w:el('div',{class:'c-fg'},el('label',{for:'lf'+id,text:label}),i)}; };
+  const f={name:fld('name','Business name *',{required:'',autocomplete:'off'}),phone:fld('phone','Phone *',{inputmode:'tel',placeholder:'(563) 555-0123',maxlength:'30'}),city:fld('city','City',{placeholder:'Dubuque'}),type:fld('type','Business category',{placeholder:'Restaurant, barber shop…',maxlength:'60'}),
+    website:fld('website','Website',{placeholder:'example.com',maxlength:'200'}),contact:fld('contact','Contact name',{maxlength:'80'}),email:fld('email','Email',{type:'email',maxlength:'120'}),address:fld('address','Street address',{maxlength:'160'})};
+  const st=el('select',{class:'d-sel',id:'lfstate','aria-label':'State'},el('option',{value:'',text:'Select a state'}),Object.keys(C_ST_ABBR).map(k=>el('option',{value:C_ST_ABBR[k],text:C_ST_ABBR[k]}))); st.value=v.state||'';
+  const note=el('textarea',{class:'d-in',rows:'2',maxlength:'300',id:'lfnote','aria-label':'Notes',placeholder:'Anything useful for the first call'}); note.value=v.note||'';
+  const asg=el('select',{class:'d-sel','aria-label':'Assigned salesperson'},el('option',{value:'',text:'Unassigned'}),staff.filter(s=>own||s.email===cMe()).map(s=>el('option',{value:s.email,text:s.name+(s.email===cMe()?' (me)':'')}))); asg.value=v.assignee||'';
+  const res=own&&v.id?el('textarea',{class:'d-in',rows:'6',maxlength:'4000','aria-label':'Lead research'}):null; if(res) res.value=v.research||'';
+  const root=el('div',null,f.name.w,el('div',{class:'c-g2'},f.phone.w,f.type.w),el('div',{class:'c-g2'},f.city.w,el('div',{class:'c-fg'},el('label',{for:'lfstate',text:'State'}),st)),f.address.w,el('div',{class:'c-g2'},f.website.w,f.contact.w),f.email.w,
+    v.id?null:el('div',{class:'c-fg'},el('label',{text:'Notes'}),note),v.id?null:el('div',{class:'c-fg'},el('label',{text:'Assigned salesperson'}),asg),res?el('div',{class:'c-fg'},el('label',{text:'Lead research (owners only)'}),res):null);
+  const get=()=>({name:f.name.i.value,phone:f.phone.i.value,city:f.city.i.value,state:st.value,type:f.type.i.value,website:f.website.i.value,contact:f.contact.i.value,email:f.email.i.value,address:f.address.i.value,note:note.value,assignTo:asg.value,research:res?res.value:undefined});
+  return {root,get,first:f.name.i};
+}
+function cAddModal(){
+  const lf=leadForm({assignee:cOwner()?'':cMe()}), err=el('div',{class:'d-err',role:'alert'}); let force=false;
+  const m=cModal('Add a number',el('div',null,lf.root,err),{confirm:'Add lead',onOk:async close=>{
+    const v=lf.get(); err.textContent=''; if(!v.name.trim()){ err.textContent='Add the business name.'; return false; } if(String(v.phone).replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'').length!==10){ err.textContent='That phone number needs 10 digits.'; return false; }
+    const p=staff.find(s=>s.email===v.assignTo); const call=Object.assign({},v,{source:'Manual',force,assignName:p?p.name:''}); delete call.research;
+    const r=await api({action:'calls_add',call}); if(!r.ok){ err.textContent=r.detail||'Couldn’t add that number. Your details are still here.'; return false; }
+    if(r.already){ if(r.sameBusiness){ err.textContent=r.existing.name+' is already on the list with that number.'; const open=el('button',{class:'c-all',type:'button',onclick:()=>{ close(); cOpen(r.existing.id); }},document.createTextNode('Open it')); err.append(' ',open); return false; }
+      err.textContent='That number is already on the list for '+r.existing.name+'. If this is a different business, press Add lead again to add it anyway.'; force=true; return false; }
+    CS.queue='new'; CS.f={}; cSave(); toast('Added '+v.name); cReload();
+    const box=el('div',null,el('p',{text:v.name+' was added to the list.'}));
+    close(); cModal('Lead added',box,{confirm:'Open lead',cancel:'Done',onOk:async()=>{ cOpen(r.id); return true; }}); return false; }});
+  setTimeout(()=>lf.first.focus(),40);
+}
+async function cEditModal(id){
+  const r=await api(Object.assign({action:'calls_get',id},tctx())); if(!r.ok){ toast('Couldn’t load that lead',true); return; }
+  const x=r.call, lf=leadForm({id:x.id,name:x.name,phone:fmtPh(x.phone),city:x.city,state:x.state,type:x.type,website:x.website,contact:x.contact,email:x.email,address:x.address,research:x.research}), err=el('div',{class:'d-err',role:'alert'});
+  cModal('Edit lead',el('div',null,lf.root,err),{confirm:'Save changes',onOk:async()=>{ const v=lf.get(); err.textContent=''; const fields={name:v.name,phone:v.phone,city:v.city,type:v.type,website:v.website,contact:v.contact,email:v.email,address:v.address}; if(v.state) fields.state=v.state; else if(x.state&&!v.state) fields.state=''; if(v.research!==undefined&&v.research!==x.research) fields.research=v.research;
+    const rr=await api({action:'calls_update',id,fields}); if(!rr.ok){ err.textContent=rr.detail||'Couldn’t save. Your changes are still here.'; return false; } toast(rr.changed&&rr.changed.length?'Saved':'No changes'); cReload(); if(CS.panel===id) cOpen(id,true); return true; }});
+}
+/* ---------- Pull from leads (preview first) ---------- */
+async function cPullModal(){
+  const box=el('div',null,el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Checking your saved leads…')));
+  const m=cModal('Pull from leads',box,{noFocus:true});
+  const r=await api({action:'calls_sync',dryRun:true}); if(!r.ok){ box.replaceChildren(el('p',{text:'Couldn’t check your leads. Try again.'})); return; }
+  if(!r.willAdd){ box.replaceChildren(el('p',{text:'Nothing new to add.'}),el('ul',{class:'c-list'},el('li',{text:r.available+' saved leads have a phone number and are already on the list ('+r.duplicates+' duplicate'+(r.duplicates===1?'':'s')+').'}),el('li',{text:r.noPhone+' saved leads have no phone number.'}))); return; }
+  const sts=Object.keys(r.byState).sort((a,b)=>a==='Unknown location'?1:a.localeCompare(b)), tys=Object.keys(r.byType).sort((a,b)=>r.byType[b]-r.byType[a]).slice(0,30);
+  const chosenS=new Set(sts), chosenT=new Set(tys);
+  const chips=(list,set,count,label)=>el('div',{class:'c-fg'},el('span',{class:'c-lab',text:label}),el('div',{class:'c-chips'},list.map(k=>{ const b=el('button',{type:'button',class:'c-chip','aria-pressed':'true',onclick:()=>{ set.has(k)?set.delete(k):set.add(k); b.setAttribute('aria-pressed',set.has(k)?'true':'false'); }},document.createTextNode(k+' ('+count[k]+')')); return b; })));
+  box.replaceChildren(el('div',{class:'c-box'},el('b',{text:r.willAdd+' new lead'+(r.willAdd===1?'':'s')+' ready to import'}),el('ul',{class:'c-list'},el('li',{text:r.available+' saved leads with phone numbers match'}),el('li',{text:r.duplicates+' duplicate'+(r.duplicates===1?'':'s')+' will be skipped (same phone number). Their research and history stay as they are.'}),el('li',{text:r.noPhone+' saved leads have no phone number and are skipped.'}))),
+    el('div',{style:'height:10px'}),chips(sts,chosenS,r.byState,'States to import'),tys.length?chips(tys,chosenT,r.byType,'Categories to import'):null,el('p',{class:'c-hint',text:'This only uses leads you already saved. It does not run any new search or paid lookup.'}));
+  m.root.querySelector('.c-mb').after(el('div',{class:'c-mf'},el('button',{class:'btn btn-ghost',type:'button',onclick:()=>m.close()},document.createTextNode('Cancel')),el('button',{class:'btn btn-primary',type:'button',onclick:async e=>{ const b=e.currentTarget; b.disabled=true; b.textContent='Importing…';
+    const rr=await api({action:'calls_sync',states:chosenS.size===sts.length?[]:[...chosenS],types:chosenT.size===tys.length?[]:[...chosenT]});
+    if(!rr.ok){ b.disabled=false; b.textContent='Import leads'; toast('Couldn’t import. Nothing was lost.',true); return; }
+    box.replaceChildren(el('div',{class:'c-box'},el('b',{text:'Import finished'}),el('ul',{class:'c-list'},el('li',{text:rr.added+' leads imported'}),el('li',{text:rr.duplicates+' duplicates skipped'}),el('li',{text:rr.skipped+' skipped by your selection'}),el('li',{text:rr.errors+' errors'})))); m.root.querySelector('.c-mf').replaceChildren(el('button',{class:'btn btn-primary',type:'button',onclick:()=>m.close()},document.createTextNode('Done')));
+    CS.queue='new'; cSave(); cReload(); }},document.createTextNode('Import '+r.willAdd+' leads'))));
+}
+/* ---------- Remove a range (owners) ---------- */
+async function cRangeModal(){
+  if(!cOwner()){ toast('Only an owner can remove a range of leads.',true); return; }
+  const r=await api(Object.assign({action:'calls_query',queue:CS.queue,filters:CS.f,sort:CS.sort,idsOnly:true},tctx())); if(!r.ok||!r.ids.length){ toast('There is nothing in this view to remove.',true); return; }
+  const ids=r.ids, dl=el('datalist',{id:'cRangeNames'},ids.slice(0,3000).map(i=>el('option',{value:i.name})));
+  const a=el('input',{class:'d-in',list:'cRangeNames',placeholder:'First business in the range','aria-label':'First business'}), b=el('input',{class:'d-in',list:'cRangeNames',placeholder:'Last business in the range','aria-label':'Last business'}), prev=el('div',{class:'c-box',style:'margin-top:10px'},document.createTextNode('Pick the first and last business to see what will be affected.'));
+  let pick=null; const norm=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim();
+  const calc=()=>{ const ia=ids.findIndex(i=>norm(i.name)===norm(a.value)), ib=ia<0?-1:ids.findIndex((i,k)=>k>=ia&&norm(i.name)===norm(b.value)); const ib2=ib<0?ids.findIndex(i=>norm(i.name)===norm(b.value)):ib;
+    if(ia<0||ib2<0){ pick=null; prev.textContent=(a.value||b.value)?'Type or choose exact names from the list.':'Pick the first and last business to see what will be affected.'; return; }
+    const lo=Math.min(ia,ib2), hi=Math.max(ia,ib2); pick=ids.slice(lo,hi+1);
+    prev.replaceChildren(el('b',{text:pick.length+' lead'+(pick.length===1?'':'s')+' in this range'}),el('p',{class:'c-hint',text:'From “'+pick[0].name+'” to “'+pick[pick.length-1].name+'”, in the current view ('+(CS.queue==='all'?'All Leads':(C_QUEUES.find(q=>q[0]===CS.queue)||[0,CS.queue])[1])+', sorted as shown).'}),el('ul',{class:'c-list'},el('li',{text:'Archive keeps call history and can be undone.'}),el('li',{text:'Delete permanently cannot be undone. The history log is kept, linked demos are never touched, and Do Not Call leads are skipped.'}))); };
+  a.addEventListener('input',calc); b.addEventListener('input',calc); a.addEventListener('change',calc); b.addEventListener('change',calc);
+  const run=async op=>{ if(!pick){ toast('Choose the first and last business first.',true); return false; } const res=await api({action:'calls_bulk',ids:pick.map(i=>i.id).slice(0,500),op}); if(!res.ok){ toast(res.detail||'Couldn’t do that',true); return false; } toast((op==='archive'?'Archived ':'Deleted ')+res.done+(res.skipped?', skipped '+res.skipped:'')+(pick.length>500?' (first 500; run it again for the rest)':'')); CS.sel.clear(); cReload(); return true; };
+  cModal('Remove a range',el('div',null,el('p',{class:'c-hint',style:'margin-top:0',text:'Removes everything between two businesses in the list you are looking at.'}),el('div',{class:'c-fg'},el('label',{text:'First business'}),a),el('div',{class:'c-fg'},el('label',{text:'Last business'}),b),dl,prev),{confirm:'Archive range',alt:'Delete permanently',onOk:()=>run('archive'),onAlt:async close=>{ if(!pick){ toast('Choose the first and last business first.',true); return; } if(await cConfirm('Delete '+pick.length+' leads permanently?',el('p',{text:'This cannot be undone. Their history log is kept and linked demos are not touched.'}),'Delete permanently',true)){ if(await run('remove')) close(); } }});
+}
+/* ---------- Scripts & goals (owners edit, everyone reads) ---------- */
+const C_SCRIPT=[['opening','Opening introduction'],['owner','Speaking with the owner'],['opportunity','Website opportunity'],['services','Explaining Riverbend’s services'],['demo','Offering a custom demo'],['pricing','Handling pricing questions'],['objections','Common objections'],['closing','Closing the conversation'],['callback','Scheduling a callback']];
+let cScript=null;
+async function cLoadScript(force){ if(cScript&&!force) return cScript; const r=await api({action:'calls_script'}); cScript=r.ok&&r.script&&r.script.sections?r.script.sections:{}; return cScript; }
+function cFill(t,x){ const web=C_WEB[x.web||'unknown']; return String(t||'').replace(/\{\{\s*(\w+)\s*\}\}/g,(m,k)=>({business:x.name,category:x.type||'your type of business',city:(x.city||'').split(',')[0]||'your area',website_status:web,rep:(updMe&&updMe.name)||'your Riverbend rep'}[k.toLowerCase()]||m)); }
+async function cScriptModal(){
+  if(!cOwner()){ toast('Only owners can edit the sales script.',true); return; }
+  const cur=await cLoadScript(true), tas={};
+  const body=el('div',null,el('div',{class:'c-box'},el('b',{text:'Placeholders: '}),document.createTextNode('{{business}}  {{category}}  {{city}}  {{website_status}}  {{rep}}'),el('p',{class:'c-hint',text:'Filled in from the lead on screen. Write approved wording only. Pricing comes from your current approved agreement, so type it here yourself if you want reps to see it.'})),
+    el('div',{style:'height:10px'}),C_SCRIPT.map(([k,l])=>{ const t=el('textarea',{class:'d-in',rows:'3',maxlength:'3000','aria-label':l}); t.value=cur[k]||''; tas[k]=t; return el('div',{class:'c-fg'},el('label',{text:l}),t); }));
+  cModal('Sales script',body,{wide:true,confirm:'Save script',onOk:async()=>{ const sec={}; C_SCRIPT.forEach(([k])=>sec[k]=tas[k].value); const r=await api({action:'calls_script_set',sections:sec}); if(!r.ok){ toast('Couldn’t save the script',true); return false; } cScript=r.script.sections; toast('Script saved'); return true; }});
+}
+/* ---------- Demo Studio integration ---------- */
+let cPendingDemo=null;
+async function cDemoFlow(id){
+  const r=await api({action:'calls_demo_check',id}); if(!r.ok){ toast('Couldn’t check demos',true); return; }
+  if(r.linked){ const go=el('div',null,el('p',{text:r.linked.name+' already has a demo ('+r.linked.status+'). We do not create duplicates.'})); cModal('Demo already exists',go,{confirm:'Open demo',cancel:'Close',onOk:async()=>{ openDemo(r.linked.slug); return true; },alt:'Edit in Demo Studio',onAlt:c=>{ c(); cLeaveToEditor(); edit(r.linked.slug); }}); return; }
+  const g=await api(Object.assign({action:'calls_get',id},tctx())); if(!g.ok){ toast('Couldn’t load that lead',true); return; } const x=g.call;
+  const mark=el('input',{type:'checkbox'}); mark.checked=x.status!=='Wants demo'&&!x.dnc;
+  const matches=r.matches||[];
+  const body=el('div',null,
+    matches.length?el('div',{class:'c-box warn',style:'margin-bottom:10px'},el('b',{text:'Possible existing demo'}),el('ul',{class:'c-list'},matches.map(m=>el('li',null,document.createTextNode(m.name+' · '+m.status+' '),el('button',{class:'c-all',type:'button',onclick:async()=>{ const lr=await api({action:'calls_demo_link',id,slug:m.slug}); toast(lr.ok?'Linked to the existing demo':(lr.detail||'Couldn’t link it'),!lr.ok); if(lr.ok){ document.querySelector('.c-modal')&&document.querySelector('.c-modal').remove(); cReload(); if(CS.panel===id) cOpen(id,true); } }},document.createTextNode('Link this one')))))):null,
+    el('p',{text:'This opens the Demo Studio editor with these details filled in. When you save the demo it is linked to this lead.'}),
+    el('ul',{class:'c-list'},el('li',{text:'Business: '+x.name+(x.type?' ('+x.type+')':'')}),el('li',{text:'Phone: '+fmtPh(x.phone)}),x.contact?el('li',{text:'Contact: '+x.contact}):null,x.email?el('li',{text:'Email: '+x.email}):null,x.website?el('li',{text:'Website: '+x.website}):null,el('li',{text:(x.research||(x.lead&&x.lead.issues))?'Lead research and call notes will be copied into the demo’s private notes.':'Call notes will be copied into the demo’s private notes.'}),x.assignee?el('li',{text:'Assigned to '+(x.assigneeName||cWho(x.assignee))+' in Demo Studio'}):null),
+    x.status==='Wants demo'||x.dnc?null:el('label',{class:'c-sw'},mark,document.createTextNode('Also mark this lead Wants demo')));
+  cModal('Request a demo',body,{confirm:matches.length?'Create a new demo anyway':'Create demo',onOk:async()=>{ if(mark.checked&&cCanWork(x)&&!x.dnc){ const lr=await api({action:'calls_log',id,outcome:'Wants demo',note:'Demo requested from the call list'}); if(!lr.ok) toast(lr.detail||'Couldn’t mark Wants demo',true); }
+    cPendingDemo=id; cStartDemo(x); return true; }});
+}
+function cStartDemo(x){
+  const d=blank(); d.name=x.name||''; d.city=x.city||d.city; d.phone=fmtPh(x.phone); d.category=x.type||''; d.email=x.email||''; d.website=x.website?cUrl(x.website):''; d.address=x.address||'';
+  const calls=(x.history||[]).filter(h=>h.type==='call'||h.type==='note').slice(0,4).map(h=>(h.outcome?h.outcome+': ':'')+(h.note||'')).filter(Boolean);
+  d.private.notes=['Started from the call list.',x.note,calls.length?'Recent calls: '+calls.join(' | '):'',(x.research||(x.lead&&x.lead.issues)||'')?'Research: '+(x.research||x.lead.issues):''].filter(Boolean).join('\n').slice(0,1800);
+  d.private.contact=x.contact||''; d.private.contactPhone=fmtPh(x.phone); if(x.assignee) d.private.assignee=x.assignee;
+  cLeaveToEditor(); loadEditor(d);
+}
+
+/* ---------- Calling mode ---------- */
+const CM={note:'',on:false,ids:[],cur:null,out:'',ff:null,done:new Set(),skip:new Set(),back:[],stats:null,elapsed:0,tick:0,hb:0,spec:null,script:false,busy:false,seq:0,fin:false};
+const cmFresh=()=>({calls:0,'Call back':0,'Wants demo':0,'Pricing':0,'Voicemail':0,'Called':0,'Lost':0});
+const cmKey=()=>'rbCM_'+(cMe()||'shared');
+function cmSaveLocal(){ try{ localStorage.setItem(cmKey(),JSON.stringify({spec:CM.spec,done:[...CM.done],skip:[...CM.skip],stats:CM.stats,elapsed:CM.elapsed,at:Date.now()})); }catch(_){} }
+function cmLoadLocal(){ try{ const s=JSON.parse(localStorage.getItem(cmKey())||'null'); return s&&s.spec&&Date.now()-s.at<7*864e5?s:null; }catch(_){ return null; } }
+const cmClearLocal=()=>{ try{ localStorage.removeItem(cmKey()); }catch(_){} };
+function cStartModal(kind){
+  const c=CS.counts||{follow:{overdue:0,today:0},new:0}, saved=cmLoadLocal();
+  const opts=[['new','To Call ('+(c.new||0)+')',{queue:'new',f:{},sort:'recent',label:'To Call'}],['due','Due callbacks: overdue and due today ('+((c.follow.overdue||0)+(c.follow.today||0))+')',{queue:'Call back',f:{follow:'due'},sort:'callback',label:'Due callbacks'}],['cb','All Call Backs ('+(c['Call back']||0)+')',{queue:'Call back',f:{},sort:'callback',label:'Call Back'}],['cur','What I am looking at now ('+CS.total.toLocaleString()+')',{queue:CS.queue,f:CS.f,sort:CS.sort,label:'Current view'}]];
+  let sel=kind==='due'?'due':'new'; const mine=el('input',{type:'checkbox'});
+  const rows=opts.map(([k,l])=>{ const i=el('input',{type:'radio',name:'cmq',value:k}); i.checked=k===sel; i.addEventListener('change',()=>{ sel=k; }); return el('label',{class:'c-sw'},i,document.createTextNode(l)); });
+  const body=el('div',null,
+    saved?el('div',{class:'c-box warn',style:'margin-bottom:12px'},el('b',{text:'You have a saved session ('+saved.spec.label+')'}),el('p',{class:'c-hint',text:saved.stats.calls+' calls recorded · '+(saved.done.length)+' leads done'}),el('button',{class:'btn btn-primary btn-sm',type:'button',onclick:()=>{ document.querySelector('.c-modal')&&document.querySelector('.c-modal').remove(); cmBegin(saved.spec,saved); }},document.createTextNode('Resume session'))):null,
+    el('p',{style:'margin-top:0',text:'Pick a queue. You will see one business at a time. You place each call yourself, then record what happened.'}),el('div',null,rows),el('label',{class:'c-sw'},mine,document.createTextNode('Only leads assigned to me')),
+    el('p',{class:'c-hint',text:'Leads on Do Not Call, archived, assigned to someone else, or being handled by a teammate right now are left out automatically.'}));
+  cModal('Start calling',body,{confirm:'Start session',onOk:async()=>{ const o=opts.find(x=>x[0]===sel)[2], spec={queue:o.queue,f:Object.assign({},o.f),sort:o.sort,label:o.label}; if(mine.checked) spec.f.team='mine'; return cmBegin(spec,null); }});
+}
+async function cmBegin(spec,saved){
+  const r=await api(Object.assign({action:'calls_query',queue:spec.queue,filters:spec.f,sort:spec.sort,idsOnly:true,eligible:true},tctx()));
+  if(!r.ok){ toast('Couldn’t build the queue. Try again.',true); return false; }
+  CM.spec=spec; CM.done=new Set(saved?saved.done:[]); CM.skip=new Set(saved?saved.skip:[]); CM.stats=saved?saved.stats:cmFresh(); CM.elapsed=saved?saved.elapsed:0; CM.back=[]; CM.fin=false;
+  CM.ids=r.ids.map(i=>i.id);
+  if(!CM.ids.some(i=>!CM.done.has(i)&&!CM.skip.has(i))){ toast('No leads are ready to call in that queue.',true); return false; }
+  CM.on=true; CM.cur=null; document.querySelector('.c-modal')&&document.querySelector('.c-modal').remove();
+  $('#cMode').classList.remove('hidden'); document.body.style.overflow='hidden'; cClosePanel();
+  clearInterval(CM.tick); CM.tick=setInterval(()=>{ CM.elapsed++; const t=$('#cmTime'); if(t) t.textContent=cmDur(); },1000);
+  clearInterval(CM.hb); CM.hb=setInterval(()=>{ if(CM.cur) api({action:'calls_reserve',id:CM.cur.id}); },4*60e3);
+  cmNext(true); return true;
+}
+const cmDur=()=>{ const s=CM.elapsed, h=Math.floor(s/3600), m=Math.floor(s%3600/60); return (h?h+':'+pad2(m):m)+':'+pad2(s%60); };
+const cmRemaining=()=>CM.ids.filter(i=>!CM.done.has(i)&&!CM.skip.has(i)&&(!CM.cur||i!==CM.cur.id)).length;
+async function cmNext(first){
+  const seq=++CM.seq; if(CM.cur&&!first&&!CM.back.includes(CM.cur.id)) CM.back.push(CM.cur.id);
+  if(CM.cur) api({action:'calls_reserve',id:CM.cur.id,release:true});
+  const startAt=CM.cur?CM.ids.indexOf(CM.cur.id):-1; CM.cur=null;
+  const order=CM.ids.slice(startAt+1).concat(CM.ids.slice(0,startAt+1));
+  for(const id of order){ if(CM.done.has(id)||CM.skip.has(id)) continue; if(await cmShow(id,seq)) return; if(seq!==CM.seq) return; CM.skip.add(id); }
+  cmFinish();
+}
+async function cmPrev(){
+  const id=CM.back.pop(); if(!id){ toast('This is the first lead of the session.'); return; }
+  const seq=++CM.seq; if(CM.cur) api({action:'calls_reserve',id:CM.cur.id,release:true}); await cmShow(id,seq,true);
+}
+async function cmShow(id,seq,silent){
+  cmRenderLoading();
+  const rv=await api({action:'calls_reserve',id}); if(seq!==CM.seq) return true;
+  if(!rv.ok){ if(!silent) toast((rv.detail||'Skipped a lead that is not available')+'.'); if(silent){ toast(rv.detail||'That lead is not available.',true); } return false; }
+  const g=await api(Object.assign({action:'calls_get',id},tctx())); if(seq!==CM.seq) return true;
+  if(!g.ok||g.call.dnc){ return false; }
+  CM.cur=g.call; CM.out=''; CM.ff=null; CM.note=''; cmRender(); return true;
+}
+function cmFinish(){ CM.fin=true; CM.cur=null; cmSaveLocal(); cmRender(); }
+function cmRenderLoading(){ const m=$('#cMode'); if(!m.firstChild) m.replaceChildren(el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading next lead…'))); else { const b=m.querySelector('.cm-body'); if(b) b.style.opacity='.5'; } }
+function cmStat(l,v){ return el('div',null,el('span',{text:l}),el('b',{text:String(v)})); }
+function cmTop(){
+  const s=CM.stats;
+  return el('div',{class:'cm-top'},el('div',null,el('b',{text:'Calling: '+CM.spec.label}),el('div',{class:'sub',text:CM.spec.f&&CM.spec.f.team==='mine'?'My leads only':''})),
+    el('div',{class:'cm-st'},cmStat('Remaining',cmRemaining()+(CM.cur?1:0)),cmStat('Calls saved',s.calls),cmStat('Callbacks',s['Call back']),cmStat('Demo requests',s['Wants demo']),cmStat('Pricing',s.Pricing),cmStat('Voicemails',s.Voicemail),cmStat('Lost',s.Lost),el('div',null,el('span',{text:'Session time'}),el('b',{id:'cmTime',text:cmDur()}))),
+    el('button',{class:'btn btn-ghost btn-sm',type:'button','aria-pressed':CM.script?'true':'false',onclick:()=>{ CM.script=!CM.script; cmRender(); }},document.createTextNode(CM.script?'Hide script':'Script')),
+    el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>cmExit(false)},document.createTextNode('Pause and exit')),
+    el('button',{class:'btn btn-danger btn-sm',type:'button',onclick:()=>cmExit(true)},document.createTextNode('End Calling Session')));
+}
+function cmRender(){
+  const m=$('#cMode'), x=CM.cur; document.body.classList.add('cm-open');
+  if(CM.fin||!x){ m.replaceChildren(cmTop(),el('div',{class:'cm-body'},el('div',{class:'cm-empty'},el('h2',{text:'Queue finished'}),el('p',{text:'There are no more leads to call in “'+CM.spec.label+'”. '+CM.stats.calls+' call'+(CM.stats.calls===1?'':'s')+' recorded this session.'}),el('div',{class:'d-btns',style:'justify-content:center'},el('button',{class:'btn btn-primary',type:'button',onclick:()=>cmExit(true)},document.createTextNode('End Calling Session')))))); return; }
+  const logs=x.history.filter(h=>h.type==='call').slice(0,3), notes=x.history.filter(h=>h.type==='note').slice(0,2);
+  const nt=el('textarea',{class:'d-in',id:'cmNote',rows:'4',maxlength:'1000',placeholder:'Notes from the call','aria-label':'Call notes'}), err=el('div',{class:'d-err',role:'alert',id:'cmErr'});
+  const fuBox=el('div',{class:'hidden',style:'margin-top:10px'});
+  const btns=C_OUT.map(([k,l,ic])=>{ const b=el('button',{type:'button',class:'c-ob cs-'+k,'aria-pressed':'false',onclick:()=>{ CM.out=k; btns.forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false')); if(k==='Call back'&&!CM.ff){ CM.ff=followForm(x.follow,x); fuBox.replaceChildren(CM.ff.root); } fuBox.classList.toggle('hidden',k!=='Call back'); err.textContent=''; }},svgUse(ic),document.createTextNode(l)); return b; });
+  nt.value=CM.note||''; nt.addEventListener('input',()=>{ CM.note=nt.value; });
+  if(CM.out){ btns.forEach(o=>o.setAttribute('aria-pressed',o.className.indexOf('cs-'+CM.out)>=0&&o.textContent.trim()===(C_OUT.find(c=>c[0]===CM.out)||[0,''])[1]?'true':'false')); if(CM.out==='Call back'&&CM.ff){ fuBox.replaceChildren(CM.ff.root); fuBox.classList.remove('hidden'); } }
+  const save=el('button',{class:'btn btn-primary',type:'button',onclick:()=>cmSave(save,nt,err)},document.createTextNode(cmRemaining()?'Save & Next Lead':'Save & Finish'));
+  const web=x.web||'unknown', R=x.research||(x.lead&&x.lead.issues)||'';
+  const left=el('div',null,
+    el('div',{class:'cm-card'},el('h1',{class:'cm-name',text:x.name}),el('div',{class:'cm-meta'},document.createTextNode([x.type,[x.city.split(',')[0],x.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')||'No location saved')),
+      el('div',{style:'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px'},el('span',{class:'d-badge cs-'+dispStatus(x),text:stLab(dispStatus(x))}),cWebTag(x),x.assignee?el('span',{class:'d-who'},el('i',{text:initials(x.assigneeName||'')}),el('span',{text:x.assigneeName||cWho(x.assignee)})):el('span',{class:'sub',text:'Unassigned'}),CM.done.has(x.id)?el('span',{class:'d-fu today',text:'Saved earlier this session'}):null),
+      el('a',{class:'cm-phone',href:tel(x.phone),onclick:()=>cDial(x),'aria-label':'Call '+fmtPh(x.phone)},document.createTextNode(fmtPh(x.phone))),
+      el('div',{class:'cm-callrow'},el('a',{class:'btn btn-primary',href:tel(x.phone),onclick:()=>cDial(x)},svgUse('i-phone'),document.createTextNode('Call Business')),el('button',{class:'btn btn-ghost',type:'button',onclick:()=>cCopy(x.phone)},document.createTextNode('Copy number'))),
+      el('p',{class:'c-hint',text:'You place the call yourself. When you are done, choose what happened under “What happened?”.'}),
+      x.website?el('div',{class:'sub',style:'margin-top:8px'},document.createTextNode('Website: '),cLink(cUrl(x.website),x.website.replace(/^https?:\/\//,''))):null,
+      x.follow?el('div',{style:'margin-top:8px'},document.createTextNode('Scheduled follow-up: '),cFuChip(x),x.follow.note?el('span',{class:'sub',text:' '+x.follow.note}):null):null),
+    el('div',{class:'cm-card cm-research'},el('h3',{text:'Website opportunity and research'}),el('div',{style:'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px'},cWebTag(x),el('span',{class:'d-help',style:'margin:0',text:C_WEBTIP[web]})),R?el('p',{class:'c-pre',text:R}):el('p',{class:'d-help',style:'margin:0',text:'No research saved for this lead.'}),x.lead&&x.lead.notes?el('p',{class:'c-pre',style:'margin-top:8px',text:x.lead.notes}):null),
+    el('div',{class:'cm-card'},el('h3',{text:'Previous attempts ('+x.attempts+')'}),logs.length?el('ul',{class:'c-hist'},logs.map(histItem)):(x.last?el('p',{class:'c-pre',text:'Last result: '+stLab(x.status)+' · '+stampFull(x.last)+(x.by?' · '+x.by:'')}):el('p',{class:'d-help',style:'margin:0',text:'No calls recorded yet.'})),(notes.length||x.note)?el('div',{style:'margin-top:10px'},el('h3',{text:'Notes'}),notes.length?el('ul',{class:'c-hist'},notes.map(histItem)):el('p',{class:'c-pre',text:x.note})):null));
+  const right=el('div',null,
+    el('div',{class:'cm-card'},el('h3',{text:'What happened?'}),el('div',{class:'c-out'},btns),fuBox,el('div',{style:'margin-top:10px'},nt),err),
+    el('div',{class:'cm-card cm-savebar'},el('div',{class:'cm-save'},save,el('button',{class:'btn btn-ghost',type:'button',onclick:cmSkip},document.createTextNode('Skip Lead')),el('button',{class:'btn btn-ghost',type:'button',onclick:cmPrev},document.createTextNode('Previous Lead')),el('button',{class:'btn btn-ghost',type:'button',onclick:()=>{ if(cmRemaining()) cmNext(); else toast('That was the last lead.'); }},document.createTextNode('Next Lead')))),
+    el('div',{class:'cm-card'},el('h3',{text:'Contact preference'}),el('button',{class:'btn btn-danger btn-sm',type:'button',onclick:()=>cmDnc(x)},document.createTextNode('This business asked not to be called…'))),
+    CM.script?cmScriptCard(x):null);
+  m.replaceChildren(cmTop(),el('div',{class:'cm-body'},el('div',{class:'cm-grid'},left,right)));
+  m.querySelector('.cm-body').scrollTop=0;
+}
+function cmScriptCard(x){
+  const box=el('div',{class:'cm-card'},el('h3',{text:'Sales script'}),el('div',{class:'cm-script',id:'cmScript'},el('p',{class:'d-help',text:'Loading…'})));
+  cLoadScript().then(s=>{ const t=$('#cmScript'); if(!t) return; const parts=C_SCRIPT.filter(([k])=>String(s[k]||'').trim()); t.replaceChildren(...(parts.length?parts.flatMap(([k,l])=>[el('h4',{text:l}),el('p',{text:cFill(s[k],x)})]):[el('p',{class:'d-help',text:'No script has been written yet.'})]),cOwner()?el('button',{class:'btn btn-ghost btn-sm',type:'button',style:'margin-top:10px',onclick:cScriptModal},document.createTextNode('Edit script')):null); });
+  return box;
+}
+function cmDnc(x){ cDncModal(x.id,x.name,false); const iv=setInterval(()=>{ if(!document.querySelector('.c-modal')){ clearInterval(iv); api(Object.assign({action:'calls_get',id:x.id},tctx())).then(g=>{ if(g.ok&&g.call.dnc){ CM.done.add(x.id); cmNext(); } }); } },600); }
+async function cmSave(btn,nt,err){
+  if(CM.busy) return; err.textContent='';
+  if(!CM.out){ err.textContent='Choose what happened on the call first.'; return; }
+  if(CM.out==='Call back'&&!(CM.ff&&CM.ff.valid())){ err.textContent='Pick a callback date.'; return; }
+  CM.busy=true; btn.disabled=true; const old=btn.textContent; btn.textContent='Saving…'; const x=CM.cur, out=CM.out;
+  let r; try{ r=await api({action:'calls_log',id:x.id,outcome:out,note:nt.value,followUp:out==='Call back'?CM.ff.get():undefined}); }catch(e){ r={ok:false}; }
+  CM.busy=false; btn.disabled=false; btn.textContent=old;
+  if(!r.ok){ err.textContent=r.error==='network'||!r.error?'Couldn’t reach the server. Your notes are still here. Try Save again.':(r.detail||'Couldn’t save that call. Your notes are still here.'); return; }
+  if(out==='Call back'&&CM.ff){ const v=CM.ff.get(); if(v.assignee&&cOwner()) api({action:'calls_bulk',ids:[x.id],op:'assign',to:v.assignee}); }
+  CM.note=''; CM.stats.calls++; CM.stats[out]++; CM.done.add(x.id); cmSaveLocal(); toast('Saved: '+stLab(out));
+  if(cmRemaining()) cmNext(); else { api({action:'calls_reserve',id:x.id,release:true}); cmFinish(); }
+}
+function cmSkip(){ if(!CM.cur) return; CM.skip.add(CM.cur.id); cmSaveLocal(); if(cmRemaining()) cmNext(); else { api({action:'calls_reserve',id:CM.cur.id,release:true}); cmFinish(); } }
+async function cmExit(end){
+  const x=CM.cur; if(x) api({action:'calls_reserve',id:x.id,release:true});
+  clearInterval(CM.tick); clearInterval(CM.hb); CM.seq++; CM.on=false; CM.cur=null; document.body.style.overflow=''; document.body.classList.remove('cm-open');
+  $('#cMode').classList.add('hidden'); $('#cMode').replaceChildren();
+  const s=CM.stats; if(end){ cmClearLocal(); if(s.calls) cModal('Session summary',el('div',null,el('ul',{class:'c-list'},el('li',{text:s.calls+' calls recorded'}),el('li',{text:s['Call back']+' callbacks · '+s['Wants demo']+' demo requests · '+s.Pricing+' pricing'}),el('li',{text:s.Voicemail+' voicemails · '+s.Called+' called · '+s.Lost+' lost'}),el('li',{text:'Session time '+cmDur()}))),{cancel:'Close'}); }
+  else { cmSaveLocal(); toast('Session saved. Press Start Calling to resume.'); }
+  cReload();
+}
+/* ---------- Performance ---------- */
+const C_RANGES=[['today','Today'],['yesterday','Yesterday'],['week','This Week'],['lastweek','Last Week'],['month','This Month'],['custom','Custom']];
+const cmon=d=>{ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; };
+function cRange(k,cf,ct){
+  const n=new Date(), t=new Date(n.getFullYear(),n.getMonth(),n.getDate()), day=864e5, add=(d,k2)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+k2);
+  if(k==='today') return [t,add(t,1)]; if(k==='yesterday') return [add(t,-1),t]; if(k==='week'){ const w=cmon(t); return [w,add(w,7)]; } if(k==='lastweek'){ const w=cmon(t); return [add(w,-7),w]; }
+  if(k==='month') return [new Date(n.getFullYear(),n.getMonth(),1),new Date(n.getFullYear(),n.getMonth()+1,1)];
+  const a=new Date((cf||ymd(t))+'T00:00:00'), b=add(new Date((ct||cf||ymd(t))+'T00:00:00'),1); return [a,b];
+}
+const PF={r:'week',who:'',cf:'',ct:''};
+async function cPerf(){
+  CS.view='perf'; cChrome(); cClosePanel(); const box=$('#cPerfView');
+  box.replaceChildren(el('div',{class:'loading'},el('div',{class:'spin'}),document.createTextNode('Loading performance…')));
+  const [from,to]=cRange(PF.r,PF.cf,PF.ct), t=new Date(), w=cmon(new Date(t.getFullYear(),t.getMonth(),t.getDate())), mo=new Date(t.getFullYear(),t.getMonth(),1), td=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  const r=await api({action:'calls_perf',from:from.toISOString(),to:to.toISOString(),who:PF.who,buckets:{today:td.toISOString(),week:w.toISOString(),month:mo.toISOString()}});
+  if(CS.view!=='perf') return;
+  if(!r.ok){ box.replaceChildren(el('div',{class:'d-empty'},el('h3',{text:'Couldn’t load performance'}),el('p',{text:r.detail||'Check your connection and try again.'}),el('button',{class:'btn btn-ghost',type:'button',onclick:cPerf},document.createTextNode('Try again')))); return; }
+  CS.perf=r; cPerfRender(r,from,to);
+}
+const pct=v=>v==null?'No data':(Math.round(v*1000)/10)+'%';
+function cPerfRender(r,from,to){
+  const own=cOwner(), T=r.totals, box=$('#cPerfView');
+  const chips=C_RANGES.map(([k,l])=>el('button',{type:'button',class:'c-chip','aria-pressed':PF.r===k?'true':'false',onclick:()=>{ PF.r=k; cPerf(); }},document.createTextNode(l)));
+  const cf=el('input',{class:'d-in',type:'date',style:'width:150px','aria-label':'From date',value:PF.cf||ymd(from),onchange:e=>{ PF.cf=e.target.value; cPerf(); }}), ct=el('input',{class:'d-in',type:'date',style:'width:150px','aria-label':'To date',value:PF.ct||ymd(new Date(to-864e5)),onchange:e=>{ PF.ct=e.target.value; cPerf(); }});
+  const who=own?el('select',{class:'d-sel','aria-label':'Employee',onchange:e=>{ PF.who=e.target.value; cPerf(); }},el('option',{value:'',text:'Entire team'}),staff.map(s=>el('option',{value:s.email,text:s.name}))):null; if(who) who.value=PF.who;
+  const kpi=(l,v,sm)=>el('div',{class:'c-kpi'},el('span',{class:'l',text:l}),el('b',{text:String(v)}),sm?el('small',{text:sm}):null);
+  const lab=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}), rangeTxt=lab.format(from)+(to-from>864e5?' to '+lab.format(new Date(to-864e5)):'');
+  const goals=r.goals, g=goals.applied||{}, gk=[['calls','Calls'],['demos','Demo requests'],['callbacks','Callbacks']];
+  const gbars=gk.filter(([k])=>g[k]).map(([k,l])=>{ const v=goals.week[k], p=Math.min(100,Math.round(v/g[k]*100)); return el('div',{class:'c-goal'},el('div',{class:'t'},el('b',{text:l}),el('span',{text:v+' of '+g[k]+' ('+p+'%)'})),el('div',{class:'c-bar',role:'progressbar','aria-valuenow':String(v),'aria-valuemin':'0','aria-valuemax':String(g[k]),'aria-label':l+' this week'},el('i',{class:p>=100?'done':'',style:'width:'+p+'%'}))); });
+  box.replaceChildren(
+    el('div',{class:'c-prange'},chips,PF.r==='custom'?[cf,document.createTextNode('to'),ct]:null,who,el('span',{class:'sub',text:rangeTxt+(PF.who?' · '+cWho(PF.who):own?' · entire team':' · you')})),
+    !own?el('div',{class:'c-box',style:'margin-bottom:12px',text:'You are seeing your own numbers. Owners can see the whole team.'}):null,
+    el('div',{class:'c-kpis'},kpi('Call attempts',T.attempts,'recorded in this range'),kpi('Businesses contacted',T.unique,'unique, in this range'),kpi('Calls today',r.buckets.today),kpi('Calls this week',r.buckets.week,'Mon to Sun'),kpi('Calls this month',r.buckets.month),
+      kpi('Callbacks',T.callbacks),kpi('Demo requests',T.demos),kpi('Pricing inquiries',T.pricing),kpi('Voicemails',T.voicemails),kpi('Lost',T.lost),kpi('Called (no other outcome)',T.called)),
+    el('div',{class:'c-sec'},el('h3',{text:'Conversion rates, '+rangeTxt}),el('div',{class:'c-kpis',style:'margin:0'},
+      kpi('Demo request rate',pct(r.rates.demo),T.demos+' of '+r.rates.conversations+' conversations'),kpi('Callback rate',pct(r.rates.callback),T.callbacks+' of '+r.rates.conversations+' conversations'),kpi('Pricing inquiry rate',pct(r.rates.pricing),T.pricing+' of '+r.rates.conversations+' conversations')),
+      el('p',{class:'c-hint',text:'A conversation is a recorded call that is not a voicemail ('+r.rates.conversations+' of '+r.rates.attempts+' call attempts in this range). A call attempt does not mean the phone was answered.'})),
+    el('div',{class:'c-sec'},el('h3',{text:'Customers, all time'}),el('div',{class:'c-kpis',style:'margin:0'},kpi('Lead to customer',pct(r.allTime.leadToCustomer),r.allTime.won+' won of '+r.allTime.contacted+' businesses contacted'),kpi('Demo to customer',pct(r.allTime.demoToCustomer),r.allTime.won+' won of '+r.allTime.linkedDemos+' linked demos')),
+      el('p',{class:'c-hint',text:'Counts only demos linked to a lead whose Demo Studio status is Won. Demos do not record a win date, so this is not limited by the date range. Call history before December 15, 2026 was not recorded call by call, so ranges earlier than that show no attempts.'})),
+    (gbars.length||own)?el('div',{class:'c-sec'},el('div',{style:'display:flex;justify-content:space-between;align-items:center'},el('h3',{text:'Weekly goals'+(PF.who?' · '+cWho(PF.who):' · team')}),own?el('button',{class:'btn btn-ghost btn-sm',type:'button',onclick:()=>cGoalsModal(r)},document.createTextNode('Set goals')):null),gbars.length?gbars:el('p',{class:'d-help',style:'margin:0',text:own?'No goals set yet. Use Set goals to add weekly targets.':'No weekly goals have been set.'}),gbars.length?el('p',{class:'c-hint',text:'Progress is for this week (Monday to Sunday), whatever date range is selected above.'}):null):null,
+    el('div',{class:'c-sec'},el('h3',{text:'Employee activity, '+rangeTxt}),r.team.length?el('div',{style:'overflow-x:auto'},el('table',{class:'c-tbl'},el('thead',null,el('tr',null,['Employee','Calls','Businesses','Callbacks','Demos','Pricing','Voicemail','Lost'].map((h,i)=>el('th',{class:i?'n':'',text:h})))),el('tbody',null,r.team.map(t=>el('tr',null,el('td',{text:t.name}),[t.calls,t.unique,t.callbacks,t.demos,t.pricing,t.voicemails,t.lost].map(v=>el('td',{class:'n',text:String(v)}))))))):el('p',{class:'d-help',style:'margin:0',text:'No calls recorded in this range.'})));
+}
+function cGoalsModal(r){
+  const G=r.goals, keys=[['calls','Calls per week'],['demos','Demo requests per week'],['callbacks','Callbacks per week']], inp={};
+  const mk=(scope,cur)=>keys.map(([k,l])=>{ const i=el('input',{class:'d-in',type:'number',min:'0',max:'100000',placeholder:'None','aria-label':l+' '+scope}); i.value=cur&&cur[k]||''; inp[scope+'|'+k]=i; return el('div',{class:'c-fg'},el('label',{text:l}),i); });
+  const body=el('div',null,el('h4',{text:'Whole team',style:'margin:0 0 6px'}),el('div',{class:'c-g3'},mk('team',G.team)),el('h4',{text:'Individuals (optional)',style:'margin:10px 0 6px'}),staff.map(s=>el('details',null,el('summary',{text:s.name,style:'cursor:pointer;font-weight:600;margin:4px 0'}),el('div',{class:'c-g3',style:'margin-top:6px'},mk(s.email,G.people[s.email])))),el('p',{class:'c-hint',text:'Leave a box empty for no goal. These are targets only. No pay or commission is calculated here.'}));
+  cModal('Weekly goals',body,{wide:true,confirm:'Save goals',onOk:async()=>{ const out={team:{},people:{}}; keys.forEach(([k])=>{ const v=Number(inp['team|'+k].value); if(v>0) out.team[k]=v; }); staff.forEach(s=>{ const o={}; keys.forEach(([k])=>{ const v=Number(inp[s.email+'|'+k].value); if(v>0) o[k]=v; }); if(Object.keys(o).length) out.people[s.email]=o; });
+    const rr=await api({action:'calls_goals_set',goals:out}); if(!rr.ok){ toast('Couldn’t save goals',true); return false; } toast('Goals saved'); cPerf(); return true; }});
+}
+/* ---------- Wiring ---------- */
+$('#cStart').addEventListener('click',()=>cStartModal());
+$('#cPull').addEventListener('click',cPullModal);
+$('#cAdd').addEventListener('click',cAddModal);
+$('#cvLeads').addEventListener('click',()=>{ CS.view='leads'; cChrome(); cReload(); });
+$('#cvPerf').addEventListener('click',cPerf);
+$('#cScrim').addEventListener('click',closeSide);
+$('#cMore').addEventListener('click',e=>{ e.stopPropagation(); const btn=e.currentTarget; closeMenu();
+  const item=(l,fn)=>el('button',{type:'button',role:'menuitem',onclick:ev=>{ ev.stopPropagation(); closeMenu(); fn(); },text:l});
+  menuEl=el('div',{class:'d-menu',role:'menu','aria-label':'Calls management'},cOwner()?item('Remove a range…',cRangeModal):null,item('Do Not Call list',()=>{ CS.view='leads'; cChrome(); cSet({queue:'dnc',f:{}}); }),cOwner()?item('Archived leads',()=>{ CS.view='leads'; cChrome(); cSet({queue:'archived',f:{}}); }):null,el('hr'),item(cOwner()?'Edit sales script…':'View sales script',cOwner()?cScriptModal:async()=>{ const s=await cLoadScript(true); const parts=C_SCRIPT.filter(([k])=>String(s[k]||'').trim()); cModal('Sales script',parts.length?el('div',{class:'cm-script'},parts.flatMap(([k,l])=>[el('h4',{text:l}),el('p',{text:cFill(s[k],{name:'[business]',type:'',city:'',web:'unknown'})})])):el('p',{text:'No script has been written yet.'}),{wide:true,cancel:'Close'}); }),item('Refresh',cReload));
+  document.body.append(menuEl); const r=btn.getBoundingClientRect(), w=menuEl.offsetWidth; menuEl.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px'; menuEl.style.top=(r.bottom+4)+'px';
+  setTimeout(()=>{ document.addEventListener('click',closeMenu); document.addEventListener('keydown',menuKey); },0); menuEl.querySelector('button').focus(); });
+matchMedia('(max-width:820px)').addEventListener('change',()=>{ if(CS.loaded&&!$('#callsView').classList.contains('hidden')) cList(true); });
 
 
 /* ---------- Agent keys (owners) ---------- */
@@ -1606,35 +2321,6 @@ $('#asBtn').addEventListener('click',()=>asOpen());
 $('#navKeys').addEventListener('click',showKeys);
 $('#navDemos').addEventListener('click',()=>{ if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList(); });
 $('#navCalls').addEventListener('click',showCalls);
-$('#callQ').addEventListener('input',renderCalls);
-$('#callsAddBtn').addEventListener('click',()=>{ const f=$('#callsAddForm'); f.classList.toggle('hidden'); if(!f.classList.contains('hidden')) $('#caName').focus(); });
-$('#callsAddForm').addEventListener('submit',async e=>{
-  e.preventDefault(); const b=e.submitter||e.target.querySelector('button'); b.disabled=true;
-  const r=await api({action:'calls_add',call:{name:$('#caName').value,phone:$('#caPhone').value,city:$('#caCity').value,source:'Manual'}});
-  b.disabled=false;
-  if(!r.ok){ toast(r.detail||'Couldn’t add that number',true); return; }
-  toast(r.already?'That number is already on the list':'Added'); e.target.reset(); e.target.classList.add('hidden'); callView='new'; showCalls();
-});
-$('#callsRange').addEventListener('click',async e=>{
-  const norm=t=>String(t||'').toLowerCase().replace(/[\u2018\u2019`]/g,"'").replace(/\s+/g,' ').trim();
-  const shown=calls.filter(x=>callIn(x,callView)), tabName=(callTabDefs.find(t=>t[0]===callView)||[0,'this tab'])[1];
-  const ask=(label)=>{ const t=prompt(label+'\n(type part of the business name, as shown on the "'+tabName+'" list)'); if(!t||!norm(t)) return -1; const hits=shown.map((x,i)=>norm(x.name).includes(norm(t))?i:-1).filter(i=>i>=0); if(!hits.length){ alert('No business on the "'+tabName+'" list matches "'+t+'".'); return -1; } if(hits.length>1){ const names=hits.slice(0,8).map(i=>shown[i].name).join('\n'); alert(hits.length+' businesses match "'+t+'":\n'+names+'\n\nType more of the name so only one matches.'); return -1; } return hits[0]; };
-  const i1=ask('First business in the range:'); if(i1<0) return;
-  const i2=ask('Last business in the range:'); if(i2<0) return;
-  const lo=Math.min(i1,i2), hi=Math.max(i1,i2), pick=shown.slice(lo,hi+1);
-  const preview=pick.length<=14?pick.map(x=>x.name).join('\n'):pick.slice(0,6).map(x=>x.name).join('\n')+'\n... '+(pick.length-12)+' more ...\n'+pick.slice(-6).map(x=>x.name).join('\n');
-  if(!confirm('Remove these '+pick.length+' numbers from the call list? This cannot be undone.\n\n'+preview)) return;
-  const b=e.currentTarget; b.disabled=true; let done=0, failed=0;
-  for(const x of pick){ b.textContent='Removing '+(done+failed+1)+' of '+pick.length+'…'; let r; try{ r=await api({action:'calls_remove',id:x.id}); }catch(err){ r={ok:false}; } if(r&&r.ok){ done++; calls=calls.filter(c=>c.id!==x.id); } else failed++; }
-  b.disabled=false; b.textContent='Remove a range'; renderCalls();
-  toast(done+' removed'+(failed?', '+failed+' failed. Run it again to retry.':''),!!failed);
-});
-$('#callsSync').addEventListener('click',async e=>{
-  const b=e.currentTarget; b.disabled=true; b.textContent='Pulling…';
-  const r=await api({action:'calls_sync'}); b.disabled=false; b.textContent='Pull from leads';
-  if(!r.ok){ toast('Couldn’t pull the leads',true); return; }
-  toast(r.added?r.added+' new number'+(r.added===1?'':'s')+' added':'Nothing new to add'); showCalls();
-});
 /* ---------- Current update thread (per demo) ---------- */
 function fmtWhen(t){ const d=new Date(t); return isNaN(d)?'':d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
 $('#homeLink').addEventListener('click',e=>{e.preventDefault(); if(dirty&&!confirm('You have unsaved changes. Leave anyway?'))return; showList();});
@@ -1899,7 +2585,7 @@ $('#edForm').addEventListener('submit',async e=>{
   b.disabled=false; b.textContent='Save demo';
   if(!r.ok){ if(r.error!=='auth') toast(r.error==='network'?'Couldn’t reach the server. Try again.':'Save failed. Try again.',true); return; }
   const isNew=!cur.slug;
-  Object.assign(cur,demo,{slug:r.slug}); pending={logo:null,hero:null,removeLogo:false,removeHero:false};
+  Object.assign(cur,demo,{slug:r.slug}); if(cPendingDemo){ const pid=cPendingDemo; cPendingDemo=null; api({action:'calls_demo_link',id:pid,slug:r.slug}).then(l=>toast(l&&l.ok?'Demo linked to the lead':'Saved, but couldn’t link it to the lead',!(l&&l.ok))); } pending={logo:null,hero:null,removeLogo:false,removeHero:false};
   setDirty(false); $('#saveState').textContent='All changes saved'; $('#edTitle').textContent=demo.name;
   $('#delBtn').classList.remove('hidden'); $('#copyBtn').disabled=$('#viewBtn').disabled=false;
   history.replaceState(null,'',location.pathname+'#'+r.slug);
