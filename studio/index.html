@@ -1598,8 +1598,11 @@ function tabOverview(d){
   asgSel.replaceChildren(...opts.map(([v,l])=>opt(v,l))); asgSel.value=d.assignee||''; if(!updMe) asgSel.disabled=true;
   const fd=el('input',{class:'d-in',id:'fuD',type:'date',value:fu?fu.date:'','aria-label':'Follow-up date'}), ft=el('input',{class:'d-in',id:'fuT',type:'time',value:fu&&fu.time||'','aria-label':'Follow-up time (optional)'});
   const fn=el('textarea',{class:'d-in',id:'fuN',rows:'2',maxlength:'300',placeholder:'What to do or say on the follow-up','aria-label':'Follow-up instructions'}); fn.value=fu&&fu.note||'';
+  /* keep what is being typed or picked: the panel re-draws when its details finish loading, and that used to put the old date back */
+  if(P.fuDraft){ fd.value=P.fuDraft.d; ft.value=P.fuDraft.t; fn.value=P.fuDraft.n; }
+  const keep=()=>{ P.fuDraft={d:fd.value,t:ft.value,n:fn.value}; }; ['input','change'].forEach(ev=>[fd,ft,fn].forEach(i=>i.addEventListener(ev,keep)));
   const pad=n=>String(n).padStart(2,'0'), isoOf=t=>t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
-  const qd=(label,fn2)=>el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>{ const t=fn2(new Date()); fd.value=isoOf(t); if(!ft.value) ft.value='09:00'; }},document.createTextNode(label));
+  const qd=(label,fn2)=>el('button',{type:'button',class:'btn btn-ghost btn-sm',onclick:()=>{ const t=fn2(new Date()); fd.value=isoOf(t); if(!ft.value) ft.value='09:00'; keep(); }},document.createTextNode(label));
   const quick=el('div',{class:'d-btns',style:'margin:0 0 8px'},qd('Tomorrow',t=>{ t.setDate(t.getDate()+1); return t; }),
     qd('Next business day',t=>{ do{ t.setDate(t.getDate()+1); }while(t.getDay()===0||t.getDay()===6); return t; }),qd('Next week',t=>{ t.setDate(t.getDate()+7); return t; }),qd('In 2 weeks',t=>{ t.setDate(t.getDate()+14); return t; }));
   const save=el('button',{type:'button',class:'btn btn-primary btn-sm',onclick:async e=>{ if(!fd.value){ fd.focus(); toast('Pick a follow-up date first.',true); return; } e.currentTarget.disabled=true; await saveMeta(d,{followUp:{date:fd.value,time:ft.value,note:fn.value}}); }},document.createTextNode('Save follow-up'));
@@ -1626,7 +1629,7 @@ async function saveMeta(d,body){
   const prev={assignee:d.assignee,followUp:d.followUp};
   const r=await api(Object.assign({action:'demo_meta',slug:d.slug},body)).catch(()=>null);
   if(!r||!r.ok){ toast((r&&r.detail)||'Could not save. Try again.',true); renderPanel(); return; }
-  d.assignee=r.assignee||''; d.followUp=r.followUp||null; prep(d); if(P&&P.demo&&P.demo.private){ P.demo.private.assignee=d.assignee; P.demo.private.followUp=d.followUp; }
+  d.assignee=r.assignee||''; d.followUp=r.followUp||null; if(body.followUp!==undefined&&P) delete P.fuDraft; prep(d); if(P&&P.demo&&P.demo.private){ P.demo.private.assignee=d.assignee; P.demo.private.followUp=d.followUp; }
   toast(body.followUp===null?'Follow-up cleared.':body.followUp?'Follow-up saved.':d.assignee?'Assigned to '+staffName(d.assignee)+'.':'Unassigned.');
   render(); renderPanel();
 }
