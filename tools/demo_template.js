@@ -5321,7 +5321,6 @@ function shadeTree(C){
     isST?h('p',{class:'st-more'},'And more! ',h('a',{href:'#st-contact',onclick:go('st-contact')},'Ask us about your project')):null));
   const tiles=isST?[WP('bucket-1.jpg'),WP('img_1818.jpg'),WP('lot-clearing-1.jpg'),WP('pict0021-1.jpg'),WP('pict0130-1.jpg'),WP('estimate_1140x430.jpg')]:[P.climb,P.prune,P.helmet,P.sit,P.branch,P.arb];
   const about=h('section',{class:'st-sec st-about',id:'st-about'},
-    h('div',{class:'st-about-tiles','aria-hidden':'true'},tiles.map((u,i)=>bg(h('div',{class:'st-tile t'+i}),u))),
     h('div',{class:'st-w st-about-in rv'},kick('About Our Company'),
       isST?h('h2',{class:'st-big'},'Since 1991, Shade Tree Services has been ',h('span',null,'taking care of trees, lawns and grounds for homes and businesses across Frederick, Washington and Carroll County.')):
         h('h2',{class:'st-big'},'At '+name+', we believe every yard deserves ',h('span',null,'trees that are healthy, safe and beautiful. We bring careful, professional tree care to every job.')),
@@ -5366,7 +5365,7 @@ function shadeTree(C){
     h('div',null,h('b',null,'Our Services'),svc.slice(0,9).map(v=>h('a',{href:'#st-services',onclick:e=>{e.preventDefault();openSvc(v);}},v.n))),
     h('div',null,h('b',null,'Contact'),addrTxt?h('a',{href:C.maps,target:'_blank',rel:'noopener'},addrTxt):null,C.tel?h('a',{href:C.tel},C.phoneTxt):null,C.email?h('a',{href:'mailto:'+C.email},C.email):null,isST?h('span',null,'Mon to Sat, 7:30am to 7:30pm'):null)),
     h('div',{class:'st-w st-foot-c'},'© '+new Date().getFullYear()+' '+name+'. All rights reserved.'));
-  return h('div',{class:'st'},nav,hero,roll,services,about,band,area,contact,reviews,cta,foot,sheet);
+  return h('div',{class:'st'},nav,hero,services,about,area,reviews,contact,foot,sheet);
 }
 /* ===================== SPIRITED (dark, gold, high-end cocktail lounge) ===================== */
 /* Page-wide smoke: a WebGL shader of domain-warped noise (the same technique used for film-style smoke), drifting up and moving with the scroll */
