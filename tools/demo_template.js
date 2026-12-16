@@ -5226,7 +5226,7 @@ function homy(C){
       C.hasHours?h('div',{class:'hc-hours'},hoursRows(C)):null,
       book('','Book Your Cleaning')),
     addrTxt?h('div',{class:'hc-card hc-map rv'},h('iframe',{src:'https://www.google.com/maps?q='+mapQ+'&output=embed',title:'Map to '+name,referrerpolicy:'no-referrer-when-downgrade'})):bg(h('div',{class:'hc-card hc-map rv'}),extra[0])));
-  const foot=h('footer',{class:'hc-foot'},h('div',{class:'hc-w hc-foot-in'},h('b',null,name),h('nav',null,links()),h('small',null,'© '+new Date().getFullYear()+' '+name+(city?' · '+city:''))));
+  const foot=h('footer',{class:'hc-foot'},h('div',{class:'hc-w hc-foot-in'},h('b',null,name),h('nav',null,links()),h('small',null,'© '+new Date().getFullYear()+' '+name+(C.city?' · '+C.city:''))));
   return h('div',{class:'hc'},nav,hero,about,statRow,services,how,reviews,contact,foot);
 }
 
