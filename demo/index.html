@@ -2681,7 +2681,7 @@ body.t-pc{background:#fff}
 @font-face{font-family:'CH Bitter';src:url('/demo/img/countryheights/ch-bitter-italic.woff') format('woff');font-weight:100 900;font-style:italic;font-display:swap}
 body.t-ch{background:#F3E6CB;margin:0}
 .ch{--wd:#3A2218;--wd2:#4A2D20;--bg:#F3E6CB;--bg2:#EAD8B3;--mr:#7A1018;--mr2:#5E0B12;--go:#C9921A;--go2:#E3B345;--ink:#2B1710;--gy:#5A4636;--hf:'CH Playfair','Playfair Display',Georgia,serif;--sf:'CH Bitter','Bitter',Georgia,serif;--sc:'CH Yellowtail','Yellowtail','Kaushan Script',cursive;--rb:0px;--px:max(40px,calc((100vw - 1400px)/2));--paper:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .34 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
-  font-family:var(--sf);color:var(--ink);font-size:19px;line-height:1.5;padding-bottom:var(--rb);display:flex;flex-direction:column;min-height:100vh;
+  font-family:var(--sf);color:var(--ink);font-size:19px;line-height:1.5;padding-bottom:0;display:flex;flex-direction:column;min-height:100vh;
   background:var(--paper),radial-gradient(1200px 700px at 30% 10%,#F9EFD9,transparent 70%),radial-gradient(900px 600px at 95% 95%,#E3CB9A,transparent 70%),radial-gradient(ellipse at center,transparent 55%,rgba(120,80,30,.22)),radial-gradient(300px 220px at 12% 78%,rgba(150,100,40,.10),transparent 70%),radial-gradient(380px 260px at 72% 22%,rgba(150,100,40,.08),transparent 70%),var(--bg);overflow:visible}
 .ch *{box-sizing:border-box}.ch a{color:inherit}
 .ch h1,.ch h2,.ch h3,.ch h4{font-family:var(--hf);margin:0;line-height:1.1}
@@ -2695,7 +2695,7 @@ body.t-ch{background:#F3E6CB;margin:0}
 .ch-links a+a::before{content:'';position:absolute;left:-14px;top:25%;bottom:25%;width:2px;background:var(--go);opacity:.8}
 .ch-links a{transition:background .2s,border-color .2s,color .2s}.ch-links a:hover{background:rgba(122,16,24,.7);border-color:var(--go);color:#fff}.ch-links a.on{background:var(--mr);border-color:var(--go2);color:#fff}.ch-links a.on::before,.ch-links a.on+a::before{display:none}
 /* page area */
-.ch-main{padding:0 var(--px) 14px;flex:1}.ch-main.in .ch-pg{animation:chIn .28s ease both}
+.ch-main{padding:0 var(--px) 18px;flex:1;display:flex;flex-direction:column}.ch-main>.ch-pg{flex:1}.ch.meas .ch-main,.ch.meas .ch-main>.ch-pg,.ch.meas .ch-pg>*{flex:none!important}.ch-pg>.ch-cols,.ch-pg>.ch-two,.ch-pg>.ch-inn2,.ch-pg>.ch-menu{flex:1}.ch-cols{grid-template-rows:1fr}.ch-main.in .ch-pg{animation:chIn .28s ease both}
 @keyframes chIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .ch-pg{display:flex;flex-direction:column;padding:6px 0 14px}
 .ch-btn{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;font-family:var(--hf);font-weight:700;font-size:1.15rem;text-decoration:none;border-radius:4px;border:2px solid var(--go);cursor:pointer;padding:9px 26px;min-height:46px;line-height:1.15;text-align:center}
@@ -2760,9 +2760,9 @@ body.t-ch{background:#F3E6CB;margin:0}
 .ch-hrs{border-collapse:collapse;margin:4px 0}.ch-hrs th{text-align:left;font-weight:700;padding:3px 26px 3px 0}.ch-hrs td{padding:3px 0}.ch-fb{font-style:italic;font-weight:700;color:var(--mr)}
 .ch-mapw{display:flex;flex-direction:column;gap:10px;align-items:center}.ch-mapw .ch-btn{width:100%;min-height:50px;font-size:1.25rem}.ch-mapw iframe{width:100%;height:clamp(380px,50vh,540px);border:3px solid var(--go);outline:2px solid var(--wd);outline-offset:-8px;background:#e8dcc0}
 /* footer bar */
-.ch-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;background:var(--grain),linear-gradient(180deg,#432818,#2D180F);border-top:3px solid var(--go);color:#F6EAD2;padding:8px var(--px);align-items:center}
+.ch-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;background:var(--grain),linear-gradient(180deg,#432818,#2D180F);border-top:3px solid var(--go);color:#F6EAD2;padding:8px var(--px) calc(8px + var(--rb));align-items:start}
 .ch-fc{display:flex;flex-direction:column;text-align:center;font-size:1.22rem;line-height:1.35;padding:0 20px;border-right:2px solid var(--go)}.ch-fc:last-child{border-right:0}.ch-fc>b{font-family:var(--hf);color:var(--go2);text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;margin-bottom:3px}.ch-fh{display:flex;flex-direction:column}.ch-fh b{font-weight:600}
-.ch-fd{align-items:center;justify-content:center;border-right:0}.ch-fslim{display:none;grid-column:1/-1;text-align:center;margin:0;font-size:1.1rem;font-style:italic}.ch[data-page=directions] .ch-fc{display:none}.ch[data-page=directions] .ch-fslim{display:block}.ch[data-page=directions] .ch-foot{grid-template-columns:1fr;padding:12px var(--px)}.ch-foot .ch-btn.mu{background:var(--mr);color:#fff;font-size:1.2rem;min-height:48px;padding:8px 30px}.ch-foot .ch-btn.mu:hover{background:#9A1824}
+.ch-fd{align-self:stretch;align-items:center;justify-content:center;border-right:0}.ch-fslim{display:none;grid-column:1/-1;text-align:center;margin:0;font-size:1.1rem;font-style:italic}.ch[data-page=directions] .ch-fc{display:none}.ch[data-page=directions] .ch-fslim{display:block}.ch[data-page=directions] .ch-foot{grid-template-columns:1fr;padding:12px var(--px)}.ch-foot .ch-btn.mu{background:var(--mr);color:#fff;font-size:1.2rem;min-height:48px;padding:8px 30px}.ch-foot .ch-btn.mu:hover{background:#9A1824}
 /* tablet and phone: pages stack and scroll */
 @media (max-width:860px){
   .ch-nav{padding:0 10px;gap:8px;min-height:54px}.ch-nl{display:none}.ch-brand{width:40px;height:40px}
@@ -15668,11 +15668,19 @@ function countryheights(C){
   function go(p){ return e=>{ e.preventDefault(); if(location.hash!=='#'+p) location.hash=p; else show(); }; }
   function show(){ let p=(location.hash||'').replace('#',''); if(!P[p]) p='home';
     navEl.querySelector('.ch-brand').classList.toggle('on',p==='home'); navEl.querySelectorAll('.ch-links a').forEach(a=>{ const on=a.dataset.p===p; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-    root.dataset.page=p; main.replaceChildren(P[p]()); main.scrollTop=0; scrollTo(0,0);
+    root.dataset.page=p; main.replaceChildren(P[p]()); main.scrollTop=0; scrollTo(0,0); try{ fit(); }catch(e){}
     if(!RM){ main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
     document.title=({home:'',menu:'Dinner Menu | ',specials:'Nightly Specials | ',inn:'Motor Inn | ',banquets:'Parties & Banquets | ',directions:'Hours & Directions | '})[p]+name+' | Hazel Green, WI'; }
   addEventListener('hashchange',show); show();
-  const fit=()=>{ const b=document.querySelector('.rb-bar'); root.style.setProperty('--rb',(b?b.offsetHeight:0)+'px'); };
+  /* on tall screens, scale the page up to fill the window instead of leaving empty space */
+  const fit=()=>{ const b=document.querySelector('.rb-bar'); root.style.setProperty('--rb',(b?b.offsetHeight:0)+'px');
+    if(!('zoom' in document.documentElement.style)) return;
+    main.style.zoom=1; root.style.setProperty('--px','40px');
+    if(innerWidth<=1000){ return; }
+    root.classList.add('meas'); let z=1;
+    const target=innerHeight-navEl.getBoundingClientRect().height-foot.getBoundingClientRect().height;
+    for(let i=0;i<4;i++){ root.style.setProperty('--px',Math.max(40,(innerWidth/z-1400)/2)+'px'); main.style.zoom=z; const hgt=main.getBoundingClientRect().height; if(!hgt) break; z=Math.max(1,Math.min(1.4,z*target/hgt)); }
+    root.style.setProperty('--px',Math.max(40,(innerWidth/z-1400)/2)+'px'); main.style.zoom=z>1.02?z:1; root.classList.remove('meas'); };
   addEventListener('resize',fit); setTimeout(fit,0); setTimeout(fit,600);
   return root;
 }
