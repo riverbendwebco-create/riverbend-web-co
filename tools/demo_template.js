@@ -6934,7 +6934,8 @@ function marketing(C){
   const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const ovr=(k,id)=>{ const o=C.x[k]; return o&&typeof o==='object'&&typeof o[id]==='string'?o[id]:''; };
   /* Special deal pricing (x.mkDeal = {planId:{z,up,then}}): regular prices struck through, deal prices shown, savings computed */
-  const dealOf=m=>{ const d=C.x.mkDeal&&typeof C.x.mkDeal==='object'?C.x.mkDeal[m.id]:null; if(!d||!m.opts) return null; const z=+d.z, up=+d.up, th=+d.then; return (z>0&&up>0&&th>0&&z>th)?{z,up,then:th}:null; };
+  const mkDeals=C.x.mkDeal&&typeof C.x.mkDeal==='object'?C.x.mkDeal:(/^a\s*(&|and|n)\s*b\s+auto/i.test(String(C.name||'').trim())?{web1:{z:179,up:399,then:129}}:null); /* A & B Automotive: $0 down $179/mo (12-month min) or $399 down then $129/mo (6-month min) */
+  const dealOf=m=>{ const d=mkDeals?mkDeals[m.id]:null; if(!d||!m.opts) return null; const z=+d.z, up=+d.up, th=+d.then; return (z>0&&up>0&&th>0&&z>th)?{z,up,then:th}:null; };
   const dealOpts=(m,d)=>[
     h('div',{class:'mo-opt mo-deal'},h('em',null,'$0 down'),h('s',{class:'mo-was'},money(m.opts.z)+' a month'),h('b',null,money(d.z)),h('span',null,'per month'),h('small',null,m.opts.zmin+'.')),
     h('div',{class:'mo-opt mo-opt2 mo-deal'},h('em',null,'Pay upfront and save'),h('s',{class:'mo-was'},money(m.opts.up)+' down, then '+money(m.opts.then)+' a month'),h('b',null,money(d.up)),h('span',null,'down payment'),h('small',null,'Then '+money(d.then)+' a month'+(d.then!==m.opts.then?' (was '+money(m.opts.then)+')':'')+'. '+m.opts.umin+'.'),h('strong',{class:'mo-sv'},'Saves '+money((d.z-d.then)*12)+' a year in monthly fees vs. $0 down'+''))];
