@@ -2833,7 +2833,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-16pay1';
+var BILL_VERSION = '2026-12-17chat2';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -5723,15 +5723,18 @@ function studioChatKey_(d, me) {
   return { ok: true };
 }
 function studioGemini_(key, body) {
-  var pr = PropertiesService.getScriptProperties(), models = [pr.getProperty('GEMINI_MODEL') || 'gemini-flash-latest', 'gemini-3.8-flash'];
+  // Free-tier quotas are per model and Google's models are sometimes overloaded (503) or retired (404), so on those
+  // errors we move to the next model instead of telling the person to try again.
+  var pr = PropertiesService.getScriptProperties(), models = [];
+  [pr.getProperty('GEMINI_MODEL'), 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite'].forEach(function (m) { if (m && models.indexOf(m) < 0) models.push(m); });
   var last = { ok: false, error: 'ai' };
   for (var i = 0; i < models.length; i++) {
     var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(models[i]) + ':generateContent', {
       method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, payload: JSON.stringify(body), muteHttpExceptions: true });
     var code = r.getResponseCode(), j = {}; try { j = JSON.parse(r.getContentText() || '{}'); } catch (e) {}
-    if (code === 200) return { ok: true, data: j };
-    last = { ok: false, error: code === 429 ? 'busy' : code === 400 || code === 403 ? 'key' : 'ai', detail: (j.error && j.error.message || ('HTTP ' + code)).slice(0, 160) };
-    if (code !== 404) break;
+    if (code === 200 && j.candidates && j.candidates.length) return { ok: true, data: j };
+    last = { ok: false, error: code === 429 ? 'busy' : code === 400 || code === 403 ? 'key' : 'ai', detail: (j.error && j.error.message || (code === 200 ? 'empty answer' : 'HTTP ' + code)).slice(0, 160) };
+    if (code === 400 || code === 401 || code === 403) break; // the key or the request is wrong; another model will not help
   }
   return last;
 }
