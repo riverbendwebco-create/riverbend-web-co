@@ -3657,6 +3657,7 @@ function countryheights(C){
     ['Do you take reservations?','Call '+C.phoneTxt+' for the supper club or '+motelTxt+' for the motel.']];
   chSeo(C,faq,TABS.filter(t=>t[1]!=='drinks'));
   const mono=()=>{ const d=h('span',{class:'ch-mono','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="22" r="16" fill="none" stroke="currentColor" stroke-width=".8"/><text x="22" y="28" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="currentColor">CH</text></svg>'; return d; };
+  const fbIc=()=>{ const d=h('span',{class:'ch-fbi','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.52V4.92s-1.38-.24-2.7-.24c-2.75 0-4.55 1.67-4.55 4.69V12H7.04v3.47h3.06V24h3.77v-8.53z"/></svg>'; return d; };
   const orn=()=>{ const d=h('span',{class:'ch-orn','aria-hidden':'true'}); d.innerHTML='<i></i><b></b><i></i>'; return d; };
   const ribbon=t=>h('div',{class:'ch-rib'},h('i'),h('h2',null,t),h('i'));
   const tel=(cls,label,t,txt)=>t?h('a',{class:'ch-btn '+cls,href:t},label,txt?h('span',null,txt):null):null;
@@ -3672,14 +3673,14 @@ function countryheights(C){
   const phones=()=>h('div',{class:'ch-ph'},tel('lk','Supper Club '+C.phoneTxt,C.tel),h('i'),tel('lk','Motor Inn '+motelTxt,motelTel));
   P.home=()=>h('div',{class:'ch-pg ch-home'},
     h('section',{class:'ch-bighd'},h('div',{class:'ch-bigl'},h('h1',{class:'ch-logo'},'Country Heights'),h('p',{class:'ch-sub'},'Supper Club & Motor Inn'),orn(),h('p',{class:'ch-town'},'Hazel Green, Wisconsin'),
-        h('div',{class:'ch-cta'},h('a',{class:'ch-btn mu',href:'#menu',onclick:go('menu')},'Dinner Menu'),tel('ln','Call the Motel',motelTel))),
+        h('div',{class:'ch-cta'},h('a',{class:'ch-btn mu',href:'#menu',onclick:go('menu')},'Dinner Menu'),tel('ln','Call the Motel',motelTel)),h('a',{class:'ch-hfb ch-fba',href:CH_FB,target:'_blank',rel:'noopener'},fbIc(),'Find us on Facebook')),
       h('figure',{class:'ch-bigr'},h('img',{src:'/demo/img/countryheights/ch-sign.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'780',height:'600',decoding:'async'}))),
     phones(),
     h('div',{class:'ch-cols'},
       h('section',{class:'ch-col'},h('h3',null,'Nightly Specials'),h('ul',{class:'ch-mini'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',null,s[0].slice(0,3)),h('span',null,s[1]),h('i',{'aria-hidden':'true'}),h('em',null,s[2])))),h('a',{class:'ch-more',href:'#specials',onclick:go('specials')},'All specials')),
       h('section',{class:'ch-col'},h('h3',null,'The Motor Inn'),h('p',null,'24 rooms with one or two queen beds. Front desk open 24 hours, pets welcome, free internet and free coffee.'),h('p',null,'A 9-hole golf course is within a half mile and two casinos are within five miles.'),h('a',{class:'ch-more',href:'#inn',onclick:go('inn')},'See the Motor Inn')),
       h('section',{class:'ch-col'},h('h3',null,'Parties & Banquets'),h('p',null,'Groups of 15 or more. Rehearsal dinners, anniversary and holiday parties, company dinners and bus tours.'),h('p',null,'Tell us the date and headcount and we will call you back.'),h('a',{class:'ch-more',href:'#banquets',onclick:go('banquets')},'Plan your event'))),
-    h('section',{class:'ch-vid'},h('h3',null,'See Country Heights'),h('div',{class:'ch-vf'},h('video',{controls:'',preload:'metadata',playsinline:'',poster:'/demo/img/countryheights/ch-video-poster.jpg','aria-label':'Country Heights Supper Club and Motor Inn video'},h('source',{src:'/demo/img/countryheights/ch-video.mp4',type:'video/mp4'}))),h('a',{class:'ch-more',href:CH_FB,target:'_blank',rel:'noopener'},'More on our Facebook page')));
+    h('section',{class:'ch-vid'},h('h3',null,'See Country Heights'),h('div',{class:'ch-vf'},h('video',{controls:'',preload:'metadata',playsinline:'',poster:'/demo/img/countryheights/ch-video-poster.jpg','aria-label':'Country Heights Supper Club and Motor Inn video'},h('source',{src:'/demo/img/countryheights/ch-video.mp4',type:'video/mp4'}))),h('a',{class:'ch-more ch-fba',href:CH_FB,target:'_blank',rel:'noopener'},fbIc(),'More on our Facebook page')));
   P.specials=()=>h('div',{class:'ch-pg'},interior(),
     h('div',{class:'ch-two ch-spec'},
       h('section',null,h('h2',{class:'ch-h2'},'Nightly Specials'),orn(),h('ul',{class:'ch-spl'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',{class:'d'},s[0]),h('span',{class:'t'},s[1]),h('i',{class:'dots','aria-hidden':'true'}),h('em',{class:'p'},s[2])))),
@@ -3736,7 +3737,7 @@ function countryheights(C){
   const main=h('main',{class:'ch-main',id:'ch-main',tabindex:'-1'});
   const navEl=h('header',{class:'ch-nav'},h('a',{class:'ch-brand',href:'#home',onclick:go('home'),'aria-label':name+' home'},h('img',{src:'/demo/img/countryheights/ch-crest.jpg',alt:'',width:'120',height:'120'})),h('i',{class:'ch-nl','aria-hidden':'true'}),
     h('nav',{class:'ch-links','aria-label':'Main'},NAV.map(l=>h('a',{href:'#'+l[0],'data-p':l[0],onclick:go(l[0])},l[1]))));
-  const foot=h('footer',{class:'ch-foot'},h('div',{class:'ch-fc'},h('b',null,'Dinner Hours'),hoursBlock()),h('div',{class:'ch-fc'},h('b',null,'Visit Us'),h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),h('div',{class:'ch-fc ch-fd'},h('a',{class:'ch-btn mu sm',href:'#directions',onclick:go('directions')},'Get Directions'),h('a',{class:'ch-ffb',href:CH_FB,target:'_blank',rel:'noopener'},'Follow us on Facebook')),h('p',{class:'ch-fslim'},name+' · '+addrLine(C)));
+  const foot=h('footer',{class:'ch-foot'},h('div',{class:'ch-fc'},h('b',null,'Dinner Hours'),hoursBlock()),h('div',{class:'ch-fc'},h('b',null,'Visit Us'),h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),h('div',{class:'ch-fc ch-fd'},h('a',{class:'ch-btn mu sm',href:'#directions',onclick:go('directions')},'Get Directions'),h('a',{class:'ch-ffb ch-fba',href:CH_FB,target:'_blank',rel:'noopener'},fbIc(),'Follow us on Facebook')),h('p',{class:'ch-fslim'},name+' · '+addrLine(C)));
   const root=h('div',{class:'ch'},navEl,main,foot);
   function go(p){ return e=>{ e.preventDefault(); if(location.hash!=='#'+p) location.hash=p; else show(); }; }
   function show(){ let p=(location.hash||'').replace('#',''); if(!P[p]) p='home';
