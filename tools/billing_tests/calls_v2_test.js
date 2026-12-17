@@ -112,6 +112,7 @@ r=S({action:'calls_perf',token:O,from:day0,to:day1,who:'kruz@x.com',buckets:{}})
 ok('Bad range refused',S({action:'calls_perf',token:K,from:day1,to:day0}).error==='range');
 // auth
 ok('No session is refused',S({action:'calls_query'}).error==='auth'&&S({action:'calls_get',id:alpha}).error==='auth');
+{ const before=q(O).total, cb=q(O).counts.all; S({action:'calls_log',token:O,id:echo,outcome:'Lost',note:'no'}); const a=q(O,{queue:'all'}), l=q(O,{queue:'Lost'}); ok('Lost leads leave All Leads and sit only in Lost',a.total===before-1&&a.counts.all===cb-1&&!a.rows.some(r=>r.id===echo)&&l.rows.some(r=>r.id===echo)); }
 // sync preview
 H.sheets.Prospects=H.sheets.Prospects||{rows:[]};
 const lp=B.studio_({action:'calls_sync',token:K,dryRun:true}); ok('Pull from leads preview counts without writing',lp.ok&&lp.dryRun===true&&lp.added===0&&typeof lp.available==='number');
