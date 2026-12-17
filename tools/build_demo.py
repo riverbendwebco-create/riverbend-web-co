@@ -2443,12 +2443,13 @@ body.t-ch{background:#F3E6CB;margin:0}
 .ch a:focus-visible,.ch button:focus-visible,.ch input:focus-visible,.ch textarea:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 /* top bar */
 .ch-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:0 28px;min-height:60px;background:var(--grain),linear-gradient(180deg,#4E2F21,#321C13);border-bottom:3px solid var(--go);color:#F6EAD2}
-.ch-brand{display:block;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--go2);box-shadow:0 0 0 2px #3A2218,0 0 0 3px var(--go);transition:transform .2s}.ch-brand:hover,.ch-brand.on{transform:scale(1.06)}.ch-brand.on{box-shadow:0 0 0 2px #3A2218,0 0 0 4px var(--go2)}.ch-brand img{display:block;width:100%;height:100%;object-fit:cover}.ch-mono{display:block;width:100%;height:100%}.ch-mono svg{width:100%;height:100%;display:block}
+.ch-brand{display:block;width:46px;height:46px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--go2);box-shadow:0 0 0 2px #3A2218,0 0 0 3px var(--go);transition:transform .2s}.ch-brand:hover,.ch-brand.on{transform:scale(1.06)}.ch-brand.on{box-shadow:0 0 0 2px #3A2218,0 0 0 4px var(--go2)}.ch-brand img{display:block;width:100%;height:100%;object-fit:cover}.ch-mono{display:block;width:100%;height:100%}.ch-mono svg{width:100%;height:100%;display:block}
 .ch-nl{display:none}
-.ch-links{display:flex;flex:1;justify-content:space-around;align-items:center;gap:6px}
-.ch-links a{font-family:var(--hf);font-weight:700;font-size:1.28rem;text-decoration:none;padding:7px 16px;color:#F6EAD2;border:2px solid transparent;border-radius:4px;position:relative;white-space:nowrap}
-.ch-links a+a::before{content:'';position:absolute;left:-14px;top:25%;bottom:25%;width:2px;background:var(--go);opacity:.8}
+.ch-links{display:flex;flex:1;justify-content:center;align-items:center;gap:0}
+.ch-links a{font-family:var(--hf);font-weight:700;font-size:1.28rem;text-decoration:none;padding:7px 34px;margin:0 2px;color:#F6EAD2;border:2px solid transparent;border-radius:4px;position:relative;white-space:nowrap}
+.ch-links a+a::before{content:'';position:absolute;left:-3px;top:25%;bottom:25%;width:2px;background:var(--go);opacity:.8}
 .ch-links a{transition:background .2s,border-color .2s,color .2s}.ch-links a:hover{background:rgba(122,16,24,.7);border-color:var(--go);color:#fff}.ch-links a.on{background:var(--mr);border-color:var(--go2);color:#fff}.ch-links a.on::before,.ch-links a.on+a::before{display:none}
+@media (min-width:861px){.ch-nav{position:sticky}.ch-brand{position:absolute;left:28px;top:50%;margin-top:-23px}.ch-links{justify-content:center}}
 /* page area */
 .ch-main{padding:0 var(--px) 18px;flex:1;display:flex;flex-direction:column}.ch-main>.ch-pg{flex:1}.ch.meas .ch-main,.ch.meas .ch-main>.ch-pg,.ch.meas .ch-pg>*{flex:none!important}.ch-pg>.ch-cols,.ch-pg>.ch-two,.ch-pg>.ch-inn2,.ch-pg>.ch-menu{flex:1}.ch-cols{grid-template-rows:1fr}.ch-main.in .ch-pg{animation:chIn .28s ease both}
 @keyframes chIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
