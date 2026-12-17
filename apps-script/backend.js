@@ -1986,7 +1986,7 @@ function callsCanWork_(o, me) { return callsIsOwner_(me) || !o.assignee || (me &
 function callsHeldByOther_(o, me) { return o.reserved && o.resBy !== callsKey_(me); }
 var CALLS_QUEUES = { 'new': 1, 'Call back': 1, 'Wants demo': 1, 'Pricing': 1, 'Voicemail': 1, 'called': 1, 'Lost': 1 };
 function callsInQueue_(o, q) {
-  if (q === 'all') return true;
+  if (q === 'all') return o.status !== 'Lost'; // Lost leads live only in the Lost queue
   if (q === 'new') return o.status === 'New' && !o.dialAt;
   if (q === 'called') return o.status === 'Called' || (o.status === 'New' && !!o.dialAt);
   return o.status === q;
@@ -2033,7 +2033,7 @@ function callsQuery_(d, me) {
   var ctx = callsCtx_(d), all = callsAll_(ctx), mine = me ? String(me.email || '').toLowerCase() : '';
   var live = all.filter(function (o) { return !o.archived; });
   var inCall = function (o) { return !o.dnc; };
-  var counts = { all: live.length, dnc: 0, archived: all.length - live.length, follow: { overdue: 0, today: 0, upcoming: 0, none: 0 }, team: { mine: 0, none: 0, people: {} }, states: {}, types: {}, sources: {}, web: {}, attempts: 0 };
+  var counts = { all: live.filter(function (o) { return o.status !== 'Lost'; }).length, dnc: 0, archived: all.length - live.length, follow: { overdue: 0, today: 0, upcoming: 0, none: 0 }, team: { mine: 0, none: 0, people: {} }, states: {}, types: {}, sources: {}, web: {}, attempts: 0 };
   ['new', 'Call back', 'Wants demo', 'Pricing', 'Voicemail', 'called', 'Lost'].forEach(function (q) { counts[q] = 0; });
   live.forEach(function (o) {
     counts.attempts += o.attempts;
@@ -2833,7 +2833,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-17chat2';
+var BILL_VERSION = '2026-12-17lost1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
