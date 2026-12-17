@@ -1536,7 +1536,7 @@ let menuEl=null;
 function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl=null; document.removeEventListener('click',closeMenu); document.removeEventListener('keydown',menuKey); $('#dBody').removeEventListener('scroll',closeMenu); } }
 function menuKey(e){ if(e.key==='Escape'){ closeMenu(); } }
 /* One-off agreements that are signed on a private page. Matches the demo by business name. */
-const AGREEMENTS=[{test:/^titze/i,id:'titzes-2026-12-15',url:'/sign/titzes/',label:'Service Agreement'}];
+const AGREEMENTS=[{test:/^titze/i,id:'titzes-2026-12-15',url:'/sign/titzes/',label:'Service Agreement'},{test:/^big\s*bill/i,id:'bigbills-2026-12-16',url:'/sign/bigbills/',label:'Service Agreement'},{test:/^big\s*bill/i,id:'bigbills-2026-12-16',url:'/sign/bigbills/',label:'Service Agreement'}];
 const agreementOf=d=>AGREEMENTS.find(a=>a.test.test(d.name||''))||null;
 function openAgreement(a){ window.open(a.url,'_blank','noopener'); }
 function agreementStatus(a,btn){ api({action:'agreement_status',id:a.id}).then(r=>{ if(r&&r.ok&&r.signed&&btn.isConnected) btn.textContent=a.label+' (signed)'; }).catch(()=>{}); }
