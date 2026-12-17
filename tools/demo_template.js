@@ -6934,7 +6934,7 @@ function marketing(C){
   const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const ovr=(k,id)=>{ const o=C.x[k]; return o&&typeof o==='object'&&typeof o[id]==='string'?o[id]:''; };
   /* Special deal pricing (x.mkDeal = {planId:{z,up,then}}): regular prices struck through, deal prices shown, savings computed */
-  const mkDeals=C.x.mkDeal&&typeof C.x.mkDeal==='object'?C.x.mkDeal:(/^a\s*(&|and|n)\s*b\s+auto/i.test(String(C.name||'').trim())?{web1:{z:179,up:399,then:129}}:null); /* A & B Automotive: $0 down $179/mo (12-month min) or $399 down then $129/mo (6-month min) */
+  const mkDeals=C.x.mkDeal&&typeof C.x.mkDeal==='object'?C.x.mkDeal:(/^a\s*(&|and|n)\s*b\s+auto/i.test(String(C.name||'').trim())?{web1:{z:179,up:399,then:129}}:(C.variant==='bloom'||/^bloom\s+tattoo/i.test(String(C.name||'').trim()))?{web1:{z:149,up:250,then:109}}:null); /* Built-in deals by business (kept out of the seeds so they can never overwrite a demo's data). A & B Automotive: $0 down $179/mo or $399 down then $129/mo. Bloom Tattoo: $0 down $149/mo or $250 down then $109/mo. Minimums stay 12 and 6 months. */
   const dealOf=m=>{ const d=mkDeals?mkDeals[m.id]:null; if(!d||!m.opts) return null; const z=+d.z, up=+d.up, th=+d.then; return (z>0&&up>0&&th>0&&z>th)?{z,up,then:th}:null; };
   const dealOpts=(m,d)=>[
     h('div',{class:'mo-opt mo-deal'},h('em',null,'$0 down'),h('s',{class:'mo-was'},money(m.opts.z)+' a month'),h('b',null,money(d.z)),h('span',null,'per month'),h('small',null,m.opts.zmin+'.')),
