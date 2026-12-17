@@ -714,7 +714,7 @@ main:has(#calView:not(.hidden)){max-width:none}
 .cal-day.out{background:#F8FAFC}.cal-day.out .cal-n{color:#94A3B8}
 .cal-n{font-size:.8rem;font-weight:800;color:var(--ink)}
 .cal-day.today .cal-n{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--blue);color:#fff;border-radius:4px}
-.cal-it{display:block;width:100%;text-align:left;font:inherit;font-size:.74rem;font-weight:700;line-height:1.25;padding:3px 6px;border-radius:4px;border:0;cursor:pointer;background:#E0F2FE;color:#075985;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-day.dro{outline:2px solid #1D4ED8;outline-offset:-2px;background:#EFF6FF}.cal-it[draggable=true]{cursor:grab}.cal-it{display:block;width:100%;text-align:left;font:inherit;font-size:.74rem;font-weight:700;line-height:1.25;padding:3px 6px;border-radius:4px;border:0;cursor:pointer;background:#E0F2FE;color:#075985;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal-it.overdue{background:#FEE2E2;color:#991B1B}.cal-it.call{box-shadow:inset 3px 0 0 #0052CC}.cal-it.noted{background:#F1F5F9;color:#475569;font-weight:600}.cal-it.today{background:#FEF3C7;color:#92400E}
 .cal-it:hover{filter:brightness(.96)}
 .cal-more{font-size:.72rem;font-weight:700;color:var(--blue);background:none;border:0;cursor:pointer;text-align:left;padding:0 4px}
@@ -2498,6 +2498,18 @@ function calItems(all){
   return out.sort((a,b)=>(a.f.date+(a.f.time||'00:00')).localeCompare(b.f.date+(b.f.time||'00:00'))||(a.d.name||'').localeCompare(b.d.name||'')); }
 function calTime(f){ if(!f.time) return ''; const [h,mi]=f.time.split(':').map(Number); return new Date(2000,0,1,h,mi).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}); }
 async function calOpen(slug,x){ if(x&&x.call){ await showCalls(); cOpen(x.d.call); return; } await showList(); openPanel(slug,'overview'); }
+async function calMove(x,date){
+  if(!x||!date||x.f.date===date) return;
+  const f=Object.assign({},x.f); delete f.fromNote; delete f.legacy; delete f.by; f.date=date;
+  if(x.call){
+    const r=await api({action:'calls_follow',id:x.d.call,followUp:{date:f.date,time:f.time||'',tz:f.tz||'',note:f.note||'',contact:f.contact||'',reminder:!!f.reminder,assignee:f.assignee||''}}).catch(()=>null);
+    if(!r||!r.ok){ toast((r&&r.detail)||'Could not move it. Try again.',true); return; }
+    const c=CAL.calls.find(o=>o.id===x.d.call); if(c) c.follow=Object.assign({},c.follow,r.follow||{date}); if(c) c.followState=date<new Date().toISOString().slice(0,10)?'overdue':'upcoming';
+    toast('Moved to '+date+'.'); calRender(); return;
+  }
+  await saveMeta(x.d,{followUp:{date:f.date,time:f.time||'',note:f.note||''}}); calRender();
+}
+let calDrag=null;
 function calRender(){
   const items=calItems(false), every=calItems(true), iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'), today=iso(new Date());
   $('#calVM').setAttribute('aria-pressed',CAL.view==='month'); $('#calVL').setAttribute('aria-pressed',CAL.view==='list');
@@ -2522,8 +2534,8 @@ function calRender(){
   for(let i=0;i<42;i++){ const t=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i), k=iso(t), list=by[k]||[];
     if(i===35&&t.getMonth()!==m) break;
     const shown=list.slice(0,4);
-    cells.push(el('div',{class:'cal-day'+(t.getMonth()!==m?' out':'')+(k===today?' today':'')},el('span',{class:'cal-n',text:String(t.getDate())}),
-      el('div',{class:'cal-its'},shown.map(x=>el('button',{type:'button',class:'cal-it '+x.s+(x.call?' call':''),title:tip(x),onclick:()=>calOpen(x.d.slug,x)},document.createTextNode((x.call?'Call: ':'')+(x.f.time?calTime(x.f)+' ':'')+x.d.name)))),
+    cells.push(el('div',{class:'cal-day'+(t.getMonth()!==m?' out':'')+(k===today?' today':''),ondragover:e=>{ if(!calDrag) return; e.preventDefault(); e.dataTransfer.dropEffect='move'; e.currentTarget.classList.add('dro'); },ondragleave:e=>e.currentTarget.classList.remove('dro'),ondrop:e=>{ e.preventDefault(); e.currentTarget.classList.remove('dro'); const x=calDrag; calDrag=null; calMove(x,k); }},el('span',{class:'cal-n',text:String(t.getDate())}),
+      el('div',{class:'cal-its'},shown.map(x=>el('button',Object.assign({type:'button',class:'cal-it '+x.s+(x.call?' call':''),title:tip(x)+(x.s!=='noted'&&!x.f.fromNote?' (drag to another day to move it)':''),onclick:()=>calOpen(x.d.slug,x)},x.s!=='noted'&&!x.f.fromNote?{draggable:'true',ondragstart:e=>{ calDrag=x; e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain',x.d.name); }catch(_){} },ondragend:()=>{ calDrag=null; document.querySelectorAll('.cal-day.dro').forEach(n=>n.classList.remove('dro')); }}:{}),document.createTextNode((x.call?'Call: ':'')+(x.f.time?calTime(x.f)+' ':'')+x.d.name)))),
       list.length>4?el('button',{type:'button',class:'cal-more',onclick:()=>{ CAL.view='list'; calRender(); }},document.createTextNode('+'+(list.length-4)+' more')):null)); }
   body.replaceChildren(el('div',{class:'cal-mon',text:CAL.m.toLocaleDateString(undefined,{month:'long',year:'numeric'})}),el('div',{class:'cal-grid'},cells),
     items.length?null:el('div',{class:'cal-empty',style:'margin-top:12px',text:'No follow-ups scheduled. Add a date on a demo, or write one in a note (like "call back 1/5").'}));
