@@ -3645,8 +3645,7 @@ function countryheights(C){
   const motelDigits=String(motelTxt).replace(/\D/g,'').slice(-10), motelTel=motelDigits.length===10?'tel:+1'+motelDigits:'';
   const HEARTH=((x.hearth)||new URLSearchParams(location.search).get('hearth')||'').replace(/\/$/,'');
   if(HEARTH&&!document.getElementById('hearth-embed')){ const s=document.createElement('script'); s.id='hearth-embed'; s.src=HEARTH+'/sdk/embed.js'; s.defer=true; document.head.appendChild(s); }
-  const st=bwStatus(C);
-  const TABS=[['Starters',[CH_MENU[0]]],['Steaks',[CH_MENU[1]]],['Chicken and pork',[CH_MENU[2]]],['Seafood',[CH_MENU[4]]],['Pasta and stir-fry',[CH_MENU[3],CH_MENU[5]]],['Combinations',[CH_MENU[6]]],['Sandwiches and sides',[CH_MENU[7],CH_MENU[8]]],['Kids',[CH_MENU[9]]],['Drinks','drinks']];
+  const TABS=[['Starters',[CH_MENU[0]]],['Steaks',[CH_MENU[1]]],['Chicken & pork',[CH_MENU[2]]],['Seafood',[CH_MENU[4]]],['Pasta & stir-fry',[CH_MENU[3],CH_MENU[5]]],['Combinations',[CH_MENU[6]]],['Sandwiches & sides',[CH_MENU[7],CH_MENU[8]]],['Kids',[CH_MENU[9]]],['Drinks','drinks']];
   const faq=[
     ['Where is Country Heights Supper Club & Motor Inn?','We are at 1152 Badger Road in Hazel Green, Wisconsin 53811, a short drive from Dubuque, Iowa and East Dubuque, Illinois.'],
     ['What are the supper club hours?','Tuesday through Thursday 4:30pm to 8:00pm and Friday and Saturday 4:30pm to 9:00pm. We are closed Sunday and Monday. The motel is open 24 hours a day, 7 days a week.'],
@@ -3657,92 +3656,87 @@ function countryheights(C){
     ['Are pets allowed in the motel?','Yes. Our motor inn is pet friendly. It also has free internet, cable TV with ESPN, free coffee and ice, and parking for boats and semis.'],
     ['Do you take reservations?','Call '+C.phoneTxt+' for the supper club or '+motelTxt+' for the motel.']];
   chSeo(C,faq,TABS.filter(t=>t[1]!=='drinks'));
-  const go=id=>{ const t=document.getElementById(id); if(t) window.scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:RM?'auto':'smooth'}); };
-  const nav_=id=>e=>{ e.preventDefault(); go(id); };
-  const call=(cls,label,tel,t)=>tel?h('a',{class:'ch-btn '+cls,href:tel},label,t?h('span',null,t):null):null;
   const mono=()=>{ const d=h('span',{class:'ch-mono','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="22" r="16" fill="none" stroke="currentColor" stroke-width=".8"/><text x="22" y="28" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="currentColor">CH</text></svg>'; return d; };
   const orn=()=>{ const d=h('span',{class:'ch-orn','aria-hidden':'true'}); d.innerHTML='<i></i><b></b><i></i>'; return d; };
-  const icon=(k)=>{ const P={bed:'<path d="M3 18V8M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6M7 11.5h.01"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>',tv:'<rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8M12 17v4"/>',paw:'<circle cx="6" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M12 12c-3 0-5 3-5 5 0 1.6 1.4 2 3 2 1 0 1.5-.4 2-.4s1 .4 2 .4c1.6 0 3-.4 3-2 0-2-2-5-5-5z"/>',cup:'<path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 5h-2M8 3v2M12 3v2"/>',boat:'<path d="M3 15h18l-2.5 4h-13zM12 3v12M12 4l6 8h-6M12 7l-5 5h5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}; const d=h('span',{class:'ch-ic','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+P[k]+'</svg>'; return d; };
-  const L1=[['ch-specials','Specials'],['ch-menu','Menu'],['ch-lodging','Motel']], L2=[['ch-groups','Groups'],['ch-visit','Visit']];
-  const nav=h('header',{class:'ch-nav'},h('div',{class:'ch-wrap ch-nav-in'},
-    h('nav',{class:'ch-links l','aria-label':'Main'},L1.map(l=>h('a',{href:'#'+l[0],onclick:nav_(l[0])},l[1]))),
-    h('a',{class:'ch-brand',href:'#ch-top',onclick:nav_('ch-top'),'aria-label':name+' home'},mono(),h('span',{class:'ch-bw'},h('b',null,'Country Heights'),h('i',null,'Supper Club & Motor Inn'))),
-    h('div',{class:'ch-links r'},L2.map(l=>h('a',{href:'#'+l[0],onclick:nav_(l[0])},l[1])),call('mu sm','Call',C.tel))));
-  const hero=h('section',{class:'ch-hero',id:'ch-top','aria-labelledby':'ch-h1'},h('div',{class:'ch-wrap ch-hero-c'},
-    h('p',{class:'ch-kick'},'Hazel Green, Wisconsin'),
-    h('h1',{id:'ch-h1'},h('span',null,'Country Heights'),h('small',null,'Supper Club & Motor Inn')),
-    orn(),
-    h('p',{class:'ch-lead'},'Steaks, seafood and smoked ribs with a salad bar, prime rib on weekends, banquets for your group, and 24 motel rooms on the same property.'),
-    h('div',{class:'ch-cta'},call('mu','Call the supper club',C.tel,C.phoneTxt),call('ln','Call the motel',motelTel,motelTxt)),
-    h('p',{class:'ch-stat'},st?[h('i',{class:'ch-dot'+(st.open?' on':'')}),h('b',null,'Supper club: '+st.text.toLowerCase()),' '+st.sub]:null,h('span',null,'Motel open 24 hours'))));
-  const trip=h('section',{class:'ch-trip','aria-label':'Photos'},h('div',{class:'ch-wrap'},h('div',{class:'ch-trip-g'},
-    h('figure',null,h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'}),h('figcaption',null,'On Badger Road')),
-    h('figure',null,h('img',{src:'/demo/img/countryheights/ch1.jpg',alt:'Sautéed shrimp with parsley',loading:'lazy',decoding:'async',width:'960',height:'720'}),h('figcaption',null,'Sautéed shrimp')),
-    h('figure',null,h('img',{src:'/demo/img/countryheights/ch2.jpg',alt:'A plate of fried shrimp',loading:'lazy',decoding:'async',width:'950',height:'640'}),h('figcaption',null,'Fried shrimp')))));
-  const facts=h('ul',{class:'ch-facts','aria-label':'Good to know'},h('li',null,h('b',null,'Prime rib'),' Friday and Saturday'),h('li',null,h('b',null,'Salad bar'),' with every dinner'),h('li',null,h('b',null,'Pike fish fry'),' Fridays'),h('li',null,h('b',null,'Pet friendly'),' motel rooms'));
-  /* about timeline: dated history only if the owners supply x.history ("year|text"); otherwise a night at the club, from real menu and hours facts */
-  const hist=Array.isArray(C.x&&C.x.history)?C.x.history.map(s=>String(s).split('|')).filter(a=>a.length>1&&a[0].trim()&&a[1].trim()):[];
-  const steps=hist.length?hist.map(a=>[a[0].trim(),'',a[1].trim()]):[
-    ['4:30pm','Supper club opens','Tuesday through Saturday. Groups of 15 or more are welcome.'],
-    ['Every dinner','Salad bar and sides','Soup, rolls and a choice of potato or steamed vegetables come with every dinner.'],
-    ['Each night','A different special','Shrimp on Tuesday, chicken and ribs on Wednesday, broasted chicken on Thursday, pike on Friday and a New York strip on Saturday.'],
-    ['Fri and Sat','Prime rib','Add a 16 oz or 24 oz prime rib to any entree on Friday and Saturday.'],
-    ['Any hour','Rest up at the motor inn','The motel front desk is open 24 hours, with 24 rooms on the same property.']];
-  const about=h('section',{class:'ch-sec ch-about',id:'ch-about','aria-labelledby':'ch-h-about'},h('div',{class:'ch-wrap'},
-    h('div',{class:'ch-head'},h('p',{class:'ch-kick dk'},'About us'),h('h2',{id:'ch-h-about',class:'rv'},hist.length?'Our story':'A night at Country Heights'),orn(),
-      h('p',{class:'ch-lead2 c'},'A supper club and a 24-room motor inn on Badger Road in Hazel Green, Wisconsin.')),
-    h('ol',{class:'ch-tl'},steps.map(s=>h('li',{class:'ch-tl-i'},h('span',{class:'ch-tl-t'},s[0]),s[1]?h('b',null,s[1]):null,h('p',null,s[2]))))));
-  /* specials: table tents */
-  const specials=h('section',{class:'ch-sec ch-mus',id:'ch-specials','aria-labelledby':'ch-h-spec'},h('div',{class:'ch-wrap'},
-    h('div',{class:'ch-head'},h('p',{class:'ch-kick dk'},'Every week'),h('h2',{id:'ch-h-spec',class:'rv'},'Weeknight specials'),orn()),
-    h('ul',{class:'ch-tents'},CH_SPEC.map(s=>h('li',{class:'ch-tent'+(DAYS[ti]===s[0]?' now':'')},h('span',{class:'d'},s[0]),h('b',{class:'t'},s[1]),h('em',{class:'p'},s[2])))),
-    h('p',{class:'ch-note c'},'Prime rib, 16 oz $36.00 or 24 oz $45.00, can be added to any entree on Friday and Saturday. Sharers on the pike special are charged.')));
-  /* menu: accordion */
+  const ribbon=t=>h('div',{class:'ch-rib'},h('i'),h('h2',null,t),h('i'));
+  const tel=(cls,label,t,txt)=>t?h('a',{class:'ch-btn '+cls,href:t},label,txt?h('span',null,txt):null):null;
+  /* hours as "Tue-Thu 4:30pm - 8pm" groups */
+  const SH=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], fmtH=t=>String(t||'Closed').replace(/:00/g,'').replace(/\s*-\s*/,' – ');
+  const hg=[]; [6,0,1,2,3,4,5].forEach(i=>{ const v=fmtH(C.hours[i]), l=hg[hg.length-1]; if(l&&l.v===v) l.e=i; else hg.push({v,s:i,e:i}); });
+  const hrsLines=hg.map(g=>({d:g.s===g.e?SH[g.s]:SH[g.s]+'–'+SH[g.e],v:g.v}));
+  const closedDays=hrsLines.filter(l=>/closed/i.test(l.v)).map(l=>l.d.replace('–',' & ')).join(' & ');
+  const openLines=hrsLines.filter(l=>!/closed/i.test(l.v));
+  const hoursBlock=()=>h('div',{class:'ch-fh'},openLines.map(l=>h('span',null,h('b',null,l.d),' '+l.v)),closedDays?h('span',null,'Closed '+closedDays):null);
+  /* pages */
+  const P={};
+  const phones=()=>h('div',{class:'ch-ph'},tel('lk','Supper Club '+C.phoneTxt,C.tel),h('i'),tel('lk','Motor Inn '+motelTxt,motelTel));
+  P.home=()=>h('div',{class:'ch-pg ch-home'},
+    h('section',{class:'ch-bighd'},h('div',{class:'ch-bigl'},h('h1',{class:'ch-logo'},'Country Heights'),h('p',{class:'ch-sub'},'Supper Club & Motor Inn'),orn(),h('p',{class:'ch-town'},'Hazel Green, Wisconsin'),
+        h('div',{class:'ch-cta'},h('a',{class:'ch-btn mu',href:'#menu',onclick:go('menu')},'Dinner Menu'),tel('ln','Call the Motel',motelTel))),
+      h('figure',{class:'ch-bigr'},h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'}))),
+    phones(),
+    h('div',{class:'ch-cols'},
+      h('section',{class:'ch-col'},h('h3',null,'Nightly Specials'),h('ul',{class:'ch-mini'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',null,s[0].slice(0,3)),h('span',null,s[1]),h('em',null,s[2])))),h('a',{class:'ch-more',href:'#specials',onclick:go('specials')},'All specials')),
+      h('section',{class:'ch-col'},h('h3',null,'The Motor Inn'),h('p',null,'24 rooms with one or two queen beds. Front desk open 24 hours, pets welcome, free internet and free coffee.'),h('p',null,'A 9-hole golf course is within a half mile and two casinos are within five miles.'),h('a',{class:'ch-more',href:'#inn',onclick:go('inn')},'See the Motor Inn')),
+      h('section',{class:'ch-col'},h('h3',null,'Parties & Banquets'),h('p',null,'Groups of 15 or more. Rehearsal dinners, anniversary and holiday parties, company dinners and bus tours.'),h('p',null,'Tell us the date and headcount and we will call you back.'),h('a',{class:'ch-more',href:'#banquets',onclick:go('banquets')},'Plan your event'))));
+  P.specials=()=>h('div',{class:'ch-pg'},compact(),
+    h('div',{class:'ch-two ch-spec'},
+      h('section',null,h('h2',{class:'ch-h2'},'Nightly Specials'),orn(),h('ul',{class:'ch-spl'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',{class:'d'},s[0]),h('span',{class:'t'},s[1]),h('i',{class:'dots','aria-hidden':'true'}),h('em',{class:'p'},s[2])))),
+        h('p',{class:'ch-note'},DAYS[ti]==='Sunday'||DAYS[ti]==='Monday'?'The supper club is closed Sunday and Monday.':'Tonight is highlighted.')),
+      h('aside',{class:'ch-feat'},h('figure',null,h('img',{src:'/demo/img/countryheights/ch2.jpg',alt:'A plate of fried shrimp',width:'950',height:'640',decoding:'async'}),h('figcaption',null,'Fried shrimp')),
+        h('h3',null,'Weekend Prime Rib'),h('p',{class:'ch-em'},'Friday & Saturday'),h('p',{class:'ch-pr'},'16 oz $36 · 24 oz $45'),h('a',{class:'ch-btn mu',href:'#menu',onclick:go('menu')},'View Dinner Menu'))));
   const rowEl=n=>h('li',null,h('span',{class:'ch-ln'},h('b',null,n[0]),n[1]?[h('i',{class:'ch-dots','aria-hidden':'true'}),h('em',null,n[1])]:null),n[2]?h('small',null,n[2]):null);
-  const accs=[];
-  TABS.forEach((t,i)=>{ const body=h('div',{class:'ch-acc-b'});
-    if(t[1]==='drinks') body.append(h('p',{class:'ch-gn'},'Prices are not listed on the current menu. Bottle wine is $30.00.'),h('div',{class:'ch-drinks'},CH_DRINKS.map(g=>h('div',null,h('h4',null,g[0]),h('p',null,g[1].join(', '))))));
-    else t[1].forEach(g=>body.append(h('section',{class:'ch-grp'},t[1].length>1||g[0]!==t[0]?h('h3',null,g[0]):null,g[1]?h('p',{class:'ch-gn'},g[1]):null,h('ul',null,g[2].map(rowEl)))));
-    const cnt=t[1]==='drinks'?'Beer and wine':t[1].reduce((a,g)=>a+g[2].length,0)+' items';
-    const d=h('details',{class:'ch-acc',open:i===1?'':null,ontoggle:e=>{ if(d.open) accs.forEach(o=>{ if(o!==d) o.open=false; }); }},h('summary',null,h('span',null,t[0]),h('small',null,cnt)),body); accs.push(d); });
-  const menu=h('section',{class:'ch-sec',id:'ch-menu','aria-labelledby':'ch-h-menu'},h('div',{class:'ch-wrap ch-narrow'},
-    h('div',{class:'ch-head'},h('p',{class:'ch-kick dk'},'Supper club menu'),h('h2',{id:'ch-h-menu',class:'rv'},'The menu'),orn()),
-    h('p',{class:'ch-note c'},'Dinners include the salad bar, soup, rolls and a choice of potato or steamed vegetables. Blackening is $3.00 extra. A 3% service charge applies to debit and credit cards, and a 20% gratuity applies to tables of 8 or more. Prices are from the 2026 menu.'),
-    h('div',{class:'ch-accs'},accs),
-    h('p',{class:'ch-note c sm'},'Not responsible for steaks well done. Consuming raw or undercooked foods may increase your risk of foodborne illness.')));
-  /* lodging */
-  const amen=[['bed','24 rooms','One or two queen beds'],['wifi','Free internet','High-speed'],['tv','Cable TV','With ESPN'],['paw','Pet friendly','Pets welcome'],['cup','Coffee and ice','Free'],['boat','Parking','Boats and semis'],['cal','Long stays','Weekly and monthly rates'],['clock','Always open','24 hours, 7 days']];
-  const lodging=h('section',{class:'ch-sec ch-dk',id:'ch-lodging','aria-labelledby':'ch-h-lodge'},h('div',{class:'ch-wrap'},
-    h('div',{class:'ch-head lt'},h('p',{class:'ch-kick'},'Stay with us'),h('h2',{id:'ch-h-lodge',class:'rv'},'The motor inn'),orn(),
-      h('p',{class:'ch-lead2 lt c'},'Rooms are on the same property as the supper club, so dinner is a short walk from your door. A 9-hole golf course is within a half mile and two casinos are within five miles.')),
-    h('ul',{class:'ch-amen'},amen.map(a=>h('li',null,icon(a[0]),h('b',null,a[1]),h('span',null,a[2])))),
-    h('div',{class:'ch-book'},h('div',null,h('b',null,'Book a room'),h('span',null,'Call the front desk for availability and rates. Rates are not listed online yet.')),call('mu','Call the motel',motelTel,motelTxt))));
-  /* groups */
+  let menuIx=1;
+  P.menu=()=>{ const pane=h('div',{class:'ch-mpane'}), side=h('nav',{class:'ch-mside','aria-label':'Menu categories'});
+    const draw=()=>{ const t=TABS[menuIx]; pane.replaceChildren(h('h3',{class:'ch-mt'},t[0],h('i')));
+      if(t[1]==='drinks') pane.append(h('p',{class:'ch-gn'},'Prices are not listed on the current menu. Bottle wine is $30.00.'),h('div',{class:'ch-drinks'},CH_DRINKS.map(g=>h('div',null,h('h4',null,g[0]),h('p',null,g[1].join(', '))))));
+      else t[1].forEach(g=>pane.append(h('section',{class:'ch-grp'},t[1].length>1||g[0]!==t[0]?h('h4',{class:'ch-gh'},g[0]):null,g[1]?h('p',{class:'ch-gn'},g[1]):null,h('ul',{class:'ch-cols2'},g[2].map(rowEl)))));
+      side.querySelectorAll('button').forEach((b,i)=>{ b.className=i===menuIx?'on':''; b.setAttribute('aria-pressed',i===menuIx); }); pane.scrollTop=0; };
+    TABS.forEach((t,i)=>side.append(h('button',{type:'button',onclick:()=>{ menuIx=i; draw(); }},t[0]))); draw();
+    return h('div',{class:'ch-pg'},compact(),ribbon('Dinner Menu'),h('div',{class:'ch-menu'},side,pane),
+      h('p',{class:'ch-foot2'},'Dinners include the salad bar, soup, rolls and choice of potato or steamed vegetables. Blackening $3 extra. 3% card service charge and 20% gratuity for tables of 8 or more. Prices are from the 2026 menu. Not responsible for steaks well done. Consuming raw or undercooked foods may increase your risk of foodborne illness.')); };
+  const amen=['Free internet','Cable TV with ESPN','Pet friendly','Free coffee & ice','Parking for boats & semis','Weekly & monthly rates'];
+  P.inn=()=>h('div',{class:'ch-pg'},compact(),ribbon('The Motor Inn'),
+    h('div',{class:'ch-two ch-inn'},h('figure',{class:'ch-photo'},h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'}),h('figcaption',null,'A short walk to supper.')),
+      h('section',null,h('h2',{class:'ch-h2'},'The Motor Inn'),h('p',{class:'ch-lead'},'24 rooms with one or two queen beds. Front desk open 24 hours.'),
+        h('ul',{class:'ch-amen'},amen.map(a=>h('li',null,h('svg',{viewBox:'0 0 20 20','aria-hidden':'true'},h('path',{d:'M3 10.5l4.5 4.5L17 5',fill:'none',stroke:'currentColor','stroke-width':'2.4'})),a))),
+        tel('mu big','Call for rates',motelTel,motelTxt),h('p',{class:'ch-em'},'Golf within half a mile · Two casinos within five miles'),h('p',{class:'ch-note'},'Rates are not listed online yet. Call the front desk.'))));
   const out=h('p',{class:'ch-out',hidden:'',role:'status'});
   const form=h('form',{class:'ch-form','data-hearth-form':'catering','data-hearth-thanks':'Thanks, we will call you back soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the restaurant’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
-  [['name','Your name','text','name'],['phone','Phone','tel','tel'],['email','Email','email','email'],['date','Event date','date'],['guests','Number of guests','number'],['message','Tell us about your event','textarea']].forEach(fl=>{ const id='ch-f-'+fl[0]; form.append(h('div',{class:'ch-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'2'}):h('input',{id,name:fl[0],type:fl[2]||'text',autocomplete:fl[3]||'off'}))); });
-  form.append(h('label',{class:'ch-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Text and email me news and specials (optional)')),h('button',{type:'submit',class:'ch-btn mu'},'Send request'),out);
-  const occ=['Rehearsal dinners','Anniversary parties','Company dinners and meetings','Christmas parties','Birthday parties','Family get-togethers','Bus tours','Banquets'];
-  const groups=h('section',{class:'ch-sec',id:'ch-groups','aria-labelledby':'ch-h-groups'},h('div',{class:'ch-wrap ch-narrow'},
-    h('div',{class:'ch-head'},h('p',{class:'ch-kick dk'},'Parties and banquets'),h('h2',{id:'ch-h-groups',class:'rv'},'Gather your group'),orn(),
-      h('p',{class:'ch-lead2 c'},'We host groups starting at 15 people. Tell us the date and headcount and we will call you back, or call '+C.phoneTxt+' to plan it now.')),
-    h('ul',{class:'ch-occ'},occ.map(o=>h('li',null,o))),
-    h('div',{class:'ch-box'},form)));
-  /* visit */
-  const visit=h('section',{class:'ch-sec ch-dk',id:'ch-visit','aria-labelledby':'ch-h-visit'},h('div',{class:'ch-wrap'},
-    h('div',{class:'ch-head lt'},h('p',{class:'ch-kick'},'Find us'),h('h2',{id:'ch-h-visit',class:'rv'},'Visit Country Heights'),orn()),
-    h('div',{class:'ch-vis3'},
-      h('div',{class:'ch-vc'},h('h3',null,'Address and phone'),h('address',{class:'ch-addr'},h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),
-        h('dl',{class:'ch-ph'},h('div',null,h('dt',null,'Supper club'),h('dd',null,C.tel?h('a',{href:C.tel},C.phoneTxt):C.phoneTxt)),h('div',null,h('dt',null,'Motel'),h('dd',null,motelTel?h('a',{href:motelTel},motelTxt):motelTxt)),x.fax?h('div',null,h('dt',null,'Fax'),h('dd',null,x.fax)):null),
-        h('div',{class:'ch-cta l'},C.maps?h('a',{class:'ch-btn mu',href:C.maps,target:'_blank',rel:'noopener'},'Directions'):null,h('a',{class:'ch-btn ln',href:CH_FB,target:'_blank',rel:'noopener'},'Facebook'))),
-      h('div',{class:'ch-vc'},h('h3',null,'Supper club hours'),h('table',{class:'ch-hrs'},h('tbody',null,DAYS.map((d,i)=>h('tr',{class:i===ti?'now':''},h('th',{scope:'row'},d),h('td',null,C.hours[i]||'Closed'))))),h('p',{class:'ch-note lt'},'The motel is open 24 hours a day, 7 days a week.')),
-      h('div',{class:'ch-vc'},h('h3',null,'Serving'),h('ul',{class:'ch-areas'},CH_AREAS.map(a=>h('li',null,a))),h('p',{class:'ch-note lt'},'Card payments carry a 3% service charge. Menu and prices may change.')))));
+  [['name','Name *','text','name'],['phone','Phone *','tel','tel'],['email','Email *','email','email'],['date','Event date *','date'],['guests','Guest count *','number'],['message','Tell us about your event *','textarea']].forEach(fl=>{ const id='ch-f-'+fl[0]; form.append(h('div',{class:'ch-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off',min:fl[2]==='number'?'1':null}))); });
+  form.append(h('label',{class:'ch-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Send me news and specials from Country Heights (optional).')),h('div',{class:'ch-send'},h('button',{type:'submit',class:'ch-btn mu'},'Send request'),h('p',null,'We’ll call you to discuss availability.')),out);
+  P.banquets=()=>h('div',{class:'ch-pg'},compact(),
+    h('div',{class:'ch-two ch-ban'},
+      h('section',{class:'ch-banl'},h('h2',{class:'ch-script'},'Parties & Banquets'),orn(),h('p',{class:'ch-lead'},'Groups of 15 or more.'),
+        h('ul',{class:'ch-occ'},['Rehearsal dinners','Anniversary parties','Company dinners and meetings','Christmas and birthday parties','Family get-togethers','Bus tours'].map(o=>h('li',null,o))),tel('mu big','Call '+C.phoneTxt,C.tel)),
+      h('section',{class:'ch-banr'},h('h2',{class:'ch-h2'},'Plan your event'),form)));
   const chQ=encodeURIComponent(['Country Heights Supper Club & Motor Inn',C.addr,'Hazel Green, WI 53811'].filter(Boolean).join(', '));
-    const mapEl=h('div',{class:'ch-mapw'},h('iframe',{src:'https://www.google.com/maps?q='+chQ+'&output=embed',title:'Map to Country Heights Supper Club and Motor Inn',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
-    h('div',{class:'ch-mapbar'},h('span',null,addrLine(C)),h('a',{class:'ch-btn mu sm',href:'https://www.google.com/maps/dir/?api=1&destination='+chQ,target:'_blank',rel:'noopener'},'Get directions'),h('a',{class:'ch-btn ln sm',href:'tel:+16087484687'},'Call to ask the way')));
-  visit.querySelector('.ch-wrap').appendChild(mapEl);
-  const foot=h('footer',{class:'ch-foot'},h('div',{class:'ch-wrap ch-foot-g'},mono(),h('b',null,name),h('span',null,addrLine(C)),h('span',null,'Supper club '+C.phoneTxt+' · Motel '+motelTxt)));
-  return h('div',{class:'ch'},nav,h('main',null,hero,trip,facts,about,specials,menu,lodging,groups,visit),foot);
+  P.directions=()=>h('div',{class:'ch-pg'},compact(),
+    h('div',{class:'ch-two ch-dir'},
+      h('section',{class:'ch-dirl'},h('h2',{class:'ch-h2'},'Visit Country Heights'),orn(),h('address',{class:'ch-addr'},h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),
+        h('dl',{class:'ch-pn'},h('div',null,h('dt',null,'Supper Club'),h('dd',null,C.tel?h('a',{href:C.tel},C.phoneTxt):C.phoneTxt)),h('div',null,h('dt',null,'Motor Inn'),h('dd',null,motelTel?h('a',{href:motelTel},motelTxt):motelTxt))),
+        h('h3',{class:'ch-h3'},'Dinner Hours'),h('table',{class:'ch-hrs'},h('tbody',null,hrsLines.map(l=>h('tr',null,h('th',{scope:'row'},l.d),h('td',null,l.v))))),
+        h('p',{class:'ch-em'},'Motel front desk open 24 hours.'),h('a',{class:'ch-fb',href:CH_FB,target:'_blank',rel:'noopener'},'Follow us on Facebook')),
+      h('section',{class:'ch-mapw'},h('iframe',{src:'https://www.google.com/maps?q='+chQ+'&output=embed',title:'Map to Country Heights Supper Club and Motor Inn',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
+        h('a',{class:'ch-btn mu sm',href:'https://www.google.com/maps/dir/?api=1&destination='+chQ,target:'_blank',rel:'noopener'},'Get directions'))));
+  function compact(){ return h('header',{class:'ch-cmp'},h('a',{class:'ch-clogo',href:'#home',onclick:go('home')},'Country Heights'),h('span',null,'Supper Club & Motor Inn · Hazel Green, Wisconsin'),phones()); }
+  /* shell */
+  const NAV=[['menu','Dinner Menu'],['specials','Specials'],['inn','Motor Inn'],['banquets','Banquets'],['directions','Directions']];
+  const main=h('main',{class:'ch-main',id:'ch-main',tabindex:'-1'});
+  const navEl=h('header',{class:'ch-nav'},h('a',{class:'ch-brand',href:'#home',onclick:go('home'),'aria-label':name+' home'},mono()),h('i',{class:'ch-nl','aria-hidden':'true'}),
+    h('nav',{class:'ch-links','aria-label':'Main'},NAV.map(l=>h('a',{href:'#'+l[0],'data-p':l[0],onclick:go(l[0])},l[1]))));
+  const foot=h('footer',{class:'ch-foot'},h('div',{class:'ch-fc'},h('b',null,'Dinner Hours'),hoursBlock()),h('div',{class:'ch-fc'},h('b',null,'Visit Us'),h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),h('div',{class:'ch-fc ch-fd'},h('a',{class:'ch-btn mu sm',href:'#directions',onclick:go('directions')},'Get Directions')));
+  const root=h('div',{class:'ch'},navEl,main,foot);
+  function go(p){ return e=>{ e.preventDefault(); if(location.hash!=='#'+p) location.hash=p; else show(); }; }
+  function show(){ let p=(location.hash||'').replace('#',''); if(!P[p]) p='home';
+    navEl.querySelectorAll('.ch-links a').forEach(a=>{ const on=a.dataset.p===p; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    root.dataset.page=p; main.replaceChildren(P[p]()); main.scrollTop=0; scrollTo(0,0);
+    if(!RM){ main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
+    document.title=({home:'',menu:'Dinner Menu | ',specials:'Nightly Specials | ',inn:'Motor Inn | ',banquets:'Parties & Banquets | ',directions:'Hours & Directions | '})[p]+name+' | Hazel Green, WI'; }
+  addEventListener('hashchange',show); show();
+  const fit=()=>{ const b=document.querySelector('.rb-bar'); root.style.setProperty('--rb',(b?b.offsetHeight:0)+'px'); };
+  addEventListener('resize',fit); setTimeout(fit,0); setTimeout(fit,600);
+  return root;
 }
 function addrLine(C){ return [C.addr,'Hazel Green, WI 53811'].filter(Boolean).join(', '); }
 
