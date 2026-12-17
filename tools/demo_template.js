@@ -3673,7 +3673,7 @@ function countryheights(C){
   P.home=()=>h('div',{class:'ch-pg ch-home'},
     h('section',{class:'ch-bighd'},h('div',{class:'ch-bigl'},h('h1',{class:'ch-logo'},'Country Heights'),h('p',{class:'ch-sub'},'Supper Club & Motor Inn'),orn(),h('p',{class:'ch-town'},'Hazel Green, Wisconsin'),
         h('div',{class:'ch-cta'},h('a',{class:'ch-btn mu',href:'#menu',onclick:go('menu')},'Dinner Menu'),tel('ln','Call the Motel',motelTel))),
-      h('figure',{class:'ch-bigr'},h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'}))),
+      h('figure',{class:'ch-bigr'},h('img',{src:'/demo/img/countryheights/ch-sign.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'780',height:'600',decoding:'async'}))),
     phones(),
     h('div',{class:'ch-cols'},
       h('section',{class:'ch-col'},h('h3',null,'Nightly Specials'),h('ul',{class:'ch-mini'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',null,s[0].slice(0,3)),h('span',null,s[1]),h('i',{'aria-hidden':'true'}),h('em',null,s[2])))),h('a',{class:'ch-more',href:'#specials',onclick:go('specials')},'All specials')),
@@ -3722,12 +3722,12 @@ function countryheights(C){
         h('a',{class:'ch-btn mu sm',href:'https://www.google.com/maps/dir/?api=1&destination='+chQ,target:'_blank',rel:'noopener'},'Get directions'))));
   function mid(photo){ return h('div',{class:'ch-midw'},h('section',{class:'ch-bighd ch-mid'+(photo?'':' ctr')},h('div',{class:'ch-bigl'},h('a',{class:'ch-logo',href:'#home',onclick:go('home')},'Country Heights'),h('p',{class:'ch-sub'},'Supper Club & Motor Inn'),orn(),h('p',{class:'ch-town'},'Hazel Green, Wisconsin'),
       photo?h('div',{class:'ch-cta'},h('a',{class:'ch-btn mu',href:'#menu',onclick:go('menu')},'Dinner Menu'),tel('ln','Call the Motel',motelTel)):null),
-    photo?h('figure',{class:'ch-bigr'},h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'})):null),phones()); }
+    photo?h('figure',{class:'ch-bigr'},h('img',{src:'/demo/img/countryheights/ch-sign.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'780',height:'600',decoding:'async'})):null),phones()); }
   function compact(){ return h('header',{class:'ch-cmp'},h('a',{class:'ch-clogo',href:'#home',onclick:go('home')},'Country Heights'),h('span',null,'Supper Club & Motor Inn · Hazel Green, Wisconsin'),phones()); }
   /* shell */
   const NAV=[['menu','Dinner Menu'],['specials','Specials'],['inn','Motor Inn'],['banquets','Banquets'],['directions','Directions']];
   const main=h('main',{class:'ch-main',id:'ch-main',tabindex:'-1'});
-  const navEl=h('header',{class:'ch-nav'},h('a',{class:'ch-brand',href:'#home',onclick:go('home'),'aria-label':name+' home'},mono()),h('i',{class:'ch-nl','aria-hidden':'true'}),
+  const navEl=h('header',{class:'ch-nav'},h('a',{class:'ch-brand',href:'#home',onclick:go('home'),'aria-label':name+' home'},h('img',{src:'/demo/img/countryheights/ch-crest.jpg',alt:'',width:'120',height:'120'})),h('i',{class:'ch-nl','aria-hidden':'true'}),
     h('nav',{class:'ch-links','aria-label':'Main'},NAV.map(l=>h('a',{href:'#'+l[0],'data-p':l[0],onclick:go(l[0])},l[1]))));
   const foot=h('footer',{class:'ch-foot'},h('div',{class:'ch-fc'},h('b',null,'Dinner Hours'),hoursBlock()),h('div',{class:'ch-fc'},h('b',null,'Visit Us'),h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),h('div',{class:'ch-fc ch-fd'},h('a',{class:'ch-btn mu sm',href:'#directions',onclick:go('directions')},'Get Directions')));
   const root=h('div',{class:'ch'},navEl,main,foot);
