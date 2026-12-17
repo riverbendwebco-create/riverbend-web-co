@@ -2679,23 +2679,23 @@ body.t-pc{background:#fff}
 @font-face{font-family:'CH Playfair';src:url('/demo/img/countryheights/ch-playfair-italic.woff') format('woff');font-weight:400 900;font-style:italic;font-display:swap}
 @font-face{font-family:'CH Bitter';src:url('/demo/img/countryheights/ch-bitter.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'CH Bitter';src:url('/demo/img/countryheights/ch-bitter-italic.woff') format('woff');font-weight:100 900;font-style:italic;font-display:swap}
-body.t-ch{background:#2D180F;margin:0}
-.ch{--wd:#3A2218;--wd2:#4A2D20;--bg:#F3E6CB;--bg2:#EAD8B3;--mr:#7A1018;--mr2:#5E0B12;--go:#C9921A;--go2:#E3B345;--ink:#2B1710;--gy:#5A4636;--hf:'CH Playfair','Playfair Display',Georgia,serif;--sf:'CH Bitter','Bitter',Georgia,serif;--sc:'CH Yellowtail','Yellowtail','Kaushan Script',cursive;--rb:0px;--paper:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .34 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
-  font-family:var(--sf);color:var(--ink);font-size:19px;line-height:1.5;padding-bottom:0;display:block;
+body.t-ch{background:#F3E6CB;margin:0}
+.ch{--wd:#3A2218;--wd2:#4A2D20;--bg:#F3E6CB;--bg2:#EAD8B3;--mr:#7A1018;--mr2:#5E0B12;--go:#C9921A;--go2:#E3B345;--ink:#2B1710;--gy:#5A4636;--hf:'CH Playfair','Playfair Display',Georgia,serif;--sf:'CH Bitter','Bitter',Georgia,serif;--sc:'CH Yellowtail','Yellowtail','Kaushan Script',cursive;--rb:0px;--px:max(40px,calc((100vw - 1400px)/2));--paper:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .34 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='120'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+  font-family:var(--sf);color:var(--ink);font-size:19px;line-height:1.5;padding-bottom:var(--rb);display:flex;flex-direction:column;min-height:100vh;
   background:var(--paper),radial-gradient(1200px 700px at 30% 10%,#F9EFD9,transparent 70%),radial-gradient(900px 600px at 95% 95%,#E3CB9A,transparent 70%),radial-gradient(ellipse at center,transparent 55%,rgba(120,80,30,.22)),radial-gradient(300px 220px at 12% 78%,rgba(150,100,40,.10),transparent 70%),radial-gradient(380px 260px at 72% 22%,rgba(150,100,40,.08),transparent 70%),var(--bg);overflow:visible}
 .ch *{box-sizing:border-box}.ch a{color:inherit}
 .ch h1,.ch h2,.ch h3,.ch h4{font-family:var(--hf);margin:0;line-height:1.1}
 .ch a:focus-visible,.ch button:focus-visible,.ch input:focus-visible,.ch textarea:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 /* top bar */
-.ch-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:0 28px;min-height:62px;background:var(--grain),linear-gradient(180deg,#4E2F21,#321C13);border-bottom:3px solid var(--go);color:#F6EAD2}
-.ch-brand{display:block;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--go2);box-shadow:0 0 0 2px #3A2218,0 0 0 3px var(--go);transition:transform .2s}.ch-brand:hover{transform:scale(1.06)}.ch-brand img{display:block;width:100%;height:100%;object-fit:cover}.ch-mono{display:block;width:100%;height:100%}.ch-mono svg{width:100%;height:100%;display:block}
+.ch-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:0 28px;min-height:60px;background:var(--grain),linear-gradient(180deg,#4E2F21,#321C13);border-bottom:3px solid var(--go);color:#F6EAD2}
+.ch-brand{display:block;width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--go2);box-shadow:0 0 0 2px #3A2218,0 0 0 3px var(--go);transition:transform .2s}.ch-brand:hover,.ch-brand.on{transform:scale(1.06)}.ch-brand.on{box-shadow:0 0 0 2px #3A2218,0 0 0 4px var(--go2)}.ch-brand img{display:block;width:100%;height:100%;object-fit:cover}.ch-mono{display:block;width:100%;height:100%}.ch-mono svg{width:100%;height:100%;display:block}
 .ch-nl{display:none}
 .ch-links{display:flex;flex:1;justify-content:space-around;align-items:center;gap:6px}
 .ch-links a{font-family:var(--hf);font-weight:700;font-size:1.28rem;text-decoration:none;padding:7px 16px;color:#F6EAD2;border:2px solid transparent;border-radius:4px;position:relative;white-space:nowrap}
 .ch-links a+a::before{content:'';position:absolute;left:-14px;top:25%;bottom:25%;width:2px;background:var(--go);opacity:.8}
 .ch-links a{transition:background .2s,border-color .2s,color .2s}.ch-links a:hover{background:rgba(122,16,24,.7);border-color:var(--go);color:#fff}.ch-links a.on{background:var(--mr);border-color:var(--go2);color:#fff}.ch-links a.on::before,.ch-links a.on+a::before{display:none}
 /* page area */
-.ch-main{padding:0 40px 18px}.ch-main.in .ch-pg{animation:chIn .28s ease both}
+.ch-main{padding:0 var(--px) 14px;flex:1}.ch-main.in .ch-pg{animation:chIn .28s ease both}
 @keyframes chIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .ch-pg{display:flex;flex-direction:column;padding:6px 0 14px}
 .ch-btn{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;font-family:var(--hf);font-weight:700;font-size:1.15rem;text-decoration:none;border-radius:4px;border:2px solid var(--go);cursor:pointer;padding:9px 26px;min-height:46px;line-height:1.15;text-align:center}
@@ -2706,12 +2706,12 @@ body.t-ch{background:#2D180F;margin:0}
 .ch-em{font-style:italic;color:var(--mr);margin:8px 0 0}.ch-note{font-size:1rem;font-style:italic;color:var(--gy);margin:10px 0 0}
 .ch-lead{font-size:1.25rem;margin:8px 0 14px}
 /* big header (home) */
-.ch-bighd{display:grid;grid-template-columns:auto auto;justify-content:center;gap:10px;align-items:center;min-height:0}
+.ch-bighd{display:grid;grid-template-columns:auto auto;justify-content:center;gap:48px;align-items:center;min-height:0}
 .ch-bigl{text-align:center}.ch .ch-logo,.ch a.ch-logo{display:block;text-decoration:none;color:var(--mr);font-family:var(--sc);font-weight:400;font-size:clamp(3.6rem,8vw,6.4rem);color:var(--mr);line-height:.95;-webkit-text-stroke:2.5px var(--mr);paint-order:stroke fill;letter-spacing:.01em;text-shadow:1px 1px 0 rgba(201,146,26,.45);padding-bottom:.14em;background:radial-gradient(ellipse 52% 4px at 62% 98%,var(--mr),transparent 70%) no-repeat}
 .ch-sub{font-family:var(--sf);font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:1rem;margin:6px 0 0}.ch-town{font-style:italic;margin:0 0 10px}
 .ch-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.ch-bigr{margin:0 -40px 0 0}.ch-bigr img{display:block;width:min(34vw,520px);aspect-ratio:1.3/1;height:auto;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%);filter:sepia(.14) saturate(1.05)}
-.ch-ph{display:flex;align-items:center;justify-content:center;gap:26px;background:var(--mr);color:#fff;margin:6px -40px 0;padding:8px 20px;font-family:var(--hf);font-weight:700;font-size:1.2rem}.ch-ph i{width:2px;height:24px;background:var(--go2)}.ch-ph a{text-decoration:none}.ch-ph .ch-btn{background:none;border:0;padding:0;min-height:0;color:#fff;font-size:inherit;display:inline}.ch-ph a:hover{text-decoration:underline}
+.ch-bigr{margin:0}.ch-bigr img{display:block;width:min(31vw,480px);aspect-ratio:1.42/1;height:auto;object-fit:cover;object-position:50% 38%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 91%,transparent 100%);filter:sepia(.14) saturate(1.05)}
+.ch-ph{display:flex;align-items:center;justify-content:center;gap:26px;background:var(--mr);color:#fff;margin:6px calc(var(--px)*-1) 0;padding:6px 20px;min-height:40px;font-family:var(--hf);font-weight:700;font-size:1.2rem}.ch-ph i{width:2px;height:24px;background:var(--go2)}.ch-ph a{text-decoration:none}.ch-ph .ch-btn{background:none;border:0;padding:0;min-height:0;color:#fff;font-size:inherit;display:inline}.ch-ph a:hover{text-decoration:underline}
 .ch-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px}
 .ch-col{padding:4px 26px;border-left:2px solid var(--go);display:flex;flex-direction:column}.ch-col:first-child{border-left:0;padding-left:0}.ch-col:last-child{padding-right:0}
 .ch-col h3{font-style:italic;font-size:1.8rem;line-height:1.1;color:var(--mr);margin-bottom:12px}.ch-col h3::after{content:'';display:block;width:130px;height:12px;margin-top:6px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 12'><path d='M0 6h50M80 6h50' stroke='%23C9921A' stroke-width='2'/><path d='M65 1l5 5-5 5-5-5z' fill='%23C9921A'/><circle cx='53' cy='6' r='2' fill='%23C9921A'/><circle cx='77' cy='6' r='2' fill='%23C9921A'/></svg>") left center/contain no-repeat}.ch-col p{margin:0 0 8px}
@@ -2719,13 +2719,13 @@ body.t-ch{background:#2D180F;margin:0}
 .ch-mini li.now,.ch-spl li.now{background:linear-gradient(90deg,transparent,rgba(227,179,69,.6) 12%,rgba(227,179,69,.6) 88%,transparent)}
 .ch-more{margin-top:auto;padding-top:10px;font-family:var(--hf);font-style:italic;font-weight:700;color:var(--mr);font-size:1.1rem;text-decoration:none;border-bottom:2px solid var(--go);align-self:flex-start}.ch-more:hover{color:var(--ink)}
 /* mid header (inner pages): same look as home, shorter */
-.ch-midw .ch-ph{margin:10px -40px 12px}.ch-mid .ch-logo{font-size:clamp(3rem,6.4vw,5rem)}.ch-mid .ch-bigr img{width:min(24vw,330px)}.ch-mid.ctr{grid-template-columns:1fr}.ch-mid.ctr .ch-orn{display:none}.ch-mid.ctr .ch-town{margin:4px 0 0}.ch-mid.ctr .ch-logo{font-size:clamp(2.8rem,5vw,4.2rem)}
+.ch-midw .ch-ph{margin:0 calc(var(--px)*-1) 16px}.ch-ih{text-align:center;padding:8px 0 10px}.ch .ch-ih a.ch-logo{font-size:clamp(3rem,5vw,4.1rem);display:inline-block;padding-bottom:.1em}.ch-isub{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 0}.ch-isub span{font-family:var(--sf);font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:.9rem}.ch-isub i{width:8px;height:8px;background:var(--go);transform:rotate(45deg)}.ch-isub em{font-style:italic}.ch-mid .ch-logo{font-size:clamp(3rem,6.4vw,5rem)}.ch-mid .ch-bigr img{width:min(24vw,330px)}.ch-mid.ctr{grid-template-columns:1fr}.ch-mid.ctr .ch-orn{display:none}.ch-mid.ctr .ch-town{margin:4px 0 0}.ch-mid.ctr .ch-logo{font-size:clamp(2.8rem,5vw,4.2rem)}
 .ch-mid .ch-cta{margin-top:6px}
 /* compact header (inner pages) */
 .ch-cmp{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--go);margin-bottom:12px}
 .ch-clogo{font-family:var(--sc);font-size:2.3rem;color:var(--mr);text-decoration:none;line-height:1}.ch-cmp>span{font-style:italic;flex:1;min-width:200px}
 .ch-cmp .ch-ph{margin:0;padding:5px 16px;font-size:1rem;gap:16px}
-.ch-rib{display:flex;align-items:center;gap:20px;background:linear-gradient(180deg,#86131C,#650C14);margin:0 -40px 12px;padding:4px 40px}.ch-rib i{flex:1;height:2px;background:var(--go2)}.ch-rib h2{font-family:var(--hf);color:#fff;text-transform:uppercase;letter-spacing:.1em;font-size:1.55rem}
+.ch-pt{text-align:center;margin:0 0 6px;font-size:clamp(2rem,3.4vw,2.8rem)}.ch-rib{display:flex;align-items:center;gap:20px;background:linear-gradient(180deg,#86131C,#650C14);margin:0 calc(var(--px)*-1) 12px;padding:4px var(--px)}.ch-rib i{flex:1;height:2px;background:var(--go2)}.ch-rib h2{font-family:var(--hf);color:#fff;text-transform:uppercase;letter-spacing:.1em;font-size:1.55rem}
 .ch-two{display:grid;grid-template-columns:1.1fr 1fr;gap:0}.ch-two>*{padding:4px 34px}.ch-two>*:first-child{padding-left:0;border-right:2px solid var(--go)}.ch-two>*:last-child{padding-right:0}
 /* specials */
 .ch-spl{list-style:none;margin:10px 0 0;padding:0}.ch-spl li{display:flex;align-items:baseline;gap:12px;padding:10px 10px;font-size:1.2rem}
@@ -2745,27 +2745,29 @@ body.t-ch{background:#2D180F;margin:0}
 /* inn */
 .ch-photo{margin:0;display:flex;flex-direction:column}.ch-photo img{display:block;width:100%;flex:1;min-height:0;max-height:34vh;object-fit:cover;border:3px solid var(--go);object-position:50% 40%}.ch-photo figcaption{font-style:italic;text-align:center;color:var(--mr);margin-top:8px;font-size:1.1rem}
 .ch-inn .ch-h2{margin-bottom:4px}
-.ch-innb{max-width:860px;margin:6px auto 0;width:100%}.ch-innb .ch-h2{margin-bottom:6px}.ch-amen{list-style:none;margin:0 0 18px;padding:14px 0;border-top:2px solid var(--go);border-bottom:2px solid var(--go);display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}.ch-amen li{position:relative;padding-left:32px;font-size:1.15rem}.ch-amen li::before{content:'';position:absolute;left:0;top:.2em;width:22px;height:22px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%237A1018' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}.ch-innb .ch-btn.big{min-width:340px}.ch-innpic{margin:0 0 16px;border:3px solid var(--go)}.ch-innpic img{display:block;width:100%;max-height:300px;object-fit:cover}
+.ch-inn2{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;margin-top:6px}.ch-innpic{margin:0;border:3px solid var(--go);background:#fff}.ch-innpic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%}.ch-innpic figcaption{font-style:italic;text-align:center;color:var(--mr);padding:6px;background:var(--bg)}
+.ch-thumbs{display:flex;gap:10px;margin-top:10px}.ch-thumbs button{padding:0;border:2px solid var(--go);background:none;cursor:pointer;width:84px;height:62px;opacity:.75}.ch-thumbs button.on,.ch-thumbs button:hover{opacity:1;border-color:var(--mr)}.ch-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.ch-innr .ch-orn{justify-content:flex-start;margin:6px 0}.ch-innr .ch-lead{margin:6px 0 12px}.ch-amen{list-style:none;margin:0 0 18px;padding:14px 0;border-top:2px solid var(--go);border-bottom:2px solid var(--go);display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}.ch-amen li{position:relative;padding-left:32px;font-size:1.15rem}.ch-amen li::before{content:'';position:absolute;left:0;top:.2em;width:22px;height:22px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%237A1018' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat}.ch-innr .ch-btn.big{width:100%;align-self:stretch}
 /* banquets */
-.ch-script{font-family:var(--sc);font-weight:400;color:var(--mr);font-size:clamp(2.8rem,5vw,4.2rem);line-height:1}.ch-banl{display:flex;flex-direction:column;align-items:flex-start}.ch-banl .ch-orn{margin-left:0}
-.ch-occ{list-style:none;margin:0 0 16px;padding:0}.ch-occ li{padding:5px 0 5px 22px;position:relative;font-size:1.1rem;font-style:italic}.ch-occ li::before{content:'';position:absolute;left:2px;top:.85em;width:8px;height:8px;background:var(--go);transform:rotate(45deg)}
-.ch-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:10px}.ch-f label{display:block;font-family:var(--hf);font-weight:700;margin-bottom:3px}.ch-f input,.ch-f textarea{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--ink);border-radius:4px;background:rgba(255,250,238,.7);color:var(--ink)}
+.ch-banpic{margin:4px 0 14px;border:3px solid var(--go);width:100%}.ch-banpic img{display:block;width:100%;height:210px;object-fit:cover;object-position:50% 55%}.ch-banpic figcaption{font-style:italic;text-align:center;color:var(--mr);padding:5px;background:var(--bg)}.ch-banl .ch-btn.big{width:100%;align-self:stretch}.ch-banr .ch-orn{justify-content:flex-start;margin:6px 0}.ch-script{font-family:var(--sc);font-weight:400;color:var(--mr);font-size:clamp(2.8rem,5vw,4.2rem);line-height:1}.ch-banl{display:flex;flex-direction:column;align-items:flex-start}.ch-banl .ch-orn{margin-left:0}
+.ch-occ{list-style:none;margin:0 0 12px;padding:0;columns:2;column-gap:28px;width:100%}.ch-occ li{padding:5px 0 5px 22px;position:relative;font-size:1.1rem;font-style:italic}.ch-occ li::before{content:'';position:absolute;left:2px;top:.85em;width:8px;height:8px;background:var(--go);transform:rotate(45deg)}
+.ch-form{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:6px}.ch-f label{display:block;font-family:var(--hf);font-weight:700;margin-bottom:3px}.ch-f input,.ch-f textarea{width:100%;font:inherit;padding:6px 10px;border:2px solid var(--ink);border-radius:4px;background:rgba(255,250,238,.7);color:var(--ink)}
 .ch-f.f-email,.ch-f.f-message,.ch-opt,.ch-send,.ch-out{grid-column:1/-1}.ch-opt{display:flex;gap:10px;align-items:center;font-style:italic;font-size:.95rem}.ch-opt input{width:20px;height:20px;accent-color:var(--mr)}
-.ch-send{display:flex;flex-direction:column;align-items:center;gap:6px}.ch-send p{margin:0;font-style:italic}.ch-out{font-weight:700;color:var(--mr)}
+.ch-send{display:flex;flex-direction:column;align-items:center;gap:6px}.ch-send .ch-btn{width:100%;font-size:1.4rem;min-height:56px;box-shadow:0 3px 0 #3A0A0F,0 0 0 2px var(--go2)}.ch-send p{margin:0;font-style:italic}.ch-out{font-weight:700;color:var(--mr)}
 /* directions */
 .ch-addr{display:flex;flex-direction:column;font-style:normal;font-size:1.25rem;margin-top:6px}.ch-pn{margin:10px 0;display:grid;gap:2px}.ch-pn div{display:flex;gap:10px;align-items:baseline}.ch-pn dt{font-family:var(--hf);font-style:italic;font-weight:700;color:var(--mr);font-size:1.25rem}.ch-pn dd{margin:0;font-size:1.2rem}.ch-pn a{text-decoration:none}
 .ch-h3{font-style:italic;color:var(--mr);font-size:2rem;border-top:2px solid var(--go);padding-top:8px;margin-top:6px}
 .ch-hrs{border-collapse:collapse;margin:4px 0}.ch-hrs th{text-align:left;font-weight:700;padding:3px 26px 3px 0}.ch-hrs td{padding:3px 0}.ch-fb{font-style:italic;font-weight:700;color:var(--mr)}
-.ch-mapw{display:flex;flex-direction:column;gap:10px;align-items:center}.ch-mapw iframe{width:100%;height:400px;border:3px solid var(--go);outline:2px solid var(--wd);outline-offset:-8px;background:#e8dcc0}
+.ch-mapw{display:flex;flex-direction:column;gap:10px;align-items:center}.ch-mapw .ch-btn{width:100%;min-height:50px;font-size:1.25rem}.ch-mapw iframe{width:100%;height:clamp(380px,50vh,540px);border:3px solid var(--go);outline:2px solid var(--wd);outline-offset:-8px;background:#e8dcc0}
 /* footer bar */
-.ch-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;background:var(--grain),linear-gradient(180deg,#432818,#2D180F);border-top:3px solid var(--go);color:#F6EAD2;padding:10px 40px calc(10px + var(--rb));align-items:center}
+.ch-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;background:var(--grain),linear-gradient(180deg,#432818,#2D180F);border-top:3px solid var(--go);color:#F6EAD2;padding:8px var(--px);align-items:center}
 .ch-fc{display:flex;flex-direction:column;text-align:center;font-size:1.22rem;line-height:1.35;padding:0 20px;border-right:2px solid var(--go)}.ch-fc:last-child{border-right:0}.ch-fc>b{font-family:var(--hf);color:var(--go2);text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;margin-bottom:3px}.ch-fh{display:flex;flex-direction:column}.ch-fh b{font-weight:600}
-.ch-fd{align-items:center;justify-content:center;border-right:0}.ch[data-page=directions] .ch-fd{visibility:hidden}.ch-foot .ch-btn.mu{background:var(--mr);color:#fff;font-size:1.2rem;min-height:48px;padding:8px 30px}.ch-foot .ch-btn.mu:hover{background:#9A1824}
+.ch-fd{align-items:center;justify-content:center;border-right:0}.ch-fslim{display:none;grid-column:1/-1;text-align:center;margin:0;font-size:1.1rem;font-style:italic}.ch[data-page=directions] .ch-fc{display:none}.ch[data-page=directions] .ch-fslim{display:block}.ch[data-page=directions] .ch-foot{grid-template-columns:1fr;padding:12px var(--px)}.ch-foot .ch-btn.mu{background:var(--mr);color:#fff;font-size:1.2rem;min-height:48px;padding:8px 30px}.ch-foot .ch-btn.mu:hover{background:#9A1824}
 /* tablet and phone: pages stack and scroll */
 @media (max-width:860px){
   .ch-nav{padding:0 10px;gap:8px;min-height:54px}.ch-nl{display:none}.ch-brand{width:40px;height:40px}
   .ch-links{overflow-x:auto;justify-content:flex-start;gap:2px;scrollbar-width:none}.ch-links::-webkit-scrollbar{display:none}.ch-links a{font-size:1rem;padding:6px 10px}.ch-links a+a::before{display:none}
-  .ch-main{padding:0 16px 16px}.ch-pg{padding:12px 0}
+  .ch-main{--px:16px;padding:0 16px 16px}.ch-pg{padding:12px 0}.ch-inn2{grid-template-columns:1fr;gap:18px}.ch-isub{flex-direction:column;gap:2px}.ch-isub i{display:none}.ch-isub span{font-size:.78rem}.ch-occ{columns:1}.ch-bighd{gap:10px}
   .ch-bighd,.ch-two,.ch-cols{grid-template-columns:1fr}.ch-bigr{justify-self:center;margin:0}.ch-bigr img,.ch-mid .ch-bigr img{width:min(92vw,420px);height:auto;-webkit-mask-image:none;mask-image:none}.ch-logo{font-size:3.6rem}
   .ch-two>*{padding:12px 0!important;border-right:0!important}.ch-two>*:first-child{border-bottom:2px solid var(--go)}
   .ch-col{border-left:0;border-top:2px solid var(--go);padding:12px 0!important}.ch-col:first-child{border-top:0}
@@ -15606,7 +15608,7 @@ function countryheights(C){
       h('section',{class:'ch-col'},h('h3',null,'Nightly Specials'),h('ul',{class:'ch-mini'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',null,s[0].slice(0,3)),h('span',null,s[1]),h('i',{'aria-hidden':'true'}),h('em',null,s[2])))),h('a',{class:'ch-more',href:'#specials',onclick:go('specials')},'All specials')),
       h('section',{class:'ch-col'},h('h3',null,'The Motor Inn'),h('p',null,'24 rooms with one or two queen beds. Front desk open 24 hours, pets welcome, free internet and free coffee.'),h('p',null,'A 9-hole golf course is within a half mile and two casinos are within five miles.'),h('a',{class:'ch-more',href:'#inn',onclick:go('inn')},'See the Motor Inn')),
       h('section',{class:'ch-col'},h('h3',null,'Parties & Banquets'),h('p',null,'Groups of 15 or more. Rehearsal dinners, anniversary and holiday parties, company dinners and bus tours.'),h('p',null,'Tell us the date and headcount and we will call you back.'),h('a',{class:'ch-more',href:'#banquets',onclick:go('banquets')},'Plan your event'))));
-  P.specials=()=>h('div',{class:'ch-pg'},mid(true),
+  P.specials=()=>h('div',{class:'ch-pg'},interior(),
     h('div',{class:'ch-two ch-spec'},
       h('section',null,h('h2',{class:'ch-h2'},'Nightly Specials'),orn(),h('ul',{class:'ch-spl'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',{class:'d'},s[0]),h('span',{class:'t'},s[1]),h('i',{class:'dots','aria-hidden':'true'}),h('em',{class:'p'},s[2])))),
         h('p',{class:'ch-note'},DAYS[ti]==='Sunday'||DAYS[ti]==='Monday'?'The supper club is closed Sunday and Monday.':'Tonight is highlighted.')),
@@ -15620,26 +15622,34 @@ function countryheights(C){
       else t[1].forEach(g=>pane.append(h('section',{class:'ch-grp'},t[1].length>1||g[0]!==t[0]?h('h4',{class:'ch-gh'},g[0]):null,g[1]?h('p',{class:'ch-gn'},g[1]):null,h('ul',{class:'ch-cols2'},g[2].map(rowEl)))));
       side.querySelectorAll('button').forEach((b,i)=>{ b.className=i===menuIx?'on':''; b.setAttribute('aria-pressed',i===menuIx); }); pane.scrollTop=0; };
     TABS.forEach((t,i)=>side.append(h('button',{type:'button',onclick:()=>{ menuIx=i; draw(); }},t[0]))); draw();
-    return h('div',{class:'ch-pg chm'},mid(true),ribbon('Dinner Menu'),h('div',{class:'ch-menu'},side,pane),
+    return h('div',{class:'ch-pg chm'},interior(),h('h2',{class:'ch-h2 ch-pt'},'Dinner Menu'),h('div',{class:'ch-menu'},side,pane),
       h('p',{class:'ch-foot2'},'Dinners include the salad bar, soup, rolls and choice of potato or steamed vegetables. Blackening $3 extra. 3% card service charge and 20% gratuity for tables of 8 or more. Prices are from the 2026 menu. Not responsible for steaks well done. Consuming raw or undercooked foods may increase your risk of foodborne illness.')); };
   const amen=['Free internet','Cable TV with ESPN','Pet friendly','Free coffee & ice','Parking for boats & semis','Weekly & monthly rates'];
-  P.inn=()=>{ const ph=x.motelPhoto&&typeof okUrl==='function'&&okUrl(x.motelPhoto)?x.motelPhoto:'';
-    return h('div',{class:'ch-pg'},mid(false),
-    h('section',{class:'ch-innb'},h('h2',{class:'ch-h2'},'The Motor Inn'),ph?h('figure',{class:'ch-innpic'},h('img',{src:ph,alt:'The Country Heights Motor Inn',loading:'lazy',decoding:'async'})):null,
-      h('p',{class:'ch-lead'},'24 rooms with one or two queen beds. Front desk open 24 hours.'),
-      h('ul',{class:'ch-amen'},amen.map(a=>h('li',null,a))),
-      tel('mu big','Call for rates',motelTel,motelTxt),h('p',{class:'ch-em'},'Golf within half a mile · Two casinos within five miles'))); };
+  P.inn=()=>{ const ok=u=>u&&typeof okUrl==='function'&&okUrl(u)?u:'';
+    const pics=[]; if(ok(x.motelPhoto)) pics.push([ok(x.motelPhoto),'The Country Heights Motor Inn','The Motor Inn']); (Array.isArray(x.motelPhotos)?x.motelPhotos:[]).forEach(u=>{ if(ok(u)) pics.push([ok(u),'The Country Heights Motor Inn','The Motor Inn']); });
+    pics.push(['/demo/img/countryheights/ch3.jpg','The Country Heights Supper Club and Motor Inn sign on Badger Road','Our sign on Badger Road']);
+    const big=h('img',{src:pics[0][0],alt:pics[0][1],decoding:'async'}), cap=h('figcaption',null,pics[0][2]);
+    const thumbs=pics.length>1?h('div',{class:'ch-thumbs'},pics.map((q,i)=>h('button',{type:'button','aria-label':'Show photo '+(i+1),class:i?'':'on',onclick:e=>{ big.src=q[0]; big.alt=q[1]; cap.textContent=q[2]; thumbs.querySelectorAll('button').forEach(b=>b.classList.remove('on')); e.currentTarget.classList.add('on'); }},h('img',{src:q[0],alt:'',loading:'lazy'})))):null;
+    return h('div',{class:'ch-pg'},interior(),
+    h('section',{class:'ch-inn2'},
+      h('div',{class:'ch-innl'},h('figure',{class:'ch-innpic'},big,cap),thumbs),
+      h('div',{class:'ch-innr'},h('h2',{class:'ch-h2'},'The Motor Inn'),orn(),
+        h('p',{class:'ch-lead'},'24 rooms with one or two queen beds. Front desk open 24 hours.'),
+        h('ul',{class:'ch-amen'},amen.map(a=>h('li',null,a))),
+        tel('mu big','Call for rates',motelTel,motelTxt),h('p',{class:'ch-em'},'Golf within half a mile · Two casinos within five miles')))); };
   const out=h('p',{class:'ch-out',hidden:'',role:'status'});
   const form=h('form',{class:'ch-form','data-hearth-form':'catering','data-hearth-thanks':'Thanks, we will call you back soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the restaurant’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
-  [['name','Name *','text','name'],['phone','Phone *','tel','tel'],['email','Email *','email','email'],['date','Event date *','date'],['guests','Guest count *','number'],['message','Tell us about your event *','textarea']].forEach(fl=>{ const id='ch-f-'+fl[0]; form.append(h('div',{class:'ch-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off',min:fl[2]==='number'?'1':null}))); });
+  [['name','Name *','text','name'],['phone','Phone *','tel','tel'],['email','Email *','email','email'],['date','Event date *','date'],['guests','Guest count *','number'],['message','Tell us about your event *','textarea']].forEach(fl=>{ const id='ch-f-'+fl[0]; form.append(h('div',{class:'ch-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'2'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off',min:fl[2]==='number'?'1':null}))); });
   form.append(h('label',{class:'ch-opt'},h('input',{type:'checkbox',name:'optin'}),h('span',null,'Send me news and specials from Country Heights (optional).')),h('div',{class:'ch-send'},h('button',{type:'submit',class:'ch-btn mu'},'Send request'),h('p',null,'We’ll call you to discuss availability.')),out);
-  P.banquets=()=>h('div',{class:'ch-pg'},compact(),
+  P.banquets=()=>h('div',{class:'ch-pg'},interior(),
     h('div',{class:'ch-two ch-ban'},
-      h('section',{class:'ch-banl'},h('h2',{class:'ch-script'},'Parties & Banquets'),orn(),h('p',{class:'ch-lead'},'Groups of 15 or more.'),
-        h('ul',{class:'ch-occ'},['Rehearsal dinners','Anniversary parties','Company dinners and meetings','Christmas and birthday parties','Family get-togethers','Bus tours'].map(o=>h('li',null,o))),tel('mu big','Call '+C.phoneTxt,C.tel)),
-      h('section',{class:'ch-banr'},h('h2',{class:'ch-h2'},'Plan your event'),form)));
+      h('section',{class:'ch-banl'},h('h2',{class:'ch-h2'},'Parties & Banquets'),orn(),h('p',{class:'ch-lead'},'Groups of 15 or more are welcome.'),
+        h('ul',{class:'ch-occ'},['Rehearsal dinners','Anniversary parties','Company dinners and meetings','Christmas and birthday parties','Family get-togethers','Bus tours'].map(o=>h('li',null,o))),
+        h('figure',{class:'ch-banpic'},h('img',{src:(x.banquetPhoto&&typeof okUrl==='function'&&okUrl(x.banquetPhoto))||'/demo/img/countryheights/ch1.jpg',alt:(x.banquetPhoto?'The Country Heights banquet room':'Sautéed shrimp with parsley'),loading:'lazy',decoding:'async'}),h('figcaption',null,x.banquetPhoto?'Our banquet room':'From the Country Heights kitchen')),
+        tel('mu big','Call '+C.phoneTxt,C.tel)),
+      h('section',{class:'ch-banr'},h('h2',{class:'ch-h2'},'Plan Your Event'),orn(),form)));
   const chQ=encodeURIComponent(['Country Heights Supper Club & Motor Inn',C.addr,'Hazel Green, WI 53811'].filter(Boolean).join(', '));
-  P.directions=()=>h('div',{class:'ch-pg'},mid(true),
+  P.directions=()=>h('div',{class:'ch-pg'},interior(),
     h('div',{class:'ch-two ch-dir'},
       h('section',{class:'ch-dirl'},h('h2',{class:'ch-h2'},'Visit Country Heights'),orn(),h('address',{class:'ch-addr'},h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),
         h('dl',{class:'ch-pn'},h('div',null,h('dt',null,'Supper Club'),h('dd',null,C.tel?h('a',{href:C.tel},C.phoneTxt):C.phoneTxt)),h('div',null,h('dt',null,'Motor Inn'),h('dd',null,motelTel?h('a',{href:motelTel},motelTxt):motelTxt))),
@@ -15647,20 +15657,17 @@ function countryheights(C){
         h('p',{class:'ch-em'},'Motel front desk open 24 hours.'),h('a',{class:'ch-fb',href:CH_FB,target:'_blank',rel:'noopener'},'Follow us on Facebook')),
       h('section',{class:'ch-mapw'},h('iframe',{src:'https://www.google.com/maps?q='+chQ+'&output=embed',title:'Map to Country Heights Supper Club and Motor Inn',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
         h('a',{class:'ch-btn mu sm',href:'https://www.google.com/maps/dir/?api=1&destination='+chQ,target:'_blank',rel:'noopener'},'Get directions'))));
-  function mid(photo){ return h('div',{class:'ch-midw'},h('section',{class:'ch-bighd ch-mid'+(photo?'':' ctr')},h('div',{class:'ch-bigl'},h('a',{class:'ch-logo',href:'#home',onclick:go('home')},'Country Heights'),h('p',{class:'ch-sub'},'Supper Club & Motor Inn'),orn(),h('p',{class:'ch-town'},'Hazel Green, Wisconsin'),
-      photo?h('div',{class:'ch-cta'},h('a',{class:'ch-btn mu',href:'#menu',onclick:go('menu')},'Dinner Menu'),tel('ln','Call the Motel',motelTel)):null),
-    photo?h('figure',{class:'ch-bigr'},h('img',{src:'/demo/img/countryheights/ch-sign.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'780',height:'600',decoding:'async'})):null),phones()); }
-  function compact(){ return h('header',{class:'ch-cmp'},h('a',{class:'ch-clogo',href:'#home',onclick:go('home')},'Country Heights'),h('span',null,'Supper Club & Motor Inn · Hazel Green, Wisconsin'),phones()); }
+  function interior(){ return h('div',{class:'ch-midw'},h('header',{class:'ch-ih'},h('a',{class:'ch-logo',href:'#home',onclick:go('home')},'Country Heights'),h('p',{class:'ch-isub'},h('span',null,'Supper Club & Motor Inn'),h('i'),h('em',null,'Hazel Green, Wisconsin'))),phones()); }
   /* shell */
   const NAV=[['menu','Dinner Menu'],['specials','Specials'],['inn','Motor Inn'],['banquets','Banquets'],['directions','Directions']];
   const main=h('main',{class:'ch-main',id:'ch-main',tabindex:'-1'});
   const navEl=h('header',{class:'ch-nav'},h('a',{class:'ch-brand',href:'#home',onclick:go('home'),'aria-label':name+' home'},h('img',{src:'/demo/img/countryheights/ch-crest.jpg',alt:'',width:'120',height:'120'})),h('i',{class:'ch-nl','aria-hidden':'true'}),
     h('nav',{class:'ch-links','aria-label':'Main'},NAV.map(l=>h('a',{href:'#'+l[0],'data-p':l[0],onclick:go(l[0])},l[1]))));
-  const foot=h('footer',{class:'ch-foot'},h('div',{class:'ch-fc'},h('b',null,'Dinner Hours'),hoursBlock()),h('div',{class:'ch-fc'},h('b',null,'Visit Us'),h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),h('div',{class:'ch-fc ch-fd'},h('a',{class:'ch-btn mu sm',href:'#directions',onclick:go('directions')},'Get Directions')));
+  const foot=h('footer',{class:'ch-foot'},h('div',{class:'ch-fc'},h('b',null,'Dinner Hours'),hoursBlock()),h('div',{class:'ch-fc'},h('b',null,'Visit Us'),h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),h('div',{class:'ch-fc ch-fd'},h('a',{class:'ch-btn mu sm',href:'#directions',onclick:go('directions')},'Get Directions')),h('p',{class:'ch-fslim'},name+' · '+addrLine(C)));
   const root=h('div',{class:'ch'},navEl,main,foot);
   function go(p){ return e=>{ e.preventDefault(); if(location.hash!=='#'+p) location.hash=p; else show(); }; }
   function show(){ let p=(location.hash||'').replace('#',''); if(!P[p]) p='home';
-    navEl.querySelectorAll('.ch-links a').forEach(a=>{ const on=a.dataset.p===p; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    navEl.querySelector('.ch-brand').classList.toggle('on',p==='home'); navEl.querySelectorAll('.ch-links a').forEach(a=>{ const on=a.dataset.p===p; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     root.dataset.page=p; main.replaceChildren(P[p]()); main.scrollTop=0; scrollTo(0,0);
     if(!RM){ main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
     document.title=({home:'',menu:'Dinner Menu | ',specials:'Nightly Specials | ',inn:'Motor Inn | ',banquets:'Parties & Banquets | ',directions:'Hours & Directions | '})[p]+name+' | Hazel Green, WI'; }
