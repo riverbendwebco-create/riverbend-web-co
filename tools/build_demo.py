@@ -6433,6 +6433,10 @@ a.by-addr:hover span{text-decoration:underline}
   .by-loc-grid .by-map{padding:0}
   .by-loc-grid .by-map .mapbox{min-height:240px}
 }
+@media(max-width:700px){.dr-mid{padding:28px 0 36px}.dr-hb2{font-size:24px;margin-bottom:10px}.dr-chips{display:none}.dr-eatw .dr-kick{margin-bottom:6px}
+.dr-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible;padding:0 0 10px}
+.dr-tabs button{padding:0 2px;min-height:40px;font-size:13.5px;line-height:1.1;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center}
+.dr-panel{padding:12px 14px}.dr-pw{font-size:15px;margin-bottom:8px}.dr-dl{gap:7px}.dr-dl dt{font-size:10.5px;letter-spacing:.12em}.dr-dl dd{font-size:14px;line-height:1.35;margin-top:1px}.dr-pc{font-size:13px;margin-top:8px;padding-top:8px}.dr-fine{font-size:12.5px;margin-top:10px}}
 @media (max-width:600px){
   .by-pill .sep{display:none}
   .by-hero .by-kick{letter-spacing:.1em;font-size:.68rem}
