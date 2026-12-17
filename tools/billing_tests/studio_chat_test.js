@@ -49,5 +49,7 @@ r=S(Object.assign({action:'studio_chat',token:O,messages:[{role:'me',text:'move 
 const gb=S({action:'calls_get',token:K,id:bravo,today:T.today,hm:T.hm}).call;
 ok('Same permission checks as the buttons (lead assigned to Pat is not changed by Owen)',r.ok&&r.changed.length===0&&!(gb.follow&&gb.follow.date==='2026-12-20'));
 ok('Not signed in is refused',S(Object.assign({action:'studio_chat',messages:[{role:'me',text:'hi'}]},T)).error==='auth');
-script=[res(429,{error:{message:'quota'}})]; r=S(Object.assign({action:'studio_chat',token:K,messages:[{role:'me',text:'hi'}]},T)); ok('Free-plan limit hit: friendly message',r.error==='busy');
+script=[1,2,3,4,5].map(()=>res(429,{error:{message:'quota'}})); r=S(Object.assign({action:'studio_chat',token:K,messages:[{role:'me',text:'hi'}]},T)); ok('Free-plan limit hit: friendly message',r.error==='busy');
+script=[res(503,{error:{message:'overloaded'}}),txt('Hello there.')]; r=S(Object.assign({action:'studio_chat',token:K,messages:[{role:'me',text:'hi'}]},T)); ok('Overloaded model: falls over to the next model and answers',r.ok&&r.reply==='Hello there.');
 const PASS=R.filter(r=>r.c).length; R.forEach(r=>console.log((r.c?'PASS ':'FAIL ')+r.n+(r.c?'':' :: '+r.i))); console.log(PASS+'/'+R.length+' passed'); if(PASS!==R.length) process.exit(1);
+
