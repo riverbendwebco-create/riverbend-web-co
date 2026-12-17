@@ -3676,7 +3676,7 @@ function countryheights(C){
       h('figure',{class:'ch-bigr'},h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'}))),
     phones(),
     h('div',{class:'ch-cols'},
-      h('section',{class:'ch-col'},h('h3',null,'Nightly Specials'),h('ul',{class:'ch-mini'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',null,s[0].slice(0,3)),h('span',null,s[1]),h('em',null,s[2])))),h('a',{class:'ch-more',href:'#specials',onclick:go('specials')},'All specials')),
+      h('section',{class:'ch-col'},h('h3',null,'Nightly Specials'),h('ul',{class:'ch-mini'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',null,s[0].slice(0,3)),h('span',null,s[1]),h('i',{'aria-hidden':'true'}),h('em',null,s[2])))),h('a',{class:'ch-more',href:'#specials',onclick:go('specials')},'All specials')),
       h('section',{class:'ch-col'},h('h3',null,'The Motor Inn'),h('p',null,'24 rooms with one or two queen beds. Front desk open 24 hours, pets welcome, free internet and free coffee.'),h('p',null,'A 9-hole golf course is within a half mile and two casinos are within five miles.'),h('a',{class:'ch-more',href:'#inn',onclick:go('inn')},'See the Motor Inn')),
       h('section',{class:'ch-col'},h('h3',null,'Parties & Banquets'),h('p',null,'Groups of 15 or more. Rehearsal dinners, anniversary and holiday parties, company dinners and bus tours.'),h('p',null,'Tell us the date and headcount and we will call you back.'),h('a',{class:'ch-more',href:'#banquets',onclick:go('banquets')},'Plan your event'))));
   P.specials=()=>h('div',{class:'ch-pg'},mid(true),
@@ -3696,11 +3696,12 @@ function countryheights(C){
     return h('div',{class:'ch-pg chm'},mid(true),ribbon('Dinner Menu'),h('div',{class:'ch-menu'},side,pane),
       h('p',{class:'ch-foot2'},'Dinners include the salad bar, soup, rolls and choice of potato or steamed vegetables. Blackening $3 extra. 3% card service charge and 20% gratuity for tables of 8 or more. Prices are from the 2026 menu. Not responsible for steaks well done. Consuming raw or undercooked foods may increase your risk of foodborne illness.')); };
   const amen=['Free internet','Cable TV with ESPN','Pet friendly','Free coffee & ice','Parking for boats & semis','Weekly & monthly rates'];
-  P.inn=()=>h('div',{class:'ch-pg'},mid(false),ribbon('The Motor Inn'),
-    h('div',{class:'ch-two ch-inn'},h('figure',{class:'ch-photo'},h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'}),h('figcaption',null,'A short walk to supper.')),
-      h('section',null,h('p',{class:'ch-lead'},'24 rooms with one or two queen beds. Front desk open 24 hours.'),
-        h('ul',{class:'ch-amen'},amen.map(a=>{ const ck=h('span',{class:'ck','aria-hidden':'true'}); ck.innerHTML='<svg viewBox="0 0 20 20"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>'; return h('li',null,ck,a); })),
-        tel('mu big','Call for rates',motelTel,motelTxt),h('p',{class:'ch-em'},'Golf within half a mile · Two casinos within five miles'),h('p',{class:'ch-note'},'Rates are not listed online yet. Call the front desk.'))));
+  P.inn=()=>{ const ph=x.motelPhoto&&typeof okUrl==='function'&&okUrl(x.motelPhoto)?x.motelPhoto:'';
+    return h('div',{class:'ch-pg'},mid(false),
+    h('section',{class:'ch-innb'},h('h2',{class:'ch-h2'},'The Motor Inn'),ph?h('figure',{class:'ch-innpic'},h('img',{src:ph,alt:'The Country Heights Motor Inn',loading:'lazy',decoding:'async'})):null,
+      h('p',{class:'ch-lead'},'24 rooms with one or two queen beds. Front desk open 24 hours.'),
+      h('ul',{class:'ch-amen'},amen.map(a=>h('li',null,a))),
+      tel('mu big','Call for rates',motelTel,motelTxt),h('p',{class:'ch-em'},'Golf within half a mile · Two casinos within five miles'))); };
   const out=h('p',{class:'ch-out',hidden:'',role:'status'});
   const form=h('form',{class:'ch-form','data-hearth-form':'catering','data-hearth-thanks':'Thanks, we will call you back soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the restaurant’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
   [['name','Name *','text','name'],['phone','Phone *','tel','tel'],['email','Email *','email','email'],['date','Event date *','date'],['guests','Guest count *','number'],['message','Tell us about your event *','textarea']].forEach(fl=>{ const id='ch-f-'+fl[0]; form.append(h('div',{class:'ch-f f-'+fl[0]},h('label',{for:id},fl[1]),fl[2]==='textarea'?h('textarea',{id,name:fl[0],rows:'3'}):h('input',{id,name:fl[0],type:fl[2],autocomplete:fl[3]||'off',min:fl[2]==='number'?'1':null}))); });
