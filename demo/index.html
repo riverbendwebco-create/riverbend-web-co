@@ -2762,7 +2762,7 @@ body.t-ch{background:#F3E6CB;margin:0}
 /* footer bar */
 .ch-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;background:var(--grain),linear-gradient(180deg,#432818,#2D180F);border-top:3px solid var(--go);color:#F6EAD2;padding:8px var(--px) calc(8px + var(--rb));align-items:start}
 .ch-fc{display:flex;flex-direction:column;text-align:center;font-size:1.22rem;line-height:1.35;padding:0 20px;border-right:2px solid var(--go)}.ch-fc:last-child{border-right:0}.ch-fc>b{font-family:var(--hf);color:var(--go2);text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;margin-bottom:3px}.ch-fh{display:flex;flex-direction:column}.ch-fh b{font-weight:600}
-.ch-fd{align-self:stretch;align-items:center;justify-content:center;border-right:0}.ch-fslim{display:none;grid-column:1/-1;text-align:center;margin:0;font-size:1.1rem;font-style:italic}.ch[data-page=directions] .ch-fc{display:none}.ch[data-page=directions] .ch-fslim{display:block}.ch[data-page=directions] .ch-foot{grid-template-columns:1fr;padding:12px var(--px)}.ch-foot .ch-btn.mu{background:var(--mr);color:#fff;font-size:1.2rem;min-height:48px;padding:8px 30px}.ch-foot .ch-btn.mu:hover{background:#9A1824}
+.ch-fd{align-self:stretch;align-items:center;justify-content:center;border-right:0}.ch-fslim{display:none;grid-column:1/-1;text-align:center;margin:0;font-size:1.1rem;font-style:italic}.ch[data-page=directions] .ch-fc{display:none}.ch[data-page=directions] .ch-fslim{display:block}.ch[data-page=directions] .ch-foot{grid-template-columns:1fr;padding:12px var(--px) calc(12px + var(--rb))}.ch-foot .ch-btn.mu{background:var(--mr);color:#fff;font-size:1.2rem;min-height:48px;padding:8px 30px}.ch-foot .ch-btn.mu:hover{background:#9A1824}
 /* tablet and phone: pages stack and scroll */
 @media (max-width:860px){
   .ch-nav{padding:0 10px;gap:8px;min-height:54px}.ch-nl{display:none}.ch-brand{width:40px;height:40px}
@@ -15652,15 +15652,15 @@ function countryheights(C){
   const chQ=encodeURIComponent(['Country Heights Supper Club & Motor Inn',C.addr,'Hazel Green, WI 53811'].filter(Boolean).join(', '));
   P.directions=()=>h('div',{class:'ch-pg'},interior(),
     h('div',{class:'ch-two ch-dir'},
-      h('section',{class:'ch-dirl'},h('h2',{class:'ch-h2'},'Visit Country Heights'),orn(),h('address',{class:'ch-addr'},h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),
-        h('dl',{class:'ch-pn'},h('div',null,h('dt',null,'Supper Club'),h('dd',null,C.tel?h('a',{href:C.tel},C.phoneTxt):C.phoneTxt)),h('div',null,h('dt',null,'Motor Inn'),h('dd',null,motelTel?h('a',{href:motelTel},motelTxt):motelTxt))),
+      h('section',{class:'ch-dirl'},h('h2',{class:'ch-h2'},'Contact Us'),orn(),h('address',{class:'ch-addr'},h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),
+        h('dl',{class:'ch-pn'},h('div',null,h('dt',null,'Supper Club'),h('dd',null,C.tel?h('a',{href:C.tel},C.phoneTxt):C.phoneTxt)),h('div',null,h('dt',null,'Motor Inn'),h('dd',null,motelTel?h('a',{href:motelTel},motelTxt):motelTxt)),h('div',null,h('dt',null,'Fax'),h('dd',null,x.fax||'(608) 748-5218'))),
         h('h3',{class:'ch-h3'},'Dinner Hours'),h('table',{class:'ch-hrs'},h('tbody',null,hrsLines.map(l=>h('tr',null,h('th',{scope:'row'},l.d),h('td',null,l.v))))),
         h('p',{class:'ch-em'},'Motel front desk open 24 hours.'),h('a',{class:'ch-fb',href:CH_FB,target:'_blank',rel:'noopener'},'Follow us on Facebook')),
       h('section',{class:'ch-mapw'},h('iframe',{src:'https://www.google.com/maps?q='+chQ+'&output=embed',title:'Map to Country Heights Supper Club and Motor Inn',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
         h('a',{class:'ch-btn mu sm',href:'https://www.google.com/maps/dir/?api=1&destination='+chQ,target:'_blank',rel:'noopener'},'Get directions'))));
   function interior(){ return h('div',{class:'ch-midw'},h('header',{class:'ch-ih'},h('a',{class:'ch-logo',href:'#home',onclick:go('home')},'Country Heights'),h('p',{class:'ch-isub'},h('span',null,'Supper Club & Motor Inn'),h('i'),h('em',null,'Hazel Green, Wisconsin'))),phones()); }
   /* shell */
-  const NAV=[['menu','Dinner Menu'],['specials','Specials'],['inn','Motor Inn'],['banquets','Banquets'],['directions','Directions']];
+  const NAV=[['menu','Dinner Menu'],['specials','Specials'],['inn','Motor Inn'],['banquets','Banquets'],['directions','Contact Us']];
   const main=h('main',{class:'ch-main',id:'ch-main',tabindex:'-1'});
   const navEl=h('header',{class:'ch-nav'},h('a',{class:'ch-brand',href:'#home',onclick:go('home'),'aria-label':name+' home'},h('img',{src:'/demo/img/countryheights/ch-crest.jpg',alt:'',width:'120',height:'120'})),h('i',{class:'ch-nl','aria-hidden':'true'}),
     h('nav',{class:'ch-links','aria-label':'Main'},NAV.map(l=>h('a',{href:'#'+l[0],'data-p':l[0],onclick:go(l[0])},l[1]))));
@@ -15671,7 +15671,7 @@ function countryheights(C){
     navEl.querySelector('.ch-brand').classList.toggle('on',p==='home'); navEl.querySelectorAll('.ch-links a').forEach(a=>{ const on=a.dataset.p===p; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     root.dataset.page=p; main.replaceChildren(P[p]()); main.scrollTop=0; scrollTo(0,0); try{ fit(); }catch(e){}
     if(!RM){ main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
-    document.title=({home:'',menu:'Dinner Menu | ',specials:'Nightly Specials | ',inn:'Motor Inn | ',banquets:'Parties & Banquets | ',directions:'Hours & Directions | '})[p]+name+' | Hazel Green, WI'; }
+    document.title=({home:'',menu:'Dinner Menu | ',specials:'Nightly Specials | ',inn:'Motor Inn | ',banquets:'Parties & Banquets | ',directions:'Contact Us | '})[p]+name+' | Hazel Green, WI'; }
   addEventListener('hashchange',show); show();
   /* on tall screens, scale the page up to fill the window instead of leaving empty space */
   const fit=()=>{ const b=document.querySelector('.rb-bar'); root.style.setProperty('--rb',(b?b.offsetHeight:0)+'px');
@@ -15681,6 +15681,7 @@ function countryheights(C){
     root.classList.add('meas'); let z=1;
     const target=innerHeight-navEl.getBoundingClientRect().height-foot.getBoundingClientRect().height;
     for(let i=0;i<4;i++){ root.style.setProperty('--px',Math.max(40,(innerWidth/z-1400)/2)+'px'); main.style.zoom=z; const hgt=main.getBoundingClientRect().height; if(!hgt) break; z=Math.max(1,Math.min(1.4,z*target/hgt)); }
+    for(let i=0;i<3;i++){ root.style.setProperty('--px',Math.max(40,(innerWidth/z-1400)/2)+'px'); main.style.zoom=z; const hgt=main.getBoundingClientRect().height; if(hgt<=target+1||z<=1) break; z=Math.max(1,z*(target-2)/hgt); }
     root.style.setProperty('--px',Math.max(40,(innerWidth/z-1400)/2)+'px'); main.style.zoom=z>1.02?z:1; root.classList.remove('meas'); };
   addEventListener('resize',fit); setTimeout(fit,0); setTimeout(fit,600);
   return root;
