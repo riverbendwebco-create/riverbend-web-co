@@ -3663,7 +3663,7 @@ function countryheights(C){
   /* hours as "Tue-Thu 4:30pm - 8pm" groups */
   const SH=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], fmtH=t=>String(t||'Closed').replace(/:00/g,'').replace(/\s*-\s*/,' – ');
   const hg=[]; [6,0,1,2,3,4,5].forEach(i=>{ const v=fmtH(C.hours[i]), l=hg[hg.length-1]; if(l&&l.v===v) l.e=i; else hg.push({v,s:i,e:i}); });
-  const hrsLines=hg.map(g=>({d:g.s===g.e?SH[g.s]:SH[g.s]+'–'+SH[g.e],v:g.v}));
+  const hrsLines=hg.map(g=>({d:g.s===g.e?SH[g.s]:SH[g.s]+'–'+SH[g.e],v:g.v})).sort((a,b)=>(/closed/i.test(a.v)?1:0)-(/closed/i.test(b.v)?1:0));
   const closedDays=hrsLines.filter(l=>/closed/i.test(l.v)).map(l=>l.d.replace('–',' & ')).join(' & ');
   const openLines=hrsLines.filter(l=>!/closed/i.test(l.v));
   const hoursBlock=()=>h('div',{class:'ch-fh'},openLines.map(l=>h('span',null,h('b',null,l.d),' '+l.v)),closedDays?h('span',null,'Closed '+closedDays):null);
@@ -3679,7 +3679,7 @@ function countryheights(C){
       h('section',{class:'ch-col'},h('h3',null,'Nightly Specials'),h('ul',{class:'ch-mini'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',null,s[0].slice(0,3)),h('span',null,s[1]),h('em',null,s[2])))),h('a',{class:'ch-more',href:'#specials',onclick:go('specials')},'All specials')),
       h('section',{class:'ch-col'},h('h3',null,'The Motor Inn'),h('p',null,'24 rooms with one or two queen beds. Front desk open 24 hours, pets welcome, free internet and free coffee.'),h('p',null,'A 9-hole golf course is within a half mile and two casinos are within five miles.'),h('a',{class:'ch-more',href:'#inn',onclick:go('inn')},'See the Motor Inn')),
       h('section',{class:'ch-col'},h('h3',null,'Parties & Banquets'),h('p',null,'Groups of 15 or more. Rehearsal dinners, anniversary and holiday parties, company dinners and bus tours.'),h('p',null,'Tell us the date and headcount and we will call you back.'),h('a',{class:'ch-more',href:'#banquets',onclick:go('banquets')},'Plan your event'))));
-  P.specials=()=>h('div',{class:'ch-pg'},compact(),
+  P.specials=()=>h('div',{class:'ch-pg'},mid(true),
     h('div',{class:'ch-two ch-spec'},
       h('section',null,h('h2',{class:'ch-h2'},'Nightly Specials'),orn(),h('ul',{class:'ch-spl'},CH_SPEC.map(s=>h('li',{class:DAYS[ti]===s[0]?'now':''},h('b',{class:'d'},s[0]),h('span',{class:'t'},s[1]),h('i',{class:'dots','aria-hidden':'true'}),h('em',{class:'p'},s[2])))),
         h('p',{class:'ch-note'},DAYS[ti]==='Sunday'||DAYS[ti]==='Monday'?'The supper club is closed Sunday and Monday.':'Tonight is highlighted.')),
@@ -3693,13 +3693,13 @@ function countryheights(C){
       else t[1].forEach(g=>pane.append(h('section',{class:'ch-grp'},t[1].length>1||g[0]!==t[0]?h('h4',{class:'ch-gh'},g[0]):null,g[1]?h('p',{class:'ch-gn'},g[1]):null,h('ul',{class:'ch-cols2'},g[2].map(rowEl)))));
       side.querySelectorAll('button').forEach((b,i)=>{ b.className=i===menuIx?'on':''; b.setAttribute('aria-pressed',i===menuIx); }); pane.scrollTop=0; };
     TABS.forEach((t,i)=>side.append(h('button',{type:'button',onclick:()=>{ menuIx=i; draw(); }},t[0]))); draw();
-    return h('div',{class:'ch-pg'},compact(),ribbon('Dinner Menu'),h('div',{class:'ch-menu'},side,pane),
+    return h('div',{class:'ch-pg chm'},mid(true),ribbon('Dinner Menu'),h('div',{class:'ch-menu'},side,pane),
       h('p',{class:'ch-foot2'},'Dinners include the salad bar, soup, rolls and choice of potato or steamed vegetables. Blackening $3 extra. 3% card service charge and 20% gratuity for tables of 8 or more. Prices are from the 2026 menu. Not responsible for steaks well done. Consuming raw or undercooked foods may increase your risk of foodborne illness.')); };
   const amen=['Free internet','Cable TV with ESPN','Pet friendly','Free coffee & ice','Parking for boats & semis','Weekly & monthly rates'];
-  P.inn=()=>h('div',{class:'ch-pg'},compact(),ribbon('The Motor Inn'),
+  P.inn=()=>h('div',{class:'ch-pg'},mid(false),ribbon('The Motor Inn'),
     h('div',{class:'ch-two ch-inn'},h('figure',{class:'ch-photo'},h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'}),h('figcaption',null,'A short walk to supper.')),
-      h('section',null,h('h2',{class:'ch-h2'},'The Motor Inn'),h('p',{class:'ch-lead'},'24 rooms with one or two queen beds. Front desk open 24 hours.'),
-        h('ul',{class:'ch-amen'},amen.map(a=>h('li',null,h('svg',{viewBox:'0 0 20 20','aria-hidden':'true'},h('path',{d:'M3 10.5l4.5 4.5L17 5',fill:'none',stroke:'currentColor','stroke-width':'2.4'})),a))),
+      h('section',null,h('p',{class:'ch-lead'},'24 rooms with one or two queen beds. Front desk open 24 hours.'),
+        h('ul',{class:'ch-amen'},amen.map(a=>{ const ck=h('span',{class:'ck','aria-hidden':'true'}); ck.innerHTML='<svg viewBox="0 0 20 20"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>'; return h('li',null,ck,a); })),
         tel('mu big','Call for rates',motelTel,motelTxt),h('p',{class:'ch-em'},'Golf within half a mile · Two casinos within five miles'),h('p',{class:'ch-note'},'Rates are not listed online yet. Call the front desk.'))));
   const out=h('p',{class:'ch-out',hidden:'',role:'status'});
   const form=h('form',{class:'ch-form','data-hearth-form':'catering','data-hearth-thanks':'Thanks, we will call you back soon.',novalidate:'',onsubmit:e=>{ if(HEARTH) return; e.preventDefault(); out.hidden=false; out.textContent='This form connects to the restaurant’s inbox when the site goes live. For now, please call '+C.phoneTxt+'.'; }});
@@ -3711,7 +3711,7 @@ function countryheights(C){
         h('ul',{class:'ch-occ'},['Rehearsal dinners','Anniversary parties','Company dinners and meetings','Christmas and birthday parties','Family get-togethers','Bus tours'].map(o=>h('li',null,o))),tel('mu big','Call '+C.phoneTxt,C.tel)),
       h('section',{class:'ch-banr'},h('h2',{class:'ch-h2'},'Plan your event'),form)));
   const chQ=encodeURIComponent(['Country Heights Supper Club & Motor Inn',C.addr,'Hazel Green, WI 53811'].filter(Boolean).join(', '));
-  P.directions=()=>h('div',{class:'ch-pg'},compact(),
+  P.directions=()=>h('div',{class:'ch-pg'},mid(true),
     h('div',{class:'ch-two ch-dir'},
       h('section',{class:'ch-dirl'},h('h2',{class:'ch-h2'},'Visit Country Heights'),orn(),h('address',{class:'ch-addr'},h('span',null,C.addr),h('span',null,'Hazel Green, WI 53811')),
         h('dl',{class:'ch-pn'},h('div',null,h('dt',null,'Supper Club'),h('dd',null,C.tel?h('a',{href:C.tel},C.phoneTxt):C.phoneTxt)),h('div',null,h('dt',null,'Motor Inn'),h('dd',null,motelTel?h('a',{href:motelTel},motelTxt):motelTxt))),
@@ -3719,6 +3719,9 @@ function countryheights(C){
         h('p',{class:'ch-em'},'Motel front desk open 24 hours.'),h('a',{class:'ch-fb',href:CH_FB,target:'_blank',rel:'noopener'},'Follow us on Facebook')),
       h('section',{class:'ch-mapw'},h('iframe',{src:'https://www.google.com/maps?q='+chQ+'&output=embed',title:'Map to Country Heights Supper Club and Motor Inn',loading:'lazy',referrerpolicy:'no-referrer-when-downgrade'}),
         h('a',{class:'ch-btn mu sm',href:'https://www.google.com/maps/dir/?api=1&destination='+chQ,target:'_blank',rel:'noopener'},'Get directions'))));
+  function mid(photo){ return h('div',{class:'ch-midw'},h('section',{class:'ch-bighd ch-mid'+(photo?'':' ctr')},h('div',{class:'ch-bigl'},h('a',{class:'ch-logo',href:'#home',onclick:go('home')},'Country Heights'),h('p',{class:'ch-sub'},'Supper Club & Motor Inn'),orn(),h('p',{class:'ch-town'},'Hazel Green, Wisconsin'),
+      photo?h('div',{class:'ch-cta'},h('a',{class:'ch-btn mu',href:'#menu',onclick:go('menu')},'Dinner Menu'),tel('ln','Call the Motel',motelTel)):null),
+    photo?h('figure',{class:'ch-bigr'},h('img',{src:'/demo/img/countryheights/ch3.jpg',alt:'The Country Heights Supper Club and Motor Inn sign',width:'929',height:'929',decoding:'async'})):null),phones()); }
   function compact(){ return h('header',{class:'ch-cmp'},h('a',{class:'ch-clogo',href:'#home',onclick:go('home')},'Country Heights'),h('span',null,'Supper Club & Motor Inn · Hazel Green, Wisconsin'),phones()); }
   /* shell */
   const NAV=[['menu','Dinner Menu'],['specials','Specials'],['inn','Motor Inn'],['banquets','Banquets'],['directions','Directions']];
