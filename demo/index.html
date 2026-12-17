@@ -2779,6 +2779,14 @@ body.t-ch{background:#F3E6CB;margin:0}
   .ch-feat img{height:200px}.ch-feat figure{max-height:none}.ch-mapw iframe{height:300px}
   .ch-foot{grid-template-columns:1fr;padding:14px 16px calc(14px + var(--rb));gap:12px}.ch-fc{border-right:0;border-bottom:2px solid var(--go);padding:0 0 12px}.ch-fc:last-child{border:0;padding:0}.ch-fd{padding:0;align-items:center}
 }
+@media (max-width:860px){
+  .ch-main,.ch-pg,.ch-col,.ch-two>*,.ch-inn2>*{min-width:0}.ch-cols{grid-template-columns:minmax(0,1fr)}
+  .ch-mini li{flex-wrap:wrap;gap:0 8px}.ch-mini li span{white-space:normal;flex:1 1 0;min-width:0}.ch-mini li i{display:none}.ch-mini li em{margin-left:auto}
+  .ch-fd{border-bottom:0!important}.ch-foot{padding:14px 16px calc(6px + var(--rb))!important;gap:10px}.ch-fc{padding-bottom:10px}
+  .ch-links{overflow:visible;justify-content:space-between;flex:1;gap:0}.ch-links a{font-size:clamp(.72rem,3.1vw,1rem);padding:6px 5px;margin:0;border-width:1px}.ch-links a+a::before{display:none}
+  .ch-nav{gap:6px;padding:0 8px}.ch-brand{width:34px;height:34px}
+}
+@media (max-width:520px){.ch-brand{display:none}.ch-nav{padding:0 6px}}
 @media (prefers-reduced-motion:reduce){.ch-main.in .ch-pg{animation:none}}
 /* ===== Marketing: Niko's theme ===== */
 .mk-nikos{font-family:'Barlow',system-ui,sans-serif;background:#050505;color:#fff;font-weight:500}
