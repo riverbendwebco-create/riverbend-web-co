@@ -1326,7 +1326,7 @@ function applyPref(){
 function isLater(d){ const s=stOf(d); if(s==='Won'||s==='Lost'||!d._fu||!d._fu.date) return false; const t=new Date(); t.setDate(t.getDate()+7);
   const lim=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); return d._fu.date>lim; }
 const inWs=(d,ws,mode)=>{ const s=stOf(d);
-  if(ws==='all') return true;
+  if(ws==='all') return s!=='Lost'||FILT.status==='Lost';
   if(ws==='later') return isLater(d);
   if(ws==='active') return mode==='pipe'?true:s!=='Won'&&s!=='Lost'&&!isLater(d);
   if(ws==='allx') return s!=='Lost';
@@ -1379,12 +1379,12 @@ function renderSide(){
 }
 function statDefs(){
   const c=k=>demos.filter(d=>stOf(d)===k).length;
-  return [['total','Total Demos',demos.length,'tot',()=>{ PREF.ws='all'; FILT.status=''; }],
+  return [['total','Total Demos',demos.filter(d=>stOf(d)!=='Lost').length,'tot',()=>{ PREF.ws='all'; FILT.status=''; }],
     ['active','Active Demos',demos.filter(d=>inWs(d,'active','list')).length,'act',()=>{ PREF.ws='active'; FILT.status=''; }],
     ['Ready','Ready to Pitch',c('Ready'),'Ready',()=>{ PREF.ws='all'; FILT.status='Ready'; }],
     ['Pitched','Pitched',c('Pitched'),'Pitched',()=>{ PREF.ws='all'; FILT.status='Pitched'; }],
     ['Won','Won',c('Won'),'Won',()=>{ PREF.ws='all'; FILT.status='Won'; }],
-    ['Lost','Lost',c('Lost'),'Lost',()=>{ PREF.ws='all'; FILT.status='Lost'; }]];
+    ['Lost','Lost',c('Lost'),'Lost',()=>{ PREF.ws='lost'; FILT.status=''; }]];
 }
 function renderStats(){
   const sel=k=>k==='total'?(PREF.ws==='all'&&!FILT.status):k==='active'?(PREF.ws==='active'&&!FILT.status):(FILT.status===k&&PREF.ws==='all');
