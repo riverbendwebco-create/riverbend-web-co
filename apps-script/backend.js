@@ -4126,7 +4126,12 @@ function agreementToClient_(f, pdf) {
    fills the template, saves the PDF to Drive > Signed Agreements, logs it, emails the client and
    Riverbend, and refuses a second signature. The server never takes prices or wording from the page. */
 var CUSTOM_AGREEMENTS = {
-  'titzes-2026-12-15': { business: "Titze's", version: '2026-12-15 / Rev. 3', url: 'https://' + SITE + '/apps-script/agreement-titzes.html', needle: 'Agreement version: 2026-12-15 / Rev. 3', riverbend: 'Kruz Kitelinger, Owner, December 15, 2026' }
+  'titzes-2026-12-15': { business: "Titze's", version: '2026-12-15 / Rev. 3', url: 'https://' + SITE + '/apps-script/agreement-titzes.html', needle: 'Agreement version: 2026-12-15 / Rev. 3', riverbend: 'Kruz Kitelinger, Owner, December 15, 2026' },
+  /* Website-only agreement with a payment-option choice instead of a marketing choice. Built by tools/custom_agreement.py:
+     keep these prices in step with CLIENTS there (the server never takes prices from the page). */
+  'bigbills-2026-12-16': { business: "Big Bill's", dba: "Big Bill's Sandwich Shop and Coffee Bar", version: '2026-12-16 / BB Rev. 1', url: 'https://' + SITE + '/apps-script/agreement-bigbills.html', needle: 'Agreement version: 2026-12-16 / BB Rev. 1', riverbend: 'Kruz Kitelinger, Owner, December 16, 2026',
+    plans: { zero: '$0 down: $139/month, 12-month minimum', upfront: '$250 development fee at signing, then $109/month, 6-month minimum' },
+    next: 'we will send a secure Square link to save a card for the monthly payments' }
 };
 function customAgreementTemplate_(A) {
   var c = CacheService.getScriptCache(), ck = 'rb_cagr_' + A.version.replace(/\W+/g, ''), t = c.get(ck);
@@ -4146,10 +4151,10 @@ function customAgreementStatus_(id) {
 function customAgreement_(d) {
   var id = String(d.id || ''), A = CUSTOM_AGREEMENTS[id];
   if (!A) return { ok: false, error: 'unknown' };
-  var raw = d.fields || {}, f = clean_({ business: raw.business, address: raw.address, email: raw.email, phone: raw.phone, marketing: raw.marketing, signer: raw.signer, title: raw.title, clientTime: raw.clientTime });
+  var raw = d.fields || {}, f = clean_({ business: raw.business, address: raw.address, email: raw.email, phone: raw.phone, marketing: raw.marketing, plan: raw.plan, signer: raw.signer, title: raw.title, clientTime: raw.clientTime });
   var email = unesc_(f.email), digits = unesc_(f.phone).replace(/\D/g, '');
   var sig = String(d.signature || '');
-  if (!f.business || !f.address || !f.signer || !f.title || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || digits.length < 10 || !/^(YES|NO)$/.test(unesc_(f.marketing))) return { ok: false, error: 'missing' };
+  if (!f.business || !f.address || !f.signer || !f.title || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || digits.length < 10 || (A.plans ? !Object.prototype.hasOwnProperty.call(A.plans, unesc_(f.plan || '')) : !/^(YES|NO)$/.test(unesc_(f.marketing)))) return { ok: false, error: 'missing' };
   if (!/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(sig) || sig.length > 700000) return { ok: false, error: 'signature' };
   var P = PropertiesService.getScriptProperties(), lock = LockService.getScriptLock();
   lock.waitLock(15000);
@@ -4157,10 +4162,10 @@ function customAgreement_(d) {
     if (P.getProperty('CA_' + id)) return { ok: false, error: 'signed' };
     var tz = 'America/Chicago', now = new Date();
     var signedAt = Utilities.formatDate(now, tz, 'MMMM d, yyyy h:mm a') + ' Central';
-    var mk = unesc_(f.marketing);
+    var mk = A.plans ? unesc_(f.plan) : unesc_(f.marketing);
     var row = function (k, v) { return v ? '<tr><td>' + k + '</td><td>' + v + '</td></tr>' : ''; };
-    var client = '<table class="kv">' + row('Client legal business name', f.business + ' (doing business as Titze&#39;s)') + row('Business address', f.address) + row('Email for notices and invoices', f.email) + row('Phone', f.phone) +
-      row('Marketing election', mk === 'YES' ? 'YES: add marketing ($49/month)' : 'NO: website service only') + '</table>';
+    var client = '<table class="kv">' + row('Client legal business name', f.business + ' (doing business as ' + (A.dba ? esc_(A.dba) : 'Titze&#39;s') + ')') + row('Business address', f.address) + row('Email for notices and invoices', f.email) + row('Phone', f.phone) +
+      (A.plans ? row('Payment option', esc_(A.plans[mk])) : row('Marketing election', mk === 'YES' ? 'YES: add marketing ($49/month)' : 'NO: website service only')) + '</table>';
     var sigBytes = Utilities.base64Decode(sig.replace(/^data:image\/png;base64,/, ''));
     var sigs = '<table class="kv sig">' + row('Client signature', '<img src="data:image/png;base64,' + Utilities.base64Encode(sigBytes) + '" alt="Signature">') + row('Client signer', f.signer + ', ' + f.title + ', for ' + f.business) +
       row('Signed electronically', signedAt + (d.sigMode === 'type' ? ' (typed signature)' : ' (drawn signature)')) + row('Client device time', f.clientTime ? f.clientTime : '') +
@@ -4175,11 +4180,11 @@ function customAgreement_(d) {
       var ss = ss_(), sh = ss.getSheetByName('Custom Agreements');
       var safe = function (v) { v = unesc_(String(v || '')); return /^[=+\-@]/.test(v) ? "'" + v : v; };
       if (!sh) { sh = ss.insertSheet('Custom Agreements'); sh.appendRow(['Time', 'Agreement', 'Version', 'Business', 'Address', 'Email', 'Phone', 'Marketing', 'Signer', 'Title', 'Signature', 'Client device time', 'PDF']); sh.setFrozenRows(1); sh.getRange(1, 1, 1, 13).setFontWeight('bold'); }
-      sh.appendRow([now, id, A.version, safe(f.business), safe(f.address), safe(email), safe(f.phone), mk, safe(f.signer), safe(f.title), d.sigMode === 'type' ? 'typed' : 'drawn', safe(f.clientTime), fileUrl]);
+      sh.appendRow([now, id, A.version, safe(f.business), safe(f.address), safe(email), safe(f.phone), (A.plans ? A.plans[mk] : mk), safe(f.signer), safe(f.title), d.sigMode === 'type' ? 'typed' : 'drawn', safe(f.clientTime), fileUrl]);
     } catch (e3) { console.error(e3); }
     try {
       MailApp.sendEmail({ to: email, bcc: OWNER_EMAIL, subject: 'Your signed Riverbend Web Co. service agreement (' + unesc_(f.business) + ')', name: 'Riverbend Web Co.',
-        body: 'Hi ' + first_(unesc_(f.signer)) + ',\n\nThank you for choosing Riverbend Web Co. Your signed service agreement is attached for your records.\n\nMarketing: ' + (mk === 'YES' ? 'added ($49/month)' : 'not added') + '\nNext step: we will send a secure Square link to pay the $200 design fee and save a card for the monthly payments.\n\nQuestions? Reply to this email or call (608) 306-0135.\n\nRiverbend Web Co.', attachments: [pdf] });
+        body: 'Hi ' + first_(unesc_(f.signer)) + ',\n\nThank you for choosing Riverbend Web Co. Your signed service agreement is attached for your records.\n\n' + (A.plans ? 'Payment option: ' + A.plans[mk] : 'Marketing: ' + (mk === 'YES' ? 'added ($49/month)' : 'not added')) + '\nNext step: ' + (A.next || 'we will send a secure Square link to pay the $200 design fee and save a card for the monthly payments') + '.\n\nQuestions? Reply to this email or call (608) 306-0135.\n\nRiverbend Web Co.', attachments: [pdf] });
     } catch (e4) { console.error(e4); try { MailApp.sendEmail({ to: OWNER_EMAIL, subject: 'Signed agreement saved, client email failed: ' + unesc_(f.business), body: 'The agreement was signed and saved to Drive, but the copy to ' + email + ' could not be sent.\n' + fileUrl, attachments: [pdf] }); } catch (e5) { console.error(e5); } }
     return { ok: true, name: name, pdf: Utilities.base64Encode(pdf.getBytes()) };
   } finally { lock.releaseLock(); }
