@@ -3739,11 +3739,19 @@ function countryheights(C){
   function go(p){ return e=>{ e.preventDefault(); if(location.hash!=='#'+p) location.hash=p; else show(); }; }
   function show(){ let p=(location.hash||'').replace('#',''); if(!P[p]) p='home';
     navEl.querySelector('.ch-brand').classList.toggle('on',p==='home'); navEl.querySelectorAll('.ch-links a').forEach(a=>{ const on=a.dataset.p===p; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-    root.dataset.page=p; main.replaceChildren(P[p]()); main.scrollTop=0; scrollTo(0,0);
+    root.dataset.page=p; main.replaceChildren(P[p]()); main.scrollTop=0; scrollTo(0,0); try{ fit(); }catch(e){}
     if(!RM){ main.classList.remove('in'); void main.offsetWidth; main.classList.add('in'); }
     document.title=({home:'',menu:'Dinner Menu | ',specials:'Nightly Specials | ',inn:'Motor Inn | ',banquets:'Parties & Banquets | ',directions:'Hours & Directions | '})[p]+name+' | Hazel Green, WI'; }
   addEventListener('hashchange',show); show();
-  const fit=()=>{ const b=document.querySelector('.rb-bar'); root.style.setProperty('--rb',(b?b.offsetHeight:0)+'px'); };
+  /* on tall screens, scale the page up to fill the window instead of leaving empty space */
+  const fit=()=>{ const b=document.querySelector('.rb-bar'); root.style.setProperty('--rb',(b?b.offsetHeight:0)+'px');
+    if(!('zoom' in document.documentElement.style)) return;
+    main.style.zoom=1; root.style.setProperty('--px','40px');
+    if(innerWidth<=1000){ return; }
+    root.classList.add('meas'); let z=1;
+    const target=innerHeight-navEl.getBoundingClientRect().height-foot.getBoundingClientRect().height;
+    for(let i=0;i<4;i++){ root.style.setProperty('--px',Math.max(40,(innerWidth/z-1400)/2)+'px'); main.style.zoom=z; const hgt=main.getBoundingClientRect().height; if(!hgt) break; z=Math.max(1,Math.min(1.4,z*target/hgt)); }
+    root.style.setProperty('--px',Math.max(40,(innerWidth/z-1400)/2)+'px'); main.style.zoom=z>1.02?z:1; root.classList.remove('meas'); };
   addEventListener('resize',fit); setTimeout(fit,0); setTimeout(fit,600);
   return root;
 }
