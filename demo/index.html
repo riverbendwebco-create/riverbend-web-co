@@ -12103,7 +12103,7 @@ function build(d){
   if(C.variant==='titzes'){ document.body.className='t-tz'; const pg=titzes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='overflow'){ document.body.className='t-of'; const pg=overflow(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
-  if(C.variant==='lagrange'||/^la\s*grange\s+tattoo/i.test(String(C.name||'').trim())||new URLSearchParams(location.search).get('look')==='lagrange'){ document.body.className='t-lgt'; const pg=lagrange(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='lagrange'||/^la\s*grange\s+tattoo/i.test(String(C.name||'').trim())||new URLSearchParams(location.search).get('look')==='lagrange'||/^redemption-tattoo/i.test(new URLSearchParams(location.search).get('d')||'')){ document.body.className='t-lgt'; const pg=lagrange(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='countryheights'){ document.body.className='t-ch'; const pg=countryheights(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='trackside'){ document.body.className='t-ts'; const pg=trackside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='kalmes'){ document.body.className='t-kl'; const pg=kalmes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -15619,7 +15619,7 @@ function chSeo(C,faq,TABS){
 
 /* ===== LaGrange Tattoo (dark tattoo studio: cyan + pink on black) ===== */
 function lagrange(C){
-  const x=C.x||{}, look=new URLSearchParams(location.search).get('look')==='lagrange';
+  const x=C.x||{}, look=new URLSearchParams(location.search).get('look')==='lagrange'||/^redemption-tattoo/i.test(new URLSearchParams(location.search).get('d')||'');
   const name=look||!/la\s*grange/i.test(String(C.name||''))?'LaGrange Tattoo':String(C.name).trim();
   const st=String(C.city||'').replace(/,?\s*\d{5}.*$/,'').trim();
   const place=/,\s*GA$/i.test(st)?st.replace(/,\s*GA$/i,', Georgia'):(st||'LaGrange, Georgia');
