@@ -3753,6 +3753,12 @@ function bisnails(C){
     h('div',{class:'bn-hrs'},h('b',null,'Hours'),h('ul',null,[['Monday','9:00 AM - 6:30 PM'],['Tuesday','9:00 AM - 6:30 PM'],['Wednesday','9:00 AM - 6:30 PM'],['Thursday','9:00 AM - 4:30 PM'],['Friday','9:00 AM - 6:30 PM'],['Saturday','9:00 AM - 6:30 PM'],['Sunday','11:00 AM - 4:00 PM']].map(r=>h('li',null,h('span',null,r[0]),h('span',null,r[1]))))));
   const foot=h('div',{class:'bn-foot'},h('img',{src:IMG+'logo-full.png',alt:name,width:'870',height:'666'}),h('p',null,'\u00a9 '+name+'. '+fullAddr+'.'));
   document.title=name+' | Nail Salon in '+place;
+  { // share previews (iMessage reads these after the page loads): the salon logo
+    const OG='https://riverbendwebco.com/demo/img/bisnails/og.jpg', put=(k,v,attr)=>{ attr=attr||'property'; let m=document.head.querySelector('meta['+attr+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(attr,k); document.head.append(m); } m.setAttribute('content',v); };
+    put('og:title',name+' | Nail Salon in '+place); put('og:description','Nail salon in '+place+'. See the new website preview.'); put('og:image',OG); put('og:image:width','1200'); put('og:image:height','630'); put('og:image:alt',name+' logo');
+    put('twitter:card','summary_large_image','name'); put('twitter:image',OG,'name');
+    let ic=document.head.querySelector('link[rel="apple-touch-icon"]'); if(!ic){ ic=document.createElement('link'); ic.rel='apple-touch-icon'; document.head.append(ic); } ic.href=OG;
+  }
   return h('div',{class:'bn'},nav,h('div',{class:'bn-main'},hero,bar,services,gallery,visit),foot,dlg);
 }
 function countryheights(C){
