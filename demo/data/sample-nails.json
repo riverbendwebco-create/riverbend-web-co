@@ -1,0 +1,65 @@
+{
+ "name": "Lavender Lane Nails",
+ "style": "lounge",
+ "category": "Nail salon",
+ "tagline": "Beauty in every detail.",
+ "about": "Sample nail salon for demonstration only.",
+ "address": "100 Sample St, Anytown",
+ "city": "Anytown, IA",
+ "phone": "(555) 010-0123",
+ "email": "",
+ "website": "",
+ "hours": [
+  "9:00 AM - 6:30 PM",
+  "9:00 AM - 6:30 PM",
+  "9:00 AM - 6:30 PM",
+  "9:00 AM - 4:30 PM",
+  "9:00 AM - 6:30 PM",
+  "9:00 AM - 6:30 PM",
+  "11:00 AM - 4:00 PM"
+ ],
+ "items": [
+  {
+   "group": "Nails",
+   "name": "Manicures",
+   "price": "",
+   "desc": ""
+  },
+  {
+   "group": "Nails",
+   "name": "Pedicures",
+   "price": "",
+   "desc": ""
+  },
+  {
+   "group": "Nails",
+   "name": "Nail art",
+   "price": "",
+   "desc": ""
+  }
+ ],
+ "specials": [],
+ "reviews": [],
+ "reviewsSource": "",
+ "reviewLink": "",
+ "heroUrl": "",
+ "storyPhoto": "",
+ "variant": "bisnails",
+ "x": {
+  "industry": "nails",
+  "sample": true
+ },
+ "colors": {
+  "primary": "",
+  "accent": ""
+ },
+ "heroPreset": "1551632436-cbf8dd35adfa",
+ "photos": [],
+ "social": {
+  "facebook": "",
+  "instagram": ""
+ },
+ "slug": "sample-nails",
+ "logo": "",
+ "hero": ""
+}
