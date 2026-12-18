@@ -4131,6 +4131,9 @@ var CUSTOM_AGREEMENTS = {
      keep these prices in step with CLIENTS there (the server never takes prices from the page). */
   'bigbills-2026-12-16': { business: "Big Bill's", dba: "Big Bill's Sandwich Shop and Coffee Bar", version: '2026-12-16 / BB Rev. 1', url: 'https://' + SITE + '/apps-script/agreement-bigbills.html', needle: 'Agreement version: 2026-12-16 / BB Rev. 1', riverbend: 'Kruz Kitelinger, Owner, December 16, 2026',
     plans: { zero: '$0 down: $139/month, 12-month minimum', upfront: '$250 development fee at signing, then $109/month, 6-month minimum' },
+    next: 'we will send a secure Square link to save a card for the monthly payments' },
+  'psychic-chakra-2026-12-18': { business: 'Psychic Chakra Center', dba: 'Psychic Chakra Center', version: '2026-12-18 / PC Rev. 1', url: 'https://' + SITE + '/apps-script/agreement-psychic-chakra-center.html', needle: 'Agreement version: 2026-12-18 / PC Rev. 1', riverbend: 'Kruz Kitelinger, Owner, December 18, 2026',
+    plans: { zero: '$0 down: $169/month, 12-month minimum', upfront: '$200 development fee at signing, then $140/month, 6-month minimum' },
     next: 'we will send a secure Square link to save a card for the monthly payments' }
 };
 function customAgreementTemplate_(A) {

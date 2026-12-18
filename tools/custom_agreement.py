@@ -17,6 +17,9 @@ CLIENTS = [
     dict(slug='bigbills', id='bigbills-2026-12-16', version='2026-12-16 / BB Rev. 1',
          short="Big Bill's", dba="Big Bill's Sandwich Shop and Coffee Bar",
          z=139, up=250, then=109, riverbend_date='December 16, 2026'),
+    dict(slug='psychic-chakra-center', id='psychic-chakra-2026-12-18', version='2026-12-18 / PC Rev. 1',
+         short='Psychic Chakra Center', dba='Psychic Chakra Center',
+         z=169, up=200, then=140, riverbend_date='December 18, 2026'),
 ]
 
 src = (root / 'tools' / 'titzes_agreement.py').read_text()
