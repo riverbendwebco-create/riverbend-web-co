@@ -3652,10 +3652,9 @@ function lagrange(C){
   const ARR='\u2197', IMG='/demo/img/lagrange/';
   const star=()=>{ const d=h('span',{class:'lgt-star','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#00E5FF" d="M12 0c.7 6.3 5.7 11.3 12 12-6.3.7-11.3 5.7-12 12-.7-6.3-5.7-11.3-12-12C6.3 11.3 11.3 6.3 12 0z"/></svg>'; return d; };
   const btn=(cls,label,href,ext)=>h('a',{class:'lgt-btn '+cls,href,target:ext?'_blank':null,rel:ext?'noopener':null},label,cls==='fill'?' '+ARR:'');
-  const WORK=[['lg-work1.jpg','Black and grey tiger tattoo','Tattoos'],['lg-work2.jpg','Traditional rose tattoo in red and green','Tattoos'],['lg-work3.jpg','Ear piercings with gold jewelry','Piercings'],['lg-work4.jpg','Fine line floral tattoo','Tattoos']];
+  const WORK=[['real-medusa.jpg','Medusa with snakes, sunglasses and roses, in color'],['real-lighthouse.jpg','Black and grey lighthouse in a storm'],['real-watercolor.jpg','Watercolor anime characters on a shoulder blade'],['real-floral.jpg','Peony arm band with black outline and soft color'],['real-sunset.jpg','Instant-photo tattoo of two people fishing at sunset'],['real-cartoon.jpg','Cartoon character in orange on the upper arm'],['real-strawberry.jpg','Realistic strawberry with white flowers'],['real-heart.jpg','Heart of roses and lavender with a name in script']];
   const grid=h('div',{class:'lgt-grid'});
-  const fl=['All','Tattoos','Piercings'].map(t=>h('button',{type:'button',class:'lgt-f'+(t==='All'?' on':''),onclick:e=>{ fl.forEach(b=>b.classList.toggle('on',b===e.currentTarget)); grid.querySelectorAll('figure').forEach(f=>{ f.hidden=!(t==='All'||f.dataset.k===t); }); }},t));
-  WORK.forEach(w=>grid.append(h('figure',{'data-k':w[2]},h('img',{src:IMG+w[0],alt:w[1],loading:'lazy',decoding:'async'}))));
+  WORK.forEach(w=>grid.append(h('figure',null,h('img',{src:IMG+w[0],alt:w[1],loading:'lazy',decoding:'async',width:'720',height:'900'}))));
   const svc=(C.items||[]).map(i=>i.name).filter(Boolean);
   const nav=h('div',{class:'lgt-nav'},h('a',{class:'lgt-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'lg-logo.png',alt:name,width:'900',height:'461'})),h('i',{class:'lgt-rule','aria-hidden':'true'}),
     h('div',{role:'navigation',class:'lgt-links','aria-label':'Main'},[['Work','#work'],['Artists','#artists'],['Piercings','#piercings'],['Visit','#visit']].map((l,i)=>[i?h('b',{class:'lgt-dia','aria-hidden':'true'},'\u2726'):null,h('a',{href:l[1]},l[0])])),h('i',{class:'lgt-rule','aria-hidden':'true'}),
@@ -3663,14 +3662,13 @@ function lagrange(C){
   const hero=h('div',{class:'lgt-hero',id:'top'},h('div',{class:'lgt-hl'},h('p',{class:'lgt-eye'},star(),h('span',null,place)),h('h1',null,h('span',null,'Custom ink.'),h('em',null,'Made for you.')),
       h('div',{class:'lgt-cta'},btn('fill','Book a session',book,false),btn('line','View our work','#work',false))),
     h('div',{class:'lgt-hp'},h('img',{src:IMG+'lg-hero.jpg',alt:'A tattoo artist working on a floral sleeve',width:'846',height:'534',fetchpriority:'high'})));
-  const work=h('div',{class:'lgt-sec',id:'work'},h('div',{class:'lgt-sh'},h('h2',null,'Selected work'),h('i',{class:'lgt-rule','aria-hidden':'true'}),h('div',{class:'lgt-fs',role:'group','aria-label':'Filter work'},fl)),grid,
-    h('p',{class:'lgt-note'},'Sample artwork for the preview, not '+name+'\u2019s own work. The shop\u2019s real photos replace these once they send them.'));
+  const work=h('div',{class:'lgt-sec',id:'work'},h('div',{class:'lgt-sh'},h('h2',null,'Selected work'),h('i',{class:'lgt-rule','aria-hidden':'true'})),grid);
   const artists=h('div',{class:'lgt-sec lgt-two',id:'artists'},h('div',null,h('h2',null,'Artists'),h('p',null,'Every tattoo starts with a conversation. Bring a rough idea, a reference or just a feeling, and the artist works with you to turn it into something drawn for you.')),
     h('ul',{class:'lgt-svc'},(svc.length?svc:['Custom designs','Flash pieces','Cover-ups','Touch-ups']).map(n=>h('li',null,n))));
   const pierce=h('div',{class:'lgt-sec lgt-two',id:'piercings'},h('div',null,h('h2',null,'Piercings'),h('p',null,'Ask the shop about piercings, jewelry and sizing. Call or stop by and they will tell you what is available.')),
     h('div',{class:'lgt-cta'},btn('line','Ask about piercings',book,false)));
   const social=C.social||{};
-  const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),h('div',{class:'lgt-vg'},
+  const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),h('figure',{class:'lgt-shop'},h('img',{src:IMG+'real-studio.jpg',alt:'Inside the studio: front counter, jewelry and art on the walls',loading:'lazy',decoding:'async',width:'1400',height:'1050'})),h('div',{class:'lgt-vg'},
     h('div',null,h('b',null,'Find us'),C.addr?h('span',null,C.addr):null,C.city?h('span',null,C.city):null,h('a',{class:'lgt-lnk',href:maps,target:'_blank',rel:'noopener'},'Get directions '+ARR)),
     C.phoneTxt?h('div',null,h('b',null,'Call'),h('a',{class:'lgt-lnk',href:C.tel||'#'},C.phoneTxt)):null,
     (social.instagram||social.facebook)?h('div',null,h('b',null,'Follow'),social.instagram&&okUrl(social.instagram)?h('a',{class:'lgt-lnk',href:social.instagram,target:'_blank',rel:'noopener'},'Instagram'):null,social.facebook&&okUrl(social.facebook)?h('a',{class:'lgt-lnk',href:social.facebook,target:'_blank',rel:'noopener'},'Facebook'):null):null,
