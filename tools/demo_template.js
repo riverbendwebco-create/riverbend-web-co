@@ -3648,36 +3648,53 @@ function lagrange(C){
   const st=String(C.city||'').replace(/,?\s*\d{5}.*$/,'').trim();
   const place=/,\s*GA$/i.test(st)?st.replace(/,\s*GA$/i,', Georgia'):(st||'LaGrange, Georgia');
   const LGE='lagrangegatattoo@gmail.com', LGH=[['Monday','Closed'],['Tuesday','12:00 PM - 6:00 PM'],['Wednesday','10:00 AM - 6:00 PM'],['Thursday','12:00 PM - 7:00 PM'],['Friday','10:00 AM - 7:00 PM'],['Saturday','10:00 AM - 7:00 PM'],['Sunday','Closed']];
+  const LGT=[null,[720,1080],[600,1080],[720,1140],[600,1140],[600,1140],null]; /* Mon..Sun in minutes: Tue 12-6, Wed 10-6, Thu 12-7, Fri-Sat 10-7 */
+  const DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], DS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const t12=m=>{ const hh=Math.floor(m/60), mm=m%60; return (hh%12||12)+(mm?':'+String(mm).padStart(2,'0'):':00')+' '+(hh<12?'AM':'PM'); };
+  const nowET=()=>{ const p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>{p[x.type]=x.value}); const wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday); return {d:wd<0?0:wd,m:(+p.hour)*60+(+p.minute)}; };
+  const phoneShow=C.phoneTxt||'(706) 668-5515';
   const book=C.tel||'tel:+17066685515';
   const maps=C.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([C.name,C.addr,C.city].filter(Boolean).join(', ')));
   const ARR='\u2197', IMG='/demo/img/lagrange/';
   const star=()=>{ const d=h('span',{class:'lgt-star','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#00E5FF" d="M12 0c.7 6.3 5.7 11.3 12 12-6.3.7-11.3 5.7-12 12-.7-6.3-5.7-11.3-12-12C6.3 11.3 11.3 6.3 12 0z"/></svg>'; return d; };
-  const btn=(cls,label,href,ext)=>h('a',{class:'lgt-btn '+cls,href,target:ext?'_blank':null,rel:ext?'noopener':null},label,cls==='fill'?' '+ARR:'');
+  const btn=(cls,label,href,ext)=>h('a',{class:'lgt-btn '+cls,href,target:ext?'_blank':null,rel:ext?'noopener':null},label);
+  const dlg=h('div',{class:'lgt-dlg',role:'dialog','aria-modal':'true','aria-label':'Call to book a session',hidden:''},h('div',{class:'lgt-dbox'},h('p',{class:'lgt-dk'},'Call to book a session'),h('a',{class:'lgt-dn',href:book},phoneShow),h('div',{class:'lgt-dact'},h('a',{class:'lgt-btn fill',href:book},'Call now'),h('button',{type:'button',class:'lgt-btn line lgt-dx'},'Close'))));
+  let lastBtn=null;
+  const closeD=()=>{ dlg.hidden=true; if(lastBtn) lastBtn.focus(); };
+  dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target.closest('.lgt-dx')) closeD(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!dlg.hidden) closeD(); });
+  const callBtn=(cls,label)=>{ const a=btn(cls,label||'Call to book a session',book,false); a.addEventListener('click',e=>{ e.preventDefault(); lastBtn=a; dlg.hidden=false; const n=dlg.querySelector('.lgt-dn'); if(n) n.focus(); }); return a; };
+  const status=h('p',{class:'lgt-open'});
+  const paint=()=>{ if(!status.isConnected&&status.dataset.on) return clearInterval(status._t); status.dataset.on='1'; const n=nowET(), td=LGT[n.d]; let k,txt;
+    if(td&&n.m>=td[0]&&n.m<td[1]){ k='Open now'; txt='Today until '+t12(td[1]); status.className='lgt-open is-open'; }
+    else { status.className='lgt-open is-closed'; k='Closed now'; if(td&&n.m<td[0]) txt='Opens today at '+t12(td[0]); else { let q=1; while(q<8&&!LGT[(n.d+q)%7]) q++; const nd=(n.d+q)%7; txt='Opens '+(q===1?'tomorrow':DN[nd])+' at '+t12(LGT[nd][0]); } }
+    status.replaceChildren(h('b',null,k),h('span',null,txt)); };
+  paint(); status._t=setInterval(paint,30000);
   const WORK=[['real-medusa.jpg','Medusa with snakes, sunglasses and roses, in color'],['real-lighthouse.jpg','Black and grey lighthouse in a storm'],['real-watercolor.jpg','Watercolor anime characters on a shoulder blade'],['real-floral.jpg','Peony arm band with black outline and soft color'],['real-sunset.jpg','Instant-photo tattoo of two people fishing at sunset'],['real-cartoon.jpg','Cartoon character in orange on the upper arm'],['real-strawberry.jpg','Realistic strawberry with white flowers'],['real-heart.jpg','Heart of roses and lavender with a name in script']];
   const grid=h('div',{class:'lgt-grid'});
   WORK.forEach(w=>grid.append(h('figure',null,h('img',{src:IMG+w[0],alt:w[1],loading:'lazy',decoding:'async',width:'720',height:'900'}))));
   const svc=(C.items||[]).map(i=>i.name).filter(Boolean);
   const nav=h('div',{class:'lgt-nav'},h('a',{class:'lgt-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'lg-logo.png',alt:name,width:'900',height:'461'})),h('i',{class:'lgt-rule','aria-hidden':'true'}),
     h('div',{role:'navigation',class:'lgt-links','aria-label':'Main'},[['Work','#work'],['Artists','#artists'],['Piercings','#piercings'],['Visit','#visit']].map((l,i)=>[i?h('b',{class:'lgt-dia','aria-hidden':'true'},'\u2726'):null,h('a',{href:l[1]},l[0])])),h('i',{class:'lgt-rule','aria-hidden':'true'}),
-    btn('fill lgt-navbook','Call to book a session',book,false));
+    callBtn('fill lgt-navbook'));
   const hero=h('div',{class:'lgt-hero',id:'top'},h('div',{class:'lgt-hl'},h('p',{class:'lgt-eye'},star(),h('span',null,place)),h('h1',null,h('span',null,'Custom ink.'),h('em',null,'Made for you.')),
-      h('div',{class:'lgt-cta'},btn('fill','Call to book a session',book,false),btn('line','View our work','#work',false))),
+      h('div',{class:'lgt-cta'},callBtn('fill'),btn('line','View our work','#work',false)),status),
     h('div',{class:'lgt-hp'},h('img',{src:IMG+'lg-hero.webp',alt:'A tattoo artist working on a floral sleeve',width:'2948',height:'2208',fetchpriority:'high'})));
   const work=h('div',{class:'lgt-sec',id:'work'},h('div',{class:'lgt-sh'},h('h2',null,'Our work'),h('i',{class:'lgt-rule','aria-hidden':'true'})),grid);
   const artists=h('div',{class:'lgt-sec lgt-two',id:'artists'},h('div',null,h('h2',null,'Artists'),h('p',null,'Every tattoo starts with a conversation. Bring a rough idea, a reference or just a feeling, and the artist works with you to turn it into something drawn for you.')),
     h('ul',{class:'lgt-svc'},(svc.length?svc:['Custom designs','Flash pieces','Cover-ups','Touch-ups']).map(n=>h('li',null,n))));
   const pierce=h('div',{class:'lgt-sec lgt-two',id:'piercings'},h('div',null,h('h2',null,'Piercings'),h('p',null,'Ask the shop about piercings, jewelry and sizing. Call or stop by and they will tell you what is available.')),
-    h('div',{class:'lgt-cta'},btn('line','Ask about piercings',book,false)));
+    h('div',{class:'lgt-cta'},callBtn('line','Ask about piercings')));
   const social=C.social||{};
   const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),h('figure',{class:'lgt-shop'},h('img',{src:IMG+'real-studio.jpg',alt:'Inside the studio: front counter, jewelry and art on the walls',loading:'lazy',decoding:'async',width:'1400',height:'1050'})),h('div',{class:'lgt-vg'},
     h('div',null,h('b',null,'Find us'),C.addr?h('span',null,C.addr):null,C.city?h('span',null,C.city):null,h('a',{class:'lgt-lnk',href:maps,target:'_blank',rel:'noopener'},'Get directions '+ARR)),
     h('div',null,h('b',null,'Call or write'),C.phoneTxt?h('a',{class:'lgt-lnk',href:C.tel||'#'},C.phoneTxt):null,h('a',{class:'lgt-lnk',href:'mailto:'+LGE},LGE)),
     h('div',{class:'lgt-hrs'},h('b',null,'Hours'),LGH.map(r=>h('span',null,h('i',null,r[0]),r[1]))),
     (social.instagram||social.facebook)?h('div',null,h('b',null,'Follow'),social.instagram&&okUrl(social.instagram)?h('a',{class:'lgt-lnk',href:social.instagram,target:'_blank',rel:'noopener'},'Instagram'):null,social.facebook&&okUrl(social.facebook)?h('a',{class:'lgt-lnk',href:social.facebook,target:'_blank',rel:'noopener'},'Facebook'):null):null,
-    h('div',null,btn('fill','Call to book a session',book,false))));
+    h('div',null,callBtn('fill'))));
   const foot=h('div',{class:'lgt-foot'},h('img',{src:IMG+'lg-logo.png',alt:'',width:'900',height:'461'}),h('p',null,'\u00a9 '+name+'. Must be 18+ or accompanied by a parent or guardian.'));
   document.title=name+' | '+place+' | Custom Tattoos';
-  return h('div',{class:'lgt'},nav,h('div',{class:'lgt-main'},hero,work,artists,pierce,visit),foot);
+  return h('div',{class:'lgt'},nav,h('div',{class:'lgt-main'},hero,work,artists,pierce,visit),foot,dlg);
 }
 function countryheights(C){
   const x=C.x||{}, name='Country Heights Supper Club & Motor Inn', RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
