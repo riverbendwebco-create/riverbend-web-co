@@ -3676,7 +3676,7 @@ function lagrange(C){
   const svc=(C.items||[]).map(i=>i.name).filter(Boolean);
   const nav=h('div',{class:'lgt-nav'},h('a',{class:'lgt-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'lg-logo.png',alt:name,width:'900',height:'461'})),h('i',{class:'lgt-rule','aria-hidden':'true'}),
     h('div',{role:'navigation',class:'lgt-links','aria-label':'Main'},[['Work','#work'],['Artists','#artists'],['Piercings','#piercings'],['Visit','#visit']].map((l,i)=>[i?h('b',{class:'lgt-dia','aria-hidden':'true'},'\u2726'):null,h('a',{href:l[1]},l[0])])),h('i',{class:'lgt-rule','aria-hidden':'true'}),
-    callBtn('fill lgt-navbook'));
+    (()=>{ const a=callBtn('fill lgt-navbook'); a.replaceChildren(h('span',{class:'lgt-nf'},'Call to book a session'),h('span',{class:'lgt-ns'},'Call')); return a; })());
   const hero=h('div',{class:'lgt-hero',id:'top'},h('div',{class:'lgt-hl'},h('p',{class:'lgt-eye'},star(),h('span',null,place)),h('h1',null,h('span',null,'Custom ink.'),h('em',null,'Made for you.')),
       h('div',{class:'lgt-cta'},callBtn('fill'),btn('line','View our work','#work',false)),status),
     h('div',{class:'lgt-hp'},h('img',{src:IMG+'lg-hero.webp',alt:'A tattoo artist working on a floral sleeve',width:'2948',height:'2208',fetchpriority:'high'})));
