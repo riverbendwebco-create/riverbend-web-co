@@ -3724,7 +3724,7 @@ function bisnails(C){
   const nav=h('div',{class:'bn-nav'},h('a',{class:'bn-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'logo-word.png',alt:name,width:'870',height:'320'})),
     h('div',{role:'navigation',class:'bn-links','aria-label':'Main'},links.map(l=>h('a',{href:l[1]},l[0]))),callBtn('bn-navbtn'),burger,menu);
   const hero=h('div',{class:'bn-hero',id:'top'},
-    h('div',{class:'bn-hp'},h('picture',null,h('source',{media:'(max-width:860px)',srcset:IMG+'hero-phone.jpg'}),h('img',{src:IMG+'hero-wide.webp',alt:'A hand with soft pink nails and a blue butterfly resting on one finger',width:'617',height:'498',fetchpriority:'high'}))),
+    h('div',{class:'bn-hp'},h('img',{src:IMG+'hero-hands.webp',alt:'Hands with soft pink glitter nails and a pearl butterfly charm',width:'1468',height:'1071',fetchpriority:'high'})),
     h('div',{class:'bn-hl'},h('p',{class:'bn-eye'},place),h('h1',null,h('span',null,'Beauty in'),h('em',null,'Every Detail.')),h('p',{class:'bn-sub'},'Walk-ins welcome seven days a week.'),
       h('div',{class:'bn-cta'},callBtn(''),h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions'))));
   const bar=h('div',{class:'bn-bar'},h('span',null,ic(PIN),addr),h('i',{class:'bn-bsep','aria-hidden':'true'}),h('a',{href:tel},ic(PH),phoneTxt));
