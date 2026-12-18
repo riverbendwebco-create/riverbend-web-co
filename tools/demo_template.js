@@ -3676,7 +3676,7 @@ function lagrange(C){
   WORK.forEach(w=>grid.append(h('figure',null,h('img',{src:IMG+w[0],alt:w[1],loading:'lazy',decoding:'async',width:'720',height:'900'}))));
   const svc=(C.items||[]).map(i=>i.name).filter(Boolean);
   const LGF=(C.social||{}).facebook&&okUrl((C.social||{}).facebook)?(C.social||{}).facebook:'https://www.facebook.com/lagtattoo/';
-  const fbIc=()=>{ const d=h('span',{class:'lgt-fbi','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.3h2.1l.3-2.5h-2.4V9.1c0-.7.2-1.2 1.2-1.2h1.3V5.7c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.3z"/></svg>'; return d; };
+  const fbIc=()=>{ const d=h('span',{class:'lgt-fbi','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28"><rect width="24" height="24" rx="2" fill="#1877F2"/><path fill="#fff" d="M16.6 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H9.7v3.6h3.1V24z"/></svg>'; return d; };
   const nav=h('div',{class:'lgt-nav'},h('a',{class:'lgt-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'lg-logo.png',alt:name,width:'900',height:'461'})),h('i',{class:'lgt-rule','aria-hidden':'true'}),
     h('div',{role:'navigation',class:'lgt-links','aria-label':'Main'},[['Work','#work'],['Artists','#artists'],['Piercings','#piercings'],['Visit','#visit']].map((l,i)=>[i?h('b',{class:'lgt-dia','aria-hidden':'true'},'\u2726'):null,h('a',{href:l[1]},l[0])])),h('i',{class:'lgt-rule','aria-hidden':'true'}),
     h('a',{class:'lgt-fb lgt-fbn',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc()),
