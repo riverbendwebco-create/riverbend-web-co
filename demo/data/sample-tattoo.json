@@ -53,7 +53,17 @@
  "variant": "lagrange",
  "x": {
   "industry": "tattoo",
-  "sample": true
+  "sample": true,
+  "work": [
+   "https://images.unsplash.com/photo-1562379825-415aea84ebcf?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1597852075234-fd721ac361d3?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1542727365-19732a80dcfd?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1769107418962-ec5ecd084014?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1564426622559-5af68da63b96?auto=format&fit=crop&w=900&q=70",
+   "https://images.unsplash.com/photo-1552627019-947c3789ffb5?auto=format&fit=crop&w=900&q=70"
+  ]
  },
  "colors": {
   "primary": "",
