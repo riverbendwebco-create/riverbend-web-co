@@ -2734,7 +2734,15 @@ body.t-bn{--bn-cream:#FAF3EC;--bn-ink:#11191E;--bn-steel:#3D5F78;--bn-band:#6487
 .bn-sec{padding:34px max(24px,calc((100vw - 1120px)/2)) 20px}.bn-sh{display:flex;align-items:center;justify-content:center;gap:34px;margin-bottom:22px}.bn-sh i{flex:0 1 190px;height:1px;background:#8EA3B3}.bn-sh h2{font-weight:500;font-size:2.7rem;letter-spacing:-.01em}
 .bn-sv{display:grid;grid-template-columns:repeat(3,minmax(0,272px));justify-content:center;gap:58px}.bn-sv figcaption{text-align:center;font-size:1.75rem;margin-top:6px}
 .bn-arch{aspect-ratio:272/224;overflow:hidden;border-radius:136px 136px 0 0}.bn-arch img{width:100%;height:100%;object-fit:cover}
-.bn-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto}.bn-gal figure{aspect-ratio:1;overflow:hidden;border-radius:4px}.bn-gal img{width:100%;height:100%;object-fit:cover}
+.bn-work{display:grid;grid-template-columns:minmax(300px,32%) minmax(0,1fr);align-items:center;gap:36px;padding:56px 0 56px max(24px,3.6vw);overflow:hidden}
+.bn-bf{display:block;width:62px;height:auto;margin-bottom:14px}.bn-we{font-family:'BN Jost',system-ui,sans-serif;font-weight:400;font-size:1.05rem;letter-spacing:.26em;color:#6C93B8;white-space:pre-wrap;margin-bottom:12px}
+.bn-wl h2{font-weight:500;font-size:clamp(3.6rem,5vw,5.2rem);line-height:1;letter-spacing:-.02em;color:#0E2A47}.bn-wl h2 em{font-style:italic}
+.bn-wp{font-family:'BN Jost',system-ui,sans-serif;font-weight:400;font-size:1.55rem;line-height:1.5;color:#0E2A47;margin-top:22px;max-width:440px}
+.bn-wv{overflow:hidden;min-width:0}.bn-wt{display:flex;gap:14px;width:max-content;animation:bnscroll 36s linear infinite}.bn-wt:hover{animation-play-state:paused}
+.bn-wt figure{flex:0 0 auto;width:min(450px,30vw);aspect-ratio:450/485;border-radius:16px;overflow:hidden;margin:0}.bn-wt img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes bnscroll{to{transform:translateX(calc(-50% - 7px))}}
+@media (prefers-reduced-motion:reduce){.bn-wt{animation:none}}
+.bn-hrs{max-width:900px;margin:34px auto 0}.bn-hrs b{display:block;font-family:'BN Jost',system-ui,sans-serif;font-weight:400;font-size:.85rem;letter-spacing:.34em;text-transform:uppercase;color:var(--bn-steel);margin-bottom:10px}.bn-hrs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,360px));grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:6px 60px}.bn-hrs li{display:flex;justify-content:space-between;gap:16px;font-size:1.3rem;border-bottom:1px solid #E7DCCF;padding-bottom:5px}
 .bn-visit{padding-bottom:40px}.bn-vg{display:grid;grid-template-columns:repeat(4,auto);gap:30px;justify-content:space-between;align-items:start;max-width:900px;margin:0 auto}.bn-vg div{display:flex;flex-direction:column;gap:4px;font-size:1.3rem;line-height:1.35}.bn-vg b{font-family:'BN Jost',system-ui,sans-serif;font-weight:400;font-size:.85rem;letter-spacing:.34em;text-transform:uppercase;color:var(--bn-steel);margin-bottom:4px}.bn-vg .bn-lnk{align-self:flex-start}
 .bn-foot{display:flex;align-items:center;gap:26px;padding:22px max(24px,calc((100vw - 1120px)/2));border-top:1px solid #E7DCCF}.bn-foot img{height:70px;width:auto}.bn-foot p{font-size:1.05rem;color:#4A5660}
 .bn-dlg{position:fixed;inset:0;z-index:90;background:rgba(17,25,30,.6);display:flex;align-items:center;justify-content:center;padding:20px}.bn-dlg[hidden]{display:none}.bn-dbox{background:var(--bn-cream);border:1px solid var(--bn-line);border-radius:6px;padding:28px 30px;max-width:400px;width:100%;text-align:center}.bn-dk{font-family:'BN Jost',system-ui,sans-serif;font-weight:400;font-size:.85rem;letter-spacing:.34em;text-transform:uppercase;color:var(--bn-steel);margin-bottom:8px}.bn-dn{display:block;font-size:2.6rem;margin:4px 0 20px;line-height:1.1}.bn-dact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -2748,7 +2756,7 @@ body.t-bn{--bn-cream:#FAF3EC;--bn-ink:#11191E;--bn-steel:#3D5F78;--bn-band:#6487
  .bn-bar{flex-direction:column;gap:6px;font-size:1.15rem;padding:12px 18px}.bn-bsep{display:none}
  .bn-sec{padding:28px 18px 14px}.bn-sh{gap:16px;margin-bottom:18px}.bn-sh i{flex:1 1 0}.bn-sh h2{font-size:2.1rem;white-space:nowrap}
  .bn-sv{grid-template-columns:minmax(0,1fr);gap:26px;justify-items:center}.bn-sv figure{width:min(272px,100%)}
- .bn-gal{grid-template-columns:1fr 1fr;gap:12px}.bn-vg{grid-template-columns:minmax(0,1fr);gap:20px}.bn-vg>div:last-child .bn-btn{width:100%}
+ .bn-hrs ul{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.bn-work{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 0 36px 18px}.bn-wl{padding-right:18px}.bn-wt figure{width:62vw;max-width:260px}.bn-wp{font-size:1.3rem}.bn-vg{grid-template-columns:minmax(0,1fr);gap:20px}.bn-vg>div:last-child .bn-btn{width:100%}
  .bn-foot{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 18px}.bn-foot img{height:60px}}
 /* ===== Country Heights (supper club): six pages that each fit one desktop screen ===== */
 @font-face{font-family:'CH Yellowtail';src:url('/demo/img/countryheights/ch-yellowtail.woff') format('woff');font-display:swap}
@@ -15750,13 +15758,15 @@ function bisnails(C){
   const services=h('div',{class:'bn-sec',id:'services'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Our Services'),h('i')),
     h('div',{class:'bn-sv'},SV.map(v=>h('figure',null,h('div',{class:'bn-arch'},h('img',{src:IMG+v[0],alt:v[2],loading:'lazy',decoding:'async',width:'540',height:'444'})),h('figcaption',null,v[1])))));
   const GAL=[['real-red.jpg','Red French tips with a reindeer and Santa hat nail art'],['real-white.jpg','White French tips with snowflake and gift bow designs'],['real-green.jpg','Dark green French tips with a Christmas tree and gift bow'],['real-pink.jpg','Pink French tips with white hibiscus flowers']];
-  const gallery=h('div',{class:'bn-sec',id:'gallery'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Gallery'),h('i')),
-    h('div',{class:'bn-gal'},GAL.map(g=>h('figure',null,h('img',{src:IMG+g[0],alt:g[1],loading:'lazy',decoding:'async',width:'400',height:'400'})))));
+  const gallery=h('div',{class:'bn-work',id:'gallery'},
+    h('div',{class:'bn-wl'},h('img',{class:'bn-bf',src:IMG+'butterfly.png',alt:'',width:'62',height:'53'}),h('p',{class:'bn-we'},(name.toUpperCase()).replace(/\u2019/g,"'")+'  /  '+String(C.city||'Ozark, AR').toUpperCase()),h('h2',null,'Our ',h('em',null,'Work')),h('p',{class:'bn-wp'},'Find a look you love and bring it to your appointment.')),
+    h('div',{class:'bn-wv'},h('div',{class:'bn-wt'},GAL.concat(GAL).map((g,i)=>h('figure',{'aria-hidden':i>=GAL.length?'true':null},h('img',{src:IMG+g[0],alt:i>=GAL.length?'':g[1],loading:'eager',decoding:'async',width:'450',height:'485'}))))));
   const visit=h('div',{class:'bn-sec bn-visit',id:'visit'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Visit Us'),h('i')),
     h('div',{class:'bn-vg'},h('div',null,h('b',null,'Find us'),h('span',null,street),cityLine?h('span',null,cityLine):null,h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions')),
       h('div',null,h('b',null,'Call'),h('a',{class:'bn-lnk',href:tel},phoneTxt)),
       h('div',null,h('b',null,'Walk-ins'),h('span',null,'Welcome seven days a week')),
-      h('div',null,callBtn(''))));
+      h('div',null,callBtn(''))),
+    h('div',{class:'bn-hrs'},h('b',null,'Hours'),h('ul',null,[['Monday','9:00 AM - 6:30 PM'],['Tuesday','9:00 AM - 6:30 PM'],['Wednesday','9:00 AM - 6:30 PM'],['Thursday','9:00 AM - 4:30 PM'],['Friday','9:00 AM - 6:30 PM'],['Saturday','9:00 AM - 6:30 PM'],['Sunday','11:00 AM - 4:00 PM']].map(r=>h('li',null,h('span',null,r[0]),h('span',null,r[1]))))));
   const foot=h('div',{class:'bn-foot'},h('img',{src:IMG+'logo-full.png',alt:name,width:'870',height:'666'}),h('p',null,'\u00a9 '+name+'. '+fullAddr+'.'));
   document.title=name+' | Nail Salon in '+place;
   return h('div',{class:'bn'},nav,h('div',{class:'bn-main'},hero,bar,services,gallery,visit),foot,dlg);
