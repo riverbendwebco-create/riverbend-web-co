@@ -3731,7 +3731,7 @@ function bisnails(C){
   const SV=[['svc-mani.jpg','Manicures','Hands with soft pink almond nails on cream silk'],['svc-pedi.jpg','Pedicures','Feet resting on a white towel with blue flowers'],['svc-art.jpg','Nail Art','Nail art with blue flowers and gold accents']];
   const services=h('div',{class:'bn-sec',id:'services'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Our Services'),h('i')),
     h('div',{class:'bn-sv'},SV.map(v=>h('figure',null,h('div',{class:'bn-arch'},h('img',{src:IMG+v[0],alt:v[2],loading:'lazy',decoding:'async',width:'540',height:'444'})),h('figcaption',null,v[1])))));
-  const GAL=[['hero-phone.jpg','A blue butterfly on a hand with nail art'],['gal-art.jpg','Nail art with blue flowers'],['gal-mani.jpg','Soft pink manicure'],['gal-pedi.jpg','Pedicure with blue flowers']];
+  const GAL=[['real-red.jpg','Red French tips with a reindeer and Santa hat nail art'],['real-white.jpg','White French tips with snowflake and gift bow designs'],['real-green.jpg','Dark green French tips with a Christmas tree and gift bow'],['real-pink.jpg','Pink French tips with white hibiscus flowers']];
   const gallery=h('div',{class:'bn-sec',id:'gallery'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Gallery'),h('i')),
     h('div',{class:'bn-gal'},GAL.map(g=>h('figure',null,h('img',{src:IMG+g[0],alt:g[1],loading:'lazy',decoding:'async',width:'400',height:'400'})))));
   const visit=h('div',{class:'bn-sec bn-visit',id:'visit'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Visit Us'),h('i')),
