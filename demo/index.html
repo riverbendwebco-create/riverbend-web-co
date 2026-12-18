@@ -2727,7 +2727,7 @@ body.t-bn{--bn-cream:#FAF3EC;--bn-ink:#11191E;--bn-steel:#3D5F78;--bn-band:#6487
 .bn-hl{position:relative;z-index:2;padding:48px 0;max-width:560px}
 .bn-eye{font-family:'BN Jost',system-ui,sans-serif;font-weight:300;font-size:.95rem;letter-spacing:.42em;text-transform:uppercase;margin-bottom:16px}
 .bn-hl h1{font-weight:500;font-size:clamp(3.6rem,6.6vw,6.2rem);line-height:.92;letter-spacing:-.02em}.bn-hl h1 span,.bn-hl h1 em{display:block}.bn-hl h1 em{font-style:italic}
-.bn-sub{font-size:1.6rem;margin-top:30px;font-weight:500}.bn-cta{display:flex;align-items:center;gap:38px;margin-top:34px}
+.bn-sub{font-size:1.6rem;margin-top:30px;font-weight:500}.bn-cta{display:flex;align-items:center;gap:10px;margin-top:26px}.bn-nb{display:block;width:236px;line-height:0;transition:transform .18s}.bn-nb img{width:100%;height:auto;display:block}.bn-nb:hover{transform:translateY(-2px)}
 .bn-lnk{border-bottom:1px solid currentColor;font-size:1.2rem;padding-bottom:1px}
 .bn-bar{display:flex;align-items:center;justify-content:center;gap:34px;min-height:52px;padding:8px 24px;background:var(--bn-band);color:#FAF3EC;font-size:1.35rem}
 .bn-bar span,.bn-bar a{display:inline-flex;align-items:center;gap:12px}.bn-bsep{width:1px;height:26px;background:rgba(250,243,236,.6)}.bn-ic{display:inline-flex}
@@ -2757,7 +2757,7 @@ body.t-bn{--bn-cream:#FAF3EC;--bn-ink:#11191E;--bn-steel:#3D5F78;--bn-band:#6487
  .bn-menu{display:flex;flex-direction:column;gap:6px;position:absolute;left:0;right:0;top:64px;background:var(--bn-cream);border-bottom:1px solid #E7DCCF;padding:10px 18px 18px;font-size:1.35rem;box-shadow:0 10px 18px rgba(17,25,30,.08)}.bn-menu[hidden]{display:none}.bn-menu a:not(.bn-btn){padding:10px 0;border-bottom:1px solid #EFE6DA}.bn-mc{margin-top:8px;width:100%}
  .bn-hero{display:block;min-height:0;padding:0}.bn-hp{position:relative;inset:auto;width:100%;height:auto}.bn-hp{display:block}.bn-hp img{width:100%;height:auto;max-width:none;aspect-ratio:1468/1071;object-fit:contain;-webkit-mask-image:none;mask-image:none}
  .bn-hl{max-width:none;padding:22px 24px 30px;text-align:center}.bn-eye{font-size:.8rem;letter-spacing:.4em;margin-bottom:6px}.bn-hl h1{font-size:clamp(3rem,13.5vw,3.9rem)}.bn-sub{font-size:1.2rem;margin-top:24px}
- .bn-cta{flex-direction:column;gap:14px;margin-top:20px}.bn-cta .bn-btn{width:100%;font-size:1.3rem}.bn-lnk{font-size:1.15rem}
+ .bn-cta{flex-direction:column;gap:6px;margin-top:14px}.bn-nb{width:min(290px,78vw)}.bn-vg>div:last-child .bn-nb{width:min(290px,78vw)}.bn-cta .bn-btn{width:100%;font-size:1.3rem}.bn-lnk{font-size:1.15rem}
  .bn-bar{flex-direction:column;gap:6px;font-size:1.15rem;padding:12px 18px}.bn-bsep{display:none}
  .bn-sec{padding:28px 18px 14px}.bn-sh{gap:16px;margin-bottom:18px}.bn-sh i{flex:1 1 0}.bn-sh h2{font-size:2.1rem;white-space:nowrap}
  .bn-sv figure{width:min(290px,100%)}
@@ -15750,7 +15750,7 @@ function bisnails(C){
   let lastBtn=null; const closeD=()=>{ dlg.hidden=true; if(lastBtn) lastBtn.focus(); };
   dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target.closest('.bn-dx')) closeD(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!dlg.hidden) closeD(); });
-  const callBtn=(cls,label)=>{ const a=h('a',{class:'bn-btn '+(cls||''),href:tel},label||'Call to Book'); a.addEventListener('click',e=>{ e.preventDefault(); lastBtn=a; dlg.hidden=false; const n=dlg.querySelector('.bn-dn'); if(n) n.focus(); }); return a; };
+  const callBtn=(cls,label)=>{ const nb=cls==='bn-nb'; const a=nb?h('a',{class:'bn-nb',href:tel,'aria-label':'Call to Book'},h('img',{src:IMG+'nb-call.webp',alt:'Call to Book',width:'760',height:'362',decoding:'async'})):h('a',{class:'bn-btn '+(cls||''),href:tel},label||'Call to Book'); a.addEventListener('click',e=>{ e.preventDefault(); lastBtn=a; dlg.hidden=false; const n=dlg.querySelector('.bn-dn'); if(n) n.focus(); }); return a; };
   const links=[['Services','#services'],['Gallery','#gallery'],['Visit Us','#visit']];
   const menu=h('div',{class:'bn-menu',hidden:''},links.map(l=>h('a',{href:l[1]},l[0])),callBtn('bn-mc'));
   const burger=h('button',{type:'button',class:'bn-burger','aria-label':'Menu','aria-expanded':'false'},h('i'),h('i'),h('i'));
@@ -15761,9 +15761,9 @@ function bisnails(C){
   const hero=h('div',{class:'bn-hero',id:'top'},
     h('div',{class:'bn-hp'},h('img',{src:IMG+'hero-hands.webp',alt:'Hands with soft pink glitter nails and a pearl butterfly charm',width:'1468',height:'1071',fetchpriority:'high'})),
     h('div',{class:'bn-hl'},h('p',{class:'bn-eye'},place),h('h1',null,h('span',null,'Beauty in'),h('em',null,'Every Detail.')),h('p',{class:'bn-sub'},'Walk-ins welcome seven days a week.'),
-      h('div',{class:'bn-cta'},callBtn(''),h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions'))));
+      h('div',{class:'bn-cta'},callBtn('bn-nb'),h('a',{class:'bn-nb',href:maps,target:'_blank',rel:'noopener','aria-label':'Get Directions'},h('img',{src:IMG+'nb-dir.webp',alt:'Get Directions',width:'760',height:'347',decoding:'async'})))));
   const bar=h('div',{class:'bn-bar'},h('span',null,ic(PIN),addr),h('i',{class:'bn-bsep','aria-hidden':'true'}),h('a',{href:tel},ic(PH),phoneTxt));
-  const SV=[['svc-mani.jpg','Manicures','Shaped, polished and finished with your favorite shade.','A hand with soft pink almond nails'],['svc-pedi.jpg','Pedicures','Give your feet a little extra care and a fresh coat of color.','Feet with periwinkle blue pedicure'],['svc-art.jpg','Nail Art','Make it yours with delicate details or bold, playful designs.','Hand-painted unicorn, rainbow and cloud nail art']];
+  const SV=[['svc-mani.jpg','Manicures','Shaped, polished and finished with your favorite shade.','A hand with soft pink almond nails'],['svc-pedi.jpg','Pedicures','Give your feet a little extra care and a fresh coat of color.','A pedicure with red polish on a white towel'],['svc-art.jpg','Nail Art','Make it yours with delicate details or bold, playful designs.','Hand-painted unicorn, rainbow and cloud nail art']];
   const services=h('div',{class:'bn-sec bn-svs',id:'services'},h('img',{class:'bn-bf',src:IMG+'butterfly.png',alt:'',width:'62',height:'53'}),
     h('div',{class:'bn-sk'},h('i'),h('span',null,'Our Services'),h('i')),h('h2',{class:'bn-sht'},'A Little Time for ',h('em',null,'You.')),h('p',{class:'bn-ssub'},'From everyday elegance to custom nail designs, discover your next look.'),
     h('div',{class:'bn-sv'},SV.map(v=>h('figure',null,h('div',{class:'bn-arch'},h('img',{src:IMG+v[0],alt:v[3],loading:'lazy',decoding:'async',width:'640',height:'640'})),h('figcaption',null,h('b',null,v[1]),h('span',null,v[2]))))));
@@ -15775,7 +15775,7 @@ function bisnails(C){
     h('div',{class:'bn-vg'},h('div',null,h('b',null,'Find us'),h('span',null,street),cityLine?h('span',null,cityLine):null,h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions')),
       h('div',null,h('b',null,'Call'),h('a',{class:'bn-lnk',href:tel},phoneTxt)),
       h('div',null,h('b',null,'Walk-ins'),h('span',null,'Welcome seven days a week')),
-      h('div',null,callBtn(''))),
+      h('div',null,callBtn('bn-nb'))),
     h('div',{class:'bn-hrs'},h('b',null,'Hours'),h('ul',null,[['Monday','9:00 AM - 6:30 PM'],['Tuesday','9:00 AM - 6:30 PM'],['Wednesday','9:00 AM - 6:30 PM'],['Thursday','9:00 AM - 4:30 PM'],['Friday','9:00 AM - 6:30 PM'],['Saturday','9:00 AM - 6:30 PM'],['Sunday','11:00 AM - 4:00 PM']].map(r=>h('li',null,h('span',null,r[0]),h('span',null,r[1]))))));
   const foot=h('div',{class:'bn-foot'},h('img',{src:IMG+'logo-full.png',alt:name,width:'870',height:'666'}),h('p',null,'\u00a9 '+name+'. '+fullAddr+'.'));
   document.title=name+' | Nail Salon in '+place;

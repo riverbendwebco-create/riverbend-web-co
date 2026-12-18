@@ -3718,7 +3718,7 @@ function bisnails(C){
   let lastBtn=null; const closeD=()=>{ dlg.hidden=true; if(lastBtn) lastBtn.focus(); };
   dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target.closest('.bn-dx')) closeD(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!dlg.hidden) closeD(); });
-  const callBtn=(cls,label)=>{ const a=h('a',{class:'bn-btn '+(cls||''),href:tel},label||'Call to Book'); a.addEventListener('click',e=>{ e.preventDefault(); lastBtn=a; dlg.hidden=false; const n=dlg.querySelector('.bn-dn'); if(n) n.focus(); }); return a; };
+  const callBtn=(cls,label)=>{ const nb=cls==='bn-nb'; const a=nb?h('a',{class:'bn-nb',href:tel,'aria-label':'Call to Book'},h('img',{src:IMG+'nb-call.webp',alt:'Call to Book',width:'760',height:'362',decoding:'async'})):h('a',{class:'bn-btn '+(cls||''),href:tel},label||'Call to Book'); a.addEventListener('click',e=>{ e.preventDefault(); lastBtn=a; dlg.hidden=false; const n=dlg.querySelector('.bn-dn'); if(n) n.focus(); }); return a; };
   const links=[['Services','#services'],['Gallery','#gallery'],['Visit Us','#visit']];
   const menu=h('div',{class:'bn-menu',hidden:''},links.map(l=>h('a',{href:l[1]},l[0])),callBtn('bn-mc'));
   const burger=h('button',{type:'button',class:'bn-burger','aria-label':'Menu','aria-expanded':'false'},h('i'),h('i'),h('i'));
@@ -3729,9 +3729,9 @@ function bisnails(C){
   const hero=h('div',{class:'bn-hero',id:'top'},
     h('div',{class:'bn-hp'},h('img',{src:IMG+'hero-hands.webp',alt:'Hands with soft pink glitter nails and a pearl butterfly charm',width:'1468',height:'1071',fetchpriority:'high'})),
     h('div',{class:'bn-hl'},h('p',{class:'bn-eye'},place),h('h1',null,h('span',null,'Beauty in'),h('em',null,'Every Detail.')),h('p',{class:'bn-sub'},'Walk-ins welcome seven days a week.'),
-      h('div',{class:'bn-cta'},callBtn(''),h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions'))));
+      h('div',{class:'bn-cta'},callBtn('bn-nb'),h('a',{class:'bn-nb',href:maps,target:'_blank',rel:'noopener','aria-label':'Get Directions'},h('img',{src:IMG+'nb-dir.webp',alt:'Get Directions',width:'760',height:'347',decoding:'async'})))));
   const bar=h('div',{class:'bn-bar'},h('span',null,ic(PIN),addr),h('i',{class:'bn-bsep','aria-hidden':'true'}),h('a',{href:tel},ic(PH),phoneTxt));
-  const SV=[['svc-mani.jpg','Manicures','Shaped, polished and finished with your favorite shade.','A hand with soft pink almond nails'],['svc-pedi.jpg','Pedicures','Give your feet a little extra care and a fresh coat of color.','Feet with periwinkle blue pedicure'],['svc-art.jpg','Nail Art','Make it yours with delicate details or bold, playful designs.','Hand-painted unicorn, rainbow and cloud nail art']];
+  const SV=[['svc-mani.jpg','Manicures','Shaped, polished and finished with your favorite shade.','A hand with soft pink almond nails'],['svc-pedi.jpg','Pedicures','Give your feet a little extra care and a fresh coat of color.','A pedicure with red polish on a white towel'],['svc-art.jpg','Nail Art','Make it yours with delicate details or bold, playful designs.','Hand-painted unicorn, rainbow and cloud nail art']];
   const services=h('div',{class:'bn-sec bn-svs',id:'services'},h('img',{class:'bn-bf',src:IMG+'butterfly.png',alt:'',width:'62',height:'53'}),
     h('div',{class:'bn-sk'},h('i'),h('span',null,'Our Services'),h('i')),h('h2',{class:'bn-sht'},'A Little Time for ',h('em',null,'You.')),h('p',{class:'bn-ssub'},'From everyday elegance to custom nail designs, discover your next look.'),
     h('div',{class:'bn-sv'},SV.map(v=>h('figure',null,h('div',{class:'bn-arch'},h('img',{src:IMG+v[0],alt:v[3],loading:'lazy',decoding:'async',width:'640',height:'640'})),h('figcaption',null,h('b',null,v[1]),h('span',null,v[2]))))));
@@ -3743,7 +3743,7 @@ function bisnails(C){
     h('div',{class:'bn-vg'},h('div',null,h('b',null,'Find us'),h('span',null,street),cityLine?h('span',null,cityLine):null,h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions')),
       h('div',null,h('b',null,'Call'),h('a',{class:'bn-lnk',href:tel},phoneTxt)),
       h('div',null,h('b',null,'Walk-ins'),h('span',null,'Welcome seven days a week')),
-      h('div',null,callBtn(''))),
+      h('div',null,callBtn('bn-nb'))),
     h('div',{class:'bn-hrs'},h('b',null,'Hours'),h('ul',null,[['Monday','9:00 AM - 6:30 PM'],['Tuesday','9:00 AM - 6:30 PM'],['Wednesday','9:00 AM - 6:30 PM'],['Thursday','9:00 AM - 4:30 PM'],['Friday','9:00 AM - 6:30 PM'],['Saturday','9:00 AM - 6:30 PM'],['Sunday','11:00 AM - 4:00 PM']].map(r=>h('li',null,h('span',null,r[0]),h('span',null,r[1]))))));
   const foot=h('div',{class:'bn-foot'},h('img',{src:IMG+'logo-full.png',alt:name,width:'870',height:'666'}),h('p',null,'\u00a9 '+name+'. '+fullAddr+'.'));
   document.title=name+' | Nail Salon in '+place;
