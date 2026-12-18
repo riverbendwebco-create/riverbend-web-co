@@ -2487,8 +2487,13 @@ body.t-bn{--bn-cream:#FAF3EC;--bn-ink:#11191E;--bn-steel:#3D5F78;--bn-band:#6487
 .bn-bar{display:flex;align-items:center;justify-content:center;gap:34px;min-height:52px;padding:8px 24px;background:var(--bn-band);color:#FAF3EC;font-size:1.35rem}
 .bn-bar span,.bn-bar a{display:inline-flex;align-items:center;gap:12px}.bn-bsep{width:1px;height:26px;background:rgba(250,243,236,.6)}.bn-ic{display:inline-flex}
 .bn-sec{padding:34px max(24px,calc((100vw - 1120px)/2)) 20px}.bn-sh{display:flex;align-items:center;justify-content:center;gap:34px;margin-bottom:22px}.bn-sh i{flex:0 1 190px;height:1px;background:#8EA3B3}.bn-sh h2{font-weight:500;font-size:2.7rem;letter-spacing:-.01em}
-.bn-sv{display:grid;grid-template-columns:repeat(3,minmax(0,272px));justify-content:center;gap:58px}.bn-sv figcaption{text-align:center;font-size:1.75rem;margin-top:6px}
-.bn-arch{aspect-ratio:272/224;overflow:hidden;border-radius:136px 136px 0 0}.bn-arch img{width:100%;height:100%;object-fit:cover}
+.bn-svs{text-align:center;padding-top:56px;padding-bottom:48px}.bn-svs .bn-bf{margin:0 auto 14px}
+.bn-sk{display:flex;align-items:center;justify-content:center;gap:30px;margin-bottom:12px}.bn-sk i{width:68px;height:1px;background:#C9A86A}.bn-sk span{font-family:'BN Jost',system-ui,sans-serif;font-size:1.25rem;letter-spacing:.3em;text-transform:uppercase;color:#35598A}
+.bn-sht{font-weight:500;font-size:clamp(3.2rem,5.2vw,5.4rem);line-height:1.05;letter-spacing:-.02em;color:#0E2A47}.bn-sht em{font-style:italic}
+.bn-svs .bn-ssub{font-family:'BN Jost',system-ui,sans-serif;font-weight:340;font-size:1.4rem;color:#0E2A47;margin:14px auto 40px;max-width:760px;text-align:center}
+.bn-sv{display:grid;grid-template-columns:repeat(3,minmax(0,288px));justify-content:center;gap:46px}.bn-sv figure{margin:0}
+.bn-arch{border:1.5px solid #C9A86A;border-radius:999px 999px 0 0;padding:6px;aspect-ratio:288/300}.bn-arch img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 0 0;display:block}
+.bn-sv figcaption{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px}.bn-sv figcaption b{font-weight:500;font-size:3rem;line-height:1.1;color:#0E2A47}.bn-sv figcaption span{font-family:'BN Jost',system-ui,sans-serif;font-weight:340;font-size:1.2rem;line-height:1.45;color:#0E2A47;max-width:260px}
 .bn-work{display:grid;grid-template-columns:minmax(300px,32%) minmax(0,1fr);align-items:center;gap:36px;padding:56px 0 56px max(24px,3.6vw);overflow:hidden}
 .bn-bf{display:block;width:62px;height:auto;margin-bottom:14px}.bn-we{font-family:'BN Jost',system-ui,sans-serif;font-weight:400;font-size:1.05rem;letter-spacing:.26em;color:#6C93B8;white-space:pre-wrap;margin-bottom:12px}
 .bn-wl h2{font-weight:500;font-size:clamp(3.6rem,5vw,5.2rem);line-height:1;letter-spacing:-.02em;color:#0E2A47}.bn-wl h2 em{font-style:italic}
@@ -2510,7 +2515,8 @@ body.t-bn{--bn-cream:#FAF3EC;--bn-ink:#11191E;--bn-steel:#3D5F78;--bn-band:#6487
  .bn-cta{flex-direction:column;gap:14px;margin-top:20px}.bn-cta .bn-btn{width:100%;font-size:1.3rem}.bn-lnk{font-size:1.15rem}
  .bn-bar{flex-direction:column;gap:6px;font-size:1.15rem;padding:12px 18px}.bn-bsep{display:none}
  .bn-sec{padding:28px 18px 14px}.bn-sh{gap:16px;margin-bottom:18px}.bn-sh i{flex:1 1 0}.bn-sh h2{font-size:2.1rem;white-space:nowrap}
- .bn-sv{grid-template-columns:minmax(0,1fr);gap:26px;justify-items:center}.bn-sv figure{width:min(272px,100%)}
+ .bn-sv figure{width:min(290px,100%)}
+ .bn-svs{padding-top:40px;padding-bottom:32px}.bn-sk{gap:14px}.bn-sk i{width:36px}.bn-sk span{font-size:1.05rem}.bn-sht{font-size:3.1rem}.bn-svs .bn-ssub{font-size:1.25rem;margin-bottom:28px}.bn-sv{grid-template-columns:minmax(0,1fr);gap:36px;justify-items:center}.bn-sv figcaption b{font-size:2.6rem}
  .bn-hrs ul{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.bn-work{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 0 36px 18px}.bn-wl{padding-right:18px}.bn-wt figure{width:62vw;max-width:260px}.bn-wp{font-size:1.3rem}.bn-vg{grid-template-columns:minmax(0,1fr);gap:20px}.bn-vg>div:last-child .bn-btn{width:100%}
  .bn-foot{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 18px}.bn-foot img{height:60px}}
 /* ===== Country Heights (supper club): six pages that each fit one desktop screen ===== */
