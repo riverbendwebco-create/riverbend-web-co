@@ -3647,7 +3647,8 @@ function lagrange(C){
   const name=look||!/la\s*grange/i.test(String(C.name||''))?'LaGrange Tattoo':String(C.name).trim();
   const st=String(C.city||'').replace(/,?\s*\d{5}.*$/,'').trim();
   const place=/,\s*GA$/i.test(st)?st.replace(/,\s*GA$/i,', Georgia'):(st||'LaGrange, Georgia');
-  const book=C.tel||(C.email?'mailto:'+C.email:'#visit');
+  const LGE='lagrangegatattoo@gmail.com', LGH=[['Monday','Closed'],['Tuesday','12:00 PM - 6:00 PM'],['Wednesday','10:00 AM - 6:00 PM'],['Thursday','12:00 PM - 7:00 PM'],['Friday','10:00 AM - 7:00 PM'],['Saturday','10:00 AM - 7:00 PM'],['Sunday','Closed']];
+  const book=C.tel||'mailto:'+LGE;
   const maps=C.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([C.name,C.addr,C.city].filter(Boolean).join(', ')));
   const ARR='\u2197', IMG='/demo/img/lagrange/';
   const star=()=>{ const d=h('span',{class:'lgt-star','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#00E5FF" d="M12 0c.7 6.3 5.7 11.3 12 12-6.3.7-11.3 5.7-12 12-.7-6.3-5.7-11.3-12-12C6.3 11.3 11.3 6.3 12 0z"/></svg>'; return d; };
@@ -3661,8 +3662,8 @@ function lagrange(C){
     btn('fill lgt-navbook','Book a session',book,false));
   const hero=h('div',{class:'lgt-hero',id:'top'},h('div',{class:'lgt-hl'},h('p',{class:'lgt-eye'},star(),h('span',null,place)),h('h1',null,h('span',null,'Custom ink.'),h('em',null,'Made for you.')),
       h('div',{class:'lgt-cta'},btn('fill','Book a session',book,false),btn('line','View our work','#work',false))),
-    h('div',{class:'lgt-hp'},h('img',{src:IMG+'lg-hero.jpg',alt:'A tattoo artist working on a floral sleeve',width:'846',height:'534',fetchpriority:'high'})));
-  const work=h('div',{class:'lgt-sec',id:'work'},h('div',{class:'lgt-sh'},h('h2',null,'Selected work'),h('i',{class:'lgt-rule','aria-hidden':'true'})),grid);
+    h('div',{class:'lgt-hp'},h('img',{src:IMG+'lg-hero.webp',alt:'A tattoo artist working on a floral sleeve',width:'2948',height:'2208',fetchpriority:'high'})));
+  const work=h('div',{class:'lgt-sec',id:'work'},h('div',{class:'lgt-sh'},h('h2',null,'Our work'),h('i',{class:'lgt-rule','aria-hidden':'true'})),grid);
   const artists=h('div',{class:'lgt-sec lgt-two',id:'artists'},h('div',null,h('h2',null,'Artists'),h('p',null,'Every tattoo starts with a conversation. Bring a rough idea, a reference or just a feeling, and the artist works with you to turn it into something drawn for you.')),
     h('ul',{class:'lgt-svc'},(svc.length?svc:['Custom designs','Flash pieces','Cover-ups','Touch-ups']).map(n=>h('li',null,n))));
   const pierce=h('div',{class:'lgt-sec lgt-two',id:'piercings'},h('div',null,h('h2',null,'Piercings'),h('p',null,'Ask the shop about piercings, jewelry and sizing. Call or stop by and they will tell you what is available.')),
@@ -3670,7 +3671,8 @@ function lagrange(C){
   const social=C.social||{};
   const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),h('figure',{class:'lgt-shop'},h('img',{src:IMG+'real-studio.jpg',alt:'Inside the studio: front counter, jewelry and art on the walls',loading:'lazy',decoding:'async',width:'1400',height:'1050'})),h('div',{class:'lgt-vg'},
     h('div',null,h('b',null,'Find us'),C.addr?h('span',null,C.addr):null,C.city?h('span',null,C.city):null,h('a',{class:'lgt-lnk',href:maps,target:'_blank',rel:'noopener'},'Get directions '+ARR)),
-    C.phoneTxt?h('div',null,h('b',null,'Call'),h('a',{class:'lgt-lnk',href:C.tel||'#'},C.phoneTxt)):null,
+    h('div',null,h('b',null,'Call or write'),C.phoneTxt?h('a',{class:'lgt-lnk',href:C.tel||'#'},C.phoneTxt):null,h('a',{class:'lgt-lnk',href:'mailto:'+LGE},LGE)),
+    h('div',{class:'lgt-hrs'},h('b',null,'Hours'),LGH.map(r=>h('span',null,h('i',null,r[0]),r[1]))),
     (social.instagram||social.facebook)?h('div',null,h('b',null,'Follow'),social.instagram&&okUrl(social.instagram)?h('a',{class:'lgt-lnk',href:social.instagram,target:'_blank',rel:'noopener'},'Instagram'):null,social.facebook&&okUrl(social.facebook)?h('a',{class:'lgt-lnk',href:social.facebook,target:'_blank',rel:'noopener'},'Facebook'):null):null,
     h('div',null,btn('fill','Book a session',book,false))));
   const foot=h('div',{class:'lgt-foot'},h('img',{src:IMG+'lg-logo.png',alt:'',width:'900',height:'461'}),h('p',null,'\u00a9 '+name+'. Must be 18+ or accompanied by a parent or guardian.'));
