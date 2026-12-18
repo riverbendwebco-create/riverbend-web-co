@@ -1,0 +1,71 @@
+{
+ "name": "Black Anchor Tattoo",
+ "style": "pub",
+ "category": "Tattoo studio",
+ "tagline": "Custom tattoos by local artists.",
+ "about": "Sample tattoo studio for demonstration only.",
+ "address": "100 Sample St, Anytown",
+ "city": "Anytown, IA",
+ "phone": "(555) 010-0456",
+ "email": "hello@example.com",
+ "website": "",
+ "hours": [
+  "Closed",
+  "12:00 PM - 6:00 PM",
+  "10:00 AM - 6:00 PM",
+  "12:00 PM - 7:00 PM",
+  "10:00 AM - 7:00 PM",
+  "10:00 AM - 7:00 PM",
+  "Closed"
+ ],
+ "items": [
+  {
+   "group": "Tattoos",
+   "name": "Custom designs",
+   "price": "",
+   "desc": ""
+  },
+  {
+   "group": "Tattoos",
+   "name": "Flash pieces",
+   "price": "",
+   "desc": ""
+  },
+  {
+   "group": "Tattoos",
+   "name": "Cover-ups",
+   "price": "",
+   "desc": ""
+  },
+  {
+   "group": "Tattoos",
+   "name": "Touch-ups",
+   "price": "",
+   "desc": ""
+  }
+ ],
+ "specials": [],
+ "reviews": [],
+ "reviewsSource": "",
+ "reviewLink": "",
+ "heroUrl": "",
+ "storyPhoto": "",
+ "variant": "lagrange",
+ "x": {
+  "industry": "tattoo",
+  "sample": true
+ },
+ "colors": {
+  "primary": "",
+  "accent": ""
+ },
+ "heroPreset": "1551632436-cbf8dd35adfa",
+ "photos": [],
+ "social": {
+  "facebook": "",
+  "instagram": ""
+ },
+ "slug": "sample-tattoo",
+ "logo": "",
+ "hero": ""
+}
