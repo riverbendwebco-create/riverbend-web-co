@@ -3688,13 +3688,15 @@ function lagrange(C){
   const pierce=h('div',{class:'lgt-sec lgt-two',id:'piercings'},h('div',null,h('h2',null,'Piercings'),h('p',null,'Ask the shop about piercings, jewelry and sizing. Call or stop by and they will tell you what is available.')),
     h('div',{class:'lgt-cta'},callBtn('line','Ask about piercings')));
   const social=C.social||{};
+  const LGF=social.facebook&&okUrl(social.facebook)?social.facebook:'https://www.facebook.com/lagtattoo/';
+  const fbIc=()=>{ const d=h('span',{class:'lgt-fbi','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.3h2.1l.3-2.5h-2.4V9.1c0-.7.2-1.2 1.2-1.2h1.3V5.7c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.3z"/></svg>'; return d; };
   const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),h('figure',{class:'lgt-shop'},h('img',{src:IMG+'real-studio.jpg',alt:'Inside the studio: front counter, jewelry and art on the walls',loading:'lazy',decoding:'async',width:'1400',height:'1050'})),h('div',{class:'lgt-vg'},
     h('div',null,h('b',null,'Find us'),C.addr?h('span',null,C.addr):null,C.city?h('span',null,C.city):null,h('a',{class:'lgt-lnk',href:maps,target:'_blank',rel:'noopener'},'Get directions '+ARR)),
     h('div',null,h('b',null,'Call or write'),C.phoneTxt?h('a',{class:'lgt-lnk',href:C.tel||'#'},C.phoneTxt):null,h('a',{class:'lgt-lnk',href:'mailto:'+LGE},LGE)),
     h('div',{class:'lgt-hrs'},h('b',null,'Hours'),LGH.map(r=>h('span',null,h('i',null,r[0]),r[1]))),
-    (social.instagram||social.facebook)?h('div',null,h('b',null,'Follow'),social.instagram&&okUrl(social.instagram)?h('a',{class:'lgt-lnk',href:social.instagram,target:'_blank',rel:'noopener'},'Instagram'):null,social.facebook&&okUrl(social.facebook)?h('a',{class:'lgt-lnk',href:social.facebook,target:'_blank',rel:'noopener'},'Facebook'):null):null,
+    h('div',null,h('b',null,'Follow'),h('a',{class:'lgt-fb',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc(),h('span',null,'Facebook')),social.instagram&&okUrl(social.instagram)?h('a',{class:'lgt-lnk',href:social.instagram,target:'_blank',rel:'noopener'},'Instagram'):null),
     h('div',null,callBtn('fill'))));
-  const foot=h('div',{class:'lgt-foot'},h('img',{src:IMG+'lg-logo.png',alt:'',width:'900',height:'461'}),h('p',null,'\u00a9 '+name+'. Must be 18+ or accompanied by a parent or guardian.'));
+  const foot=h('div',{class:'lgt-foot'},h('img',{src:IMG+'lg-logo.png',alt:'',width:'900',height:'461'}),h('p',null,'\u00a9 '+name+'. Must be 18+ or accompanied by a parent or guardian.'),h('a',{class:'lgt-fb lgt-fbf',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc()));
   document.title=name+' | '+place+' | Custom Tattoos';
   return h('div',{class:'lgt'},nav,h('div',{class:'lgt-main'},hero,work,artists,pierce,visit),foot,dlg);
 }
