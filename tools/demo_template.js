@@ -3644,17 +3644,19 @@ function chSeo(C,faq,TABS){
 
 /* ===== LaGrange Tattoo (dark tattoo studio: cyan + pink on black) ===== */
 function lagrange(C){
-  const x=C.x||{}, look=new URLSearchParams(location.search).get('look')==='lagrange'||/^redemption-tattoo/i.test(new URLSearchParams(location.search).get('d')||'');
-  const name=look||!/la\s*grange/i.test(String(C.name||''))?'LaGrange Tattoo':String(C.name).trim();
+  const x=C.x||{}, own=/la\s*grange\s+tattoo/i.test(String(C.name||'').trim())||/^redemption-tattoo/i.test(new URLSearchParams(location.search).get('d')||'')||new URLSearchParams(location.search).get('look')==='lagrange', look=new URLSearchParams(location.search).get('look')==='lagrange'||/^redemption-tattoo/i.test(new URLSearchParams(location.search).get('d')||'');
+  const name=own?(look||!/la\s*grange/i.test(String(C.name||''))?'LaGrange Tattoo':String(C.name).trim()):(String(C.name||'').trim()||'Your Tattoo Studio');
   const st=String(C.city||'').replace(/,?\s*\d{5}.*$/,'').trim();
-  const place=/,\s*GA$/i.test(st)?st.replace(/,\s*GA$/i,', Georgia'):(st||'LaGrange, Georgia');
-  const LGE='lagrangegatattoo@gmail.com', LGH=[['Monday','Closed'],['Tuesday','12:00 PM - 6:00 PM'],['Wednesday','10:00 AM - 6:00 PM'],['Thursday','12:00 PM - 7:00 PM'],['Friday','10:00 AM - 7:00 PM'],['Saturday','10:00 AM - 7:00 PM'],['Sunday','Closed']];
-  const LGT=[null,[720,1080],[600,1080],[720,1140],[600,1140],[600,1140],null]; /* Mon..Sun in minutes: Tue 12-6, Wed 10-6, Thu 12-7, Fri-Sat 10-7 */
-  const DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], DS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const place=/,\s*GA$/i.test(st)?st.replace(/,\s*GA$/i,', Georgia'):(st||(own?'LaGrange, Georgia':''));
+  const LGE=own?'lagrangegatattoo@gmail.com':(C.email||''), LGH0=[['Monday','Closed'],['Tuesday','12:00 PM - 6:00 PM'],['Wednesday','10:00 AM - 6:00 PM'],['Thursday','12:00 PM - 7:00 PM'],['Friday','10:00 AM - 7:00 PM'],['Saturday','10:00 AM - 7:00 PM'],['Sunday','Closed']];
+  const LGT0=[null,[720,1080],[600,1080],[720,1140],[600,1140],[600,1140],null]; /* Mon..Sun in minutes: Tue 12-6, Wed 10-6, Thu 12-7, Fri-Sat 10-7 */
+  const DN0=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], DS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const t12=m=>{ const hh=Math.floor(m/60), mm=m%60; return (hh%12||12)+(mm?':'+String(mm).padStart(2,'0'):':00')+' '+(hh<12?'AM':'PM'); };
   const nowET=()=>{ const p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>{p[x.type]=x.value}); const wd=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday); return {d:wd<0?0:wd,m:(+p.hour)*60+(+p.minute)}; };
-  const phoneShow=C.phoneTxt||'(706) 668-5515';
-  const book=C.tel||'tel:+17066685515';
+  const LGH=own?LGH0:(C.hasHours?DN0.map((d,i)=>[d,C.hours[i]||'Closed']):[]);
+  const LGT=own?LGT0:null;
+  const phoneShow=C.phoneTxt||(own?'(706) 668-5515':'');
+  const book=C.tel||(own?'tel:+17066685515':'#');
   const maps=C.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([C.name,C.addr,C.city].filter(Boolean).join(', ')));
   const ARR='\u2197', IMG='/demo/img/lagrange/';
   const star=()=>{ const d=h('span',{class:'lgt-star','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30"><path fill="#00E5FF" d="M12 0c.7 6.3 5.7 11.3 12 12-6.3.7-11.3 5.7-12 12-.7-6.3-5.7-11.3-12-12C6.3 11.3 11.3 6.3 12 0z"/></svg>'; return d; };
@@ -3666,40 +3668,41 @@ function lagrange(C){
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!dlg.hidden) closeD(); });
   const callBtn=(cls,label)=>{ const a=btn(cls,label||'Call to book a session',book,false); a.addEventListener('click',e=>{ e.preventDefault(); lastBtn=a; dlg.hidden=false; const n=dlg.querySelector('.lgt-dn'); if(n) n.focus(); }); return a; };
   const status=h('p',{class:'lgt-open'});
-  const paint=()=>{ if(!status.isConnected&&status.dataset.on) return clearInterval(status._t); status.dataset.on='1'; const n=nowET(), td=LGT[n.d]; let k,txt;
+  const paint=()=>{ if(!LGT) return; if(!status.isConnected&&status.dataset.on) return clearInterval(status._t); status.dataset.on='1'; const n=nowET(), td=LGT[n.d]; let k,txt;
     if(td&&n.m>=td[0]&&n.m<td[1]){ k='Open now'; txt='Today until '+t12(td[1]); status.className='lgt-open is-open'; }
     else { status.className='lgt-open is-closed'; k='Closed now'; if(td&&n.m<td[0]) txt='Opens today at '+t12(td[0]); else { let q=1; while(q<8&&!LGT[(n.d+q)%7]) q++; const nd=(n.d+q)%7; txt='Opens '+(q===1?'tomorrow':DN[nd])+' at '+t12(LGT[nd][0]); } }
     status.replaceChildren(h('b',null,k),h('span',null,txt)); };
-  paint(); status._t=setInterval(paint,30000);
-  const WORK=[['real-medusa.jpg','Medusa with snakes, sunglasses and roses, in color'],['real-lighthouse.jpg','Black and grey lighthouse in a storm'],['real-watercolor.jpg','Watercolor anime characters on a shoulder blade'],['real-floral.jpg','Peony arm band with black outline and soft color'],['real-sunset.jpg','Instant-photo tattoo of two people fishing at sunset'],['real-cartoon.jpg','Cartoon character in orange on the upper arm'],['real-strawberry.jpg','Realistic strawberry with white flowers'],['real-heart.jpg','Heart of roses and lavender with a name in script']];
+  paint(); if(LGT) status._t=setInterval(paint,30000);
+  const WORK0=[['real-medusa.jpg','Medusa with snakes, sunglasses and roses, in color'],['real-lighthouse.jpg','Black and grey lighthouse in a storm'],['real-watercolor.jpg','Watercolor anime characters on a shoulder blade'],['real-floral.jpg','Peony arm band with black outline and soft color'],['real-sunset.jpg','Instant-photo tattoo of two people fishing at sunset'],['real-cartoon.jpg','Cartoon character in orange on the upper arm'],['real-strawberry.jpg','Realistic strawberry with white flowers'],['real-heart.jpg','Heart of roses and lavender with a name in script']];
+  const WORK=own?WORK0:(C.own||[]).slice(0,9).map(u=>[u,'Photo from '+name]);
   const grid=h('div',{class:'lgt-grid'});
-  WORK.forEach(w=>grid.append(h('figure',null,h('img',{src:IMG+w[0],alt:w[1],loading:'lazy',decoding:'async',width:'720',height:'900'}))));
+  WORK.forEach(w=>grid.append(h('figure',null,h('img',{src:own?IMG+w[0]:w[0],alt:w[1],loading:'lazy',decoding:'async',width:'720',height:'900'}))));
   const svc=(C.items||[]).map(i=>i.name).filter(Boolean);
-  const LGF=(C.social||{}).facebook&&okUrl((C.social||{}).facebook)?(C.social||{}).facebook:'https://www.facebook.com/lagtattoo/';
+  const LGF=(C.social||{}).facebook&&okUrl((C.social||{}).facebook)?(C.social||{}).facebook:(own?'https://www.facebook.com/lagtattoo/':'');
   const fbIc=()=>{ const d=h('span',{class:'lgt-fbi','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28"><rect width="24" height="24" rx="2" fill="#1877F2"/><path fill="#fff" d="M16.6 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H9.7v3.6h3.1V24z"/></svg>'; return d; };
-  const nav=h('div',{class:'lgt-nav'},h('a',{class:'lgt-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'lg-logo.png',alt:name,width:'900',height:'461'})),h('i',{class:'lgt-rule','aria-hidden':'true'}),
-    h('div',{role:'navigation',class:'lgt-links','aria-label':'Main'},[['Work','#work'],['Artists','#artists'],['Piercings','#piercings'],['Visit','#visit']].map((l,i)=>[i?h('b',{class:'lgt-dia','aria-hidden':'true'},'\u2726'):null,h('a',{href:l[1]},l[0])])),h('i',{class:'lgt-rule','aria-hidden':'true'}),
-    h('a',{class:'lgt-fb lgt-fbn',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc()),
+  const nav=h('div',{class:'lgt-nav'},h('a',{class:'lgt-logo',href:'#top','aria-label':name+' home'},(own?h('img',{src:IMG+'lg-logo.png',alt:name,width:'900',height:'461'}):h('span',{class:'lgt-wm'},name))),h('i',{class:'lgt-rule','aria-hidden':'true'}),
+    h('div',{role:'navigation',class:'lgt-links','aria-label':'Main'},[['Work','#work'],['Artists','#artists'],['Piercings','#piercings'],['Visit','#visit']].filter(l=>own||(l[1]==='#work'?WORK.length:l[1]!=='#piercings')).map((l,i)=>[i?h('b',{class:'lgt-dia','aria-hidden':'true'},'\u2726'):null,h('a',{href:l[1]},l[0])])),h('i',{class:'lgt-rule','aria-hidden':'true'}),
+    (LGF?h('a',{class:'lgt-fb lgt-fbn',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc()):null),
     (()=>{ const a=callBtn('fill lgt-navbook'); a.replaceChildren(h('span',{class:'lgt-nf'},'Call to book a session'),h('span',{class:'lgt-ns'},'Call')); return a; })());
-  const rate=h('div',{class:'lgt-rate'},(()=>{ const d=h('span',{class:'lgt-rs','aria-hidden':'true'}); d.innerHTML=('<svg viewBox="0 0 24 24" width="17" height="17"><path fill="#00E5FF" d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.2L12 17.6l-6.5 3.8 1.7-7.2L1.6 9.3l7.4-.7z"/></svg>').repeat(5); return d; })(),h('span',{class:'lgt-rt'},h('b',null,'4.8'),' star reviews on Google'),h('a',{class:'lgt-btn line lgt-sm',href:(C.reviewLink&&okUrl(C.reviewLink))?C.reviewLink:maps,target:'_blank',rel:'noopener'},'Leave a review'));
+  const rate=!own?null:h('div',{class:'lgt-rate'},(()=>{ const d=h('span',{class:'lgt-rs','aria-hidden':'true'}); d.innerHTML=('<svg viewBox="0 0 24 24" width="17" height="17"><path fill="#00E5FF" d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.2L12 17.6l-6.5 3.8 1.7-7.2L1.6 9.3l7.4-.7z"/></svg>').repeat(5); return d; })(),h('span',{class:'lgt-rt'},h('b',null,'4.8'),' star reviews on Google'),h('a',{class:'lgt-btn line lgt-sm',href:(C.reviewLink&&okUrl(C.reviewLink))?C.reviewLink:maps,target:'_blank',rel:'noopener'},'Leave a review'));
   const hero=h('div',{class:'lgt-hero',id:'top'},h('div',{class:'lgt-hl'},h('p',{class:'lgt-eye'},star(),h('span',null,place)),h('h1',null,h('span',null,'Custom ink.'),h('em',null,'Made for you.')),
-      h('div',{class:'lgt-cta'},callBtn('fill'),btn('line','View our work','#work',false)),status,rate),
+      h('div',{class:'lgt-cta'},callBtn('fill'),WORK.length?btn('line','View our work','#work',false):null),LGT?status:null,rate),
     h('div',{class:'lgt-hp'},h('img',{src:IMG+'lg-hero.webp',alt:'A tattoo artist working on a floral sleeve',width:'2948',height:'2208',fetchpriority:'high'})));
-  const work=h('div',{class:'lgt-sec',id:'work'},h('div',{class:'lgt-sh'},h('h2',null,'Our work'),h('i',{class:'lgt-rule','aria-hidden':'true'})),grid);
+  const work=!WORK.length?null:h('div',{class:'lgt-sec',id:'work'},h('div',{class:'lgt-sh'},h('h2',null,'Our work'),h('i',{class:'lgt-rule','aria-hidden':'true'})),grid);
   const artists=h('div',{class:'lgt-sec lgt-two',id:'artists'},h('div',null,h('h2',null,'Artists'),h('p',null,'Every tattoo starts with a conversation. Bring a rough idea, a reference or just a feeling, and the artist works with you to turn it into something drawn for you.')),
     h('ul',{class:'lgt-svc'},(svc.length?svc:['Custom designs','Flash pieces','Cover-ups','Touch-ups']).map(n=>h('li',null,n))));
-  const pierce=h('div',{class:'lgt-sec lgt-two',id:'piercings'},h('div',null,h('h2',null,'Piercings'),h('p',null,'Ask the shop about piercings, jewelry and sizing. Call or stop by and they will tell you what is available.')),
+  const pierce=!own?null:h('div',{class:'lgt-sec lgt-two',id:'piercings'},h('div',null,h('h2',null,'Piercings'),h('p',null,'Ask the shop about piercings, jewelry and sizing. Call or stop by and they will tell you what is available.')),
     h('div',{class:'lgt-cta'},callBtn('line','Ask about piercings')));
   const social=C.social||{};
-  const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),h('figure',{class:'lgt-shop'},h('img',{src:IMG+'real-studio.jpg',alt:'Inside the studio: front counter, jewelry and art on the walls',loading:'lazy',decoding:'async',width:'1400',height:'1050'})),h('div',{class:'lgt-vg'},
+  const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),(own?h('figure',{class:'lgt-shop'},h('img',{src:IMG+'real-studio.jpg',alt:'Inside the studio: front counter, jewelry and art on the walls',loading:'lazy',decoding:'async',width:'1400',height:'1050'})):null),h('div',{class:'lgt-vg'},
     h('div',null,h('b',null,'Find us'),C.addr?h('span',null,C.addr):null,C.city?h('span',null,C.city):null,h('a',{class:'lgt-lnk',href:maps,target:'_blank',rel:'noopener'},'Get directions '+ARR)),
-    h('div',null,h('b',null,'Call or write'),C.phoneTxt?h('a',{class:'lgt-lnk',href:C.tel||'#'},C.phoneTxt):null,h('a',{class:'lgt-lnk',href:'mailto:'+LGE},LGE)),
-    h('div',{class:'lgt-hrs'},h('b',null,'Hours'),LGH.map(r=>h('span',null,h('i',null,r[0]),r[1]))),
-    h('div',null,h('b',null,'Follow'),h('a',{class:'lgt-fb',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc(),h('span',null,'Facebook')),social.instagram&&okUrl(social.instagram)?h('a',{class:'lgt-lnk',href:social.instagram,target:'_blank',rel:'noopener'},'Instagram'):null),
+    h('div',null,h('b',null,'Call or write'),C.phoneTxt?h('a',{class:'lgt-lnk',href:C.tel||'#'},C.phoneTxt):null,LGE?h('a',{class:'lgt-lnk',href:'mailto:'+LGE},LGE):null),
+    (LGH.length?h('div',{class:'lgt-hrs'},h('b',null,'Hours'),LGH.map(r=>h('span',null,h('i',null,r[0]),r[1]))):null),
+    ((LGF||(social.instagram&&okUrl(social.instagram)))?h('div',null,h('b',null,'Follow'),(LGF?h('a',{class:'lgt-fb',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc(),h('span',null,'Facebook')):null),social.instagram&&okUrl(social.instagram)?h('a',{class:'lgt-lnk',href:social.instagram,target:'_blank',rel:'noopener'},'Instagram'):null):null),
     h('div',null,callBtn('fill'))));
-  const foot=h('div',{class:'lgt-foot'},h('img',{src:IMG+'lg-logo.png',alt:'',width:'900',height:'461'}),h('p',null,'\u00a9 '+name+'. Must be 18+ or accompanied by a parent or guardian.'),h('a',{class:'lgt-fb lgt-fbf',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc()));
-  document.title=name+' | '+place+' | Custom Tattoos';
-  { // share previews (iMessage reads these after the page loads): the shop's logo, not the hero photo
+  const foot=h('div',{class:'lgt-foot'},own?h('img',{src:IMG+'lg-logo.png',alt:'',width:'900',height:'461'}):h('span',{class:'lgt-wm'},name),h('p',null,'\u00a9 '+name+(own?'. Must be 18+ or accompanied by a parent or guardian.':'.')),LGF?h('a',{class:'lgt-fb lgt-fbf',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc()):null);
+  document.title=name+(place?' | '+place:'')+' | Custom Tattoos';
+  if(own){ // share previews (iMessage reads these after the page loads): the shop's logo, not the hero photo
     const OG='https://riverbendwebco.com/demo/lagrange/og.jpg', put=(k,v,attr)=>{ attr=attr||'property'; let m=document.head.querySelector('meta['+attr+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(attr,k); document.head.append(m); } m.setAttribute('content',v); };
     put('og:title',name+' | '+place); put('og:description','Custom tattoos and piercings in '+place+'. See the new website preview.'); put('og:image',OG); put('og:image:width','1200'); put('og:image:height','630'); put('og:image:alt',name+' logo');
     put('twitter:card','summary_large_image','name'); put('twitter:image',OG,'name');
@@ -3709,10 +3712,11 @@ function lagrange(C){
 }
 function bisnails(C){
   const IMG='/demo/img/bisnails/', ARR=null;
-  const name=(/^bi['\u2019]?s\s+nails/i.test(String(C.name||'').trim())?String(C.name).trim():"Bi\u2019s Nails");
+  const own=/^bi['\u2019]?s\s+nails/i.test(String(C.name||'').trim())||/^bi-s-nails/i.test(new URLSearchParams(location.search).get('d')||'');
+  const name=own?(/^bi['\u2019]?s\s+nails/i.test(String(C.name||'').trim())?String(C.name).trim():"Bi\u2019s Nails"):(String(C.name||'').trim()||'Your Nail Salon');
   const ST={AR:'Arkansas',GA:'Georgia',IA:'Iowa',MO:'Missouri',OK:'Oklahoma',TX:'Texas',TN:'Tennessee'};
-  const cityRaw=String(C.city||'Ozark, AR').replace(/,?\s*\d{5}.*$/,'').trim(); const cm=cityRaw.match(/^(.*?),\s*([A-Z]{2})$/); const place=cm?cm[1]+', '+(ST[cm[2]]||cm[2]):cityRaw;
-  const addr=C.addr||'205 N 4th St, Ozark', tel=C.tel||'tel:+14792350292', phoneTxt=C.phoneTxt||'(479) 235-0292';
+  const cityRaw=String(C.city||(own?'Ozark, AR':'')).replace(/,?\s*\d{5}.*$/,'').trim(); const cm=cityRaw.match(/^(.*?),\s*([A-Z]{2})$/); const place=cm?cm[1]+', '+(ST[cm[2]]||cm[2]):cityRaw;
+  const addr=C.addr||(own?'205 N 4th St, Ozark':''), tel=C.tel||(own?'tel:+14792350292':'#'), phoneTxt=C.phoneTxt||(own?'(479) 235-0292':'');
   const maps=C.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([name,addr,C.city].filter(Boolean).join(', ')));
   const ap=addr.split(',').map(x=>x.trim()), cityName=cm?cm[1].trim():'', hasCity=ap.length>1&&cityName&&ap[ap.length-1].toLowerCase()===cityName.toLowerCase();
   const street=hasCity?ap.slice(0,-1).join(', '):addr, cityLine=hasCity?(C.city||ap[ap.length-1]):(C.city||''), fullAddr=street+(cityLine?', '+cityLine:'');
@@ -3725,17 +3729,19 @@ function bisnails(C){
   dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target.closest('.bn-dx')) closeD(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!dlg.hidden) closeD(); });
   const callBtn=(cls,label)=>{ const nb=cls==='bn-nb'; const a=nb?h('a',{class:'bn-nb',href:tel,'aria-label':'Call to Book'},h('img',{src:IMG+'nb-call.webp',alt:'Call to Book',width:'760',height:'362',decoding:'async'})):(cls==='bn-navbtn'?h('a',{class:'bn-btn bn-navbtn',href:tel},h('span',{class:'bn-nf'},'Call to Book'),h('img',{class:'bn-nimg',src:IMG+'nb-call.webp',alt:'Call to Book',width:'760',height:'362',decoding:'async'})):h('a',{class:'bn-btn '+(cls||''),href:tel},label||'Call to Book')); a.addEventListener('click',e=>{ e.preventDefault(); lastBtn=a; dlg.hidden=false; const n=dlg.querySelector('.bn-dn'); if(n) n.focus(); }); return a; };
-  const links=[['Services','#services'],['Gallery','#gallery'],['Visit Us','#visit']];
+  const GALX=own?null:(C.own||[]).slice(0,8).map(u=>[u,'Photo from '+name]);
+  const links=[['Services','#services']].concat(own||GALX.length?[['Gallery','#gallery']]:[],[['Visit Us','#visit']]);
   const menu=h('div',{class:'bn-menu',hidden:''},links.map(l=>h('a',{href:l[1]},l[0])),callBtn('bn-mc'));
   const burger=h('button',{type:'button',class:'bn-burger','aria-label':'Menu','aria-expanded':'false'},h('i'),h('i'),h('i'));
   burger.addEventListener('click',()=>{ const o=menu.hidden; menu.hidden=!o; burger.setAttribute('aria-expanded',String(o)); });
   menu.addEventListener('click',e=>{ if(e.target.closest('a[href^="#"]')){ menu.hidden=true; burger.setAttribute('aria-expanded','false'); } });
-  const fb=h('a',{class:'bn-fb',href:'https://www.facebook.com/p/Bis-Nail-61553139282082/',target:'_blank',rel:'noopener','aria-label':name+' on Facebook'}); fb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.52V4.92s-1.38-.24-2.7-.24c-2.75 0-4.55 1.67-4.55 4.69V12H7.04v3.47h3.06V24h3.77v-8.53z"/></svg>';
-  const nav=h('div',{class:'bn-nav'},h('a',{class:'bn-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'logo-word.png',alt:name,width:'870',height:'320'})),
+  const FBU=own?'https://www.facebook.com/p/Bis-Nail-61553139282082/':(C.social&&C.social.facebook&&okUrl(C.social.facebook)?C.social.facebook:'');
+  const fb=!FBU?null:h('a',{class:'bn-fb',href:FBU,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'}); if(fb) fb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.52V4.92s-1.38-.24-2.7-.24c-2.75 0-4.55 1.67-4.55 4.69V12H7.04v3.47h3.06V24h3.77v-8.53z"/></svg>';
+  const nav=h('div',{class:'bn-nav'},h('a',{class:'bn-logo',href:'#top','aria-label':name+' home'},own?h('img',{src:IMG+'logo-word.png',alt:name,width:'870',height:'320'}):h('span',{class:'bn-wm'},name)),
     h('div',{role:'navigation',class:'bn-links','aria-label':'Main'},links.map(l=>h('a',{href:l[1]},l[0]))),h('div',{class:'bn-nr'},fb,callBtn('bn-navbtn')),burger,menu);
   const hero=h('div',{class:'bn-hero',id:'top'},
     h('div',{class:'bn-hp'},h('img',{src:IMG+'hero-hands.webp',alt:'Hands with soft pink glitter nails and a pearl butterfly charm',width:'1468',height:'1071',fetchpriority:'high'})),
-    h('div',{class:'bn-hl'},h('p',{class:'bn-eye'},place),h('h1',null,h('span',null,'Beauty in'),h('em',null,'Every Detail.')),h('p',{class:'bn-sub'},'Walk-ins welcome seven days a week.'),
+    h('div',{class:'bn-hl'},h('p',{class:'bn-eye'},place||'Nail salon'),h('h1',null,h('span',null,'Beauty in'),h('em',null,'Every Detail.')),h('p',{class:'bn-sub'},own?'Walk-ins welcome seven days a week.':'Call or stop in to book your visit.'),
       h('div',{class:'bn-cta'},callBtn('bn-nb'),h('a',{class:'bn-nb',href:maps,target:'_blank',rel:'noopener','aria-label':'Get Directions'},h('img',{src:IMG+'nb-dir.webp',alt:'Get Directions',width:'760',height:'347',decoding:'async'})))));
   const bar=h('div',{class:'bn-bar'},h('span',null,ic(PIN),addr),h('i',{class:'bn-bsep','aria-hidden':'true'}),h('a',{href:tel},ic(PH),phoneTxt));
   const SV=[['svc-mani.jpg','Manicures','Shaped, polished and finished with your favorite shade.','A hand with soft pink almond nails'],['svc-pedi.jpg','Pedicures','Give your feet a little extra care and a fresh coat of color.','A pedicure with red polish on a white towel'],['svc-art.jpg','Nail Art','Make it yours with delicate details or bold, playful designs.','Hand-painted unicorn, rainbow and cloud nail art']];
@@ -3743,16 +3749,18 @@ function bisnails(C){
     h('div',{class:'bn-sk'},h('i'),h('span',null,'Our Services'),h('i')),h('h2',{class:'bn-sht'},'A Little Time for ',h('em',null,'You.')),h('p',{class:'bn-ssub'},'From everyday elegance to custom nail designs, discover your next look.'),
     h('div',{class:'bn-sv'},SV.map(v=>h('figure',null,h('div',{class:'bn-arch'},h('img',{src:IMG+v[0],alt:v[3],loading:'lazy',decoding:'async',width:'640',height:'640'})),h('figcaption',null,h('b',null,v[1]),h('span',null,v[2]))))));
   const GAL=[['real-red.jpg','Red French tips with a reindeer and Santa hat nail art'],['real-white.jpg','White French tips with snowflake and gift bow designs'],['real-green.jpg','Dark green French tips with a Christmas tree and gift bow'],['real-pink.jpg','Pink French tips with white hibiscus flowers']];
-  const gallery=h('div',{class:'bn-work',id:'gallery'},
-    h('div',{class:'bn-wl'},h('img',{class:'bn-bf',src:IMG+'butterfly.png',alt:'',width:'62',height:'53'}),h('p',{class:'bn-we'},(name.toUpperCase()).replace(/\u2019/g,"'")+'  /  '+String(C.city||'Ozark, AR').toUpperCase()),h('h2',null,'Our ',h('em',null,'Work')),h('p',{class:'bn-wp'},'Find a look you love and bring it to your appointment.')),
-    h('div',{class:'bn-wv'},h('div',{class:'bn-wt'},GAL.concat(GAL).map((g,i)=>h('figure',{'aria-hidden':i>=GAL.length?'true':null},h('img',{src:IMG+g[0],alt:i>=GAL.length?'':g[1],loading:'eager',decoding:'async',width:'450',height:'485'}))))));
+  const GALU=own?GAL:GALX;
+  const gallery=(!GALU||!GALU.length)?null:h('div',{class:'bn-work',id:'gallery'},
+    h('div',{class:'bn-wl'},h('img',{class:'bn-bf',src:IMG+'butterfly.png',alt:'',width:'62',height:'53'}),h('p',{class:'bn-we'},(name.toUpperCase()).replace(/\u2019/g,"'")+'  /  '+String(C.city||(own?'Ozark, AR':'')).toUpperCase()),h('h2',null,'Our ',h('em',null,'Work')),h('p',{class:'bn-wp'},'Find a look you love and bring it to your appointment.')),
+    h('div',{class:'bn-wv'},h('div',{class:'bn-wt'},GALU.concat(GALU).map((g,i)=>h('figure',{'aria-hidden':i>=GALU.length?'true':null},h('img',{src:own?IMG+g[0]:g[0],alt:i>=GALU.length?'':g[1],loading:'eager',decoding:'async',width:'450',height:'485'}))))));
+  const HR=own?[['Monday','9:00 AM - 6:30 PM'],['Tuesday','9:00 AM - 6:30 PM'],['Wednesday','9:00 AM - 6:30 PM'],['Thursday','9:00 AM - 4:30 PM'],['Friday','9:00 AM - 6:30 PM'],['Saturday','9:00 AM - 6:30 PM'],['Sunday','11:00 AM - 4:00 PM']]:(C.hasHours?DAYS.map((d,i)=>[d,C.hours[i]||'Closed']):[]);
   const visit=h('div',{class:'bn-sec bn-visit',id:'visit'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Visit Us'),h('i')),
     h('div',{class:'bn-vg'},h('div',null,h('b',null,'Find us'),h('span',null,street),cityLine?h('span',null,cityLine):null,h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions')),
-      h('div',null,h('b',null,'Call'),h('a',{class:'bn-lnk',href:tel},phoneTxt)),
-      h('div',{class:'bn-hrs'},h('b',null,'Hours'),h('ul',null,[['Monday','9:00 AM - 6:30 PM'],['Tuesday','9:00 AM - 6:30 PM'],['Wednesday','9:00 AM - 6:30 PM'],['Thursday','9:00 AM - 4:30 PM'],['Friday','9:00 AM - 6:30 PM'],['Saturday','9:00 AM - 6:30 PM'],['Sunday','11:00 AM - 4:00 PM']].map(r=>h('li',null,h('span',null,r[0]),h('span',null,r[1])))))));
-  const foot=h('div',{class:'bn-foot'},h('img',{src:IMG+'logo-full.png',alt:name,width:'870',height:'666'}),h('p',null,'\u00a9 '+name+'. '+fullAddr+'.'));
+      (phoneTxt?h('div',null,h('b',null,'Call'),h('a',{class:'bn-lnk',href:tel},phoneTxt)):null),
+      (HR.length?h('div',{class:'bn-hrs'},h('b',null,'Hours'),h('ul',null,HR.map(r=>h('li',null,h('span',null,r[0]),h('span',null,r[1]))))):null)));
+  const foot=h('div',{class:'bn-foot'},(own?h('img',{src:IMG+'logo-full.png',alt:name,width:'870',height:'666'}):h('span',{class:'bn-wm'},name)),h('p',null,'\u00a9 '+name+'. '+fullAddr+'.'));
   document.title=name+' | Nail Salon in '+place;
-  { // share previews (iMessage reads these after the page loads): the salon logo
+  if(own){ // share previews (iMessage reads these after the page loads): the salon logo
     const OG='https://riverbendwebco.com/demo/img/bisnails/og.jpg', put=(k,v,attr)=>{ attr=attr||'property'; let m=document.head.querySelector('meta['+attr+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(attr,k); document.head.append(m); } m.setAttribute('content',v); };
     put('og:title',name+' | Nail Salon in '+place); put('og:description','Nail salon in '+place+'. See the new website preview.'); put('og:image',OG); put('og:image:width','1200'); put('og:image:height','630'); put('og:image:alt',name+' logo');
     put('twitter:card','summary_large_image','name'); put('twitter:image',OG,'name');
