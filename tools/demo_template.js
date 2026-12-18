@@ -3675,8 +3675,11 @@ function lagrange(C){
   const grid=h('div',{class:'lgt-grid'});
   WORK.forEach(w=>grid.append(h('figure',null,h('img',{src:IMG+w[0],alt:w[1],loading:'lazy',decoding:'async',width:'720',height:'900'}))));
   const svc=(C.items||[]).map(i=>i.name).filter(Boolean);
+  const LGF=(C.social||{}).facebook&&okUrl((C.social||{}).facebook)?(C.social||{}).facebook:'https://www.facebook.com/lagtattoo/';
+  const fbIc=()=>{ const d=h('span',{class:'lgt-fbi','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.3h2.1l.3-2.5h-2.4V9.1c0-.7.2-1.2 1.2-1.2h1.3V5.7c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.3z"/></svg>'; return d; };
   const nav=h('div',{class:'lgt-nav'},h('a',{class:'lgt-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'lg-logo.png',alt:name,width:'900',height:'461'})),h('i',{class:'lgt-rule','aria-hidden':'true'}),
     h('div',{role:'navigation',class:'lgt-links','aria-label':'Main'},[['Work','#work'],['Artists','#artists'],['Piercings','#piercings'],['Visit','#visit']].map((l,i)=>[i?h('b',{class:'lgt-dia','aria-hidden':'true'},'\u2726'):null,h('a',{href:l[1]},l[0])])),h('i',{class:'lgt-rule','aria-hidden':'true'}),
+    h('a',{class:'lgt-fb lgt-fbn',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc()),
     (()=>{ const a=callBtn('fill lgt-navbook'); a.replaceChildren(h('span',{class:'lgt-nf'},'Call to book a session'),h('span',{class:'lgt-ns'},'Call')); return a; })());
   const rate=h('div',{class:'lgt-rate'},(()=>{ const d=h('span',{class:'lgt-rs','aria-hidden':'true'}); d.innerHTML=('<svg viewBox="0 0 24 24" width="17" height="17"><path fill="#00E5FF" d="M12 1.8l3 6.8 7.4.7-5.6 4.9 1.7 7.2L12 17.6l-6.5 3.8 1.7-7.2L1.6 9.3l7.4-.7z"/></svg>').repeat(5); return d; })(),h('span',{class:'lgt-rt'},h('b',null,'4.8'),' star reviews on Google'),h('a',{class:'lgt-btn line lgt-sm',href:(C.reviewLink&&okUrl(C.reviewLink))?C.reviewLink:maps,target:'_blank',rel:'noopener'},'Leave a review'));
   const hero=h('div',{class:'lgt-hero',id:'top'},h('div',{class:'lgt-hl'},h('p',{class:'lgt-eye'},star(),h('span',null,place)),h('h1',null,h('span',null,'Custom ink.'),h('em',null,'Made for you.')),
@@ -3688,8 +3691,6 @@ function lagrange(C){
   const pierce=h('div',{class:'lgt-sec lgt-two',id:'piercings'},h('div',null,h('h2',null,'Piercings'),h('p',null,'Ask the shop about piercings, jewelry and sizing. Call or stop by and they will tell you what is available.')),
     h('div',{class:'lgt-cta'},callBtn('line','Ask about piercings')));
   const social=C.social||{};
-  const LGF=social.facebook&&okUrl(social.facebook)?social.facebook:'https://www.facebook.com/lagtattoo/';
-  const fbIc=()=>{ const d=h('span',{class:'lgt-fbi','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.3h2.1l.3-2.5h-2.4V9.1c0-.7.2-1.2 1.2-1.2h1.3V5.7c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.3z"/></svg>'; return d; };
   const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),h('figure',{class:'lgt-shop'},h('img',{src:IMG+'real-studio.jpg',alt:'Inside the studio: front counter, jewelry and art on the walls',loading:'lazy',decoding:'async',width:'1400',height:'1050'})),h('div',{class:'lgt-vg'},
     h('div',null,h('b',null,'Find us'),C.addr?h('span',null,C.addr):null,C.city?h('span',null,C.city):null,h('a',{class:'lgt-lnk',href:maps,target:'_blank',rel:'noopener'},'Get directions '+ARR)),
     h('div',null,h('b',null,'Call or write'),C.phoneTxt?h('a',{class:'lgt-lnk',href:C.tel||'#'},C.phoneTxt):null,h('a',{class:'lgt-lnk',href:'mailto:'+LGE},LGE)),
