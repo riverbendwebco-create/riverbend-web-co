@@ -2465,6 +2465,46 @@ body.t-lgt .lgt{min-height:100vh;padding-bottom:var(--rb,64px)}body.t-lgt .lgt *
  .lgt-sec{padding:28px 18px}.lgt-sh{flex-wrap:wrap;gap:12px}.lgt-sh .lgt-rule{display:none}.lgt-fs{width:100%}.lgt-grid{grid-template-columns:1fr 1fr}.lgt-two{grid-template-columns:1fr;gap:20px}.lgt-two p{font-size:1.2rem}.lgt-svc{grid-template-columns:1fr 1fr}.lgt-svc li{font-size:1.05rem;padding:12px}
  .lgt-vg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.lgt-vg div{min-width:0;overflow-wrap:anywhere}.lgt-hrs{grid-column:1/-1}.lgt-vg>div:last-child{grid-column:1/-1}.lgt-vg .lgt-btn{align-self:flex-start;white-space:nowrap}.lgt-vg div:nth-child(2){grid-column:1/-1}.lgt-lnk{overflow-wrap:anywhere}.lgt-foot{padding:20px 18px;flex-wrap:wrap}}
 @media (max-width:420px){.lgt-links{font-size:.95rem}.lgt-svc{grid-template-columns:1fr}}
+/* ===== Bi's Nails: cream and steel blue salon look ===== */
+@font-face{font-family:'BN Cormorant';src:url('/demo/img/bisnails/bis-cormorant.woff') format('woff');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'BN Cormorant';src:url('/demo/img/bisnails/bis-cormorant-italic.woff') format('woff');font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:'BN Jost';src:url('/demo/img/bisnails/bis-jost.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+body.t-bn{--bn-cream:#FAF3EC;--bn-ink:#11191E;--bn-steel:#3D5F78;--bn-band:#6487A1;--bn-line:#C9D3DB;margin:0;background:var(--bn-cream);color:var(--bn-ink);padding-bottom:var(--rb,70px)}
+.bn,.bn *{box-sizing:border-box}.bn{font-family:'BN Cormorant',Georgia,serif;font-weight:500;font-size:20px;line-height:1.4;min-height:100vh}
+.bn a{color:inherit;text-decoration:none}.bn img{display:block;max-width:100%}.bn h1,.bn h2,.bn p,.bn figure{margin:0}
+.bn-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;padding:0 max(24px,calc((100vw - 1120px)/2));background:rgba(250,243,236,.96);border-bottom:1px solid #E7DCCF}
+.bn-logo img{height:50px;width:auto}.bn-links{display:flex;gap:46px;font-size:1.2rem;position:absolute;left:50%;transform:translateX(-50%)}.bn-links a:hover{color:var(--bn-steel)}
+.bn-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 34px;border:0;border-radius:4px;background:var(--bn-steel);color:#fff!important;font-family:inherit;font-weight:600;font-size:1.3rem;letter-spacing:.01em;cursor:pointer}.bn-btn:hover{background:#2F4D63}
+.bn-navbtn{min-height:40px;padding:0 28px;font-size:1.1rem}.bn-ghost{background:transparent;color:var(--bn-steel)!important;border:1px solid var(--bn-steel)}.bn-ghost:hover{background:rgba(61,95,120,.08)}
+.bn-burger,.bn-menu{display:none}
+.bn-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:500px;overflow:hidden;padding:0 max(24px,calc((100vw - 1120px)/2))}
+.bn-hp{position:absolute;right:0;top:0;bottom:0;width:62%;z-index:0}.bn-hp img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.bn-hl{position:relative;z-index:2;padding:48px 0;max-width:560px}
+.bn-eye{font-family:'BN Jost',system-ui,sans-serif;font-weight:300;font-size:.95rem;letter-spacing:.42em;text-transform:uppercase;margin-bottom:16px}
+.bn-hl h1{font-weight:500;font-size:clamp(3.6rem,6.6vw,6.2rem);line-height:.92;letter-spacing:-.02em}.bn-hl h1 span,.bn-hl h1 em{display:block}.bn-hl h1 em{font-style:italic}
+.bn-sub{font-size:1.6rem;margin-top:30px;font-weight:500}.bn-cta{display:flex;align-items:center;gap:38px;margin-top:34px}
+.bn-lnk{border-bottom:1px solid currentColor;font-size:1.2rem;padding-bottom:1px}
+.bn-bar{display:flex;align-items:center;justify-content:center;gap:34px;min-height:52px;padding:8px 24px;background:var(--bn-band);color:#FAF3EC;font-size:1.35rem}
+.bn-bar span,.bn-bar a{display:inline-flex;align-items:center;gap:12px}.bn-bsep{width:1px;height:26px;background:rgba(250,243,236,.6)}.bn-ic{display:inline-flex}
+.bn-sec{padding:34px max(24px,calc((100vw - 1120px)/2)) 20px}.bn-sh{display:flex;align-items:center;justify-content:center;gap:34px;margin-bottom:22px}.bn-sh i{flex:0 1 190px;height:1px;background:#8EA3B3}.bn-sh h2{font-weight:500;font-size:2.7rem;letter-spacing:-.01em}
+.bn-sv{display:grid;grid-template-columns:repeat(3,minmax(0,272px));justify-content:center;gap:58px}.bn-sv figcaption{text-align:center;font-size:1.75rem;margin-top:6px}
+.bn-arch{aspect-ratio:272/224;overflow:hidden;border-radius:136px 136px 0 0}.bn-arch img{width:100%;height:100%;object-fit:cover}
+.bn-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto}.bn-gal figure{aspect-ratio:1;overflow:hidden;border-radius:4px}.bn-gal img{width:100%;height:100%;object-fit:cover}
+.bn-visit{padding-bottom:40px}.bn-vg{display:grid;grid-template-columns:repeat(4,auto);gap:30px;justify-content:space-between;align-items:start;max-width:900px;margin:0 auto}.bn-vg div{display:flex;flex-direction:column;gap:4px;font-size:1.3rem;line-height:1.35}.bn-vg b{font-family:'BN Jost',system-ui,sans-serif;font-weight:400;font-size:.85rem;letter-spacing:.34em;text-transform:uppercase;color:var(--bn-steel);margin-bottom:4px}.bn-vg .bn-lnk{align-self:flex-start}
+.bn-foot{display:flex;align-items:center;gap:26px;padding:22px max(24px,calc((100vw - 1120px)/2));border-top:1px solid #E7DCCF}.bn-foot img{height:70px;width:auto}.bn-foot p{font-size:1.05rem;color:#4A5660}
+.bn-dlg{position:fixed;inset:0;z-index:90;background:rgba(17,25,30,.6);display:flex;align-items:center;justify-content:center;padding:20px}.bn-dlg[hidden]{display:none}.bn-dbox{background:var(--bn-cream);border:1px solid var(--bn-line);border-radius:6px;padding:28px 30px;max-width:400px;width:100%;text-align:center}.bn-dk{font-family:'BN Jost',system-ui,sans-serif;font-weight:400;font-size:.85rem;letter-spacing:.34em;text-transform:uppercase;color:var(--bn-steel);margin-bottom:8px}.bn-dn{display:block;font-size:2.6rem;margin:4px 0 20px;line-height:1.1}.bn-dact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media (max-width:860px){
+ .bn{font-size:18px}.bn-nav{height:64px;padding:0 18px;position:sticky}.bn-links,.bn-navbtn{display:none}.bn-logo img{height:44px}
+ .bn-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}.bn-burger i{display:block;height:2px;background:var(--bn-ink)}
+ .bn-menu{display:flex;flex-direction:column;gap:6px;position:absolute;left:0;right:0;top:64px;background:var(--bn-cream);border-bottom:1px solid #E7DCCF;padding:10px 18px 18px;font-size:1.35rem;box-shadow:0 10px 18px rgba(17,25,30,.08)}.bn-menu[hidden]{display:none}.bn-menu a:not(.bn-btn){padding:10px 0;border-bottom:1px solid #EFE6DA}.bn-mc{margin-top:8px;width:100%}
+ .bn-hero{display:block;min-height:0;padding:0}.bn-hp{position:relative;inset:auto;width:100%;height:auto}.bn-hp img{width:100%;height:auto;aspect-ratio:338/348;object-fit:cover}
+ .bn-hl{max-width:none;padding:22px 24px 30px;text-align:center}.bn-eye{font-size:.8rem;letter-spacing:.4em;margin-bottom:6px}.bn-hl h1{font-size:clamp(3rem,13.5vw,3.9rem)}.bn-sub{font-size:1.2rem;margin-top:24px}
+ .bn-cta{flex-direction:column;gap:14px;margin-top:20px}.bn-cta .bn-btn{width:100%;font-size:1.3rem}.bn-lnk{font-size:1.15rem}
+ .bn-bar{flex-direction:column;gap:6px;font-size:1.15rem;padding:12px 18px}.bn-bsep{display:none}
+ .bn-sec{padding:28px 18px 14px}.bn-sh{gap:16px;margin-bottom:18px}.bn-sh i{flex:1 1 0}.bn-sh h2{font-size:2.1rem;white-space:nowrap}
+ .bn-sv{grid-template-columns:minmax(0,1fr);gap:26px;justify-items:center}.bn-sv figure{width:min(272px,100%)}
+ .bn-gal{grid-template-columns:1fr 1fr;gap:12px}.bn-vg{grid-template-columns:minmax(0,1fr);gap:20px}.bn-vg>div:last-child .bn-btn{width:100%}
+ .bn-foot{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 18px}.bn-foot img{height:60px}}
 /* ===== Country Heights (supper club): six pages that each fit one desktop screen ===== */
 @font-face{font-family:'CH Yellowtail';src:url('/demo/img/countryheights/ch-yellowtail.woff') format('woff');font-display:swap}
 @font-face{font-family:'CH Playfair';src:url('/demo/img/countryheights/ch-playfair.woff') format('woff');font-weight:400 900;font-style:normal;font-display:swap}
