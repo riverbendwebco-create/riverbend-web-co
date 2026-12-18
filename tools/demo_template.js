@@ -3730,8 +3730,9 @@ function bisnails(C){
   const burger=h('button',{type:'button',class:'bn-burger','aria-label':'Menu','aria-expanded':'false'},h('i'),h('i'),h('i'));
   burger.addEventListener('click',()=>{ const o=menu.hidden; menu.hidden=!o; burger.setAttribute('aria-expanded',String(o)); });
   menu.addEventListener('click',e=>{ if(e.target.closest('a[href^="#"]')){ menu.hidden=true; burger.setAttribute('aria-expanded','false'); } });
+  const fb=h('a',{class:'bn-fb',href:'https://www.facebook.com/p/Bis-Nail-61553139282082/',target:'_blank',rel:'noopener','aria-label':name+' on Facebook'}); fb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.52V4.92s-1.38-.24-2.7-.24c-2.75 0-4.55 1.67-4.55 4.69V12H7.04v3.47h3.06V24h3.77v-8.53z"/></svg>';
   const nav=h('div',{class:'bn-nav'},h('a',{class:'bn-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'logo-word.png',alt:name,width:'870',height:'320'})),
-    h('div',{role:'navigation',class:'bn-links','aria-label':'Main'},links.map(l=>h('a',{href:l[1]},l[0]))),callBtn('bn-navbtn'),burger,menu);
+    h('div',{role:'navigation',class:'bn-links','aria-label':'Main'},links.map(l=>h('a',{href:l[1]},l[0]))),h('div',{class:'bn-nr'},fb,callBtn('bn-navbtn')),burger,menu);
   const hero=h('div',{class:'bn-hero',id:'top'},
     h('div',{class:'bn-hp'},h('img',{src:IMG+'hero-hands.webp',alt:'Hands with soft pink glitter nails and a pearl butterfly charm',width:'1468',height:'1071',fetchpriority:'high'})),
     h('div',{class:'bn-hl'},h('p',{class:'bn-eye'},place),h('h1',null,h('span',null,'Beauty in'),h('em',null,'Every Detail.')),h('p',{class:'bn-sub'},'Walk-ins welcome seven days a week.'),
