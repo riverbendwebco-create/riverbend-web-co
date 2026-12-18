@@ -3674,9 +3674,10 @@ function lagrange(C){
     status.replaceChildren(h('b',null,k),h('span',null,txt)); };
   paint(); if(LGT) status._t=setInterval(paint,30000);
   const WORK0=[['real-medusa.jpg','Medusa with snakes, sunglasses and roses, in color'],['real-lighthouse.jpg','Black and grey lighthouse in a storm'],['real-watercolor.jpg','Watercolor anime characters on a shoulder blade'],['real-floral.jpg','Peony arm band with black outline and soft color'],['real-sunset.jpg','Instant-photo tattoo of two people fishing at sunset'],['real-cartoon.jpg','Cartoon character in orange on the upper arm'],['real-strawberry.jpg','Realistic strawberry with white flowers'],['real-heart.jpg','Heart of roses and lavender with a name in script']];
-  const WORK=(own||sample)?WORK0:(C.own||[]).slice(0,9).map(u=>[u,'Photo from '+name]);
+  const xw=(sample&&Array.isArray(x.work))?x.work.filter(u=>/^https:\/\//.test(u)):[];
+  const WORK=xw.length?xw.map(u=>[u,'Example of tattoo work']):(own||sample)?WORK0:(C.own||[]).slice(0,9).map(u=>[u,'Photo from '+name]);
   const grid=h('div',{class:'lgt-grid'});
-  WORK.forEach(w=>grid.append(h('figure',null,h('img',{src:(own||sample)?IMG+w[0]:w[0],alt:w[1],loading:'lazy',decoding:'async',width:'720',height:'900'}))));
+  WORK.forEach(w=>grid.append(h('figure',null,h('img',{src:/^https:/.test(w[0])?w[0]:((own||sample)?IMG+w[0]:w[0]),alt:w[1],loading:'lazy',decoding:'async',width:'720',height:'900'}))));
   const svc=(C.items||[]).map(i=>i.name).filter(Boolean);
   const LGF=(C.social||{}).facebook&&okUrl((C.social||{}).facebook)?(C.social||{}).facebook:(own?'https://www.facebook.com/lagtattoo/':'');
   const fbIc=()=>{ const d=h('span',{class:'lgt-fbi','aria-hidden':'true'}); d.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28"><rect width="24" height="24" rx="2" fill="#1877F2"/><path fill="#fff" d="M16.6 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H9.7v3.6h3.1V24z"/></svg>'; return d; };
@@ -3694,7 +3695,7 @@ function lagrange(C){
   const pierce=!(own||sample)?null:h('div',{class:'lgt-sec lgt-two',id:'piercings'},h('div',null,h('h2',null,'Piercings'),h('p',null,'Ask the shop about piercings, jewelry and sizing. Call or stop by and they will tell you what is available.')),
     h('div',{class:'lgt-cta'},callBtn('line','Ask about piercings')));
   const social=C.social||{};
-  const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),((own||sample)?h('figure',{class:'lgt-shop'},h('img',{src:IMG+'real-studio.jpg',alt:'Inside the studio: front counter, jewelry and art on the walls',loading:'lazy',decoding:'async',width:'1400',height:'1050'})):null),h('div',{class:'lgt-vg'},
+  const visit=h('div',{class:'lgt-sec lgt-visit',id:'visit'},h('h2',null,'Visit'),((own||(sample&&!xw.length))?h('figure',{class:'lgt-shop'},h('img',{src:IMG+'real-studio.jpg',alt:'Inside the studio: front counter, jewelry and art on the walls',loading:'lazy',decoding:'async',width:'1400',height:'1050'})):null),h('div',{class:'lgt-vg'},
     h('div',null,h('b',null,'Find us'),C.addr?h('span',null,C.addr):null,C.city?h('span',null,C.city):null,h('a',{class:'lgt-lnk',href:maps,target:'_blank',rel:'noopener'},'Get directions '+ARR)),
     h('div',null,h('b',null,'Call or write'),C.phoneTxt?h('a',{class:'lgt-lnk',href:C.tel||'#'},C.phoneTxt):null,LGE?h('a',{class:'lgt-lnk',href:'mailto:'+LGE},LGE):null),
     (LGH.length?h('div',{class:'lgt-hrs'},h('b',null,'Hours'),LGH.map(r=>h('span',null,h('i',null,r[0]),r[1]))):null),
@@ -3713,6 +3714,7 @@ function lagrange(C){
 function bisnails(C){
   const IMG='/demo/img/bisnails/', ARR=null;
   const sample=!!(C.x&&C.x.sample);
+  const xw=(C.x&&Array.isArray(C.x.work))?C.x.work.filter(u=>/^https:\/\//.test(u)):[], xs=(C.x&&Array.isArray(C.x.svc))?C.x.svc.filter(u=>/^https:\/\//.test(u)):[];
   const own=/^bi['\u2019]?s\s+nails/i.test(String(C.name||'').trim())||/^bi-s-nails/i.test(new URLSearchParams(location.search).get('d')||'');
   const name=own?(/^bi['\u2019]?s\s+nails/i.test(String(C.name||'').trim())?String(C.name).trim():"Bi\u2019s Nails"):(String(C.name||'').trim()||'Your Nail Salon');
   const ST={AR:'Arkansas',GA:'Georgia',IA:'Iowa',MO:'Missouri',OK:'Oklahoma',TX:'Texas',TN:'Tennessee'};
@@ -3748,12 +3750,13 @@ function bisnails(C){
   const SV=[['svc-mani.jpg','Manicures','Shaped, polished and finished with your favorite shade.','A hand with soft pink almond nails'],['svc-pedi.jpg','Pedicures','Give your feet a little extra care and a fresh coat of color.','A pedicure with red polish on a white towel'],['svc-art.jpg','Nail Art','Make it yours with delicate details or bold, playful designs.','Hand-painted unicorn, rainbow and cloud nail art']];
   const services=h('div',{class:'bn-sec bn-svs',id:'services'},h('img',{class:'bn-bf',src:IMG+'butterfly.png',alt:'',width:'62',height:'53'}),
     h('div',{class:'bn-sk'},h('i'),h('span',null,'Our Services'),h('i')),h('h2',{class:'bn-sht'},'A Little Time for ',h('em',null,'You.')),h('p',{class:'bn-ssub'},'From everyday elegance to custom nail designs, discover your next look.'),
-    h('div',{class:'bn-sv'},SV.map(v=>h('figure',null,h('div',{class:'bn-arch'},h('img',{src:IMG+v[0],alt:v[3],loading:'lazy',decoding:'async',width:'640',height:'640'})),h('figcaption',null,h('b',null,v[1]),h('span',null,v[2]))))));
-  const GAL=[['real-red.jpg','Red French tips with a reindeer and Santa hat nail art'],['real-white.jpg','White French tips with snowflake and gift bow designs'],['real-green.jpg','Dark green French tips with a Christmas tree and gift bow'],['real-pink.jpg','Pink French tips with white hibiscus flowers']];
+    h('div',{class:'bn-sv'},SV.map((v,vi)=>h('figure',null,h('div',{class:'bn-arch'},h('img',{src:(sample&&xs[vi])?xs[vi]:IMG+v[0],alt:v[3],loading:'lazy',decoding:'async',width:'640',height:'640'})),h('figcaption',null,h('b',null,v[1]),h('span',null,v[2]))))));
+  const GAL0=[['real-red.jpg','Red French tips with a reindeer and Santa hat nail art'],['real-white.jpg','White French tips with snowflake and gift bow designs'],['real-green.jpg','Dark green French tips with a Christmas tree and gift bow'],['real-pink.jpg','Pink French tips with white hibiscus flowers']];
+  const GAL=(sample&&xw.length)?xw.map(u=>[u,'Example of nail work']):GAL0;
   const GALU=(own||sample)?GAL:GALX;
   const gallery=(!GALU||!GALU.length)?null:h('div',{class:'bn-work',id:'gallery'},
     h('div',{class:'bn-wl'},h('img',{class:'bn-bf',src:IMG+'butterfly.png',alt:'',width:'62',height:'53'}),h('p',{class:'bn-we'},(name.toUpperCase()).replace(/\u2019/g,"'")+'  /  '+String(C.city||(own?'Ozark, AR':'')).toUpperCase()),h('h2',null,'Our ',h('em',null,'Work')),h('p',{class:'bn-wp'},'Find a look you love and bring it to your appointment.')),
-    h('div',{class:'bn-wv'},h('div',{class:'bn-wt'},GALU.concat(GALU).map((g,i)=>h('figure',{'aria-hidden':i>=GALU.length?'true':null},h('img',{src:(own||sample)?IMG+g[0]:g[0],alt:i>=GALU.length?'':g[1],loading:'eager',decoding:'async',width:'450',height:'485'}))))));
+    h('div',{class:'bn-wv'},h('div',{class:'bn-wt'},GALU.concat(GALU).map((g,i)=>h('figure',{'aria-hidden':i>=GALU.length?'true':null},h('img',{src:/^https:/.test(g[0])?g[0]:((own||sample)?IMG+g[0]:g[0]),alt:i>=GALU.length?'':g[1],loading:'eager',decoding:'async',width:'450',height:'485'}))))));
   const HR=(own||sample)?[['Monday','9:00 AM - 6:30 PM'],['Tuesday','9:00 AM - 6:30 PM'],['Wednesday','9:00 AM - 6:30 PM'],['Thursday','9:00 AM - 4:30 PM'],['Friday','9:00 AM - 6:30 PM'],['Saturday','9:00 AM - 6:30 PM'],['Sunday','11:00 AM - 4:00 PM']]:(C.hasHours?DAYS.map((d,i)=>[d,C.hours[i]||'Closed']):[]);
   const visit=h('div',{class:'bn-sec bn-visit',id:'visit'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Visit Us'),h('i')),
     h('div',{class:'bn-vg'},h('div',null,h('b',null,'Find us'),h('span',null,street),cityLine?h('span',null,cityLine):null,h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions')),
