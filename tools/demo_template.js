@@ -3749,9 +3749,7 @@ function bisnails(C){
   const visit=h('div',{class:'bn-sec bn-visit',id:'visit'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Visit Us'),h('i')),
     h('div',{class:'bn-vg'},h('div',null,h('b',null,'Find us'),h('span',null,street),cityLine?h('span',null,cityLine):null,h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions')),
       h('div',null,h('b',null,'Call'),h('a',{class:'bn-lnk',href:tel},phoneTxt)),
-      h('div',null,h('b',null,'Walk-ins'),h('span',null,'Welcome seven days a week')),
-      h('div',null,callBtn('bn-nb'))),
-    h('div',{class:'bn-hrs'},h('b',null,'Hours'),h('ul',null,[['Monday','9:00 AM - 6:30 PM'],['Tuesday','9:00 AM - 6:30 PM'],['Wednesday','9:00 AM - 6:30 PM'],['Thursday','9:00 AM - 4:30 PM'],['Friday','9:00 AM - 6:30 PM'],['Saturday','9:00 AM - 6:30 PM'],['Sunday','11:00 AM - 4:00 PM']].map(r=>h('li',null,h('span',null,r[0]),h('span',null,r[1]))))));
+      h('div',{class:'bn-hrs'},h('b',null,'Hours'),h('ul',null,[['Monday','9:00 AM - 6:30 PM'],['Tuesday','9:00 AM - 6:30 PM'],['Wednesday','9:00 AM - 6:30 PM'],['Thursday','9:00 AM - 4:30 PM'],['Friday','9:00 AM - 6:30 PM'],['Saturday','9:00 AM - 6:30 PM'],['Sunday','11:00 AM - 4:00 PM']].map(r=>h('li',null,h('span',null,r[0]),h('span',null,r[1])))))));
   const foot=h('div',{class:'bn-foot'},h('img',{src:IMG+'logo-full.png',alt:name,width:'870',height:'666'}),h('p',null,'\u00a9 '+name+'. '+fullAddr+'.'));
   document.title=name+' | Nail Salon in '+place;
   { // share previews (iMessage reads these after the page loads): the salon logo
