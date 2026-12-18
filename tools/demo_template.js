@@ -127,6 +127,7 @@ function build(d){
   if(C.variant==='titzes'){ document.body.className='t-tz'; const pg=titzes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='overflow'){ document.body.className='t-of'; const pg=overflow(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
+  if(C.variant==='bisnails'||/^bi['\u2019]?s\s+nails/i.test(String(C.name||'').trim())||/^bi-s-nails/i.test(new URLSearchParams(location.search).get('d')||'')){ document.body.className='t-bn'; const pg=bisnails(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='lagrange'||/^la\s*grange\s+tattoo/i.test(String(C.name||'').trim())||new URLSearchParams(location.search).get('look')==='lagrange'||/^redemption-tattoo/i.test(new URLSearchParams(location.search).get('d')||'')){ document.body.className='t-lgt'; const pg=lagrange(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='countryheights'){ document.body.className='t-ch'; const pg=countryheights(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='trackside'){ document.body.className='t-ts'; const pg=trackside(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
@@ -3697,6 +3698,51 @@ function lagrange(C){
   document.title=name+' | '+place+' | Custom Tattoos';
   return h('div',{class:'lgt'},nav,h('div',{class:'lgt-main'},hero,work,artists,pierce,visit),foot,dlg);
 }
+function bisnails(C){
+  const IMG='/demo/img/bisnails/', ARR=null;
+  const name=(/^bi['\u2019]?s\s+nails/i.test(String(C.name||'').trim())?String(C.name).trim():"Bi\u2019s Nails");
+  const ST={AR:'Arkansas',GA:'Georgia',IA:'Iowa',MO:'Missouri',OK:'Oklahoma',TX:'Texas',TN:'Tennessee'};
+  const cityRaw=String(C.city||'Ozark, AR').replace(/,?\s*\d{5}.*$/,'').trim(); const cm=cityRaw.match(/^(.*?),\s*([A-Z]{2})$/); const place=cm?cm[1]+', '+(ST[cm[2]]||cm[2]):cityRaw;
+  const addr=C.addr||'205 N 4th St, Ozark', tel=C.tel||'tel:+14792350292', phoneTxt=C.phoneTxt||'(479) 235-0292';
+  const maps=C.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([name,addr,C.city].filter(Boolean).join(', ')));
+  const ap=addr.split(',').map(x=>x.trim()), cityName=cm?cm[1].trim():'', hasCity=ap.length>1&&cityName&&ap[ap.length-1].toLowerCase()===cityName.toLowerCase();
+  const street=hasCity?ap.slice(0,-1).join(', '):addr, cityLine=hasCity?(C.city||ap[ap.length-1]):(C.city||''), fullAddr=street+(cityLine?', '+cityLine:'');
+  const ic=(d)=>{ const e=h('span',{class:'bn-ic','aria-hidden':'true'}); e.innerHTML=d; return e; };
+  const PIN='<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  const PH='<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>';
+  /* call popup: shows the number, then dials */
+  const dlg=h('div',{class:'bn-dlg',role:'dialog','aria-modal':'true','aria-label':'Call to book',hidden:''},h('div',{class:'bn-dbox'},h('p',{class:'bn-dk'},'Call to book'),h('a',{class:'bn-dn',href:tel},phoneTxt),h('div',{class:'bn-dact'},h('a',{class:'bn-btn',href:tel},'Call now'),h('button',{type:'button',class:'bn-btn bn-ghost bn-dx'},'Close'))));
+  let lastBtn=null; const closeD=()=>{ dlg.hidden=true; if(lastBtn) lastBtn.focus(); };
+  dlg.addEventListener('click',e=>{ if(e.target===dlg||e.target.closest('.bn-dx')) closeD(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!dlg.hidden) closeD(); });
+  const callBtn=(cls,label)=>{ const a=h('a',{class:'bn-btn '+(cls||''),href:tel},label||'Call to Book'); a.addEventListener('click',e=>{ e.preventDefault(); lastBtn=a; dlg.hidden=false; const n=dlg.querySelector('.bn-dn'); if(n) n.focus(); }); return a; };
+  const links=[['Services','#services'],['Gallery','#gallery'],['Visit Us','#visit']];
+  const menu=h('div',{class:'bn-menu',hidden:''},links.map(l=>h('a',{href:l[1]},l[0])),callBtn('bn-mc'));
+  const burger=h('button',{type:'button',class:'bn-burger','aria-label':'Menu','aria-expanded':'false'},h('i'),h('i'),h('i'));
+  burger.addEventListener('click',()=>{ const o=menu.hidden; menu.hidden=!o; burger.setAttribute('aria-expanded',String(o)); });
+  menu.addEventListener('click',e=>{ if(e.target.closest('a[href^="#"]')){ menu.hidden=true; burger.setAttribute('aria-expanded','false'); } });
+  const nav=h('div',{class:'bn-nav'},h('a',{class:'bn-logo',href:'#top','aria-label':name+' home'},h('img',{src:IMG+'logo-word.png',alt:name,width:'870',height:'320'})),
+    h('div',{role:'navigation',class:'bn-links','aria-label':'Main'},links.map(l=>h('a',{href:l[1]},l[0]))),callBtn('bn-navbtn'),burger,menu);
+  const hero=h('div',{class:'bn-hero',id:'top'},
+    h('div',{class:'bn-hp'},h('picture',null,h('source',{media:'(max-width:860px)',srcset:IMG+'hero-phone.jpg'}),h('img',{src:IMG+'hero-wide.webp',alt:'A hand with soft pink nails and a blue butterfly resting on one finger',width:'617',height:'498',fetchpriority:'high'}))),
+    h('div',{class:'bn-hl'},h('p',{class:'bn-eye'},place),h('h1',null,h('span',null,'Beauty in'),h('em',null,'Every Detail.')),h('p',{class:'bn-sub'},'Walk-ins welcome seven days a week.'),
+      h('div',{class:'bn-cta'},callBtn(''),h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions'))));
+  const bar=h('div',{class:'bn-bar'},h('span',null,ic(PIN),addr),h('i',{class:'bn-bsep','aria-hidden':'true'}),h('a',{href:tel},ic(PH),phoneTxt));
+  const SV=[['svc-mani.jpg','Manicures','Hands with soft pink almond nails on cream silk'],['svc-pedi.jpg','Pedicures','Feet resting on a white towel with blue flowers'],['svc-art.jpg','Nail Art','Nail art with blue flowers and gold accents']];
+  const services=h('div',{class:'bn-sec',id:'services'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Our Services'),h('i')),
+    h('div',{class:'bn-sv'},SV.map(v=>h('figure',null,h('div',{class:'bn-arch'},h('img',{src:IMG+v[0],alt:v[2],loading:'lazy',decoding:'async',width:'540',height:'444'})),h('figcaption',null,v[1])))));
+  const GAL=[['hero-phone.jpg','A blue butterfly on a hand with nail art'],['gal-art.jpg','Nail art with blue flowers'],['gal-mani.jpg','Soft pink manicure'],['gal-pedi.jpg','Pedicure with blue flowers']];
+  const gallery=h('div',{class:'bn-sec',id:'gallery'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Gallery'),h('i')),
+    h('div',{class:'bn-gal'},GAL.map(g=>h('figure',null,h('img',{src:IMG+g[0],alt:g[1],loading:'lazy',decoding:'async',width:'400',height:'400'})))));
+  const visit=h('div',{class:'bn-sec bn-visit',id:'visit'},h('div',{class:'bn-sh'},h('i'),h('h2',null,'Visit Us'),h('i')),
+    h('div',{class:'bn-vg'},h('div',null,h('b',null,'Find us'),h('span',null,street),cityLine?h('span',null,cityLine):null,h('a',{class:'bn-lnk',href:maps,target:'_blank',rel:'noopener'},'Get Directions')),
+      h('div',null,h('b',null,'Call'),h('a',{class:'bn-lnk',href:tel},phoneTxt)),
+      h('div',null,h('b',null,'Walk-ins'),h('span',null,'Welcome seven days a week')),
+      h('div',null,callBtn(''))));
+  const foot=h('div',{class:'bn-foot'},h('img',{src:IMG+'logo-full.png',alt:name,width:'870',height:'666'}),h('p',null,'\u00a9 '+name+'. '+fullAddr+'.'));
+  document.title=name+' | Nail Salon in '+place;
+  return h('div',{class:'bn'},nav,h('div',{class:'bn-main'},hero,bar,services,gallery,visit),foot,dlg);
+}
 function countryheights(C){
   const x=C.x||{}, name='Country Heights Supper Club & Motor Inn', RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ti=todayIx(), motelTxt=x.motelPhone||'(608) 748-4866';
@@ -6990,7 +7036,7 @@ function bbMkArt(){
   return h('figure',{class:'mp-photo mp-bbfig'},art,cap);
 }
 /* Service businesses (cleaning, tree care, auto, real estate...) get service wording instead of bar/restaurant wording */
-function mkIsService(C){ if(['oldschool','coffeetree','monks','nikos','pancho','kalmes','trackside','countryheights','mecca','overflow','lagrange'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
+function mkIsService(C){ if(['bisnails','oldschool','coffeetree','monks','nikos','pancho','kalmes','trackside','countryheights','mecca','overflow','lagrange'].indexOf(C.variant)>=0) return false; if(document.body.classList.contains('t-trade')) return true;
   if(['chakra','realty','zephyr','mutual','homy','shadetree','abauto','cloud','kcwash','bloom','elawn'].indexOf(C.variant)>=0) return true;
   return /clean|maid|tree|lawn|landscap|auto|motor|repair|mechanic|tire|realt|real estate|stone|granite|counter|window|door|glass|wheel|truck|salon|barber|plumb|electric|roof|hvac|heating|construct|contract|paint|pest|pool|moving|storage|vape|smoke|insur|law|dental|clinic|fitness|gym/i.test((C.name||'')+' '+(C.cat||'')); }
 function mkServiceItem(m,C){ const LAND=['elawn','shadetree'].indexOf(C.variant)>=0||/lawn|landscap|tree|garden|mow|snow|turf|sod|irrigation/i.test((C.name||'')+' '+(C.cat||'')); const t={
