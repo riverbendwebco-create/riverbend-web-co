@@ -15732,6 +15732,12 @@ function lagrange(C){
     h('div',null,callBtn('fill'))));
   const foot=h('div',{class:'lgt-foot'},h('img',{src:IMG+'lg-logo.png',alt:'',width:'900',height:'461'}),h('p',null,'\u00a9 '+name+'. Must be 18+ or accompanied by a parent or guardian.'),h('a',{class:'lgt-fb lgt-fbf',href:LGF,target:'_blank',rel:'noopener','aria-label':name+' on Facebook'},fbIc()));
   document.title=name+' | '+place+' | Custom Tattoos';
+  { // share previews (iMessage reads these after the page loads): the shop's logo, not the hero photo
+    const OG='https://riverbendwebco.com/demo/lagrange/og.jpg', put=(k,v,attr)=>{ attr=attr||'property'; let m=document.head.querySelector('meta['+attr+'="'+k+'"]'); if(!m){ m=document.createElement('meta'); m.setAttribute(attr,k); document.head.append(m); } m.setAttribute('content',v); };
+    put('og:title',name+' | '+place); put('og:description','Custom tattoos and piercings in '+place+'. See the new website preview.'); put('og:image',OG); put('og:image:width','1200'); put('og:image:height','630'); put('og:image:alt',name+' logo');
+    put('twitter:card','summary_large_image','name'); put('twitter:image',OG,'name');
+    let ic=document.head.querySelector('link[rel="apple-touch-icon"]'); if(!ic){ ic=document.createElement('link'); ic.rel='apple-touch-icon'; document.head.append(ic); } ic.href=OG;
+  }
   return h('div',{class:'lgt'},nav,h('div',{class:'lgt-main'},hero,work,artists,pierce,visit),foot,dlg);
 }
 function bisnails(C){
