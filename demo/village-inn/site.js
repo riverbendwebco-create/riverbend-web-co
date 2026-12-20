@@ -67,4 +67,33 @@
     });
     if(any) document.getElementById('gallery').hidden=false;
   }
+
+  /* scroll animations: only when the visitor has not asked for reduced motion */
+  if(document.documentElement.classList.contains('anim')){
+    var root=document.documentElement, hero=document.getElementById('hero'), ban=document.getElementById('banquet'), bar=document.getElementById('prog');
+    var vh=innerHeight, ticking=false, lastP=-1, lastB=-1, lastS=-1;
+    function clamp(x){ return x<0?0:x>1?1:x; }
+    function frame(){
+      ticking=false;
+      var y=window.pageYOffset||0, max=root.scrollHeight-vh;
+      var sp=max>0?clamp(y/max):0;
+      if(Math.abs(sp-lastS)>.001){ lastS=sp; bar.style.transform='scaleX('+sp.toFixed(4)+')'; }
+      var p=clamp(y/(hero.offsetHeight*.85));
+      if(Math.abs(p-lastP)>.002){ lastP=p; hero.style.setProperty('--hp',p.toFixed(3)); }
+      var r=ban.getBoundingClientRect(), b=clamp((vh-r.top)/(vh*.75));
+      if(Math.abs(b-lastB)>.002){ lastB=b; ban.style.setProperty('--b',b.toFixed(3)); }
+    }
+    function tick(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
+    addEventListener('scroll',tick,{passive:true});
+    addEventListener('resize',function(){ vh=innerHeight; tick(); });
+    frame();
+
+    /* stagger indexes, then play each group once when it scrolls into view */
+    [].slice.call(document.querySelectorAll('#rows .row')).forEach(function(el,i){ el.style.setProperty('--i',i); });
+    [].slice.call(document.querySelectorAll('#tbl tr')).forEach(function(tr,i){ [].slice.call(tr.children).forEach(function(c){ c.style.setProperty('--i',i); }); });
+    [].slice.call(document.querySelectorAll('.v-actions .btn')).forEach(function(el,i){ el.style.setProperty('--i',i); });
+    var groups=[].slice.call(document.querySelectorAll('.today,#rows,#tbl,.v-actions'));
+    var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } }); },{threshold:.2});
+    groups.forEach(function(g){ io2.observe(g); });
+  }
 })();

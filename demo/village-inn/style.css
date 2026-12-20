@@ -8,7 +8,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--white);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.15vw + 12px,20px);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip;margin:0;background:var(--white);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.15vw + 12px,20px);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3,p,ol,ul,address,table{margin:0;padding:0}
@@ -54,7 +54,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 .nav a:hover{border-color:var(--red)}
 
 /* hero */
-.hero{position:relative;background:var(--ink);color:#fff;padding:0}
+.hero{position:relative;background:var(--ink);color:#fff;padding:0;overflow-x:clip}
 .hero-photo{position:absolute;inset:0;overflow:hidden;background-size:cover;background-position:center;opacity:0;transition:opacity .4s}
 .hero.has-photo .hero-photo{opacity:1}
 .hero.has-photo::after{content:"";position:absolute;inset:0;background:rgba(12,13,16,.55)}
@@ -139,11 +139,52 @@ section{padding:clamp(64px,9vw,120px) 0}
 .ft a{text-decoration:none;border-bottom:1px solid var(--line-l)}
 .demo{font-size:.85rem;color:var(--steel)}
 
+/* page progress bar */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform-origin:left;transform:scaleX(0);pointer-events:none}
+
+/* scroll animations. Only transform, translate, scale and opacity move. All of it is gated by .anim, which is
+   added only when the visitor has not asked for reduced motion. */
+.anim .hero-logo{translate:0 calc(var(--hp,0) * 44px);scale:calc(1 - var(--hp,0) * .14)}
+.anim .ln{translate:calc(var(--hp,0) * var(--dx,0px)) 0;opacity:calc(1 - var(--hp,0) * 1.15)}
+.anim .ln:nth-child(1){--dx:-70px}
+.anim .ln:nth-child(2){--dx:70px}
+.anim .ln:nth-child(3){--dx:-70px}
+.anim .lede,.anim .hero-cta{opacity:calc(1 - var(--hp,0) * 1.4);translate:0 calc(var(--hp,0) * -18px)}
+.anim .hero-photo{scale:1.12;translate:0 calc(var(--hp,0) * 44px)}
+
+.today{position:relative}
+.today-in{position:relative;z-index:1}
+.anim .today{background:var(--ink)}
+.anim .today::before{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.anim .today.in::before{transform:none}
+.anim .today .t-when,.anim .today .t-main,.anim .today .t-actions{opacity:0;translate:0 16px;transition:opacity .5s .3s,translate .6s .3s cubic-bezier(.2,.7,.2,1)}
+.anim .today .t-main{transition-delay:.4s}
+.anim .today .t-actions{transition-delay:.5s}
+.anim .today.in .t-when,.anim .today.in .t-main,.anim .today.in .t-actions{opacity:1;translate:0 0}
+
+.anim .row{opacity:0;translate:0 24px;transition:opacity .5s calc(var(--i,0) * 90ms),translate .65s calc(var(--i,0) * 90ms) cubic-bezier(.2,.7,.2,1)}
+.anim .rows.in .row{opacity:1;translate:0 0}
+.anim .row::before{transform:scaleY(0);transform-origin:top;transition:transform .5s .5s cubic-bezier(.2,.7,.2,1)}
+.anim .rows.in .row::before{transform:none}
+
+.anim .tbl th,.anim .tbl td{opacity:0;translate:-28px 0;transition:opacity .45s calc(var(--i,0) * 70ms),translate .6s calc(var(--i,0) * 70ms) cubic-bezier(.2,.7,.2,1)}
+.anim .tbl td{translate:28px 0}
+.anim .tbl.in th,.anim .tbl.in td{opacity:1;translate:0 0}
+
+.ban{overflow:hidden}
+.anim .ban .h2{translate:calc((1 - var(--b,1)) * -12vw) 0}
+.anim .ban .ban-copy{translate:calc((1 - var(--b,1)) * 10vw) 0;opacity:calc(.15 + var(--b,1) * .85)}
+
+.anim .v-actions .btn{opacity:0;translate:0 16px;transition:opacity .5s calc(var(--i,0) * 90ms),translate .6s calc(var(--i,0) * 90ms) cubic-bezier(.2,.7,.2,1),background-color .18s,color .18s,border-color .18s}
+.anim .v-actions.in .btn{opacity:1;translate:0 0}
+
 /* reveal for big headings only */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:1000px){
+  .anim .ln:nth-child(n){--dx:-40px}
+  .anim .ln:nth-child(2){--dx:40px}
   .nav{display:none}
   .hd-call{margin-left:auto}
   .hero-grid{grid-template-columns:1fr;grid-template-areas:"logo" "hl" "lede" "cta"}
@@ -176,6 +217,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .ln>span,.hero-logo{animation:none}
+  .prog{display:none}
   .rv{opacity:1;transform:none;transition:none}
   .btn,.nav a,.mosaic img,.hero-photo{transition:none}
 }
