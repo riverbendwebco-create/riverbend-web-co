@@ -12158,6 +12158,7 @@ function build(d){
   if(C.variant==='doras'){ document.body.className='t-dr'; const pg=doras(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='magdas'){ document.body.className='t-mg'; const pg=magdas(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='titzes'&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/titzes-brick/'); return; }
+  if(/^(the\s+)?village\s+inn\b/i.test(String(C.name||'').trim())&&(!(C.city||C.addr)||/wayne/i.test(String(C.city||'')+' '+String(C.addr||'')))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/village-inn/'); return; }
   if(C.variant==='titzes'){ document.body.className='t-tz'; const pg=titzes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='overflow'){ document.body.className='t-of'; const pg=overflow(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
