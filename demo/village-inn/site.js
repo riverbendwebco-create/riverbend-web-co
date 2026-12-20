@@ -1,15 +1,15 @@
 (function(){
   var TZ='America/Chicago';
   var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  var SHORT=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   var PHONE='(608) 439-5373';
+  /* Winter hours as posted on the Village Inn Facebook page */
+  var HOURS={0:'11 am to 8 pm',1:'11 am to 10 pm',2:null,3:'11 am to close',4:'11 am to 10 pm',5:'11 am to close',6:'11 am to close'};
   var DEFAULT={title:'Daily special',note:'Ask what is on today. Call '+PHONE+' or check the Facebook page.'};
   var SPECIAL={
-    1:{title:'Monday lunch special',note:'Lunch is on. Stop in and ask what is cooking.',sig:true},
-    3:{title:'Wednesday night tacos',note:'Taco night at the Village Inn.',sig:true},
-    5:{title:'Friday fish fry',note:'The Wisconsin Friday tradition, served here.',sig:true}
+    1:{title:'Monday lunch special',note:'Stop in for lunch and ask what is cooking.'},
+    3:{title:'Wednesday night tacos',note:'Taco night at the Village Inn.'},
+    5:{title:'Friday fish fry',note:'The Wisconsin Friday tradition, served here.'}
   };
-  var ORDER=[1,2,3,4,5,6,0];
   function todayIx(){
     try{
       var n=new Date().toLocaleDateString('en-US',{timeZone:TZ,weekday:'long'});
@@ -18,23 +18,26 @@
     return new Date().getDay();
   }
   var T=todayIx();
-  function info(i){ return SPECIAL[i]||DEFAULT; }
 
-  /* hero "today" panel */
-  var td=info(T);
+  /* today band */
+  var h=HOURS[T], sp=SPECIAL[T]||DEFAULT, what=sp.title, note=sp.note;
+  if(h===null){ what='Closed today'; note='Back Wednesday at 11 am, and Wednesday is taco night.'; }
+  if(T===0) note=(SPECIAL[T]?note:'Ask what is on today.')+' Packers Sunday night games are the exception to the hours.';
   document.getElementById('tDay').textContent=DAYS[T];
-  document.getElementById('tWhat').textContent=td.title;
-  document.getElementById('tNote').textContent=td.note;
+  document.getElementById('tHours').textContent=h===null?'Closed':'Open '+h;
+  document.getElementById('tWhat').textContent=what;
+  document.getElementById('tNote').textContent=note;
 
-  /* mark today's row */
+  /* mark today in the specials list and the hours table */
   [].slice.call(document.querySelectorAll('#rows .row')).forEach(function(r){
     var days=r.getAttribute('data-days').split(',').map(Number);
     if(days.indexOf(T)>-1){
       r.classList.add('is-now');
       var d=r.querySelector('.r-day'), s=document.createElement('span');
-      s.className='tn'; s.innerHTML='<span class="sq" aria-hidden="true"></span>Today'; d.appendChild(s);
+      s.className='tn'; s.textContent='Today'; d.appendChild(s);
     }
   });
+  var tr=document.querySelector('#tbl tr[data-d="'+T+'"]'); if(tr) tr.classList.add('is-now');
 
   /* big headings reveal once */
   var rv=[].slice.call(document.querySelectorAll('.rv'));
@@ -46,7 +49,7 @@
   /* optional photos: drop img/hero.jpg and img/p1.jpg ... p6.jpg and they appear */
   function probe(src,ok){ var im=new Image(); im.onload=function(){ ok(im); }; im.src=src; }
   probe('img/hero.jpg',function(){
-    var h=document.getElementById('hero'); document.getElementById('heroPhoto').style.backgroundImage='url(img/hero.jpg)'; h.classList.add('has-photo');
+    document.getElementById('heroPhoto').style.backgroundImage='url(img/hero.jpg)'; document.getElementById('hero').classList.add('has-photo');
   });
   var mosaic=document.getElementById('mosaic'), got=[], pending=6;
   for(var n=1;n<=6;n++){ (function(n){

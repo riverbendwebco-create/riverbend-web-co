@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Village Inn | Bar and Grill in South Wayne, Wisconsin</title>
-<meta name="description" content="Village Inn is a bar and grill on State Road 11 in South Wayne, Wisconsin. Daily specials, Wednesday night tacos, Friday fish fry and a banquet room to rent.">
+<meta name="description" content="Village Inn is a bar and grill on State Road 11 in South Wayne, Wisconsin. Daily specials, Wednesday night tacos, Friday fish fry, winter hours and a banquet room to rent.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#10231B">
+<meta name="theme-color" content="#0C0D10">
 <meta property="og:title" content="Village Inn | South Wayne, Wisconsin">
 <meta property="og:description" content="Home cooked food, daily specials, Wednesday tacos, Friday fish fry and a banquet room.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="img/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Village Inn","telephone":"+1-608-439-5373","address":{"@type":"PostalAddress","streetAddress":"207 State Road 11","addressLocality":"South Wayne","addressRegion":"WI","postalCode":"53587","addressCountry":"US"},"sameAs":["https://www.facebook.com/p/Village-Inn-61553107119015/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Village Inn","telephone":"+1-608-439-5373","servesCuisine":"American","address":{"@type":"PostalAddress","streetAddress":"207 State Road 11","addressLocality":"South Wayne","addressRegion":"WI","postalCode":"53587","addressCountry":"US"},"sameAs":["https://www.facebook.com/p/Village-Inn-61553107119015/"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,13 +29,14 @@
 
 <header class="hd" id="top">
   <div class="wrap hd-in">
-    <a class="brand" href="#top" aria-label="Village Inn, home"><span class="mark" aria-hidden="true"></span><span>Village Inn</span></a>
+    <a class="brand" href="#top" aria-label="Village Inn, home"><img src="img/logo.png" alt="" width="44" height="44"><span>Village Inn</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#week">This week</a>
+      <a href="#week">Specials</a>
+      <a href="#hours">Hours</a>
       <a href="#banquet">Banquet room</a>
       <a href="#visit">Visit</a>
     </nav>
-    <a class="btn btn-gold hd-call" href="tel:+16084395373"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call</span></a>
+    <a class="btn btn-red hd-call" href="tel:+16084395373"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call</span></a>
   </div>
 </header>
 
@@ -47,25 +50,35 @@
       <span class="ln"><span>Hometown bar.</span></span>
       <span class="ln"><span>Highway 11.</span></span>
     </h1>
-    <aside class="today" aria-label="Today at the Village Inn">
-      <div class="t-main">
-        <p class="t-day" id="tDay">Today</p>
-        <p class="t-what" id="tWhat">Daily special</p>
-        <p class="t-note" id="tNote">Call or check Facebook for what is on.</p>
-      </div>
-      <div class="t-actions">
-        <a class="btn btn-gold" href="tel:+16084395373"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(608) 439-5373</span></a>
-        <a class="btn btn-line-light" href="https://www.google.com/maps/search/?api=1&amp;query=Village+Inn%2C+207+State+Road+11%2C+South+Wayne%2C+WI+53587" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Get directions</span></a>
-      </div>
-    </aside>
+    <p class="lede">Daily specials, Wednesday night tacos, Friday fish fry and a banquet room, right here in South Wayne.</p>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="#hours"><span>See winter hours</span></a>
+      <a class="btn btn-line-light" href="tel:+16084395373"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(608) 439-5373</span></a>
+    </div>
+    <img class="hero-logo" src="img/logo.png" alt="Village Inn, South Wayne, WI" width="720" height="720">
   </div>
 </section>
 
-<div class="road" aria-hidden="true"><i></i></div>
+<section class="today" aria-label="Today at the Village Inn">
+  <div class="wrap today-in">
+    <div class="t-when">
+      <p class="t-day" id="tDay">Today</p>
+      <p class="t-hours" id="tHours">Call for hours</p>
+    </div>
+    <div class="t-main">
+      <p class="t-what" id="tWhat">Daily special</p>
+      <p class="t-note" id="tNote">Ask what is on today.</p>
+    </div>
+    <div class="t-actions">
+      <a class="btn btn-white" href="tel:+16084395373"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call the Inn</span></a>
+      <a class="btn btn-line-light" href="https://www.google.com/maps/search/?api=1&amp;query=Village+Inn%2C+207+State+Road+11%2C+South+Wayne%2C+WI+53587" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Get directions</span></a>
+    </div>
+  </div>
+</section>
 
 <section class="week" id="week">
   <div class="wrap">
-    <h2 class="h2 rv">This week at the VI</h2>
+    <h2 class="h2 rv">What is cooking this week.</h2>
     <ol class="rows" id="rows">
       <li class="row" data-days="1">
         <p class="r-day">Monday</p>
@@ -92,9 +105,31 @@
   </div>
 </section>
 
+<section class="hrs" id="hours">
+  <div class="wrap hrs-grid">
+    <div class="hrs-copy">
+      <h2 class="h2 on-dark rv">Winter hours.</h2>
+      <p>Posted by the Village Inn on its Facebook page. Hours can change, so give them a call if you are heading in late.</p>
+      <p class="hrs-note">Packers Sunday night football games are the exception to the Sunday hours.</p>
+    </div>
+    <table class="tbl" id="tbl">
+      <caption class="sr">Winter hours</caption>
+      <tbody>
+        <tr data-d="1"><th scope="row">Monday</th><td>11 am to 10 pm</td></tr>
+        <tr data-d="2"><th scope="row">Tuesday</th><td>Closed</td></tr>
+        <tr data-d="3"><th scope="row">Wednesday</th><td>11 am to close</td></tr>
+        <tr data-d="4"><th scope="row">Thursday</th><td>11 am to 10 pm</td></tr>
+        <tr data-d="5"><th scope="row">Friday</th><td>11 am to close</td></tr>
+        <tr data-d="6"><th scope="row">Saturday</th><td>11 am to close</td></tr>
+        <tr data-d="0"><th scope="row">Sunday</th><td>11 am to 8 pm</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section class="gal" id="gallery" hidden>
   <div class="wrap">
-    <h2 class="h2 on-dark rv">Around the VI</h2>
+    <h2 class="h2 rv">Around the Village Inn.</h2>
     <div class="mosaic" id="mosaic"></div>
   </div>
 </section>
@@ -104,7 +139,7 @@
     <h2 class="h2 on-dark rv">Book the banquet room.</h2>
     <div class="ban-copy">
       <p>Planning a birthday, a reunion or a party? The Village Inn has a banquet room you can rent. Call us about dates and details.</p>
-      <a class="btn btn-gold" href="tel:+16084395373"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(608) 439-5373</span></a>
+      <a class="btn btn-white" href="tel:+16084395373"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(608) 439-5373</span></a>
     </div>
   </div>
 </section>
@@ -114,7 +149,7 @@
     <div>
       <h2 class="h2 rv">Find us on Highway 11.</h2>
       <address class="addr">207 State Road 11<br>South Wayne, Wisconsin 53587</address>
-      <p class="fine nm">For today's hours, call or check the Facebook page.</p>
+      <p class="fine nm">Dine in or take it to go.</p>
     </div>
     <div class="v-actions">
       <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Village+Inn%2C+207+State+Road+11%2C+South+Wayne%2C+WI+53587" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Get directions</span></a>
@@ -128,10 +163,13 @@
 
 <footer class="ft">
   <div class="wrap ft-in">
-    <div>
-      <p class="ft-brand"><span class="mark" aria-hidden="true"></span>Village Inn</p>
-      <p>207 State Road 11, South Wayne, WI 53587</p>
-      <p><a href="tel:+16084395373">(608) 439-5373</a></p>
+    <div class="ft-id">
+      <img src="img/logo.png" alt="" width="56" height="56">
+      <div>
+        <p class="ft-brand">Village Inn</p>
+        <p>207 State Road 11, South Wayne, WI 53587</p>
+        <p><a href="tel:+16084395373">(608) 439-5373</a></p>
+      </div>
     </div>
     <p class="demo">Design concept by Riverbend Web Co. | Demo, not the official site</p>
   </div>
