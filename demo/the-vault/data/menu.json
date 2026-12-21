@@ -1,0 +1,61 @@
+{
+  "_readme": "Edit this file to change the menu. price is a number in dollars, or null when no price is known. Set confirmed to true once the owner has checked an item and its price. Items with confirmed false show a small asterisk and the 'prices to confirm' note.",
+  "updated": "Prices copied from previously published menus. Not yet confirmed by The Vault.",
+  "categories": [
+    { "id": "appetizers", "name": "Appetizers", "items": [
+      { "name": "Vault Queso and Chips", "price": 6.5, "confirmed": false },
+      { "name": "Nachos", "price": 11, "confirmed": false },
+      { "name": "Soft Pretzel Bites", "price": 4.5, "confirmed": false },
+      { "name": "Loaded Potato Bites", "price": 11, "confirmed": false },
+      { "name": "Cheesy Garlic Bread", "price": 8.5, "confirmed": false }
+    ]},
+    { "id": "sandwiches", "name": "Sandwiches", "items": [
+      { "name": "The Midwesterner", "price": 9, "confirmed": false },
+      { "name": "The Texan", "price": 13, "confirmed": false },
+      { "name": "Brisket Bonanza", "price": 11.5, "confirmed": false },
+      { "name": "The Cave Dweller", "price": 13, "confirmed": false },
+      { "name": "Cranberry Walnut Chicken Salad", "price": 11, "confirmed": false },
+      { "name": "Fallen Pig", "price": 9, "confirmed": false },
+      { "name": "Philly Cheese Steak", "price": null, "confirmed": false },
+      { "name": "French Dip", "price": null, "confirmed": false },
+      { "name": "BBQ Pulled Pork Grilled Cheese", "price": 9, "confirmed": false },
+      { "name": "BBQ Pulled Pork or Beef Brisket", "price": 9, "confirmed": false },
+      { "name": "Hot Ham & Swiss", "price": 9, "confirmed": false },
+      { "name": "Brisket Grilled Cheese", "price": 11, "confirmed": false }
+    ]},
+    { "id": "pizzas", "name": "Specialty pizzas", "items": [
+      { "name": "The Swissconsin", "price": null, "confirmed": false },
+      { "name": "Asian Pizza", "price": null, "confirmed": false },
+      { "name": "The Firecracker", "price": null, "confirmed": false },
+      { "name": "BBQ Chicken", "price": null, "confirmed": false },
+      { "name": "Chicken Bacon Ranch", "price": null, "confirmed": false },
+      { "name": "The Bucket Kicker", "price": null, "confirmed": false },
+      { "name": "The Garbage Pizza", "price": null, "confirmed": false },
+      { "name": "The Dirty Italian", "price": null, "confirmed": false },
+      { "name": "Vault Taco Pizza", "price": null, "confirmed": false },
+      { "name": "Crustless Pizza for One", "price": 12, "confirmed": false }
+    ]},
+    { "id": "wraps", "name": "Wraps and salads", "items": [
+      { "name": "Chicken Caesar", "price": null, "confirmed": false },
+      { "name": "The Cobb", "price": null, "confirmed": false },
+      { "name": "Southwest", "price": null, "confirmed": false },
+      { "name": "Chicken Bacon Ranch", "price": null, "confirmed": false },
+      { "name": "The Harvest", "price": null, "confirmed": false },
+      { "name": "Cranberry Walnut Chicken Salad", "price": null, "confirmed": false }
+    ]},
+    { "id": "southwest", "name": "Southwest favorites", "items": [
+      { "name": "Southwest Quesadilla", "price": null, "confirmed": false },
+      { "name": "Brisket Potato Burrito", "price": null, "confirmed": false },
+      { "name": "Tacos", "price": null, "confirmed": false }
+    ]},
+    { "id": "soups", "name": "Soups and sides", "items": [
+      { "name": "Side Salad", "price": 5, "confirmed": false },
+      { "name": "Homemade French Onion Soup", "price": 3.75, "confirmed": false }
+    ]},
+    { "id": "desserts", "name": "Desserts", "items": [
+      { "name": "Cinnamon Bread Pudding", "price": 7, "confirmed": false },
+      { "name": "Turtle Brownie Sundae", "price": 7, "confirmed": false },
+      { "name": "Bavarian Apple Tart", "price": null, "confirmed": false }
+    ]}
+  ]
+}
