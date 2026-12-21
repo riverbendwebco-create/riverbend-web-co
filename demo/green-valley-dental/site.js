@@ -6,8 +6,16 @@
 
   /* nav: transparent over hero, solid after scroll */
   var nav=$('.nav'),hero=$('.hero,.phead');
-  function navState(){ if(nav) nav.classList.toggle('solid',(window.scrollY||0)>(hero?Math.min(hero.offsetHeight-120,60):10)); }
+  var jump=$('.jump');
+  function navState(){ if(nav){ var on=(window.scrollY||0)>(hero?Math.min(hero.offsetHeight-120,60):10); nav.classList.toggle('solid',on); if(jump)jump.classList.toggle('solid',on);} }
   if(nav){ navState(); window.addEventListener('scroll',navState,{passive:true}); }
+
+  /* jump bar: highlight the section in view */
+  if(jump&&'IntersectionObserver' in window){
+    var links=$$('a',jump),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');if(jump.scrollWidth>jump.clientWidth)jump.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(map).forEach(function(id){var el=d.getElementById(id);if(el)io2.observe(el)});
+  }
 
   /* mobile menu */
   var burger=$('.burger'),menu=$('.menu');
