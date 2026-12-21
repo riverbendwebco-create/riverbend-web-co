@@ -5,6 +5,7 @@
   if(!window.gsap||!window.ScrollTrigger) return;
   var gsap=window.gsap, ST=window.ScrollTrigger, Split=window.SplitText;
   gsap.registerPlugin(ST); if(Split) gsap.registerPlugin(Split);
+  ST.config({ignoreMobileResize:true});
 
   var root=document.documentElement;
   var hero=document.getElementById('hero'), header=document.querySelector('.hd');
@@ -82,14 +83,21 @@
       var bar=document.createElement('div'); bar.className='stage-bar'; bar.setAttribute('aria-hidden','true'); stage.appendChild(bar);
       var h2=week.querySelector('.h2'); h2.parentNode.insertBefore(stage,h2.nextSibling);
       week.classList.add('is-stage');
-      gsap.set(panels.slice(1),{autoAlpha:0,yPercent:12});
-      var n=panels.length, stl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{
-        trigger:week,start:function(){ return 'top '+hdr(); },end:function(){ return '+='+Math.round(innerHeight*.4*(n-1)+innerHeight*.05); },
-        pin:true,scrub:.5,anticipatePin:1,invalidateOnRefresh:true}});
+      gsap.set(panels.slice(1),{autoAlpha:0,yPercent:10});
+      /* Each day gets its own beat: hold, old day leaves, new day arrives (never overlapping), hold.
+         The scroll snaps to each day, so a quick flick lands on a day instead of flying past. */
+      var n=panels.length, UNIT=.4;
+      var stl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{
+        trigger:week,start:function(){ return 'top '+hdr(); },
+        end:function(){ return '+='+Math.round(innerHeight*UNIT*(1+(n-1)*2)); },
+        pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
+        snap:{snapTo:'labels',directional:false,inertia:false,duration:{min:.25,max:.7},delay:.15,ease:'power2.inOut'}}});
+      stl.addLabel('d0',0).to({},{duration:1});
       for(var i=1;i<n;i++){
-        stl.to(panels[i-1],{autoAlpha:0,yPercent:-12,duration:.4},'p'+i)
-           .to(panels[i],{autoAlpha:1,yPercent:0,duration:.4},'p'+i+'+=.15')
-           .to({},{duration:.35});
+        stl.to(panels[i-1],{autoAlpha:0,yPercent:-10,duration:.5})
+           .to(panels[i],{autoAlpha:1,yPercent:0,duration:.5})
+           .addLabel('d'+i,'>+=.5')
+           .to({},{duration:1});
       }
       stl.to(bar,{scaleX:1,ease:'none',duration:stl.duration()},0);
       stageCleanup=function(){ week.classList.remove('is-stage'); if(stage.parentNode) stage.parentNode.removeChild(stage); };
