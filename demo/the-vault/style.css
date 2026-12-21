@@ -314,3 +314,4 @@ section[id],[id].band{scroll-margin-top:calc(var(--nav) - 1px)}
  .mtabs-wrap{position:static}
  .mtabs-wrap{padding:10px 0 6px}
 }
+@media(max-width:900px) and (max-height:700px){.hero-copy h1{font-size:clamp(2rem,9vw,2.6rem)}.hero-copy .btns{margin-top:12px}}
