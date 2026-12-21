@@ -75,8 +75,8 @@
     htl.to(truck,{scale:small?1.55:1.5,x:small?'-16vw':'-10vw',y:'7vh',rotation:-2.4,duration:1},0)
        .to(word,{x:'-14vw',duration:1},0)
        .to(hbg,{opacity:.35,duration:1},0)
-       .to(lines,{yPercent:-125,duration:.45,stagger:.07},.08)
-       .to(row,{opacity:0,y:-30,duration:.35},.05);
+       .to('.hl',{yPercent:-45,opacity:0,duration:.5},.08)
+       .to($$('.hero-row > *'),{opacity:0,y:-30,duration:.35},.05);
     // pointer parallax (mouse only)
     if(window.matchMedia('(pointer:fine)').matches){
       var qx=gsap.quickTo(timg,'x',{duration:1.2,ease:'power3'}),qy=gsap.quickTo(timg,'y',{duration:1.2,ease:'power3'}),qw=gsap.quickTo(word,'y',{duration:1.6,ease:'power3'});
