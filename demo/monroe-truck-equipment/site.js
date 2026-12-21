@@ -64,3 +64,8 @@ var step=function(d){var c=t.querySelector('.mp');var w=c?c.getBoundingClientRec
 var p=document.getElementById('mprev'),n=document.getElementById('mnext');
 if(p)p.addEventListener('click',function(){step(-1)});if(n)n.addEventListener('click',function(){step(1)});
 t.addEventListener('scroll',function(){if(h&&t.scrollLeft>20)h.classList.add('done')},{passive:true});})();
+(function(){var com=document.getElementById('commercial');if(!com)return;
+var cps=[].slice.call(com.querySelectorAll('.cp')),bs=[].slice.call(com.querySelectorAll('.ix button')),hint=document.getElementById('chint');
+if(!cps.length||cps.length!==bs.length)return;com.classList.add('is-tabs');
+function show(i,user){cps.forEach(function(p,k){p.classList.toggle('on',k===i)});bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false')});if(user&&hint)hint.classList.add('done')}
+bs.forEach(function(b,k){b.addEventListener('click',function(){show(k,true)})});show(0,false);})();
