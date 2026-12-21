@@ -375,3 +375,8 @@ body.menu-open .mbar{display:none}
 section[id]{scroll-margin-top:calc(var(--nav) + 46px)}
 @media (max-width:860px){.jump{justify-content:flex-start}}
 body.menu-open .jump{display:none}
+/* header and section bar are always white so the logo sits cleanly in the corner */
+.nav,.nav.solid{background:#fff;color:var(--forest-d);box-shadow:none}
+.brand{background:#fff}
+.jump,.jump.solid{background:#fff;color:var(--forest-d);border-bottom:1px solid var(--line)}
+.nav:not(.solid) .btn-p,.nav .btn-p{background:var(--forest);color:var(--ivory)}
