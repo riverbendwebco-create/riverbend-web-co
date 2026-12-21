@@ -379,4 +379,4 @@ body.menu-open .jump{display:none}
 .nav,.nav.solid{background:#fff;color:var(--forest-d);box-shadow:none}
 .brand{background:#fff}
 .jump,.jump.solid{background:#fff;color:var(--forest-d);border-bottom:1px solid var(--line)}
-.nav .btn-p{background:var(--forest);color:var(--ivory)}
+.nav:not(.solid) .btn-p,.nav .btn-p{background:var(--forest);color:var(--ivory)}
