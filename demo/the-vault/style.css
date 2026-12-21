@@ -208,7 +208,14 @@ html.js .mpanel[hidden]{display:none}
 .drinks .dl button{display:flex;width:100%;text-align:left;align-items:center;border:0;border-bottom:1px solid rgba(211,188,132,.3);border-radius:0;min-height:56px;padding:0 6px;font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2vw,1.6rem);transition:background .3s,padding .3s,color .3s}
 .drinks .dl button[aria-pressed=true]{background:rgba(211,188,132,.14);color:#fff1d2;padding-left:18px;box-shadow:inset 3px 0 0 var(--brass)}
 .drinks .dl button:hover{background:rgba(211,188,132,.1)}
-@media(max-width:860px){.drinks .grid{grid-template-columns:1fr}.dstage{max-height:none}}
+@media(max-width:860px){.drinks .grid{grid-template-columns:1fr}.dstage{max-height:none}
+ .drinks .grid>div:not(.dstage){order:-1}
+ .drinks .dl{display:flex;flex-wrap:wrap;gap:6px;border-top:0;margin-bottom:6px}
+ .drinks .dl li{display:block}
+ .drinks .dl button{width:auto;min-height:44px;padding:0 12px;font-size:1rem;border:1px solid rgba(211,188,132,.5);border-radius:2px}
+ .drinks .dl button[aria-pressed=true]{padding-left:12px;background:#d3bc84;color:#17110c;box-shadow:none}
+ .drinks .grid>div:not(.dstage) .note{display:none}
+}
 
 /* BLOODY MADNESS */
 .madness{background:#4a1519;color:#fbe9dc;overflow:hidden}

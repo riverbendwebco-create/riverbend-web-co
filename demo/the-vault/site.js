@@ -94,7 +94,7 @@ if(search)search.addEventListener('input',doSearch);
     big.textContent=b.textContent;line.textContent=b.dataset.line||'';
     frame.classList.add('swap');
   }
-  list.addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b)});
+  list.addEventListener('click',function(e){var b=e.target.closest('button');if(b){pick(b);if(innerWidth<=860){var r=stage.getBoundingClientRect();if(r.top>innerHeight*.55||r.top<80){var y=scrollY+r.top-(list.getBoundingClientRect().height>0?Math.min(list.getBoundingClientRect().height,300)*0+90:90);window.scrollTo({top:y,behavior:'smooth'})}}}});
   var first=$('button',list);if(first)stage.style.setProperty('--acc',first.dataset.acc||'#6b2327');
 })();
 
