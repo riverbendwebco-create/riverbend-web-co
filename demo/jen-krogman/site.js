@@ -27,28 +27,22 @@ tr.addEventListener('click',function(e){var b=e.target.closest('.th button');if(
 tr.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'){var p=i.closest('.ph,.th button');if(i.classList.contains('main')){p.classList.add('empty');p.innerHTML='<span>Photo unavailable</span>'}else i.style.display='none'}},true);
 $('#lPrev').onclick=function(){tr.scrollBy({left:-tr.clientWidth,behavior:'smooth'})};$('#lNext').onclick=function(){tr.scrollBy({left:tr.clientWidth,behavior:'smooth'})};
 
-/* map: real tiles (OpenStreetMap data, CARTO dark style), fitted to the towns */
-var PINS=[
- {n:'Wayne',lat:42.56306,lon:-89.89694,pos:'b',t:'Town of Wayne, Lafayette County.'},
- {n:'South Wayne',lat:42.56750,lon:-89.87806,pos:'t',t:'South Wayne, Lafayette County. Listing: 5998 County Rd D, and a recent sale on S Varnum Street.'},
- {n:'Browntown',lat:42.57722,lon:-89.79306,pos:'t',t:'Browntown, Green County. Listing: 102 S Mill Street.'},
- {n:'Monroe',lat:42.600,lon:-89.633,pos:'t',t:'Monroe, Green County. Jen\'s office is at 521 6th St.'}
+/* map: real Google Maps embed with a tab per town */
+var TOWNS=[
+ {n:'All towns',q:'42.5805,-89.7650',z:11,t:'Jen works in Wayne, South Wayne, Browntown and Monroe, in Lafayette and Green counties.'},
+ {n:'Monroe',q:'Monroe, WI',z:12,t:'Monroe, Green County. Jen\'s office is at 521 6th St.'},
+ {n:'Browntown',q:'Browntown, WI',z:13,t:'Browntown, Green County. Listing: 102 S Mill Street.'},
+ {n:'South Wayne',q:'South Wayne, WI',z:13,t:'South Wayne, Lafayette County. Listing: 5998 County Rd D, and a recent sale on S Varnum Street.'},
+ {n:'Wayne',q:'Town of Wayne, Lafayette County, WI',z:12,t:'Town of Wayne, Lafayette County.'}
 ];
-function mpx(lon,lat,z){var n=Math.pow(2,z)*256,s=Math.sin(lat*Math.PI/180);return[(lon+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]}
+function mapSrc(t){return 'https://www.google.com/maps?q='+encodeURIComponent(t.q)+'&z='+t.z+'&output=embed'}
 function mapInit(){
-  var box=$('#mapbox');if(!box)return;var W=box.clientWidth,H=box.clientHeight;if(W<50||H<50)return;
-  var z=14,sp;for(;z>8;z--){var xs=PINS.map(function(p){return mpx(p.lon,p.lat,z)[0]});sp=Math.max.apply(0,xs)-Math.min.apply(0,xs);if(W*0.74/sp>=0.85)break}
-  var P=PINS.map(function(p){return mpx(p.lon,p.lat,z)}),xs=P.map(function(p){return p[0]}),ys=P.map(function(p){return p[1]});
-  sp=Math.max.apply(0,xs)-Math.min.apply(0,xs);var sc=Math.min(W*0.74/sp,2.2),cx=(Math.max.apply(0,xs)+Math.min.apply(0,xs))/2,cy=(Math.max.apply(0,ys)+Math.min.apply(0,ys))/2;
-  var x0=Math.floor((cx-W/2/sc)/256),x1=Math.floor((cx+W/2/sc)/256),y0=Math.floor((cy-H/2/sc)/256),y1=Math.floor((cy+H/2/sc)/256),h='<div class="mlayer" style="transform:translate('+(W/2-cx*sc).toFixed(1)+'px,'+(H/2-cy*sc).toFixed(1)+'px) scale('+sc.toFixed(4)+')">',n=Math.pow(2,z);
-  for(var x=x0;x<=x1;x++)for(var y=y0;y<=y1;y++){if(y<0||y>=n)continue;var xx=((x%n)+n)%n;h+='<img alt="" draggable="false" onerror="this.style.visibility=\'hidden\'" src="https://'+'abcd'[(x+y)&3]+'.basemaps.cartocdn.com/dark_all/'+z+'/'+xx+'/'+y+'@2x.png" style="left:'+(x*256)+'px;top:'+(y*256)+'px">'}
-  h+='</div>';
-  PINS.forEach(function(p,i){var px=(P[i][0]-cx)*sc+W/2,py=(P[i][1]-cy)*sc+H/2;h+='<button type="button" class="mp '+p.pos+'" data-i="'+i+'" style="left:'+px.toFixed(1)+'px;top:'+py.toFixed(1)+'px" aria-label="'+p.n+'"><i></i><b>'+p.n+'</b></button>'});
-  h+='<p class="mcred">&copy; OpenStreetMap contributors &copy; CARTO</p>';
-  box.innerHTML=h;
+  var tabs=$('#mtabs');if(!tabs||tabs.children.length)return;
+  tabs.innerHTML=TOWNS.map(function(t,i){return '<button type="button" data-i="'+i+'" class="'+(i?'':'on')+'">'+t.n+'</button>'}).join('');
+  function show(i){$$('#mtabs button').forEach(function(b,k){b.classList.toggle('on',k===i)});$('#mapf').src=mapSrc(TOWNS[i]);$('#pinNote').textContent=TOWNS[i].t;$('#mapOpen').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(TOWNS[i].q)}
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i)});
+  show(0);
 }
-$('#mapbox').addEventListener('click',function(e){var t=e.target.closest('.mp');if(!t)return;$$('.mp').forEach(function(x){x.classList.remove('on')});t.classList.add('on');$('#pinNote').textContent=PINS[+t.dataset.i].t});
-window.addEventListener('resize',function(){setTimeout(mapInit,60)});
 
 /* steps accordion */
 $$('#steps li button').forEach(function(b){b.onclick=function(){var l=b.parentNode,o=l.classList.contains('open');$$('#steps li').forEach(function(x){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(!o){l.classList.add('open');b.setAttribute('aria-expanded','true')}}});
