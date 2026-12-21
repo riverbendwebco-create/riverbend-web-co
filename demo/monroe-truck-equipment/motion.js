@@ -18,6 +18,7 @@
 
   /* ---------- snow (canvas, only while visible) ---------- */
   function snow(cv,opt){
+    if(!cv)return function(){};
     var ctx=cv.getContext('2d'),W=0,H=0,flakes=[],run=false,raf=0,dpr=Math.min(window.devicePixelRatio||1,2);
     function size(){var r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
       var n=Math.round(Math.min(opt.max,W*H/opt.area));flakes=[];for(var i=0;i<n;i++)flakes.push(mk(true))}
@@ -63,6 +64,8 @@
     var s1=snow($('#snow1'),{max:140,area:9000,size:2.2,speed:1.3,wind:.25});cleanups.push(s1);
     var s2=snow($('#snow2'),{max:260,area:6000,size:2.6,speed:2.1,wind:.5});cleanups.push(s2);
 
+    var has=function(s){return !!$(s)};
+    if($('.hero')){
     /* --- hero --- */
     var hero=$('.hero'),truck=$('.hero-truck'),timg=$('.hero-truck .ph'),word=$('.hero-word'),lines=$$('.hl .li'),hbg=$('.hero-bg'),row=$('.hero-row');
     var small=innerWidth<860;
@@ -81,6 +84,8 @@
       hero.addEventListener('pointermove',mv);cleanups.push(function(){hero.removeEventListener('pointermove',mv)});
     }
 
+    }
+    if($('#intro')&&$('.hero')){
     /* --- intro curtain, then the hero lines rise --- */
     var intro=$('#intro'),seen=false;try{seen=!!sessionStorage.getItem('mteIntro');sessionStorage.setItem('mteIntro','1')}catch(e){}
     var started=false,reveal=function(){
@@ -96,6 +101,7 @@
     ready.then(reveal);
     setTimeout(function(){reveal();intro.style.display='none';gsap.set([lines,row,timg],{clearProps:'opacity,transform'})},seen?3200:4200);
 
+    }
     /* --- statement words and numbers --- */
     var stp=$('#stp');
     if(stp){
@@ -119,7 +125,7 @@
       });
     }
     // municipal headline lines (hand-built lines)
-    gsap.from('.ms-h .li',{yPercent:115,duration:1.1,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:'#mscene',start:'top 55%',once:true}});
+    if(has('#mscene'))gsap.from('.ms-h .li',{yPercent:115,duration:1.1,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:'#mscene',start:'top 55%',once:true}});
 
     /* --- staggered reveals --- */
     [['.help',.08],['.fam-r',.07],['.ni',.08],['.quotes li',.1],['.rl li',.03],['.ben li',.05],['.ll li',.04]].forEach(function(p){
@@ -129,19 +135,19 @@
     gsap.set('.tile',{opacity:1});
 
     /* --- capabilities --- */
-    gsap.fromTo('.cap-fig',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',ease:'none',scrollTrigger:{trigger:'.cap-fig',start:'top 92%',end:'top 38%',scrub:.6}});
-    gsap.fromTo('.cap-img',{scale:1.35},{scale:1,ease:'none',scrollTrigger:{trigger:'.cap-fig',start:'top 92%',end:'bottom 30%',scrub:.6}});
-    gsap.fromTo('.cap-fig2',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:'.cap-fig2',start:'top 95%',end:'top 55%',scrub:.6}});
-    gsap.fromTo('.cap-img2',{scale:1.3},{scale:1,ease:'none',scrollTrigger:{trigger:'.cap-fig2',start:'top 95%',end:'bottom 40%',scrub:.6}});
+    if(has('.cap-fig'))gsap.fromTo('.cap-fig',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',ease:'none',scrollTrigger:{trigger:'.cap-fig',start:'top 92%',end:'top 38%',scrub:.6}});
+    if(has('.cap-fig'))gsap.fromTo('.cap-img',{scale:1.35},{scale:1,ease:'none',scrollTrigger:{trigger:'.cap-fig',start:'top 92%',end:'bottom 30%',scrub:.6}});
+    if(has('.cap-fig2'))gsap.fromTo('.cap-fig2',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:'.cap-fig2',start:'top 95%',end:'top 55%',scrub:.6}});
+    if(has('.cap-fig2'))gsap.fromTo('.cap-img2',{scale:1.3},{scale:1,ease:'none',scrollTrigger:{trigger:'.cap-fig2',start:'top 95%',end:'bottom 40%',scrub:.6}});
 
     /* --- heritage --- */
-    gsap.fromTo('.tl-line i',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 60%',end:'bottom 70%',scrub:.5}});
+    if(has('#tl'))gsap.fromTo('.tl-line i',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 60%',end:'bottom 70%',scrub:.5}});
     $$('.ev').forEach(function(ev){gsap.fromTo(ev,{opacity:.22,x:26},{opacity:1,x:0,ease:'none',scrollTrigger:{trigger:ev,start:'top 86%',end:'top 56%',scrub:.5}})});
     var hb=$('.her-big');if(hb){var ho={v:1900};hb.textContent='1900';ST.create({trigger:hb,start:'top 85%',once:true,onEnter:function(){gsap.to(ho,{v:1958,duration:2,ease:'power2.out',onUpdate:function(){hb.textContent=Math.round(ho.v)}})}})}
 
     /* --- careers, news, footer --- */
-    gsap.fromTo('.car-ph',{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:'.car-hero',start:'top bottom',end:'bottom top',scrub:true}});
-    gsap.fromTo('.lead figure',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',ease:'none',scrollTrigger:{trigger:'.lead',start:'top 90%',end:'top 45%',scrub:.6}});
+    if(has('.car-hero'))gsap.fromTo('.car-ph',{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:'.car-hero',start:'top bottom',end:'bottom top',scrub:true}});
+    if(has('.lead'))gsap.fromTo('.lead figure',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',ease:'none',scrollTrigger:{trigger:'.lead',start:'top 90%',end:'top 45%',scrub:.6}});
     gsap.fromTo('.ftr-word',{yPercent:38},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.ftr',start:'top 85%',end:'bottom bottom',scrub:true}});
 
     // map pins drop in once the map exists
@@ -149,7 +155,7 @@
     if($('.map svg'))pinsIn();else document.addEventListener('map-ready',pinsIn,{once:true});
 
     /* --- municipal scene: photo settles from night toward dawn --- */
-    gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#mscene',start:'top bottom',end:'bottom top',scrub:.7}})
+    if(has('#mscene'))gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#mscene',start:'top bottom',end:'bottom top',scrub:.7}})
       .fromTo('.ms-img',{scale:1.18},{scale:1.02,duration:1},0)
       .fromTo('.ms-tint',{opacity:1},{opacity:.38,duration:1},0)
       .to('.ms-copy',{y:-30,duration:1},0);
@@ -185,6 +191,7 @@
   mm.add('(prefers-reduced-motion: no-preference) and (min-height: 560px)',function(){
     var cleans=[];
     /* commercial explorer */
+    if($('#commercial')){
     var com=$('#commercial'),cps=$$('.cp',com),nC=cps.length;
     cleans.push(stage(com,nC,{unit:innerWidth<860?.14:.24,
       init:function(){cps.forEach(function(p,i){gsap.set(p,{autoAlpha:i?0:1})})},
@@ -200,6 +207,7 @@
           .fromTo($('.cp-letter',b),{x:'4vw',opacity:0},{x:0,opacity:1,duration:.5},t0+.5);
       }}));
 
+    }
     return function(){cleans.forEach(function(f){f()})};
   });
 

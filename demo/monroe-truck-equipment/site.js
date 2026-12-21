@@ -8,6 +8,8 @@
   document.addEventListener('error',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('ph'))t.classList.add('bad')},true);
   $$('img.ph').forEach(function(im){if(im.complete&&im.naturalWidth===0&&im.currentSrc)im.classList.add('bad')});
 
+  var R=document.body.getAttribute('data-root')||'';
+
   // header turns solid after the first scroll
   var hdr=$('#hdr');
   function onScroll(){hdr.classList.toggle('solid',(window.scrollY||0)>24)}
@@ -23,7 +25,7 @@
   // locations: interactive US map and list
   var map=$('#map'),ll=$('#ll'),ld=$('#ld');
   if(map&&ll&&ld){
-    Promise.all([fetch('data/usmap.json').then(function(r){return r.json()}),fetch('data/locations.json').then(function(r){return r.json()})]).then(function(r){
+    Promise.all([fetch(R+'data/usmap.json').then(function(r){return r.json()}),fetch(R+'data/locations.json').then(function(r){return r.json()})]).then(function(r){
       var m=r[0],L=r[1],NS='http://www.w3.org/2000/svg';
       var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+m.w+' '+m.h);svg.setAttribute('role','img');svg.setAttribute('aria-label','United States map with Monroe facility locations');
       var p1=document.createElementNS(NS,'path');p1.setAttribute('d',m.outline);p1.setAttribute('class','st-fill');svg.appendChild(p1);

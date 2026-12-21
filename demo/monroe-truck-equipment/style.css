@@ -382,3 +382,15 @@ html.lenis,html.lenis body{height:auto}
   .ni figure{display:none}.ni{grid-template-columns:1fr;padding:14px 0}.nws-grid>.ni:nth-child(n+4){display:none}
   .res .h2{margin-bottom:16px;font-size:34px}.rl{grid-template-columns:1fr 1fr;gap:0 16px}.rl a{padding:12px 0;font-size:14px}
 }
+
+/* multi-page */
+.nav a[aria-current]::after{transform:scaleX(1)}
+.menu a[aria-current]{color:#fff;border-bottom-color:var(--red)}
+.sub .hdr{background:var(--ink)}
+.sub main{padding-top:var(--hh)}
+.more{background:#fff;color:var(--ink)}
+.more .rl a{border-top-color:#d3d6da;color:var(--ink)}
+.more .rl a:hover{color:var(--ink)}
+.more .rl{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:860px){.more .rl{grid-template-columns:1fr 1fr}}
+@media(max-width:1180px){.nav{gap:16px}.nav a{font-size:14px}}

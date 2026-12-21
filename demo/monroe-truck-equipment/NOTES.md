@@ -24,3 +24,6 @@ Fonts: Big Shoulders Display and Archivo (SIL OFL), self-hosted. Lenis MIT. GSAP
 
 ## Photo repeats
 Every photo is used once, except the Z-DumpPRO studio render, which is both the hero truck and the D-Series explorer panel (Monroe publishes only that one angle). The municipal scene uses the snowplow photo, so the Snowplows card was removed from the equipment row (its button sits in the scene).
+
+## Pages
+Home (hero, statement, commercial explorer, municipal, explore links, resources) plus one page per tab: /capabilities/, /company/ (heritage and brands), /locations/, /careers/, /news/. All share style.css, site.js and motion.js (the scripts skip anything a page does not have). Subpages use a solid header; the intro curtain is home only.
