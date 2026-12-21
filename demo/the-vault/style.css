@@ -308,9 +308,9 @@ section[id],[id].band{scroll-margin-top:calc(var(--nav) - 1px)}
 .quote.swap{animation:infin .5s ease-out}
 .swipehint{display:none;font-size:.82rem;font-weight:600;margin-top:6px;opacity:.8}
 @media(max-width:760px){
- .mtabs,.dtabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
- .mtabs::-webkit-scrollbar,.dtabs::-webkit-scrollbar{display:none}
- .mtabs button,.dtabs button{flex:0 0 auto}
- .swipehint{display:block}
+ .mtabs,.dtabs{flex-wrap:wrap;gap:6px}
+ .mtabs button,.dtabs button{flex:0 0 auto;padding:0 11px;font-size:13.5px}
+ .swipehint{display:none}
+ .mtabs-wrap{position:static}
  .mtabs-wrap{padding:10px 0 6px}
 }
