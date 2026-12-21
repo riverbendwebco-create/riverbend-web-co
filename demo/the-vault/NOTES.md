@@ -39,3 +39,9 @@ Not wired (no Hearth address for this prospect). Before launch follow HEARTH_INT
 - Story is now a click timeline (1904, The vault, Today). No scroll coupling, crossfade only. Only dates from the brief; the 1904 and vault panels need real photos.
 - Drinks: selector crossfades the name; add photos by setting data-photo on each drink button (img path). Descriptions left out until confirmed.
 - Only one scroll pin remains (the hero).
+
+## Round 3 (Dec 20, 2026)
+- Removed: history timeline, gallery and lightbox, all photo placeholders. History is one line in the welcome strip (built 1904 as the Bank of South Wayne; source: The Monroe Times, "A place in history: Citizens Bank South Wayne"). The vault being inside is from visitor reviews and the brief.
+- Business facts now live in data/business.json (hours, phone, email, address, Facebook). The page, the hours table, the footer line and the JSON-LD all read from it. Drinks live in data/drinks.json (name, line, accent, photo).
+- Hours: UNCONFIRMED. Restaurantji, Restaurant Guru and goto-restaurants say Wed to Sun 11 to 9, closed Mon and Tue. Zmenu, Sirved and MenuPix say Wed and Thu 3 PM to 9 PM. Tripadvisor says Mon to Thu 11 to 11 and Fri to Sun 11 to 2 AM. usarestaurants.info says Tue closed, others 11 to 11. No source separates kitchen from bar hours. thevaultwi.com and Facebook were not readable from the build environment.
+- Drink photos: none generated. Higgsfield quoted 0.75 credits an image (balance 2.44, nine drinks needed) and its output is a link that cannot be saved into the repo from here. Drinks use a typographic panel with a per-drink color wash. To add photos later, set "photo" in data/drinks.json.

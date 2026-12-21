@@ -84,30 +84,28 @@ if(search)search.addEventListener('input',doSearch);
 
 /* drinks */
 (function(){
-  var list=$('#dl'),big=$('#dBig'),frame=$('#dframe'),ph=$('#dph'),need=$('#dNeed');if(!list)return;
+  var list=$('#dl'),big=$('#dBig'),line=$('#dLine'),frame=$('#dframe'),stage=$('#dstage');if(!list)return;
+  var imgs=$$('.dph',stage);
   function pick(b){
     $$('button',list).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    big.textContent=b.textContent;
-    var p=b.dataset.photo;
-    if(p){ph.src=p;ph.alt=b.textContent;ph.hidden=false;need.hidden=true}else{ph.hidden=true;ph.removeAttribute('src');need.hidden=false}
-    frame.classList.remove('swap');void frame.offsetWidth;frame.classList.add('swap');
+    stage.style.setProperty('--acc',b.dataset.acc||'#6b2327');
+    imgs.forEach(function(im){im.classList.toggle('on',im.dataset.i===b.dataset.i)});
+    frame.classList.remove('swap');void frame.offsetWidth;
+    big.textContent=b.textContent;line.textContent=b.dataset.line||'';
+    frame.classList.add('swap');
   }
   list.addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b)});
+  var first=$('button',list);if(first)stage.style.setProperty('--acc',first.dataset.acc||'#6b2327');
 })();
 
-/* history timeline: click only, no scroll coupling */
-(function(){
-  var tabs=$$('.tl-nav button'),panels=$$('.tl-panel');if(!tabs.length)return;
-  function sel(i,focus){
-    tabs.forEach(function(t,n){var on=n===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
-    panels.forEach(function(p,n){var on=n===i;p.classList.toggle('on',on);if(on)p.removeAttribute('hidden');else p.setAttribute('hidden','')});
-  }
-  tabs.forEach(function(t,n){
-    t.addEventListener('click',function(){sel(n,false)});
-    t.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowDown'||k==='ArrowRight'){e.preventDefault();sel((n+1)%tabs.length,true)}else if(k==='ArrowUp'||k==='ArrowLeft'){e.preventDefault();sel((n+tabs.length-1)%tabs.length,true)}});
-  });
-  sel(0,false);
-})();
+/* business info: keeps the page in step with data/business.json */
+fetch('data/business.json').then(function(r){return r.json()}).then(function(b){
+  $$('[data-biz=hoursLine]').forEach(function(n){n.textContent=b.hoursLine});
+  $$('[data-biz=closedLine]').forEach(function(n){n.textContent=b.closedLine});
+  $$('[data-biz=quick]').forEach(function(n){n.textContent='Open '+b.hoursLine+'. 114 W. Center St, South Wayne.'});
+  var tb=$('#hoursBody');if(tb)tb.innerHTML=b.hours.map(function(h){return h.closed?'<tr class="closed"><th scope="row">'+h.day+'</th><td>Closed</td></tr>':'<tr><th scope="row">'+h.day+'</th><td>'+h.text+'</td></tr>'}).join('');
+  var nt=$('#hoursNote');if(nt)nt.textContent=b.hoursNote;
+}).catch(function(){});
 
 /* specials from data file */
 fetch('data/specials.json').then(function(r){return r.json()}).then(function(s){
@@ -125,16 +123,4 @@ fetch('data/specials.json').then(function(r){return r.json()}).then(function(s){
   $('#rvPrev').addEventListener('click',function(){show(i-1)});$('#rvNext').addEventListener('click',function(){show(i+1)});show(0);
 })();
 
-/* lightbox */
-(function(){
-  var lb=$('#lb'),tiles=$$('.gt'),k=0,fig=$('#lbFig'),img=$('#lbImg'),cap=$('#lbCap');if(!lb)return;
-  function show(n){k=(n+tiles.length)%tiles.length;var t=tiles[k];cap.textContent=t.dataset.cap;fig.style.setProperty('--pa',t.dataset.a);fig.style.setProperty('--pb',t.dataset.b);
-    if(t.dataset.img){img.hidden=false;img.src=t.dataset.img;img.alt=t.getAttribute('aria-label').replace('Open photo: ','')}else{img.hidden=true;img.removeAttribute('src')}}
-  function open(n){show(n);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}
-  tiles.forEach(function(t,n){t.addEventListener('click',function(){open(n)})});
-  $('#lbX').addEventListener('click',function(){lb.close?lb.close():lb.removeAttribute('open')});
-  $('#lbP').addEventListener('click',function(){show(k-1)});$('#lbN').addEventListener('click',function(){show(k+1)});
-  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('in'))lb.close()});
-  lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)});
-})();
 })();
