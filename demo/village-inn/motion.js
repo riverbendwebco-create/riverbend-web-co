@@ -70,6 +70,9 @@
       var week=document.getElementById('week'), rows=[].slice.call(document.querySelectorAll('#rows .row'));
       if(!week||!rows.length) return;
       var stage=document.createElement('div'); stage.className='stage';
+      var holder=document.createElement('div'); holder.className='panels'; stage.appendChild(holder);
+      var ix=document.createElement('ol'); ix.className='ix'; ix.setAttribute('aria-label','Days of the week'); stage.appendChild(ix);
+      var ixBtns=[];
       var panels=rows.map(function(r,i){
         var p=document.createElement('div'); p.className='panel'+(r.classList.contains('quiet')?' quiet':'');
         var day=(r.querySelector('.r-day').firstChild.textContent||'').trim();
@@ -78,7 +81,14 @@
         p.querySelector('.pn-day').textContent=day;
         p.querySelector('.pn-title').textContent=r.querySelector('.r-title').textContent;
         p.querySelector('.pn-note').textContent=r.querySelector('.r-note').textContent;
-        stage.appendChild(p); return p;
+        holder.appendChild(p);
+        var li=document.createElement('li'), bt=document.createElement('button'); bt.type='button';
+        var quiet=r.classList.contains('quiet');
+        bt.innerHTML='<span class="ix-full"></span><span class="ix-short"></span>';
+        bt.querySelector('.ix-full').textContent=day;
+        bt.querySelector('.ix-short').textContent=quiet?'Daily':day.slice(0,3);
+        li.appendChild(bt); ix.appendChild(li); ixBtns.push(bt);
+        return p;
       });
       var bar=document.createElement('div'); bar.className='stage-bar'; bar.setAttribute('aria-hidden','true'); stage.appendChild(bar);
       var h2=week.querySelector('.h2'); h2.parentNode.insertBefore(stage,h2.nextSibling);
@@ -100,6 +110,19 @@
            .to({},{duration:1});
       }
       stl.to(bar,{scaleX:1,ease:'none',duration:stl.duration()},0);
+      /* the list on the right: all days shown, the current one lit */
+      var cur=-1;
+      function lit(t){
+        var a=0; for(var k=1;k<n;k++){ if(t>=1+(k-1)*2+.5) a=k; }
+        if(a===cur) return; cur=a;
+        ixBtns.forEach(function(b,k){ b.classList.toggle('on',k===a); if(k===a) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+      }
+      lit(0);
+      stl.eventCallback('onUpdate',function(){ lit(stl.time()); });
+      ixBtns.forEach(function(b,k){ b.addEventListener('click',function(){
+        var st=stl.scrollTrigger, y=st.start+(st.end-st.start)*(stl.labels['d'+k]/stl.duration());
+        if(lenis) lenis.scrollTo(y,{duration:1.2}); else window.scrollTo({top:y,behavior:'smooth'});
+      }); });
       stageCleanup=function(){ week.classList.remove('is-stage'); if(stage.parentNode) stage.parentNode.removeChild(stage); };
     })();
     cleanups.push(function(){ if(stageCleanup) stageCleanup(); });
