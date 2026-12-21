@@ -5,7 +5,7 @@ Live at /demo/the-vault/. noindex. Static files only. The Studio "See demo" butt
 ## What is real and what is a stand-in
 - Real: name, address 114 W. Center Street, South Wayne WI 53587, phone (608) 439-1036, email thevaultwi@gmail.com, Facebook link, the front-window photo (img/front-windows.jpg, only 348 px wide, so it is shown small).
 - Supplied in the project brief (confirm with the owner): building is the Bank of South Wayne, built 1904; the original bank vault is still there; Bloody Madness events; elevated deck over the Cheese Country Trail; takeout by phone.
-- Stand-ins: the wordmark in the header and footer is typeset to echo the window sticker. REPLACE with the real logo file. The vault door, the deck/countryside view, the glasses, the trail map and the plates are illustrations, not photos.
+- Stand-ins: the wordmark in the header and footer is typeset to echo the window sticker. REPLACE with the real logo file. The hero vault door and the trail map are illustrations, not photos. Everything else that would be a photo is an honest labeled empty frame.
 
 ## Facts to confirm before showing the owner as final
 - Hours: Wed to Sun 11 AM to 9 PM, closed Mon and Tue (Restaurantji). Older listings differ on Wed/Thu opening and some show later weekend hours. Kitchen vs bar hours unknown.
@@ -33,3 +33,9 @@ Not wired (no Hearth address for this prospect). Before launch follow HEARTH_INT
 ## Rules deliberately bent
 - Parchment and brass palette is from the owner-approved mock images (repo says no beige).
 - Wordmark uses tracked caps as a logo, not as a micro label.
+
+## Refinement round (Dec 20)
+- Removed: the deck lookout section (illustrated scenery, pinned walk-out), the illustrated drink glasses, the Bloody Mary drawing and the orange food plates. The deck is now only a text mention (amenity line in the welcome strip, trail copy, gallery slot). No "More Than a Meal" replacement was built: there are not enough authentic photos yet. Add it when 6 or more real photos exist.
+- Story is now a click timeline (1904, The vault, Today). No scroll coupling, crossfade only. Only dates from the brief; the 1904 and vault panels need real photos.
+- Drinks: selector crossfades the name; add photos by setting data-photo on each drink button (img path). Descriptions left out until confirmed.
+- Only one scroll pin remains (the hero).
