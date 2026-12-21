@@ -127,6 +127,7 @@ function build(d){
   if(/^(the\s+)?village\s+inn\b/i.test(String(C.name||'').trim())&&(!(C.city||C.addr)||/wayne/i.test(String(C.city||'')+' '+String(C.addr||'')))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/village-inn/'); return; }
   if(/^monroe\s+truck(\s+equipment)?\b/i.test(String(C.name||'').trim())&&(!(C.city||C.addr)||/monroe/i.test(String(C.city||'')+' '+String(C.addr||'')))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/monroe-truck-equipment/'); return; }
   if(/^green\s+valley\s+dental\b/i.test(String(C.name||'').trim())&&(!(C.city||C.addr)||/monroe|monticello/i.test(String(C.city||'')+' '+String(C.addr||'')))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/green-valley-dental/'); return; }
+  if(/^(the\s+)?vault\b/i.test(String(C.name||'').trim())&&/south\s+wayne|53587/i.test(String(C.city||'')+' '+String(C.addr||''))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/the-vault/'); return; }
   if(C.variant==='titzes'){ document.body.className='t-tz'; const pg=titzes(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='overflow'){ document.body.className='t-of'; const pg=overflow(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }
   if(C.variant==='mecca'){ document.body.className='t-mc'; const pg=mecca(C); root.replaceChildren(pg,rbBar(C)); reveal(pg); return; }

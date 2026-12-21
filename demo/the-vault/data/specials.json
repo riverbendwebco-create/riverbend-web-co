@@ -1,0 +1,13 @@
+{
+  "_readme": "Current specials go in 'current'. Each entry: title, description, price (number or null), date (text such as 'Friday, Jan 9'), photo (path or null). Leave 'current' empty and the board shows 'Check Facebook for today's specials'. 'past' is only for examples of what they have run before. Never move a past special into current unless it is running.",
+  "facebook": "https://www.facebook.com/1309650515765100/",
+  "current": [],
+  "past": [
+    "Crunchy BBQ brisket quesadilla",
+    "Homemade Swedish meatballs",
+    "Deluxe grilled cheese with bacon",
+    "Steak stroganoff",
+    "Shrimp po' boy",
+    "Crunchy taco quesadilla"
+  ]
+}
