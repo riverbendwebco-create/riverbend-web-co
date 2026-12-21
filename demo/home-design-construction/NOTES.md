@@ -21,3 +21,8 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 - Piece colors are averaged from the finished render at each piece's final spot, so the assembled house matches the render; the render then fades in under the pieces (t 12.0-12.6).
 - Fast pieces get short ghost trails (motion blur on moving pieces only), landed pieces get a contact shadow and a thin joint line, a few stones raise a small dust puff.
 - Built with a small canvas 3D projector, not Three.js (no package installs in the build sandbox). Scroll-driven and reversible; t 9.8 to 12.1.
+
+## Front door (door.js)
+- The door scene is drawn live on a canvas from the entrance render: the real door panel is cut into 30 strips and rotated about its right-hand hinge in perspective, with a moving shadow. The hall render sits behind it and grows more slowly than the doorway (parallax), so the camera passes between door and frame.
+- The wall around the opening is drawn with the opening cut out, so the frame and stone piers leave the screen as the camera walks through. Interior starts dim and warms up. At t 16.3 the hall fills the frame exactly and hands off to the interior rooms.
+- Timeline: approach 13.3-14.6, door opens 14.35-15.45, through the doorway 14.7-16.35, hall 16.3, rooms 16.65-20.6. Reversible.

@@ -35,7 +35,7 @@ a{color:inherit}
 .sl{position:absolute;inset:0;will-change:opacity}
 .sl img{display:block;width:100%;height:100%}
 .sc{position:absolute;left:0;top:0;width:1600px;height:1066px;pointer-events:none}
-#Ldoor img{transform-origin:48.5% 54%}
+#dc{position:absolute;inset:0;width:100%;height:100%;display:block}
 #Lhall img{transform-origin:50% 57%}
 .film{position:absolute;inset:0;width:300vw;display:flex;will-change:transform}
 .room{position:relative;flex:0 0 100vw;height:100%;overflow:hidden}
