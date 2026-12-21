@@ -20,7 +20,7 @@ mm.add({phone:'(max-width:900px)',desk:'(min-width:901px)'},function(ctx){
   /* 1. Hero: unlock the vault (wheel, bolts, then the door swings open on its hinge) */
   if(has('#heroStage')){
     var stage=q('#heroStage'),scene=q('#vaultScene'),door=q('.door'),wheel=q('.wheel'),bolts=qa('.bolt'),glare=q('.glare'),shade=q('.shade'),opening=q('.opening'),copy=q('#heroCopy'),step=q('#stepIn');
-    var S=scene.offsetWidth,sr=scene.getBoundingClientRect(),cx=sr.left+sr.width/2,cy=sr.top+sr.height/2,far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy)),need=far/(0.44*S)*1.06;
+    function needScale(){var S=scene.offsetWidth,cx=scene.offsetLeft+S/2,cy=scene.offsetTop+S/2,far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy));return far/(0.44*S)*1.06}
     gsap.set(door,{transformPerspective:1600,transformOrigin:'11% 50%'});
     gsap.set(opening,{filter:'brightness(.45)'});
     var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+Math.round(innerHeight*(phone?.8:1.05))},scrub:.9,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
@@ -34,7 +34,7 @@ mm.add({phone:'(max-width:900px)',desk:'(min-width:901px)'},function(ctx){
       .to(opening,{filter:'brightness(1)',duration:.42,ease:'power1.in'},.52)
       .to(door,{rotationY:-104,duration:.42,ease:'power2.inOut'},.52)
       .to(shade,{opacity:1,duration:.42,ease:'power2.in'},.52)
-      .to(scene,{scale:need,duration:.44,ease:'power2.in'},.54)
+      .to(scene,{scale:needScale,duration:.44,ease:'power2.in'},.54)
       .to(door,{opacity:0,duration:.04},.96)
       .fromTo(step,{opacity:0,scale:.9},{opacity:1,scale:1,duration:.07},.93);
   }

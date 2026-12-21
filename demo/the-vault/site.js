@@ -117,3 +117,16 @@ fetch('data/specials.json').then(function(r){return r.json()}).then(function(s){
 }).catch(function(){});
 
 })();
+
+/* phone hero: size and place the vault in the space under the buttons so nothing overlaps */
+(function(){
+  var q=function(x){return document.querySelector(x)},stage=q('#heroStage'),scene=q('#vaultScene'),btns=q('.hero-copy .btns'),mbar=q('.mbar');if(!stage||!scene||!btns)return;
+  function fit(){
+    if(innerWidth>900){scene.style.removeProperty('--W');scene.style.removeProperty('top');return}
+    var sh=stage.getBoundingClientRect().height,bb=btns.getBoundingClientRect().bottom-stage.getBoundingClientRect().top,mh=mbar?mbar.offsetHeight:0;
+    var avail=sh-bb-mh-22,W=Math.max(150,Math.min(innerWidth*.96,avail));
+    scene.style.setProperty('--W',W+'px');scene.style.top=(bb+10+W/2)+'px';
+  }
+  fit();var lw=innerWidth;window.addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;fit()}});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
