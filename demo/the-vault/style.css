@@ -183,12 +183,15 @@ html.js .mpanel[hidden]{display:none}
 /* DRINKS */
 .drinks{background:#241811;color:#f3e4c6;overflow:hidden}
 .drinks .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:stretch;margin-top:clamp(24px,4vw,48px)}
-.dstage{--acc:#6b2327;position:relative;min-height:clamp(280px,30vw,400px);background:radial-gradient(120% 90% at 20% 100%,var(--acc) 0%,rgba(23,17,12,0) 62%),#17110c;border:1px solid rgba(211,188,132,.55);overflow:hidden;transition:background .8s ease}
+.dstage{--acc:#6b2327;position:relative;aspect-ratio:4/5;max-height:680px;background:radial-gradient(120% 90% at 20% 100%,var(--acc) 0%,rgba(23,17,12,0) 62%),#17110c;border:1px solid rgba(211,188,132,.55);overflow:hidden;transition:background .8s ease}
 .dstage::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.1;mix-blend-mode:overlay;pointer-events:none}
-.dstage .dph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
-.dstage .dph.on{opacity:1}
+.dstage .dph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dstage::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(14,10,7,.92) 0%,rgba(14,10,7,.55) 30%,rgba(14,10,7,0) 58%);pointer-events:none}
+.dframe{z-index:3}
+.dstage .dph.on{opacity:1;transform:scale(1)}
 .dframe{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,3vw,40px)}
 .dname{font-family:var(--serif);font-weight:600;font-style:italic;font-size:clamp(2.1rem,4.8vw,4.2rem);line-height:1.04;color:#fff1d2;max-width:11em}
+.dcredit{position:absolute;right:12px;top:10px;z-index:3;font-size:.74rem;color:#e6d8b8;background:rgba(14,10,7,.62);padding:4px 8px;border-radius:2px}
 .dline{margin-top:12px;max-width:30em;color:#e6d8b8;min-height:1.4em}
 .dframe.swap .dname{animation:dreveal .7s cubic-bezier(.2,.7,.2,1)}
 .dframe.swap .dline{animation:infin .8s ease-out .12s both}
@@ -197,7 +200,7 @@ html.js .mpanel[hidden]{display:none}
 .drinks .dl button{display:flex;width:100%;text-align:left;align-items:center;border:0;border-bottom:1px solid rgba(211,188,132,.3);border-radius:0;min-height:56px;padding:0 6px;font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2vw,1.6rem);transition:background .3s,padding .3s,color .3s}
 .drinks .dl button[aria-pressed=true]{background:rgba(211,188,132,.14);color:#fff1d2;padding-left:18px;box-shadow:inset 3px 0 0 var(--brass)}
 .drinks .dl button:hover{background:rgba(211,188,132,.1)}
-@media(max-width:860px){.drinks .grid{grid-template-columns:1fr}.dstage{min-height:300px}}
+@media(max-width:860px){.drinks .grid{grid-template-columns:1fr}.dstage{max-height:none}}
 
 /* BLOODY MADNESS */
 .madness{background:#4a1519;color:#fbe9dc;overflow:hidden}
