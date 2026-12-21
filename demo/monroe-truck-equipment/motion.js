@@ -191,23 +191,6 @@
   mm.add('(prefers-reduced-motion: no-preference) and (min-height: 560px)',function(){
     var cleans=[];
     /* commercial explorer */
-    if($('#commercial')){
-    var com=$('#commercial'),cps=$$('.cp',com),nC=cps.length;
-    cleans.push(stage(com,nC,{unit:innerWidth<860?.14:.24,
-      init:function(){cps.forEach(function(p,i){gsap.set(p,{autoAlpha:i?0:1})})},
-      trans:function(tl,i,t0){
-        var a=cps[i-1],b=cps[i];
-        tl.to($('.cp-copy',a),{x:-70,opacity:0,duration:.5},t0)
-          .to($('.cp-fig',a),{x:'7%',opacity:0,scale:.95,duration:.5},t0)
-          .to($('.cp-letter',a),{x:'-4vw',opacity:0,duration:.5},t0)
-          .set(a,{autoAlpha:0},t0+.5)
-          .set(b,{autoAlpha:1},t0+.5)
-          .fromTo($('.cp-copy',b),{x:70,opacity:0},{x:0,opacity:1,duration:.5},t0+.5)
-          .fromTo($('.cp-fig',b),{x:'-7%',opacity:0,scale:1.05},{x:'0%',opacity:1,scale:1,duration:.5},t0+.5)
-          .fromTo($('.cp-letter',b),{x:'4vw',opacity:0},{x:0,opacity:1,duration:.5},t0+.5);
-      }}));
-
-    }
     return function(){cleans.forEach(function(f){f()})};
   });
 

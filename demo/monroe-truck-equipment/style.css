@@ -394,3 +394,30 @@ html.lenis,html.lenis body{height:auto}
 .more .rl{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:860px){.more .rl{grid-template-columns:1fr 1fr}}
 @media(max-width:1180px){.nav{gap:16px}.nav a{font-size:14px}}
+
+/* commercial: click to choose a body type */
+.com-hint{display:flex;align-items:center;gap:12px;margin-top:22px;font:600 16px var(--body);color:#e3e5e7;transition:opacity .4s}
+.com-hint svg{display:none}
+.com.is-tabs .com-hint svg{display:block}
+.com:not(.is-tabs) .com-hint{display:none}
+.com-hint.done{opacity:.4}
+.com .stage{display:flex;flex-direction:column}
+.com.is-tabs .ix{order:-1;display:flex;margin:0 var(--pad);padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.com.is-tabs .ix li{flex:1 1 0;min-width:0}
+.com.is-tabs .ix button{position:relative;text-align:center;color:#aeb4bb;font:800 clamp(18px,2vw,32px)/1.05 var(--disp);padding:20px 8px;border:1px solid transparent;border-bottom:0;background:rgba(255,255,255,.04);border-radius:2px 2px 0 0}
+.com.is-tabs .ix button:hover{color:#fff;background:rgba(255,255,255,.09)}
+.com.is-tabs .ix button.on{color:#fff;background:rgba(255,255,255,.1)}
+.com.is-tabs .ix button::before{left:0;right:0;top:auto;bottom:-1px;width:auto;height:4px;transform:scaleX(0)}
+.com.is-tabs .ix button.on::before{transform:scaleX(1)}
+.com.is-tabs .ix-full{display:inline}.com.is-tabs .ix-short{display:none}
+.com.is-tabs .cp{display:none;border-top:0;padding-block:clamp(28px,4vw,64px)}
+.com.is-tabs .cp.on{display:grid;animation:cpin .45s cubic-bezier(.2,.7,.2,1)}
+.com.is-tabs .cp-img{max-height:62svh}
+@keyframes cpin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.com.is-tabs .cp.on{animation:none}}
+@media (max-width:860px){
+  .com.is-tabs .ix{flex-wrap:wrap;margin:0 var(--pad)}.com.is-tabs .ix li{flex:1 1 50%}
+  .com.is-tabs .ix button{padding:14px 6px;font-size:20px}
+  .com.is-tabs .cp{padding:20px var(--pad) 32px}.com.is-tabs .cp-img{max-height:34svh}
+  .com-hint{margin-top:14px;font-size:15px}
+}
