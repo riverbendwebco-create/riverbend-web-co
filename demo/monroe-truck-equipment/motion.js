@@ -186,7 +186,7 @@
     var cleans=[];
     /* commercial explorer */
     var com=$('#commercial'),cps=$$('.cp',com),nC=cps.length;
-    cleans.push(stage(com,nC,{
+    cleans.push(stage(com,nC,{unit:innerWidth<860?.14:.24,
       init:function(){cps.forEach(function(p,i){gsap.set(p,{autoAlpha:i?0:1})})},
       trans:function(tl,i,t0){
         var a=cps[i-1],b=cps[i];
