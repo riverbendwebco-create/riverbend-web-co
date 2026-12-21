@@ -15,3 +15,9 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 - The drawing lines follow the land and the camera. The timber framing in the drawing crossfades into the framing render, then weather barrier, near-finished and finished renders wipe up on the same camera.
 - The plan, room names and dimensions (40'-11" by 31'-8") are illustrative concept numbers, not a real plan.
 - Timeline units: survey .95-2.0, plan 1.7-3.1, wireframe 3.1-6.1, trench and slab 5.2-9.3, framing 7.2-9.5, photo stages 9.8-12.5, door 13.3, interiors 15.2-19.
+
+## Exterior assembly (scene.js, section 7)
+- About 520 individual 3D pieces (sheathing panels, stone courses, white oak boards, concrete band, window and door frames, glass, roof fascia boards) each have a final position on the house model, a start point outside the frame, a flight arc, a spin and a staggered start. They are projected with the same fitted camera as the drawing, so they land on the framing photo exactly.
+- Piece colors are averaged from the finished render at each piece's final spot, so the assembled house matches the render; the render then fades in under the pieces (t 12.0-12.6).
+- Fast pieces get short ghost trails (motion blur on moving pieces only), landed pieces get a contact shadow and a thin joint line, a few stones raise a small dust puff.
+- Built with a small canvas 3D projector, not Three.js (no package installs in the build sandbox). Scroll-driven and reversible; t 9.8 to 12.1.
