@@ -57,3 +57,8 @@
     });
   }
 })();
+(function(){var t=document.getElementById('mtrack');if(!t)return;var h=document.getElementById('mhint');
+var step=function(d){var c=t.querySelector('.mp');var w=c?c.getBoundingClientRect().width+24:320;t.scrollBy({left:d*w,behavior:'smooth'})};
+var p=document.getElementById('mprev'),n=document.getElementById('mnext');
+if(p)p.addEventListener('click',function(){step(-1)});if(n)n.addEventListener('click',function(){step(1)});
+t.addEventListener('scroll',function(){if(h&&t.scrollLeft>20)h.classList.add('done')},{passive:true});})();

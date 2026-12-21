@@ -21,3 +21,6 @@ Local official SVGs in img/logos/: Aebi Schmidt and Monroe (white, color), Aebi 
 Fonts: Big Shoulders Display and Archivo (SIL OFL), self-hosted. Lenis MIT. GSAP, ScrollTrigger and SplitText are under the GreenSock standard license; confirm terms for a paying client.
 
 ## No fake inventory, no working forms. All parts, manuals, warranty, registration and inventory links go to Monroe's official systems.
+
+## Photo repeats
+Every photo is used once, except the Z-DumpPRO studio render, which is both the hero truck and the D-Series explorer panel (Monroe publishes only that one angle). The municipal scene uses the snowplow photo, so the Snowplows card was removed from the equipment row (its button sits in the scene).

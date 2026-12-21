@@ -68,14 +68,12 @@
     var small=innerWidth<860;
     gsap.set(lines,{yPercent:115});gsap.set(row,{opacity:0,y:30});gsap.set(timg,{opacity:0,scale:1.14});
     gsap.set(truck,{transformOrigin:'50% 62%'});
-    var htl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:'+='+Math.round(innerHeight*(small?1:1.15)),pin:true,scrub:.7,anticipatePin:1}});
+    var htl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:'+='+Math.round(innerHeight*(small?.35:.5)),pin:true,scrub:.7,anticipatePin:1}});
     htl.to(truck,{scale:small?1.55:1.5,x:small?'-16vw':'-10vw',y:'7vh',rotation:-2.4,duration:1},0)
        .to(word,{x:'-14vw',duration:1},0)
        .to(hbg,{opacity:.35,duration:1},0)
        .to(lines,{yPercent:-125,duration:.45,stagger:.07},.08)
-       .to(row,{opacity:0,y:-30,duration:.35},.05)
-       .to(truck,{opacity:0,duration:.3},.72)
-       .to(word,{opacity:.0,duration:.3},.7);
+       .to(row,{opacity:0,y:-30,duration:.35},.05);
     // pointer parallax (mouse only)
     if(window.matchMedia('(pointer:fine)').matches){
       var qx=gsap.quickTo(timg,'x',{duration:1.2,ease:'power3'}),qy=gsap.quickTo(timg,'y',{duration:1.2,ease:'power3'}),qw=gsap.quickTo(word,'y',{duration:1.6,ease:'power3'});
@@ -151,8 +149,8 @@
     if($('.map svg'))pinsIn();else document.addEventListener('map-ready',pinsIn,{once:true});
 
     /* --- municipal scene: photo settles from night toward dawn --- */
-    gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#mscene',start:'top top',end:'+='+Math.round(innerHeight*.85),pin:true,scrub:.7,anticipatePin:1}})
-      .fromTo('.ms-img',{scale:1.32},{scale:1.02,duration:1},0)
+    gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#mscene',start:'top bottom',end:'bottom top',scrub:.7}})
+      .fromTo('.ms-img',{scale:1.18},{scale:1.02,duration:1},0)
       .fromTo('.ms-tint',{opacity:1},{opacity:.38,duration:1},0)
       .to('.ms-copy',{y:-30,duration:1},0);
 
@@ -164,13 +162,12 @@
 
   /* ---------- stage helper: a pinned scene that swaps panels as you scroll ---------- */
   function stage(sec,n,cfg){
-    var hold=1,unit=cfg.unit||.4;
+    var hold=1,unit=cfg.unit||.24;
     var st=$('.stage',sec),btns=$$('.ix button',sec);
     sec.classList.add('is-stage');
     cfg.init();
     var lt=[0];
     var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:st,start:function(){return 'top top+='+hh()},end:function(){return '+='+Math.round(innerHeight*unit*(hold+(n-1)*(1+hold)))},pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,
-      snap:{snapTo:'labels',directional:false,inertia:false,duration:{min:.25,max:.7},delay:.15,ease:'power2.inOut'},
       onUpdate:function(){lit(tl.time())}}});
     tl.addLabel('p0',0).to({},{duration:hold});
     for(var i=1;i<n;i++){var t0=tl.duration();cfg.trans(tl,i,t0);lt.push(t0+1);tl.addLabel('p'+i,t0+1);tl.to({},{duration:hold},t0+1)}
@@ -203,27 +200,7 @@
           .fromTo($('.cp-letter',b),{x:'4vw',opacity:0},{x:0,opacity:1,duration:.5},t0+.5);
       }}));
 
-    /* manufacturing story */
-    var bld=$('#build'),bss=$$('.bs',bld),bps=$$('.bp',bld),nB=bss.length;
-    cleans.push(stage(bld,nB,{unit:.36,
-      init:function(){bss.forEach(function(p,i){gsap.set(p,{autoAlpha:i?0:1})});bps.forEach(function(p,i){gsap.set(p,{opacity:i?0:1})});
-        bps.forEach(function(p){gsap.fromTo($('.bp-img',p),{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:$('#bldStage'),start:'top bottom',end:'bottom top',scrub:true}})})},
-      trans:function(tl,i,t0){
-        var a=bss[i-1],b=bss[i];
-        tl.to(bps[i-1],{opacity:0,duration:1},t0).to(bps[i],{opacity:1,duration:1},t0)
-          .to(a,{y:-40,opacity:0,duration:.5},t0).set(a,{autoAlpha:0},t0+.5).set(b,{autoAlpha:1},t0+.5)
-          .fromTo(b,{y:44,opacity:0},{y:0,opacity:1,duration:.5},t0+.5);
-      }}));
     return function(){cleans.forEach(function(f){f()})};
   });
 
-  /* municipal equipment: pinned horizontal run on large screens */
-  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 560px)',function(){
-    var sec=$('#municipal'),wrap=$('#mwrap'),track=$('#mtrack');
-    sec.classList.add('is-hpin');
-    var dist=function(){return Math.max(0,track.scrollWidth-innerWidth+Math.round(innerWidth*.04))};
-    gsap.to(track,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:wrap,start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true}});
-    $$('.mp-img',track).forEach(function(im){gsap.fromTo(im,{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:wrap,start:'top top',end:function(){return '+='+dist()},scrub:.6}})});
-    return function(){sec.classList.remove('is-hpin')};
-  });
 })();
