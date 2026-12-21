@@ -2,192 +2,208 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jen Krogman, Realtor | eXp Realty | Southwest Wisconsin</title>
-<meta name="description" content="Jen Krogman is a Realtor with eXp Realty serving South Wayne, Browntown, Wayne and Monroe, Wisconsin. Walk through the home to see current listings, a recent sale and how to reach her.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jen Krogman, REALTOR® | eXp Realty | Southwest Wisconsin</title>
+<meta name="description" content="Jen Krogman is a REALTOR® with eXp Realty serving South Wayne, Browntown, Wayne and Monroe, Wisconsin. Walk through the house to see listings, buying and selling, and how to reach her.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
-<link rel="preload" href="fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/entrance.webp">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Jennifer Krogman","jobTitle":"Realtor","telephone":"+16082145777","worksFor":{"@type":"Organization","name":"eXp Realty"},"address":{"@type":"PostalAddress","streetAddress":"521 6th St","addressLocality":"Monroe","addressRegion":"WI","postalCode":"53566","addressCountry":"US"},"areaServed":["South Wayne, WI","Browntown, WI","Wayne, WI","Monroe, WI"],"sameAs":["https://www.realty.com/a/Jennifer-Krogman-1784300682004"]}
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Jennifer Krogman","jobTitle":"REALTOR","telephone":"+16082145777","worksFor":{"@type":"Organization","name":"eXp Realty"},"address":{"@type":"PostalAddress","streetAddress":"521 6th St","addressLocality":"Monroe","addressRegion":"WI","postalCode":"53566","addressCountry":"US"},"areaServed":["South Wayne, WI","Browntown, WI","Wayne, WI","Monroe, WI"],"sameAs":["https://www.realty.com/a/Jennifer-Krogman-1784300682004"]}
 </script>
 </head>
 <body>
-<a class="skip" href="#living">Skip to content</a>
+<a class="skip" href="#contactfast">Skip to contact</a>
 
-<header class="top">
-  <a class="brand" href="#entrance" aria-label="Jen Krogman, back to the front door">Jen Krogman</a>
-  <nav class="top-links" aria-label="Main">
-    <a href="#kitchen">Properties</a>
-    <a href="#study">Buy and sell</a>
-    <a href="#backyard">Areas</a>
-    <a href="#gallery">Sold</a>
-    <a class="skiptour" href="#contact">Skip the tour</a>
-    <a class="btn btn-solid" href="tel:+16082145777">Call Jen</a>
+<header class="bar">
+  <a class="brand" href="#" data-go="entrance" aria-label="Jen Krogman, back to the front door"><span class="bn">Jen Krogman</span><span class="bs">REALTOR® | eXp Realty</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#" data-go="kitchen">Properties</a>
+    <a href="#" data-go="study">Buying</a>
+    <a href="#" data-go="office">Selling</a>
+    <a href="#" data-go="porch">Contact</a>
+    <button class="menu" id="menuBtn" aria-haspopup="dialog" aria-controls="drawer">Menu</button>
   </nav>
 </header>
 
-<nav class="plan" aria-label="Floor plan navigation">
-  <ol>
-    <li><a href="#entrance" data-room="entrance"><b>01</b><span>Entrance</span></a></li>
-    <li><a href="#living" data-room="living"><b>02</b><span>Meet Jen</span></a></li>
-    <li><a href="#kitchen" data-room="kitchen"><b>03</b><span>Properties</span></a></li>
-    <li><a href="#study" data-room="study"><b>04</b><span>Buy and sell</span></a></li>
-    <li><a href="#backyard" data-room="backyard"><b>05</b><span>Areas</span></a></li>
-    <li><a href="#gallery" data-room="gallery"><b>06</b><span>Sold</span></a></li>
-    <li><a href="#contact" data-room="contact"><b>07</b><span>Contact</span></a></li>
-  </ol>
-  <div class="plan-now" aria-hidden="true"><b id="nowN">01</b><span id="nowT">Entrance</span></div>
-</nav>
+<div class="stage" id="stage">
+<div class="pin" id="pin">
 
-<main>
-<section id="entrance" class="hero" data-room="entrance">
-  <div class="stick">
-    <div class="hero-img"><img id="heroImg" src="img/entrance.webp" alt="Concept image of a modern home at dusk with a tall black front door" width="1536" height="1024" fetchpriority="high"></div>
-    <div class="light" id="heroLight"></div>
-    <div class="hero-copy" id="heroCopy">
-      <h1>Jen Krogman</h1>
-      <p class="lede">Realtor with eXp Realty. Helping people buy and sell homes in South Wayne, Browntown, Wayne and Monroe, Wisconsin.</p>
-      <div class="cta">
-        <a class="btn btn-solid" href="#living">Step inside</a>
-        <a class="btn btn-line" href="#kitchen">See current listings</a>
+  <div class="film" id="film">
+    <!-- 0 Living -->
+    <section class="scene" data-i="0" data-id="living" style="--pos:34% 50%">
+      <img data-src="img/living.webp" alt="Concept image of a modern living room with a charcoal sofa and a linear fireplace" width="1536" height="1024">
+      <div class="scrim"></div>
+      <h2 class="h"><span class="l"><span>Real estate.</span></span><span class="l"><span><i>Made personal.</i></span></span></h2>
+      <div class="card meet">
+        <figure class="portrait" aria-label="Portrait frame">
+          <img class="pf" src="img/jen.webp" alt="Jen Krogman" width="360" height="571" loading="eager">
+        </figure>
+        <div class="mt">
+          <p class="lab">Meet Jen</p>
+          <p>Jen Krogman is a REALTOR® with eXp Realty and part of the EXP Advantage Group in Monroe, Wisconsin. She represents buyers and sellers in South Wayne, Browntown and Wayne.</p>
+          <dl>
+            <div><dt>Brokerage</dt><dd>eXp Realty</dd></div>
+            <div><dt>Office</dt><dd>521 6th St, Monroe, WI</dd></div>
+            <div><dt>Direct</dt><dd><a href="tel:+16082145777">(608) 214-5777</a></dd></div>
+          </dl>
+          <a class="btn" href="#" data-go="porch">Contact Jen</a>
+        </div>
       </div>
+      <p class="concept">Concept image, not a real property</p>
+    </section>
+
+    <!-- 1 Kitchen -->
+    <section class="scene" data-i="1" data-id="kitchen" style="--pos:46% 50%">
+      <img data-src="img/kitchen.webp" alt="Concept image of a modern kitchen with a marble island and black cabinetry" width="1536" height="1024">
+      <div class="scrim"></div>
+      <h2 class="h"><span class="l"><span>Find a place</span></span><span class="l"><span><i>to call home.</i></span></span></h2>
+      <div class="card list" id="listCard" aria-live="polite">
+        <div class="ctop"><p class="lab">Listings <em id="lsnap"></em></p><div class="arr"><button id="lPrev" aria-label="Previous listing">&#8592;</button><span id="lCount">1 / 2</span><button id="lNext" aria-label="Next listing">&#8594;</button></div></div>
+        <div id="lBody"></div>
+        <p class="tiny" id="lAttr"></p>
+      </div>
+      <p class="concept">Concept image, not a real property</p>
+    </section>
+
+    <!-- 2 Study -->
+    <section class="scene" data-i="2" data-id="study" style="--pos:50% 50%">
+      <img data-src="img/study.webp" alt="Concept image of a home study with a walnut desk and a view of farmland" width="1536" height="1024">
+      <div class="scrim"></div>
+      <h2 class="h"><span class="l"><span>A new beginning.</span></span><span class="l"><span><i>A better way home.</i></span></span></h2>
+      <div class="card steps" id="steps">
+        <p class="lab">Buying, step by step</p>
+        <ol>
+          <li><button aria-expanded="true"><b>1</b>Talk with Jen</button><p>Share your budget, timeline and the towns you like.</p></li>
+          <li><button aria-expanded="false"><b>2</b>Get ready to buy</button><p>Talk with a lender about financing so you know your range.</p></li>
+          <li><button aria-expanded="false"><b>3</b>Search and tour</button><p>Jen sets up MLS alerts and arranges showings.</p></li>
+          <li><button aria-expanded="false"><b>4</b>Make an offer</button><p>Jen helps you decide on price and terms and negotiates for you.</p></li>
+          <li><button aria-expanded="false"><b>5</b>Inspect and close</button><p>Inspection, final paperwork and the keys.</p></li>
+        </ol>
+        <a class="btn" href="#" data-go="porch">Start with a call</a>
+      </div>
+    </section>
+
+    <!-- 3 Office -->
+    <section class="scene" data-i="3" data-id="office" style="--pos:50% 50%">
+      <img data-src="img/office.webp" alt="Concept image of a modern home office with a floating oak desk" width="1536" height="1024">
+      <div class="scrim"></div>
+      <h2 class="h"><span class="l"><span>Your home.</span></span><span class="l"><span><i>Your next chapter.</i></span></span></h2>
+      <div class="card sell">
+        <p class="lab">Selling with Jen</p>
+        <ul>
+          <li><b>Pricing</b>A talk through recent comparable sales.</li>
+          <li><b>Preparing</b>What to fix, stage or leave alone.</li>
+          <li><b>Marketing</b>Your home on the MLS and Jen's channels.</li>
+        </ul>
+        <button class="btn" id="valBtn">Request a home value</button>
+      </div>
+    </section>
+
+    <!-- 4 Backyard -->
+    <section class="scene" data-i="4" data-id="backyard" style="--pos:44% 50%">
+      <img data-src="img/backyard.webp" alt="Concept image of sliding glass doors opening to a stone patio and rolling hills" width="1536" height="1024">
+      <div class="scrim"></div>
+      <h2 class="h"><span class="l"><span>More than a house.</span></span><span class="l"><span><i>A place to belong.</i></span></span></h2>
+      <div class="card map">
+        <p class="lab">Where Jen works</p>
+        <svg viewBox="0 0 360 170" role="img" aria-label="Schematic map of Jen's service area: Wayne, South Wayne, Browntown and Monroe, Wisconsin">
+          <g stroke="#fff" stroke-opacity=".18"><path d="M0 42H360M0 85H360M0 128H360M60 0V170M120 0V170M180 0V170M240 0V170M300 0V170"/></g>
+          <path d="M230 146H326" stroke="#fff" stroke-width="1.5"/><path d="M230 142V150M326 142V150" stroke="#fff"/>
+          <text x="230" y="164" class="mt">5 miles</text>
+          <g id="pins"></g>
+        </svg>
+        <p class="tiny">Approximate positions from public coordinates. Not to survey scale.</p>
+        <p class="note" id="pinNote">Tap a town.</p>
+      </div>
+    </section>
+
+    <!-- 5 Gallery -->
+    <section class="scene" data-i="5" data-id="gallery" style="--pos:50% 50%">
+      <img data-src="img/gallery.webp" alt="Concept image of a long gallery hallway with black framed artwork" width="1536" height="1024">
+      <div class="scrim"></div>
+      <h2 class="h"><span class="l"><span>Recently sold.</span></span></h2>
+      <div class="card sold" id="soldCard"></div>
+      <p class="concept">Concept image, not a real property</p>
+    </section>
+
+    <!-- 6 Porch -->
+    <section class="scene" data-i="6" data-id="porch" style="--pos:50% 50%">
+      <img data-src="img/porch.webp" alt="Concept image of a covered porch at dusk with warm lighting and a black front door" width="1536" height="1024">
+      <div class="scrim dark"></div>
+      <h2 class="h"><span class="l"><span>Let's open</span></span><span class="l"><span><i>the next door.</i></span></span></h2>
+      <div class="card contact" id="contactfast">
+        <p class="lab">Jen Krogman, REALTOR®</p>
+        <a class="phone" href="tel:+16082145777">(608) 214-5777</a>
+        <p class="addr">eXp Realty, EXP Advantage Group<br>521 6th St, Monroe, WI 53566</p>
+        <div class="row"><a class="btn" href="tel:+16082145777">Call Jen</a><button class="btn ghost" id="conBtn">Schedule a consultation</button></div>
+        <p class="links2"><a href="https://www.realty.com/a/Jennifer-Krogman-1784300682004" rel="noopener">Realty.com profile</a><a href="https://www.facebook.com/AdvantageRealEstateGroupExp/" rel="noopener">Team on Facebook</a><button id="legalBtn">Disclosures</button></p>
+      </div>
+      <p class="foot">Equal Housing Opportunity. eXp Realty. Concept image, not a real property.</p>
+    </section>
+  </div>
+
+  <div class="walls" id="walls" aria-hidden="true"></div>
+
+  <!-- Entrance -->
+  <section class="hero" id="hero" aria-label="Front door">
+    <div class="himg"><img id="heroImg" src="img/entrance.webp" alt="Concept image of a modern home at dusk with a large black pivot front door" width="1536" height="1024" fetchpriority="high"></div>
+    <div class="light" id="light"></div>
+    <div class="hcopy" id="hcopy">
+      <p class="lab">Jen Krogman <span>REALTOR® | eXp Realty</span></p>
+      <h1 class="h on"><span class="l"><span>Your next chapter</span></span><span class="l"><span><i>starts at home.</i></span></span></h1>
+      <div class="cta"><a class="btn" href="#" data-go="kitchen">Explore homes</a><a class="skipt" href="#" data-go="porch">Skip the tour</a></div>
+      <p class="sub">Serving South Wayne, Browntown, Wayne and Monroe, Wisconsin</p>
     </div>
     <p class="concept">Concept image, not a real property</p>
-    <div class="scrollcue" id="cue" aria-hidden="true"><i></i>Scroll to open the door</div>
-  </div>
-</section>
+    <p class="cue" id="cue">Scroll to enter</p>
+  </section>
 
-<section id="living" class="room living" data-room="living">
-  <div class="bg"><img id="livImg" src="img/living.webp" alt="Concept image of a modern living room with a charcoal sofa and linear fireplace" width="1536" height="1024" loading="lazy"></div>
-  <div class="shade"></div>
-  <div class="wrap">
-    <div class="panel rv">
-      <h2>Meet Jen</h2>
-      <p>Jen Krogman is a Realtor with eXp Realty, working with the EXP Advantage Group out of the Monroe, Wisconsin office. She represents buyers and sellers across South Wayne, Browntown and Wayne, and her current and recent listings include a rural home and a mixed-use building.</p>
-      <dl class="facts">
-        <div><dt>Brokerage</dt><dd>eXp Realty</dd></div>
-        <div><dt>Team</dt><dd>EXP Advantage Group</dd></div>
-        <div><dt>Office</dt><dd>521 6th St, Monroe, WI 53566</dd></div>
-        <div><dt>Direct line</dt><dd><a href="tel:+16082145777">(608) 214-5777</a></dd></div>
-      </dl>
-      <p class="mini">Profile details are limited to what is published on Jen's Realty.com profile and her team's website.</p>
-    </div>
-    <p class="concept rt">Concept image, not a real property</p>
-  </div>
-</section>
+  <div class="grain" aria-hidden="true"></div>
 
-<section id="kitchen" class="room kitchen" data-room="kitchen">
-  <div class="wrap two">
-    <div class="rv">
-      <h2>Properties</h2>
-      <p class="sub">Current and recent listings from Jen's Realty.com profile. Status as of <span data-snap>Dec 20, 2026</span>; always confirm with Jen.</p>
-      <div id="cards" class="cards"></div>
-      <p class="mini" id="attr"></p>
-    </div>
-    <figure class="doorway" id="doorway">
-      <img src="img/kitchen.webp" alt="Concept image of a dark kitchen with a stone island seen through a doorway" width="676" height="660" loading="lazy">
-      <figcaption>Concept image, not a real property</figcaption>
-    </figure>
-  </div>
-</section>
+  <nav class="prog" id="prog" aria-label="Rooms">
+    <div class="pl"><i id="pbar"></i></div>
+    <ol id="plist"></ol>
+    <p class="pcur" id="pcur"></p>
+  </nav>
+</div>
+</div>
 
-<section id="study" class="room study" data-room="study">
-  <div class="wrap two">
-    <div class="rv">
-      <h2>Buying and selling</h2>
-      <p class="sub">Two ways to start the conversation. Both are a phone call with Jen, not an automated process.</p>
-      <div class="split">
-        <article><h3>Buying</h3><p>Tell Jen the towns you like, the kind of property and your timeline. She can pull current listings from the MLS and set up showings.</p></article>
-        <article><h3>Selling</h3><p>Ask for a home value conversation. Jen reviews recent comparable sales and talks through pricing, preparation and timing with you.</p></article>
-      </div>
-    </div>
-    <form class="val rv" id="val" novalidate aria-labelledby="valT">
-      <h3 id="valT">What is my home worth?</h3>
-      <p class="demo">Demo form. Nothing is sent or saved.</p>
-      <div class="steps" id="valSteps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      <fieldset data-step="0"><legend>Step 1 of 3. The property</legend>
-        <label>Property address<input name="addr" autocomplete="street-address"></label>
-        <label>Property type<select name="type"><option>House</option><option>Farm or acreage</option><option>Mixed use or commercial</option><option>Land</option></select></label>
-      </fieldset>
-      <fieldset data-step="1" hidden><legend>Step 2 of 3. Your plans</legend>
-        <label>When are you thinking of selling?<select name="when"><option>As soon as possible</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option><option>Just curious</option></select></label>
-        <label>Anything Jen should know<textarea name="notes" rows="3"></textarea></label>
-      </fieldset>
-      <fieldset data-step="2" hidden><legend>Step 3 of 3. How to reach you</legend>
-        <label>Name<input name="name" autocomplete="name"></label>
-        <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-      </fieldset>
-      <div class="vbtn"><button type="button" class="btn btn-line" id="vBack" hidden>Back</button><button type="button" class="btn btn-solid" id="vNext">Next</button></div>
-      <p class="done" id="vDone" hidden>This is a demo, so nothing was submitted. To really talk about your home, call Jen at <a href="tel:+16082145777">(608) 214-5777</a>.</p>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button class="x" data-close>Close</button>
+  <ol id="dlist"></ol>
+  <p class="dfoot"><a href="tel:+16082145777">(608) 214-5777</a><a href="#" data-go="porch" data-close>Skip to contact</a></p>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT" hidden>
+  <div class="mbox">
+    <button class="x" data-close>Close</button>
+    <h3 id="mT">Request a home value</h3>
+    <p class="demo" id="mDemo">Demo form. Nothing is sent or saved.</p>
+    <form id="mForm" novalidate>
+      <label>Property address<input name="a" autocomplete="street-address"></label>
+      <label>Property type<select name="t"><option>House</option><option>Farm or acreage</option><option>Mixed use or commercial</option><option>Land</option></select></label>
+      <label>Your name<input name="n" autocomplete="name"></label>
+      <label>Phone<input name="p" type="tel" autocomplete="tel"></label>
+      <button class="btn" type="submit" id="mSend">Request value</button>
     </form>
+    <p class="done" id="mDone" hidden>This is a demo, so nothing was submitted. To talk with Jen, call <a href="tel:+16082145777">(608) 214-5777</a>.</p>
   </div>
-</section>
+</div>
 
-<section id="backyard" class="room backyard" data-room="backyard">
-  <div class="bg"><img id="gardImg" src="img/garden.webp" alt="Concept image of a landscaped yard with stone pavers, boulders and native grasses at night" width="1536" height="384" loading="lazy"></div>
-  <div class="shade"></div>
-  <div class="wrap">
-    <div class="rv">
-      <h2>Where Jen works</h2>
-      <p class="sub">Listings on Jen's profile are in these southwest Wisconsin communities, and her office is in Monroe.</p>
-      <ul class="areas">
-        <li><b>South Wayne</b><span>Home to her recent sale and one current listing.</span></li>
-        <li><b>Browntown</b><span>Mixed-use storefront listing near the Cheese Country ATV Trail.</span></li>
-        <li><b>Wayne</b><span>Rural properties along the Pecatonica River.</span></li>
-        <li><b>Monroe</b><span>EXP Advantage Group office, 521 6th St.</span></li>
-      </ul>
-    </div>
-    <p class="concept rt">Concept image, not a real property</p>
+<div class="modal" id="legal" role="dialog" aria-modal="true" aria-label="Disclosures" hidden>
+  <div class="mbox">
+    <button class="x" data-close>Close</button>
+    <h3>Disclosures</h3>
+    <p><b>Jennifer Krogman, REALTOR®.</b> eXp Realty. Each office is independently owned and operated.</p>
+    <p>Equal Housing Opportunity. Jen follows federal and Wisconsin fair housing laws and serves all buyers and sellers equally.</p>
+    <p id="legalAttr"></p>
+    <p>Listing data is a dated snapshot and links to the original listing pages. Property photos are not shown because they have not been authorized for this site. Concept images were created with AI and do not show real properties.</p>
+    <p>This is an independent design demo by Riverbend Web Co. It is not Jen's live website and is not affiliated with eXp Realty.</p>
   </div>
-</section>
-
-<section id="gallery" class="room gallery" data-room="gallery">
-  <div class="wrap">
-    <div class="rv">
-      <h2>Recently sold</h2>
-      <div id="sold" class="cards"></div>
-      <p class="mini">Closed price from Realty.com. Sale date not shown because it could not be confirmed. Jen's <a href="https://www.realty.com/a/Jennifer-Krogman-1784300682004" rel="noopener">Realty.com profile</a> lists this as her one closed sale.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="room contact" data-room="contact">
-  <div class="wrap two">
-    <div class="rv">
-      <h2>Come on in</h2>
-      <p class="sub">The fastest way to reach Jen is to call.</p>
-      <a class="bigphone" href="tel:+16082145777">(608) 214-5777</a>
-      <address>
-        eXp Realty, EXP Advantage Group<br>
-        521 6th St, Monroe, WI 53566<br>
-        Office <a href="tel:+16082144435">(608) 214-4435</a>
-      </address>
-      <p class="links"><a href="https://www.realty.com/a/Jennifer-Krogman-1784300682004" rel="noopener">Jen on Realty.com</a><a href="https://www.facebook.com/AdvantageRealEstateGroupExp/" rel="noopener">Team on Facebook</a></p>
-    </div>
-    <form class="val rv" id="msg" novalidate aria-labelledby="msgT">
-      <h3 id="msgT">Send Jen a message</h3>
-      <p class="demo">Demo form. Nothing is sent or saved.</p>
-      <label>Name<input name="n" autocomplete="name"></label>
-      <label>Phone or email<input name="c"></label>
-      <label>How can Jen help?<textarea name="m" rows="3"></textarea></label>
-      <button class="btn btn-solid" type="submit">Send message</button>
-      <p class="done" id="mDone" hidden>This is a demo, so nothing was sent. Please call Jen at <a href="tel:+16082145777">(608) 214-5777</a>.</p>
-    </form>
-  </div>
-</section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p><b>Jennifer Krogman, Realtor.</b> eXp Realty. Each office is independently owned and operated.</p>
-    <p class="fh">Equal Housing Opportunity. Jen follows federal and Wisconsin fair housing laws and serves all buyers and sellers equally.</p>
-    <p class="mini" id="foot-attr"></p>
-    <p class="mini">Listing data is shown as a dated snapshot and links to the original listing pages. Concept images were created with AI and do not show real properties. This is an independent design demo by Riverbend Web Co. and is not Jen's live website.</p>
-  </div>
-</footer>
+</div>
 
 <script src="site.js"></script>
 </body>

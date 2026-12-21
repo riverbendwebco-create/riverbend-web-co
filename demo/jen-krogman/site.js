@@ -1,71 +1,169 @@
 (function(){
-var q=function(s,r){return (r||document).querySelector(s)},qa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var ROOMS=[['entrance','Entrance'],['living','Meet Jen'],['kitchen','Properties'],['study','Buying'],['office','Selling'],['backyard','Areas'],['gallery','Sold'],['porch','Contact']];
+var scenes=$$('.scene'),N=scenes.length,stage=$('#stage'),film=$('#film'),hero=$('#hero'),heroImg=$('#heroImg'),light=$('#light'),hcopy=$('#hcopy'),cue=$('#cue'),walls=$('#walls');
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var clamp=function(v){return Math.max(0,Math.min(1,v))};
-var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
-if(!('IntersectionObserver' in window)){document.documentElement.className+=' nojs'}
+var HERO=1.2,DW=0.9,MV=0.8,LAST=1.0;
+var TOTAL=HERO+DW+(N-1)*(MV+DW)+(LAST-DW);
+var unit=0,vw=0,vh=0,target=0,cur=0,vel=0,fine=false;
+function ease(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 
 /* data */
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function card(l){return '<article class="card"><div class="row"><span class="price">'+esc(l.price)+'</span><span class="st">'+esc(l.status)+'</span></div>'+
- '<div><div class="ad">'+esc(l.address)+'</div><div class="ct">'+esc(l.city)+'</div></div>'+
- '<div class="ft">'+l.facts.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</div>'+
- '<p class="n">'+esc(l.note)+'</p><a class="vw" href="'+esc(l.url)+'" rel="noopener">View the original listing</a></article>'}
+var data={active:[],sold:[],attribution:'',snapshot:''},li=0;
+function card(l,sold){return '<p class="lp">'+esc(l.price)+'</p><span class="lst">'+esc(l.status)+'</span><p class="la">'+esc(l.address)+'</p><p class="lc">'+esc(l.city)+'</p><p style="margin-top:8px">'+esc(l.note)+'</p><p class="lf">'+l.facts.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</p><a class="lv" href="'+esc(l.url)+'" rel="noopener">View the listing on Realty.com</a>'}
+function renderList(){var a=data.active;if(!a.length)return;li=(li+a.length)%a.length;$('#lBody').innerHTML=card(a[li]);$('#lCount').textContent=(li+1)+' / '+a.length}
 fetch('data/listings.json').then(function(r){return r.json()}).then(function(d){
- q('#cards').innerHTML=d.active.map(card).join('');
- q('#sold').innerHTML=d.sold.map(card).join('');
- qa('[data-snap]').forEach(function(e){e.textContent=d.snapshot});
- var a=d.attribution+' Snapshot '+d.snapshot+'.';
- q('#attr').textContent=a;q('#foot-attr').textContent=a;
-}).catch(function(){q('#cards').innerHTML='<p class="mini">Listings could not load. See Jen on Realty.com.</p>'});
+  data=d;$('#lsnap').textContent='as of '+d.snapshot;$('#lAttr').textContent=d.attribution+' No property photos are shown.';
+  renderList();
+  var s=d.sold[0];if(s)$('#soldCard').innerHTML='<p class="lab">Closed <em>'+esc(d.snapshot)+'</em></p>'+card(s,true)+'<p class="tiny">'+esc(d.attribution)+'</p>';
+  $('#legalAttr').textContent=d.attribution;
+}).catch(function(){$('#lBody').innerHTML='<p>Listings could not load. Call Jen at <a href="tel:+16082145777">(608) 214-5777</a>.</p>'});
+$('#lPrev').onclick=function(){li--;renderList()};$('#lNext').onclick=function(){li++;renderList()};
 
-/* reveal */
-if(!reduce&&'IntersectionObserver' in window){
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
- qa('.rv').forEach(function(e){io.observe(e)});
-}else{qa('.rv').forEach(function(e){e.classList.add('in')})}
+/* map pins (public coordinates, schematic) */
+var PINS=[
+ {n:'Wayne',lat:42.56306,lon:-89.89694,dx:-6,dy:22,a:'start',t:'Town of Wayne, Lafayette County.'},
+ {n:'South Wayne',lat:42.56750,lon:-89.87806,dx:-2,dy:-12,a:'start',t:'South Wayne, Lafayette County. Listing: 5998 County Rd D, and a recent sale on S Varnum Street.'},
+ {n:'Browntown',lat:42.57722,lon:-89.79306,dx:0,dy:-12,a:'middle',t:'Browntown, Green County. Listing: 102 S Mill Street.'},
+ {n:'Monroe',lat:42.600,lon:-89.633,dx:0,dy:-12,a:'middle',t:'Monroe, Green County. Jen\'s office is at 521 6th St.'}
+];
+(function(){var g=$('#pins'),h='';PINS.forEach(function(p,i){var x=30+(p.lon+89.897)*1000,y=85-(p.lat-42.58)*1351;h+='<g tabindex="0" role="button" aria-label="'+p.n+'" data-i="'+i+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="16" fill="transparent" stroke="none"/><text x="'+(x+p.dx).toFixed(1)+'" y="'+(y+p.dy).toFixed(1)+'" text-anchor="'+p.a+'">'+p.n+'</text></g>'});g.innerHTML=h;
+ function sel(e){var t=e.target.closest('g[data-i]');if(!t)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;$$('#pins g').forEach(function(x){x.classList.remove('on')});t.classList.add('on');$('#pinNote').textContent=PINS[+t.dataset.i].t}
+ g.addEventListener('click',sel);g.addEventListener('keydown',sel)})();
 
-/* rooms: floor plan state */
-var rooms=qa('[data-room].room,#entrance'),links=qa('.plan a'),nowN=q('#nowN'),nowT=q('#nowT'),plan=q('.plan');
-var names={entrance:['01','Entrance'],living:['02','Meet Jen'],kitchen:['03','Properties'],study:['04','Buy and sell'],backyard:['05','Areas'],gallery:['06','Sold'],contact:['07','Contact']};
-function setRoom(id){
- links.forEach(function(a){var on=a.getAttribute('data-room')===id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
- nowN.textContent=names[id][0];nowT.textContent=names[id][1];
+/* steps accordion */
+$$('#steps li button').forEach(function(b){b.onclick=function(){var l=b.parentNode,o=l.classList.contains('open');$$('#steps li').forEach(function(x){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(!o){l.classList.add('open');b.setAttribute('aria-expanded','true')}}});
+$('#steps li').classList.add('open');
+
+/* walls */
+var wallEls=[];
+for(var w=0;w<N-1;w++){var d=document.createElement('div');d.className='wall';var im=document.createElement('img');im.alt='';im.dataset.src='img/wall.webp';d.appendChild(im);walls.appendChild(d);wallEls.push(d)}
+
+/* timeline */
+function state(t){
+  if(t<HERO)return{hero:t/HERO,cam:0,mv:-1,u:0};
+  var s=t-HERO;
+  if(s<DW)return{hero:1,cam:0,mv:-1,u:0};
+  s-=DW;
+  for(var i=0;i<N-1;i++){
+    if(s<MV){var u=s/MV;return{hero:1,cam:i+ease(u),mv:i,u:ease(u),raw:u}}
+    s-=MV;var dw=(i===N-2)?LAST:DW;
+    if(s<dw)return{hero:1,cam:i+1,mv:-1,u:0};
+    s-=dw;
+  }
+  return{hero:1,cam:N-1,mv:-1,u:0};
 }
-
-/* scroll scenes */
-var heroEl=q('#entrance'),heroImg=q('#heroImg'),light=q('#heroLight'),copy=q('#heroCopy'),cue=q('#cue'),door=q('#doorway'),liv=q('#livImg'),gard=q('#gardImg'),ticking=false;
-function frame(){
- ticking=false;
- var vh=window.innerHeight,y=window.scrollY;
- /* progress bar for phone */
- var max=document.documentElement.scrollHeight-vh;plan.style.setProperty('--prog',(max>0?y/max*100:0)+'%');
- /* active room: last room whose top is above 45% of the screen */
- var cur='entrance';
- rooms.forEach(function(r){if(r.getBoundingClientRect().top<vh*.45)cur=r.getAttribute('data-room')});
- setRoom(cur);
- if(reduce)return;
- /* entrance: walk into the door, light floods, then the living room appears */
- var span=heroEl.offsetHeight-vh,p=clamp(y/span),e=ease(p);
- heroImg.style.transform='scale('+(1+e*1.7)+')';
- light.style.opacity=.8*clamp((p-.4)/.4);
- copy.style.opacity=clamp(1-p*3);copy.style.transform='translateY('+(-p*60)+'px)';
- cue.style.opacity=clamp(1-p*6);
- /* living: slow settle */
- if(liv){var r=liv.parentNode.parentNode.getBoundingClientRect(),t=clamp(1-(r.top)/vh);liv.style.transform='scale('+(1.14-t*.14)+')'}
- /* kitchen: the doorway opens as it scrolls into view */
- if(door){var d=door.getBoundingClientRect(),k=clamp((vh-d.top)/(vh*.7)),ke=ease(k);
-  door.style.setProperty('--cx',(32-32*ke)+'%');door.style.setProperty('--cy',(30-30*ke)+'%');door.style.setProperty('--zs',(1.25-.25*ke))}
- if(gard){var g=gard.parentNode.parentNode.getBoundingClientRect(),u=clamp(1-g.top/vh);gard.style.transform='scale('+(1.12-u*.08)+')'}
+function tFor(id){
+  var k=ROOMS.findIndex(function(r){return r[0]===id});
+  if(k<=0)return 0;
+  var i=k-1;
+  if(i===0)return HERO+0.05;
+  return HERO+DW+(i-1)*(MV+DW)+MV+0.05;
 }
-function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
-window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);
-frame();
+function measure(){
+  vw=window.innerWidth;vh=window.innerHeight;fine=window.matchMedia('(pointer:fine)').matches&&vw>1000;
+  unit=Math.round(vh*0.95);
+  stage.style.height=Math.round(TOTAL*unit+vh)+'px';
+}
+function go(id){
+  var y=Math.round(tFor(id)*unit);
+  window.scrollTo(0,y);
+  if(reduce||!engine)window.scrollTo(0,y);
+}
+var engine=!reduce;
 
-/* demo forms (nothing is sent) */
-var val=q('#val'),step=0,fs=qa('fieldset',val),bars=qa('#valSteps i'),nx=q('#vNext'),bk=q('#vBack'),vd=q('#vDone');
-function show(){fs.forEach(function(f,i){f.hidden=i!==step});bars.forEach(function(b,i){b.classList.toggle('on',i<=step)});bk.hidden=step===0;nx.textContent=step===2?'See my estimate options':'Next'}
-nx.addEventListener('click',function(){if(step<2){step++;show()}else{fs.forEach(function(f){f.hidden=true});nx.hidden=true;bk.hidden=true;vd.hidden=false}});
-bk.addEventListener('click',function(){if(step>0){step--;show()}});
-q('#msg').addEventListener('submit',function(ev){ev.preventDefault();q('#mDone').hidden=false});
+/* render */
+var lastOn=-2,heroGone=false;
+function render(){
+  var y=window.pageYOffset||0;
+  target=clamp(y/unit,0,TOTAL);
+  var diff=target-cur;
+  cur+=diff*0.14;if(Math.abs(diff)<0.0008)cur=target;
+  vel=diff;
+  var st=state(cur);
+  /* hero */
+  var hp=st.hero;
+  heroImg.style.transform='scale('+(1+Math.pow(hp,1.6)*1.9).toFixed(4)+')';
+  var ho=hp<.78?1:clamp(1-(hp-.78)/.22,0,1);
+  hero.style.opacity=ho;hero.style.visibility=ho<=0?'hidden':'visible';
+  light.style.opacity=clamp((hp-.5)/.4,0,1).toFixed(3);
+  hcopy.style.opacity=clamp(1-hp*2.6,0,1).toFixed(3);
+  hcopy.style.transform='translateY('+(-hp*40).toFixed(1)+'px)';
+  cue.style.opacity=clamp(1-hp*6,0,1);
+  hero.style.pointerEvents=hp>.15?'none':'auto';
+  /* film */
+  film.style.transform='translate3d('+(-st.cam*vw).toFixed(2)+'px,0,0)';
+  if(fine){var b=clamp(Math.abs(vel)*18,0,5);film.style.filter=b>.4?'blur('+b.toFixed(2)+'px)':'none'}else film.style.filter='none';
+  /* walls */
+  for(var i=0;i<wallEls.length;i++){
+    var el=wallEls[i];
+    if(st.mv===i){
+      var ww=Math.round(vw*0.92),x=vw-st.u*(vw+ww);
+      el.style.display='block';el.style.width=ww+'px';el.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';
+      var bw=clamp(Math.abs(vel)*14,0,6);el.style.filter=fine&&bw>.4?'blur('+bw.toFixed(1)+'px)':'none';
+    }else el.style.display='none';
+  }
+  /* active scene + progress */
+  var near=Math.round(st.cam),on=(st.hero<1)?-1:(Math.abs(st.cam-near)<.18?near:-1);
+  if(on!==lastOn){lastOn=on;scenes.forEach(function(s,k){s.classList.toggle('on',k===on)});hcopyOn()}
+  var room=st.hero<1?0:near+1;
+  setRoom(room);
+  $('#pbar').style.width=(clamp(cur/TOTAL,0,1)*100).toFixed(2)+'%';
+  lazy(near);
+  if(Math.abs(target-cur)>0.0005)requestAnimationFrame(render);else ticking=false;
+}
+function hcopyOn(){}
+var ticking=false;
+function kick(){if(!ticking){ticking=true;requestAnimationFrame(render)}}
+
+/* progress rail + drawer */
+var plist=$('#plist'),dlist=$('#dlist'),curRoom=-1;
+ROOMS.forEach(function(r,i){
+  var li1=document.createElement('li'),b=document.createElement('button');b.textContent=r[1];b.dataset.go=r[0];li1.appendChild(b);plist.appendChild(li1);
+  var li2=document.createElement('li'),b2=document.createElement('button');b2.innerHTML='<small>'+(i+1)+'</small>'+r[1];b2.dataset.go=r[0];b2.dataset.close='1';li2.appendChild(b2);dlist.appendChild(li2);
+});
+function setRoom(i){if(i===curRoom)return;curRoom=i;$$('#plist button').forEach(function(b,k){b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});$('#pcur').textContent=ROOMS[i][1]}
+
+/* lazy images */
+var loaded={};
+function loadScene(k){if(k<0||k>=N||loaded[k])return;loaded[k]=1;var im=scenes[k].querySelector('img');if(im&&im.dataset.src){im.onload=function(){im.classList.add('in')};im.src=im.dataset.src;if(im.complete)im.classList.add('in')}}
+function lazy(near){loadScene(near);loadScene(near+1);loadScene(near+2)}
+function loadWalls(){$$('.wall img').forEach(function(im){if(!im.src){im.src=im.dataset.src}})}
+
+/* nav */
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();var id=g.dataset.go;
+    if(reduce){var el=id==='entrance'?hero:document.querySelector('.scene[data-id="'+id+'"]');if(el)el.scrollIntoView();}
+    else{window.scrollTo(0,Math.round(tFor(id)*unit));}
+    if(g.dataset.close||g.closest('#drawer'))closeAll();kick();return}
+  var c=e.target.closest('[data-close]');if(c){closeAll()}
+});
+var lastFocus=null;
+function openEl(el,from){lastFocus=from||document.activeElement;el.hidden=false;document.body.style.overflow='hidden';var f=el.querySelector('input,button,a');if(f)f.focus()}
+function closeAll(){$$('.drawer,.modal').forEach(function(m){m.hidden=true});document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#menuBtn').onclick=function(){openEl($('#drawer'),this)};
+$('#valBtn').onclick=function(){$('#mForm').hidden=false;$('#mDone').hidden=true;openEl($('#modal'),this)};
+$('#conBtn').onclick=function(){$('#mT').textContent='Schedule a consultation';$('#mSend').textContent='Request a call';$('#modal').dataset.k='c';$('#mForm').hidden=false;$('#mDone').hidden=true;openEl($('#modal'),this)};
+$('#valBtn').addEventListener('click',function(){$('#mT').textContent='Request a home value';$('#mSend').textContent='Request value'});
+$('#legalBtn').onclick=function(){openEl($('#legal'),this)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+$('#mForm').addEventListener('submit',function(e){e.preventDefault();this.hidden=true;$('#mDone').hidden=false});
+/* ensure the plain wheel is never trapped inside overlays */
+
+/* init */
+function init(){
+  measure();
+  if(reduce){document.documentElement.classList.add('flat');scenes.forEach(function(s,k){loadScene(k);s.classList.add('on')});loadWalls();stage.style.height='auto';return}
+  loadScene(0);loadScene(1);loadScene(2);
+  if('requestIdleCallback' in window)requestIdleCallback(function(){for(var k=3;k<N;k++)loadScene(k);loadWalls()});else setTimeout(function(){for(var k=3;k<N;k++)loadScene(k);loadWalls()},1500);
+  cur=target=(window.pageYOffset||0)/unit;
+  window.addEventListener('scroll',kick,{passive:true});
+  window.addEventListener('resize',function(){var r=cur/unit;measure();kick()});
+  render();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
