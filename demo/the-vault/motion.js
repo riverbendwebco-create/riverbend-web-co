@@ -33,22 +33,12 @@ mm.add({phone:'(max-width:900px)',desk:'(min-width:901px)'},function(ctx){
       .fromTo(step,{opacity:0,scale:.9},{opacity:1,scale:1,duration:.1},.9);
   }
 
-  /* 2. Story: counter and monochrome to color */
-  if(has('#story')){
-    var yr={v:1000},ye=q('#year');
-    gsap.to(yr,{v:1904,ease:'none',onUpdate:function(){ye.textContent=Math.round(yr.v)},scrollTrigger:{trigger:'#story',start:'top 72%',end:'center 45%',scrub:.5}});
-    gsap.fromTo('#ledger .photo',{'--g':1,'--s':.75},{'--g':0,'--s':0,ease:'none',scrollTrigger:{trigger:'#ledger',start:'top 78%',end:'bottom 45%',scrub:.5}});
-    gsap.fromTo('#ledger',{yPercent:6},{yPercent:-4,ease:'none',scrollTrigger:{trigger:'#story',start:'top bottom',end:'bottom top',scrub:true}});
-  }
-
-  /* 3. Food: giant word drifts while the plate holds */
+  /* Food: giant word drifts */
   if(has('#dWord')&&!phone){gsap.fromTo('#dWord',{x:'-5vw'},{x:'5vw',ease:'none',scrollTrigger:{trigger:'#stage',start:'top bottom',end:'bottom top',scrub:true}})}
 
-  /* 4. Drinks: amber to burgundy, ice drifts */
+  /* Drinks: background warms toward burgundy */
   if(has('#drinks')){
-    gsap.fromTo('#drinks',{backgroundColor:'#2a1a0e'},{backgroundColor:'#3d1719',ease:'none',scrollTrigger:{trigger:'#drinks',start:'top 85%',end:'bottom 25%',scrub:true}});
-    gsap.fromTo('#glassWrap .ice',{y:-10},{y:34,ease:'none',scrollTrigger:{trigger:'#glassWrap',start:'top bottom',end:'bottom top',scrub:true}});
-    gsap.fromTo('#glassWrap svg',{yPercent:6},{yPercent:-6,ease:'none',scrollTrigger:{trigger:'#glassWrap',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.fromTo('#drinks',{backgroundColor:'#241811'},{backgroundColor:'#3d1719',ease:'none',scrollTrigger:{trigger:'#drinks',start:'top 85%',end:'bottom 25%',scrub:true}});
   }
 
   /* 5. Bloody Madness: type slides in, toppings rise */
@@ -56,26 +46,6 @@ mm.add({phone:'(max-width:900px)',desk:'(min-width:901px)'},function(ctx){
     var sp=qa('#madness .huge span');
     gsap.fromTo(sp[0],{x:'-12vw'},{x:0,ease:'none',scrollTrigger:{trigger:'#madness',start:'top 85%',end:'top 25%',scrub:.5}});
     gsap.fromTo(sp[1],{x:'12vw'},{x:0,ease:'none',scrollTrigger:{trigger:'#madness',start:'top 85%',end:'top 25%',scrub:.5}});
-    gsap.fromTo('#mary .tops',{y:110,opacity:.05},{y:0,opacity:1,ease:'none',scrollTrigger:{trigger:'#mary',start:'top 85%',end:'center 50%',scrub:.5}});
-  }
-
-  /* 6. Deck: indoors to the elevated deck */
-  if(has('#deckStage')){
-    var out=q('#outdoor'),ind=q('#indoor'),cp=q('#deckCopy'),intro=q('#deckIntro'),svg=q('#outdoor svg');
-    gsap.set(out,{clipPath:'inset(26% 30% 26% 30%)'});
-    gsap.set(cp,{opacity:0,y:30});
-    gsap.set(svg,{scale:1.16,transformOrigin:'50% 62%'});
-    var dt=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#deckStage',start:'top top',end:function(){return '+='+Math.round(innerHeight*(phone?.7:.9))},scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
-    dt.to(intro,{opacity:1,duration:.12},0).to(intro,{opacity:0,duration:.14},.3)
-      .to(ind,{scale:1.7,duration:.7},0)
-      .to(out,{clipPath:'inset(0% 0% 0% 0%)',duration:.6,ease:'power1.inOut'},.12)
-      .to(svg,{scale:1,duration:.85},.1)
-      .fromTo('.ls-deck',{yPercent:-2},{yPercent:20,duration:.85},.1)
-      .fromTo('.ls-near',{yPercent:-1},{yPercent:9,duration:.85},.1)
-      .fromTo('.ls-field',{yPercent:0},{yPercent:5,duration:.85},.1)
-      .fromTo('.ls-far',{yPercent:4},{yPercent:-1,duration:.85},.1)
-      .to(ind,{opacity:0,duration:.18},.55)
-      .to(cp,{opacity:1,y:0,duration:.2},.74);
   }
 
   /* 7. Trail: brass route draws to The Vault */
