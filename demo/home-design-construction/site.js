@@ -79,7 +79,7 @@ var L={land:$('#Lland'),frame:$('#Lframe'),wrap:$('#Lwrap'),late:$('#Llate'),hou
 var stack=$('#stack'),sc=$('#sc'),sctx=sc.getContext('2d'),film=$('#film'),col=$('#col'),veil=$('#veil');
 var SK=sc.width/1600;
 var cps=$$('.cp').map(function(el){var r=el.getAttribute('data-r').split(',').map(Number);return{el:el,r:r,link:!!el.querySelector('a')}});
-var steps=$$('#steps li'),stepAt=[6.0,8.0,9.0,9.9,10.3,10.7,11.0];
+var steps=$$('#steps li'),stepAt=[6.0,7.9,8.5,9.1,9.6,10.0,10.3];
 var rail=$$('#rail li'),railAt=[0,1.45,5.3,7.7,11.9,13.55,15.5];
 var hint=$('#scrollHint'),barFill=$('#barFill'),vw=window.innerWidth,vh=window.innerHeight;
 
@@ -126,18 +126,18 @@ function render(t){
   camera(t);
   if(t!==lastT){
     lastT=t;
-    if(t>.8&&t<9.7){sctx.setTransform(SK,0,0,SK,0,0);HDC.draw(sctx,t)}
+    if(t>.8&&t<12.9){sctx.setTransform(SK,0,0,SK,0,0);HDC.draw(sctx,t)}
     else if(sc.dataset.on!=='0'){sctx.setTransform(1,0,0,1,0,0);sctx.clearRect(0,0,sc.width,sc.height);sc.dataset.on='0'}
-    if(t>.8&&t<9.7)sc.dataset.on='1';
+    if(t>.8&&t<12.9)sc.dataset.on='1';
   }
   show(L.land,t<13.9);
   /* graded lot is dimmed slightly while drawing is on top of it */
   var fr=seg(t,8.7,9.5);
   L.frame.style.opacity=fr;show(L.frame,t>8.6);
-  var pw=ez(seg(t,9.8,10.7)),pl=ez(seg(t,10.9,11.6)),ph=ez(seg(t,11.7,12.5));
-  feather(L.wrap,pw);show(L.wrap,t>9.75);
-  feather(L.late,pl);show(L.late,t>10.85);
-  feather(L.house,ph);show(L.house,t>11.65);
+  /* wrap and late photos are replaced by the flying pieces; the finished render takes over under them */
+  show(L.wrap,false);show(L.late,false);
+  var ph=ez(seg(t,12.0,12.6));
+  L.house.style.opacity=ph;show(L.house,t>11.95);
 
   /* the front door opens, the hall takes over */
   var D0=5.05;
