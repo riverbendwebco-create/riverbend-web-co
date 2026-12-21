@@ -45,7 +45,7 @@ function tweenTo(y,ms){
   function st(ts){if(t0===null)t0=ts;var p=cl((ts-t0)/ms);window.scrollTo(0,y0+d*ez(p));if(p<1)raf(st);else jumping=false}
   raf(st);
 }
-var stage=$('#stage'),unit=600,TOTAL=19.1;
+var stage=$('#stage'),unit=600,TOTAL=20.6;
 function stageTop(){return stage.getBoundingClientRect().top+window.pageYOffset}
 function yForT(t){return Math.round(stageTop()+t*unit)}
 function jump(el,ms){
@@ -76,17 +76,19 @@ if(reduce){
 /* ---------- the film ---------- */
 var pin=$('#pin');
 var L={land:$('#Lland'),frame:$('#Lframe'),wrap:$('#Lwrap'),late:$('#Llate'),house:$('#Lhouse'),door:$('#Ldoor'),hall:$('#Lhall'),film:$('#Lfilm')};
+var dc=$('#dc'),dctx=dc.getContext('2d');
 var stack=$('#stack'),sc=$('#sc'),sctx=sc.getContext('2d'),film=$('#film'),col=$('#col'),veil=$('#veil');
 var SK=sc.width/1600;
 var cps=$$('.cp').map(function(el){var r=el.getAttribute('data-r').split(',').map(Number);return{el:el,r:r,link:!!el.querySelector('a')}});
 var steps=$$('#steps li'),stepAt=[6.0,7.9,8.5,9.1,9.6,10.0,10.3];
-var rail=$$('#rail li'),railAt=[0,1.45,5.3,7.7,11.9,13.55,15.5];
+var rail=$$('#rail li'),railAt=[0,1.45,5.3,7.7,11.9,13.55,17.0];
 var hint=$('#scrollHint'),barFill=$('#barFill'),vw=window.innerWidth,vh=window.innerHeight;
 
 function sizeStage(){
   vw=window.innerWidth;vh=window.innerHeight;
   unit=vh*(vw<700?.56:.6);
   stage.style.height=(TOTAL*unit+vh)+'px';
+  var dp=Math.min(window.devicePixelRatio||1,1.5);dc.width=Math.round(vw*dp);dc.height=Math.round(vh*dp);
 }
 sizeStage();
 window.addEventListener('resize',function(){sizeStage();target=read();lastT=-1;});
@@ -139,28 +141,30 @@ function render(t){
   var ph=ez(seg(t,12.0,12.6));
   L.house.style.opacity=ph;show(L.house,t>11.95);
 
-  /* the front door opens, the hall takes over */
-  var D0=5.05;
-  var dop=seg(t,8.25+D0,8.9+D0),dz=ez(seg(t,8.25+D0,10.0+D0));
-  L.door.style.opacity=dop;show(L.door,t>8.2+D0&&t<10.4+D0);
-  zoom(L.door,1+.6*dz);
-  var hp=ez(seg(t,9.0+D0,10.05+D0));
-  show(L.hall,t>8.95+D0&&t<10.9+D0);
-  L.hall.style.clipPath=hp>=1?'none':'inset('+lerp(26,0,hp)+'% '+lerp(43,0,hp)+'% '+lerp(17,0,hp)+'% '+lerp(40,0,hp)+'%)';
-  zoom(L.hall,1.5-.5*hp);
+  /* the front door: approach, swing open, walk through, arrive in the hall */
+  var D0=5.05,D1=D0+1.5;
+  var dop=ez(seg(t,13.3,13.95));
+  L.door.style.opacity=dop;show(L.door,t>13.25&&t<16.5);
+  if(t>13.25&&t<16.5&&window.DOORFX){
+    var Se=DOORFX.endScale(vw,vh),pa=ez(seg(t,13.3,14.6)),pt2=ez(seg(t,14.7,16.35)),pd=ez(seg(t,14.35,15.45));
+    var S=(.82+.5*pa)*Math.pow(Se/1.32,pt2);
+    DOORFX.draw(dctx,dc.width,dc.height,{S:S,th:pd*1.72,hs:lerp(.96,1,pt2),hand:seg(t,15.6,16.35),dark:1-seg(t,14.6,16.2),warm:seg(t,14.5,16.2)});
+  }
+  var hv=t>16.3&&t<17.5;show(L.hall,hv);
+  L.hall.style.clipPath='none';zoom(L.hall,1);
 
   /* interiors: a wall edge sweeps the lens during each move */
-  var fo=ez(seg(t,10.1+D0,10.8+D0));
-  L.film.style.opacity=fo;show(L.film,t>10.05+D0);
-  var m1=ez(seg(t,11.1+D0,11.9+D0)),m2=ez(seg(t,12.55+D0,13.35+D0)),cam=m1+m2;
+  var fo=ez(seg(t,10.1+D1,10.8+D1));
+  L.film.style.opacity=fo;show(L.film,t>10.05+D1);
+  var m1=ez(seg(t,11.1+D1,11.9+D1)),m2=ez(seg(t,12.55+D1,13.35+D1)),cam=m1+m2;
   film.style.transform='translate3d('+(-cam*vw).toFixed(1)+'px,0,0)';
-  var cp1=seg(t,11.0+D0,12.0+D0),cp2=seg(t,12.45+D0,13.45+D0),cx2=t<12.2+D0?lerp(1.15,-.3,cp1):lerp(1.15,-.3,cp2);
+  var cp1=seg(t,11.0+D1,12.0+D1),cp2=seg(t,12.45+D1,13.45+D1),cx2=t<12.2+D1?lerp(1.15,-.3,cp1):lerp(1.15,-.3,cp2);
   col.style.transform='translate3d('+(cx2*vw).toFixed(1)+'px,0,0)';
   var rooms=film.children;
-  zoom(rooms[0],1.08-.08*seg(t,10.1+D0,11.0+D0));
-  zoom(rooms[1],1+.05*seg(t,11.8+D0,12.6+D0));
-  zoom(rooms[2],1+.05*seg(t,13.3+D0,TOTAL));
-  veil.style.opacity=t>10.1+D0?.75:1;
+  zoom(rooms[0],1.08-.08*seg(t,10.1+D1,11.0+D1));
+  zoom(rooms[1],1+.05*seg(t,11.8+D1,12.6+D1));
+  zoom(rooms[2],1+.05*seg(t,13.3+D1,TOTAL));
+  veil.style.opacity=t>10.1+D1?.75:1;
 
 /* copy */
   cps.forEach(function(c){
