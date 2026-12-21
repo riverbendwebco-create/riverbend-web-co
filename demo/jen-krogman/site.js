@@ -27,16 +27,28 @@ tr.addEventListener('click',function(e){var b=e.target.closest('.th button');if(
 tr.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'){var p=i.closest('.ph,.th button');if(i.classList.contains('main')){p.classList.add('empty');p.innerHTML='<span>Photo unavailable</span>'}else i.style.display='none'}},true);
 $('#lPrev').onclick=function(){tr.scrollBy({left:-tr.clientWidth,behavior:'smooth'})};$('#lNext').onclick=function(){tr.scrollBy({left:tr.clientWidth,behavior:'smooth'})};
 
-/* map pins (public coordinates, schematic) */
+/* map: real tiles (OpenStreetMap data, CARTO dark style), fitted to the towns */
 var PINS=[
- {n:'Wayne',lat:42.56306,lon:-89.89694,dx:-6,dy:22,a:'start',t:'Town of Wayne, Lafayette County.'},
- {n:'South Wayne',lat:42.56750,lon:-89.87806,dx:-2,dy:-12,a:'start',t:'South Wayne, Lafayette County. Listing: 5998 County Rd D, and a recent sale on S Varnum Street.'},
- {n:'Browntown',lat:42.57722,lon:-89.79306,dx:0,dy:-12,a:'middle',t:'Browntown, Green County. Listing: 102 S Mill Street.'},
- {n:'Monroe',lat:42.600,lon:-89.633,dx:0,dy:-12,a:'middle',t:'Monroe, Green County. Jen\'s office is at 521 6th St.'}
+ {n:'Wayne',lat:42.56306,lon:-89.89694,pos:'b',t:'Town of Wayne, Lafayette County.'},
+ {n:'South Wayne',lat:42.56750,lon:-89.87806,pos:'t',t:'South Wayne, Lafayette County. Listing: 5998 County Rd D, and a recent sale on S Varnum Street.'},
+ {n:'Browntown',lat:42.57722,lon:-89.79306,pos:'t',t:'Browntown, Green County. Listing: 102 S Mill Street.'},
+ {n:'Monroe',lat:42.600,lon:-89.633,pos:'t',t:'Monroe, Green County. Jen\'s office is at 521 6th St.'}
 ];
-(function(){var g=$('#pins'),h='';PINS.forEach(function(p,i){var x=30+(p.lon+89.897)*1000,y=85-(p.lat-42.58)*1351;h+='<g tabindex="0" role="button" aria-label="'+p.n+'" data-i="'+i+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="16" fill="transparent" stroke="none"/><text x="'+(x+p.dx).toFixed(1)+'" y="'+(y+p.dy).toFixed(1)+'" text-anchor="'+p.a+'">'+p.n+'</text></g>'});g.innerHTML=h;
- function sel(e){var t=e.target.closest('g[data-i]');if(!t)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;$$('#pins g').forEach(function(x){x.classList.remove('on')});t.classList.add('on');$('#pinNote').textContent=PINS[+t.dataset.i].t}
- g.addEventListener('click',sel);g.addEventListener('keydown',sel)})();
+function mpx(lon,lat,z){var n=Math.pow(2,z)*256,s=Math.sin(lat*Math.PI/180);return[(lon+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n]}
+function mapInit(){
+  var box=$('#mapbox');if(!box)return;var W=box.clientWidth,H=box.clientHeight;if(W<50||H<50)return;
+  var z=14,sp;for(;z>8;z--){var xs=PINS.map(function(p){return mpx(p.lon,p.lat,z)[0]});sp=Math.max.apply(0,xs)-Math.min.apply(0,xs);if(W*0.74/sp>=0.85)break}
+  var P=PINS.map(function(p){return mpx(p.lon,p.lat,z)}),xs=P.map(function(p){return p[0]}),ys=P.map(function(p){return p[1]});
+  sp=Math.max.apply(0,xs)-Math.min.apply(0,xs);var sc=Math.min(W*0.74/sp,2.2),cx=(Math.max.apply(0,xs)+Math.min.apply(0,xs))/2,cy=(Math.max.apply(0,ys)+Math.min.apply(0,ys))/2;
+  var x0=Math.floor((cx-W/2/sc)/256),x1=Math.floor((cx+W/2/sc)/256),y0=Math.floor((cy-H/2/sc)/256),y1=Math.floor((cy+H/2/sc)/256),h='<div class="mlayer" style="transform:translate('+(W/2-cx*sc).toFixed(1)+'px,'+(H/2-cy*sc).toFixed(1)+'px) scale('+sc.toFixed(4)+')">',n=Math.pow(2,z);
+  for(var x=x0;x<=x1;x++)for(var y=y0;y<=y1;y++){if(y<0||y>=n)continue;var xx=((x%n)+n)%n;h+='<img alt="" draggable="false" onerror="this.style.visibility=\'hidden\'" src="https://'+'abcd'[(x+y)&3]+'.basemaps.cartocdn.com/dark_all/'+z+'/'+xx+'/'+y+'@2x.png" style="left:'+(x*256)+'px;top:'+(y*256)+'px">'}
+  h+='</div>';
+  PINS.forEach(function(p,i){var px=(P[i][0]-cx)*sc+W/2,py=(P[i][1]-cy)*sc+H/2;h+='<button type="button" class="mp '+p.pos+'" data-i="'+i+'" style="left:'+px.toFixed(1)+'px;top:'+py.toFixed(1)+'px" aria-label="'+p.n+'"><i></i><b>'+p.n+'</b></button>'});
+  h+='<p class="mcred">&copy; OpenStreetMap contributors &copy; CARTO</p>';
+  box.innerHTML=h;
+}
+$('#mapbox').addEventListener('click',function(e){var t=e.target.closest('.mp');if(!t)return;$$('.mp').forEach(function(x){x.classList.remove('on')});t.classList.add('on');$('#pinNote').textContent=PINS[+t.dataset.i].t});
+window.addEventListener('resize',function(){setTimeout(mapInit,60)});
 
 /* steps accordion */
 $$('#steps li button').forEach(function(b){b.onclick=function(){var l=b.parentNode,o=l.classList.contains('open');$$('#steps li').forEach(function(x){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(!o){l.classList.add('open');b.setAttribute('aria-expanded','true')}}});
@@ -142,7 +154,7 @@ document.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]');
   if(g){e.preventDefault();var id=g.dataset.go;
     if(reduce){var el=id==='entrance'?hero:document.querySelector('.scene[data-id="'+id+'"]');if(el)el.scrollIntoView();}
-    else{window.scrollTo(0,Math.round(tFor(id)*unit));}
+    else{tweenTo(Math.round(tFor(id)*unit),900);}
     if(g.dataset.close||g.closest('#drawer'))closeAll();kick();return}
   var c=e.target.closest('[data-close]');if(c){closeAll()}
 });
@@ -159,50 +171,36 @@ $('#mForm').addEventListener('submit',function(e){e.preventDefault();this.hidden
 /* ensure the plain wheel is never trapped inside overlays */
 
 
-/* one section per gesture */
-var tw=false,lockUntil=0,lastW=0,prevAbs=0,snapT=0;
+/* one section per gesture: scroll freely, but never more than one section from where you started */
+var tw=false,anchor=0,settleT=0;
 function stopY(i){return Math.round(tFor(ROOMS[i][0])*unit)}
 function nearest(){var y=window.pageYOffset,b=0,d=1e9;for(var i=0;i<ROOMS.length;i++){var k=Math.abs(stopY(i)-y);if(k<d){d=k;b=i}}return b}
 function overlay(){return !$('#drawer').hidden||!$('#modal').hidden||!$('#legal').hidden}
-function tweenTo(y){var y0=window.pageYOffset,t0=performance.now(),D=950;tw=true;lockUntil=t0+D+120;
-  (function f(now){var u=clamp((now-t0)/D,0,1),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;window.scrollTo(0,y0+(y-y0)*e);if(u<1)requestAnimationFrame(f);else{tw=false;window.scrollTo(0,y)}})(t0)}
-function step(dir){if(performance.now()<lockUntil)return;var i=clamp(nearest()+dir,0,ROOMS.length-1);tweenTo(stopY(i))}
-window.addEventListener('wheel',function(e){
-  if(reduce||overlay()||e.ctrlKey)return;
-  if(e.target.closest&&e.target.closest('.track')&&Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  e.preventDefault();
-  var now=performance.now(),gap=now-lastW,a=Math.abs(e.deltaY);lastW=now;
-  var fresh=gap>220;prevAbs=a;
-  if(now<lockUntil||!fresh||a<3)return;
-  step(e.deltaY>0?1:-1);
-},{passive:false});
-var ts=null;
-document.addEventListener('touchstart',function(e){var t=e.touches[0];ts={y:t.clientY,x:t.clientX,el:e.target}},{passive:true});
-document.addEventListener('touchend',function(e){
-  if(reduce||!ts||overlay())return;var t=e.changedTouches[0],dy=ts.y-t.clientY,dx=ts.x-t.clientX,el=ts.el;ts=null;
-  if(Math.abs(dy)<45||Math.abs(dy)<Math.abs(dx)*1.2)return;
-  if(el.closest&&el.closest('.track')&&Math.abs(dx)>Math.abs(dy))return;
-  var c=el.closest&&el.closest('.card');if(c&&c.scrollHeight>c.clientHeight+2)return;
-  step(dy>0?1:-1);
-},{passive:true});
+function tweenTo(y,D){var y0=window.pageYOffset,t0=performance.now();D=D||800;tw=true;
+  (function f(now){var u=clamp((now-t0)/D,0,1),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;window.scrollTo(0,y0+(y-y0)*e);if(u<1)requestAnimationFrame(f);else{tw=false;window.scrollTo(0,y);anchor=nearest()}})(t0)}
+function onScroll(){
+  if(reduce||tw||overlay())return;
+  var y=window.pageYOffset,lo=stopY(Math.max(anchor-1,0)),hi=stopY(Math.min(anchor+1,ROOMS.length-1));
+  if(y>hi){window.scrollTo(0,hi);y=hi}else if(y<lo){window.scrollTo(0,lo);y=lo}
+  clearTimeout(settleT);settleT=setTimeout(function(){if(tw||overlay())return;var i=nearest(),s=stopY(i);anchor=i;if(Math.abs(s-window.pageYOffset)>2)tweenTo(s,500)},140);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
 document.addEventListener('keydown',function(e){
   if(reduce||overlay()||e.altKey||e.ctrlKey||e.metaKey)return;var tg=e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg))return;
-  var k=e.key;if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!/BUTTON|A/.test(tg))){e.preventDefault();step(1)}
-  else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}
-  else if(k==='Home'){e.preventDefault();tweenTo(0)}else if(k==='End'){e.preventDefault();tweenTo(stopY(ROOMS.length-1))}
+  var k=e.key,d=0;if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!/BUTTON|A/.test(tg)))d=1;else if(k==='ArrowUp'||k==='PageUp')d=-1;else return;
+  e.preventDefault();if(tw)return;anchor=clamp(nearest()+d,0,ROOMS.length-1);tweenTo(stopY(anchor),800)
 });
-window.addEventListener('scroll',function(){if(reduce||tw)return;clearTimeout(snapT);snapT=setTimeout(function(){if(tw||overlay())return;var y=stopY(nearest());if(Math.abs(y-window.pageYOffset)>3)tweenTo(y)},180)},{passive:true});
 
 /* init */
 function init(){
   measure();
   if(reduce){document.documentElement.classList.add('flat');scenes.forEach(function(s,k){loadScene(k);s.classList.add('on')});loadWalls();stage.style.height='auto';return}
-  loadScene(0);loadScene(1);loadScene(2);
+  mapInit();loadScene(0);loadScene(1);loadScene(2);
   if('requestIdleCallback' in window)requestIdleCallback(function(){for(var k=3;k<N;k++)loadScene(k);loadWalls()});else setTimeout(function(){for(var k=3;k<N;k++)loadScene(k);loadWalls()},1500);
   cur=target=(window.pageYOffset||0)/unit;
-  window.addEventListener('scroll',kick,{passive:true});
+  window.addEventListener('scroll',kick,{passive:true});anchor=nearest();
   window.addEventListener('resize',function(){var r=cur/unit;measure();kick()});
-  var hh=(location.hash||'').slice(1),hi=ROOMS.findIndex(function(r){return r[0]===hh});if(hi>0){window.scrollTo(0,stopY(hi));cur=target=stopY(hi)/unit}
+  var hh=(location.hash||'').slice(1),hi=ROOMS.findIndex(function(r){return r[0]===hh});if(hi>0){window.scrollTo(0,stopY(hi));cur=target=stopY(hi)/unit;anchor=hi}
   document.documentElement.classList.add('eng');
   render();
 }

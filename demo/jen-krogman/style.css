@@ -217,8 +217,6 @@ ol,ul{list-style:none}
 .scene[data-id="living"] .h{font-size:clamp(44px,6.2vw,104px);max-width:46vw}
 @media(max-width:1000px){.h{bottom:auto;top:96px;max-width:90vw}.scene[data-id="living"] .h{max-width:90vw;font-size:clamp(44px,9vw,84px)}}
 
-.eng,.eng body{touch-action:none;overscroll-behavior:none}
-.eng .track{touch-action:pan-x}.eng .card{touch-action:pan-y}.eng .mbox{touch-action:pan-y}.eng .drawer{touch-action:manipulation}
 .scene .card{max-height:calc(100svh - 190px);overflow:auto}
 .ph{max-height:30svh}
 .th{display:flex;gap:6px;margin:-6px 0 12px}
@@ -231,3 +229,20 @@ ol,ul{list-style:none}
 .scene .card{max-height:calc(100svh - 215px)}
 .ctop{position:sticky;top:-20px;background:#000;z-index:2;padding:6px 0}
 @media(max-width:760px){.scene .card{max-height:calc(100svh - 300px)}.ph{max-height:19svh}.ctop{top:-16px}}
+
+.scene[data-id="backyard"] .h{font-size:clamp(40px,4.6vw,78px);max-width:33vw}
+.card.map{width:min(900px,62vw);height:calc(100svh - 190px);max-height:none;display:flex;flex-direction:column;padding:16px 16px 14px;overflow:hidden}
+.mapbox{position:relative;flex:1;min-height:200px;margin:12px 0 10px;overflow:hidden;background:#0e0e0e;border:1px solid #ffffff33;touch-action:none}
+.mlayer{position:absolute;left:0;top:0;transform-origin:0 0}
+.mlayer img{position:absolute;width:256px;height:256px;max-width:none;user-select:none}
+.mp{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;z-index:2}
+.mp i{width:16px;height:16px;background:#fff;border:3px solid #000;border-radius:50%;box-shadow:0 0 0 2px #fff,0 2px 12px #000a;display:block}
+.mp b{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;color:#fff;background:#000d;border:1px solid #ffffff55;padding:4px 9px;border-radius:2px;white-space:nowrap}
+.mp.t b{bottom:36px}.mp.b b{top:36px}
+.mp.on i{background:#000;border-color:#fff;transform:scale(1.25)}
+.mp.on b{background:#fff;color:#000}
+.mcred{position:absolute;right:6px;bottom:4px;font-size:9.5px;color:#fffa;z-index:3;text-shadow:0 1px 3px #000}
+.card.map .note{min-height:42px;margin:0}
+@media(max-width:1000px){.scene[data-id="backyard"] .h{font-size:clamp(44px,9vw,84px);max-width:90vw}.card.map{width:auto;left:var(--pad);right:var(--pad);height:calc(100svh - 330px)}}
+@media(max-width:760px){.card.map{height:calc(100svh - 300px);left:var(--pad)}}
+@media(max-width:760px){.scene[data-id="backyard"] .h{font-size:clamp(32px,9vw,44px)}.card.map{height:calc(100svh - 320px)}}
