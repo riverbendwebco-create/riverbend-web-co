@@ -4,7 +4,7 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var ROOMS=[['entrance','Entrance'],['living','Meet Jen'],['kitchen','Properties'],['study','Buying'],['office','Selling'],['backyard','Areas'],['gallery','Sold'],['porch','Contact']];
 var scenes=$$('.scene'),N=scenes.length,stage=$('#stage'),film=$('#film'),hero=$('#hero'),heroImg=$('#heroImg'),light=$('#light'),hcopy=$('#hcopy'),cue=$('#cue'),walls=$('#walls');
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var HERO=1.2,DW=0.9,MV=0.8,LAST=1.0;
+var HERO=0.9,DW=0.4,MV=0.55,LAST=0.5;
 var TOTAL=HERO+DW+(N-1)*(MV+DW)+(LAST-DW);
 var unit=0,vw=0,vh=0,target=0,cur=0,vel=0,fine=false;
 function ease(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
@@ -12,16 +12,18 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 
 /* data */
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var data={active:[],sold:[],attribution:'',snapshot:''},li=0;
-function card(l,sold){return '<p class="lp">'+esc(l.price)+'</p><span class="lst">'+esc(l.status)+'</span><p class="la">'+esc(l.address)+'</p><p class="lc">'+esc(l.city)+'</p><p style="margin-top:8px">'+esc(l.note)+'</p><p class="lf">'+l.facts.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</p><a class="lv" href="'+esc(l.url)+'" rel="noopener">View the listing on Realty.com</a>'}
-function renderList(){var a=data.active;if(!a.length)return;li=(li+a.length)%a.length;$('#lBody').innerHTML=card(a[li]);$('#lCount').textContent=(li+1)+' / '+a.length}
+var data={active:[],sold:[],attribution:'',snapshot:''},all=[];
+function card(l,sold){var ph=l.photo?'<div class="ph"><img src="'+esc(l.photo)+'" alt="'+esc(l.address)+'" loading="lazy"></div>':'<div class="ph empty"><span>Photo coming soon</span></div>';return '<article class="lcard">'+ph+'<div class="lb"><p class="lp">'+esc(l.price)+'</p><span class="lst">'+esc(l.status)+'</span><p class="la">'+esc(l.address)+'</p><p class="lc">'+esc(l.city)+'</p><p class="ln">'+esc(l.note)+'</p><p class="lf">'+l.facts.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</p><a class="lv" href="'+esc(l.url)+'" rel="noopener">View on Realty.com</a></div></article>'}
+var tr=$('#track');
+function cnt(){var k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));$('#lCount').textContent=(k+1)+' / '+Math.max(all.length,1)}
 fetch('data/listings.json').then(function(r){return r.json()}).then(function(d){
-  data=d;$('#lsnap').textContent='as of '+d.snapshot;$('#lAttr').textContent=d.attribution+' No property photos are shown.';
-  renderList();
-  var s=d.sold[0];if(s)$('#soldCard').innerHTML='<p class="lab">Closed <em>'+esc(d.snapshot)+'</em></p>'+card(s,true)+'<p class="tiny">'+esc(d.attribution)+'</p>';
+  data=d;all=d.active.concat(d.sold);$('#lsnap').textContent='as of '+d.snapshot;$('#lAttr').textContent=d.attribution;
+  tr.innerHTML=all.map(function(l){return card(l)}).join('');cnt();
+  var s=d.sold[0];if(s)$('#soldCard').innerHTML='<p class="lab">Closed <em>'+esc(d.snapshot)+'</em></p><p class="lp">'+esc(s.price)+'</p><p class="la">'+esc(s.address)+'</p><p class="lc">'+esc(s.city)+'</p><p class="ln">'+esc(s.note)+'</p><p class="lf">'+s.facts.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</p><a class="lv" href="'+esc(s.url)+'" rel="noopener">View on Realty.com</a><p class="tiny">'+esc(d.attribution)+'</p>';
   $('#legalAttr').textContent=d.attribution;
-}).catch(function(){$('#lBody').innerHTML='<p>Listings could not load. Call Jen at <a href="tel:+16082145777">(608) 214-5777</a>.</p>'});
-$('#lPrev').onclick=function(){li--;renderList()};$('#lNext').onclick=function(){li++;renderList()};
+}).catch(function(){tr.innerHTML='<p>Listings could not load. Call Jen at <a href="tel:+16082145777">(608) 214-5777</a>.</p>'});
+tr.addEventListener('scroll',cnt,{passive:true});
+$('#lPrev').onclick=function(){tr.scrollBy({left:-tr.clientWidth,behavior:'smooth'})};$('#lNext').onclick=function(){tr.scrollBy({left:tr.clientWidth,behavior:'smooth'})};
 
 /* map pins (public coordinates, schematic) */
 var PINS=[
@@ -65,7 +67,7 @@ function tFor(id){
 }
 function measure(){
   vw=window.innerWidth;vh=window.innerHeight;fine=window.matchMedia('(pointer:fine)').matches&&vw>1000;
-  unit=Math.round(vh*0.95);
+  unit=Math.round(vh*0.6);
   stage.style.height=Math.round(TOTAL*unit+vh)+'px';
 }
 function go(id){
