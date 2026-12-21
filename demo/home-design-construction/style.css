@@ -64,9 +64,10 @@ a{color:inherit}
 .steps li::before{content:"";position:absolute;left:0;top:50%;width:14px;height:1px;background:#fff}
 .steps li.on{opacity:1}
 
-.scroll{position:absolute;left:50%;bottom:20px;width:1px;height:46px;background:rgba(255,255,255,.25);overflow:hidden;transform:translateX(-50%)}
-.scroll span{display:block;width:1px;height:18px;background:#fff;animation:sc 1.8s ease-in-out infinite}
-@keyframes sc{0%{transform:translateY(-18px)}100%{transform:translateY(46px)}}
+.scroll{position:absolute;left:50%;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translateX(-50%);z-index:5;pointer-events:none}
+.scroll p{font-size:14px;font-weight:500;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.9);text-align:center;white-space:nowrap}
+.scroll span{display:block;width:1px;height:34px;background:linear-gradient(#fff 0 40%,rgba(255,255,255,.25) 40%);background-size:1px 200%;animation:sc 1.8s ease-in-out infinite}
+@keyframes sc{0%{background-position:0 100%}100%{background-position:0 0}}
 .rail{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);list-style:none;display:flex;flex-direction:column;gap:6px;align-items:flex-end;z-index:5}
 .rail a{display:flex;align-items:center;gap:12px;min-height:30px;text-decoration:none;color:#fff;font-size:13px;font-weight:500}
 .rail b{font-weight:500;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;text-shadow:0 1px 12px rgba(0,0,0,.8)}
@@ -151,7 +152,9 @@ html.flat .fb{display:block}
   .form{grid-template-columns:1fr}
   .steps4{grid-template-columns:1fr}
   .tag{left:var(--pad);right:auto;bottom:12px;font-size:11px}
-  .scroll{display:none}
+  .scroll{bottom:38px}
+  .scroll span{display:none}
+  #c1{bottom:96px}
   .veil{background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.5) 45%,rgba(0,0,0,.1) 75%)}
 }
 @media (prefers-reduced-motion:reduce){.scroll span{animation:none}.pc img{transition:none}}
