@@ -30,13 +30,14 @@ a{color:inherit}
 .layers{position:absolute;inset:0}
 .L{position:absolute;inset:0;overflow:hidden;will-change:clip-path,opacity,transform}
 .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.plate{position:absolute;left:50%;top:50%;transform-origin:50% 50%;width:max(100vw,calc(100svh*1.2765));height:max(100svh,calc(100vw/1.2765));transform:translate(-50%,-50%);will-change:transform,filter}
+.plate{position:absolute;left:50%;top:50%;transform-origin:50% 50%;width:max(100vw,calc(100svh*1.5038));height:max(100svh,calc(100vw/1.5038));transform:translate(-50%,-50%);will-change:transform,filter}
 .plate .im{object-fit:fill}
 .bp{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .bp path{stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
 .bp .fillg{opacity:0}
 .bp .lab text{opacity:0;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:4px}
-#Lhall img,#Ldoor img{transform-origin:49.5% 38%}
+#Ldoor img{transform-origin:48.5% 54%}
+#Lhall img{transform-origin:50% 57%}
 .film{position:absolute;inset:0;width:300vw;display:flex;will-change:transform}
 .room{position:relative;flex:0 0 100vw;height:100%;overflow:hidden}
 .col{position:absolute;top:-5%;bottom:-5%;left:0;width:18vw;background:linear-gradient(90deg,#0a0907,#1a1713 70%,#0a0907);box-shadow:0 0 80px rgba(0,0,0,.7);transform:translateX(110vw);will-change:transform}
@@ -139,6 +140,10 @@ html.flat .fb{display:block}
   .wrap.two{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr;grid-template-rows:auto;height:auto}
   .pc,.pc.big{grid-row:auto;height:46vh}
+}
+@media (max-aspect-ratio:1/1){
+  #Lpit,#Lfound,#Lframe,#Lwrap,#Llate,#Lhouse{background:linear-gradient(#2a2330,#15110f 60%)}
+  #Lpit .im,#Lfound .im,#Lframe .im,#Lwrap .im,#Llate .im,#Lhouse .im{height:calc(100vw/1.5*1.3);top:11%;object-fit:cover}
 }
 @media (max-width:640px){
   .brand{font-size:16px;white-space:normal;max-width:60vw;line-height:1.15}
