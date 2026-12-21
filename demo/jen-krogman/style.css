@@ -54,7 +54,8 @@ ol,ul{list-style:none}
 .card .btn{margin-top:14px}
 .tiny{font-size:11px!important;color:var(--g)!important;margin-top:10px}
 /* living */
-.meet{width:min(560px,46vw);display:grid;grid-template-columns:118px 1fr;gap:20px;align-items:start}
+.meet{width:min(680px,50vw);display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start;padding:30px}
+.meet .mt p{font-size:16px;line-height:1.6}.meet dl div{font-size:14px;padding:10px 0;grid-template-columns:96px 1fr}.meet .lab{font-size:13px;margin-bottom:12px}.meet .btn{min-height:48px;padding:0 28px;font-size:15px}
 .portrait{margin:0}
 .pf{display:block;width:100%;height:auto;aspect-ratio:840/1024;object-fit:cover;object-position:50% 20%;border:1px solid #ffffff88;outline:4px solid #000;outline-offset:-5px}
 .meet dl{margin:12px 0 0;border-top:1px solid #ffffff30}
@@ -199,3 +200,19 @@ ol,ul{list-style:none}
  .hero:before{background:linear-gradient(0deg,#000e 0%,#0005 46%,#0000 75%)}
 }
 @media(prefers-reduced-motion:reduce){.h .l>span{transition:none}.scene>img{transition:none}}
+
+.list{width:min(540px,46vw);padding:20px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.lcard{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.ph{aspect-ratio:16/9;background:#111;border:1px solid #ffffff2e;margin-bottom:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.empty{background:linear-gradient(135deg,#1a1a1a,#000);}
+.ph.empty span{font-family:"Bodoni Moda",serif;font-style:italic;font-size:18px;color:var(--g)}
+.ln{margin-top:8px}
+.sold .lv{margin-top:6px}
+@media(max-width:1000px){.meet{width:min(640px,72vw);grid-template-columns:170px 1fr}.list{width:min(500px,60vw)}}
+@media(max-width:760px){.meet{grid-template-columns:104px 1fr;gap:14px;padding:16px}.meet .mt p{font-size:14px}.list{width:auto}.ph{aspect-ratio:16/8}.track{max-height:none}}
+
+.scene[data-id="living"] .h{font-size:clamp(44px,6.2vw,104px);max-width:46vw}
+@media(max-width:1000px){.h{bottom:auto;top:96px;max-width:90vw}.scene[data-id="living"] .h{max-width:90vw;font-size:clamp(44px,9vw,84px)}}
