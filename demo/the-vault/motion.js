@@ -17,20 +17,26 @@ function has(s){return !!q(s)}
 mm.add({phone:'(max-width:900px)',desk:'(min-width:901px)'},function(ctx){
   var phone=ctx.conditions.phone;
 
-  /* 1. Hero: unlock the vault */
+  /* 1. Hero: unlock the vault (wheel, bolts, then the door swings open on its hinge) */
   if(has('#heroStage')){
-    var stage=q('#heroStage'),scene=q('#vaultScene'),door=q('.door'),wheel=q('.wheel'),bolts=qa('.bolt'),sheen=q('.sheenw'),copy=q('#heroCopy'),step=q('#stepIn');
-    var S=scene.offsetWidth,need=Math.hypot(innerWidth,innerHeight)/2/(0.4353*S)*1.08;
-    gsap.set(door,{transformPerspective:1800,transformOrigin:'8.2% 50%'});
-    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+Math.round(innerHeight*(phone?.7:.95))},scrub:.6,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
-    tl.to(wheel,{rotation:-540,svgOrigin:'300 300',duration:.5},0)
-      .fromTo(sheen,{x:0},{x:900,duration:.55},0)
+    var stage=q('#heroStage'),scene=q('#vaultScene'),door=q('.door'),wheel=q('.wheel'),bolts=qa('.bolt'),glare=q('.glare'),shade=q('.shade'),opening=q('.opening'),copy=q('#heroCopy'),step=q('#stepIn');
+    var S=scene.offsetWidth,sr=scene.getBoundingClientRect(),cx=sr.left+sr.width/2,cy=sr.top+sr.height/2,far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy)),need=far/(0.44*S)*1.06;
+    gsap.set(door,{transformPerspective:1600,transformOrigin:'11% 50%'});
+    gsap.set(opening,{filter:'brightness(.45)'});
+    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+Math.round(innerHeight*(phone?.8:1.05))},scrub:.9,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
+    tl.to(wheel,{rotation:-420,transformOrigin:'50% 50%',duration:.4,ease:'power2.inOut'},0)
+      .to(glare,{opacity:.1,duration:.4},0)
       .to(copy,{opacity:0,x:-60,duration:.22},.04)
-      .to(bolts,{y:48,duration:.16,stagger:.008},.4)
-      .to(door,{rotationY:-98,duration:.36,ease:'power2.in'},.56)
-      .to(door,{opacity:0,duration:.04},.92)
-      .to(scene,{scale:need,duration:.5,ease:'power2.in'},.5)
-      .fromTo(step,{opacity:0,scale:.9},{opacity:1,scale:1,duration:.1},.9);
+      .to(door,{x:-2,duration:.03},.34)
+      .to(door,{x:0,duration:.03},.37)
+      .to(bolts,{xPercent:-96,duration:.12,ease:'power1.inOut',stagger:.016},.36)
+      .to(bolts,{opacity:0,duration:.05},.5)
+      .to(opening,{filter:'brightness(1)',duration:.42,ease:'power1.in'},.52)
+      .to(door,{rotationY:-104,duration:.42,ease:'power2.inOut'},.52)
+      .to(shade,{opacity:1,duration:.42,ease:'power2.in'},.52)
+      .to(scene,{scale:need,duration:.44,ease:'power2.in'},.54)
+      .to(door,{opacity:0,duration:.04},.96)
+      .fromTo(step,{opacity:0,scale:.9},{opacity:1,scale:1,duration:.07},.93);
   }
 
   /* Food: giant word drifts */

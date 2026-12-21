@@ -104,13 +104,19 @@ body.menu-open .mbar{display:none!important}
 .hero .interior{position:absolute;inset:0;background:radial-gradient(ellipse at 68% 50%,#4a2a14 0%,#1b100a 55%,#0c0b0a 100%)}
 .hero .interior::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.09;mix-blend-mode:overlay}
 .vault-scene{--W:min(88vh,58vw);position:absolute;left:68%;top:50%;width:var(--W);height:var(--W);margin:calc(var(--W) / -2) 0 0 calc(var(--W) / -2);will-change:transform}
-.vault-scene .opening{position:absolute;left:50%;top:50%;width:87.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 50%,#f2c477 0%,#e0a04c 30%,#b9702a 48%,#6d3a16 72%,#2a1608 100%)}
-.opening .glow{position:absolute;border-radius:50%;filter:blur(18px);background:#ffe3a5;opacity:.8}
-.opening .g1{left:22%;top:20%;width:11%;height:11%}.opening .g2{left:66%;top:24%;width:9%;height:9%}.opening .g3{left:46%;top:12%;width:8%;height:8%;opacity:.6}
+.vault-scene .opening{position:absolute;left:50%;top:50%;width:88%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#d9983f 0%,#9a5c22 34%,#4a2a12 62%,#170c05 100%);box-shadow:inset 0 0 0 2px #0c0907,inset 0 0 70px 18px rgba(0,0,0,.8)}
 .opening .beam{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(0deg,rgba(20,10,4,.9),transparent)}
-.vault-scene svg{position:absolute;inset:0;width:100%;height:100%}
-.vault-scene .door{position:absolute;inset:0;will-change:transform}
-.vault-scene .door svg{overflow:visible}
+.vault-scene .jamb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0,transparent 86%,#17130f 87%,#2b241d 92%,#3b3128 96%,#17130f 100%);box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.vault-scene .bolts{position:absolute;inset:0}
+.vault-scene .bw{position:absolute;inset:0}
+.vault-scene .bolt{position:absolute;left:93.4%;top:50%;width:6.6%;height:3.6%;margin-top:-1.8%;border-radius:2px;background:linear-gradient(180deg,#d8d2bd 0%,#8b8674 24%,#454238 60%,#14120e 100%);box-shadow:0 2px 5px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.vault-scene .door{position:absolute;left:5%;top:5%;width:90%;height:90%;transform-style:preserve-3d;will-change:transform}
+.vault-scene .door .th{position:absolute;inset:0;border-radius:50%}
+.vault-scene .face{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.vault-scene .dface{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vault-scene .wheel{position:absolute;left:24.5%;top:24.5%;width:51%;height:51%;will-change:transform;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.vault-scene .glare{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,236,190,.28) 44%,transparent 58%);opacity:.55;mix-blend-mode:screen;pointer-events:none}
+.vault-scene .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.5));opacity:0;pointer-events:none}
 .hero-copy{position:absolute;z-index:3;left:clamp(20px,5vw,72px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(560px,44vw)}
 .hero-copy h1{font-family:var(--serif);font-weight:800;line-height:.95;letter-spacing:-.015em;font-size:clamp(3rem,6.4vw,6.2rem)}
 .hero-copy p{margin-top:22px;font-size:clamp(1.02rem,1.4vw,1.25rem);line-height:1.55;color:#dccfb6;max-width:26em}
