@@ -71,7 +71,7 @@ if(search)search.addEventListener('input',doSearch);
   window.addEventListener('resize',function(){fit()});
   function show(k,anim){
     i=k;var d=D[k];
-    wt.textContent=d.word;fit();title.textContent=d.title;items.innerHTML=d.items.map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
+    wt.textContent=d.word;fit();title.textContent=d.title;items.innerHTML=d.items.map(function(t){return '<li><span>'+esc(t.n)+'</span>'+(t.p?'<b>'+esc(t.p)+'</b>':'')+'</li>'}).join('');
     $$('button',tabs).forEach(function(b,n){b.setAttribute('aria-selected',n===k?'true':'false');b.tabIndex=n===k?0:-1});
     if(anim)[word,info].forEach(function(el){el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')});
   }

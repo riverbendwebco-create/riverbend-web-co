@@ -63,8 +63,7 @@ mm.add({phone:'(max-width:900px)',desk:'(min-width:901px)'},function(ctx){
     tt.to(rl,{strokeDashoffset:0,duration:1}).to('.pin',{scale:1,opacity:1,duration:.15,ease:'back.out(2)'},.9);
   }
 
-  /* 8. Gallery reveal and closing seal */
-  if(has('#seal')){gsap.fromTo('#seal svg',{rotation:-200,scale:.72,transformOrigin:'50% 50%'},{rotation:0,scale:1,ease:'none',scrollTrigger:{trigger:'#close',start:'top 85%',end:'top 20%',scrub:.5}})}
+  
   return function(){};
 });
 
