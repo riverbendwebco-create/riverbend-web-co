@@ -1,6 +1,6 @@
 # Home Design & Construction demo
 
-One scroll film of ONE house: open lot, blueprint, excavation, foundation, timber frame, wrapped and glazed, nearly finished, finished at golden hour, front door, hall, living room, kitchen, bedroom. Then Projects, The company, Contact.
+One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dimensions, 3D wireframe, trench and concrete slab, timber frame, wrapped and glazed, nearly finished, finished at golden hour, front door, hall, living room, kitchen, bedroom. Then Projects, The company, Contact.
 
 - Images (img/m_*.webp) are AI concept renders of a single house. Master image from Pollinations flux.2-klein-4b (seed 4217). Construction stages were generated from the master image as the reference so the roofline, windows and materials match. Foundation and excavation shots used flux.1-kontext-pro edits of the framing shot. Interiors use the master as a reference for materials.
 - Labeled "AI concept renders for a website demo" on the film and "Concept render, not a completed client project" in Projects. They are never shown as real client work.
@@ -9,3 +9,9 @@ One scroll film of ONE house: open lot, blueprint, excavation, foundation, timbe
 - Reduced motion shows the same journey as a plain stack of images (html.flat).
 - No video was generated: Higgsfield credits are near zero and spending needs the owner's yes. The film is scroll-scrubbed wipes, zooms and a wall sweep between rooms.
 - Studio demos named "Home Design & Construction" open this site (redirect in tools/demo_template.js; ?view=classic shows the old template).
+
+## Opening sequence (scene.js)
+- `scene.js` draws the survey, floor plan, dimensions, 3D wireframe, trench, slab and timber framing on a canvas. One camera was fitted to the finished-house photo, so the drawing, the framing photo and the finished photos line up. The lot photo is warped onto the house footprint (img/m_lot.webp).
+- The drawing lines follow the land and the camera. The timber framing in the drawing crossfades into the framing render, then weather barrier, near-finished and finished renders wipe up on the same camera.
+- The plan, room names and dimensions (40'-11" by 31'-8") are illustrative concept numbers, not a real plan.
+- Timeline units: survey .95-2.0, plan 1.7-3.1, wireframe 3.1-6.1, trench and slab 5.2-9.3, framing 7.2-9.5, photo stages 9.8-12.5, door 13.3, interiors 15.2-19.
