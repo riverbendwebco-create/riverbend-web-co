@@ -7,18 +7,42 @@
       "city": "Browntown, WI 53522",
       "price": "$134,900",
       "status": "Active",
-      "facts": ["Mixed use", "3,120 sq ft", "Storefront plus 2 bedroom apartment above"],
+      "facts": [
+        "Mixed use",
+        "3,120 sq ft",
+        "Storefront plus 2 bedroom apartment above"
+      ],
       "note": "Commercial storefront with an apartment above, near the Cheese Country ATV Trail.",
-      "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1064381788/102-S-Mill-Street-Browntown-WI-53522"
+      "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1064381788/102-S-Mill-Street-Browntown-WI-53522",
+      "photos": [
+        "https://imagecdn.realty.com/photos/bluestack/1064381788/1.jpg",
+        "https://imagecdn.realty.com/photos/bluestack/1064381788/2.jpg",
+        "https://imagecdn.realty.com/photos/bluestack/1064381788/3.jpg",
+        "https://imagecdn.realty.com/photos/bluestack/1064381788/4.jpg",
+        "https://imagecdn.realty.com/photos/bluestack/1064381788/5.jpg"
+      ]
     },
     {
       "address": "5998 County Rd D",
       "city": "South Wayne, WI 53587",
       "price": "$235,000",
       "status": "Under contract, accepting backup offers",
-      "facts": ["4 bed", "2 bath", "2,024 sq ft", "1.46 acres", "Built 1900"],
+      "facts": [
+        "4 bed",
+        "2 bath",
+        "2,024 sq ft",
+        "1.46 acres",
+        "Built 1900"
+      ],
       "note": "Colonial with Pecatonica River views, hardwood floors, updated kitchen and baths. MLS# 2034294 (SCWMLS).",
-      "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1102533622/5998-County-Rd-D-Road-Wayne-WI-53587"
+      "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1102533622/5998-County-Rd-D-Road-Wayne-WI-53587",
+      "photos": [
+        "https://imagecdn.realty.com/photos/bluestack/1102533622/1.jpg",
+        "https://imagecdn.realty.com/photos/bluestack/1102533622/2.jpg",
+        "https://imagecdn.realty.com/photos/bluestack/1102533622/3.jpg",
+        "https://imagecdn.realty.com/photos/bluestack/1102533622/4.jpg",
+        "https://imagecdn.realty.com/photos/bluestack/1102533622/5.jpg"
+      ]
     }
   ],
   "sold": [
@@ -27,9 +51,17 @@
       "city": "South Wayne, WI 53587",
       "price": "$285,000",
       "status": "Closed",
-      "facts": ["4 bed", "3 bath", "3,003 sq ft"],
+      "facts": [
+        "4 bed",
+        "3 bath",
+        "3,003 sq ft"
+      ],
       "note": "Vaulted ceilings, fenced backyard with a composite deck and patio.",
-      "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1065360206/506-S-Varnum-Street-South-Wayne-WI-53587"
+      "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1065360206/506-S-Varnum-Street-South-Wayne-WI-53587",
+      "photos": [
+        "https://imagecdn.realty.com/photos/bluestack/1065360206/1.jpg"
+      ]
     }
-  ]
+  ],
+  "photoNote": "Photos from the public Realty.com listings, linked from their source. Listing courtesy of Jennifer Krogman, EXP Realty, LLC."
 }
