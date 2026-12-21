@@ -26,3 +26,6 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 - The door scene is drawn live on a canvas from the entrance render: the real door panel is cut into 30 strips and rotated about its right-hand hinge in perspective, with a moving shadow. The hall render sits behind it and grows more slowly than the doorway (parallax), so the camera passes between door and frame.
 - The wall around the opening is drawn with the opening cut out, so the frame and stone piers leave the screen as the camera walks through. Interior starts dim and warms up. At t 16.3 the hall fills the frame exactly and hands off to the interior rooms.
 - Timeline: approach 13.3-14.6, door opens 14.35-15.45, through the doorway 14.7-16.35, hall 16.3, rooms 16.65-20.6. Reversible.
+
+## One background (img/m_frame_b.webp, img/m_house_b.webp)
+- The lot render is the only backdrop. The framing and finished-house renders are cut out with a mask built from the fitted house model (walls, floor band, roof slab, chimney, soft ground apron) and pasted onto the lot, so sky, hills, trees and grass never change during the build. Originals stay in img/ for the Projects section and piece colors.
