@@ -181,7 +181,7 @@ function winRect(face,o,al){
 }
 function wire(t){
   var base=sg(t,3.1,3.35);if(base<=0)return;
-  var fade=1-sg(t,7.2,9.4);if(fade<=0)return;
+  var fade=1-sg(t,7.1,8.4);if(fade<=0)return;
   var hold=1-sg(t,5.0,7.0)*.55;
   var A=fade*hold;
   var p1=ez(sg(t,3.1,4.0)),p2=ez(sg(t,3.9,4.5)),p3=ez(sg(t,4.3,4.95)),p4=ez(sg(t,4.8,5.5)),p5=ez(sg(t,5.2,5.9)),p6=ez(sg(t,5.6,6.1));
@@ -370,6 +370,93 @@ function framing(t){
 }
 
 
+
+/* ---------- 6b. timber frame: every stud, plate, joist and rafter is its own flying piece ---------- */
+var FRP=null;
+function buildFrame(){
+  var rnd=mulberry(23),out=[],cdir=[-.67,.12,-.73];
+  var WOODS=[[216,160,98],[196,138,78],[226,176,112],[184,126,70]];
+  function fly(o){
+    var a=rnd()*6.283,e=(rnd()-.3)*1.5;
+    var d=[Math.cos(a)*Math.cos(e),Math.sin(e)*.9+.4,Math.sin(a)*Math.cos(e)];
+    var tc=rnd()*1.1;d=[d[0]+cdir[0]*tc,d[1]+cdir[1]*tc,d[2]+cdir[2]*tc];
+    var L=Math.hypot(d[0],d[1],d[2]),mag=11+rnd()*20;
+    o.off=[d[0]/L*mag,d[1]/L*mag,d[2]/L*mag];
+    o.arc=[(rnd()-.5)*5,(rnd()-.5)*3,(rnd()-.5)*5];
+    o.r0=[(rnd()-.5)*5,(rnd()-.5)*5,(rnd()-.5)*5];
+  }
+  function mk(cx,cy,cz,hx,hy,hz,t0,dur){
+    var w=WOODS[(rnd()*WOODS.length)|0],j=.92+rnd()*.16;
+    var o={face:'L',c:[cx,cy,cz],h:[hx,hy,hz],kind:'lumber',t0:t0,dur:dur,id:out.length,
+      col:[Math.min(255,w[0]*j)|0,Math.min(255,w[1]*j)|0,Math.min(255,w[2]*j)|0]};
+    fly(o);out.push(o);return o;
+  }
+  var y0=.4,Hg=G.Hb-G.tb,TH=.14,SW=.065,PLT=.05;
+  /* one wall: u runs along the wall, d is how far the wall sits from its outer plane */
+  function wall(f,len,yb,yt,ops,tb,far){
+    var dd=TH/2+(far?0:0),sgn=far?-1:1;
+    function box(u0,u1,ya,yb2,t0,dur,d2){
+      var uc=(u0+u1)/2,yc=(ya+yb2)/2,hu=(u1-u0)/2,hy=(yb2-ya)/2,dep=(d2==null?dd:d2);
+      if(f==='L'){var x=far?D-dep:dep;return mk(x,yc,uc,TH/2,hy,hu,t0,dur)}
+      var z=far?W-dep:dep;return mk(uc,yc,z,hu,hy,TH/2,t0,dur);
+    }
+    var gap=.0;
+    /* bottom plate and double top plate */
+    for(var u=0;u<len-.01;u+=2.4){var u1=Math.min(len,u+2.4);box(u,u1,yb,yb+PLT*2,tb+u/len*.5+rnd()*.15,.5)}
+    for(u=0;u<len-.01;u+=2.4){u1=Math.min(len,u+2.4);box(u,u1,yt-PLT*4,yt,tb+.4+u/len*.5+rnd()*.15,.5)}
+    var sy0=yb+PLT*2,sy1=yt-PLT*4;
+    function inOp(uu){for(var i=0;i<ops.length;i++){if(uu>ops[i][0]-.03&&uu<ops[i][2]+.03)return ops[i]}return null}
+    for(u=SW/2;u<len;u+=.4){
+      var op=inOp(u);
+      if(op){
+        /* cripples above the header and under the sill */
+        if(op[3]+.2<sy1-.1)box(u-SW/2,u+SW/2,op[3]+.2,sy1,tb+.25+u/len*.5+rnd()*.2,.5);
+        if(op[1]>sy0+.5)box(u-SW/2,u+SW/2,sy0,op[1]-.1,tb+.2+u/len*.5+rnd()*.2,.5);
+      }else box(u-SW/2,u+SW/2,sy0,sy1,tb+.1+u/len*.55+rnd()*.2,.5);
+    }
+    ops.forEach(function(o){
+      var ts=tb+.15+(o[0]/len)*.5;
+      box(o[0]-SW*2,o[0]-SW,sy0,sy1,ts,.5);box(o[2]+SW,o[2]+SW*2,sy0,sy1,ts+.05,.5);
+      box(o[0]-SW,o[2]+SW,o[3],o[3]+.2,ts+.1,.5);
+      if(o[1]>sy0+.5)box(o[0]-SW,o[2]+SW,o[1]-.1,o[1],ts+.1,.5);
+    });
+  }
+  var LO=OPEN.L.win.concat(OPEN.L.glass).map(function(o){return [o[0],Math.max(o[1],y0),o[2],o[3]]});
+  var RO=OPEN.R.win.concat(OPEN.R.glass).map(function(o){return [o[0],Math.max(o[1],y0),o[2],o[3]]});
+  var UL=OPEN.L.win.slice(),UR=OPEN.R.win.slice();
+  /* ground floor walls, then the upper floor */
+  wall('L',W,y0,Hg,LO.filter(function(o){return o[3]<=Hg}),7.0,false);wall('R',D,y0,Hg,RO.filter(function(o){return o[3]<=Hg}),7.05,false);
+  wall('L',W,y0,Hg,[],7.1,true);wall('R',D,y0,Hg,[],7.15,true);
+  var upL=UL.filter(function(o){return o[1]>=G.Hb-.2}),upR=UR.filter(function(o){return o[1]>=G.Hb-.2});
+  wall('L',W,G.Hb,G.Hu,upL,7.75,false);wall('R',D,G.Hb,G.Hu,upR,7.8,false);
+  wall('L',W,G.Hb,G.Hu,[],7.85,true);wall('R',D,G.Hb,G.Hu,[],7.9,true);
+  /* interior partition studs on the ground floor */
+  IW.forEach(function(w,k){
+    var vx=Math.abs(w[2]-w[0])<.01,len=Math.hypot(w[2]-w[0],w[3]-w[1]),n=Math.max(2,Math.round(len/.45));
+    for(var i=0;i<=n;i++){
+      var p=i/n,x=lp(w[0],w[2],p),z=lp(w[1],w[3],p),ts=7.4+k*.05+p*.3+rnd()*.15;
+      mk(x,(y0+PLT*2+Hg-PLT*4)/2,z,vx?.04:SW/2,(Hg-PLT*6-y0)/2,vx?SW/2:.04,ts,.5);
+    }
+    mk((w[0]+w[2])/2,Hg-PLT*2,(w[1]+w[3])/2,vx?.05:len/2,PLT*2,vx?len/2:.05,7.5+k*.05,.5);
+  });
+  /* floor joists across the short span, two beams under them */
+  for(var x=.2;x<D;x+=.45){
+    mk(x,Hg+.1,W*.25,.032,.1,W*.25-.02,7.55+x/D*.3+rnd()*.1,.5);
+    mk(x,Hg+.1,W*.75,.032,.1,W*.25-.02,7.6+x/D*.3+rnd()*.1,.5);
+  }
+  for(var k2=0;k2<3;k2++){mk(D*(k2+.5)/3,Hg-.1,W/2,D/6-.02,.13,.07,7.45+k2*.1,.55)}
+  mk(D/2,Hg,-.04,D/2,.12,.045,7.6,.5);mk(-.04,Hg,W/2,.045,.12,W/2,7.65,.5);
+  /* roof rafters with overhang, ridge beam and edge boards */
+  for(x=-G.ro;x<=D+G.ro;x+=.6){
+    var tr=8.0+((x+G.ro)/(D+2*G.ro))*.25+rnd()*.08;
+    mk(x,G.Hu+.12,(-G.ro+W/2)/2,.035,.11,(W/2+G.ro)/2-.02,tr,.5);
+    mk(x,G.Hu+.12,(W/2+W+G.ro)/2,.035,.11,(W/2+G.ro)/2-.02,tr+.04,.5);
+  }
+  mk(D/2,G.Hu+.28,W/2,D/2+G.ro,.09,.06,8.2,.5);
+  mk(D/2,G.Hu+.12,-G.ro,D/2+G.ro,.13,.04,8.15,.5);mk(-G.ro,G.Hu+.12,W/2,.04,.13,W/2+G.ro,8.2,.5);
+  return out;
+}
+
 /* ---------- 7. exterior assembly: hundreds of individual pieces fly in through real 3D space ---------- */
 var IMGD={},PCS=null;
 function loadImg(k,src){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.drawImage(im,0,0);try{IMGD[k]={d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};PCS=null}catch(e){}};im.src=src}
@@ -512,9 +599,18 @@ function assemble(t){
   if(!IMGD.house||!IMGD.wrap)return;
   if(!PCS)PCS=buildPieces();
   var fade=1-sg(t,12.1,12.7);if(fade<=0)return;
+  drawList(PCS,t,fade);
+}
+function frameAsm(t){
+  if(t<6.9||t>9.6)return;
+  if(!FRP)FRP=buildFrame();
+  var fade=1-sg(t,8.95,9.5);if(fade<=0)return;
+  drawList(FRP,t,fade);
+}
+function drawList(PL,t,fade){
   var list=[],dust=[];
-  for(var i=0;i<PCS.length;i++){
-    var o=PCS[i],u=(t-o.t0)/o.dur;if(u<=0)continue;if(u>1)u=1;
+  for(var i=0;i<PL.length;i++){
+    var o=PL[i],u=(t-o.t0)/o.dur;if(u<=0)continue;if(u>1)u=1;
     list.push(o);o.u=u;
   }
   list.sort(function(a,b){return (b.u<1?1:0)-(a.u<1?1:0)||a.id-b.id});
@@ -555,7 +651,7 @@ var ctx;
 function draw(c,t){
   C=c;C.clearRect(0,0,1600,1066);C.save();
   if(t<.9||t>12.8){C.restore();return}
-  survey(t);dig(t);foundation(t);plan(t);wire(t);framing(t);assemble(t);
+  survey(t);dig(t);foundation(t);plan(t);wire(t);frameAsm(t);assemble(t);
   C.restore();
 }
 window.HDC={draw:draw,P:P,G:G,dbg:function(){return [PCS&&PCS.length,Object.keys(IMGD)]}};

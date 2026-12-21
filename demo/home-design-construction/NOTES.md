@@ -29,3 +29,6 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 
 ## One background (img/m_frame_b.webp, img/m_house_b.webp)
 - The lot render is the only backdrop. The framing and finished-house renders are cut out with a mask built from the fitted house model (walls, floor band, roof slab, chimney, soft ground apron) and pasted onto the lot, so sky, hills, trees and grass never change during the build. Originals stay in img/ for the Projects section and piece colors.
+
+## Timber frame assembly (scene.js, section 6b)
+- The framing is now built from individual 3D lumber pieces using the same flying system as the exterior (about 500 pieces: bottom and double top plates, studs, king and cripple studs, headers, sills, interior partition studs, floor joists, beams, rafters, ridge and edge boards). Window and door openings come from the house model. Order overlaps in waves, t 7.0 to 8.4; the old procedural framing drawing was removed so the frame is only built once, then the framing render crossfades under the pieces (8.9-9.5).
