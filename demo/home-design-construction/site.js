@@ -45,7 +45,7 @@ function tweenTo(y,ms){
   function st(ts){if(t0===null)t0=ts;var p=cl((ts-t0)/ms);window.scrollTo(0,y0+d*ez(p));if(p<1)raf(st);else jumping=false}
   raf(st);
 }
-var stage=$('#stage'),unit=600,TOTAL=14.1;
+var stage=$('#stage'),unit=600,TOTAL=19.1;
 function stageTop(){return stage.getBoundingClientRect().top+window.pageYOffset}
 function yForT(t){return Math.round(stageTop()+t*unit)}
 function jump(el,ms){
@@ -75,94 +75,94 @@ if(reduce){
 
 /* ---------- the film ---------- */
 var pin=$('#pin');
-var L={land:$('#Lland'),pit:$('#Lpit'),found:$('#Lfound'),frame:$('#Lframe'),wrap:$('#Lwrap'),late:$('#Llate'),house:$('#Lhouse'),door:$('#Ldoor'),hall:$('#Lhall'),film:$('#Lfilm')};
-var plate=$('#plate'),edge=$('#edge'),film=$('#film'),col=$('#col'),veil=$('#veil');
-var bpPaths=$$('#bp [data-ph]'),bpLabs=$$('#bp .lab text'),bpFill=$('#bp .fillg');
+var L={land:$('#Lland'),frame:$('#Lframe'),wrap:$('#Lwrap'),late:$('#Llate'),house:$('#Lhouse'),door:$('#Ldoor'),hall:$('#Lhall'),film:$('#Lfilm')};
+var stack=$('#stack'),sc=$('#sc'),sctx=sc.getContext('2d'),film=$('#film'),col=$('#col'),veil=$('#veil');
+var SK=sc.width/1600;
 var cps=$$('.cp').map(function(el){var r=el.getAttribute('data-r').split(',').map(Number);return{el:el,r:r,link:!!el.querySelector('a')}});
-var steps=$$('#steps li'),stepAt=[4.6,4.95,5.3,5.7,6.1,6.45,6.85];
-var rail=$$('#rail li'),railAt=[0,1.45,3.3,4.7,7.0,8.5,10.4];
+var steps=$$('#steps li'),stepAt=[6.0,8.0,9.0,9.9,10.3,10.7,11.0];
+var rail=$$('#rail li'),railAt=[0,1.45,5.3,7.7,11.9,13.55,15.5];
 var hint=$('#scrollHint'),barFill=$('#barFill'),vw=window.innerWidth,vh=window.innerHeight;
 
 function sizeStage(){
   vw=window.innerWidth;vh=window.innerHeight;
-  unit=vh*(vw<700?.62:.78);
+  unit=vh*(vw<700?.56:.6);
   stage.style.height=(TOTAL*unit+vh)+'px';
 }
 sizeStage();
-window.addEventListener('resize',function(){sizeStage();target=read();});
+window.addEventListener('resize',function(){sizeStage();target=read();lastT=-1;});
 
 function show(el,on){var d=on?'':'none';if(el.style.display!==d)el.style.display=d}
-function wipe(el,p){el.style.clipPath=p>=1?'none':'inset('+((1-p)*100).toFixed(2)+'% 0 0 0)'}
-function zoom(el,sc,x){el.firstElementChild.style.transform='scale('+sc.toFixed(4)+')'+(x?' translateX('+x.toFixed(2)+'%)':'')}
+function feather(el,p){
+  if(p>=1){el.style.webkitMaskImage=el.style.maskImage='none';return}
+  var a=(p*112-12).toFixed(2),b=(p*112).toFixed(2);
+  var g='linear-gradient(to top,#000 '+a+'%,transparent '+b+'%)';
+  el.style.webkitMaskImage=el.style.maskImage=g;
+}
+function zoom(el,sc2,x){el.firstElementChild.style.transform='scale('+sc2.toFixed(4)+')'+(x?' translateX('+x.toFixed(2)+'%)':'')}
 
-var cur=0,target=0;
+var cur=0,target=0,lastT=-1;
 function read(){var t=(window.pageYOffset-stageTop())/unit;return t<0?0:t>TOTAL?TOTAL:t}
 var activeRail=-1;
 
-function render(t){
-  /* the land: slow descent toward the build site */
-  var d=seg(t,0,2.0),dp=ez(d);
-  var bpT=seg(t,1.45,2.75);
-  var scl=1+.5*dp+.03*seg(t,2.0,3.5);
-  var pw=plate.offsetWidth,ph=plate.offsetHeight;
-  var exY=Math.max(0,ph*scl-vh)/2,exX=Math.max(0,pw*scl-vw)/2;
-  var mob=vw<700,pu=.5,pv=.8;
-  var dyEnd=Math.max(-exY,Math.min(exY,vh*(mob?.42:.6)-(vh/2+(pv-.5)*ph*scl)));
-  var dxEnd=Math.max(-exX,Math.min(exX,vw*.5-(vw/2+(pu-.5)*pw*scl)));
-  var dy=lerp(exY*.9,dyEnd,dp),dx=dxEnd*dp;
-  plate.style.transform='translate(-50%,-50%) translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+scl.toFixed(4)+')';
-  plate.style.filter='brightness('+(1-.1*seg(t,.8,1.8)).toFixed(3)+')';
-  show(L.land,t<3.6);
-  /* blueprint */
-  var out=1-seg(t,2.7,3.1);
-  bpPaths.forEach(function(p){
-    var s0=+p.getAttribute('data-s'),e0=+p.getAttribute('data-e');
-    p.style.strokeDashoffset=(1-seg(bpT,s0,e0)).toFixed(4);p.style.opacity=out;
-  });
-  bpLabs.forEach(function(l){var s0=+l.getAttribute('data-s');l.style.opacity=(seg(bpT,s0,s0+.12)*out).toFixed(3)});
-  bpFill.style.opacity=(seg(bpT,.82,1)*out).toFixed(3);
+function camera(t){
+  /* one camera on one house: a slow push toward the site, a wide hold for the drawing and build,
+     a gentle approach on the finished home. Zoom pivots on the house so nothing slides. */
+  var port=vw/vh<1,s,ox,oy;
+  if(port){s=vw/1400;ox=(vw-1600*s)/2;oy=vh*.14}
+  else{s=Math.max(vw/1600,vh/1066);ox=(vw-1600*s)/2;oy=(vh-1066*s)/2}
+  var k=1,cx=860,cy=790;
+  var push=ez(seg(t,0,1.9));
+  k=1+.16*push;
+  var back=ez(seg(t,2.6,5.4));
+  k=lerp(k,1,back);
+  cx=lerp(860,800,back);cy=lerp(790,560,back);
+  var ap=ez(seg(t,11.6,13.4));
+  k+=.07*ap;
+  var tx=ox+cx*s*(1-k),ty=oy+cy*s*(1-k);
+  stack.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0) scale('+(s*k).toFixed(4)+')';
+}
 
-  /* construction: each stage wipes up over the one before, one house, one camera */
-  var W=[[L.pit,2.8,3.5],[L.found,3.6,4.3],[L.frame,4.6,5.4],[L.wrap,5.6,6.2],[L.late,6.3,6.85],[L.house,6.95,7.5]];
-  var ep=0,eo=0;
-  W.forEach(function(w,i){
-    var p=ez(seg(t,w[1],w[2]));wipe(w[0],p);
-    var nxt=W[i+1],hide=nxt?(t>nxt[2]+.05):(t>8.9);
-    show(w[0],t>w[1]-.05&&!hide);
-    if(t>w[1]&&t<w[2]){ep=p;eo=1}
-  });
-  zoom(L.pit,1.1-.1*ez(seg(t,2.8,4.0)));
-  zoom(L.found,1.1-.1*ez(seg(t,3.6,4.8)));
-  zoom(L.frame,1.08-.08*ez(seg(t,4.6,6.0)));
-  zoom(L.wrap,1.04-.04*seg(t,5.6,6.6));
-  zoom(L.late,1.03);
-  var hz=seg(t,6.95,8.4);
-  zoom(L.house,1+.12*hz,-1.6*hz);
-  edge.style.opacity=eo?.9:0;edge.style.top=((1-ep)*100)+'%';
+function render(t){
+  camera(t);
+  if(t!==lastT){
+    lastT=t;
+    if(t>.8&&t<9.7){sctx.setTransform(SK,0,0,SK,0,0);HDC.draw(sctx,t)}
+    else if(sc.dataset.on!=='0'){sctx.setTransform(1,0,0,1,0,0);sctx.clearRect(0,0,sc.width,sc.height);sc.dataset.on='0'}
+    if(t>.8&&t<9.7)sc.dataset.on='1';
+  }
+  show(L.land,t<13.9);
+  /* graded lot is dimmed slightly while drawing is on top of it */
+  var fr=seg(t,8.7,9.5);
+  L.frame.style.opacity=fr;show(L.frame,t>8.6);
+  var pw=ez(seg(t,9.8,10.7)),pl=ez(seg(t,10.9,11.6)),ph=ez(seg(t,11.7,12.5));
+  feather(L.wrap,pw);show(L.wrap,t>9.75);
+  feather(L.late,pl);show(L.late,t>10.85);
+  feather(L.house,ph);show(L.house,t>11.65);
 
   /* the front door opens, the hall takes over */
-  var dop=seg(t,8.25,8.9),dz=ez(seg(t,8.25,10.0));
-  L.door.style.opacity=dop;show(L.door,t>8.2&&t<10.4);
+  var D0=5.05;
+  var dop=seg(t,8.25+D0,8.9+D0),dz=ez(seg(t,8.25+D0,10.0+D0));
+  L.door.style.opacity=dop;show(L.door,t>8.2+D0&&t<10.4+D0);
   zoom(L.door,1+.6*dz);
-  var hp=ez(seg(t,9.0,10.05));
-  show(L.hall,t>8.95&&t<10.9);
+  var hp=ez(seg(t,9.0+D0,10.05+D0));
+  show(L.hall,t>8.95+D0&&t<10.9+D0);
   L.hall.style.clipPath=hp>=1?'none':'inset('+lerp(26,0,hp)+'% '+lerp(43,0,hp)+'% '+lerp(17,0,hp)+'% '+lerp(40,0,hp)+'%)';
   zoom(L.hall,1.5-.5*hp);
 
   /* interiors: a wall edge sweeps the lens during each move */
-  var fo=ez(seg(t,10.1,10.8));
-  L.film.style.opacity=fo;show(L.film,t>10.05);
-  var m1=ez(seg(t,11.1,11.9)),m2=ez(seg(t,12.55,13.35)),cam=m1+m2;
+  var fo=ez(seg(t,10.1+D0,10.8+D0));
+  L.film.style.opacity=fo;show(L.film,t>10.05+D0);
+  var m1=ez(seg(t,11.1+D0,11.9+D0)),m2=ez(seg(t,12.55+D0,13.35+D0)),cam=m1+m2;
   film.style.transform='translate3d('+(-cam*vw).toFixed(1)+'px,0,0)';
-  var cp1=seg(t,11.0,12.0),cp2=seg(t,12.45,13.45),cx=t<12.2?lerp(1.15,-.3,cp1):lerp(1.15,-.3,cp2);
-  col.style.transform='translate3d('+(cx*vw).toFixed(1)+'px,0,0)';
+  var cp1=seg(t,11.0+D0,12.0+D0),cp2=seg(t,12.45+D0,13.45+D0),cx2=t<12.2+D0?lerp(1.15,-.3,cp1):lerp(1.15,-.3,cp2);
+  col.style.transform='translate3d('+(cx2*vw).toFixed(1)+'px,0,0)';
   var rooms=film.children;
-  zoom(rooms[0],1.08-.08*seg(t,10.1,11.0));
-  zoom(rooms[1],1+.05*seg(t,11.8,12.6));
-  zoom(rooms[2],1+.05*seg(t,13.3,TOTAL));
-  veil.style.opacity=t>10.1?.75:1;
+  zoom(rooms[0],1.08-.08*seg(t,10.1+D0,11.0+D0));
+  zoom(rooms[1],1+.05*seg(t,11.8+D0,12.6+D0));
+  zoom(rooms[2],1+.05*seg(t,13.3+D0,TOTAL));
+  veil.style.opacity=t>10.1+D0?.75:1;
 
-  /* copy */
+/* copy */
   cps.forEach(function(c){
     var r=c.r,i=seg(t,r[0],r[1]),o=1-seg(t,r[2],r[3]),a=i*o;
     if(c.el.id==='c1'){a=1-seg(t,r[2],r[3])}
@@ -200,7 +200,7 @@ function navOn(){
   navLinks.forEach(function(a){a.classList.remove('on')});
   if(k>=0){var id=secs[k].id;navLinks.forEach(function(a){if(a.getAttribute('data-s')===id)a.classList.add('on')})}
   else{
-    var t=cur,name=t<1.45?'Home':t<3.3?'Design':t<8.5?'Build':'Interiors';
+    var t=cur,name=t<1.45?'Home':t<5.3?'Design':t<13.55?'Build':'Interiors';
     navLinks.forEach(function(a){if(a.textContent===name)a.classList.add('on')});
   }
 }
