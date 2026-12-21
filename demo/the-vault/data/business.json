@@ -1,0 +1,31 @@
+{
+  "_readme": "Single source of truth for business facts. The page reads this file when it loads, so edit here. Hours are NOT confirmed by the business: see hoursSources.",
+  "name": "The Vault",
+  "phone": "(608) 439-1036",
+  "phoneTel": "+16084391036",
+  "email": "thevaultwi@gmail.com",
+  "street": "114 W. Center Street",
+  "city": "South Wayne",
+  "state": "WI",
+  "zip": "53587",
+  "facebook": "https://www.facebook.com/1309650515765100/",
+  "hours": [
+    { "day": "Monday", "closed": true },
+    { "day": "Tuesday", "closed": true },
+    { "day": "Wednesday", "open": "11:00", "close": "21:00", "text": "11 AM to 9 PM" },
+    { "day": "Thursday", "open": "11:00", "close": "21:00", "text": "11 AM to 9 PM" },
+    { "day": "Friday", "open": "11:00", "close": "21:00", "text": "11 AM to 9 PM" },
+    { "day": "Saturday", "open": "11:00", "close": "21:00", "text": "11 AM to 9 PM" },
+    { "day": "Sunday", "open": "11:00", "close": "21:00", "text": "11 AM to 9 PM" }
+  ],
+  "hoursLine": "Wednesday to Sunday, 11 AM to 9 PM",
+  "closedLine": "Closed Monday and Tuesday",
+  "hoursNote": "Hours come from public listings and have not been confirmed by The Vault. Call to check before you go, especially Wednesday and Thursday.",
+  "hoursSources": {
+    "wed_sun_11_to_9_mon_tue_closed": ["Restaurantji", "Restaurant Guru", "goto-restaurants.com"],
+    "wed_thu_3pm_to_9pm": ["Zmenu", "Sirved", "MenuPix (older listings)"],
+    "other_conflicting": ["Tripadvisor: Mon to Thu 11 AM to 11 PM, Fri to Sun 11 AM to 2 AM", "usarestaurants.info: Mon, Wed to Sun 11 AM to 11 PM, Tue closed"],
+    "kitchen_vs_bar": "No source separates kitchen hours from bar hours.",
+    "official": "thevaultwi.com and the Facebook page could not be read from this environment, so no business-published hours were seen."
+  }
+}

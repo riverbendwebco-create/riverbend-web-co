@@ -9,18 +9,18 @@
 <link rel="preload" href="fonts/bodoni-moda-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "The Vault", "description": "Bar and restaurant in the historic Bank of South Wayne building, serving homemade food, specialty pizzas, sandwiches and cocktails, with an elevated deck overlooking the Cheese Country Trail.", "telephone": "+1-608-439-1036", "email": "thevaultwi@gmail.com", "servesCuisine": ["American", "Pizza"], "address": {"@type": "PostalAddress", "streetAddress": "114 W. Center Street", "addressLocality": "South Wayne", "addressRegion": "WI", "postalCode": "53587", "addressCountry": "US"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "21:00"}], "sameAs": ["https://www.facebook.com/1309650515765100/"], "hasMenu": "#menu"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "The Vault", "description": "Bar and restaurant in the historic Bank of South Wayne building, serving homemade food, specialty pizzas, sandwiches and cocktails, with an elevated deck overlooking the Cheese Country Trail.", "telephone": "+1-608-439-1036", "email": "thevaultwi@gmail.com", "servesCuisine": ["American", "Pizza"], "address": {"@type": "PostalAddress", "streetAddress": "114 W. Center Street", "addressLocality": "South Wayne", "addressRegion": "WI", "postalCode": "53587", "addressCountry": "US"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "11:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "11:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "11:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "21:00"}], "sameAs": ["https://www.facebook.com/1309650515765100/"], "hasMenu": "#menu"}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head><body>
 <a class="skip" href="#menu">Skip to the menu</a>
 <header class="nav" id="nav"><div class="wrap">
  <a class="mark " href="#top" aria-label="The Vault, Bar and Restaurant. Home"><span class="t">THE</span><span class="v">Vault</span><span class="b">BAR &amp; RESTAURANT</span></a>
- <nav aria-label="Main"><ul><li><a href="#top">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#drinks">Drinks</a></li><li><a href="#story">Our Story</a></li><li><a href="#specials">Specials &amp; Events</a></li><li><a href="#visit">Visit Us</a></li></ul></nav>
+ <nav aria-label="Main"><ul><li><a href="#top">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#drinks">Drinks</a></li><li><a href="#specials">Specials &amp; Events</a></li><li><a href="#visit">Visit Us</a></li></ul></nav>
  <div class="right"><a class="btn btn-p" href="#menu">View Menu</a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>
 </div></header>
 <div class="mnav" id="mnav" aria-label="Menu">
  <svg class="dial" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#B49A60" stroke-width="3"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="30"/></g><g stroke="#B49A60" stroke-width="10" stroke-linecap="round"><path d="M200 30V80M200 320V370M30 200H80M320 200H370M80 80L115 115M285 285L320 320M80 320L115 285M285 115L320 80"/></g></svg>
- <ul><li><a href="#top">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#drinks">Drinks</a></li><li><a href="#story">Our Story</a></li><li><a href="#specials">Specials &amp; Events</a></li><li><a href="#visit">Visit Us</a></li></ul>
+ <ul><li><a href="#top">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#drinks">Drinks</a></li><li><a href="#specials">Specials &amp; Events</a></li><li><a href="#visit">Visit Us</a></li></ul>
  <div class="btns"><a class="btn btn-p" href="tel:+16084391036">Call (608) 439-1036</a><a class="btn btn-s" href="https://www.google.com/maps/dir/?api=1&destination=114+W+Center+St,+South+Wayne,+WI+53587" target="_blank" rel="noopener">Get Directions</a></div>
 </div>
 <nav class="mbar" aria-label="Quick actions"><a href="tel:+16084391036">Call</a><a href="#menu">Menu</a><a href="https://www.google.com/maps/dir/?api=1&destination=114+W+Center+St,+South+Wayne,+WI+53587" target="_blank" rel="noopener">Directions</a></nav>
@@ -37,7 +37,7 @@
    <h1>Unlock something good.</h1>
    <p>A historic setting. Homemade favorites. Unforgettable Wisconsin hospitality.</p>
    <div class="btns"><a class="btn btn-p" href="#menu">Explore the Menu</a><a class="btn btn-s" href="#visit">Visit The Vault</a></div>
-   <p class="quick">Open Wednesday to Sunday, 11 to 9. 114 W. Center St, South Wayne.</p>
+   <p class="quick" data-biz="quick">Open Wednesday to Sunday, 11 AM to 9 PM. 114 W. Center St, South Wayne.</p>
   </div>
   <div class="step" id="stepIn" aria-hidden="true">Step inside.</div>
  </div>
@@ -45,31 +45,14 @@
 
 <section id="inside" class="dark grain" aria-label="Welcome">
  <div class="wrap inside-grid">
-  <p class="big">A bar and restaurant inside a historic Wisconsin bank building. Homemade food, specialty pizzas, craft cocktails and a deck over the trail.</p>
+  <p class="big">Homemade food, specialty pizzas and craft cocktails, served inside the former Bank of South Wayne.</p>
   <ul class="facts">
-   <li><b>Hours</b><span>Wednesday to Sunday, 11 AM to 9 PM. Closed Monday and Tuesday.</span></li>
+   <li><b>The building</b><span>Built in 1904 as the Bank of South Wayne. The original vault is still inside.</span></li>
+   <li><b>Hours</b><span><span data-biz="hoursLine">Wednesday to Sunday, 11 AM to 9 PM</span>. <span data-biz="closedLine">Closed Monday and Tuesday</span>.</span></li>
    <li><b>Find us</b><span><a href="https://www.google.com/maps/dir/?api=1&destination=114+W+Center+St,+South+Wayne,+WI+53587" target="_blank" rel="noopener">114 W. Center Street, South Wayne, WI 53587</a></span></li>
    <li><b>Call</b><span><a href="tel:+16084391036">(608) 439-1036</a> for takeout and questions</span></li>
    <li><b>Outside</b><span>An elevated deck overlooking the Cheese Country Trail</span></li>
   </ul>
- </div>
-</section>
-
-<section id="story" class="band light grain story" aria-labelledby="storyH">
- <div class="wrap">
-  <h2 class="h2" id="storyH">Once a bank. Now a local favorite.</h2>
-  <div class="tl">
-   <div class="tl-nav" role="tablist" aria-label="The history of the building" aria-orientation="vertical">
-    <button type="button" role="tab" id="tl-t0" aria-selected="true" aria-controls="tl-p0" data-i="0"><span class="yr">1904</span><span class="sub">The building</span></button>
-    <button type="button" role="tab" id="tl-t1" aria-selected="false" aria-controls="tl-p1" data-i="1" tabindex="-1"><span class="yr">The vault</span><span class="sub">Still here</span></button>
-    <button type="button" role="tab" id="tl-t2" aria-selected="false" aria-controls="tl-p2" data-i="2" tabindex="-1"><span class="yr">Today</span><span class="sub">The Vault</span></button>
-   </div>
-   <div class="tl-stage">
-    <article class="tl-panel on" id="tl-p0" role="tabpanel" aria-labelledby="tl-t0"><div class="tl-text"><p class="tl-year" aria-hidden="true">1904</p><hr><p class="lede">The Bank of South Wayne building is built. It is the same corner brick building that houses The Vault today.</p></div><div class="tl-photo tl-need"><span>Historic photograph needed</span></div></article>
-    <article class="tl-panel" id="tl-p1" role="tabpanel" aria-labelledby="tl-t1" hidden><div class="tl-text"><p class="tl-year" aria-hidden="true">The vault</p><hr><p class="lede">The original bank vault is still part of the building. It is where the name comes from.</p></div><div class="tl-photo tl-need"><span>Photo of the original vault needed</span></div></article>
-    <article class="tl-panel" id="tl-p2" role="tabpanel" aria-labelledby="tl-t2" hidden><div class="tl-text"><p class="tl-year" aria-hidden="true">Today</p><hr><p class="lede">The Vault is a bar and restaurant serving homemade food, specialty pizzas and sandwiches, craft cocktails and small-town Wisconsin hospitality, for dine-in or takeout.</p></div><div class="tl-photo"><img id="storyImg" src="img/front-windows.jpg" alt="The front corner of The Vault, a brick building with the bar and restaurant window signs" width="348" height="348" loading="lazy"></div></article>
-   </div>
-  </div>
  </div>
 </section>
 
@@ -100,8 +83,8 @@
   <h2 class="h2" id="drH">A good pour. A better time.</h2>
   <p class="lede" style="margin-top:14px">Specialty Bloody Marys, mules, old fashioneds and seasonal martinis, plus beer and wine.</p>
   <div class="grid">
-   <div class="dstage" id="dstage"><img class="dph" id="dph" alt="" hidden><div class="dframe" id="dframe"><p class="dname" id="dBig">Specialty Bloody Marys</p><p class="dneed" id="dNeed">Photo needed</p></div></div>
-   <div><ul class="dl" id="dl"><li><button type="button" aria-pressed="true" data-i="0" data-photo="">Specialty Bloody Marys</button></li><li><button type="button" aria-pressed="false" data-i="1" data-photo="">Moscow Mules</button></li><li><button type="button" aria-pressed="false" data-i="2" data-photo="">Get Away Mule</button></li><li><button type="button" aria-pressed="false" data-i="3" data-photo="">Southern Belle Mule</button></li><li><button type="button" aria-pressed="false" data-i="4" data-photo="">Blueberry Mule</button></li><li><button type="button" aria-pressed="false" data-i="5" data-photo="">Strawberry Lemon Mojito</button></li><li><button type="button" aria-pressed="false" data-i="6" data-photo="">Brandy Old Fashioneds</button></li><li><button type="button" aria-pressed="false" data-i="7" data-photo="">Seasonal martinis</button></li><li><button type="button" aria-pressed="false" data-i="8" data-photo="">Beer and wine</button></li></ul><p class="note" style="margin-top:16px">Drink names come from earlier published listings. Descriptions, prices and photographs will be added once The Vault confirms its current drink menu.</p></div>
+   <div class="dstage" id="dstage"><div class="dframe" id="dframe"><p class="dname" id="dBig">Specialty Bloody Marys</p><p class="dline" id="dLine">The star of The Vault&#x27;s Bloody Madness events.</p></div></div>
+   <div><ul class="dl" id="dl"><li><button type="button" aria-pressed="true" data-i="0" data-line="The star of The Vault&#x27;s Bloody Madness events." data-acc="#7a1f22">Specialty Bloody Marys</button></li><li><button type="button" aria-pressed="false" data-i="1" data-line="" data-acc="#8a4a1e">Moscow Mules</button></li><li><button type="button" aria-pressed="false" data-i="2" data-line="" data-acc="#8a4a1e">Get Away Mule</button></li><li><button type="button" aria-pressed="false" data-i="3" data-line="" data-acc="#7a2a3a">Southern Belle Mule</button></li><li><button type="button" aria-pressed="false" data-i="4" data-line="" data-acc="#2e3f6b">Blueberry Mule</button></li><li><button type="button" aria-pressed="false" data-i="5" data-line="" data-acc="#8a2e3f">Strawberry Lemon Mojito</button></li><li><button type="button" aria-pressed="false" data-i="6" data-line="" data-acc="#7a4a1c">Brandy Old Fashioneds</button></li><li><button type="button" aria-pressed="false" data-i="7" data-line="" data-acc="#4a2a4f">Seasonal martinis</button></li><li><button type="button" aria-pressed="false" data-i="8" data-line="" data-acc="#8a6a1e">Beer and wine</button></li></ul><p class="note" style="margin-top:16px">Drink names come from earlier published listings. Prices and descriptions will be added once The Vault confirms its current drink menu.</p></div>
   </div>
  </div>
 </section>
@@ -152,23 +135,12 @@
  </div>
 </section>
 
-<section id="gallery" class="band dark grain gallery" aria-labelledby="gaH">
- <div class="wrap">
-  <h2 class="h2" id="gaH">Take a look around</h2>
-  <p class="lede" style="margin-top:12px">Tap any picture to open it. Boxes marked "Photo needed" hold their place until The Vault's own photos arrive.</p>
-  <div class="gg" id="gg"><button class="gt gt1" type="button" data-i="0" data-cap="Front of The Vault (real photo, low resolution)" data-img="img/front-windows.jpg" data-a="#8a5a28" data-b="#3a2312" aria-label="Open photo: The historic bank building"><img src="img/front-windows.jpg" alt="The historic bank building" loading="lazy" width="348" height="348"><span class="lab">The historic bank building</span></button><button class="gt gt2" type="button" data-i="1" data-cap="Photo needed: the original vault" data-img="" data-a="#7d6a3c" data-b="#2a2218" aria-label="Open photo: Original vault"><span class="fill"></span><span class="lab">Original vault</span></button><button class="gt gt3" type="button" data-i="2" data-cap="Photo needed: restaurant interior" data-img="" data-a="#a8672a" data-b="#3a1f0e" aria-label="Open photo: Restaurant interior"><span class="fill"></span><span class="lab">Restaurant interior</span></button><button class="gt gt4" type="button" data-i="3" data-cap="Photo needed: bar area" data-img="" data-a="#8f4a24" data-b="#2f160a" aria-label="Open photo: Bar area"><span class="fill"></span><span class="lab">Bar area</span></button><button class="gt gt5" type="button" data-i="4" data-cap="Photo needed: elevated deck" data-img="" data-a="#7a8a4a" data-b="#2c3820" aria-label="Open photo: Elevated outdoor deck"><span class="fill"></span><span class="lab">Elevated outdoor deck</span></button><button class="gt gt6" type="button" data-i="5" data-cap="Photo needed: specialty pizza" data-img="" data-a="#d8893a" data-b="#5e2d0f" aria-label="Open photo: Specialty pizzas"><span class="fill"></span><span class="lab">Specialty pizzas</span></button><button class="gt gt7" type="button" data-i="6" data-cap="Photo needed: sandwiches" data-img="" data-a="#b8672f" data-b="#4a210e" aria-label="Open photo: Sandwiches"><span class="fill"></span><span class="lab">Sandwiches</span></button><button class="gt gt8" type="button" data-i="7" data-cap="Photo needed: appetizers" data-img="" data-a="#d9a040" data-b="#5a3611" aria-label="Open photo: Appetizers"><span class="fill"></span><span class="lab">Appetizers</span></button><button class="gt gt9" type="button" data-i="8" data-cap="Photo needed: cocktails" data-img="" data-a="#a8431f" data-b="#3a1209" aria-label="Open photo: Cocktails"><span class="fill"></span><span class="lab">Cocktails</span></button><button class="gt gt10" type="button" data-i="9" data-cap="Photo needed: Bloody Madness" data-img="" data-a="#c0392b" data-b="#4a1519" aria-label="Open photo: Bloody Madness"><span class="fill"></span><span class="lab">Bloody Madness</span></button><button class="gt gt11" type="button" data-i="10" data-cap="Photo needed: trail and countryside" data-img="" data-a="#8c9a56" data-b="#2f3a1f" aria-label="Open photo: Cheese Country Trail"><span class="fill"></span><span class="lab">Cheese Country Trail</span></button></div>
- </div>
-</section>
-
 <section id="visit" class="band light grain visit" aria-labelledby="viH">
  <div class="wrap">
   <h2 class="h2" id="viH">Visit The Vault</h2>
   <div class="grid">
    <div>
-    <table class="hours"><caption class="note" style="text-align:left;caption-side:bottom;padding-top:10px">Hours from public listings. Kitchen and bar hours, and older Wednesday and Thursday times, to be confirmed with The Vault.</caption><tbody>
-     <tr class="closed"><th scope="row">Monday</th><td>Closed</td></tr><tr class="closed"><th scope="row">Tuesday</th><td>Closed</td></tr>
-     <tr><th scope="row">Wednesday</th><td>11 AM to 9 PM</td></tr><tr><th scope="row">Thursday</th><td>11 AM to 9 PM</td></tr><tr><th scope="row">Friday</th><td>11 AM to 9 PM</td></tr><tr><th scope="row">Saturday</th><td>11 AM to 9 PM</td></tr><tr><th scope="row">Sunday</th><td>11 AM to 9 PM</td></tr>
-    </tbody></table>
+    <table class="hours"><caption class="note" id="hoursNote" style="text-align:left;caption-side:bottom;padding-top:10px">Hours come from public listings and have not been confirmed by The Vault. Call to check before you go, especially Wednesday and Thursday.</caption><tbody id="hoursBody"><tr class="closed"><th scope="row">Monday</th><td>Closed</td></tr><tr class="closed"><th scope="row">Tuesday</th><td>Closed</td></tr><tr><th scope="row">Wednesday</th><td>11 AM to 9 PM</td></tr><tr><th scope="row">Thursday</th><td>11 AM to 9 PM</td></tr><tr><th scope="row">Friday</th><td>11 AM to 9 PM</td></tr><tr><th scope="row">Saturday</th><td>11 AM to 9 PM</td></tr><tr><th scope="row">Sunday</th><td>11 AM to 9 PM</td></tr></tbody></table>
     <div class="vlist"><p><b>Address</b><br>114 W. Center Street<br>South Wayne, WI 53587</p><p><b>Phone</b><br><a href="tel:+16084391036">(608) 439-1036</a></p><p><b>Email</b><br><a href="mailto:thevaultwi@gmail.com">thevaultwi@gmail.com</a></p></div>
     <div class="btns"><a class="btn btn-p" href="https://www.google.com/maps/dir/?api=1&destination=114+W+Center+St,+South+Wayne,+WI+53587" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-s" href="tel:+16084391036">Call The Vault</a><a class="btn btn-s" href="#menu">View Menu</a><a class="btn btn-s" href="https://www.facebook.com/1309650515765100/" target="_blank" rel="noopener">Follow on Facebook</a></div>
    </div>
@@ -188,16 +160,14 @@
   <a class="mark big" href="#top" aria-label="The Vault, Bar and Restaurant. Home"><span class="t">THE</span><span class="v">Vault</span><span class="b">BAR &amp; RESTAURANT</span></a>
   <footer class="foot"><div class="cols">
    <div><h4>The Vault</h4><p>Bar and restaurant in the historic Bank of South Wayne building.</p></div>
-   <div><h4>Explore</h4><ul><li><a href="#top">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#drinks">Drinks</a></li><li><a href="#story">Our Story</a></li><li><a href="#specials">Specials &amp; Events</a></li><li><a href="#visit">Visit Us</a></li></ul></div>
-   <div><h4>Hours</h4><ul><li>Mon and Tue: Closed</li><li>Wed to Sun: 11 AM to 9 PM</li></ul></div>
+   <div><h4>Explore</h4><ul><li><a href="#top">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#drinks">Drinks</a></li><li><a href="#specials">Specials &amp; Events</a></li><li><a href="#visit">Visit Us</a></li></ul></div>
+   <div><h4>Hours</h4><ul><li data-biz="closedLine">Closed Monday and Tuesday</li><li data-biz="hoursLine">Wednesday to Sunday, 11 AM to 9 PM</li></ul></div>
    <div><h4>Contact</h4><ul><li>114 W. Center Street</li><li>South Wayne, WI 53587</li><li><a href="tel:+16084391036">(608) 439-1036</a></li><li><a href="mailto:thevaultwi@gmail.com">thevaultwi@gmail.com</a></li><li><a href="https://www.facebook.com/1309650515765100/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
   </div>
-  <p class="legal">Independent website concept by Riverbend Web Co. Not the restaurant's official site. Photos, hours, prices and event details are placeholders until confirmed by The Vault.</p></footer>
+  <p class="legal">Independent website concept by Riverbend Web Co. Not the restaurant's official site. Hours, prices and event details are unconfirmed until verified by The Vault. Drink and food images, where shown, are conceptual.</p></footer>
  </div>
 </section>
 </main>
-
-<dialog class="lb" id="lb" aria-label="Photo viewer"><div class="in"><div class="fig" id="lbFig"><img id="lbImg" alt="" hidden><div class="cp" id="lbCap"></div></div><button class="x" id="lbX" type="button" aria-label="Close">&times;</button><button class="pv" id="lbP" type="button" aria-label="Previous photo">&larr;</button><button class="nx" id="lbN" type="button" aria-label="Next photo">&rarr;</button></div></dialog>
 
 <script type="application/json" id="foodData">[{"word": "Pizza", "title": "Specialty pizzas", "items": ["The Swissconsin", "The Firecracker", "The Garbage Pizza", "The Dirty Italian", "The Bucket Kicker"], "a": "#d8893a", "b": "#7a3d14"}, {"word": "Brisket", "title": "Smoked brisket sandwiches", "items": ["Brisket Bonanza", "Brisket Grilled Cheese", "BBQ Pulled Pork or Beef Brisket"], "a": "#b8672f", "b": "#5b2a12"}, {"word": "Starters", "title": "Homemade appetizers", "items": ["Vault Queso and Chips", "Soft Pretzel Bites", "Cheesy Garlic Bread", "Nachos"], "a": "#d9a040", "b": "#6f4215"}, {"word": "Potato", "title": "Loaded potato bites", "items": ["Loaded Potato Bites", "Brisket Potato Burrito"], "a": "#c78a45", "b": "#5e3a1a"}, {"word": "Melts", "title": "Specialty grilled cheese", "items": ["Brisket Grilled Cheese", "BBQ Pulled Pork Grilled Cheese"], "a": "#e0a94a", "b": "#7b4a17"}, {"word": "Wraps", "title": "Wraps and salads", "items": ["The Cobb", "The Harvest", "Chicken Caesar", "Southwest"], "a": "#9aa05a", "b": "#47502a"}, {"word": "Dessert", "title": "Homemade desserts", "items": ["Cinnamon Bread Pudding", "Turtle Brownie Sundae", "Bavarian Apple Tart"], "a": "#b4713a", "b": "#4d2412"}]</script>
 <script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="vendor/lenis.min.js" defer></script>

@@ -1,0 +1,59 @@
+{
+  "_readme": "Drinks in the selector. photo is an image path or null. line is an optional one-sentence description; only add what The Vault confirms.",
+  "drinks": [
+    {
+      "name": "Specialty Bloody Marys",
+      "photo": null,
+      "line": "The star of The Vault's Bloody Madness events.",
+      "accent": "#7a1f22"
+    },
+    {
+      "name": "Moscow Mules",
+      "photo": null,
+      "line": "",
+      "accent": "#8a4a1e"
+    },
+    {
+      "name": "Get Away Mule",
+      "photo": null,
+      "line": "",
+      "accent": "#8a4a1e"
+    },
+    {
+      "name": "Southern Belle Mule",
+      "photo": null,
+      "line": "",
+      "accent": "#7a2a3a"
+    },
+    {
+      "name": "Blueberry Mule",
+      "photo": null,
+      "line": "",
+      "accent": "#2e3f6b"
+    },
+    {
+      "name": "Strawberry Lemon Mojito",
+      "photo": null,
+      "line": "",
+      "accent": "#8a2e3f"
+    },
+    {
+      "name": "Brandy Old Fashioneds",
+      "photo": null,
+      "line": "",
+      "accent": "#7a4a1c"
+    },
+    {
+      "name": "Seasonal martinis",
+      "photo": null,
+      "line": "",
+      "accent": "#4a2a4f"
+    },
+    {
+      "name": "Beer and wine",
+      "photo": null,
+      "line": "",
+      "accent": "#8a6a1e"
+    }
+  ]
+}

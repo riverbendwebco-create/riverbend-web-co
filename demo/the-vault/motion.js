@@ -58,7 +58,6 @@ mm.add({phone:'(max-width:900px)',desk:'(min-width:901px)'},function(ctx){
   }
 
   /* 8. Gallery reveal and closing seal */
-  qa('.gt').forEach(function(t){gsap.fromTo(t,{clipPath:'inset(14% 14% 14% 14%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.9,ease:'power2.out',scrollTrigger:{trigger:t,start:'top 94%',once:true}})});
   if(has('#seal')){gsap.fromTo('#seal svg',{rotation:-200,scale:.72,transformOrigin:'50% 50%'},{rotation:0,scale:1,ease:'none',scrollTrigger:{trigger:'#close',start:'top 85%',end:'top 20%',scrub:.5}})}
   return function(){};
 });
