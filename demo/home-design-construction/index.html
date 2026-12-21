@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home Design &amp; Construction | Website demo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demo website for a custom home design and construction company. The whole site is one film of a home being designed and built, controlled by scrolling.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/land.webp">
+<noscript><style>.stage{display:none}.fb{display:block!important}</style></noscript>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-t="0" aria-label="Home Design and Construction, top of page">Home Design <span class="amp">&amp;</span> Construction</a>
+  <nav class="links" aria-label="Main">
+    <a href="#top" data-t="0">Home</a>
+    <a href="#design" data-t="1.5">Design</a>
+    <a href="#build" data-t="3.4">Build</a>
+    <a href="#interiors" data-t="8.5">Interiors</a>
+    <a href="#projects" data-s="projects">Projects</a>
+    <a href="#about" data-s="about">About</a>
+    <a href="#contact" data-s="contact">Contact</a>
+  </nav>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <a href="#top" data-t="0">Home</a>
+  <a href="#design" data-t="1.5">Design</a>
+  <a href="#build" data-t="3.4">Build</a>
+  <a href="#interiors" data-t="8.5">Interiors</a>
+  <a href="#projects" data-s="projects">Projects</a>
+  <a href="#about" data-s="about">About</a>
+  <a href="#contact" data-s="contact">Contact</a>
+</div>
+
+<main id="top">
+
+<!-- ONE FILM: scenes 1 to 7 are scrubbed by scroll -->
+<div class="stage" id="stage">
+<div class="pin" id="pin">
+
+  <div class="layers" id="layers">
+    <div class="L" id="Lland">
+      <div class="plate" id="plate">
+        <img class="im" src="img/land.webp" alt="Aerial view of open countryside property at sunset" width="1302" height="1020" fetchpriority="high">
+        <svg class="bp" id="bp" viewBox="0 0 1302 1020" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+            <!-- plan footprint -->
+            <path data-ph="1" data-s="0" data-e=".5" pathLength="1" d="M560 805 L780 745 L850 795 L640 870 Z"/>
+            <path data-ph="1" data-s=".1" data-e=".55" pathLength="1" d="M780 745 L842 708 L912 750 L850 795"/>
+            <path data-ph="1" data-s=".25" data-e=".6" pathLength="1" d="M600 830 L760 784 M700 800 L760 784 L810 818 M640 870 L700 848"/>
+            <!-- site crosshair -->
+            <path data-ph="1" data-s=".2" data-e=".6" pathLength="1" stroke-width="1.8" d="M700 650 V930 M480 800 H980"/>
+            <!-- dimensions -->
+            <path data-ph="2" data-s=".5" data-e=".75" pathLength="1" stroke-width="1.8" d="M538 828 L618 896 M532 834 L544 822 M612 902 L624 890"/>
+            <path data-ph="2" data-s=".55" data-e=".8" pathLength="1" stroke-width="1.8" d="M640 905 L860 830 M636 911 L646 899 M856 836 L866 824"/>
+            <!-- extrusion to 3D -->
+            <path data-ph="3" data-s=".7" data-e="1" pathLength="1" d="M560 805 V735 M780 745 V675 M850 795 V725 M640 870 V800 M842 708 V638 M912 750 V680"/>
+            <path data-ph="3" data-s=".75" data-e="1" pathLength="1" d="M560 735 L780 675 L850 725 L640 800 Z M780 675 L842 638 L912 680 L850 725"/>
+          </g>
+          <g class="fillg" fill="#fff" stroke="none">
+            <path d="M560 735 L780 675 L850 725 L640 800 Z" opacity=".16"/>
+            <path d="M560 735 L640 800 V870 L560 805 Z" opacity=".1"/>
+            <path d="M640 800 L850 725 V795 L640 870 Z" opacity=".22"/>
+          </g>
+          <g class="lab" fill="#fff" font-family="Manrope,sans-serif" font-size="22" font-weight="500">
+            <text x="486" y="860" data-s=".5">Overall length</text>
+            <text x="780" y="893" data-s=".6">Main hall</text>
+            <text x="930" y="690" data-s=".7">Garden wing</text>
+            <text x="470" y="728" data-s=".85">Two storeys</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="L" id="Lground"><img class="im" src="img/ground.webp" alt="Foundation walls and steel reinforcement on a hillside site" width="865" height="582" loading="lazy"></div>
+    <div class="L" id="Lframe"><img class="im" src="img/frame.webp" alt="Timber structural frame of a two storey home" width="865" height="504" loading="lazy"></div>
+    <div class="L" id="Lhouse"><img class="im" src="img/house.webp" alt="Finished custom home with timber cladding and stone at dusk" width="1302" height="1129" loading="lazy"></div>
+    <div class="L" id="Ldoor"><img class="im" src="img/door.webp" alt="Timber pivot front door beside stone wall and planting" width="865" height="585" loading="lazy"></div>
+    <div class="L" id="Lhall"><img class="im" src="img/hall.webp" alt="Entry hall looking through to the garden" width="865" height="504" loading="lazy"></div>
+    <div class="L" id="Lfilm">
+      <div class="film" id="film">
+        <div class="room"><img class="im" src="img/living.webp" alt="Double height living room with stone fireplace and floor to ceiling windows" width="1302" height="1198" loading="lazy"></div>
+        <div class="room"><img class="im" src="img/kitchen.webp" alt="Kitchen with stone island and oak cabinetry" width="865" height="582" loading="lazy"></div>
+        <div class="room"><img class="im" src="img/bedroom.webp" alt="Primary bedroom with glass wall and valley view" width="865" height="504" loading="lazy"></div>
+      </div>
+      <div class="col" id="col"></div>
+    </div>
+    <div class="edge" id="edge"></div>
+  </div>
+
+  <div class="veil" id="veil"></div>
+
+  <!-- copy for each scene -->
+  <div class="cp hero" id="c1" data-r="0,0,.7,1.15">
+    <p class="kick">Custom home design and construction</p>
+    <h1>Every extraordinary home begins with a vision.</h1>
+    <div class="cta">
+      <a class="btn solid" href="#design" data-t="1.5">Explore Our Process</a>
+      <a class="btn line" href="#contact" data-s="contact">Start Your Project</a>
+    </div>
+  </div>
+  <div class="cp" id="c2" data-r="1.45,1.8,2.55,2.9">
+    <h2>Designed around the way you live.</h2>
+    <p>Every project starts on paper. We draw the plan over your land, then shape it into a home that fits the site, the light and your daily routine.</p>
+    <p class="svc">Architectural design, planning and customization</p>
+  </div>
+  <div class="cp" id="c3" data-r="3.35,3.7,4.2,4.5">
+    <h2>Great homes begin with a strong foundation.</h2>
+    <p>The land is graded, the ground is opened and the footings are set before anything rises.</p>
+    <p class="svc">Site preparation, project planning and construction management</p>
+  </div>
+  <div class="cp" id="c4" data-r="4.7,5.0,6.6,6.95">
+    <h2>Craftsmanship in every detail.</h2>
+    <p>Frame, roof, sheathing, windows and finishes go up in order, each one checked before the next begins.</p>
+    <p class="svc">Construction quality, attention to detail and project execution</p>
+    <ol class="steps" id="steps" aria-label="Construction stages">
+      <li>Foundation</li><li>Structural framing</li><li>Roof framing</li><li>Exterior sheathing</li><li>Windows and doors</li><li>Roofing</li><li>Exterior finishes</li>
+    </ol>
+  </div>
+  <div class="cp" id="c5" data-r="7.05,7.4,8.05,8.4">
+    <h2>Built to be extraordinary.</h2>
+    <p>Stone, timber and glass, set into the land they were designed for.</p>
+    <p class="svc">Custom home construction</p>
+    <a class="btn line" href="#projects" data-s="projects">Explore completed projects</a>
+  </div>
+  <div class="cp" id="c6" data-r="8.55,8.9,9.8,10.2">
+    <h2>Thoughtfully designed. Beautifully lived.</h2>
+    <p>The door opens and the house takes over. Light, stone and oak carry you inside.</p>
+    <p class="svc">Interior design and personalized finishes</p>
+  </div>
+  <div class="cp" id="c7a" data-r="10.55,10.9,11.05,11.35">
+    <h2>A room built around the view.</h2>
+    <p class="svc">Custom cabinetry and interior finishes</p>
+  </div>
+  <div class="cp" id="c7b" data-r="11.75,12.05,12.6,12.9">
+    <h2>A kitchen made for how you cook.</h2>
+    <p class="svc">Kitchen and bathroom design, with lighting planned in from the start</p>
+  </div>
+  <div class="cp" id="c7c" data-r="13.2,13.5,99,100">
+    <h2>Rest, with the valley outside.</h2>
+    <p class="svc">Material selection and personalized floor plans</p>
+    <a class="btn line" href="#projects" data-s="projects">See concept projects</a>
+  </div>
+
+  <div class="scroll" id="scrollHint" aria-hidden="true"><span></span></div>
+  <ul class="rail" id="rail" aria-label="Journey progress">
+    <li data-t="0"><a href="#top"><i></i><b>The land</b></a></li>
+    <li data-t="1.5"><a href="#design"><i></i><b>The vision</b></a></li>
+    <li data-t="3.4"><a href="#build"><i></i><b>Breaking ground</b></a></li>
+    <li data-t="4.9"><a href="#build"><i></i><b>The structure</b></a></li>
+    <li data-t="7.2"><a href="#build"><i></i><b>The reveal</b></a></li>
+    <li data-t="8.7"><a href="#interiors"><i></i><b>The entrance</b></a></li>
+    <li data-t="10.6"><a href="#interiors"><i></i><b>The interior</b></a></li>
+  </ul>
+  <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+  <p class="tag">AI concept renders for a website demo</p>
+</div>
+</div>
+
+<!-- Fallback: shown with reduced motion or no script -->
+<section class="fb" id="fb" aria-label="The journey, step by step">
+  <article><img src="img/land.webp" alt="Aerial view of open countryside property" loading="lazy"><div><h2>Every extraordinary home begins with a vision.</h2><p>Custom home design and construction.</p></div></article>
+  <article><img src="img/ground.webp" alt="Foundation and reinforcement" loading="lazy"><div><h2>Great homes begin with a strong foundation.</h2><p>Site preparation, project planning and construction management.</p></div></article>
+  <article><img src="img/frame.webp" alt="Timber frame" loading="lazy"><div><h2>Craftsmanship in every detail.</h2><p>Construction quality, attention to detail and project execution.</p></div></article>
+  <article><img src="img/house.webp" alt="Finished home at dusk" loading="lazy"><div><h2>Built to be extraordinary.</h2><p>Custom home construction.</p></div></article>
+  <article><img src="img/hall.webp" alt="Entry hall" loading="lazy"><div><h2>Thoughtfully designed. Beautifully lived.</h2><p>Interior design and personalized finishes.</p></div></article>
+  <article><img src="img/living.webp" alt="Living room" loading="lazy"><div><h2>A room built around the view.</h2><p>Custom cabinetry and interior finishes.</p></div></article>
+  <article><img src="img/kitchen.webp" alt="Kitchen" loading="lazy"><div><h2>A kitchen made for how you cook.</h2><p>Kitchen and bathroom design, with lighting planned in from the start.</p></div></article>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects" aria-labelledby="ph">
+  <div class="wrap">
+    <h2 id="ph">Projects</h2>
+    <p class="lead">Completed work will appear here with the builder's own photographs and approval. Until then these are concept renders that show the kind of home we design and build. They are not finished client projects.</p>
+    <div class="grid" id="grid">
+      <button class="pc big" data-p="0"><img src="img/lodge.webp" alt="Concept render of a stone and timber home at night" loading="lazy"><span class="cap"><b>Hillside residence</b><em>Concept render</em></span></button>
+      <button class="pc" data-p="1"><img src="img/night.webp" alt="Concept render of a stone farmhouse lit at night" loading="lazy"><span class="cap"><b>Stone and timber house</b><em>Concept render</em></span></button>
+      <button class="pc" data-p="2"><img src="img/patio.webp" alt="Concept render of a covered patio with fire pit and valley view" loading="lazy"><span class="cap"><b>Covered terrace</b><em>Concept render</em></span></button>
+    </div>
+  </div>
+</section>
+<dialog class="dlg" id="dlg" aria-labelledby="dT">
+  <form method="dialog"><button class="x" aria-label="Close">Close</button></form>
+  <img id="dI" alt="">
+  <div class="dt"><h3 id="dT"></h3><p id="dD"></p><p class="note">Concept render. Not a completed client project.</p></div>
+</dialog>
+
+<!-- ABOUT -->
+<section class="sec alt" id="about" aria-labelledby="ah">
+  <div class="wrap two">
+    <div>
+      <h2 id="ah">The company</h2>
+      <p class="lead">One team carries a home from the first sketch to the last finish, so the plan you approve is the home you get.</p>
+    </div>
+    <div class="steps4">
+      <div><h3>Design</h3><p>Architectural design, planning and customization.</p></div>
+      <div><h3>Prepare</h3><p>Site preparation, project planning and construction management.</p></div>
+      <div><h3>Build</h3><p>Construction quality, attention to detail and project execution.</p></div>
+      <div><h3>Finish</h3><p>Interior design, custom cabinetry and personalized finishes.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="supply">The company's real history, team photos, awards and customer reviews go in this section from the owner's own information. Nothing here is invented.</p>
+  </div>
+</section>
+
+<!-- CONTACT / FINAL SCENE -->
+<section class="final" id="contact" aria-labelledby="fh">
+  <div class="fbg"><img id="nightImg" src="img/night.webp" alt="" loading="lazy"></div>
+  <div class="fveil"></div>
+  <div class="wrap two">
+    <div class="fcopy">
+      <h2 id="fh">Let's build something extraordinary.</h2>
+      <p class="lead">Tell us about your land and what you want to live in. We will reply to set up a consultation.</p>
+      <p class="supply sm">Phone, email and office address are added from the company's verified details before launch.</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Project location<input name="loc" autocomplete="address-level2"></label>
+      <label>Project type
+        <select name="type">
+          <option>New custom home</option><option>Home addition</option><option>Renovation</option><option>Design only</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label>Estimated budget range
+        <select name="budget">
+          <option>Under $500,000</option><option>$500,000 to $1,000,000</option><option>$1,000,000 to $2,000,000</option><option>Over $2,000,000</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label class="full">Project description<textarea name="desc" rows="4"></textarea></label>
+      <button class="btn solid full" type="submit">Request a consultation</button>
+      <p class="fnote" id="fnote" role="status">This is a demo form. It does not send anything yet.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Website demo by Riverbend Web Co. All photographs are AI concept renders, not real projects.</p>
+</footer>
+
+</main>
+<script src="site.js"></script>
+</body>
+</html>
