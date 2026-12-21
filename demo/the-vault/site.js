@@ -16,7 +16,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(fals
 var links=$$('.nav ul a');
 if('IntersectionObserver' in window){
   var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var k=en.target.id;if(k==='top'||k==='inside')k='top';if(k==='madness'||k==='trail'||k==='reviews'||k==='gallery')k='specials';if(k==='food')k='menu';if(k==='close')k='visit';if(map[k])map[k].classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var k=en.target.id;if(k==='top'||k==='inside')k='top';if(k==='madness'||k==='trail'||k==='gallery')k='specials';if(k==='food')k='menu';if(k==='close')k='visit';if(map[k])map[k].classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});
   $$('main > section[id]').forEach(function(s){io.observe(s)});
 }
 
@@ -115,12 +115,5 @@ fetch('data/specials.json').then(function(r){return r.json()}).then(function(s){
   }
   if(s.past&&s.past.length){$('#spPast').innerHTML=s.past.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')}
 }).catch(function(){});
-
-/* reviews */
-(function(){
-  var R=[{t:'A complete gem in the small town.',s:'From the Restaurantji review summary'},{t:'The service is consistently fast and friendly.',s:'From the Restaurantji review summary'}],i=0,q=$('#quote'),src=$('#revSrc'),cnt=$('#rvCount');if(!q)return;
-  function show(k){i=(k+R.length)%R.length;q.innerHTML='<q>'+esc(R[i].t)+'</q>';src.textContent=R[i].s;cnt.textContent=(i+1)+' of '+R.length;q.classList.remove('swap');void q.offsetWidth;q.classList.add('swap')}
-  $('#rvPrev').addEventListener('click',function(){show(i-1)});$('#rvNext').addEventListener('click',function(){show(i+1)});show(0);
-})();
 
 })();
