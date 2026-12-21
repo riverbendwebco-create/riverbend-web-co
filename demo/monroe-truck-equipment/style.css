@@ -359,3 +359,26 @@ html.lenis,html.lenis body{height:auto}
 .bgrid .bs p{max-width:38ch;color:#dfe2e5}
 @media(max-width:860px){.bgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.bgrid{grid-template-columns:1fr}}
+
+/* phone: condensed */
+@media (max-width:860px){
+  .st{padding:40px 0 32px}.st-p{font-size:clamp(28px,8vw,40px)}.nums{margin-top:28px}.nums b{font-size:clamp(44px,13vw,64px)}
+  .cap,.her,.loc,.nws{padding:40px 0}.brn{padding:40px 0 32px}.res{padding:36px 0}.bld{padding:32px 0 40px}
+  .cap-fig2{display:none}
+  .mscene{height:64svh;min-height:420px}.mtrack-wrap{padding:32px 0 16px}.mt-head{margin-bottom:16px}
+  .mp-fig{aspect-ratio:16/10}.mp p{font-size:15px}
+  .bgrid .bs{padding:16px 0 18px}.bgrid .bs-t{font-size:26px;margin-bottom:6px}.bgrid .bs p{font-size:15px}
+  .brn-head{margin-bottom:20px}.agroup{display:none}
+  .fam-r{grid-template-columns:88px minmax(0,1fr);gap:4px 14px;padding:14px 0;align-items:center}
+  .fam-logo{height:56px;padding:8px 10px}.wm{font-size:15px;line-height:1}.flogo{max-height:36px}.fam-c p{display:none}.fam-c h3{font-size:22px;margin:0}
+  .fam-r .lnk{grid-column:2}.agh{margin:28px 0 14px;font-size:24px}
+  .her-big{font-size:clamp(70px,24vw,120px)}.her-sub{font-size:15px}
+  .ev{padding-block:10px}.ev h4,.ev b{font-size:26px}
+  .loc-grid{gap:16px}.ll{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.ll button{padding:10px 0 10px 12px;font-size:15px}
+  .car-hero{min-height:0}.car-ph{inset:0}.car-copy{padding-block:48px 40px}.car-p{font-size:15px}
+  .car-body{padding-block:32px;gap:24px}.qph{display:none}.quotes li{padding:16px 0}.quotes blockquote{font-size:17px}
+  .ben ul{columns:2;column-gap:16px}
+  .nws-head{margin-bottom:20px}.lead figure{margin-bottom:12px}.lead h3{font-size:30px}.lead p{display:none}
+  .ni figure{display:none}.ni{grid-template-columns:1fr;padding:14px 0}.nws-grid>.ni:nth-child(n+4){display:none}
+  .res .h2{margin-bottom:16px;font-size:34px}.rl{grid-template-columns:1fr 1fr;gap:0 16px}.rl a{padding:12px 0;font-size:14px}
+}
