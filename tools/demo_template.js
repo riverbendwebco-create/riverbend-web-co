@@ -7089,7 +7089,8 @@ function marketing(C){
   const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const ovr=(k,id)=>{ const o=C.x[k]; return o&&typeof o==='object'&&typeof o[id]==='string'?o[id]:''; };
   /* Special deal pricing (x.mkDeal = {planId:{z,up,then}}): regular prices struck through, deal prices shown, savings computed */
-  const mkDeals=C.x.mkDeal&&typeof C.x.mkDeal==='object'?C.x.mkDeal:(/^a\s*(&|and|n)\s*b\s+auto/i.test(String(C.name||'').trim())?{web1:{z:179,up:399,then:129}}:(C.variant==='bloom'||/^bloom\s+tattoo/i.test(String(C.name||'').trim()))?{web1:{z:149,up:250,then:109}}:null); /* Built-in deals by business (kept out of the seeds so they can never overwrite a demo's data). A & B Automotive: $0 down $179/mo or $399 down then $129/mo. Bloom Tattoo: $0 down $149/mo or $250 down then $109/mo. Minimums stay 12 and 6 months. */
+  const EVN=/^everest\s+nutrition\b/i.test(String(C.name||'').trim());
+  const mkDeals=C.x.mkDeal&&typeof C.x.mkDeal==='object'?C.x.mkDeal:EVN?{web1:{z:169,up:200,then:140}}:(/^a\s*(&|and|n)\s*b\s+auto/i.test(String(C.name||'').trim())?{web1:{z:179,up:399,then:129}}:(C.variant==='bloom'||/^bloom\s+tattoo/i.test(String(C.name||'').trim()))?{web1:{z:149,up:250,then:109}}:null); /* Built-in deals by business (kept out of the seeds so they can never overwrite a demo's data). A & B Automotive: $0 down $179/mo or $399 down then $129/mo. Bloom Tattoo: $0 down $149/mo or $250 down then $109/mo. Minimums stay 12 and 6 months. */
   const dealOf=m=>{ const d=mkDeals?mkDeals[m.id]:null; if(!d||!m.opts) return null; const z=+d.z, up=+d.up, th=+d.then; return (z>0&&up>0&&th>0&&z>th)?{z,up,then:th}:null; };
   const dealOpts=(m,d)=>[
     h('div',{class:'mo-opt mo-deal'},h('em',null,'$0 down'),h('s',{class:'mo-was'},money(m.opts.z)+' a month'),h('b',null,money(d.z)),h('span',null,'per month'),h('small',null,m.opts.zmin+'.')),
@@ -7104,7 +7105,7 @@ function marketing(C){
         idea?h('div',{class:'mo-ex'},h('span',null,'Example for '+C.name),h('p',null,idea)):null),
       h('div',{class:'mo-price'+(m.opts?' mo-two':'')},m.opts?(dealOf(m)?dealOpts(m,dealOf(m)):[h('div',{class:'mo-opt'},h('em',null,'$0 down'),h('b',null,money(m.opts.z)),h('span',null,'per month'),h('small',null,m.opts.zmin)),h('div',{class:'mo-opt mo-opt2'},h('em',null,'Pay upfront and save'),h('b',null,money(m.opts.up)),h('span',null,'one-time development fee'),h('small',null,'Then '+money(m.opts.then)+' a month. '+m.opts.umin+'. Saves '+m.opts.save+' a year.'))]):[m.was?h('s',{class:'mo-was'},money(m.was)+' a month'):null,h('b',null,m.range||money(m.price)),(()=>{ const u=unit(m), ix2=u.indexOf('. Or '); if(kind==='plan'&&ix2>0) return [h('span',null,u.slice(0,ix2)),h('div',{class:'mo-alt'},h('em',null,'Or pay upfront'),h('strong',null,u.slice(ix2+5).replace(/^(\$[\d,]+ upfront)/,'$1')))]; return h('span',null,u); })()])); };
   const soc=[C.fb?h('a',{href:C.fb,target:'_blank',rel:'noopener'},'Facebook'):null,C.ig?h('a',{href:C.ig,target:'_blank',rel:'noopener'},'Instagram'):null].filter(Boolean);
-  const hide=(Array.isArray(C.x.mkHide)?C.x.mkHide.filter(x=>typeof x==='string'):[]).concat(C.mkHide);
+  const hide=(Array.isArray(C.x.mkHide)?C.x.mkHide.filter(x=>typeof x==='string'):[]).concat(C.mkHide).concat(EVN?['order']:[]);
   const SVC=mkIsService(C);
   const svcWeb=m=>!SVC?m:Object.assign({},m,{what:m.what.replace('For busy businesses that want','For businesses that want'),more:m.more.map(t=>t.replace('Monthly event and specials promo banner','Monthly promo banner for your deals and seasonal services').replace('Weekly specials and events banners','Weekly deals and seasonal promo banners').replace('Review requests: QR table cards and a text link','Review requests: QR cards and a text link').replace('Menu or services setup','Services and pricing setup'))});
   const svcSoc=m=>!SVC?m:Object.assign({},m,{more:m.more.map(t=>t.replace('your specials, events and drawings','your services, jobs and deals').replace("the day's special, live music and last-minute news",'jobs in progress, before-and-afters and openings in your schedule').replace('Reminder posts before events like live music and your monthly drawing','Reminder posts before your busy seasons and deals')),what:m.what.replace(/about your food, specials and events/,'about your work, services and deals')});
@@ -7144,7 +7145,8 @@ function marketing(C){
         h('div',{class:'mp-label'},h('span',null,num()),'Add-ons'),
         h('p',{class:'mp-sub'},'Add any of these to a plan.'),
         h('div',{class:'mo-list'},adds.map((m,i)=>offer(m,i,'add'))));
-  return h('div',{class:'mp'+(/^[a-z]{3,20}$/.test(C.variant||'')?' mk-'+C.variant:'')},
+  if(EVN){ if(!C.x.mkNote) C.x.mkNote='The rest of December is free.'; if(!C.x.mkLogo) C.x.mkLogo='https://riverbendwebco.com/demo/everest-nutrition/img/logo.webp'; }
+  return h('div',{class:'mp'+(/^[a-z]{3,20}$/.test(C.variant||'')?' mk-'+C.variant:'')+(EVN?' mk-everest':'')},
     h('header',{class:'mp-bar'},h('div',{class:'mp-in'},
       h('span',{class:'mp-brand'},'Riverbend Web Co.'),
       h('a',{class:'mp-back',href:'?d='+encodeURIComponent(slug)},'View website demo'))),
@@ -7154,7 +7156,7 @@ function marketing(C){
         typeof C.x.mkWord==='string'&&C.x.mkWord?h('div',{class:'mp-word'},C.x.mkWord):null,
         h('div',{class:'mp-eyebrow'},'Marketing proposal'),
         h('h1',null,(typeof C.x.mkTitle==='string'&&C.x.mkTitle)||'Website and local marketing for '+(C.name||'your business')),
-        h('p',null,(typeof C.x.mkLead==='string'&&C.x.mkLead)||'Your own website first, then a simple monthly plan to keep '+(C.name||'your business')+' in front of local customers on Google, Facebook and Instagram.'),
+        h('p',null,(typeof C.x.mkLead==='string'&&C.x.mkLead)||(EVN?'Your own website with online ordering included, then a simple monthly plan to keep Everest Nutrition in front of local customers on Google, Facebook and Instagram.':'')||'Your own website first, then a simple monthly plan to keep '+(C.name||'your business')+' in front of local customers on Google, Facebook and Instagram.'),
         pickBox()),
       h('dl',{class:'mp-meta'},
         h('div',null,h('dt',null,'Prepared for'),h('dd',null,C.name||'')),

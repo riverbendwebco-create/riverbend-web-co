@@ -1594,6 +1594,38 @@ body.t-bl{background:#0a0a0a}
 .mk-bloom .mo-ex p{color:#e8e8e8}
 .mk-bloom .mp-fine{color:#9b9b9b}
 .mk-bloom .mo-price,.mk-bloom .mo-opt,.mk-bloom .mo-more,.mk-bloom .mo-sv,.mk-bloom .mo-alt,.mk-bloom .mo-ex,.mk-bloom .mo-was{color:#fff}.mk-bloom .mo-was{opacity:.8;text-decoration-color:#FF4B1F}.mk-bloom .mo-opt{border-color:rgba(255,255,255,.35)}
+/* ===== Everest Nutrition marketing theme: midnight purple, pink to orange gradient, lime accents ===== */
+@font-face{font-family:'Manrope';font-weight:400 600;font-display:swap;src:url(/demo/everest-nutrition/fonts/manrope-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:700 800;font-display:swap;src:url(/demo/everest-nutrition/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+.mk-everest{font-family:'Manrope',system-ui,sans-serif;background:#0b0a24;color:#fff}
+.mk-everest .mp-bar{background:#07061a;border-bottom:3px solid #ff2e93}
+.mk-everest .mp-brand{color:#fff;font-weight:800;letter-spacing:-.02em}
+.mk-everest .mp-back{color:#b6ff3b;font-weight:700}
+.mk-everest .mp-cover{background:radial-gradient(800px 420px at 85% 20%,#ff2e9355,transparent 65%),radial-gradient(600px 400px at 5% 100%,#2ec5ff33,transparent 60%),linear-gradient(180deg,#1a0b3d,#0b0a24);border-bottom:5px solid #ff8a1f}
+.mk-everest h1,.mk-everest h3,.mk-everest .mp-label,.mk-everest .mo-price b{font-family:'Manrope',system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
+.mk-everest .mp-cover h1{color:#fff;line-height:1.02}
+.mk-everest .mp-wlogo{border-radius:10px;box-shadow:0 10px 50px #0008;max-height:110px;width:auto}
+.mk-everest .mp-eyebrow{color:#b6ff3b;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.mk-everest .mp-cover p{color:rgba(255,255,255,.8)}
+.mk-everest .mp-meta dt{color:rgba(255,255,255,.6)}
+.mk-everest .mp-label{border-top:3px solid #ff2e93;color:#fff}
+.mk-everest .mp-label span,.mk-everest .mo-num{color:#ff8a1f;font-weight:800}
+.mk-everest .mp-sub{color:rgba(255,255,255,.7)}
+.mk-everest .mo-list{border-top:0;display:grid;gap:16px;margin-top:14px}
+.mk-everest .mo-item{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);border-top:5px solid #ff2e93;border-radius:10px;padding:26px 28px}
+.mk-everest .mo-item:nth-child(3n+2){border-top-color:#ff8a1f}.mk-everest .mo-item:nth-child(3n+3){border-top-color:#b6ff3b}
+.mk-everest .mo-body h3{color:#fff}
+.mk-everest .mo-what,.mk-everest .mo-more li{color:rgba(255,255,255,.85)}
+.mk-everest .mo-more li::before{background:#ff2e93;border-radius:0}
+.mk-everest .mo-price b{background:linear-gradient(120deg,#ff2e93,#ff8a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mk-everest .mo-price span,.mk-everest .mo-price small{color:rgba(255,255,255,.7)}
+.mk-everest .mo-opt{border-color:rgba(255,255,255,.28);color:#fff}.mk-everest .mo-opt em{color:#b6ff3b;font-weight:800;opacity:1}
+.mk-everest .mo-was{color:rgba(255,255,255,.7);text-decoration-color:#ff2e93}
+.mk-everest .mo-sv{color:#b6ff3b}
+.mk-everest .mo-note{display:inline-block;background:linear-gradient(120deg,#ff2e93,#ff8a1f);color:#fff;border-radius:8px;padding:10px 16px;font-weight:800}
+.mk-everest .mo-badge{background:#ff2e93;color:#fff;border-radius:6px}
+.mk-everest .mo-ex{background:rgba(0,0,0,.3);border-left:5px solid #ff8a1f;border-radius:6px}.mk-everest .mo-ex span{color:#ff8a1f}.mk-everest .mo-ex p{color:rgba(255,255,255,.85)}
+.mk-everest .mp-fine,.mk-everest .mo-fine{color:rgba(255,255,255,.6)}
 @media (max-width:700px){.mk-bloom .mo-item{padding:22px 18px}.mk-bloom .mp-brand{font-size:1.1rem;white-space:nowrap}.mk-bloom .mp-back{white-space:nowrap;font-size:.9rem}}
 /* ===== Expert Lawns ===== */
 .el{--g:#1E7A46;--gd:#0F4A2B;--lime:#B8E85B;--mint:#F3FBF1;--ink:#12281C;--sun:#FFC933;--hf:'Fraunces',Georgia,serif;--bf:'DM Sans',system-ui,sans-serif;font-family:var(--bf);color:var(--ink);background:var(--mint);line-height:1.55;font-weight:500;overflow-x:hidden}
