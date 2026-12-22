@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Everest Nutrition staff screen | Demo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0a24">
+<link rel="icon" href="../img/logo.webp" type="image/webp">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{padding-top:0}
+.demo-bar{position:static}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:#15123a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top img{width:42px;height:42px;border-radius:6px}
+.top h1{font-size:20px;margin-right:auto}
+.top .sp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top select{width:auto;min-height:44px}
+.tg{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);font-weight:700;background:rgba(255,255,255,.07)}
+.tg[aria-pressed=true]{background:var(--lime);color:#06220f;border-color:transparent}
+.tg.warn[aria-pressed=true]{background:#ff5a7a;color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px;align-items:start}
+.col h2{font-size:20px;margin-bottom:10px;display:flex;justify-content:space-between}
+.col h2 span{background:rgba(255,255,255,.14);border-radius:6px;padding:0 10px;font-size:16px}
+.o{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.o.new{border-color:var(--pink);box-shadow:0 0 0 2px #ff2e9355}
+.o header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.o header b{font-size:22px}
+.o small{color:var(--mute)}
+.o ul{margin:8px 0 8px 18px}
+.o .nt{background:rgba(255,200,0,.15);border-radius:6px;padding:6px 8px;margin:6px 0;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts button{min-height:44px;padding:0 14px;border-radius:8px;font-weight:700;background:rgba(255,255,255,.12)}
+.acts .go{background:linear-gradient(120deg,var(--pink),var(--orange))}
+.acts .no{background:#5a1a2a;color:#ffb3c2}
+.sold{padding:16px}
+.sold h2{font-size:22px;margin-bottom:10px}
+.sold .opts{margin-bottom:12px}
+.sold .opts input:checked+span{background:#ff5a7a}
+.gate{max-width:420px;margin:12vh auto;padding:0 20px}
+.gate input{margin:10px 0}
+.empty{color:var(--mute);padding:10px 0}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo staff screen. Orders come only from the demo site in this browser. Not connected to the real shop.</div>
+
+<div class="gate" id="gate">
+  <h1 style="font-size:34px;margin-bottom:8px">Staff screen</h1>
+  <p style="color:var(--mute)">Enter the demo staff code. A real build would use a staff login with roles.</p>
+  <form id="gf"><label class="l" for="gc" style="font-weight:700">Staff code</label><input id="gc" type="text" autocomplete="off" autocapitalize="off"><p class="err" id="ge"></p><button class="btn pri" type="submit" style="width:100%">Open staff screen</button></form>
+</div>
+
+<div id="app" hidden>
+  <div class="top">
+    <img src="../img/logo.webp" alt=""><h1>Everest Nutrition staff</h1>
+    <div class="sp">
+      <button class="tg warn" id="pause" type="button" aria-pressed="false">Pause online ordering</button>
+      <label for="wait" style="font-weight:700">Wait</label>
+      <select id="wait" aria-label="Current wait time"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>45</option></select>
+      <button class="tg" id="snd" type="button" aria-pressed="false">Sound alert off</button>
+      <button class="tg" id="samp" type="button">Send a sample order</button>
+      <button class="tg" id="clr" type="button">Clear demo orders</button>
+    </div>
+  </div>
+  <div class="cols">
+    <section class="col"><h2>New <span id="n1">0</span></h2><div id="c1"></div></section>
+    <section class="col"><h2>In progress <span id="n2">0</span></h2><div id="c2"></div></section>
+    <section class="col"><h2>Ready and done <span id="n3">0</span></h2><div id="c3"></div></section>
+  </div>
+  <div class="sold"><h2>Mark a drink sold out</h2><div id="soldList"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../menu.js"></script>
+<script src="../store.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function money(n){return "$"+(Math.round(n*100)/100).toFixed(2)}
+  /* demo gate only: anyone can read this. Production needs real staff accounts. */
+  var CODE="everest-demo";
+  function unlock(){$("#gate").hidden=true;$("#app").hidden=false;sessionStorage.setItem("ev_staff_demo","1");render()}
+  $("#gf").addEventListener("submit",function(e){e.preventDefault();if($("#gc").value.trim()===CODE)unlock();else $("#ge").textContent="That code does not match."});
+  if(sessionStorage.getItem("ev_staff_demo")==="1"){setTimeout(unlock,0)}
+  var sound=false,known={},ac=null;
+  function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[880,1175].forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,ac.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+i*.18+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.18+.16);o.start(ac.currentTime+i*.18);o.stop(ac.currentTime+i*.18+.18)})}catch(e){}}
+  function ago(t){var m=Math.floor((Date.now()-t)/60000);return m<1?"just now":m+" min ago"}
+  function card(o){
+    var el=document.createElement("article");el.className="o"+(o.status==="received"?" new":"");
+    el.innerHTML='<header><b>'+o.id+'</b><small>'+ago(o.at)+'</small></header><div><b>'+esc(o.name)+'</b> <small>'+esc(o.phone)+'</small></div><small>Pickup: '+esc(o.when)+'</small><ul>'+o.items.map(function(i){var ex=[EV.sizes.filter(function(z){return z.id===i.size})[0].name,i.ice].concat(i.addons.map(function(a){return EV.addons.filter(function(x){return x.id===a})[0].name})).join(", ");return'<li><b>'+i.qty+' x '+esc(i.name)+'</b><br><small>'+esc(ex)+(i.note?'. Note: '+esc(i.note):'')+'</small></li>'}).join("")+'</ul>'+(o.note?'<div class="nt">Order note: '+esc(o.note)+'</div>':'')+'<div><b>'+money(o.total)+'</b> <small>pay at pickup</small></div><div class="acts"></div>';
+    var a=el.querySelector(".acts");
+    function btn(t,cls,fn){var b=document.createElement("button");b.type="button";b.textContent=t;if(cls)b.className=cls;b.onclick=fn;a.appendChild(b)}
+    if(o.status==="received"){[5,10,15,20,30].forEach(function(m){btn("Accept "+m+" min","go",function(){EVS.accept(o.id,m)})});btn("Custom","",function(){var v=parseInt(prompt("Prep time in minutes"),10);if(v>0&&v<240)EVS.accept(o.id,v)});btn("Decline","no",function(){EVS.update(o.id,{status:"cancelled"})})}
+    else if(o.status==="accepted"){btn("Start preparing","go",function(){EVS.update(o.id,{status:"preparing"})});btn("Add 5 min","",function(){EVS.update(o.id,{eta:o.eta+300000,prep:o.prep+5})});btn("Cancel","no",function(){EVS.update(o.id,{status:"cancelled"})})}
+    else if(o.status==="preparing"){btn("Mark ready for pickup","go",function(){EVS.update(o.id,{status:"ready"})});btn("Add 5 min","",function(){EVS.update(o.id,{eta:o.eta+300000,prep:o.prep+5})})}
+    else if(o.status==="ready"){btn("Mark completed","go",function(){EVS.update(o.id,{status:"completed"})})}
+    else{el.insertAdjacentHTML("afterbegin","");var s=document.createElement("small");s.textContent=EVS.LABEL[o.status];a.appendChild(s)}
+    if(o.status!=="received"&&o.status!=="completed"&&o.status!=="cancelled"){var st=document.createElement("small");st.style.cssText="display:block;margin-top:6px";st.textContent="Status: "+EVS.LABEL[o.status]+(o.eta?". Pickup about "+new Date(o.eta).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"");el.appendChild(st)}
+    return el}
+  function render(){
+    if($("#app").hidden)return;var all=EVS.orders(),s=EVS.settings(),c=[[],[],[]];
+    all.forEach(function(o){var k=o.status==="received"?0:(o.status==="accepted"||o.status==="preparing")?1:2;c[k].push(o)});
+    [1,2,3].forEach(function(n,i){var box=$("#c"+n);box.innerHTML="";$("#n"+n).textContent=c[i].length;if(!c[i].length)box.innerHTML='<p class="empty">'+(i===0?"No new orders. Place one on the demo site, or send a sample order.":"Nothing here.")+'</p>';c[i].slice(0,i===2?12:99).forEach(function(o){box.appendChild(card(o))})});
+    var p=$("#pause");p.setAttribute("aria-pressed",s.paused);p.textContent=s.paused?"Online ordering is paused":"Pause online ordering";$("#wait").value=String(s.waitMin);
+    var sl=$("#soldList");sl.innerHTML=EV.cats.map(function(ct){return'<p style="font-weight:700;margin:6px 0">'+ct.name+'</p><div class="opts">'+EV.drinks.filter(function(d){return d.cat===ct.id}).map(function(d){return'<label><input type="checkbox" data-id="'+d.id+'"'+(s.soldOut[d.id]?" checked":"")+'><span>'+esc(d.name)+(s.soldOut[d.id]?" (sold out)":"")+'</span></label>'}).join("")+'</div>'}).join("");
+    [].forEach.call(sl.querySelectorAll("input"),function(i){i.onchange=function(){EVS.toggleSoldOut(i.dataset.id)}});
+    var fresh=all.filter(function(o){return o.status==="received"&&!known[o.id]});all.forEach(function(o){known[o.id]=1});if(fresh.length&&sound)beep()}
+  EVS.on(render);setInterval(render,20000);
+  $("#pause").onclick=function(){EVS.setSettings({paused:!EVS.settings().paused})};
+  $("#wait").onchange=function(){EVS.setSettings({waitMin:parseInt($("#wait").value,10)})};
+  $("#snd").onclick=function(){sound=!sound;this.setAttribute("aria-pressed",sound);this.textContent=sound?"Sound alert on":"Sound alert off";if(sound)beep()};
+  $("#clr").onclick=function(){if(confirm("Clear all demo orders in this browser?"))EVS.clear()};
+  $("#samp").onclick=function(){var d=EV.drinks.filter(function(x){return !EVS.settings().soldOut[x.id]}),a=d[Math.floor(Math.random()*d.length)],b=d[Math.floor(Math.random()*d.length)];var r=EVS.place({name:"Sample Customer",phone:"55501000"+Math.floor(Math.random()*90+10),note:"Sample order from the staff screen"},[{id:a.id,name:a.name,size:"m",ice:"Light ice",addons:["boba"],note:"Extra cold",qty:1},{id:b.id,name:b.name,size:"s",ice:"Regular ice",addons:[],note:"",qty:2}],"As soon as possible");if(r.error){var t=$("#toast");t.textContent=r.error;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2200)}};
+  known={};EVS.orders().forEach(function(o){known[o.id]=1});
+})();
+</script>
+</body>
+</html>

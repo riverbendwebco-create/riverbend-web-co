@@ -1,0 +1,85 @@
+/* EVERYTHING on the menu lives in this one file. Edit here, nothing else.
+   Each drink carries honest flags so nobody mistakes a sample for a confirmed item:
+   src:   "seasonal"  = name and flavors came from the Everest brief (availability NOT confirmed by the owner)
+          "sample"    = placeholder drink for a category so the demo is complete (NOT a real Everest item)
+   price: always a demo ESTIMATE until the owner confirms (priceNote).
+   look:  "photo"   = AI concept render (not an Everest photo), file in img/
+          "concept" = drawn live by cup.js from the colors below
+   Nothing here states calories, protein, caffeine or health claims. Do not add any without the owner. */
+window.EV = {
+  shop: {
+    name: "Everest Nutrition",
+    tag: "Sip Well. Live Well.",
+    addr: "1117 16th Ave, Monroe, WI 53566",
+    phone: "608-426-6743",
+    tel: "+16084266743",
+    email: "everestnutrition316@gmail.com",
+    site: "https://everestnutritionmonroe.com/",
+    fb: "https://www.facebook.com/everestnutrition/",
+    map: "https://www.google.com/maps/search/?api=1&query=1117+16th+Ave+Monroe+WI+53566",
+    hours: null /* NOT verified. Ask the owner, then fill in as [["Mon","6:30 AM","5:00 PM"], ...] */
+  },
+  cats: [
+    { id: "teas",   name: "Energizing Teas",   a: "#ff4fa3", b: "#7a2cff", bg: ["#1a0b3d", "#3a1170", "#ff4fa3"], line: "Loaded herbal teas, over ice." },
+    { id: "lit",    name: "Lit-Teas",          a: "#b6ff3b", b: "#19c3ff", bg: ["#071f2e", "#0c4a63", "#b6ff3b"], line: "The big, bright ones." },
+    { id: "shakes", name: "Protein Shakes",    a: "#ff8a1f", b: "#ff2e7a", bg: ["#2a0d1c", "#6b1b3f", "#ff8a1f"], line: "Meal replacement shakes, thick and cold." },
+    { id: "sodas",  name: "Dirty Sodas",       a: "#2ec5ff", b: "#ff4fa3", bg: ["#0a1038", "#1f2f8f", "#2ec5ff"], line: "Soda, flavor shots and cream." },
+    { id: "coffee", name: "Protein Coffee",    a: "#ffb35a", b: "#8a4b1f", bg: ["#1d1008", "#4a2a14", "#ffb35a"], line: "Coffee with a shake in it." },
+    { id: "boba",   name: "Boba Teas",         a: "#d98bff", b: "#ff6fb1", bg: ["#220a3a", "#5a1c86", "#d98bff"], line: "Tea with tapioca pearls." },
+    { id: "kids",   name: "Kids' Drinks",      a: "#b6ff3b", b: "#ffd23a", bg: ["#0a2a22", "#146b4b", "#b6ff3b"], line: "Smaller drinks for smaller hands." },
+    { id: "aloe",   name: "Aloe Drinks",       a: "#6cf2c2", b: "#19c3ff", bg: ["#06242b", "#0a5a63", "#6cf2c2"], line: "Light and cooling." },
+    { id: "pre",    name: "Pre-Workout",       a: "#ff5a2e", b: "#ffd23a", bg: ["#2a0a08", "#7a1f10", "#ff5a2e"], line: "Before you move." },
+    { id: "post",   name: "Post-Workout",      a: "#3aa0ff", b: "#9b5cff", bg: ["#081030", "#1c2d86", "#3aa0ff"], line: "After you move." }
+  ],
+  /* demo estimate prices by category (dollars) */
+  est: { teas: 7, lit: 9, shakes: 8, sodas: 6, coffee: 7, boba: 7.5, kids: 4, aloe: 5, pre: 7, post: 8 },
+  /* add-ons are sample configs until the owner confirms real options */
+  addons: [
+    { id: "boba",    name: "Add boba",     price: 1 },
+    { id: "collagen",name: "Add collagen", price: 2 }
+  ],
+  sizes: [
+    { id: "s", name: "Regular", add: 0 },
+    { id: "m", name: "Large", add: 1 },
+    { id: "l", name: "Extra large", add: 2 }
+  ],
+  ice: ["Regular ice", "Light ice", "No ice"],
+  /* c = liquid colors top to bottom, cream = swirl, fruit = garnish pieces, boba = pearls */
+  drinks: [
+    /* Dirty sodas (seasonal list from the brief). AI concept photos. */
+    { id: "fresh-start", cat: "sodas", name: "Fresh Start", flavors: "Cherry, pineapple", src: "seasonal", look: "photo", img: "img/fresh-start.webp", c: ["#b3122f", "#7a0b2a"], fruit: ["cherry", "pineapple"] },
+    { id: "raspberry-rain", cat: "sodas", name: "Raspberry Rain", flavors: "Raspberry, pink Starburst", src: "seasonal", look: "photo", img: "img/raspberry-rain.webp", c: ["#ff5a9a", "#d81b60"], cream: true, fruit: ["raspberry"] },
+    { id: "citrus-bloom", cat: "sodas", name: "Citrus Bloom", flavors: "Strawberry, orange", src: "seasonal", look: "photo", img: "img/citrus-bloom.webp", c: ["#ff9a2e", "#e0282f"], fruit: ["orange", "strawberry"] },
+    { id: "sunshine-sips", cat: "sodas", name: "Sunshine Sips", flavors: "Gummy worm, mango", src: "seasonal", look: "photo", img: "img/sunshine-sips.webp", c: ["#ffd23a", "#ffb000"], fruit: ["mango"] },
+    { id: "spring-splash", cat: "sodas", name: "Spring Splash", flavors: "Blackberry, blue raspberry, watermelon", src: "seasonal", look: "photo", img: "img/spring-splash.webp", c: ["#3b0f4a", "#19a7ff", "#ff6fa0"], fruit: ["blackberry", "watermelon"] },
+    { id: "coco-lime-cooler", cat: "sodas", name: "Coco-Lime Cooler", flavors: "Lime, coconut, cola", src: "seasonal", look: "photo", img: "img/coco-lime-cooler.webp", c: ["#2b140c", "#4a2415"], cream: true, fruit: ["lime"] },
+    /* Protein shakes (seasonal list from the brief) */
+    { id: "cadbury-egg", cat: "shakes", name: "Cadbury Egg", flavors: "Chocolate, marshmallow", src: "seasonal", look: "concept", c: ["#5a3020", "#3a1d12"], cream: true, top: "whip" },
+    { id: "reeses", cat: "shakes", name: "Reese's", flavors: "Peanut butter, chocolate", src: "seasonal", look: "concept", c: ["#a8693a", "#4a2a18"], top: "whip" },
+    { id: "banana-fresa", cat: "shakes", name: "Banana Fresa", flavors: "Banana, strawberry", src: "seasonal", look: "concept", c: ["#ffe9a8", "#ff8fa8"], fruit: ["strawberry", "banana"] },
+    { id: "caramel-nut-roll", cat: "shakes", name: "Caramel Nut Roll", flavors: "Caramel, nut", src: "seasonal", look: "concept", c: ["#d89a4a", "#8a5a2a"], top: "whip" },
+    /* Energizing teas (seasonal list from the brief) */
+    { id: "tulip-twist", cat: "teas", name: "Tulip Twist", flavors: "Peach, strawberry", src: "seasonal", look: "concept", c: ["#ffb07a", "#ff4f7a"], fruit: ["strawberry", "orange"] },
+    { id: "jelly-bean", cat: "teas", name: "Jelly Bean", flavors: "Grape, strawberry, kiwi", src: "seasonal", look: "concept", c: ["#7a3cff", "#ff4f8a", "#6adf4a"], fruit: ["kiwi", "strawberry"] },
+    { id: "bunny-hop", cat: "teas", name: "Bunny Hop", flavors: "Blue Jolly, watermelon", src: "seasonal", look: "concept", c: ["#2ec5ff", "#ff5a8a"], fruit: ["watermelon"] },
+    { id: "easter-elixir", cat: "teas", name: "Easter Elixir", flavors: "Blue Blast, pink Starburst", src: "seasonal", look: "concept", c: ["#3a7bff", "#ff6fb1"] },
+    { id: "cottontail-cooler", cat: "teas", name: "Cottontail Cooler", flavors: "Raspberry, cucumber, lime", src: "seasonal", look: "concept", c: ["#ff7aa0", "#b8f08a"], fruit: ["raspberry", "lime"] },
+    { id: "grape-sucker", cat: "teas", name: "Grape Sucker", flavors: "Grape", src: "seasonal", look: "concept", c: ["#8a3cff", "#4a1a9a"], fruit: ["grape"] },
+    /* Sample drinks so every category is complete (NOT confirmed Everest items) */
+    { id: "lit-sunrise", cat: "lit", name: "Sunrise Lit-Tea", flavors: "Sample: orange, peach, raspberry", src: "sample", look: "concept", c: ["#ffb02e", "#ff4f6a", "#b8174a"], fruit: ["orange"] },
+    { id: "lit-lagoon", cat: "lit", name: "Lagoon Lit-Tea", flavors: "Sample: blue raspberry, lemon, lime", src: "sample", look: "concept", c: ["#b6ff3b", "#19c3ff", "#2a5cff"], fruit: ["lime"] },
+    { id: "protein-coffee", cat: "coffee", name: "Protein Coffee", flavors: "Sample: coffee, vanilla shake", src: "sample", look: "concept", c: ["#e8c79a", "#5a331a"], cream: true, top: "whip" },
+    { id: "mocha-coffee", cat: "coffee", name: "Mocha Protein Coffee", flavors: "Sample: coffee, chocolate shake", src: "sample", look: "concept", c: ["#8a5a3a", "#2a140c"], cream: true },
+    { id: "boba-blast", cat: "boba", name: "Boba Blast", flavors: "Sample: fruit tea, tapioca pearls", src: "sample", look: "concept", c: ["#ff7ac0", "#b25cff"], boba: true },
+    { id: "taro-boba", cat: "boba", name: "Taro Milk Boba", flavors: "Sample: taro, milk tea, pearls", src: "sample", look: "concept", c: ["#d9b3ff", "#9a6adf"], boba: true, cream: true },
+    { id: "kids-fuel", cat: "kids", name: "Kids Fuel", flavors: "Sample: berry, small size", src: "sample", look: "concept", c: ["#ff7aa0", "#7a5cff"], fruit: ["strawberry"] },
+    { id: "kids-sunny", cat: "kids", name: "Sunny Kids Cooler", flavors: "Sample: mango, orange, small size", src: "sample", look: "concept", c: ["#ffd23a", "#ff8a2e"], fruit: ["orange"] },
+    { id: "aloe-cool", cat: "aloe", name: "Cucumber Aloe", flavors: "Sample: aloe, cucumber, lime", src: "sample", look: "concept", c: ["#b8f5d6", "#6cf2c2"], fruit: ["lime"] },
+    { id: "aloe-berry", cat: "aloe", name: "Berry Aloe", flavors: "Sample: aloe, mixed berry", src: "sample", look: "concept", c: ["#ff9ac0", "#9fe8ff"], fruit: ["raspberry"] },
+    { id: "pre-spark", cat: "pre", name: "Spark Pre-Workout", flavors: "Sample: tropical punch", src: "sample", look: "concept", c: ["#ff5a2e", "#ffb02e"], fruit: ["orange"] },
+    { id: "pre-peak", cat: "pre", name: "Peak Pre-Workout", flavors: "Sample: blue raspberry", src: "sample", look: "concept", c: ["#19a7ff", "#7a3cff"] },
+    { id: "post-recover", cat: "post", name: "Recover Shake", flavors: "Sample: vanilla, banana", src: "sample", look: "concept", c: ["#fff0c0", "#ffd78a"], fruit: ["banana"], top: "whip" },
+    { id: "post-berry", cat: "post", name: "Berry Recover", flavors: "Sample: mixed berry", src: "sample", look: "concept", c: ["#ff7aa0", "#8a3c9a"], fruit: ["strawberry", "blackberry"] }
+  ]
+};
+EV.drinks.forEach(function (d) { d.price = EV.est[d.cat]; d.priceNote = "estimate"; });
