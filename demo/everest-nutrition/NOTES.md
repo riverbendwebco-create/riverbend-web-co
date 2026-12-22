@@ -25,4 +25,4 @@ Reviews, owner name and hours are placeholders until the shop confirms them.
 Staff see Received, tap "Ready in N min" (5 to 45 in 5s) to give the customer a time, then tap Done. The customer tracker shows Order received, Being made (with the time), Done.
 
 ## Marketing page
-/demo/everest-nutrition/marketing/ shows the same website, social and add-on prices as the Monk's marketing plan (Agreement 3.1 pricing, from MK_WEB_V3/MK_SOCIAL/MK in tools/demo_template.js). The online ordering add-on is left out because ordering is included with every website plan. Keep prices in step with demo_template.js.
+/demo/everest-nutrition/marketing/ uses the Everest theme and the same prices as the Monk's marketing plan: Starter deal ($169 a month, or $200 down then $140 a month, was $249 and $999 then $149), "The rest of December is free." note, other prices from MK_WEB_V3/MK_SOCIAL/MK in tools/demo_template.js. The online ordering add-on is left out because ordering is included with every website plan.
