@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Everest Nutrition | Website demo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Private demo website with online ordering for Everest Nutrition in Monroe, Wisconsin. Built by Riverbend Web Co.">
+<meta name="theme-color" content="#0b0a24">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="fonts/manrope-latin-700-normal.woff2" crossorigin>
+</head>
+<body>
+<div class="demo-bar">Private demo by Riverbend Web Co. Not connected to the real shop.</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Everest Nutrition, top of page"><img src="img/logo.webp" alt="Everest Nutrition logo" width="46" height="46"><span>Everest Nutrition</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#menu" class="hide-m">Menu</a>
+    <a href="#gifts" class="hide-m">Gifts</a>
+    <a href="#visit" class="hide-m">Visit</a>
+    <button type="button" id="trackBtn">Track order</button>
+    <button type="button" class="cartbtn" id="cartBtn" aria-label="Open your order">Order ahead <b id="cartN">0</b></button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="stage" id="stage" aria-label="A drink being made">
+  <div class="pin">
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div class="copy c0" id="c0">
+      <img class="logo" src="img/logo.webp" alt="Everest Nutrition logo">
+      <h1>Fuel Your Day. Find Your Flavor.</h1>
+      <p>Healthy drinks in Monroe, Wisconsin. Teas, shakes, coffee and boba, ready for pickup.</p>
+      <div class="row"><a class="btn pri" href="#menu">Explore the menu</a><button class="btn ghost" type="button" data-open-cart>Order ahead</button></div>
+    </div>
+    <div class="copy cap" id="cap"><h2 id="capH"></h2><p id="capP"></p></div>
+    <div class="steps" id="steps" aria-hidden="true"><span>Cup</span><span>Ice</span><span>Pour</span><span>Fruit</span><span>Boba</span><span>Lid and straw</span><span>Ready</span></div>
+    <div class="copy cta-end" id="ctaEnd"><div class="row"><a class="btn pri" href="#menu">Pick your drink</a><button class="btn ghost" type="button" data-open-cart>Order ahead</button></div></div>
+    <div class="hint" id="hint">Scroll to watch a drink get made</div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="menuH">
+  <div class="bgA"></div><div class="bgB"></div>
+  <div class="wrap">
+    <h2 id="menuH">Our menu</h2>
+    <p class="sub">Fuel your day. Find your flavor.</p>
+    <div class="wait" id="wait"></div>
+    <div class="cats" id="cats" role="group" aria-label="Drink categories"></div>
+    <p class="catline" id="catline"></p>
+    <div class="grid" id="grid"></div>
+    <p class="note">Drink pictures are concept renders made for this demo, not photos of Everest drinks. "Seasonal" names and flavors come from the shop's current list and are not confirmed for ordering. "Sample" drinks only fill out a category. Prices are demo estimates until the owner confirms them.</p>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>A healthy drink shop in the heart of Monroe</h2>
+      <p>Everest Nutrition is a community hub built on encouragement, wellness and personal growth. It is a welcoming place to work toward your nutrition goals and feel supported along the way.</p>
+      <p>The shop serves energizing herbal teas, flavorful boba, rich coffee and meal replacement shakes, plus gift baskets and one-on-one health support.</p>
+    </div>
+    <div class="panel">
+      <h3>Order ahead</h3>
+      <p>The shop already takes call-in and pick-up orders. This demo shows how the same thing could work online: pick a drink, choose a pickup time and watch it move from received to ready.</p>
+      <button class="btn pri" type="button" data-open-cart>Start an order</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="gifts">
+  <div class="wrap two">
+    <div>
+      <h2>Gift certificates and baskets</h2>
+      <p>Everest Nutrition offers thoughtful gift baskets. Call the shop to put one together for someone.</p>
+      <a class="btn ghost" href="tel:+16084266743">Call 608-426-6743</a>
+    </div>
+    <div class="panel"><h3>Coming with the real site</h3><p>Online gift certificate purchase and a basket builder can be added once the owner confirms what is offered and how it is priced.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="visit">
+  <div class="wrap two">
+    <div>
+      <h2>Visit us</h2>
+      <p>1117 16th Ave<br>Monroe, WI 53566</p>
+      <p><a href="tel:+16084266743">608-426-6743</a><br><a href="mailto:everestnutrition316@gmail.com">everestnutrition316@gmail.com</a></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=1117+16th+Ave+Monroe+WI+53566" target="_blank" rel="noopener">Get directions</a><a class="btn ghost" href="https://www.facebook.com/everestnutrition/" target="_blank" rel="noopener">Facebook</a><a class="btn ghost" href="https://everestnutritionmonroe.com/" target="_blank" rel="noopener">Current website</a></div>
+    </div>
+    <div class="panel"><h3>Hours</h3><p>Hours will be added here once the owner confirms them. Until then, please call the shop.</p></div>
+  </div>
+</section>
+</main>
+<footer>Everest Nutrition, Monroe, WI. Demo website by Riverbend Web Co. The Everest name and logo belong to Everest Nutrition. <a href="staff/">Staff screen (demo)</a></footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="sheet drawer" id="cart" aria-label="Your order" aria-hidden="true">
+  <button class="x" type="button" data-close aria-label="Close">&times;</button>
+  <h2 style="font-size:32px;margin-bottom:6px">Your order</h2>
+  <p style="color:var(--mute);font-size:14px">Pickup at 1117 16th Ave. Pay at pickup.</p>
+  <div id="lines"></div>
+  <div id="cartFoot"></div>
+</aside>
+
+<div class="sheet modal" id="cz" role="dialog" aria-modal="true" aria-label="Customize your drink" aria-hidden="true">
+  <button class="x" type="button" data-close aria-label="Close">&times;</button>
+  <div class="cz"><div class="pic" id="czPic"></div><form id="czForm"></form></div>
+</div>
+
+<div class="sheet modal" id="trk" role="dialog" aria-modal="true" aria-label="Track your order" aria-hidden="true" style="width:min(560px,94vw)">
+  <button class="x" type="button" data-close aria-label="Close">&times;</button>
+  <div id="trkBody" style="padding:26px 24px"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="menu.js"></script>
+<script src="store.js"></script>
+<script src="cup.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
