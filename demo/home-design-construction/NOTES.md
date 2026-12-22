@@ -32,3 +32,6 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 
 ## Timber frame assembly (scene.js, section 6b)
 - The framing is now built from individual 3D lumber pieces using the same flying system as the exterior (about 500 pieces: bottom and double top plates, studs, king and cripple studs, headers, sills, interior partition studs, floor joists, beams, rafters, ridge and edge boards). Window and door openings come from the house model. Order overlaps in waves, t 7.0 to 8.4; the old procedural framing drawing was removed so the frame is only built once, then the framing render crossfades under the pieces (8.9-9.5).
+
+## Journey list (#jny)
+- Ten steps (walk the land, draw the plan, model the home, pour the foundation, frame, close in, stone/wood/glass, roof and trim, step inside, live in it) shown as a list at the top left. The current step is bright with a one-line explanation, finished steps dim, upcoming steps stay faint. On phones only the current step shows. Times are in JNY in site.js.

@@ -102,6 +102,31 @@ function feather(el,p){
 }
 function zoom(el,sc2,x){el.firstElementChild.style.transform='scale('+sc2.toFixed(4)+')'+(x?' translateX('+x.toFixed(2)+'%)':'')}
 
+
+/* the whole journey as a lit list: current step bright and explained, finished steps dimmed, coming steps faint */
+var JNY=[
+ [.9,'Walk the land','We survey the lot, stake the corners and mark exactly where the home will sit.'],
+ [2.0,'Draw the plan','Rooms, walls and measurements are laid out on the ground before anything is built.'],
+ [3.2,'Model the home','The plan rises into a 3D model so every wall, window and roofline is checked first.'],
+ [5.3,'Pour the foundation','The ground is graded, the trench is cut and a level concrete slab is poured.'],
+ [7.0,'Frame the structure','Studs, plates, joists and rafters go up piece by piece to form the skeleton.'],
+ [9.7,'Close in the walls','Sheathing wraps the frame so the house is sealed against weather.'],
+ [10.5,'Add stone, wood and glass','Stone courses, oak siding, window frames and glass lock into place.'],
+ [11.6,'Finish the roof and trim','Roof edges and trim go on, and the exterior is complete.'],
+ [13.3,'Step inside','You reach the front door and walk into the finished home.'],
+ [16.6,'Live in it','Every room is shaped around light, stone and wood.']
+];
+var jny=$('#jny'),jl=$('#jnyList'),jli=[],jcur=-2;
+JNY.forEach(function(s,i){var li=document.createElement('li');
+  li.innerHTML='<span class="hd"><span class="sn">'+(i+1)+'</span><span>'+s[1]+'</span></span><span class="ds">'+s[2]+'</span>';jl.appendChild(li);jli.push(li)});
+function journey(t){
+  var k=-1;for(var i=0;i<JNY.length;i++){if(t>=JNY[i][0])k=i}
+  var vis=t>.85&&t<TOTAL-.4;
+  if(jny.classList.contains('on')!==vis)jny.classList.toggle('on',vis);
+  if(k===jcur)return;jcur=k;
+  jli.forEach(function(li,i){li.className=i===k?'on':(i<k?'done':'')});
+}
+
 var cur=0,target=0,lastT=-1;
 function read(){var t=(window.pageYOffset-stageTop())/unit;return t<0?0:t>TOTAL?TOTAL:t}
 var activeRail=-1;
@@ -125,7 +150,7 @@ function camera(t){
 }
 
 function render(t){
-  camera(t);
+  camera(t);journey(t);
   if(t!==lastT){
     lastT=t;
     if(t>.8&&t<12.9){sctx.setTransform(SK,0,0,SK,0,0);HDC.draw(sctx,t)}
