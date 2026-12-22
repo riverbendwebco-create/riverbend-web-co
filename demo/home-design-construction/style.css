@@ -158,3 +158,20 @@ html.flat .fb{display:block}
   .veil{background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.5) 45%,rgba(0,0,0,.1) 75%)}
 }
 @media (prefers-reduced-motion:reduce){.scroll span{animation:none}.pc img{transition:none}}
+
+.jny{position:absolute;left:var(--pad);top:84px;width:min(300px,32vw);z-index:6;pointer-events:none;opacity:0;transition:opacity .5s;padding:14px 40px 14px 0;background:linear-gradient(to right,rgba(6,6,5,.5) 0,rgba(6,6,5,.32) 70%,rgba(6,6,5,0) 100%)}
+.jny.on{opacity:1}
+.jny ol{list-style:none;margin:0;padding:0}
+.jny li{display:block;padding:2px 0;color:#fff;opacity:.24;transition:opacity .6s ease}
+.jny li.done{opacity:.5}
+.jny li.on{opacity:1}
+.jny .hd{display:flex;gap:12px;align-items:baseline;font-weight:600;font-size:14px;line-height:1.25;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.jny .sn{min-width:18px;font-weight:500;font-size:13px;opacity:.8}
+.jny .ds{display:block;max-height:0;overflow:hidden;opacity:0;margin:0 0 0 30px;font-size:14px;line-height:1.45;font-weight:400;text-shadow:0 1px 10px rgba(0,0,0,.7);transition:max-height .6s ease,opacity .6s ease,margin .6s ease}
+.jny li.on .ds{max-height:90px;opacity:.95;margin-top:2px;margin-bottom:4px}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .jny{top:66px;width:auto;right:var(--pad);padding:8px 12px 8px 0;background:linear-gradient(to bottom,rgba(6,6,5,.55),rgba(6,6,5,0))}
+  .jny li{display:none}.jny li.on{display:block}
+  .jny .ds{margin-left:30px}
+}
+@media (prefers-reduced-motion:reduce){.jny,.jny li,.jny .ds{transition:none}}
