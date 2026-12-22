@@ -181,9 +181,33 @@ function onScroll(){
 window.addEventListener('scroll',onScroll,{passive:true});
 document.addEventListener('keydown',function(e){
   if(reduce||overlay()||e.altKey||e.ctrlKey||e.metaKey)return;var tg=e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg))return;
-  var k=e.key,d=0;if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!/BUTTON|A/.test(tg)))d=1;else if(k==='ArrowUp'||k==='PageUp')d=-1;else return;
+  var k=e.key,d=0;if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!/BUTTON|A/.test(tg)))d=1;else if(k==='ArrowUp'||k==='PageUp')d=-1;else if(k==='ArrowRight'||k==='ArrowLeft'){if(e.target.closest&&e.target.closest('#track,#mtabs'))return;d=k==='ArrowRight'?1:-1}else return;
   e.preventDefault();if(tw)return;anchor=clamp(nearest()+d,0,ROOMS.length-1);tweenTo(stopY(anchor),800)
 });
+
+
+/* sideways input: trackpad side-scroll and touch swipe move one room, same as scrolling down */
+function hScroller(t){while(t&&t!==document.body){if(t.nodeType===1){var o=getComputedStyle(t).overflowX;if((o==='auto'||o==='scroll')&&t.scrollWidth>t.clientWidth+2)return t}t=t.parentNode}return null}
+function atEdge(el,d){return d>0?el.scrollLeft+el.clientWidth>=el.scrollWidth-2:el.scrollLeft<=1}
+function step(d){if(tw)return;anchor=clamp(nearest()+d,0,ROOMS.length-1);tweenTo(stopY(anchor),800)}
+var hLast=0,hLock=false,hDone=0;
+window.addEventListener('wheel',function(e){
+  if(reduce||overlay())return;
+  var ax=Math.abs(e.deltaX),ay=Math.abs(e.deltaY);if(ax<4||ax<=ay)return;
+  var d=e.deltaX>0?1:-1,sc=hScroller(e.target);
+  if(sc&&!atEdge(sc,d))return;
+  e.preventDefault();
+  var now=performance.now();if(now-hLast>250&&now-hDone>250)hLock=false;hLast=now;
+  if(hLock||tw)return;hLock=true;hDone=now+800;step(d)
+},{passive:false});
+var tx=0,ty=0,tOk=false,tSc=null,tSl=0;
+document.addEventListener('touchstart',function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY;tOk=e.touches.length===1&&!reduce&&!overlay();tSc=hScroller(e.target);tSl=tSc?tSc.scrollLeft:0},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(!tOk)return;tOk=false;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+  if(Math.abs(dx)<=55||Math.abs(dx)<=Math.abs(dy)*1.5)return;
+  var d=dx<0?1:-1;if(tSc&&!(Math.abs(tSc.scrollLeft-tSl)<2&&atEdge(tSc,d)))return;
+  step(d)
+},{passive:true});
 
 /* init */
 function init(){
