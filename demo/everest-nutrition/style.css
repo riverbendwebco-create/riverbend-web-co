@@ -346,3 +346,9 @@ section{scroll-margin-top:84px}
   .card .btns .add:only-child{grid-column:1/-1}
   .card h3{font-size:20px}
 }
+
+.owner{padding:0;overflow:hidden}
+.owner img{width:100%;max-height:460px;object-fit:cover;object-position:50% 30%}
+.owner .ob{padding:22px 24px 26px}
+.owner .oname{font-size:30px;font-weight:700;color:#fff;letter-spacing:-.02em;margin:0 0 8px}
+@media (max-width:900px){.owner img{max-height:none;height:auto}}
