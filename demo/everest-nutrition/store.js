@@ -29,7 +29,8 @@
       var d = EV.drinks.filter(function (x) { return x.id === line.id; })[0]; if (!d) return 0;
       var sz = EV.sizes.filter(function (x) { return x.id === line.size; })[0] || EV.sizes[0];
       var add = (line.addons || []).reduce(function (a, id) { var ao = EV.addons.filter(function (x) { return x.id === id; })[0]; return a + (ao ? ao.price : 0); }, 0);
-      return Math.round((d.price + sz.add + add) * 100) / 100;
+      var sh = (line.shots || []).slice(0, 2).reduce(function (a, id) { var o = EV.shots.filter(function (x) { return x.id === id; })[0]; return a + (o ? o.price : 0); }, 0);
+      return Math.round((d.price + sz.add + add + sh) * 100) / 100;
     },
     place: function (cust, lines, when) {
       var s = S.settings(); if (s.paused) return { error: "Online ordering is paused right now." };
@@ -41,7 +42,7 @@
       if (dup) return { order: dup };
       for (var i = 0; i < lines.length; i++) { if (s.soldOut[lines[i].id]) return { error: lines[i].name + " just sold out." }; }
       var n = (read("ev_demo_seq_v1", 100) || 100) + 1; write("ev_demo_seq_v1", n);
-      var total = 0; var items = lines.map(function (l) { var p = S.price(l); total += p * l.qty; return { id: l.id, name: l.name, size: l.size, ice: l.ice, addons: l.addons || [], note: l.note || "", qty: l.qty, each: p }; });
+      var total = 0; var items = lines.map(function (l) { var p = S.price(l); total += p * l.qty; return { id: l.id, name: l.name, size: l.size, ice: l.ice, shots: (l.shots || []).slice(0, 2), addons: l.addons || [], note: l.note || "", qty: l.qty, each: p }; });
       var o = { id: "EV-" + n, sig: sig, demo: true, name: cust.name, phone: cust.phone, items: items, total: Math.round(total * 100) / 100, note: cust.note || "", when: when, pay: "Pay at pickup", status: "received", at: Date.now(), eta: null, prep: null, log: [{ s: "received", t: Date.now() }] };
       all.unshift(o); write(KO, all); S.setLast(o.id); emit(); return { order: o };
     },
