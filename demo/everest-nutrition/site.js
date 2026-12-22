@@ -249,7 +249,11 @@
     var t = $("#rvtrack"), cards = EV.proof.map(function (p) { return '<div class="rv"><b>' + esc(p.big) + '</b><span>' + esc(p.small) + '</span><small>' + esc(p.src) + '</small></div>'; }).concat(EV.quotes.map(function (q) { return '<div class="rv q"><span>&ldquo;' + esc(q.text) + '&rdquo;</span><small>' + esc(q.name) + '</small></div>'; })), pics = ["tulip-twist", "reeses", "spring-splash", "caramel-nut-roll", "citrus-bloom"].map(function (id) { return '<div class="rv ph"><img src="' + drink(id).img + '" alt="" loading="lazy" width="200" height="250"></div>'; }), all = [];
     cards.forEach(function (c, i) { all.push(c); if (pics[i]) all.push(pics[i]); });
     var h = all.join(""); t.innerHTML = h + h.replace(/<img /g, '<img aria-hidden="true" ');
-    var pb = $("#rvpause"); pb.addEventListener("click", function () { var p = t.classList.toggle("paused"); pb.textContent = p ? "Play" : "Pause"; pb.setAttribute("aria-pressed", p); });
+    var pb = $("#rvpause"), paused = false, hover = false, x = 0, last = 0, wrap = t.parentNode;
+    pb.addEventListener("click", function () { paused = !paused; pb.textContent = paused ? "Play" : "Pause"; pb.setAttribute("aria-pressed", paused); });
+    wrap.addEventListener("mouseenter", function () { hover = true; }); wrap.addEventListener("mouseleave", function () { hover = false; });
+    function tick(n) { var dt = Math.min(.05, (n - (last || n)) / 1000); last = n; if (!paused && !hover) { var half = t.scrollWidth / 2; x += 40 * dt; if (x >= half) x -= half; t.style.transform = "translate3d(" + (-x) + "px,0,0)"; } requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
   }
   function initReveal() {
     if (reduce || !("IntersectionObserver" in window)) return;
