@@ -111,7 +111,7 @@
   function paintSum() {
     var h = rows().map(function (x, i) { return '<div class="r"><span>' + esc(x[0]) + '</span><b>' + (i ? "+" : "") + money(x[1]) + '</b></div>'; }).join("");
     if (B.qty > 1) h += '<div class="r"><span>Quantity</span><b>x ' + B.qty + '</b></div>';
-    h += '<div class="t r"><span>Total</span><b>' + money(total()) + '</b></div>'; el.sum.innerHTML = h; animNum(total());
+    h += '<div class="t r"><span>Total</span><b>' + money(total()) + '</b></div>'; el.sum.innerHTML = h; el.sum.classList.toggle("s0", B.step === 0); animNum(total());
   }
   /* box of the cup inside the picture */
   function setBox() { var b = B.d.box; var t = el.tint; t.style.left = b[0] * 100 + "%"; t.style.top = b[1] * 100 + "%"; t.style.width = (b[2] - b[0]) * 100 + "%"; t.style.height = (b[3] - b[1]) * 100 + "%"; var rg = $(".ring", el.cw); rg.style.left = (b[0] - .02) * 100 + "%"; rg.style.top = (b[1] - .06) * 100 + "%"; rg.style.width = (b[2] - b[0] + .04) * 100 + "%"; rg.style.height = "9%"; sizeCv(); }
@@ -190,10 +190,10 @@
     }
   }
   /* panels */
-  function chips() { return '<div class="mini" role="group" aria-label="Category">' + EV.cats.map(function (c) { return '<button type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === B.cat) + '">' + esc(c.name) + '</button>'; }).join("") + '</div>'; }
+  function chips() { return '<div class="mini" role="group" aria-label="Category">' + EV.cats.map(function (c) { return '<button type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === B.cat) + '"><span class="lg">' + esc(c.name) + '</span><span class="sh">' + esc(c.short) + '</span></button>'; }).join("") + '</div>'; }
   function panel() {
     var p = el.panel, s = B.step, h = "", out = !!EVS.settings().soldOut[B.d.id];
-    if (s === 0) h = '<h3>Pick your drink</h3><p class="hint">Start with a category, then choose a drink.</p>' + chips() + '<div class="pick">' + EV.drinks.filter(function (d) { return d.cat === B.cat; }).map(function (d) { return '<button type="button" data-d="' + d.id + '" aria-pressed="' + (d.id === B.d.id) + '"><img src="' + d.img + '" alt="" loading="lazy" width="120" height="150"><span>' + esc(d.name) + '</span></button>'; }).join("") + '</div>';
+    if (s === 0) h = '<h3 class="t0">Pick your drink</h3><p class="hint t0">Start with a category, then choose a drink.</p>' + chips() + '<div class="pick">' + EV.drinks.filter(function (d) { return d.cat === B.cat; }).map(function (d) { return '<button type="button" data-d="' + d.id + '" aria-pressed="' + (d.id === B.d.id) + '"><img src="' + d.img + '" alt="" loading="lazy" width="120" height="150"><span>' + esc(d.name) + '</span></button>'; }).join("") + '</div>';
     if (s === 1) h = '<h3>Choose a size</h3><p class="hint">The cup grows as you go up.</p><div class="sw-opts">' + EV.sizes.map(function (z) { return '<label><input type="radio" name="sz" value="' + z.id + '"' + (B.size === z.id ? " checked" : "") + '><span>' + z.name + ' <small>' + (z.add ? "+" + money(z.add) : "included") + '</small></span></label>'; }).join("") + '</div>';
     if (s === 2) h = '<h3>Add flavor shots</h3><p class="hint">Up to two. Watch the color pour into the cup.</p><div class="sw-opts">' + EV.shots.map(function (o) { var on = B.shots.indexOf(o.id) > -1; return '<label><input type="checkbox" name="sh" value="' + o.id + '"' + (on ? " checked" : "") + (!on && B.shots.length >= 2 ? " disabled" : "") + '><span><i style="background:' + o.c + '"></i>' + o.name + ' <small>+' + money(o.price) + '</small></span></label>'; }).join("") + '</div>';
     if (s === 3) h = '<h3>How much ice?</h3><p class="hint">Cubes drop in to match.</p><div class="sw-opts">' + EV.ice.map(function (z) { return '<label><input type="radio" name="ic" value="' + z + '"' + (B.ice === z ? " checked" : "") + '><span>' + z + '</span></label>'; }).join("") + '</div>';
@@ -205,7 +205,7 @@
     el.next.textContent = s === 5 ? (B.edit ? "Save changes" : "Add to order") : "Next: " + STEPS[s + 1]; el.next.disabled = s === 5 && out;
     el.skip.style.display = s === 5 ? "none" : "";
   }
-  function go(n, quiet) { B.step = Math.max(0, Math.min(5, n)); panel(); paintAll(); if (B.step === 5 && !quiet) snap(); }
+  function go(n, quiet) { B.step = Math.max(0, Math.min(5, n)); panel(); paintAll(); paintSum(); if (B.step === 5 && !quiet) snap(); }
   function finish() {
     if (EVS.settings().soldOut[B.d.id]) { toast(B.d.name + " just sold out."); return; }
     var l = bLine(); l.note = B.note.trim();
@@ -223,7 +223,7 @@
   function buildRefresh() { if (B.d) { panel(); } }
   function initBuild() {
     el = { cw: $("#bcw"), img: $("#bimg"), tint: $("#btint"), cv: $("#bfx"), num: $("#bnum"), sum: $("#bsum"), panel: $("#bpanel"), reveal: $("#breveal"), back: $("#bback"), next: $("#bnext"), skip: $("#bskip") }; el.cx = el.cv.getContext("2d");
-    $("#bsteps").innerHTML = STEPS.map(function (n, i) { return '<button type="button" role="tab" aria-selected="false" data-s="' + i + '">' + (i + 1) + ". " + n + '</button>'; }).join("");
+    $("#bsteps").innerHTML = STEPS.map(function (n, i) { return '<button type="button" role="tab" aria-selected="false" data-s="' + i + '"><span class="nm">' + (i + 1) + ". </span>" + n + '</button>'; }).join("");
     $("#bsteps").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) go(+b.dataset.s); });
     el.back.addEventListener("click", function () { go(B.step - 1); }); el.next.addEventListener("click", function () { if (B.step === 5) finish(); else go(B.step + 1); }); el.skip.addEventListener("click", function () { go(5); });
     el.panel.addEventListener("click", function (e) {
@@ -244,6 +244,11 @@
     if ("ResizeObserver" in window) new ResizeObserver(function () { sizeCv(); }).observe($("#bst")); else window.addEventListener("resize", sizeCv);
     setDrink(drink("tulip-twist"), true); go(0, true); numNow = total(); el.num.textContent = money(numNow);
     $("#bimg").addEventListener("load", sizeCv);
+  }
+  function initReviews() {
+    var t = $("#rvtrack"), cards = EV.proof.map(function (p) { return '<div class="rv"><b>' + esc(p.big) + '</b><span>' + esc(p.small) + '</span><small>' + esc(p.src) + '</small></div>'; }).concat(EV.quotes.map(function (q) { return '<div class="rv q"><span>&ldquo;' + esc(q.text) + '&rdquo;</span><small>' + esc(q.name) + '</small></div>'; })), pics = ["tulip-twist", "reeses", "spring-splash", "caramel-nut-roll", "citrus-bloom"].map(function (id) { return '<div class="rv ph"><img src="' + drink(id).img + '" alt="" loading="lazy" width="200" height="250"></div>'; }), all = [];
+    cards.forEach(function (c, i) { all.push(c); if (pics[i]) all.push(pics[i]); });
+    var h = all.join(""); t.innerHTML = h + (reduce ? "" : h.replace(/<img /g, '<img aria-hidden="true" ')); if (reduce) t.parentNode.style.overflowX = "auto";
   }
   function initReveal() {
     if (reduce || !("IntersectionObserver" in window)) return;
@@ -272,6 +277,6 @@
   var soldSig = ""; function renderGrid_keep() { var s = JSON.stringify(EVS.settings().soldOut); if (s !== soldSig) { soldSig = s; renderGrid(); renderFeatured(); buildRefresh(); } }
 
   /* deep link: #track=EV-101 */
-  renderCats(); setTheme(cats[0], true); soldSig = JSON.stringify(EVS.settings().soldOut); renderGrid(); renderFeatured(); renderWait(); saveCart(); initBuild(); initReveal();
+  renderCats(); setTheme(cats[0], true); soldSig = JSON.stringify(EVS.settings().soldOut); renderGrid(); renderFeatured(); renderWait(); saveCart(); initBuild(); initReviews(); initReveal();
   if (/track=/.test(location.hash)) openTrk(location.hash.split("=")[1]);
 })();

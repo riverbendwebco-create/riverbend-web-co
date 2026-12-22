@@ -19,17 +19,26 @@ window.EV = {
     map: "https://www.google.com/maps/search/?api=1&query=1117+16th+Ave+Monroe+WI+53566",
     hours: null /* NOT verified. Ask the owner, then fill in as [["Mon","6:30 AM","5:00 PM"], ...] */
   },
+  /* Verified highlights for the reviews ribbon. Add real customer quotes to quotes[] only with the shop's okay: { name: "First name", text: "..." } */
+  proof: [
+    { big: "94%", small: "recommend Everest Nutrition", src: "Facebook, 22 reviews" },
+    { big: "22", small: "reviews on Facebook", src: "facebook.com/everestnutrition" },
+    { big: "1.6K", small: "followers on Facebook", src: "facebook.com/everestnutrition" },
+    { big: "Sip Well. Live Well.", small: "The shop's own slogan", src: "everestnutritionmonroe.com" },
+    { big: "Women owned", small: "In Monroe's Main Street Historic District", src: "The Monroe Times" }
+  ],
+  quotes: [],
   cats: [
-    { id: "teas",   name: "Energizing Teas",   a: "#ff4fa3", b: "#7a2cff", bg: ["#1a0b3d", "#3a1170", "#ff4fa3"], line: "Loaded herbal teas, over ice." },
-    { id: "lit",    name: "Lit-Teas",          a: "#b6ff3b", b: "#19c3ff", bg: ["#071f2e", "#0c4a63", "#b6ff3b"], line: "The big, bright ones." },
-    { id: "shakes", name: "Protein Shakes",    a: "#ff8a1f", b: "#ff2e7a", bg: ["#2a0d1c", "#6b1b3f", "#ff8a1f"], line: "Meal replacement shakes, thick and cold." },
-    { id: "sodas",  name: "Dirty Sodas",       a: "#2ec5ff", b: "#ff4fa3", bg: ["#0a1038", "#1f2f8f", "#2ec5ff"], line: "Soda, flavor shots and cream." },
-    { id: "coffee", name: "Protein Coffee",    a: "#ffb35a", b: "#8a4b1f", bg: ["#1d1008", "#4a2a14", "#ffb35a"], line: "Coffee with a shake in it." },
-    { id: "boba",   name: "Boba Teas",         a: "#d98bff", b: "#ff6fb1", bg: ["#220a3a", "#5a1c86", "#d98bff"], line: "Tea with tapioca pearls." },
-    { id: "kids",   name: "Kids' Drinks",      a: "#b6ff3b", b: "#ffd23a", bg: ["#0a2a22", "#146b4b", "#b6ff3b"], line: "Smaller drinks for smaller hands." },
-    { id: "aloe",   name: "Aloe Drinks",       a: "#6cf2c2", b: "#19c3ff", bg: ["#06242b", "#0a5a63", "#6cf2c2"], line: "Light and cooling." },
-    { id: "pre",    name: "Pre-Workout",       a: "#ff5a2e", b: "#ffd23a", bg: ["#2a0a08", "#7a1f10", "#ff5a2e"], line: "Before you move." },
-    { id: "post",   name: "Post-Workout",      a: "#3aa0ff", b: "#9b5cff", bg: ["#081030", "#1c2d86", "#3aa0ff"], line: "After you move." }
+    { id: "teas", short: "Teas",   name: "Energizing Teas",   a: "#ff4fa3", b: "#7a2cff", bg: ["#1a0b3d", "#3a1170", "#ff4fa3"], line: "Loaded herbal teas, over ice." },
+    { id: "lit", short: "Lit-Teas",    name: "Lit-Teas",          a: "#b6ff3b", b: "#19c3ff", bg: ["#071f2e", "#0c4a63", "#b6ff3b"], line: "The big, bright ones." },
+    { id: "shakes", short: "Shakes", name: "Protein Shakes",    a: "#ff8a1f", b: "#ff2e7a", bg: ["#2a0d1c", "#6b1b3f", "#ff8a1f"], line: "Meal replacement shakes, thick and cold." },
+    { id: "sodas", short: "Sodas",  name: "Dirty Sodas",       a: "#2ec5ff", b: "#ff4fa3", bg: ["#0a1038", "#1f2f8f", "#2ec5ff"], line: "Soda, flavor shots and cream." },
+    { id: "coffee", short: "Coffee", name: "Protein Coffee",    a: "#ffb35a", b: "#8a4b1f", bg: ["#1d1008", "#4a2a14", "#ffb35a"], line: "Coffee with a shake in it." },
+    { id: "boba", short: "Boba",   name: "Boba Teas",         a: "#d98bff", b: "#ff6fb1", bg: ["#220a3a", "#5a1c86", "#d98bff"], line: "Tea with tapioca pearls." },
+    { id: "kids", short: "Kids",   name: "Kids' Drinks",      a: "#b6ff3b", b: "#ffd23a", bg: ["#0a2a22", "#146b4b", "#b6ff3b"], line: "Smaller drinks for smaller hands." },
+    { id: "aloe", short: "Aloe",   name: "Aloe Drinks",       a: "#6cf2c2", b: "#19c3ff", bg: ["#06242b", "#0a5a63", "#6cf2c2"], line: "Light and cooling." },
+    { id: "pre", short: "Pre",    name: "Pre-Workout",       a: "#ff5a2e", b: "#ffd23a", bg: ["#2a0a08", "#7a1f10", "#ff5a2e"], line: "Before you move." },
+    { id: "post", short: "Post",   name: "Post-Workout",      a: "#3aa0ff", b: "#9b5cff", bg: ["#081030", "#1c2d86", "#3aa0ff"], line: "After you move." }
   ],
   /* demo estimate prices by category (dollars) */
   est: { teas: 7, lit: 9, shakes: 8, sodas: 6, coffee: 7, boba: 7.5, kids: 4, aloe: 5, pre: 7, post: 8 },
