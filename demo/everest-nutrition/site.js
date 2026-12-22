@@ -18,13 +18,13 @@
   function toast(m) { var t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 2200); }
 
   /* ---------- menu ---------- */
-  var cats = [{ id: "all", name: "All Drinks", a: "#ff4fa3", b: "#7a2cff", bg: ["#1a0b3d", "#3a1170", "#ff4fa3"], line: "Everything on the board." }].concat(EV.cats), curCat = "all", alt = false;
+  var cats = EV.cats, curCat = "teas", alt = false;
   var menuEl = $("#menu");
   function mtn(col) { return "url(\"data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'><path d='M0 300V190l140-70 120 80 170-130 150 110 130-60 170 120 130-80 190 90V300z' fill='" + col + "' fill-opacity='.35'/></svg>") + "\") bottom/100% 38% no-repeat"; }
   function bgFor(c) { return mtn("#000") + ",radial-gradient(900px 520px at 72% 0%," + c.bg[2] + "66,transparent 65%),linear-gradient(180deg," + c.bg[0] + "," + c.bg[1] + ")"; }
   function setTheme(c, first) { menuEl.style.setProperty("--a", c.a); menuEl.style.setProperty("--b", c.b); var layer = $(alt ? ".bgA" : ".bgB", menuEl); layer.style.background = bgFor(c); if (!first) { alt = !alt; menuEl.classList.toggle("alt", alt); } else { $(".bgA", menuEl).style.background = bgFor(c); } }
-  function list(id) { var a = EV.drinks.filter(function (d) { return id === "all" || d.cat === id; }); if (id === "all") a = a.slice(); return a; }
-  function renderCats() { var el = $("#cats"); el.innerHTML = ""; cats.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.textContent = c.name; b.setAttribute("aria-pressed", c.id === curCat); b.addEventListener("click", function () { if (curCat === c.id) return; curCat = c.id; $$("button", el).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setTheme(c); renderGrid(); }); el.appendChild(b); }); }
+  function list(id) { var a = EV.drinks.filter(function (d) { return d.cat === id; }); return a; }
+  function renderCats() { var el = $("#cats"); el.innerHTML = ""; cats.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="lg">' + esc(c.name) + '</span><span class="sh">' + esc(c.short) + '</span>'; b.setAttribute("aria-pressed", c.id === curCat); b.addEventListener("click", function () { if (curCat === c.id) return; curCat = c.id; $$("button", el).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setTheme(c); renderGrid(); }); el.appendChild(b); }); }
   function cardEl(d, i, opt) {
     var s = EVS.settings(), out = !!s.soldOut[d.id], el = document.createElement("article"), cc = cat(d.cat);
     el.className = "card" + (out ? " out" : ""); el.style.setProperty("--a", cc.a);
@@ -248,7 +248,8 @@
   function initReviews() {
     var t = $("#rvtrack"), cards = EV.proof.map(function (p) { return '<div class="rv"><b>' + esc(p.big) + '</b><span>' + esc(p.small) + '</span><small>' + esc(p.src) + '</small></div>'; }).concat(EV.quotes.map(function (q) { return '<div class="rv q"><span>&ldquo;' + esc(q.text) + '&rdquo;</span><small>' + esc(q.name) + '</small></div>'; })), pics = ["tulip-twist", "reeses", "spring-splash", "caramel-nut-roll", "citrus-bloom"].map(function (id) { return '<div class="rv ph"><img src="' + drink(id).img + '" alt="" loading="lazy" width="200" height="250"></div>'; }), all = [];
     cards.forEach(function (c, i) { all.push(c); if (pics[i]) all.push(pics[i]); });
-    var h = all.join(""); t.innerHTML = h + (reduce ? "" : h.replace(/<img /g, '<img aria-hidden="true" ')); if (reduce) t.parentNode.style.overflowX = "auto";
+    var h = all.join(""); t.innerHTML = h + h.replace(/<img /g, '<img aria-hidden="true" ');
+    var pb = $("#rvpause"); pb.addEventListener("click", function () { var p = t.classList.toggle("paused"); pb.textContent = p ? "Play" : "Pause"; pb.setAttribute("aria-pressed", p); });
   }
   function initReveal() {
     if (reduce || !("IntersectionObserver" in window)) return;
@@ -277,6 +278,6 @@
   var soldSig = ""; function renderGrid_keep() { var s = JSON.stringify(EVS.settings().soldOut); if (s !== soldSig) { soldSig = s; renderGrid(); renderFeatured(); buildRefresh(); } }
 
   /* deep link: #track=EV-101 */
-  renderCats(); setTheme(cats[0], true); soldSig = JSON.stringify(EVS.settings().soldOut); renderGrid(); renderFeatured(); renderWait(); saveCart(); initBuild(); initReviews(); initReveal();
+  renderCats(); setTheme(cat(curCat), true); soldSig = JSON.stringify(EVS.settings().soldOut); renderGrid(); renderFeatured(); renderWait(); saveCart(); initBuild(); initReviews(); initReveal();
   if (/track=/.test(location.hash)) openTrk(location.hash.split("=")[1]);
 })();
