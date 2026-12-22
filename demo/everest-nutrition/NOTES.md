@@ -20,3 +20,6 @@ Studio demos named "Everest Nutrition" redirect here (tools/demo_template.js, re
 ## Build Your Drink (round 2)
 The old scroll-driven hero is gone. The homepage is hero, featured, menu, builder, seasonal specials, about, reviews placeholder, visit. The builder is a photo composite: the chosen drink picture is the cup; size scales it, flavor shots pour a soft color over the liquid, ice cubes and boba pearls are canvas layers that drop in and settle inside each photo's cup area (`box` in menu.js), collagen gives a sparkle confirmation, and Finish snaps the lid with a reveal card. Prices are itemized and animate. Each cart line stores drink, size, flavor shots, ice, add-ons, quantity, note and price, can be edited from the cart, and shows on the staff screen. Reduced motion skips the animations and every card has a quick Add. Still DEMO only: no real orders, texts or payments.
 Reviews, owner name and hours are placeholders until the shop confirms them.
+
+## Staff order flow
+Staff see Received, tap "Ready in N min" (5 to 45 in 5s) to give the customer a time, then tap Done. The customer tracker shows Order received, Being made (with the time), Done.

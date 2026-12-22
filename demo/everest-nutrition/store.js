@@ -14,8 +14,8 @@
   window.addEventListener("storage", function (e) { if (e.key === KO || e.key === KS) ping(); });
 
   var S = window.EVS = {
-    STATUS: ["received", "accepted", "preparing", "ready", "completed"],
-    LABEL: { received: "Order received", accepted: "Accepted", preparing: "Preparing", ready: "Ready for pickup", completed: "Completed", cancelled: "Cancelled" },
+    STATUS: ["received", "accepted", "ready"],
+    LABEL: { received: "Order received", accepted: "Being made", ready: "Done, ready for pickup", cancelled: "Cancelled" },
     on: function (f) { subs.push(f); },
     orders: function () { return read(KO, []); },
     get: function (id) { return S.orders().filter(function (o) { return o.id === id; })[0] || null; },
