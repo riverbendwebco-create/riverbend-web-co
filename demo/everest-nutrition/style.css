@@ -352,3 +352,6 @@ section{scroll-margin-top:84px}
 .owner .ob{padding:22px 24px 26px}
 .owner .oname{font-size:30px;font-weight:700;color:#fff;letter-spacing:-.02em;margin:0 0 8px}
 @media (max-width:900px){.owner img{max-height:none;height:auto}}
+
+footer .stafflk{display:block;margin-top:14px}
+footer .stafflk a{display:inline-block;padding:12px 18px;font-weight:700;color:#fff;border:1px solid var(--line);border-radius:8px;text-decoration:none}
