@@ -7,12 +7,16 @@ Link: https://riverbendwebco.com/demo/everest-nutrition/  Staff screen: /demo/ev
 - LOGO: the real logo image from their site (600x600), used unchanged, upscaled to 1200 only.
 - NOT VERIFIED (left out): hours, owner name/photo, reviews, Instagram/other socials. The about photo on their site shows a person who is not confirmed as the owner, so it is not used.
 - MENU: all in menu.js. "Seasonal" = names and flavors from the brief, availability not confirmed. "Sample" = placeholder drinks, not real items. All prices are demo estimates. Sizes and add-ons are sample options. No nutrition, calorie, caffeine, protein or health claims anywhere.
-- IMAGES: 6 dirty sodas are AI concept renders (Pollinations flux.2-klein, unbranded cups). All other drinks are drawn live by cup.js (concept). None are photos of Everest drinks. Real photos should replace them once the owner supplies them.
+- IMAGES: all 30 drink pictures are AI concept renders, one per drink, same camera angle and lighting, unbranded clear cups. 28 were made with Figma AI image generation (gpt-image-2.5-flare, 1024x1280, uses Figma AI credits) and 2 (Tulip Twist, Reese's) are the mock photos supplied for this project. Z-Image Turbo (Hugging Face) tested first; its free quota ran out. None are photos of real Everest drinks. Replace with real photos once the owner supplies them.
 
 ## Ordering (simulated)
 store.js keeps orders in this browser (localStorage) and syncs the customer page and staff page with BroadcastChannel. Nothing is sent anywhere. Texts and emails are only shown as "demo" text. Pay at pickup only. The server would re-price every order; here store.js does it from menu.js.
 Production plan: Supabase (Postgres + realtime + auth with staff roles + row level security) or Firebase. Needs persistent orders, staff login, menu and availability management, hours and capacity limits, server-side price checks, duplicate-order protection, SMS/email through a provider, and Stripe if online payment is wanted.
 
 ## Files
-index.html, style.css, site.js (hero film, menu, cart, tracker), cup.js (canvas cup and flying pieces), menu.js (all menu data), store.js (simulated backend), staff/index.html (staff screen).
+index.html, style.css, site.js (menu, Build Your Drink, cart, tracker), menu.js (all menu data), store.js (simulated backend), staff/index.html (staff screen).
 Studio demos named "Everest Nutrition" redirect here (tools/demo_template.js, rebuilt demo/index.html).
+
+## Build Your Drink (round 2)
+The old scroll-driven hero is gone. The homepage is hero, featured, menu, builder, seasonal specials, about, reviews placeholder, visit. The builder is a photo composite: the chosen drink picture is the cup; size scales it, flavor shots pour a soft color over the liquid, ice cubes and boba pearls are canvas layers that drop in and settle inside each photo's cup area (`box` in menu.js), collagen gives a sparkle confirmation, and Finish snaps the lid with a reveal card. Prices are itemized and animate. Each cart line stores drink, size, flavor shots, ice, add-ons, quantity, note and price, can be edited from the cart, and shows on the staff screen. Reduced motion skips the animations and every card has a quick Add. Still DEMO only: no real orders, texts or payments.
+Reviews, owner name and hours are placeholders until the shop confirms them.

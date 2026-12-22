@@ -18,7 +18,7 @@
   <a class="brand" href="#top" aria-label="Everest Nutrition, top of page"><img src="img/logo.webp" alt="Everest Nutrition logo" width="46" height="46"><span>Everest Nutrition</span></a>
   <nav class="links" aria-label="Main">
     <a href="#menu" class="hide-m">Menu</a>
-    <a href="#gifts" class="hide-m">Gifts</a>
+    <a href="#build" class="hide-m">Build</a>
     <a href="#visit" class="hide-m">Visit</a>
     <button type="button" id="trackBtn">Track order</button>
     <button type="button" class="cartbtn" id="cartBtn" aria-label="Open your order">Order ahead <b id="cartN">0</b></button>
@@ -26,19 +26,28 @@
 </header>
 
 <main id="top">
-<section class="stage" id="stage" aria-label="A drink being made">
-  <div class="pin">
-    <canvas id="film" aria-hidden="true"></canvas>
-    <div class="copy c0" id="c0">
-      <img class="logo" src="img/logo.webp" alt="Everest Nutrition logo">
-      <h1>Fuel Your Day. Find Your Flavor.</h1>
+<section class="hero" id="hero" aria-labelledby="heroH">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <img class="logo" src="img/logo.webp" alt="Everest Nutrition logo" width="120" height="120">
+      <h1 id="heroH">Fuel Your Day. Find Your Flavor.</h1>
       <p>Healthy drinks in Monroe, Wisconsin. Teas, shakes, coffee and boba, ready for pickup.</p>
-      <div class="row"><a class="btn pri" href="#menu">Explore the menu</a><button class="btn ghost" type="button" data-open-cart>Order ahead</button></div>
+      <div class="row"><a class="btn pri" href="#menu">View menu</a><button class="btn ghost" type="button" data-open-cart>Order ahead</button></div>
+      <a class="herolink" href="#build">Or build your own drink</a>
     </div>
-    <div class="copy cap" id="cap"><h2 id="capH"></h2><p id="capP"></p></div>
-    <div class="steps" id="steps" aria-hidden="true"><span>Cup</span><span>Ice</span><span>Pour</span><span>Fruit</span><span>Boba</span><span>Lid and straw</span><span>Ready</span></div>
-    <div class="copy cta-end" id="ctaEnd"><div class="row"><a class="btn pri" href="#menu">Pick your drink</a><button class="btn ghost" type="button" data-open-cart>Order ahead</button></div></div>
-    <div class="hint" id="hint">Scroll to watch a drink get made</div>
+    <div class="hero-pics" aria-hidden="false">
+      <figure class="hp hp1"><img src="img/tulip-twist.webp" alt="Tulip Twist, a peach and strawberry dirty soda in a clear cup" width="450" height="562"></figure>
+      <figure class="hp hp2"><img src="img/reeses.webp" alt="Reese's protein shake with whipped cream and chocolate drizzle" width="450" height="562"></figure>
+      <figure class="hp hp3"><img src="img/spring-splash.webp" alt="Spring Splash, a layered purple, blue and pink dirty soda" width="450" height="562"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec feat" id="featured" aria-labelledby="featH">
+  <div class="wrap">
+    <h2 id="featH">Featured drinks</h2>
+    <p class="sub">Picks from the shop's current seasonal list. Availability is not confirmed in this demo.</p>
+    <div class="fgrid" id="fgrid"></div>
   </div>
 </section>
 
@@ -55,29 +64,63 @@
   </div>
 </section>
 
+<section class="sec build" id="build" aria-labelledby="buildH">
+  <div class="wrap">
+    <h2 id="buildH">Build your drink</h2>
+    <p class="sub">Pick a drink, then make it yours. Watch it change as you go.</p>
+    <div class="bd">
+      <div class="bprev" id="bprev">
+        <div class="bst" id="bst">
+          <div class="bcw" id="bcw">
+            <img id="bimg" src="img/tulip-twist.webp" alt="Your drink preview" width="450" height="562">
+            <div class="tint" id="btint" aria-hidden="true"><div class="fill f1"></div><div class="fill f2"></div><div class="swirl"></div></div>
+            <canvas id="bfx" aria-hidden="true"></canvas>
+            <div class="ring" aria-hidden="true"></div>
+            <div class="shine" aria-hidden="true"></div>
+          </div>
+          <div class="bpr"><span class="from" id="bfrom">Total</span><b id="bnum">$7.00</b></div>
+          <div class="reveal" id="breveal" aria-live="polite"></div>
+        </div>
+        <p class="pnote">Concept preview. Ice, pearls and flavor are animated on top of the picture.</p>
+      </div>
+      <div class="bctl" id="bctl">
+        <div class="bsteps" id="bsteps" role="tablist" aria-label="Build steps"></div>
+        <div class="bpanel" id="bpanel" role="tabpanel" aria-live="polite"></div>
+        <div class="bsum" id="bsum"></div>
+        <div class="bnav"><button class="btn ghost" type="button" id="bback">Back</button><button class="btn pri" type="button" id="bnext">Next</button></div>
+        <button class="skip" type="button" id="bskip">Skip to finish</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec seas" id="seasonal" aria-labelledby="seasH">
+  <div class="wrap">
+    <h2 id="seasH">Seasonal specials</h2>
+    <p class="sub">Names and flavors from the shop's current seasonal board. Swipe to see them all.</p>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Seasonal specials, scroll sideways"></div>
+</section>
+
 <section class="sec" id="about">
   <div class="wrap two">
     <div>
       <h2>A healthy drink shop in the heart of Monroe</h2>
       <p>Everest Nutrition is a community hub built on encouragement, wellness and personal growth. It is a welcoming place to work toward your nutrition goals and feel supported along the way.</p>
       <p>The shop serves energizing herbal teas, flavorful boba, rich coffee and meal replacement shakes, plus gift baskets and one-on-one health support.</p>
+      <p>Gift baskets: call the shop at <a href="tel:+16084266743">608-426-6743</a> to put one together.</p>
     </div>
-    <div class="panel">
-      <h3>Order ahead</h3>
-      <p>The shop already takes call-in and pick-up orders. This demo shows how the same thing could work online: pick a drink, choose a pickup time and watch it move from received to ready.</p>
-      <button class="btn pri" type="button" data-open-cart>Start an order</button>
-    </div>
+    <div class="panel"><h3>Meet the owner</h3><p>The owner's name, photo and story will go here once they are confirmed with the shop. Nothing is made up in this demo.</p><a class="btn ghost" href="https://www.facebook.com/everestnutrition/" target="_blank" rel="noopener">Everest on Facebook</a></div>
   </div>
 </section>
 
-<section class="sec alt" id="gifts">
+<section class="sec alt" id="reviews" aria-labelledby="revH">
   <div class="wrap two">
     <div>
-      <h2>Gift certificates and baskets</h2>
-      <p>Everest Nutrition offers thoughtful gift baskets. Call the shop to put one together for someone.</p>
-      <a class="btn ghost" href="tel:+16084266743">Call 608-426-6743</a>
+      <h2 id="revH">What customers say</h2>
+      <p>Real customer reviews will be shown here once the shop shares them or we pull them from the shop's own pages. This demo does not invent reviews.</p>
     </div>
-    <div class="panel"><h3>Coming with the real site</h3><p>Online gift certificate purchase and a basket builder can be added once the owner confirms what is offered and how it is priced.</p></div>
+    <div class="panel"><h3>Where reviews will appear</h3><p>Three or four short quotes with the customer's first name, plus a link to leave a review.</p></div>
   </div>
 </section>
 
@@ -105,11 +148,6 @@
   <div id="cartFoot"></div>
 </aside>
 
-<div class="sheet modal" id="cz" role="dialog" aria-modal="true" aria-label="Customize your drink" aria-hidden="true">
-  <button class="x" type="button" data-close aria-label="Close">&times;</button>
-  <div class="cz"><div class="pic" id="czPic"></div><form id="czForm"></form></div>
-</div>
-
 <div class="sheet modal" id="trk" role="dialog" aria-modal="true" aria-label="Track your order" aria-hidden="true" style="width:min(560px,94vw)">
   <button class="x" type="button" data-close aria-label="Close">&times;</button>
   <div id="trkBody" style="padding:26px 24px"></div>
@@ -118,7 +156,6 @@
 
 <script src="menu.js"></script>
 <script src="store.js"></script>
-<script src="cup.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

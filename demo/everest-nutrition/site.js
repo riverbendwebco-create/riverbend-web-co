@@ -3,75 +3,12 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function money(n) { return "$" + (Math.round(n * 100) / 100).toFixed(2); }
-  function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function seg(t, a, b) { return cl((t - a) / (b - a)); }
   function drink(id) { return EV.drinks.filter(function (d) { return d.id === id; })[0]; }
   function cat(id) { return EV.cats.filter(function (c) { return c.id === id; })[0]; }
-  function mm(a, b, k) { return Math.round(a + (b - a) * k); }
-  function hexMix(a, b, k) { var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16); return "rgb(" + mm(x >> 16, y >> 16, k) + "," + mm(x >> 8 & 255, y >> 8 & 255, k) + "," + mm(x & 255, y & 255, k) + ")"; }
-
-  /* ---------- hero film ---------- */
-  var T = 7.4, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var stage = $("#stage"), cv = $("#film"), cx = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
-  var HERO = { id: "hero", c: ["#ff7ac0", "#b25cff"], cream: true, boba: true, fruit: ["strawberry", "orange", "lime"] };
-  var FL = [{ d: drink("tulip-twist"), x: .15, y: .66, s: .36, z: .9 }, { d: drink("cadbury-egg"), x: .86, y: .72, s: .32, z: .7 }, { d: drink("spring-splash"), x: .74, y: .27, s: .17, z: .35 }];
-  var PART = [], pr = 12345; function rnd() { pr = (pr * 16807) % 2147483647; return pr / 2147483647; }
-  ["ice", "strawberry", "lime", "orange", "boba", "raspberry", "kiwi", "ice", "pineapple", "watermelon"].forEach(function (k, i) { for (var j = 0; j < 3; j++) PART.push({ k: k, x: rnd(), y: rnd(), s: 8 + rnd() * 16, z: .2 + rnd() * .8, r: rnd() * 6, sp: (rnd() - .5) * 2 }); });
-  var PAL = [["#1a0b3d", "#ff4fa3"], ["#071f2e", "#2ec5ff"], ["#220a3a", "#d98bff"], ["#2a0d1c", "#ff8a1f"], ["#220a3a", "#ff6fb1"], ["#0a1038", "#2ec5ff"], ["#1a0b3d", "#b6ff3b"]];
-  var CAPS = [
-    [.85, 1.9, "A clean cup", "Every drink starts the same way."],
-    [1.9, 2.8, "Ice goes in first", "Cold and clear, before anything else."],
-    [2.8, 3.8, "Then the flavor", "The tea, soda or shake base is poured in layers."],
-    [3.8, 4.7, "Fruit on top", "Fresh-looking fruit lands where it belongs."],
-    [4.7, 5.5, "Boba on the bottom", "Tapioca pearls drop in last."],
-    [5.5, 6.5, "Lid and straw", "Snapped on and ready to go."],
-    [6.5, 7.4, "Your drink is ready", "Pick one from the menu and order ahead."]
-  ];
-  var cur = 0, tgt = 0, capI = -1, last = -1, vis = true;
-  function size() {
-    dpr = Math.min(1.5, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!reduce) stage.style.height = (T * innerHeight * .5 + innerHeight) + "px"; last = -1;
-  }
-  function frame(now) {
-    if (vis) {
-      var r = stage.getBoundingClientRect(); tgt = reduce ? 0 : cl(-r.top / (T * innerHeight * .5)) * T;
-      cur += (tgt - cur) * .14; if (Math.abs(tgt - cur) < .002) cur = tgt;
-      draw(cur, now / 1000);
-    }
-    requestAnimationFrame(frame);
-  }
-  function draw(t, time) {
-    var c = cx, i, pa = PAL[Math.min(PAL.length - 2, Math.floor(t / T * (PAL.length - 1)))], k = t / T * (PAL.length - 1) % 1, pb = PAL[Math.min(PAL.length - 1, Math.floor(t / T * (PAL.length - 1)) + 1)];
-    var c0 = hexMix(pa[0], pb[0], k), c1 = hexMix(pa[1], pb[1], k);
-    c.clearRect(0, 0, W, H); var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c0); g.addColorStop(1, "#0b0a24"); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    var rg = c.createRadialGradient(W * .5, H * .62, 10, W * .5, H * .62, Math.max(W, H) * .7); rg.addColorStop(0, c1 + ""); rg.addColorStop(1, "rgba(0,0,0,0)"); c.globalAlpha = .42; c.fillStyle = rg; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
-    /* mountain ridge, a nod to the logo */
-    c.fillStyle = "rgba(0,0,0,.28)"; c.beginPath(); c.moveTo(0, H); c.lineTo(0, H * .8); [[.12, .7], [.24, .78], [.38, .6], [.5, .76], [.64, .64], [.78, .77], [.9, .68], [1, .76]].forEach(function (p) { c.lineTo(W * p[0], H * p[1] - t * 3); }); c.lineTo(W, H); c.fill();
-    /* drifting fruit and ice */
-    for (i = 0; i < PART.length; i++) { var p = PART[i]; c.save(); c.globalAlpha = .22 * p.z; c.translate(((p.x + time * .004 * p.sp * p.z) % 1 + 1) % 1 * W, ((p.y - t * .03 * p.z - time * .006 * p.z) % 1 + 1) % 1 * H); c.rotate(p.r + time * p.sp * .3); EVCup.shape(c, p.k, p.s * (W < 700 ? .8 : 1.2) * p.z, "#fff"); c.restore(); }
-    var wide = W > 900, fl = 1 - seg(t, .45, 1.3);
-    /* floating signature drinks at different depths */
-    if (fl > 0.01) FL.forEach(function (f, n) { var mob = W < 700, ch = f.s * H * (mob ? .8 : 1), fx = mob ? [.12, .88, .8][n] : f.x, fy = mob ? [.96, .98, .2][n] : f.y; c.save(); c.globalAlpha = fl * (.55 + .45 * f.z); EVCup.render(c, fx * W, fy * H + Math.sin(time * .9 + n * 2) * 8 * f.z - t * 40 * f.z, ch, f.d, { cup: 1, ice: 1, pour: 1, fruit: 1, boba: 1, lid: 1, straw: 1, bob: 0 }, { glow: true }); c.restore(); });
-    /* the build */
-    var ch = wide ? Math.min(H * .56, W * .5) : Math.min(H * .44, W * 1.0), bx = W * (wide ? .64 : .5), by = H * (wide ? .84 : .68);
-    var P = { cup: seg(t, .8, 1.7), ice: seg(t, 1.7, 2.7), pour: seg(t, 2.7, 3.7), fruit: seg(t, 3.7, 4.7), boba: seg(t, 4.6, 5.4), lid: seg(t, 5.4, 6), straw: seg(t, 5.9, 6.5), sweep: seg(t, 6.5, 7.4), bob: (time * .15) % 1 };
-    if (t > .8) { var fin = seg(t, 6.5, 7.4), sc = 1 + fin * .06; c.save(); c.translate(bx, by); c.scale(sc, sc); c.rotate(Math.sin(time * .6) * .015 * fin); c.translate(-bx, -by); EVCup.render(c, bx, by, ch, HERO, P, { glow: true }); c.restore(); }
-    /* copy */
-    var c0el = $("#c0"); c0el.style.opacity = 1 - seg(t, .1, .7); c0el.style.visibility = t > .8 ? "hidden" : "visible"; c0el.style.transform = "translateY(" + (-t * 40) + "px)";
-    var idx = -1; for (i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0] && t < CAPS[i][1] + (i === CAPS.length - 1 ? 1 : 0)) idx = i;
-    var capEl = $("#cap"); if (idx !== capI) { capI = idx; if (idx >= 0) { $("#capH").textContent = CAPS[idx][2]; $("#capP").textContent = CAPS[idx][3]; } }
-    if (idx >= 0) { var a = CAPS[idx][0], b = CAPS[idx][1]; capEl.style.opacity = Math.min(seg(t, a, a + .25), idx === CAPS.length - 1 ? 1 : 1 - seg(t, b - .25, b)); }
-    else capEl.style.opacity = 0;
-    $("#ctaEnd").style.opacity = seg(t, 6.9, 7.3); $("#ctaEnd").style.pointerEvents = t > 7 ? "auto" : "none";
-    $("#hint").style.opacity = 1 - seg(t, .05, .3);
-    var sp = $$("#steps span"), th = [.8, 1.7, 2.7, 3.7, 4.6, 5.4, 6.5]; sp.forEach(function (s, n) { var on = t >= th[n] && (n === sp.length - 1 || t < th[n + 1]); s.className = on ? "on" : (t >= th[n] ? "done" : ""); });
-  }
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) document.documentElement.classList.add("flat");
-  window.addEventListener("resize", size); size();
-  new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { rootMargin: "100px" }).observe(stage);
-  requestAnimationFrame(frame);
-
-  /* ---------- overlays ---------- */
+  function toastRef() {}
+/* ---------- overlays ---------- */
   var scrim = $("#scrim"), openEl = null, lastFocus = null;
   function openSheet(el) { if (openEl && openEl !== el) closeSheet(true); lastFocus = document.activeElement; openEl = el; el.classList.add("on"); el.setAttribute("aria-hidden", "false"); scrim.classList.add("on"); document.body.style.overflow = "hidden"; var f = $("input,button:not(.x),select,textarea", el); setTimeout(function () { (f || $(".x", el)).focus({ preventScroll: true }); }, 60); }
   function closeSheet(keep) { if (!openEl) return; openEl.classList.remove("on"); openEl.setAttribute("aria-hidden", "true"); openEl = null; if (!keep) { scrim.classList.remove("on"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus({ preventScroll: true }); } }
@@ -86,20 +23,25 @@
   function mtn(col) { return "url(\"data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'><path d='M0 300V190l140-70 120 80 170-130 150 110 130-60 170 120 130-80 190 90V300z' fill='" + col + "' fill-opacity='.35'/></svg>") + "\") bottom/100% 38% no-repeat"; }
   function bgFor(c) { return mtn("#000") + ",radial-gradient(900px 520px at 72% 0%," + c.bg[2] + "66,transparent 65%),linear-gradient(180deg," + c.bg[0] + "," + c.bg[1] + ")"; }
   function setTheme(c, first) { menuEl.style.setProperty("--a", c.a); menuEl.style.setProperty("--b", c.b); var layer = $(alt ? ".bgA" : ".bgB", menuEl); layer.style.background = bgFor(c); if (!first) { alt = !alt; menuEl.classList.toggle("alt", alt); } else { $(".bgA", menuEl).style.background = bgFor(c); } }
-  function list(id) { var a = EV.drinks.filter(function (d) { return id === "all" || d.cat === id; }); if (id === "all") a = a.slice().sort(function (x, y) { return (y.look === "photo") - (x.look === "photo"); }); return a; }
+  function list(id) { var a = EV.drinks.filter(function (d) { return id === "all" || d.cat === id; }); if (id === "all") a = a.slice(); return a; }
   function renderCats() { var el = $("#cats"); el.innerHTML = ""; cats.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.textContent = c.name; b.setAttribute("aria-pressed", c.id === curCat); b.addEventListener("click", function () { if (curCat === c.id) return; curCat = c.id; $$("button", el).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setTheme(c); renderGrid(); }); el.appendChild(b); }); }
-  var stills = [];
-  function renderGrid() {
-    var c = cat(curCat) || cats[0], g = $("#grid"), s = EVS.settings(); $("#catline").textContent = c.line; g.innerHTML = ""; stills = [];
-    list(curCat).forEach(function (d, i) {
-      var out = !!s.soldOut[d.id], el = document.createElement("article"); el.className = "card" + (i === 0 ? " feat" : "") + (out ? " out" : ""); el.style.setProperty("--i", i); var cc = cat(d.cat); el.style.setProperty("--a", cc.a);
-      el.innerHTML = '<div class="media">' + (d.look === "photo" ? '<img src="' + d.img + '" alt="' + esc(d.name) + ', concept render" loading="lazy" width="512" height="512">' : '<canvas aria-label="' + esc(d.name) + ', concept drawing"></canvas>') + '<span class="tag">' + (d.src === "seasonal" ? "Seasonal" : "Sample") + '</span>' + (out ? '<span class="sold">Sold out</span>' : '') + '</div><div class="body"><h3>' + esc(d.name) + '</h3><p class="fl">' + esc(d.flavors) + '</p><div class="foot"><span class="price">' + money(d.price) + '</span><button class="add" type="button"' + (out ? " disabled" : "") + '>' + (out ? "Sold out" : "Customize") + '</button></div></div>';
-      $(".add", el).addEventListener("click", function () { openCz(d); }); g.appendChild(el); var cvs = $("canvas", el); if (cvs) stills.push([cvs, d]);
-    });
-    requestAnimationFrame(drawStills);
+  function cardEl(d, i, opt) {
+    var s = EVS.settings(), out = !!s.soldOut[d.id], el = document.createElement("article"), cc = cat(d.cat);
+    el.className = "card" + (out ? " out" : ""); el.style.setProperty("--a", cc.a);
+    el.innerHTML = '<div class="media"><img src="' + d.img + '" alt="' + esc(d.name) + ', concept render" loading="lazy" width="450" height="562"><span class="tag">' + (d.src === "seasonal" ? "Seasonal" : "Sample") + '</span>' + (out ? '<span class="sold">Sold out</span>' : '') + '</div><div class="body"><h3>' + esc(d.name) + '</h3><p class="fl">' + esc(d.flavors) + '</p><div class="foot"><span class="price">' + money(d.price) + '</span></div><div class="btns"><button class="add" type="button"' + (out ? " disabled" : "") + '>' + (out ? "Sold out" : "Customize") + '</button>' + (out ? "" : '<button class="qa" type="button" aria-label="Quick add ' + esc(d.name) + ' to your order">Add</button>') + '</div></div>';
+    $(".add", el).addEventListener("click", function () { openBuild(d); });
+    var q = $(".qa", el); if (q) q.addEventListener("click", function () { quickAdd(d); });
+    return el;
   }
-  function drawStills() { stills.forEach(function (x) { EVCup.still(x[0], x[1]); }); }
-  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(drawStills, 200); });
+  function renderGrid() {
+    var c = cat(curCat) || cats[0], g = $("#grid"); $("#catline").textContent = c.line; g.innerHTML = "";
+    list(curCat).forEach(function (d, i) { g.appendChild(cardEl(d, i)); });
+  }
+  function renderFeatured() {
+    var f = $("#fgrid"), s = $("#strip"), FE = ["tulip-twist", "reeses", "spring-splash", "caramel-nut-roll"]; f.innerHTML = ""; s.innerHTML = "";
+    FE.forEach(function (id, i) { f.appendChild(cardEl(drink(id), i)); });
+    EV.drinks.filter(function (d) { return d.src === "seasonal" && FE.indexOf(d.id) < 0; }).forEach(function (d, i) { s.appendChild(cardEl(d, i)); });
+  }
   function renderWait() { var s = EVS.settings(), w = $("#wait"); w.className = "wait" + (s.paused ? " paused" : ""); w.textContent = s.paused ? "Online ordering is paused right now. Please call 608-426-6743." : "Current wait: about " + s.waitMin + " minutes"; }
 
   /* ---------- cart ---------- */
@@ -107,15 +49,15 @@
   try { cart = JSON.parse(localStorage.getItem(CK)) || []; } catch (e) { cart = []; }
   function saveCart() { try { localStorage.setItem(CK, JSON.stringify(cart)); } catch (e) {} $("#cartN").textContent = cart.reduce(function (a, l) { return a + l.qty; }, 0); }
   function szName(id) { return (EV.sizes.filter(function (x) { return x.id === id; })[0] || {}).name; }
-  function lineDesc(l) { return [szName(l.size), l.ice, (l.addons || []).map(function (a) { return EV.addons.filter(function (x) { return x.id === a; })[0].name.toLowerCase(); }).join(", ")].filter(Boolean).join(", ") + (l.note ? ". Note: " + l.note : ""); }
+  function lineDesc(l) { return [szName(l.size), l.ice, (l.shots || []).map(function (a) { return EV.shots.filter(function (x) { return x.id === a; })[0].name.toLowerCase() + " shot"; }).join(", "), (l.addons || []).map(function (a) { return EV.addons.filter(function (x) { return x.id === a; })[0].name.toLowerCase(); }).join(", ")].filter(Boolean).join(", ") + (l.note ? ". Note: " + l.note : ""); }
   function cartTotal() { return cart.reduce(function (a, l) { return a + EVS.price(l) * l.qty; }, 0); }
   function renderCart() {
     saveCart(); var L = $("#lines"), F = $("#cartFoot"), s = EVS.settings(); L.innerHTML = ""; F.innerHTML = "";
     if (mode === "done") return;
     if (!cart.length) { L.innerHTML = '<p style="padding:30px 0;color:var(--mute)">Your order is empty. Pick a drink from the menu to start.</p>'; F.innerHTML = '<a class="btn pri" href="#menu" id="goMenu">Browse the menu</a>'; $("#goMenu").addEventListener("click", function () { closeSheet(); }); return; }
     if (mode === "cart") cart.forEach(function (l, i) {
-      var d = drink(l.id), el = document.createElement("div"); el.className = "line"; el.innerHTML = (d.look === "photo" ? '<img src="' + d.img + '" alt="">' : '<canvas></canvas>') + '<div><b>' + esc(l.name) + '</b><small>' + esc(lineDesc(l)) + '</small><div class="qty"><button type="button" aria-label="Fewer">&minus;</button><b>' + l.qty + '</b><button type="button" aria-label="More">+</button></div></div><div style="text-align:right"><b>' + money(EVS.price(l) * l.qty) + '</b><br><button class="rm" type="button">Remove</button></div>';
-      var q = $$(".qty button", el); q[0].addEventListener("click", function () { l.qty--; if (l.qty < 1) cart.splice(i, 1); renderCart(); }); q[1].addEventListener("click", function () { l.qty++; renderCart(); }); $(".rm", el).addEventListener("click", function () { cart.splice(i, 1); renderCart(); }); L.appendChild(el); var c2 = $("canvas", el); if (c2) EVCup.still(c2, d);
+      var d = drink(l.id), el = document.createElement("div"); el.className = "line"; el.innerHTML = '<img src="' + d.img + '" alt="">' + '<div><b>' + esc(l.name) + '</b><small>' + esc(lineDesc(l)) + '</small><div class="qty"><button type="button" aria-label="Fewer">&minus;</button><b>' + l.qty + '</b><button type="button" aria-label="More">+</button></div></div><div style="text-align:right"><b>' + money(EVS.price(l) * l.qty) + '</b><br><button class="ed" type="button">Edit</button> <button class="rm" type="button">Remove</button></div>';
+      var q = $$(".qty button", el); q[0].addEventListener("click", function () { l.qty--; if (l.qty < 1) cart.splice(i, 1); renderCart(); }); q[1].addEventListener("click", function () { l.qty++; renderCart(); }); $(".rm", el).addEventListener("click", function () { cart.splice(i, 1); renderCart(); }); $(".ed", el).addEventListener("click", function () { closeSheet(); openBuild(d, l, l.key); }); L.appendChild(el);
     });
     if (mode === "cart") { F.innerHTML = '<div class="sum"><span>Total</span><span>' + money(cartTotal()) + '</span></div><button class="btn pri" type="button" id="toCo" style="width:100%"' + (s.paused ? " disabled" : "") + '>' + (s.paused ? "Ordering is paused" : "Check out") + '</button><p style="margin-top:10px;font-size:13px;color:var(--mute)">Pay at pickup. Total is a demo estimate.</p>'; $("#toCo").addEventListener("click", function () { mode = "co"; renderCart(); }); return; }
     /* checkout */
@@ -128,7 +70,7 @@
       e.preventDefault(); var n = $("#cn").value.trim(), ph = $("#cp").value.replace(/\D/g, ""), er = $("#cerr");
       if (n.length < 2) { er.textContent = "Please enter your name."; $("#cn").focus(); return; } if (ph.length < 10) { er.textContent = "Please enter a 10 digit phone number."; $("#cp").focus(); return; }
       var later = $$('input[name=pk]').filter(function (r) { return r.checked; })[0].value === "later", when = later ? $("#cw").selectedOptions[0].textContent : "As soon as possible";
-      var res = EVS.place({ name: n, phone: ph, note: $("#cm").value.trim() }, cart.map(function (l) { return { id: l.id, name: l.name, size: l.size, ice: l.ice, addons: l.addons, note: l.note, qty: l.qty }; }), when);
+      var res = EVS.place({ name: n, phone: ph, note: $("#cm").value.trim() }, cart.map(function (l) { return { id: l.id, name: l.name, size: l.size, ice: l.ice, shots: l.shots || [], addons: l.addons, note: l.note, qty: l.qty }; }), when);
       if (res.error) { er.textContent = res.error; return; }
       try { localStorage.setItem("ev_cust_v1", JSON.stringify({ name: n, phone: ph })); } catch (x) {}
       cart = []; saveCart(); mode = "done"; var o = res.order; $("#lines").innerHTML = "";
@@ -140,23 +82,176 @@
   function openCart() { if (mode === "done") mode = "cart"; renderCart(); openSheet($("#cart")); }
   $("#cartBtn").addEventListener("click", openCart); $$("[data-open-cart]").forEach(function (b) { b.addEventListener("click", openCart); });
 
-  /* ---------- customizer ---------- */
-  function openCz(d) {
-    var cz = $("#cz"), cc = cat(d.cat), st = { size: "s", ice: EV.ice[0], addons: [], qty: 1 }; cz.style.setProperty("--a", cc.a); cz.style.setProperty("--b", cc.b);
-    var pic = $("#czPic"); pic.innerHTML = d.look === "photo" ? '<img src="' + d.img + '" alt="' + esc(d.name) + '">' : '<canvas></canvas>';
-    var f = $("#czForm"); f.innerHTML = '<div><h3>' + esc(d.name) + '</h3><p style="color:var(--mute)">' + esc(d.flavors) + '</p></div><fieldset class="fld"><legend>Size</legend><div class="opts">' + EV.sizes.map(function (z, i) { return '<label><input type="radio" name="sz" value="' + z.id + '"' + (i ? "" : " checked") + '><span>' + z.name + (z.add ? " +" + money(z.add) : "") + '</span></label>'; }).join("") + '</div></fieldset><fieldset class="fld"><legend>Ice</legend><div class="opts">' + EV.ice.map(function (z, i) { return '<label><input type="radio" name="ic" value="' + z + '"' + (i ? "" : " checked") + '><span>' + z + '</span></label>'; }).join("") + '</div></fieldset><fieldset class="fld"><legend>Add-ons</legend><div class="opts">' + EV.addons.filter(function (a) { return !(a.id === "boba" && d.boba); }).map(function (a) { return '<label><input type="checkbox" name="ad" value="' + a.id + '"><span>' + a.name + ' +' + money(a.price) + '</span></label>'; }).join("") + '</div></fieldset><div class="fld"><label class="l" for="sn">Special instructions</label><textarea id="sn" maxlength="140"></textarea></div><div class="tot"><div class="qty"><button type="button" id="qm" aria-label="Fewer">&minus;</button><b id="qv">1</b><button type="button" id="qp" aria-label="More">+</button></div><span class="price" id="tv"></span></div><button class="btn pri addbtn" type="submit">Add to order</button><p style="font-size:12px;color:var(--mute)">Sizes and add-ons are sample options until the owner confirms them.</p>';
-    function line() { return { id: d.id, name: d.name, size: st.size, ice: st.ice, addons: st.addons, note: $("#sn").value.trim(), qty: st.qty }; }
-    function upd() { st.size = $("input[name=sz]:checked", f).value; st.ice = $("input[name=ic]:checked", f).value; st.addons = $$("input[name=ad]:checked", f).map(function (x) { return x.value; }); $("#qv").textContent = st.qty; $("#tv").textContent = money(EVS.price(line()) * st.qty); }
-    f.addEventListener("change", upd); $("#qm").onclick = function () { st.qty = Math.max(1, st.qty - 1); upd(); }; $("#qp").onclick = function () { st.qty = Math.min(20, st.qty + 1); upd(); }; upd();
-    f.onsubmit = function (e) {
-      e.preventDefault(); if (EVS.settings().soldOut[d.id]) { toast(d.name + " just sold out."); return; } var l = line(), key = JSON.stringify([l.id, l.size, l.ice, l.addons, l.note]), ex = cart.filter(function (x) { return x.key === key; })[0];
-      if (ex) ex.qty += l.qty; else { l.key = key; cart.push(l); } saveCart(); var b = $(".addbtn", f); b.classList.add("pop"); var cb = $("#cartBtn"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
-      setTimeout(function () { closeSheet(); toast("Added " + d.name + " to your order"); }, 380);
-    };
-    openSheet(cz); if (d.look !== "photo") requestAnimationFrame(function () { EVCup.still($("canvas", pic), d); });
+    /* ---------- quick add ---------- */
+  function lineKey(l) { return JSON.stringify([l.id, l.size, l.ice, l.shots || [], l.addons || [], l.note || ""]); }
+  function pushLine(l) { l.key = lineKey(l); var ex = cart.filter(function (x) { return x.key === l.key; })[0]; if (ex) ex.qty += l.qty; else cart.push(l); saveCart(); var cb = $("#cartBtn"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump"); }
+  function quickAdd(d) { if (EVS.settings().soldOut[d.id]) { toast(d.name + " just sold out."); return; } pushLine({ id: d.id, name: d.name, size: "s", ice: EV.ice[0], shots: [], addons: [], note: "", qty: 1 }); toast("Added " + d.name + " to your order"); }
+
+  /* ---------- Build Your Drink ---------- */
+  var STEPS = ["Drink", "Size", "Flavor", "Ice", "Extras", "Finish"], SC = { s: .9, m: .95, l: 1 };
+  var B = { d: null, size: "s", shots: [], ice: EV.ice[0], addons: [], qty: 1, note: "", step: 0, edit: null, cat: "teas" };
+  var el = {}, fx = { items: [], raf: 0, t: 0 }, numNow = 0, numTw = 0;
+  function bLine() { return { id: B.d.id, name: B.d.name, size: B.size, ice: B.ice, shots: B.shots.slice(), addons: B.addons.slice(), note: B.note, qty: B.qty }; }
+  function unit() { var l = bLine(); l.qty = 1; return EVS.price(l); }
+  function rows() {
+    var r = [[B.d.name, B.d.price]], z = EV.sizes.filter(function (x) { return x.id === B.size; })[0];
+    if (z.add) r.push([z.name + " size", z.add]);
+    B.shots.forEach(function (id) { var o = EV.shots.filter(function (x) { return x.id === id; })[0]; r.push([o.name + " shot", o.price]); });
+    B.addons.forEach(function (id) { var o = EV.addons.filter(function (x) { return x.id === id; })[0]; r.push([o.name.replace("Add ", "").replace(/^./, function (c) { return c.toUpperCase(); }), o.price]); });
+    return r;
+  }
+  function descLine() { var l = bLine(); return lineDesc(l); }
+  function animNum(to) {
+    var from = numNow; numTw = to; if (reduce || from === to) { numNow = to; el.num.textContent = money(to); return; }
+    var t0 = performance.now(), my = ++animNum.id;
+    (function step(n) { if (my !== animNum.id) return; var k = Math.min(1, (n - t0) / 380), e = 1 - Math.pow(1 - k, 3); numNow = from + (to - from) * e; el.num.textContent = money(numNow); if (k < 1) requestAnimationFrame(step); else numNow = to; })(t0);
+  }
+  animNum.id = 0;
+  function total() { return unit() * B.qty; }
+  function paintSum() {
+    var h = rows().map(function (x, i) { return '<div class="r"><span>' + esc(x[0]) + '</span><b>' + (i ? "+" : "") + money(x[1]) + '</b></div>'; }).join("");
+    if (B.qty > 1) h += '<div class="r"><span>Quantity</span><b>x ' + B.qty + '</b></div>';
+    h += '<div class="t r"><span>Total</span><b>' + money(total()) + '</b></div>'; el.sum.innerHTML = h; animNum(total());
+  }
+  /* box of the cup inside the picture */
+  function setBox() { var b = B.d.box; var t = el.tint; t.style.left = b[0] * 100 + "%"; t.style.top = b[1] * 100 + "%"; t.style.width = (b[2] - b[0]) * 100 + "%"; t.style.height = (b[3] - b[1]) * 100 + "%"; var rg = $(".ring", el.cw); rg.style.left = (b[0] - .02) * 100 + "%"; rg.style.top = (b[1] - .06) * 100 + "%"; rg.style.width = (b[2] - b[0] + .04) * 100 + "%"; rg.style.height = "9%"; sizeCv(); }
+  function bx() { var b = B.d.box, W = el.cv.clientWidth, H = el.cv.clientHeight; return { l: b[0] * W + W * .02, t: b[1] * H, w: (b[2] - b[0]) * W - W * .04, h: (b[3] - b[1]) * H, W: W, H: H }; }
+  function sizeCv() { var dpr = Math.min(2, window.devicePixelRatio || 1); el.cv.width = el.cv.clientWidth * dpr; el.cv.height = el.cv.clientHeight * dpr; el.cx.setTransform(dpr, 0, 0, dpr, 0, 0); drawFx(); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function restY(p, g) { return p.k === "ice" ? g.t + p.ry * g.h : g.t + g.h - (p.row + .7) * 1.82 * p.r * g.w - g.h * .03 + p.jy * p.r * g.w; }
+  function restX(p, g) { return p.k === "ice" ? g.l + p.rx * g.w : g.l + g.w * (.2 + .6 * ((p.col + .5 + (p.row % 2 ? .5 : 0)) / (p.per + .5))) + p.jx * p.r * g.w; }
+  function addP(k, i, n) {
+    var g = bx(), p = { k: k, a: 1, rot: rnd(-.8, .8), delay: reduce ? 0 : (i % 8) * .07 + rnd(0, .1), vy: 0, settled: false };
+    if (k === "ice") { p.s = rnd(.085, .12); p.rx = rnd(.2, .8); p.ry = rnd(.06, .42); p.r = p.s; }
+    else { p.r = .042 * rnd(.92, 1.08); p.per = 7; p.row = Math.floor(i / p.per); p.col = i % p.per; p.jx = rnd(-.5, .5); p.jy = rnd(-.35, .35); }
+    p.x = restX(p, g); p.y = reduce ? restY(p, g) : g.t - g.h * rnd(.25, .5) - rnd(0, 60); if (reduce) p.settled = true; fx.items.push(p); return p;
+  }
+  function syncParts(k, n) {
+    var cur = fx.items.filter(function (p) { return p.k === k && !p.die; });
+    for (var i = cur.length; i < n; i++) addP(k, i, n);
+    for (i = n; i < cur.length; i++) { cur[i].die = true; if (reduce) cur[i].a = 0; }
+    loopFx();
+  }
+  function sparkle() {
+    var g = bx(); for (var i = 0; i < (reduce ? 0 : 16); i++) fx.items.push({ k: "spark", x: g.l + rnd(.1, .9) * g.w, y: g.t + rnd(.3, .95) * g.h, vy: -rnd(30, 90), a: 1, r: rnd(2, 5), delay: rnd(0, .35) });
+    loopFx();
+  }
+  function iceCount() { var n = { "Regular ice": 7, "Light ice": 3, "No ice": 0 }[B.ice]; return Math.round(n * ({ s: .85, m: 1, l: 1.2 }[B.size])); }
+  function bobaCount() { return B.addons.indexOf("boba") < 0 ? 0 : { s: 14, m: 20, l: 26 }[B.size]; }
+  function loopFx() { if (!fx.raf) { fx.t = performance.now(); fx.raf = requestAnimationFrame(tickFx); } }
+  function tickFx(n) {
+    var dt = Math.min(.05, (n - fx.t) / 1000); fx.t = n; var g = bx(), busy = false, G = g.h * 7;
+    fx.items = fx.items.filter(function (p) {
+      if (p.k === "spark") { if (p.delay > 0) { p.delay -= dt; busy = true; return true; } p.y += p.vy * dt; p.a -= dt * 1.1; if (p.a > 0) busy = true; return p.a > 0; }
+      if (p.die) { p.a -= dt * 3.5; p.y += g.h * .2 * dt; if (p.a > 0) busy = true; return p.a > 0; }
+      if (p.settled) { p.x = restX(p, g); p.y = restY(p, g); return true; }
+      busy = true; if (p.delay > 0) { p.delay -= dt; return true; }
+      p.vy += G * dt; p.y += p.vy * dt; p.x = restX(p, g); var ry = restY(p, g);
+      if (p.y >= ry) { p.y = ry; if (!p.bounced && p.vy > G * .2) { p.vy *= -.25; p.bounced = true; } else { p.vy = 0; p.settled = true; } }
+      return true;
+    });
+    drawFx(); fx.raf = busy ? requestAnimationFrame(tickFx) : 0;
+  }
+  function drawFx() {
+    var c = el.cx, g = bx(); c.clearRect(0, 0, g.W, g.H); c.save(); c.beginPath(); c.rect(g.l - g.w * .02, g.t - g.h * .55, g.w * 1.04, g.h * 1.55); c.clip();
+    fx.items.forEach(function (p) {
+      if (p.delay > 0) return; c.save(); c.globalAlpha = Math.max(0, p.a);
+      if (p.k === "ice") { var s = p.s * g.w; c.translate(p.x, p.y); c.rotate(p.rot); var gr = c.createLinearGradient(-s / 2, -s / 2, s / 2, s / 2); gr.addColorStop(0, "rgba(255,255,255,.5)"); gr.addColorStop(1, "rgba(190,225,255,.14)"); c.fillStyle = gr; c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 1.2; rr(c, -s / 2, -s / 2, s, s, s * .18); c.fill(); c.stroke(); c.strokeStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.moveTo(-s * .3, -s * .28); c.lineTo(s * .1, -s * .3); c.stroke(); }
+      else if (p.k === "boba") { var r = p.r * g.w; c.translate(p.x, p.y); var rg = c.createRadialGradient(-r * .3, -r * .35, r * .1, 0, 0, r); rg.addColorStop(0, "#5a3a28"); rg.addColorStop(.55, "#22120a"); rg.addColorStop(1, "#0b0502"); c.fillStyle = rg; c.beginPath(); c.arc(0, 0, r, 0, 6.3); c.fill(); c.fillStyle = "rgba(255,255,255,.65)"; c.beginPath(); c.ellipse(-r * .35, -r * .4, r * .22, r * .12, -.6, 0, 6.3); c.fill(); }
+      else { c.translate(p.x, p.y); c.fillStyle = "#fff6c9"; c.shadowColor = "#ffe27a"; c.shadowBlur = 10; c.beginPath(); for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, rr2 = i % 2 ? p.r * .35 : p.r; c.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } c.closePath(); c.fill(); }
+      c.restore();
+    });
+    c.restore();
+  }
+  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function paintTint() {
+    var fills = B.shots.map(function (id) { return EV.shots.filter(function (x) { return x.id === id; })[0]; }), col = fills.filter(function (o) { return !o.cream; }), cream = fills.some(function (o) { return o.cream; });
+    var f1 = $(".f1", el.tint), f2 = $(".f2", el.tint), sw = $(".swirl", el.tint);
+    if (col.length) f1.style.background = col.length > 1 ? "linear-gradient(180deg," + col[0].c + " 0%," + col[0].c + " 35%," + col[1].c + " 100%)" : col[0].c;
+    f1.classList.toggle("on", col.length > 0); f2.classList.remove("on"); sw.classList.toggle("on", cream);
+  }
+  function paintCup() { el.cw.style.setProperty("--sc", "scale(" + SC[B.size] + ")"); el.cw.style.transform = "scale(" + SC[B.size] + ")"; }
+  function paintAll(full) {
+    paintCup(); paintTint(); paintSum(); syncParts("ice", iceCount()); syncParts("boba", bobaCount());
+    el.reveal.classList.toggle("on", B.step === 5); if (B.step === 5) paintReveal();
+  }
+  function paintReveal() { el.reveal.innerHTML = '<b>' + esc(B.d.name) + '</b><span>' + esc(descLine()) + '</span><span><strong>' + (B.qty > 1 ? B.qty + " x " : "") + money(unit()) + '</strong>' + (B.qty > 1 ? " each, " + money(total()) + " total" : "") + '</span>'; }
+  function snap() {
+    if (reduce) return; var cw = el.cw; cw.classList.remove("snap"); void cw.offsetWidth; cw.classList.add("snap");
+    ["ring", "shine"].forEach(function (c) { var e = $("." + c, el.cw); e.classList.remove("go"); void e.offsetWidth; e.classList.add("go"); });
+  }
+  function setDrink(d, instant) {
+    var changed = !B.d || B.d.id !== d.id; B.d = d; B.cat = d.cat; var cc = cat(d.cat), bs = $("#build"); bs.style.setProperty("--a", cc.a); bs.style.setProperty("--b", cc.b);
+    if (d.boba) B.addons = B.addons.filter(function (a) { return a !== "boba"; });
+    if (changed) {
+      fx.items = []; var im = el.img;
+      if (instant || reduce) { im.src = d.img; im.alt = d.name + ", preview"; setBox(); paintAll(); }
+      else { im.classList.add("sw"); setTimeout(function () { im.onload = function () { im.classList.remove("sw"); }; im.src = d.img; im.alt = d.name + ", preview"; setBox(); fx.items = []; paintAll(); setTimeout(function () { im.classList.remove("sw"); }, 400); }, 220); }
+    }
+  }
+  /* panels */
+  function chips() { return '<div class="mini" role="group" aria-label="Category">' + EV.cats.map(function (c) { return '<button type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === B.cat) + '">' + esc(c.name) + '</button>'; }).join("") + '</div>'; }
+  function panel() {
+    var p = el.panel, s = B.step, h = "", out = !!EVS.settings().soldOut[B.d.id];
+    if (s === 0) h = '<h3>Pick your drink</h3><p class="hint">Start with a category, then choose a drink.</p>' + chips() + '<div class="pick">' + EV.drinks.filter(function (d) { return d.cat === B.cat; }).map(function (d) { return '<button type="button" data-d="' + d.id + '" aria-pressed="' + (d.id === B.d.id) + '"><img src="' + d.img + '" alt="" loading="lazy" width="120" height="150"><span>' + esc(d.name) + '</span></button>'; }).join("") + '</div>';
+    if (s === 1) h = '<h3>Choose a size</h3><p class="hint">The cup grows as you go up.</p><div class="sw-opts">' + EV.sizes.map(function (z) { return '<label><input type="radio" name="sz" value="' + z.id + '"' + (B.size === z.id ? " checked" : "") + '><span>' + z.name + ' <small>' + (z.add ? "+" + money(z.add) : "included") + '</small></span></label>'; }).join("") + '</div>';
+    if (s === 2) h = '<h3>Add flavor shots</h3><p class="hint">Up to two. Watch the color pour into the cup.</p><div class="sw-opts">' + EV.shots.map(function (o) { var on = B.shots.indexOf(o.id) > -1; return '<label><input type="checkbox" name="sh" value="' + o.id + '"' + (on ? " checked" : "") + (!on && B.shots.length >= 2 ? " disabled" : "") + '><span><i style="background:' + o.c + '"></i>' + o.name + ' <small>+' + money(o.price) + '</small></span></label>'; }).join("") + '</div>';
+    if (s === 3) h = '<h3>How much ice?</h3><p class="hint">Cubes drop in to match.</p><div class="sw-opts">' + EV.ice.map(function (z) { return '<label><input type="radio" name="ic" value="' + z + '"' + (B.ice === z ? " checked" : "") + '><span>' + z + '</span></label>'; }).join("") + '</div>';
+    if (s === 4) h = '<h3>Extras</h3><p class="hint">' + (B.d.boba ? "This drink already comes with pearls. " : "") + 'Optional.</p><div class="sw-opts">' + EV.addons.filter(function (a) { return !(a.id === "boba" && B.d.boba); }).map(function (a) { return '<label><input type="checkbox" name="ad" value="' + a.id + '"' + (B.addons.indexOf(a.id) > -1 ? " checked" : "") + '><span>' + a.name + ' <small>+' + money(a.price) + '</small></span></label>'; }).join("") + '</div><p class="hint" style="margin-top:12px">Boba pearls fall in. Collagen mixes in with no change to the look.</p>';
+    if (s === 5) h = '<div class="fin"><h3>' + (B.edit ? "Update your drink" : "Your drink is ready") + '</h3><p class="hint">' + esc(B.d.name) + ': ' + esc(descLine()) + '</p><div class="qty"><button type="button" id="fq-" aria-label="Fewer">&minus;</button><b id="fqv">' + B.qty + '</b><button type="button" id="fq+" aria-label="More">+</button></div><label class="l" for="fnote" style="font-weight:700;font-size:15px;display:block;margin:8px 0 6px">Special instructions</label><textarea id="fnote" maxlength="140">' + esc(B.note) + '</textarea>' + (out ? '<p class="hint" style="color:#ffb3b3;margin-top:8px">This drink is sold out right now.</p>' : '') + '</div>';
+    p.innerHTML = h; var ac = $("[data-d].on"); 
+    $$("#bsteps button").forEach(function (b, i) { b.setAttribute("aria-selected", i === B.step); b.classList.toggle("done", i < B.step); b.tabIndex = i === B.step ? 0 : -1; });
+    el.back.disabled = B.step === 0; el.back.style.visibility = B.step === 0 ? "hidden" : "visible";
+    el.next.textContent = s === 5 ? (B.edit ? "Save changes" : "Add to order") : "Next: " + STEPS[s + 1]; el.next.disabled = s === 5 && out;
+    el.skip.style.display = s === 5 ? "none" : "";
+  }
+  function go(n, quiet) { B.step = Math.max(0, Math.min(5, n)); panel(); paintAll(); if (B.step === 5 && !quiet) snap(); }
+  function finish() {
+    if (EVS.settings().soldOut[B.d.id]) { toast(B.d.name + " just sold out."); return; }
+    var l = bLine(); l.note = B.note.trim();
+    if (B.edit) { var i = -1; cart.forEach(function (x, k) { if (x.key === B.edit) i = k; }); if (i > -1) { l.key = lineKey(l); cart[i] = l; cart = cart.filter(function (x, k) { if (k !== i && x.key === l.key) { l.qty += x.qty; return false; } return true; }); saveCart(); } else pushLine(l); toast("Updated " + l.name); }
+    else { pushLine(l); toast("Added " + l.name + " to your order"); }
+    var d = B.d; B.edit = null; B.size = "s"; B.shots = []; B.ice = EV.ice[0]; B.addons = []; B.qty = 1; B.note = ""; fx.items = []; go(0, true);
+  }
+  function openBuild(d, line, editKey) {
+    B.edit = editKey || null;
+    if (line) { B.size = line.size; B.shots = (line.shots || []).slice(); B.ice = line.ice; B.addons = (line.addons || []).slice(); B.qty = line.qty; B.note = line.note || ""; }
+    else { B.size = "s"; B.shots = []; B.ice = EV.ice[0]; B.addons = []; B.qty = 1; B.note = ""; }
+    B.d = null; fx.items = []; setDrink(d, true); go(line ? 5 : 1, true); fx.items = []; paintAll();
+    var t = $("#build"); t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+  function buildRefresh() { if (B.d) { panel(); } }
+  function initBuild() {
+    el = { cw: $("#bcw"), img: $("#bimg"), tint: $("#btint"), cv: $("#bfx"), num: $("#bnum"), sum: $("#bsum"), panel: $("#bpanel"), reveal: $("#breveal"), back: $("#bback"), next: $("#bnext"), skip: $("#bskip") }; el.cx = el.cv.getContext("2d");
+    $("#bsteps").innerHTML = STEPS.map(function (n, i) { return '<button type="button" role="tab" aria-selected="false" data-s="' + i + '">' + (i + 1) + ". " + n + '</button>'; }).join("");
+    $("#bsteps").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) go(+b.dataset.s); });
+    el.back.addEventListener("click", function () { go(B.step - 1); }); el.next.addEventListener("click", function () { if (B.step === 5) finish(); else go(B.step + 1); }); el.skip.addEventListener("click", function () { go(5); });
+    el.panel.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t) return;
+      if (t.dataset.cat) { B.cat = t.dataset.cat; panel(); }
+      else if (t.dataset.d) { setDrink(drink(t.dataset.d)); panel(); paintSum(); }
+      else if (t.id === "fq-") { B.qty = Math.max(1, B.qty - 1); $("#fqv").textContent = B.qty; paintSum(); paintReveal(); }
+      else if (t.id === "fq+") { B.qty = Math.min(20, B.qty + 1); $("#fqv").textContent = B.qty; paintSum(); paintReveal(); }
+    });
+    el.panel.addEventListener("input", function (e) { if (e.target.id === "fnote") B.note = e.target.value; });
+    el.panel.addEventListener("change", function (e) {
+      var t = e.target, was = B.addons.slice();
+      if (t.name === "sz") { B.size = t.value; paintAll(); }
+      if (t.name === "ic") { B.ice = t.value; syncParts("ice", iceCount()); paintSum(); }
+      if (t.name === "sh") { B.shots = $$("input[name=sh]:checked", el.panel).map(function (x) { return x.value; }); paintTint(); paintSum(); panel(); var f = $("input[value=" + t.value + "]", el.panel); if (f) f.focus(); }
+      if (t.name === "ad") { B.addons = $$("input[name=ad]:checked", el.panel).map(function (x) { return x.value; }); syncParts("boba", bobaCount()); if (B.addons.indexOf("collagen") > -1 && was.indexOf("collagen") < 0) sparkle(); paintSum(); }
+    });
+    if ("ResizeObserver" in window) new ResizeObserver(function () { sizeCv(); }).observe($("#bst")); else window.addEventListener("resize", sizeCv);
+    setDrink(drink("tulip-twist"), true); go(0, true); numNow = total(); el.num.textContent = money(numNow);
+    $("#bimg").addEventListener("load", sizeCv);
+  }
+  function initReveal() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .08 });
+    $$("#featured .wrap, #menu .wrap, #build .bd, #seasonal .wrap, #about .wrap, #reviews .wrap, #visit .wrap").forEach(function (n) { n.classList.add("in-v"); io.observe(n); });
   }
 
-  /* ---------- tracker ---------- */
+/* ---------- tracker ---------- */
   var trkId = null, tt;
   function openTrk(id) { trkId = id || EVS.last(); renderTrk(); openSheet($("#trk")); clearInterval(tt); tt = setInterval(function () { if (openEl === $("#trk")) renderTrk(); }, 15000); }
   function renderTrk() {
@@ -168,15 +263,15 @@
     b.innerHTML = '<h3 style="font-size:32px">Order ' + o.id + '</h3><p style="color:var(--mute)">For ' + esc(o.name) + '. Pickup: ' + esc(o.when) + '. ' + money(o.total) + ', pay at pickup.</p>' +
       (canc ? '<div class="readybox" style="background:#ff5a7a;color:#fff">The shop could not take this order. Please call 608-426-6743.</div>' : '<div class="stepsrow">' + order.map(function (k, i) { return '<div class="' + (i < idx || o.status === "completed" ? "d" : i === idx ? "n" : "") + '"><i></i>' + EVS.LABEL[k] + '</div>'; }).join("") + '</div>') +
       (o.status === "ready" ? '<div class="readybox">Ready for pickup. Show order ' + o.id + ' at the counter.</div>' : '') + (eta ? '<p style="font-weight:700;font-size:19px;margin:8px 0">' + eta + '</p>' : '') +
-      '<ul style="margin:12px 0 14px 18px;color:var(--mute)">' + o.items.map(function (i) { return '<li>' + i.qty + ' x ' + esc(i.name) + (i.note ? ' (' + esc(i.note) + ')' : '') + '</li>'; }).join("") + '</ul><div class="sms">Demo only: a text to ***-***-' + esc(o.phone.slice(-4)) + ' would say "' + esc(sms) + '". Nothing is really sent.</div>';
+      '<ul style="margin:12px 0 14px 18px;color:var(--mute)">' + o.items.map(function (i) { return '<li>' + i.qty + ' x ' + esc(i.name) + ((i.shots || []).length ? ' (' + i.shots.length + ' flavor shot' + (i.shots.length > 1 ? 's' : '') + ')' : '') + (i.note ? ' (' + esc(i.note) + ')' : '') + '</li>'; }).join("") + '</ul><div class="sms">Demo only: a text to ***-***-' + esc(o.phone.slice(-4)) + ' would say "' + esc(sms) + '". Nothing is really sent.</div>';
   }
   $("#trackBtn").addEventListener("click", function () { openTrk(); });
   var prevStatus = {};
   EVS.on(function () { renderWait(); renderGrid_keep(); if (openEl === $("#trk")) renderTrk(); if (openEl === $("#cart") && mode === "cart") renderCart(); EVS.orders().forEach(function (o) { if (prevStatus[o.id] && prevStatus[o.id] !== o.status && o.id === EVS.last()) toast(o.id + ": " + EVS.LABEL[o.status]); prevStatus[o.id] = o.status; }); });
   EVS.orders().forEach(function (o) { prevStatus[o.id] = o.status; });
-  var soldSig = ""; function renderGrid_keep() { var s = JSON.stringify(EVS.settings().soldOut); if (s !== soldSig) { soldSig = s; renderGrid(); } }
+  var soldSig = ""; function renderGrid_keep() { var s = JSON.stringify(EVS.settings().soldOut); if (s !== soldSig) { soldSig = s; renderGrid(); renderFeatured(); buildRefresh(); } }
 
   /* deep link: #track=EV-101 */
-  renderCats(); setTheme(cats[0], true); soldSig = JSON.stringify(EVS.settings().soldOut); renderGrid(); renderWait(); saveCart();
+  renderCats(); setTheme(cats[0], true); soldSig = JSON.stringify(EVS.settings().soldOut); renderGrid(); renderFeatured(); renderWait(); saveCart(); initBuild(); initReveal();
   if (/track=/.test(location.hash)) openTrk(location.hash.split("=")[1]);
 })();
