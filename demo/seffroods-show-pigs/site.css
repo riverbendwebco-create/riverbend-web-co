@@ -255,3 +255,11 @@ dialog[open]{animation:dlg .45s var(--ease)}@keyframes dlg{from{opacity:0;transf
 .cine-on .latest{margin-top:-1px}
 @media (max-width:560px){.cine-h{font-size:clamp(40px,13vw,64px)}.cine-sub{letter-spacing:.2em;gap:10px;margin:12px 0 20px}.cine-copy{bottom:76px}.cine-copy .btns{flex-direction:column;align-items:stretch;max-width:340px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.cine-down{animation:none}.cine-copy.on .cine-h .a,.cine-copy.on .cine-h .pk,.cine-copy.on .cine-sub,.cine-copy.on .btns{animation:none}}
+
+/* Show Ring Legacy: moving slideshow */
+.sh-item{opacity:.5;transform:scale(.93);transition:opacity .7s var(--ease),transform .7s var(--ease)}.sh-item.cur{opacity:1;transform:none}
+.sh-item.cur .sh-frame{filter:drop-shadow(0 0 26px rgba(255,31,142,.55))}
+.sh-track{scroll-behavior:auto}
+.sh-pp{display:grid;place-items:center;width:40px;height:40px;margin:14px auto 0;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(10,10,12,.8);color:#fff;cursor:pointer;transition:border-color .3s,box-shadow .3s}
+.sh-pp:hover,.sh-pp:focus-visible{border-color:var(--pink);box-shadow:var(--glow)}
+@media (prefers-reduced-motion:reduce){.sh-item{transition:none}}
