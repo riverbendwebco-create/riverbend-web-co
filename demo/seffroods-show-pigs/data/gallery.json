@@ -1,0 +1,604 @@
+{
+ "site": {
+  "name": "Seffrood's Show Pigs",
+  "baseUrl": "https://riverbendwebco.com/demo/seffroods-show-pigs",
+  "domainLabel": "riverbendwebco.com/demo/seffroods-show-pigs",
+  "assetV": "20261223a",
+  "heroEntry": "past-2024-275",
+  "facebookUrl": null,
+  "availabilityConfirmed": false
+ },
+ "collections": [
+  {
+   "id": "past-pigs-2024",
+   "title": "Past Pigs, 2024",
+   "description": "Pigs raised by Seffrood's Show Pigs, photographed in early 2024. Past pigs, not for sale.",
+   "category": "past-pig"
+  },
+  {
+   "id": "show-results",
+   "title": "Show Results",
+   "description": "Championship photos and results shared by Seffrood's Show Pigs.",
+   "category": "show-result"
+  }
+ ],
+ "entries": [
+  {
+   "id": "past-2024-270",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:59",
+   "capturedAt": "2024-03-10",
+   "capturedLabel": "Posted on Facebook Mar 10, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-270",
+     "type": "photo",
+     "original": "content/originals/past-2024-270.jpg",
+     "master": "content/masters/past-2024-270.jpg",
+     "hash": "48ddd86d60a33de86832510a8708ec101b1ee0a09db89d3dadd0733add8d2ea6",
+     "alt": "Dark gray pig with pink hind legs standing in profile, drinking from a bottle at the left of the frame",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-271",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:58",
+   "capturedAt": "2024-03-06",
+   "capturedLabel": "Posted on Facebook Mar 6, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-271",
+     "type": "photo",
+     "original": "content/originals/past-2024-271.jpg",
+     "master": "content/masters/past-2024-271.jpg",
+     "hash": "6192a90ce915a8a68b80f65af7d4969235505b7230337adc1df8d8ff27323e10",
+     "alt": "Black pig standing in profile with its head raised toward a feeding stick",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-272",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:57",
+   "capturedAt": "2024-03-06",
+   "capturedLabel": "Posted on Facebook Mar 6, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-272",
+     "type": "photo",
+     "original": "content/originals/past-2024-272.jpg",
+     "master": "content/masters/past-2024-272.jpg",
+     "hash": "7113967a5b4834527187fbe4cb26fda4aa199afd3b36107664da60695fe7525e",
+     "alt": "White pig with a large gray patch standing in profile with its head raised",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-274",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:56",
+   "capturedAt": "2024-03-06",
+   "capturedLabel": "Posted on Facebook Mar 6, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-274",
+     "type": "photo",
+     "original": "content/originals/past-2024-274.jpg",
+     "master": "content/masters/past-2024-274.jpg",
+     "hash": "7ee4d8c6c0d3e39a8ccfe937afd7a65fb3198308edde46984873c28dc1fa4bde",
+     "alt": "Black and white banded pig standing in profile, head raised at a feeding stick",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-275",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:55",
+   "capturedAt": "2024-03-06",
+   "capturedLabel": "Posted on Facebook Mar 6, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-275",
+     "type": "photo",
+     "original": "content/originals/past-2024-275.jpg",
+     "master": "content/masters/past-2024-275.jpg",
+     "hash": "2b883d3c8614f97d692560b96b29deb08fc2b3bca52b35a882a5963f8dbe15d8",
+     "alt": "Red-brown pig standing in profile facing left",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-276",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:54",
+   "capturedAt": "2024-03-06",
+   "capturedLabel": "Posted on Facebook Mar 6, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-276",
+     "type": "photo",
+     "original": "content/originals/past-2024-276.jpg",
+     "master": "content/masters/past-2024-276.jpg",
+     "hash": "0c70770c11b919612bf5c549bbc48f32b8e5adbd1ef8d4e847a9a6b3c0e18405",
+     "alt": "Light red pig standing in profile facing left, drinking from a bottle",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-277",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:53",
+   "capturedAt": "2024-03-06",
+   "capturedLabel": "Posted on Facebook Mar 6, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-277",
+     "type": "photo",
+     "original": "content/originals/past-2024-277.jpg",
+     "master": "content/masters/past-2024-277.jpg",
+     "hash": "cdfd6d1b4b49b4ee357d6f1f0f7bacf660a0affc0a845f270704b8e0a7001b9d",
+     "alt": "Pig with a black front end and white hindquarters standing in profile",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-278",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:52",
+   "capturedAt": "2024-03-06",
+   "capturedLabel": "Posted on Facebook Mar 6, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-278",
+     "type": "photo",
+     "original": "content/originals/past-2024-278.jpg",
+     "master": "content/masters/past-2024-278.jpg",
+     "hash": "e70344a7553f92f78e619fffecd7f913ecf074231e9172733a34284f17da38e8",
+     "alt": "Gray and white pig with a dark head standing in profile",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-280",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:51",
+   "capturedAt": "2024-03-05",
+   "capturedLabel": "Posted on Facebook Mar 5, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-280",
+     "type": "photo",
+     "original": "content/originals/past-2024-280.jpg",
+     "master": "content/masters/past-2024-280.jpg",
+     "hash": "2eb4efda4250cacdfb286ac090ea382f6cf6e9baf0ffc61fa4582d2917325a6e",
+     "alt": "Pig with a gray head, white middle and dark hindquarters standing in profile",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-282",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:50",
+   "capturedAt": "2024-02-22",
+   "capturedLabel": "Posted on Facebook Feb 22, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-282",
+     "type": "photo",
+     "original": "content/originals/past-2024-282.jpg",
+     "master": "content/masters/past-2024-282.jpg",
+     "hash": "329e53a9f6628d51ac94fc4c960ea4a44ddc9edc6d598d16408ac0a87749cf3e",
+     "alt": "Black pig standing in profile facing left with its head at a feeding stick",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-285",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:49",
+   "capturedAt": "2024-02-22",
+   "capturedLabel": "Posted on Facebook Feb 22, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-285",
+     "type": "photo",
+     "original": "content/originals/past-2024-285.jpg",
+     "master": "content/masters/past-2024-285.jpg",
+     "hash": "c7e0fb5cab2e698b7cc4d31d8290e22f678f6da6d8ef0a4be6947147d320f2e2",
+     "alt": "Black pig standing in profile facing left",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-2024-286",
+   "title": "Past Pig, 2024",
+   "category": "past-pig",
+   "collection": "past-pigs-2024",
+   "description": "A past pig from Seffrood's Show Pigs. Not for sale.",
+   "publishedAt": "2026-12-23T01:00:48",
+   "capturedAt": "2024-02-22",
+   "capturedLabel": "Posted on Facebook Feb 22, 2024",
+   "historical": true,
+   "kind": "photo",
+   "status": "past",
+   "media": [
+    {
+     "id": "past-2024-286",
+     "type": "photo",
+     "original": "content/originals/past-2024-286.jpg",
+     "master": "content/masters/past-2024-286.jpg",
+     "hash": "a078c00fa3e221cc16f357ae65a910bc78a49396b8e12534da0ea5a23e0d22bd",
+     "alt": "Red pig standing in profile facing right",
+     "w": 2400,
+     "h": 1462,
+     "srcset": [
+      720,
+      1280,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "id": "result-257",
+   "title": "UWRF Block & Bridle Prospect Weekend",
+   "category": "show-result",
+   "collection": "show-results",
+   "description": "Breed Champion and Reserve Champion, Market Barrow banners at the UWRF Block & Bridle Prospect Weekend.",
+   "publishedAt": "2026-12-23T00:30:59",
+   "capturedAt": "",
+   "capturedLabel": "",
+   "historical": true,
+   "kind": "photo",
+   "media": [
+    {
+     "id": "result-257",
+     "type": "photo",
+     "original": "content/originals/show-results-reference-257.jpg",
+     "master": "content/results-masters/result-257.jpg",
+     "hash": "9b708918bdb007e862317ac169815e5a85432b72d89f61f729d963cf57796059",
+     "alt": "Hog and exhibitors in front of the UWRF Block and Bridle Prospect Weekend backdrop holding Breed Champion and Reserve Champion banners",
+     "w": 1172,
+     "h": 1067,
+     "srcset": [
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "id": "result-260",
+   "title": "Grand Champion Showman",
+   "category": "show-result",
+   "collection": "show-results",
+   "description": "Grand Champion Showman, Lafayette County Fair.",
+   "publishedAt": "2026-12-23T00:30:58",
+   "capturedAt": "",
+   "capturedLabel": "Posted on Facebook Jul 15, 2023",
+   "historical": true,
+   "kind": "photo",
+   "media": [
+    {
+     "id": "result-260",
+     "type": "photo",
+     "original": "content/originals/show-results-reference-260.jpg",
+     "master": "content/results-masters/result-260.jpg",
+     "hash": "085fd3ac220c356ec87aa1d80a9c17772d8a0e313635aa53659533b5b32b6fb6",
+     "alt": "Graphic reading Grand Champion Showman with two people holding a banner at the Lafayette County Fair",
+     "w": 1275,
+     "h": 1034,
+     "srcset": [
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "id": "result-261",
+   "title": "Reserve Champion, Heavyweight Division",
+   "category": "show-result",
+   "collection": "show-results",
+   "description": "Reserve Champion, Heavyweight Division, Lafayette County Fair.",
+   "publishedAt": "2026-12-23T00:30:57",
+   "capturedAt": "",
+   "capturedLabel": "",
+   "historical": true,
+   "kind": "photo",
+   "media": [
+    {
+     "id": "result-261",
+     "type": "photo",
+     "original": "content/originals/show-results-reference-261.jpg",
+     "master": "content/results-masters/result-261.jpg",
+     "hash": "d2987f37c6068ea215c1d8b1ed41ff267340435c6f81beb688a287e65b4799cc",
+     "alt": "Graphic reading Reserve Champion, Heavyweight Division with a black and white hog and exhibitors at the Lafayette County Fair",
+     "w": 1275,
+     "h": 1034,
+     "srcset": [
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "id": "result-262",
+   "title": "Reserve Champion, Lightweight Division",
+   "category": "show-result",
+   "collection": "show-results",
+   "description": "Reserve Champion, Lightweight Division, Lafayette County Fair.",
+   "publishedAt": "2026-12-23T00:30:56",
+   "capturedAt": "",
+   "capturedLabel": "",
+   "historical": true,
+   "kind": "photo",
+   "media": [
+    {
+     "id": "result-262",
+     "type": "photo",
+     "original": "content/originals/show-results-reference-262.jpg",
+     "master": "content/results-masters/result-262.jpg",
+     "hash": "88cec5e9ac871668a5bc174a3343861b74a8549c1864c5ecc70e3a747be95140",
+     "alt": "Graphic reading Reserve Champion, Lightweight Division with a black and white hog and exhibitors at the Lafayette County Fair",
+     "w": 1275,
+     "h": 1034,
+     "srcset": [
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "id": "result-263",
+   "title": "Grand Champion Gilt",
+   "category": "show-result",
+   "collection": "show-results",
+   "description": "Grand Champion Gilt, Lafayette County Fair.",
+   "publishedAt": "2026-12-23T00:30:55",
+   "capturedAt": "",
+   "capturedLabel": "Posted on Facebook Jul 15, 2023",
+   "historical": true,
+   "kind": "photo",
+   "media": [
+    {
+     "id": "result-263",
+     "type": "photo",
+     "original": "content/originals/show-results-reference-263.jpg",
+     "master": "content/results-masters/result-263.jpg",
+     "hash": "458e8980cdc1a74d82367efb5a0d90602aef71afa613747f6ab27b071bd8a2b1",
+     "alt": "Graphic reading Grand Champion Gilt with a black and white gilt and exhibitors at the Lafayette County Fair",
+     "w": 1275,
+     "h": 1034,
+     "srcset": [
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "id": "result-264",
+   "title": "Grand Champion, Bred and Owned",
+   "category": "show-result",
+   "collection": "show-results",
+   "description": "Grand Champion, Bred and Owned, Lafayette County Fair.",
+   "publishedAt": "2026-12-23T00:30:54",
+   "capturedAt": "",
+   "capturedLabel": "Posted on Facebook Jul 15, 2023",
+   "historical": true,
+   "kind": "photo",
+   "media": [
+    {
+     "id": "result-264",
+     "type": "photo",
+     "original": "content/originals/show-results-reference-264.jpg",
+     "master": "content/results-masters/result-264.jpg",
+     "hash": "598e972e27cbce9eff477bbd030a52ff8f9c55b5332a6fd8a6d39c1d02eb1070",
+     "alt": "Graphic reading Grand Champion, Bred and Owned with a black and white hog and exhibitors at the Lafayette County Fair",
+     "w": 1275,
+     "h": 1034,
+     "srcset": [
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "id": "result-265",
+   "title": "Stars & Stripes Show, Showmanship Winners",
+   "category": "show-result",
+   "collection": "show-results",
+   "description": "Reserve Champion Junior Showman, Champion Intermediate Showman and Champion Novice Showman banners, 2023 Stars & Stripes Show.",
+   "publishedAt": "2026-12-23T00:30:53",
+   "capturedAt": "",
+   "capturedLabel": "Posted on Facebook Jun 5, 2023",
+   "historical": true,
+   "kind": "photo",
+   "media": [
+    {
+     "id": "result-265",
+     "type": "photo",
+     "original": "content/originals/show-results-reference-265.jpg",
+     "master": "content/results-masters/result-265.jpg",
+     "hash": "bda130252385f45d04a25ec1975fec8f59b7c10609aa93e2066006609782607a",
+     "alt": "Three young exhibitors holding 2023 showmanship champion banners in front of the Stars and Stripes Show backdrop",
+     "w": 846,
+     "h": 974,
+     "srcset": [
+      720
+     ]
+    }
+   ]
+  },
+  {
+   "id": "result-266",
+   "title": "Lafayette County Fair, Grand Champion Hog 2022",
+   "category": "show-result",
+   "collection": "show-results",
+   "description": "Grand Champion Hog 2022, Grand Champion Showman and 4th Overall Market Hog 2022 banners at the Lafayette County Fair.",
+   "publishedAt": "2026-12-23T00:30:52",
+   "capturedAt": "",
+   "capturedLabel": "Posted on Facebook Jan 25, 2023",
+   "historical": true,
+   "kind": "photo",
+   "media": [
+    {
+     "id": "result-266",
+     "type": "photo",
+     "original": "content/originals/show-results-reference-266.jpg",
+     "master": "content/results-masters/result-266.jpg",
+     "hash": "a3e2e11b16e00cdf47a4072e62a692f96462e72e896483255639958f254ed714",
+     "alt": "Black and white hog with exhibitors holding Grand Champion Hog, Grand Champion Showman and 4th Overall Market Hog banners",
+     "w": 1476,
+     "h": 974,
+     "srcset": [
+      720,
+      1280
+     ]
+    }
+   ]
+  }
+ ]
+}
