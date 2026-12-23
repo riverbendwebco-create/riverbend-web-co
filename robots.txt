@@ -1,3 +1,25 @@
+# Link previews (Facebook, iMessage, Slack and similar) for the Seffrood's Show Pigs demo only.
+# Search engines stay blocked by the rules below, and the pages are noindex.
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: Twitterbot
+User-agent: WhatsApp
+User-agent: Slackbot
+User-agent: LinkedInBot
+User-agent: Applebot
+Allow: /demo/seffroods-show-pigs/
+Disallow: /demo/
+Disallow: /studio/
+Disallow: /concept/
+Disallow: /dd/
+Disallow: /dd-app/
+Disallow: /dd-owner/
+Disallow: /hero-preview/
+Disallow: /restaurant/
+Disallow: /preview/
+Disallow: /tools/
+Disallow: /marketing/
+
 User-agent: *
 Disallow: /studio/
 Disallow: /demo/
