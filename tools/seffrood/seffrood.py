@@ -176,7 +176,18 @@ def make_video_frame(entry, cfg, out):
 # ---------------------------------------------------------------- pages
 def esc(s): return html.escape(str(s), quote=True)
 
-NAV = [('Home', ''), ('Our Pigs', 'pigs/'), ('Gallery', 'gallery/'), ('Show Results', 'results/'), ('About', 'about/'), ('Contact', 'contact/')]
+NAV = [('Home', ''), ('Available Pigs', 'available/'), ('Gallery', 'gallery/'), ('Show Results', 'results/'), ('About', 'about/'), ('Contact', 'contact/')]
+FB = 'https://www.facebook.com/seffroodsshowpigs/'
+PHONE = '(608) 482-0912'; PHONE_TEL = '+16084820912'
+ADDR1 = 'W9301 Coon Creek Rd'; ADDR2 = 'Browntown, WI 53522'
+MAPS = 'https://www.google.com/maps/search/?api=1&query=W9301+Coon+Creek+Rd+Browntown+WI+53522'
+SVG = {
+ 'arrow': '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ 'fb': '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.9c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.6H7.6v3.3h2.8V22z"/></svg>',
+ 'pin': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+ 'phone': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20 15.5c-1.2 0-2.4-.2-3.6-.6a1 1 0 0 0-1 .25l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .25-1A11.400 11.400 0 0 1 8.500 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.500a1 1 0 0 0-1-1z"/></svg>',
+ 'mail': '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.600L20 7H4z"/></svg>',
+}
 
 def head(cfg, title, desc, path, og_image, og_type='website', extra=''):
     url = cfg['baseUrl'].rstrip('/') + '/' + path
@@ -203,23 +214,24 @@ def head(cfg, title, desc, path, og_image, og_type='website', extra=''):
 {extra}</head>'''
 
 def header(depth_active):
-    links = ''.join(f'<a href="/demo/seffroods-show-pigs/{p}"{" aria-current=page" if n == depth_active else ""}>{n}</a>' for n, p in NAV)
+    links = ''.join(f'<a href="/demo/seffroods-show-pigs/{p}"{" aria-current=page" if n == depth_active else ""}><span>{n}</span></a>' for n, p in NAV)
     return f'''<body data-page="{esc(depth_active)}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr" id="hdr"><div class="hdr-in">
-<a class="brand" href="/demo/seffroods-show-pigs/" aria-label="Seffrood's Show Pigs home"><img src="/demo/seffroods-show-pigs/img/logo-192.png" width="48" height="50" alt=""><span>Seffrood's Show Pigs</span></a>
-<nav class="nav" id="nav" aria-label="Main">{links}</nav>
+<header class="hdr" id="hdr">
+<a class="brand" href="/demo/seffroods-show-pigs/" aria-label="Seffrood's Show Pigs home"><img src="/demo/seffroods-show-pigs/img/logo.png" width="150" height="157" alt="Seffrood's Show Pigs"></a>
+<div class="pillnav"><nav class="nav" id="nav" aria-label="Main">{links}</nav>
+<a class="fb-dot" href="{FB}" target="_blank" rel="noopener" aria-label="Seffrood's Show Pigs on Facebook">{SVG['fb']}</a></div>
 <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="sr">Menu</span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></button>
-</div></header>
+</header>
 <main id="main">'''
 
 def footer(cfg):
     return f'''</main>
 <footer class="ftr"><div class="wrap ftr-in">
-<img src="/demo/seffroods-show-pigs/img/logo-192.png" width="72" height="75" alt="Seffrood's Show Pigs">
-<div><p class="ftr-t">Seffrood's Show Pigs</p><p>Show pigs and the people behind them. Past pigs, show results and farm updates live on this site.</p></div>
+<img src="/demo/seffroods-show-pigs/img/logo.png" width="150" height="157" alt="Seffrood's Show Pigs" loading="lazy">
+<div><p class="ftr-t">Seffrood's Show Pigs</p><p>{ADDR1}<br>{ADDR2}</p><p><a href="tel:{PHONE_TEL}">{PHONE}</a> &nbsp; <a href="{FB}" target="_blank" rel="noopener">Facebook</a></p></div>
 <div class="ftr-links">{''.join(f'<a href="/demo/seffroods-show-pigs/{p}">{n}</a>' for n, p in NAV)}</div>
-</div><p class="ftr-s wrap">Website demo by Riverbend Web Co. Content shown is from the Seffrood's Show Pigs Facebook page.</p></footer>
+</div><p class="ftr-s wrap">Website demo by Riverbend Web Co.</p></footer>
 <script>window.SFP={{base:"/demo/seffroods-show-pigs/",data:"/demo/seffroods-show-pigs/data/gallery.json?v={cfg['assetV']}"}};</script>
 <script src="/demo/seffroods-show-pigs/site.js?v={cfg['assetV']}" defer></script>
 </body></html>'''
@@ -236,12 +248,12 @@ def build_pages(d):
     base = cfg['baseUrl']
     ogdef = 'media/og/site.jpg'
     # home / lists: JS hydrates sections from the manifest
-    hero_desc = "Show pigs bred and raised for the show ring. See our past pigs, show results and the latest from Seffrood's Show Pigs."
+    hero_desc = "Show pigs bred for the show ring in Browntown, Wisconsin. See our past pigs, show results and the latest from Seffrood's Show Pigs."
     pages = {
         '': ('Seffrood\'s Show Pigs', hero_desc, 'Home'),
-        'pigs/': ('Our Pigs', 'Available, upcoming and past show pigs from Seffrood\'s Show Pigs.', 'Our Pigs'),
+        'available/': ('Available Pigs', 'Available show pigs and upcoming availability from Seffrood\'s Show Pigs in Browntown, Wisconsin.', 'Available Pigs'),
         'gallery/': ('Gallery', 'Photos, videos and updates from Seffrood\'s Show Pigs. Filter by past pigs, show results and farm updates.', 'Gallery'),
-        'results/': ('Show Results', 'Show results and championship photos from Seffrood\'s Show Pigs.', 'Show Results'),
+        'results/': ('The Show Ring Legacy', 'Show results and championship photos from Seffrood\'s Show Pigs in Browntown, Wisconsin.', 'Show Results'),
         'about/': ('About', 'About Seffrood\'s Show Pigs.', 'About'),
         'contact/': ('Contact', 'Contact Seffrood\'s Show Pigs about show pigs and availability.', 'Contact'),
     }
@@ -280,7 +292,7 @@ def caption_text(e, cfg, short=False):
     cat = e['category']; desc = (e.get('description') or '').strip()
     tags = '#SeffroodsShowPigs #ShowPigs'
     if cat == 'past-pig':
-        c = "A look back at some of the pigs raised by Seffrood's Show Pigs. Explore our past pigs, show results and latest updates on our official website."
+        c = "A look back at Seffrood's Show Pigs in Browntown, Wisconsin. Explore more of our past pigs, show results and latest updates on our website."
     elif cat == 'show-result':
         c = f"{e['title']}. Congratulations to everyone involved. See more show results from Seffrood's Show Pigs on our official website."
     elif cat == 'upcoming-pig':
@@ -294,63 +306,80 @@ def caption_text(e, cfg, short=False):
     return c if short else f'{c}\n\n{url}\n\n{tags}'
 
 # page bodies ------------------------------------------------------------------
-def body_home(cfg):
-    return f'''<section class="hero" id="hero">
-<div class="hero-bg" data-par="0.12"><div class="hero-glow"></div></div>
-<div class="hero-photo" data-par="0.06"><img id="heroImg" src="/demo/seffroods-show-pigs/media/web/hero-1920.webp" srcset="/demo/seffroods-show-pigs/media/web/hero-1280.webp 1280w, /demo/seffroods-show-pigs/media/web/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1170" alt="A Seffrood's Show Pigs hog standing in the shavings, shown in profile" fetchpriority="high"></div>
-<div class="hero-shade"></div>
-<div class="wrap hero-in" data-par="-0.05">
-<img class="hero-logo" src="/demo/seffroods-show-pigs/img/logo.png" width="236" height="247" alt="Seffrood's Show Pigs">
-<h1 class="h-hero"><span>Seffrood's Show Pigs</span> Built for the <em>Show Ring.</em></h1>
-<div class="hero-btns"><a class="btn" href="/demo/seffroods-show-pigs/pigs/">Explore Our Pigs</a><a class="btn btn-o" href="/demo/seffroods-show-pigs/gallery/">View Gallery</a></div>
-</div>
-</section>
-<section class="band latest" id="latest"><div class="wrap">
-<h2 class="h-lg">Latest from <em>Seffrood's</em></h2>
-<div id="latestBox" class="latest-box" aria-live="polite"><p class="muted">Loading the latest post.</p></div>
-</div></section>
-<section class="band alt" id="pigsTeaser"><div class="wrap"><div class="split">
-<div><h2 class="h-lg">Our <em>Pigs</em></h2><p class="lede">Every pig on this page is shown honestly. Availability appears only when it is confirmed, and past pigs are labeled as past.</p><p><a class="btn" href="/demo/seffroods-show-pigs/pigs/">See Our Pigs</a></p></div>
-<div id="pigsStatus" class="status-box"></div></div></div></section>
-<section class="band" id="resultsTeaser"><div class="wrap"><h2 class="h-lg">Show <em>Results</em></h2><div id="resultsStrip" class="strip"></div><p><a class="btn btn-o" href="/demo/seffroods-show-pigs/results/">All Show Results</a></p></div></section>
-<section class="band alt"><div class="wrap split"><div><h2 class="h-lg">About <em>Seffrood's</em></h2><p class="lede">Seffrood's Show Pigs raises pigs for the show ring. The full story is coming from the family.</p><p><a class="btn btn-o" href="/demo/seffroods-show-pigs/about/">About Us</a></p></div>
-<div><h2 class="h-lg">Ask About <em>Availability</em></h2><p class="lede">Looking for a show pig? Send an inquiry and we will get back to you.</p><p><a class="btn" href="/demo/seffroods-show-pigs/contact/">Contact Us</a></p></div></div></section>'''
+def contact_block():
+    return f'''<section class="contact" id="contact"><div class="wrap contact-in">
+<div class="contact-txt rv"><h2 class="h-lg">Let's talk <em>show pigs.</em></h2>
+<p class="lede">Questions about our pigs or availability? Call, find us on Facebook, or stop by the farm in Browntown.</p>
+<div class="cinfo"><p class="cname">John Seffrood</p>
+<a class="crow" href="tel:{PHONE_TEL}"><span class="cic">{SVG['phone']}</span><span>{PHONE}</span></a>
+<p class="crow soon"><span class="cic">{SVG['mail']}</span><span>Email address coming soon</span></p>
+<a class="crow" href="{MAPS}" target="_blank" rel="noopener"><span class="cic">{SVG['pin']}</span><span>{ADDR1}<br>{ADDR2}</span></a>
+<a class="crow" href="{FB}" target="_blank" rel="noopener"><span class="cic">{SVG['fb']}</span><span>facebook.com/seffroodsshowpigs</span></a></div>
+<div class="btns"><a class="cap cap-p" href="tel:{PHONE_TEL}"><span>Call Now</span>{SVG['arrow']}</a><a class="cap cap-o" href="{MAPS}" target="_blank" rel="noopener"><span>Get Directions</span>{SVG['arrow']}</a></div></div>
+<div class="contact-photo"><img src="/demo/seffroods-show-pigs/media/web/past-2024-271-1280.webp" srcset="/demo/seffroods-show-pigs/media/web/past-2024-271-720.webp 720w, /demo/seffroods-show-pigs/media/web/past-2024-271-1280.webp 1280w" sizes="(max-width:900px) 100vw, 50vw" width="1280" height="780" alt="Black Seffrood's Show Pigs hog standing in profile" loading="lazy"></div>
+</div></section>'''
 
-def body_pigs(cfg):
-    return '''<section class="page-h"><div class="wrap"><h1 class="h-xl">Our <em>Pigs</em></h1><p class="lede">Pigs are listed as Available, Upcoming, Sold or Past. A pig is shown as available only when the farm has confirmed it.</p></div></section>
+def showcase_html(title_h):
+    return f'''<section class="legacy" id="legacy"><div class="legacy-in">
+<div class="wrap">{title_h}<p class="sub">A look back at our success in the show ring.</p></div>
+<div class="show"><button class="sh-arrow sh-prev" type="button" aria-label="Previous results">{SVG['arrow']}</button>
+<div class="sh-track" id="showTrack" tabindex="0" aria-label="Show results"></div>
+<button class="sh-arrow sh-next" type="button" aria-label="Next results">{SVG['arrow']}</button></div>
+<div class="sh-dots" id="showDots" aria-hidden="true"></div>
+</div></section>'''
+
+def body_home(cfg):
+    A = '/demo/seffroods-show-pigs/'
+    return f'''<section class="hero" id="hero">
+<div class="hero-smoke" data-par="0.1"></div>
+<div class="stripes" data-par="0.18"><i></i><i></i></div>
+<div class="hero-photo" id="heroPhoto" data-par="0.05"><img id="heroImg" src="{A}media/web/hero-1920.webp" srcset="{A}media/web/hero-1280.webp 1280w, {A}media/web/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1170" alt="A black and white Seffrood's Show Pigs hog standing in profile, head raised toward a feeding stick" fetchpriority="high"></div>
+<div class="hero-in" data-par="-0.04"><div class="wrap">
+<h1 class="h-hero"><span class="ln"><b>Bred for the</b></span><span class="ln"><b class="pk">Show Ring.</b></span></h1>
+<svg class="brush" viewBox="0 0 520 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30 C90 8 220 22 330 14 C400 9 470 20 516 6 C470 28 380 24 300 30 C200 36 90 34 4 30z" fill="#ff2d9b"/></svg>
+<p class="loc">{SVG['pin']}<span>Browntown, Wisconsin</span></p>
+<div class="btns"><a class="cap cap-p" href="{A}available/"><span>Explore Our Pigs</span>{SVG['arrow']}</a><a class="cap cap-d" href="{A}results/"><span>Discover Our Legacy</span>{SVG['arrow']}</a></div>
+</div></div>
+<div class="hero-edge" aria-hidden="true"><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 L100 1 L100 10 Z" fill="#0a0a0c"/><path d="M0 9.800 L100 .8" stroke="#ff2d9b" stroke-width=".35" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
+</section>
+<section class="latest" id="latest"><div class="wrap"><p class="ghost" aria-hidden="true">Latest</p><h2 class="h-lg">Latest from <em>Seffrood's</em></h2>
+<div id="latestBox" class="latest-box" aria-live="polite"><p class="muted">Loading the latest post.</p></div></div></section>
+{showcase_html('<h2 class="h-xl">The Show Ring <em>Legacy</em></h2>')}
+<section class="avail-teaser"><div class="wrap split"><div class="rv"><h2 class="h-lg">Available <em>Pigs</em></h2><p class="lede">Availability is listed only when it is confirmed by the farm. Past pigs are always labeled as past.</p><p><a class="cap cap-p" href="{A}available/"><span>See Availability</span>{SVG['arrow']}</a></p></div>
+<div id="pigsStatus" class="status-box rv"></div></div></section>
+{contact_block()}'''
+
+def body_available(cfg):
+    return '''<section class="page-h"><div class="wrap"><h1 class="h-xl">Available <em>Pigs</em></h1><p class="lede">A pig is listed as available only when Seffrood's Show Pigs has confirmed it.</p></div></section>
 <section class="band"><div class="wrap"><div id="availBox"></div></div></section>
-<section class="band alt"><div class="wrap"><h2 class="h-lg">Past Pigs <em>2024</em></h2><p class="lede">Pigs raised by Seffrood's Show Pigs. These are past pigs, not for sale.</p><div id="pastGrid" class="grid"></div></div></section>'''
+<section class="band alt"><div class="wrap"><h2 class="h-lg">Past Pigs <em>2024</em></h2><p class="lede">Archival photos of pigs raised by Seffrood's Show Pigs. These are past pigs, not for sale.</p><div id="pastGrid" class="masonry"></div></div></section>'''
 
 def body_gallery(cfg):
-    return '''<section class="page-h"><div class="wrap"><h1 class="h-xl">Past Pigs <em>Gallery</em></h1><p class="lede">Photos, videos and updates. Select media to prepare a Facebook post.</p></div></section>
-<section class="band"><div class="wrap">
+    return f'''<section class="page-h gal-h"><div class="wrap"><h1 class="h-xl"><i class="slash"></i>Gallery</h1><p class="spaced">Explore our pigs, show results and farm updates.</p></div></section>
+<section class="band gal"><div class="wrap">
 <div class="filters" id="filters" role="tablist" aria-label="Categories"></div>
-<div class="tools"><label>Year <select id="yearSel"><option value="">All years</option></select></label><label>Sort <select id="sortSel"><option value="new">Newest first</option><option value="old">Oldest first</option></select></label><button class="btn btn-o" id="selMode" type="button" aria-pressed="false">Select Media</button></div>
-<div id="grid" class="grid" aria-live="polite"></div>
+<div class="tools"><label class="search"><span class="sr">Search gallery</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16.500 16.500L21 21" stroke="currentColor" stroke-width="2"/></svg><input id="q" type="search" placeholder="Search gallery..." autocomplete="off"></label>
+<label class="sel">Year <select id="yearSel"><option value="">All years</option></select></label><label class="sel">Sort <select id="sortSel"><option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
+<div class="vt" role="group" aria-label="Layout"><button type="button" id="vGrid" aria-pressed="true" aria-label="Masonry view"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></button><button type="button" id="vList" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
+<button class="cap cap-o cap-s" id="selMode" type="button" aria-pressed="false"><span>Select Media</span></button></div>
+<div id="grid" class="masonry" aria-live="polite"></div>
 <p id="emptyMsg" class="muted" hidden>Nothing in this category yet.</p>
 </div></section>'''
 
 def body_results(cfg):
-    return '''<section class="page-h"><div class="wrap"><h1 class="h-xl">Show <em>Results</em></h1><p class="lede">Championship photos from the Seffrood's Show Pigs Facebook page. Only what is visible on each banner is listed.</p></div></section>
-<section class="band"><div class="wrap"><div id="resultsGrid" class="results"></div></div></section>'''
+    return showcase_html('<h1 class="h-xl">The Show Ring <em>Legacy</em></h1>').replace('class="legacy"','class="legacy page-top"') + '''<section class="band"><div class="wrap"><h2 class="h-lg">All Show <em>Results</em></h2><p class="lede">Championship photos from the Seffrood's Show Pigs Facebook page. Only what is visible on each banner is listed.</p><div id="resultsGrid" class="masonry"></div></div></section>'''
 
 def body_about(cfg):
-    return '''<section class="page-h"><div class="wrap"><h1 class="h-xl">About <em>Seffrood's</em></h1></div></section>
-<section class="band"><div class="wrap split"><div><p class="lede">Seffrood's Show Pigs raises pigs for the show ring. Past pigs and show results from the farm are on this site, and the official Facebook page carries the day to day updates.</p>
-<p class="lede">The family story, how the pigs are raised and the farm's history will be added here once the family confirms the details.</p></div>
-<div><img class="logo-big" src="/demo/seffroods-show-pigs/img/logo.png" width="420" height="440" alt="Seffrood's Show Pigs logo" loading="lazy"></div></div></section>'''
+    return f'''<section class="page-h"><div class="wrap"><h1 class="h-xl">About <em>Seffrood's</em></h1></div></section>
+<section class="band"><div class="wrap split"><div class="rv"><p class="lede">Seffrood's Show Pigs raises show pigs in Browntown, Wisconsin. Past pigs and show results from the farm are on this site, and the official Facebook page carries the day to day updates.</p>
+<p class="lede">The family story, how the pigs are raised and the farm's history will be added here once the family shares them.</p>
+<p><a class="cap cap-p" href="/demo/seffroods-show-pigs/contact/"><span>Contact John</span>{SVG['arrow']}</a></p></div>
+<div class="rv"><img class="logo-big" src="/demo/seffroods-show-pigs/img/logo.png" width="420" height="440" alt="Seffrood's Show Pigs logo" loading="lazy"></div></div></section>'''
 
 def body_contact(cfg):
-    return '''<section class="page-h"><div class="wrap"><h1 class="h-xl">Contact <em>Us</em></h1><p class="lede">Ask about show pigs, availability or anything on the site. Phone, email and farm address will be listed here once the family confirms them.</p></div></section>
-<section class="band"><div class="wrap split"><form class="form" id="inq" novalidate>
-<label>Your name<input name="name" autocomplete="name" required></label>
-<label>Phone or email<input name="contact" autocomplete="email" required></label>
-<label>What are you looking for?<select name="topic"><option>A show pig</option><option>Upcoming availability</option><option>Show results</option><option>Something else</option></select></label>
-<label>Message<textarea name="msg" rows="5"></textarea></label>
-<button class="btn" type="submit">Send Inquiry</button><p class="muted" id="inqMsg" role="status"></p></form>
-<div><h2 class="h-lg">Find us on <em>Facebook</em></h2><p class="lede">The official Seffrood's Show Pigs page has the newest posts. Link coming once confirmed.</p><p class="muted">This is a website demo. Inquiries are not sent anywhere yet.</p></div></div></section>'''
+    return '<div class="page-top"></div>' + contact_block()
 
-PAGE_BODIES = {'': body_home, 'pigs/': body_pigs, 'gallery/': body_gallery, 'results/': body_results, 'about/': body_about, 'contact/': body_contact}
+PAGE_BODIES = {'': body_home, 'available/': body_available, 'gallery/': body_gallery, 'results/': body_results, 'about/': body_about, 'contact/': body_contact}
 
 # ---------------------------------------------------------------- site-level assets
 def site_assets(d):

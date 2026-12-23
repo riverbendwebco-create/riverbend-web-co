@@ -20,5 +20,9 @@ Rollback: `git revert` the upload commit (content is never deleted; `hide` remov
 - Facebook sharing uses only the supported share URL. The site cannot prefill a caption or attach media: it copies the caption, offers branded downloads/ZIP, and uses the Web Share API with files where the device supports it.
 - Pig photos: the Facebook viewer text at the bottom left was replaced with floor texture cloned from the same photo (animals and the photographer's round watermark untouched; scripts `tools/seffrood/clean_pigs.py`, `clean_results.py`). Originals are in `content/originals/`.
 
-## To confirm with the family
-Town (logo says Browntown, WI; brief said South Wayne), real website address (branded graphics use `domainLabel` in the manifest), Facebook page URL, phone/email/address, which results are Seffrood-bred, permission to show exhibitors, the two customer congratulation posts (Eighter From Decatur, Wisconsin Valley Fair) are NOT published, banner wording and show dates.
+## Verified contact info (from the owner brief, Dec 23, 2026)
+John Seffrood, (608) 482-0912, W9301 Coon Creek Rd, Browntown, WI 53522, facebook.com/seffroodsshowpigs. Email is intentionally blank ("coming soon") until the owner sends the address; then add a mailto link in `contact_block()` in `tools/seffrood/seffrood.py` and rebuild.
+The contact section uses click-to-call, directions and Facebook. There is no form because no email or backend is connected, so nothing pretends to send.
+
+## To confirm
+Real website address (branded graphics use `domainLabel` in the manifest; the demo URL is used until launch), banner wording and show dates for results, and permission to show exhibitors named in the supplied result graphics.
