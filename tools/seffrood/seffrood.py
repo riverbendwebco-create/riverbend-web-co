@@ -246,7 +246,7 @@ def published(entries):
 def build_pages(d):
     cfg = d['site']; ent = published(d['entries'])
     base = cfg['baseUrl']
-    ogdef = 'media/og/site.jpg'
+    ogdef = 'media/og/site-logo.jpg'
     # home / lists: JS hydrates sections from the manifest
     hero_desc = "Show pigs bred for the show ring in Browntown, Wisconsin. See our past pigs, show results and the latest from Seffrood's Show Pigs."
     pages = {
@@ -404,10 +404,24 @@ def site_assets(d):
             out = rel('media', 'web', f'hero-{w}.webp')
             if not os.path.exists(out):
                 src.resize((w, int(src.height * w / src.width)), Image.LANCZOS).save(out, quality=82, method=4)
-    og = rel('media', 'og', 'site.jpg')
-    if not os.path.exists(og) and he:
-        src = Image.open(rel(*he['media'][0]['master'].split('/'))).convert('RGB')
-        branded_og(src, {'title': "Built for the show ring", 'category': 'past-pig'}, cfg, og)
+    og = rel('media', 'og', 'site-logo.jpg')
+    if not os.path.exists(og):
+        make_logo_card(og)
+
+def make_logo_card(out):
+    """Link-preview card for the home page: the original logo, centered, on the brand black (1200x630)."""
+    from PIL import ImageOps
+    W, H = 1200, 630
+    base = Image.new('RGB', (W, H), (10, 10, 12))
+    glow = ImageOps.invert(Image.radial_gradient('L')).resize((W, H), Image.LANCZOS).point(lambda v: int(v * .30))
+    base.paste(Image.new('RGB', (W, H), (255, 31, 142)), (0, 0), glow)
+    logo = Image.open(rel('img', 'logo.png')).convert('RGBA')
+    lh = 540; lw = int(logo.width * lh / logo.height)
+    logo = logo.resize((lw, lh), Image.LANCZOS)
+    base.paste(logo, ((W - lw) // 2, (H - lh) // 2 - 6), logo)
+    bar = Image.new('RGB', (W, 10), (255, 31, 142)); base.paste(bar, (0, H - 10))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    base.save(out, 'JPEG', quality=90, optimize=True)
 
 # ---------------------------------------------------------------- commands
 def cmd_build(force=False):
