@@ -263,3 +263,9 @@ dialog[open]{animation:dlg .45s var(--ease)}@keyframes dlg{from{opacity:0;transf
 .sh-pp{display:grid;place-items:center;width:40px;height:40px;margin:14px auto 0;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(10,10,12,.8);color:#fff;cursor:pointer;transition:border-color .3s,box-shadow .3s}
 .sh-pp:hover,.sh-pp:focus-visible{border-color:var(--pink);box-shadow:var(--glow)}
 @media (prefers-reduced-motion:reduce){.sh-item{transition:none}}
+
+.sp .h3b{margin-top:20px}.prev1{margin-bottom:0;border-radius:20px 20px 0 0;border-bottom:0}
+.fbmeta{display:grid;gap:4px;padding:12px 16px 14px;background:#1c1c22;border:2px solid rgba(255,255,255,.4);border-top:0;border-radius:0 0 20px 20px;margin-bottom:12px}
+.fbmeta small{font:600 13px var(--bf);letter-spacing:.08em;color:var(--mut)}.fbmeta b{font:700 17px/1.25 var(--bf);color:#fff}
+#spDbg{color:var(--pink);text-decoration:underline}
+.sp .cap-ta{min-height:170px}

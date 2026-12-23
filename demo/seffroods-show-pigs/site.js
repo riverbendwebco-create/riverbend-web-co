@@ -25,7 +25,7 @@ function caption(e,short){
     case 'announcement':c=t+". "+d;break;
     default:c=t+". "+d+" More updates from Seffrood's Show Pigs on our official website."}
   c=c.replace(/\s+/g,' ').trim();
-  return short?c:c+'\n\n'+permalink(e)+'\n\n#SeffroodsShowPigs #ShowPigs';
+  return short?c:permalink(e)+'\n\n'+c+'\n\n#SeffroodsShowPigs #ShowPigs';
 }
 function multiCaption(list){
   var cats={};list.forEach(function(e){cats[e.category]=1});var k=Object.keys(cats);
@@ -33,8 +33,9 @@ function multiCaption(list){
   var c=k.length===1&&k[0]==='past-pig'?"A look back at Seffrood's Show Pigs in Browntown, Wisconsin. Explore more of our past pigs, show results and latest updates on our website."
     :k.length===1&&k[0]==='show-result'?"Show results from Seffrood's Show Pigs. See the full collection on our official website."
     :"New from Seffrood's Show Pigs. See more on our official website.";
-  return c+'\n\n'+collLink(ids,same?coll:'')+'\n\n#SeffroodsShowPigs #ShowPigs';
+  return collLink(ids,same?coll:'')+'\n\n'+c+'\n\n#SeffroodsShowPigs #ShowPigs';
 }
+function hostOf(u){try{return new URL(u).host.toUpperCase()}catch(e){return ''}}
 function fbUrl(u){return 'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u)}
 function copy(txt,msg){
   function fallback(){var t=h('textarea',{style:'position:fixed;opacity:0'});t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
@@ -91,7 +92,7 @@ function ensureBar(){
 function sharePanel(list){
   var multi=list.length>1,items=list.slice();
   var d=mkDialog('sharePanel');
-  d.innerHTML='<div class="sp" role="document"><div class="sp-h"><h2 id="spT"><span class="cic" aria-hidden="true">'+ICON.stack+'</span><span id="spTT"></span></h2><button class="round" type="button" id="spX" aria-label="Close">'+ICON.x+'</button></div><div class="sp-b"><div><h3>Preview</h3><div id="spPrev"></div><label class="fmt">Graphic format <select id="spFmt"><option value="landscape">Landscape 16:9</option><option value="portrait">Portrait 4:5</option>'+(items.some(function(e){return e.media[0].type==='video'&&e.media[0].brandedVideo})?'<option value="video">Branded video (MP4)</option>':'')+'</select></label></div><div><h3>Suggested caption</h3><label class="sr" for="spCap">Caption</label><textarea id="spCap" class="cap-ta"></textarea><div class="btn-col" id="spActs"></div><p class="note" id="spNote"></p></div></div></div>';
+  d.innerHTML='<div class="sp" role="document"><div class="sp-h"><h2 id="spT"><span class="cic" aria-hidden="true">'+ICON.stack+'</span><span id="spTT"></span></h2><button class="round" type="button" id="spX" aria-label="Close">'+ICON.x+'</button></div><div class="sp-b"><div><h3>Suggested caption</h3><label class="sr" for="spCap">Caption</label><textarea id="spCap" class="cap-ta"></textarea><h3 class="h3b">How the post will look</h3><div id="spPrev"></div><label class="fmt">Graphic format <select id="spFmt"><option value="landscape">Landscape 16:9</option><option value="portrait">Portrait 4:5</option>'+(items.some(function(e){return e.media[0].type==='video'&&e.media[0].brandedVideo})?'<option value="video">Branded video (MP4)</option>':'')+'</select></label></div><div><h3>Share</h3><div class="btn-col" id="spActs"></div><p class="note" id="spNote"></p><p class="note"><a id="spDbg" href="#" target="_blank" rel="noopener">Preview looks old? Refresh the Facebook copy of this link</a></p></div></div></div>';
   d.setAttribute('aria-labelledby','spT');
   $('#spX',d).onclick=function(){d.close()};d.addEventListener('click',function(ev){if(ev.target===d)d.close()});
   function link(){return multi?collLink(items.map(function(e){return e.id}),items.every(function(e){return e.collection===items[0].collection})?items[0].collection:''):permalink(items[0])}
@@ -100,7 +101,7 @@ function sharePanel(list){
   var edited=false;
   function drawPrev(){
     var k=$('#spFmt',d).value,box=$('#spPrev',d);box.innerHTML='';
-    if(!multi){var m=main0(items[0]);m.parent=items[0].id;box.appendChild(h('div',{class:'prev1'},[h('img',{src:brandedUrl(m,'landscape').replace('landscape',k==='portrait'?'portrait':'landscape'),alt:'Branded preview of '+items[0].title})]));return}
+    if(!multi){var m=main0(items[0]);m.parent=items[0].id;box.appendChild(h('div',{class:'prev1'},[h('img',{src:brandedUrl(m,'landscape').replace('landscape',k==='portrait'?'portrait':'landscape'),alt:'Branded preview of '+items[0].title}),h('div',{class:'fbmeta'},[h('small',{},[hostOf(permalink(items[0]))]),h('b',{},[items[0].title+" | Seffrood's Show Pigs"])])]));return}
     var ul=h('ul',{class:'thumbs'});
     items.forEach(function(e,i){var m=main0(e);m.parent=e.id;var kk=k==='portrait'?'portrait':'landscape';
       var li=h('li',{},[h('img',{src:brandedUrl(m,kk),alt:e.title}),h('button',{class:'rm',type:'button','aria-label':'Remove '+e.title,html:ICON.x}),h('span',{class:'mv'},[h('button',{type:'button','aria-label':'Move earlier'},['<']),h('button',{type:'button','aria-label':'Move later'},['>'])])]);
@@ -114,7 +115,7 @@ function sharePanel(list){
   function refresh(){
     $('#spTT',d).textContent=multi?items.length+(items.length===1?' item selected':' items selected'):'Prepare Facebook Post';
     if(!edited)$('#spCap',d).value=mkcap();drawPrev();
-    var fb=$('#spFb',d);if(fb)fb.href=fbUrl(link());
+    var fb=$('#spFb',d);if(fb)fb.href=fbUrl(link());var dg=$('#spDbg',d);if(dg)dg.href='https://developers.facebook.com/tools/debug/?q='+encodeURIComponent(link());
   }
   var acts=$('#spActs',d);
   var bCopy=cap('cap-o','Copy Caption',ICON.copy);bCopy.onclick=function(){copy($('#spCap',d).value,'Caption copied')};acts.appendChild(bCopy);
@@ -128,7 +129,7 @@ function sharePanel(list){
   var bLink=cap('cap-o',multi?'Copy Collection Link':'Copy Link',ICON.link);bLink.onclick=function(){copy(link(),'Link copied')};acts.appendChild(bLink);
   var bFb=cap('cap-p','Open Facebook',ICON.fb,{id:'spFb',href:'#',target:'_blank',rel:'noopener'});bFb.addEventListener('click',function(){copy($('#spCap',d).value,'Caption copied. Paste it into your Facebook post.')});acts.appendChild(bFb);
   $('#spCap',d).addEventListener('input',function(){edited=true});$('#spFmt',d).addEventListener('change',drawPrev);
-  $('#spNote',d).textContent='Facebook does not let a website fill in your post or attach files. Copy the caption, save the media, then open Facebook, paste the caption and add the saved '+(multi?'files':'file')+'. Nothing is posted until you confirm it.';
+  $('#spNote',d).textContent='Facebook does not let a website fill in your post or attach files. Copy the caption, save the media, then open Facebook, paste the caption and add the saved '+(multi?'files':'file')+'. Nothing is posted until you confirm it. Facebook shows the web address of the link under the picture; until the farm has its own domain that address reads riverbendwebco.com, so the caption starts with the full link.';
   refresh();d.showModal();return d;
 }
 /* ---- viewer ---- */

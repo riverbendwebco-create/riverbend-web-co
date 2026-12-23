@@ -205,7 +205,10 @@ def head(cfg, title, desc, path, og_image, og_type='website', extra=''):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(url)}">
 <meta property="og:image" content="{esc(cfg['baseUrl'].rstrip('/') + '/' + og_image)}">
+<meta property="og:image:secure_url" content="{esc(cfg['baseUrl'].rstrip('/') + '/' + og_image)}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(full_title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="/demo/seffroods-show-pigs/img/logo-192.png">
