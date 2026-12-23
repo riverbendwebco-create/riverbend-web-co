@@ -227,3 +227,31 @@ dialog[open]{animation:dlg .45s var(--ease)}@keyframes dlg{from{opacity:0;transf
 .band.gal{padding-top:30px}
 .v-media{margin-top:96px;max-height:66vh}.v-media img,.v-media video{max-height:66vh}
 @media (max-width:560px){.v-media{margin-top:150px}.v-top p{display:none}}
+
+/* cinematic 3D hero (falls back to the static hero when WebGL is unavailable) */
+.cine{display:none;position:relative;height:320svh;background:#050507}
+.cine-on .cine{display:block}.cine-on .hero{display:none}.cine-still .cine{height:100svh}
+.cine-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#040305}
+#cineCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cine-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55)),linear-gradient(0deg,rgba(4,3,5,.78) 0,rgba(4,3,5,.35) 30%,transparent 52%),linear-gradient(180deg,rgba(4,3,5,.55) 0,transparent 16%)}
+.cine-copy{--c:0;--y:0px;position:absolute;left:0;right:0;bottom:clamp(70px,11vh,130px);text-align:center;padding:0 20px;opacity:var(--c);transform:translate3d(0,var(--y),0);pointer-events:none}
+.cine-copy.on .cine-h .a,.cine-copy.on .cine-h .pk,.cine-copy.on .cine-sub,.cine-copy.on .btns{animation:cineIn .9s cubic-bezier(.2,.8,.2,1) both}
+.cine-copy.on .cine-h .pk{animation-delay:.12s}.cine-copy.on .cine-sub{animation-delay:.3s}.cine-copy.on .btns{animation-delay:.45s}
+@keyframes cineIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.cine-h{margin:0;font:900 italic clamp(44px,8.2vw,132px)/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.cine-h .pk{color:var(--pink,#ff1f8e);text-shadow:0 0 38px rgba(255,31,142,.35)}
+.cine-h .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cine-sub{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0 26px;font:600 clamp(13px,1.5vw,19px)/1 "Big Shoulders Display",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#f1e8ee}
+.cine-sub i{height:2px;width:clamp(28px,6vw,86px);background:var(--pink,#ff1f8e)}
+.cine-copy .btns{justify-content:center;pointer-events:auto}
+.cine-copy.on{pointer-events:auto}
+.cine .cap{position:relative;overflow:hidden}
+.cine .cap::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);transform:translateX(-130%);transition:transform .8s}
+.cine .cap:hover::after,.cine .cap:focus-visible::after{transform:translateX(130%)}
+.cine-down{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:var(--pink,#ff1f8e);display:grid;place-items:center;width:44px;height:44px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,7px)}}
+.cine-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,0) 0,#0a0a0c 85%);opacity:0;pointer-events:none}
+.cine-on.cine-top .brand{opacity:0;pointer-events:none}.brand{transition:opacity .4s}
+.cine-on .latest{margin-top:-1px}
+@media (max-width:560px){.cine-h{font-size:clamp(40px,13vw,64px)}.cine-sub{letter-spacing:.2em;gap:10px;margin:12px 0 20px}.cine-copy{bottom:76px}.cine-copy .btns{flex-direction:column;align-items:stretch;max-width:340px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.cine-down{animation:none}.cine-copy.on .cine-h .a,.cine-copy.on .cine-h .pk,.cine-copy.on .cine-sub,.cine-copy.on .btns{animation:none}}

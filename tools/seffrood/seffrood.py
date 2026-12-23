@@ -330,7 +330,13 @@ def showcase_html(title_h):
 
 def body_home(cfg):
     A = '/demo/seffroods-show-pigs/'
-    return f'''<section class="hero" id="hero">
+    return f'''<section class="cine" id="cine" aria-label="Seffrood's Show Pigs, Browntown, Wisconsin"><div class="cine-pin"><canvas id="cineCanvas" aria-hidden="true"></canvas><div class="cine-vig" aria-hidden="true"></div>
+<div class="cine-copy" id="cineCopy"><h1 class="cine-h"><span class="sr">Seffrood's Show Pigs, Browntown, Wisconsin. </span><span class="a">It all starts</span> <span class="pk">here.</span></h1>
+<p class="cine-sub"><i></i><span>From the barn to the show ring.</span><i></i></p>
+<div class="btns"><a class="cap cap-p" href="{A}available/"><span>Explore Our Pigs</span>{SVG['arrow']}</a><a class="cap cap-d" href="#latest"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>View Latest Updates</span></a></div></div>
+<a class="cine-down" href="#latest" aria-label="Scroll to the latest updates"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="cine-fade" id="cineFade" aria-hidden="true"></div></div></section>
+<section class="hero" id="hero">
 <div class="hero-smoke" data-par="0.1"></div>
 <div class="stripes" data-par="0.18"><i></i><i></i></div>
 <div class="hero-photo" id="heroPhoto" data-par="0.05"><img id="heroImg" src="{A}media/web/hero-1920.webp" srcset="{A}media/web/hero-1280.webp 1280w, {A}media/web/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1170" alt="A black and white Seffrood's Show Pigs hog standing in profile, head raised toward a feeding stick" fetchpriority="high"></div>

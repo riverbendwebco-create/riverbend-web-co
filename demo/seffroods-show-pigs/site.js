@@ -275,6 +275,24 @@ function entryPage(){
   var db=cap('cap-o','Save Media',ICON.dl);db.onclick=function(){var k=m.type==='video'&&m.brandedVideo?'video':'landscape';blobOf(brandedUrl(m,k)).then(function(b){saveBlob(b,dlName(m,k))})};
   acts.appendChild(sb);acts.appendChild(cb);acts.appendChild(db);acts.appendChild(cap('cap-o','View Gallery',ICON.arrow,{href:B+'gallery/'}));t.appendChild(acts);
 }
+function initCine(){
+  var c=$('#cine');if(!c)return;var cv=$('#cineCanvas'),cp=$('#cineCopy'),fd=$('#cineFade'),root=document.documentElement,gl=false;
+  try{var tc=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(tc.getContext('webgl2')||tc.getContext('webgl')))}catch(x){}
+  var weak=(navigator.hardwareConcurrency||4)<=2||(navigator.deviceMemory||4)<=1;
+  var q=location.search;if(!gl||(weak&&!/[?&]hero=3d/.test(q))||/[?&]hero=static/.test(q))return;
+  if(reduce)root.classList.add('cine-still');root.classList.add('cine-on');
+  import(B+'hero3d.js?'+(S.data.split('?')[1]||'')).then(function(m){return m.default({canvas:cv,base:B,data:S.data})}).then(function(api){
+    window.SFPHero=api;var ready=reduce?1:0,sv=0;
+    function sm(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+    function upd(){var r=c.getBoundingClientRect(),tot=Math.max(1,c.offsetHeight-innerHeight),s=reduce?0:Math.min(1,Math.max(0,-r.top/tot));sv=s;api.setScroll(s);
+      cp.style.setProperty('--c',ready*(1-sm(.02,.3,s)));cp.style.setProperty('--y',(s*-60)+'px');fd.style.opacity=sm(.84,1,s);root.classList.toggle('cine-top',r.top>-innerHeight*.5)}
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+    if(reduce){api.still();ready=1;upd();return}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting?api.play():api.pause()},{rootMargin:'100px'}).observe(c);else api.play();
+    setTimeout(function(){ready=1;cp.classList.add('on');upd()},2900);upd();
+  }).catch(function(){root.classList.remove('cine-on','cine-still','cine-top')});
+}
+initCine();
 initHeader();
 fetch(S.data).then(function(r){return r.json()}).then(function(d){
   D=d;E=d.entries.filter(function(e){return !e.hidden&&new Date(e.publishedAt)<=new Date(Date.now()+864e5)});E.forEach(function(e){byId[e.id]=e});

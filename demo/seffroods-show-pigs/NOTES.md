@@ -26,3 +26,9 @@ The contact section uses click-to-call, directions and Facebook. There is no for
 
 ## To confirm
 Real website address (branded graphics use `domainLabel` in the manifest; the demo URL is used until launch), banner wording and show dates for results, and permission to show exhibitors named in the supplied result graphics.
+
+## Cinematic 3D hero (Dec 23, 2026)
+- `hero3d.js` (Three.js r160 from `vendor/`, MIT) builds a real 3D show arena: fence rails, trusses, fixtures with light cones, banners, procedural shavings floor, haze. Camera = intro timeline (about 3.5s) plus scroll, ending on the newest published gallery entry hung as a lit board, then the Latest section.
+- The logo is the ORIGINAL artwork: `tools/seffrood/trace_logo.py` traces `img/logo.png` into `img/logo-shapes.json`, which is extruded into geometry; the original PNG is the front face, so straight-on it matches the logo. Re-run the trace only if `logo.png` changes.
+- Fallbacks: no WebGL, 2 or fewer CPU cores, 1 GB or less memory, or `?hero=static` keeps the old static hero. `?hero=3d` forces 3D. Reduced motion renders one still frame. The 3D hero never blocks scrolling or the nav.
+- Arena image generation (Higgsfield) was not used: the account had too few credits. Nothing was purchased.
