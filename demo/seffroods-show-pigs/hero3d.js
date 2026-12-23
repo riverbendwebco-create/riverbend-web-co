@@ -78,15 +78,6 @@ export default async function start(o){
   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
   const dc=document.createElement('canvas');dc.width=dc.height=32;{const x=dc.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32)}
   const dust=new THREE.Points(pg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(dc),size:.11,transparent:true,opacity:0,depthWrite:false,color:0xffd9ec,blending:THREE.AdditiveBlending,sizeAttenuation:true}));sc.add(dust);
-  /* end board: the latest published gallery entry becomes the centerpiece */
-  const board=new THREE.Group();board.position.set(0,2.3,-23.6);sc.add(board);
-  const bw=6.4,bh=bw*1462/2400,frame=new THREE.Mesh(new THREE.BoxGeometry(bw+.3,bh+.3,.16),new THREE.MeshStandardMaterial({color:0x0c0b0d,roughness:.6,metalness:.5}));board.add(frame);
-  const pic=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshBasicMaterial({color:0x000000,toneMapped:false,fog:false}));pic.position.z=.09;board.add(pic);
-  const edge=new THREE.Mesh(new THREE.BoxGeometry(bw+.42,bh+.42,.05),pinkEm);edge.position.z=-.07;board.add(edge);
-  const bsp=new THREE.SpotLight(0xffffff,0,16,.5,.8,1.4);bsp.position.set(0,8,-15);bsp.target=board;sc.add(bsp);
-  let picOn=0;fetch(o.data).then(r=>r.json()).then(d=>{const E=d.entries.filter(e=>!e.hidden&&new Date(e.publishedAt)<=new Date(Date.now()+864e5)),p=E.slice().sort((a,b)=>(b.publishedAt||'').localeCompare(a.publishedAt||'')||(b.capturedAt||'').localeCompare(a.capturedAt||''));
-    const e=d.site.featuredId&&E.find(x=>x.id===d.site.featuredId)||p[0];if(!e)return;const m=e.media[0],id=m.type==='video'?null:m.id,u=id?B+'media/web/'+id+'-1280.webp':B+m.poster;
-    const im=new Image();im.onload=()=>{const t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;t.needsUpdate=true;pic.material.map=t;pic.material.needsUpdate=true;picOn=1;const a=im.width/im.height;pic.scale.set(1,(bw/a)/bh,1);o.onBoard&&o.onBoard()};im.src=u}).catch(()=>{});
   /* ---- state ---- */
   let W=1,H=1,px=0,py=0,pxs=0,pys=0;
   function size(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;if(w===W&&h===H)return;W=w;H=h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?64:w/h<1.2?56:48;cam.updateProjectionMatrix()}
@@ -106,9 +97,8 @@ export default async function start(o){
     const ti=e(Math.min(1,t/3.4)),zi=LP(15.5,4.4,ti),zs=LP(4.4,-14.6,e(s));
     const z=zi+(zs-4.4);cam.position.set(pxs*.35,LP(1.7,1.3,ti)+s*.2,z);
     const look=new THREE.Vector3(pxs*.2,LP(2.2,LP(2.2,1.5,e(Math.min(1,s*1.4))),1)-pys*.2,z-LP(14,9,ti)-s*3);
-    const tgt=LP(1.6,2.2,ti);look.y=LP(LP(tgt,1.5,e(Math.min(1,s*1.5))),2.3,SM(.62,.95,s));cam.lookAt(look);
+    const tgt=LP(1.6,2.2,ti);look.y=LP(tgt,1.5,e(Math.min(1,s*1.5)));cam.lookAt(look);
     logo.position.y=3.75+Math.sin(t*.8)*.02+SM(.12,.6,s)*3.4;
-    bsp.intensity=SM(.55,.9,s)*(picOn?520:180);pic.material.color.setScalar(picOn?SM(.5,.85,s):0);edge.material.emissiveIntensity=SM(.5,.9,s)*2.5;
     dust.position.z=(t*.15)%2;
   }
   function fog_(te){sc.fog.density=LP(.05,.027,SM(.5,2.8,te))}
