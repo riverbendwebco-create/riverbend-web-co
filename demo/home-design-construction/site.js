@@ -16,19 +16,6 @@ function setMenu(o){drawer.hidden=!o;menuBtn.setAttribute('aria-expanded',o?'tru
 menuBtn.addEventListener('click',function(){setMenu(drawer.hidden)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!drawer.hidden){setMenu(false);menuBtn.focus()}});
 
-/* ---------- projects dialog ---------- */
-var PJ=[
- {t:'Stone and oak house at dusk',d:'A two storey home in limestone, white oak and black steel windows, lit from inside at blue hour.',i:'img/m_dusk.webp'},
- {t:'Stone and oak house, golden hour',d:'The same home in evening light, with a deep roof overhang and a concrete floor band between the stone and oak.',i:'img/m_house.webp'},
- {t:'Living room with stone fireplace',d:'A stone fireplace wall, an oak ceiling and a glass wall that looks out to the hills.',i:'img/m_living.webp'}
-];
-var dlg=$('#dlg');
-$$('.pc').forEach(function(b){b.addEventListener('click',function(){
-  var p=PJ[+b.getAttribute('data-p')];$('#dI').src=p.i;$('#dI').alt=p.t+', concept render';$('#dT').textContent=p.t;$('#dD').textContent=p.d;
-  if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}
-})});
-dlg.addEventListener('click',function(e){if(e.target===dlg&&dlg.close)dlg.close()});
-
 /* ---------- form (demo only) ---------- */
 $('#form').addEventListener('submit',function(e){
   e.preventDefault();
