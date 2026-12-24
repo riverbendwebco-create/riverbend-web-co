@@ -8,7 +8,7 @@
 <meta name="description" content="Demo website for a custom home design and construction company. The whole site is one film of a home being designed and built, controlled by scrolling.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=20261223c">
+<link rel="stylesheet" href="style.css?v=20261223f">
 <link rel="preload" as="image" href="img/m_lot.webp">
 <link rel="preload" as="image" href="img/logos/wausau-color.png">
 <noscript><style>.stage{display:none}.fb{display:block!important}</style></noscript>
@@ -23,7 +23,7 @@
       <a href="#design" data-t="1.5">Design</a>
       <a href="#build" data-t="5.3">Build</a>
       <a href="#interiors" data-t="13.55">Interiors</a>
-      <a href="#projects" data-s="projects">Projects</a>
+      <a href="#projects" data-s="projects">Gallery</a>
       <a href="#about" data-s="about">About</a>
       <a href="#contact" data-s="contact">Contact</a>
     </nav>
@@ -35,7 +35,7 @@
   <a href="#design" data-t="1.5">Design</a>
   <a href="#build" data-t="5.3">Build</a>
   <a href="#interiors" data-t="13.55">Interiors</a>
-  <a href="#projects" data-s="projects">Projects</a>
+  <a href="#projects" data-s="projects">Gallery</a>
   <a href="#about" data-s="about">About</a>
   <a href="#contact" data-s="contact">Contact</a>
 </div>
@@ -161,23 +161,48 @@
   <article><img src="img/m_kitchen.webp" alt="Kitchen" loading="lazy"><div><h2>A kitchen made for how you cook.</h2><p>Kitchen and bathroom design, with lighting planned in from the start.</p></div></article>
 </section>
 
-<!-- PROJECTS -->
-<section class="sec" id="projects" aria-labelledby="ph">
-  <div class="wrap">
-    <h2 id="ph">Projects</h2>
-    <p class="lead">Completed work will appear here with the builder's own photographs and approval. Until then these are concept renders that show the kind of home we design and build. They are not finished client projects.</p>
-    <div class="grid" id="grid">
-      <button class="pc big" data-p="0"><img src="img/m_dusk.webp" alt="Concept render of a stone and oak home at dusk" loading="lazy"><span class="cap"><b>Stone and oak house at dusk</b><em>Concept render</em></span></button>
-      <button class="pc" data-p="1"><img src="img/m_house.webp" alt="Concept render of the finished home at golden hour" loading="lazy"><span class="cap"><b>Stone and oak house, golden hour</b><em>Concept render</em></span></button>
-      <button class="pc" data-p="2"><img src="img/m_living.webp" alt="Concept render of a living room with a stone fireplace and valley view" loading="lazy"><span class="cap"><b>Living room with stone fireplace</b><em>Concept render</em></span></button>
+<!-- GALLERY -->
+<section class="sec gal" id="projects" aria-labelledby="ph">
+  <div class="wrap ghead">
+    <div>
+      <h2 id="ph">Explore the Possibilities</h2>
+      <p class="lead">Discover the craftsmanship, architectural styles and possibilities of building a custom Wausau Home.</p>
     </div>
+    <div class="gcredit"><span class="glogo"><img src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></span><p>Real examples from the Wausau Homes photo gallery. Builder and location are not shown for each home.</p></div>
+  </div>
+  <button type="button" class="gi gf" data-full="img/gallery/wausau-6.webp" data-thumb="img/gallery/wausau-6-t.webp" data-title="Contemporary farmhouse with landscaped grounds" data-alt="Large white contemporary farmhouse with a three-car garage and landscaped front yard" aria-label="Open photo: Contemporary farmhouse with landscaped grounds"><span class="gm"><img src="img/gallery/wausau-6.webp" alt="Large white contemporary farmhouse with a three-car garage and landscaped front yard" width="1920" height="1053" loading="eager" decoding="async"></span><span class="gc"><b>Contemporary farmhouse with landscaped grounds</b><i>View photo</i></span></button>
+  <div class="ggrid" id="ggrid">
+    <button type="button" class="gi g1" data-full="img/gallery/wausau-1.webp" data-thumb="img/gallery/wausau-1-t.webp" data-title="Craftsman gable and stone base" data-alt="Gray and white craftsman home with a two-car garage and timber-trimmed gable" aria-label="Open photo: Craftsman gable and stone base"><span class="gm"><img src="img/gallery/wausau-1.webp" alt="Gray and white craftsman home with a two-car garage and timber-trimmed gable" width="1920" height="1053" loading="lazy" decoding="async"></span><span class="gc"><b>Craftsman gable and stone base</b><i>View photo</i></span></button>
+    <button type="button" class="gi g2" data-full="img/gallery/wausau-3.webp" data-thumb="img/gallery/wausau-3-t.webp" data-title="Board and batten farmhouse with porch" data-alt="White board and batten farmhouse with a covered porch and black metal awning" aria-label="Open photo: Board and batten farmhouse with porch"><span class="gm"><img src="img/gallery/wausau-3.webp" alt="White board and batten farmhouse with a covered porch and black metal awning" width="1920" height="1053" loading="lazy" decoding="async"></span><span class="gc"><b>Board and batten farmhouse with porch</b><i>View photo</i></span></button>
+    <button type="button" class="gi g3" data-full="img/gallery/wausau-2.webp" data-thumb="img/gallery/wausau-2-t.webp" data-title="Timber gable entry and wall of windows" data-alt="Rear of a light gray home with a timber gable entry and a wall of windows" aria-label="Open photo: Timber gable entry and wall of windows"><span class="gm"><img src="img/gallery/wausau-2.webp" alt="Rear of a light gray home with a timber gable entry and a wall of windows" width="1920" height="1053" loading="lazy" decoding="async"></span><span class="gc"><b>Timber gable entry and wall of windows</b><i>View photo</i></span></button>
+    <button type="button" class="gi g4" data-full="img/gallery/wausau-4.webp" data-thumb="img/gallery/wausau-4-t.webp" data-title="Single-story home with stone base" data-alt="Single-story gray lap siding home with wood porch columns and a stone base" aria-label="Open photo: Single-story home with stone base"><span class="gm"><img src="img/gallery/wausau-4.webp" alt="Single-story gray lap siding home with wood porch columns and a stone base" width="1920" height="1053" loading="lazy" decoding="async"></span><span class="gc"><b>Single-story home with stone base</b><i>View photo</i></span></button>
+    <button type="button" class="gi g5" data-full="img/gallery/wausau-5.webp" data-thumb="img/gallery/wausau-5-t.webp" data-title="Wraparound porch and screened porch" data-alt="White two-story home with a wraparound porch and a screened porch" aria-label="Open photo: Wraparound porch and screened porch"><span class="gm"><img src="img/gallery/wausau-5.webp" alt="White two-story home with a wraparound porch and a screened porch" width="1920" height="1053" loading="lazy" decoding="async"></span><span class="gc"><b>Wraparound porch and screened porch</b><i>View photo</i></span></button>
+    <button type="button" class="gi g6" data-full="img/gallery/wausau-7.webp" data-thumb="img/gallery/wausau-7-t.webp" data-title="Ranch with a double garage" data-alt="Gray ranch home with a brown double garage on a hillside lot" aria-label="Open photo: Ranch with a double garage"><span class="gm"><img src="img/gallery/wausau-7.webp" alt="Gray ranch home with a brown double garage on a hillside lot" width="1920" height="1053" loading="lazy" decoding="async"></span><span class="gc"><b>Ranch with a double garage</b><i>View photo</i></span></button>
   </div>
 </section>
-<dialog class="dlg" id="dlg" aria-labelledby="dT">
-  <form method="dialog"><button class="x" aria-label="Close">Close</button></form>
-  <img id="dI" alt="">
-  <div class="dt"><h3 id="dT"></h3><p id="dD"></p><p class="note">Concept render. Not a completed client project.</p></div>
-</dialog>
+
+<!-- GALLERY CALL TO ACTION -->
+<section class="gcta" id="gcta" aria-labelledby="gch">
+  <div class="gcbg"><img src="img/gallery/wausau-2.webp" alt="" width="1920" height="1053" loading="lazy"></div>
+  <div class="gcveil"></div>
+  <div class="gcframe" aria-hidden="true"></div>
+  <div class="wrap gcin">
+    <h2 id="gch">Your Vision.<br>Your Custom Home.</h2>
+    <p class="lead">Explore the possibilities and start planning a home designed around your lifestyle.</p>
+    <a class="btn solid gbtn" href="#contact" data-s="contact">Start Designing Your Home</a>
+  </div>
+</section>
+
+<div class="gv" id="gv" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="gvtop"><span class="gvn" id="gvn" aria-live="polite"></span><button type="button" class="gvx" id="gvx">Close</button></div>
+  <div class="gvstage" id="gvs">
+    <button type="button" class="gvb gvp" id="gvp" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 4 7 12l8 8"/></svg></button>
+    <img id="gvi" alt="" decoding="async">
+    <button type="button" class="gvb gvnx" id="gvnx" aria-label="Next photo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 4 8 8-8 8"/></svg></button>
+  </div>
+  <div class="gvcap" id="gvc"></div>
+  <div class="gvth" id="gvt" role="tablist" aria-label="Photos"></div>
+</div>
 
 <!-- ABOUT -->
 <section class="sec duo" id="about" aria-labelledby="ah">
@@ -320,7 +345,7 @@
       <a href="#design" data-t="1.5">Design</a>
       <a href="#build" data-t="5.3">Build</a>
       <a href="#interiors" data-t="13.55">Interiors</a>
-      <a href="#projects" data-s="projects">Projects</a>
+      <a href="#projects" data-s="projects">Gallery</a>
       <a href="#about" data-s="about">About</a>
       <a href="#contact" data-s="contact">Contact</a>
     </nav>
@@ -337,5 +362,6 @@
 <script src="door.js"></script>
 <script src="site.js"></script>
 <script src="brand.js"></script>
+<script src="gallery.js"></script>
 </body>
 </html>
