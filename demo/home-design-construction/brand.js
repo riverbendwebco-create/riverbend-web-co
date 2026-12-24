@@ -43,4 +43,30 @@ function pick(k){
   $('#fnote').textContent='This is a demo form. It does not send anything yet.';
 }
 tabs.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-k'))})});
+
+/* owners and leadership: gentle reveals, one count-up, linework drawn once */
+var rv=$$('.rv');
+function revealAll(){rv.forEach(function(e){e.classList.add('in')});$$('.band').forEach(function(b){b.classList.add('drawn')})}
+var nums=$$('#nums b');
+function count(){
+  nums.forEach(function(b){
+    var to=+b.getAttribute('data-to'),pre=b.getAttribute('data-pre')||'',suf=b.getAttribute('data-suf')||'',t0=null;
+    function fmt(v){return pre+Math.round(v).toLocaleString('en-US')+suf}
+    function st(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/1700),e=1-Math.pow(1-p,3);b.textContent=fmt(to*e);if(p<1)requestAnimationFrame(st)}
+    b.textContent=fmt(0);requestAnimationFrame(st);
+  });
+}
+var reduceM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduceM||!('IntersectionObserver' in window)){revealAll()}
+else{
+  var iv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+    var el=e.target;
+    if(el.classList.contains('rv')){var sib=rv.indexOf(el);el.style.transitionDelay=((sib%4)*.08)+'s';el.classList.add('in')}
+    if(el.id==='nums'){count()}
+    if(el.classList.contains('band')){el.classList.add('drawn')}
+    iv.unobserve(el);
+  }})},{threshold:.15});
+  rv.forEach(function(e){iv.observe(e)});$$('.band').forEach(function(b){iv.observe(b)});
+  var nm=$('#nums');if(nm)iv.observe(nm);
+}
 })();
