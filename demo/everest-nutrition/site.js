@@ -281,6 +281,8 @@
   EVS.orders().forEach(function (o) { prevStatus[o.id] = o.status; });
   var soldSig = ""; function renderGrid_keep() { var s = JSON.stringify(EVS.settings().soldOut); if (s !== soldSig) { soldSig = s; renderGrid(); renderFeatured(); buildRefresh(); } }
 
+  /* header: sits under the demo bar, then locks to the very top once you scroll */
+  (function () { var nv = $("#nav"); function st() { nv.classList.toggle("stuck", window.scrollY > 30); } window.addEventListener("scroll", st, { passive: true }); st(); })();
   /* deep link: #track=EV-101 */
   renderCats(); setTheme(cat(curCat), true); soldSig = JSON.stringify(EVS.settings().soldOut); renderGrid(); renderFeatured(); renderWait(); saveCart(); initBuild(); initReviews(); initReveal();
   if (/track=/.test(location.hash)) openTrk(location.hash.split("=")[1]);
