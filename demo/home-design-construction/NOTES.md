@@ -45,6 +45,6 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 
 ## Owners and leadership (Dec 23)
 - #people section after the two-areas split: Wausau Homes Monroe (Stonefield Custom Homes, LLC) with Nate Lancaster and Todd Seffrood side by side, then Nate alone under the eXp logo with count-up figures (2,000+ transactions, $400M+ career sales, from his company biography, to be confirmed).
-- Photos supplied by the owner (Todd: enhanced portrait of a real photo; Nate: a 447px image, so it is soft at large sizes, ask for the original). Cropped to matching 4:5, img/people/*.webp. No generated faces.
+- Photos supplied by the owner (Todd: enhanced portrait of a real photo; Nate: a 1122x1402 photo (replaced the earlier 447px one)). Cropped to matching 4:5, img/people/*.webp. No generated faces.
 - Titles and Wausau roles are provisional until the owners confirm. Todd has no history listed on purpose. Business facts, license #100701725 and hours were supplied by the owner from the Wausau Homes studio page and are not re-verified here.
 - (608) 214-4435 is Nate's number (also the office number in the Jen Krogman demo data).
