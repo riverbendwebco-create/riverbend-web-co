@@ -403,3 +403,29 @@ html.flat .fb{display:block}
 .g6 .gc{padding-right:var(--pad)}
 .g7{grid-column:3/10;--ar:16/9;--op:50% 50%}
 @media (max-width:900px){.g7{grid-column:1/-1;width:92%;margin-left:auto;--ar:3/2}}
+
+/* ---------- gallery slideshow (replaces the long scroll layout) ---------- */
+.gal .ghead{margin-bottom:clamp(28px,4vw,56px)}
+.sec.gal{padding-bottom:clamp(56px,7vw,100px)}
+.gslider{--sw:min(76vw,1240px);--gap:clamp(12px,1.6vw,24px);position:relative;overflow:hidden;padding-bottom:6px}
+.gtrack{display:flex;gap:var(--gap);will-change:transform;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.gtrack.nt{transition:none}
+.gslider .gi{flex:0 0 var(--sw);width:var(--sw);margin:0;opacity:.34;transition:opacity .8s;--ar:1920/1053}
+.gslider .gi.on{opacity:1}
+.gslider .gi .gm{clip-path:none!important;aspect-ratio:var(--ar)}
+.gslider .gi .gm img{top:0;height:100%;transform:none!important}
+.gslider .gi .gc{opacity:1;transform:none;padding:14px 2px 0}
+.gslider .gi:not(.on){cursor:pointer}
+.gslider .gi:not(.on) .gc i{visibility:hidden}
+.gslider .gi:nth-child(3) .gm img{object-position:50% 38%}
+.gctl{display:flex;align-items:center;gap:clamp(16px,3vw,48px);width:min(var(--sw),calc(100% - 2*var(--pad)));margin:clamp(22px,3vw,36px) auto 0}
+.gprog{flex:1;height:2px;background:rgba(255,255,255,.22);position:relative;overflow:hidden}
+.gprog span{position:absolute;left:0;top:0;bottom:0;width:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.gnav{display:flex;align-items:center;gap:10px}
+.gcount{font-family:var(--serif);font-size:19px;letter-spacing:.04em;margin-right:8px;min-width:3.6em;text-align:right}
+.gar{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:2px;cursor:pointer}
+.gar:hover{background:#fff;color:#000}
+.gar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gpp .ia{display:none}.gpp[aria-pressed="true"] .ia{display:block}.gpp[aria-pressed="true"] .ip{display:none}
+@media (max-width:900px){.gslider{--sw:88vw}.gslider .gi{--ar:3/2}.gslider .gi .gc i{display:inline}.gctl{width:calc(100% - 2*var(--pad))}.gprog{display:none}.gnav{width:100%;justify-content:space-between}.gcount{margin-right:auto;text-align:left}}
+@media (prefers-reduced-motion:reduce){.gtrack{transition:none}}

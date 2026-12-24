@@ -55,3 +55,4 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 - Higher-resolution originals could not be fetched from this environment (images blocked), and Wausau's page gives no license terms for them. Ask Wausau or Nate for originals and permission before launch.
 - Photo 7 looks smoother than the others and may be a rendering. Confirm before launch.
 - Call to action below the gallery goes to #contact.
+- Gallery is now a slideshow (autoplay about 6s, pause button, arrows, swipe, click a side slide to bring it forward, click the centered slide to open the full-screen viewer). Captions sit under each slide. Autoplay is off with reduced motion and while the viewer is open or the pointer is over it.
