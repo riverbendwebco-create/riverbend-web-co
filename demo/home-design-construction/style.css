@@ -401,3 +401,5 @@ html.flat .fb{display:block}
 @media (prefers-reduced-motion:reduce){.gal.gjs .gi .gm{clip-path:none;transition:none}.gal.gjs .gi .gc{opacity:1;transform:none;transition:none}.gv{transition:none}}
 .g1 .gc{padding-left:var(--pad)}
 .g6 .gc{padding-right:var(--pad)}
+.g7{grid-column:3/10;--ar:16/9;--op:50% 50%}
+@media (max-width:900px){.g7{grid-column:1/-1;width:92%;margin-left:auto;--ar:3/2}}
