@@ -70,3 +70,9 @@ else{
   var nm=$('#nums');if(nm)iv.observe(nm);
 }
 })();
+
+/* bios: always open on larger screens, collapsible on phones */
+(function(){var mq=window.matchMedia('(max-width:640px)');var ds=[].slice.call(document.querySelectorAll('details.more'));
+function sync(){ds.forEach(function(d){if(!mq.matches){d.open=true}else if(!d.dataset.touched){d.open=false}})}
+ds.forEach(function(d){d.addEventListener('toggle',function(){if(mq.matches)d.dataset.touched='1'})});
+sync();if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync)})();

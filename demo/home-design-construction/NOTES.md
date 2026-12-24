@@ -56,3 +56,4 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 - Photo 7 looks smoother than the others and may be a rendering. Confirm before launch.
 - Call to action below the gallery goes to #contact.
 - Gallery is now a slideshow (autoplay about 6s, pause button, arrows, swipe, click a side slide to bring it forward, click the centered slide to open the full-screen viewer). Captions sit under each slide. Autoplay is off with reduced motion and while the viewer is open or the pointer is over it.
+- Phone layout condensed (max-width 640px): owners shown side by side with bios behind "About ..." toggles (always open on larger screens, script at the end of brand.js), business details as one-line rows, eXp band photo beside the name, tighter About, contact form and spacing. Page is about 3,400px shorter on a 390px phone.
