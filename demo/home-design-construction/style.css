@@ -268,8 +268,8 @@ html.flat .fb{display:block}
 .pp h3,.exc h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.08;margin-top:22px}
 .role{margin-top:6px;font-size:14px;font-weight:600;letter-spacing:.01em}
 .stone .role{color:#3b423e}.char .role{color:#cfd3d0}
-.pp>p:last-child,.exc>p{margin-top:14px;font-size:16px;max-width:52ch}
-.stone .pp>p:last-child{color:#2b312e}
+.pp .more p,.exc>p,.exc .more p{margin-top:14px;font-size:16px;max-width:52ch}
+.stone .pp .more p{color:#2b312e}
 .ph{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#cfc9be;position:relative}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.96) contrast(1.02)}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.14),rgba(0,0,0,0) 40%);pointer-events:none}
@@ -429,3 +429,57 @@ html.flat .fb{display:block}
 .gpp .ia{display:none}.gpp[aria-pressed="true"] .ia{display:block}.gpp[aria-pressed="true"] .ip{display:none}
 @media (max-width:900px){.gslider{--sw:88vw}.gslider .gi{--ar:3/2}.gslider .gi .gc i{display:inline}.gctl{width:calc(100% - 2*var(--pad))}.gprog{display:none}.gnav{width:100%;justify-content:space-between}.gcount{margin-right:auto;text-align:left}}
 @media (prefers-reduced-motion:reduce){.gtrack{transition:none}}
+
+/* ---------- condensed phone layout ---------- */
+.more summary{display:none}
+@media (max-width:640px){
+  .more summary{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;font:600 14px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:4px;list-style:none}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::after{content:"+";margin-left:8px;text-decoration:none}
+  .more[open] summary::after{content:"\2212"}
+  .more p{font-size:14.5px!important;line-height:1.55;margin-top:6px!important}
+  .band{padding:46px 0}
+  .people h2{font-size:32px}
+  .bh{margin:20px 0 22px;gap:12px}
+  .bh .pk{height:44px}.bh b{font-size:20px}.bh span{font-size:13px}
+  .duo2{grid-template-columns:1fr 1fr;gap:14px}
+  .pp .ph{max-width:none;width:100%}
+  .pp h3{font-size:21px;margin-top:12px}
+  .pp .role{font-size:12.5px;line-height:1.35}
+  .prov{margin-top:16px;font-size:12px}
+  .info{grid-template-columns:1fr;margin-top:20px}
+  .info div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:8px 0 9px;align-items:baseline}
+  .info dt{font-size:12px}.info dd{margin-top:0;font-size:13.5px;line-height:1.4}
+  .ex{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6px 16px;align-items:start}
+  .exc{display:contents}
+  .exw{grid-column:1;grid-row:1/4;max-width:none}
+  .exc>div.rv:first-child{grid-column:2;grid-row:1}
+  .exc>h3{grid-column:2;grid-row:2;margin-top:2px;font-size:22px}
+  .exc>.role{grid-column:2;grid-row:3;margin-top:0;font-size:13px;line-height:1.35}
+  .exc .pk{height:34px}
+  .exc>.more,.exc>.nums,.exc>.prov,.exc>.links3{grid-column:1/-1}
+  .nums{margin-top:14px;padding-top:16px;gap:10px 28px}
+  .nums b{font-size:38px}.nums span{font-size:12.5px;margin-top:4px}
+  .links3{margin-top:8px;gap:0 18px}.links3 a{font-size:13.5px;min-height:36px}
+  .split .half figure{height:120px}
+  .hb{padding:16px 18px 20px}
+  .hb .mk{height:34px;margin-bottom:10px}.hb .pl{margin-bottom:10px}
+  .hb h3{font-size:22px}.hb>p{font-size:14px;margin-top:6px}
+  .sec,.sec.alt{padding:54px 0}
+  .sec.gal{padding:52px 0 44px}
+  .gcta{padding:64px 0}.gcta h2{font-size:34px}.gcta .lead{font-size:15px;margin-top:14px}.gbtn{margin-top:22px;min-height:48px}
+  .final{padding:54px 0}
+  .final h2{font-size:32px}.final .lead{font-size:15px;margin-top:12px}
+  .supply.sm{margin-top:16px;font-size:13px;padding-top:12px}
+  .wrap.two{gap:24px}
+  .form{grid-template-columns:1fr 1fr;gap:10px 12px;padding:16px}
+  .form>label:nth-of-type(1),.form>label:nth-of-type(2){grid-column:1/-1}
+  .form label{font-size:13px;gap:4px}
+  .form input{min-height:42px;padding:8px 10px;font-size:15px}
+  .form select{min-height:42px;padding:8px 4px 8px 8px;font-size:14px}
+  .form textarea{min-height:84px}
+  .seg button{min-height:44px;font-size:13px}
+  .fmark{margin:0}
+  .foot{padding:30px var(--pad) 22px}
+  .fine p{font-size:12px;margin-top:8px}
+}
