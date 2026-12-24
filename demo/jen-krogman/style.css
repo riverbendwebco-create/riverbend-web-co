@@ -271,3 +271,26 @@ ol,ul{list-style:none}
 .card.map .note a{color:#fff;font-weight:600;margin-left:8px;text-underline-offset:4px}
 @media(max-width:1000px){.card,.meet,.list,.contact{width:min(720px,88vw)}.h,.scene[data-id="living"] .h,.scene[data-id="backyard"] .h{max-width:90vw}.h{font-size:clamp(44px,9vw,84px)}.card.map{width:auto}}
 @media(max-width:760px){.card,.meet,.list,.contact{width:auto!important;padding:20px 18px 18px}.card p{font-size:15px}.lp{font-size:36px}.h,.scene[data-id="living"] .h,.scene[data-id="backyard"] .h{font-size:clamp(34px,10.5vw,52px)}.mtabs button{min-height:40px;padding:0 12px;font-size:13px}.scene[data-id="backyard"] .card.map{height:calc(100svh - 280px)}}
+
+/* eXp Realty logo placements (Dec 23). White artwork only: every scene is dark or scrimmed. */
+.exp{display:block;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.brand{flex-direction:row;align-items:center;gap:14px}
+.bt{display:flex;flex-direction:column;line-height:1.15}
+.brand .exp.bx{height:34px;width:auto;padding-left:14px;border-left:1px solid #ffffff55}
+.hcopy .lab{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.hcopy .lab span{margin-left:0;color:#fff}
+.hcopy .exp.hx{height:46px;width:auto;margin-left:6px;padding-left:16px;border-left:1px solid #ffffff55}
+.mbrand{margin:2px 0 12px}
+.exp.mx{height:40px;width:auto}
+.exp.cx{height:56px;width:auto;margin:0 0 16px}
+.foot{display:flex;align-items:center;gap:12px}
+.exp.fx{height:26px;width:auto;flex:none}
+@media(max-width:760px){
+ .brand{gap:10px}.brand .exp.bx{height:26px;padding-left:10px}
+ .hcopy .exp.hx{height:36px;padding-left:12px}
+ .exp.mx{height:30px}.mbrand{margin:0 0 8px}
+ .exp.cx{height:44px;margin-bottom:12px}
+ .exp.fx{height:20px}
+}
+@media(max-width:760px){.exp.cx{height:34px;margin-bottom:10px}.exp.fx{display:none}.foot{bottom:54px}}
+.mbrand{margin-top:16px}
