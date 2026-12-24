@@ -51,7 +51,7 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 
 ## Gallery (replaced the old Projects section)
 - Section id stays `projects` (nav label now "Gallery"). Markup in index.html, styles at the end of style.css, behavior in gallery.js (reveals, parallax, full-screen viewer with FLIP open/close, arrows, keys, swipe, thumbnails). Old placeholder grid and dialog removed.
-- Seven photos supplied by the owner as "enhanced" copies of the Wausau Homes photo gallery, in img/gallery/ (wausau-N.webp, -t thumbs). Not attributed to any builder, and not to Nate or Todd. Captions only describe what is visible. No addresses, sizes, dates or prices.
+- Eight photos supplied by the owner (second set, replaced the first seven), shown as enhanced images of Wausau Homes gallery examples, in img/gallery/ (wausau-N.webp, -t thumbs). Not attributed to any builder, and not to Nate or Todd. Captions only describe what is visible. No addresses, sizes, dates or prices.
 - Higher-resolution originals could not be fetched from this environment (images blocked), and Wausau's page gives no license terms for them. Ask Wausau or Nate for originals and permission before launch.
 - Photo 7 looks smoother than the others and may be a rendering. Confirm before launch.
 - Call to action below the gallery goes to #contact.
