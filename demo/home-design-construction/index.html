@@ -3,29 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Home Design &amp; Construction | Website demo</title>
+<title>Wausau Homes and eXp Realty | Home design and construction website demo</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo website for a custom home design and construction company. The whole site is one film of a home being designed and built, controlled by scrolling.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261223a">
 <link rel="preload" as="image" href="img/m_lot.webp">
+<link rel="preload" as="image" href="img/logos/wausau-color.png">
 <noscript><style>.stage{display:none}.fb{display:block!important}</style></noscript>
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" data-t="0" aria-label="Home Design and Construction, top of page">Home Design <span class="amp">&amp;</span> Construction</a>
-  <nav class="links" aria-label="Main">
-    <a href="#top" data-t="0">Home</a>
-    <a href="#design" data-t="1.5">Design</a>
-    <a href="#build" data-t="5.3">Build</a>
-    <a href="#interiors" data-t="13.55">Interiors</a>
-    <a href="#projects" data-s="projects">Projects</a>
-    <a href="#about" data-s="about">About</a>
-    <a href="#contact" data-s="contact">Contact</a>
-  </nav>
-  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+  <div class="plate">
+    <a class="brand" href="#top" data-t="0" aria-label="Wausau Homes, top of page"><img class="lg" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></a>
+    <nav class="links" aria-label="Main">
+      <a href="#top" data-t="0">Home</a>
+      <a href="#design" data-t="1.5">Design</a>
+      <a href="#build" data-t="5.3">Build</a>
+      <a href="#interiors" data-t="13.55">Interiors</a>
+      <a href="#projects" data-s="projects">Projects</a>
+      <a href="#about" data-s="about">About</a>
+      <a href="#contact" data-s="contact">Contact</a>
+    </nav>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
 </header>
 <div class="drawer" id="drawer" hidden>
   <a href="#top" data-t="0">Home</a>
@@ -76,6 +79,7 @@
       <a class="btn solid" href="#design" data-t="1.5">Explore Our Process</a>
       <a class="btn line" href="#contact" data-s="contact">Start Your Project</a>
     </div>
+    <div class="via"><span>Real estate and sales</span><img class="vx" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141" decoding="async"></div>
   </div>
   <div class="cp" id="c2" data-r="1.45,1.8,3.0,3.4">
     <h2>Designed around the way you live.</h2>
@@ -134,6 +138,14 @@
     <li data-t="17.0"><a href="#interiors"><i></i><b>The interior</b></a></li>
   </ul>
   <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+  <aside class="tb" id="tb" aria-label="Drawing title block">
+    <div class="tl"><img class="lg" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"><span>Design set</span></div>
+    <dl>
+      <div><dt>Drawing</dt><dd>Concept floor plan</dd></div>
+      <div><dt>Status</dt><dd>Illustrative, not for construction</dd></div>
+      <div><dt>Note</dt><dd>AI concept render. Not a Wausau Homes project.</dd></div>
+    </dl>
+  </aside>
   <p class="tag">AI concept renders for a website demo</p>
 </div>
 </div>
@@ -168,21 +180,30 @@
 </dialog>
 
 <!-- ABOUT -->
-<section class="sec alt" id="about" aria-labelledby="ah">
-  <div class="wrap two">
-    <div>
-      <h2 id="ah">The company</h2>
-      <p class="lead">One team carries a home from the first sketch to the last finish, so the plan you approve is the home you get.</p>
-    </div>
-    <div class="steps4">
-      <div><h3>Design</h3><p>Architectural design, planning and customization.</p></div>
-      <div><h3>Prepare</h3><p>Site preparation, project planning and construction management.</p></div>
-      <div><h3>Build</h3><p>Construction quality, attention to detail and project execution.</p></div>
-      <div><h3>Finish</h3><p>Interior design, custom cabinetry and personalized finishes.</p></div>
-    </div>
+<section class="sec duo" id="about" aria-labelledby="ah">
+  <div class="wrap">
+    <h2 id="ah">Two areas of expertise.<br>One vision.</h2>
+  </div>
+  <div class="split wrap" id="split">
+    <article class="half re">
+      <figure><img src="img/m_dusk.webp" alt="Concept render of a stone and oak home at dusk" loading="lazy" width="1600" height="1066"><figcaption>Concept render</figcaption></figure>
+      <div class="hb"><img class="mk" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141" decoding="async">
+        <h3>Real estate and sales</h3>
+        <p>Buying, selling and finding the right property.</p>
+        <div class="slot"><i aria-hidden="true"></i><p>Owner photograph and biography, supplied by the owner.</p></div>
+      </div>
+    </article>
+    <article class="half hc">
+      <figure><img src="img/m_frame.webp" alt="Concept render of a timber frame going up on a foundation" loading="lazy" width="1600" height="1066"><figcaption>Concept render</figcaption></figure>
+      <div class="hb"><span class="pl"><img class="mk" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></span>
+        <h3>Home design and construction</h3>
+        <p>Designing and building the home from the first sketch to the last finish.</p>
+        <div class="slot"><i aria-hidden="true"></i><p>Owner photograph and biography, supplied by the owner.</p></div>
+      </div>
+    </article>
   </div>
   <div class="wrap">
-    <p class="supply">The company's real history, team photos, awards and customer reviews go in this section from the owner's own information. Nothing here is invented.</p>
+    <p class="supply">Services, service area, team details and how the two businesses work together are added from the owners' confirmed information. Nothing here is invented.</p>
   </div>
 </section>
 
@@ -193,38 +214,74 @@
   <div class="wrap two">
     <div class="fcopy">
       <h2 id="fh">Let's build something extraordinary.</h2>
-      <p class="lead">Tell us about your land and what you want to live in. We will reply to set up a consultation.</p>
+      <p class="lead">Choose the kind of help you need. Tell us about your plans and we will reply to set up a conversation.</p>
       <p class="supply sm">Phone, email and office address are added from the company's verified details before launch.</p>
     </div>
     <form class="form" id="form" novalidate>
+      <div class="seg full" role="tablist" aria-label="Type of inquiry">
+        <button type="button" role="tab" id="tabRe" aria-selected="true" aria-controls="form" data-k="re">Real estate inquiry</button>
+        <button type="button" role="tab" id="tabHc" aria-selected="false" aria-controls="form" data-k="hc">Home design and construction inquiry</button>
+      </div>
+      <div class="fmark full" aria-hidden="false">
+        <span data-k="re"><img class="fx" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141" decoding="async"></span>
+        <span data-k="hc" hidden><span class="pl"><img class="fx2" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></span></span>
+        <b id="fmTxt">Real estate and sales</b>
+      </div>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-      <label>Project location<input name="loc" autocomplete="address-level2"></label>
-      <label>Project type
-        <select name="type">
-          <option>New custom home</option><option>Home addition</option><option>Renovation</option><option>Design only</option><option>Not sure yet</option>
-        </select>
-      </label>
-      <label>Estimated budget range
-        <select name="budget">
-          <option>Under $500,000</option><option>$500,000 to $1,000,000</option><option>$1,000,000 to $2,000,000</option><option>Over $2,000,000</option><option>Not sure yet</option>
-        </select>
-      </label>
-      <label class="full">Project description<textarea name="desc" rows="4"></textarea></label>
-      <button class="btn solid full" type="submit">Request a consultation</button>
+      <div class="grp" data-k="re">
+        <label>I want to
+          <select name="goal"><option>Buy a home</option><option>Sell a home</option><option>Buy and sell</option><option>Not sure yet</option></select>
+        </label>
+        <label>Town or area<input name="area" autocomplete="address-level2"></label>
+        <label>Timeline
+          <select name="when"><option>As soon as possible</option><option>Within 3 months</option><option>3 to 6 months</option><option>Just exploring</option></select>
+        </label>
+      </div>
+      <div class="grp" data-k="hc" hidden>
+        <label>Project location<input name="loc" autocomplete="address-level2"></label>
+        <label>Project type
+          <select name="type">
+            <option>New custom home</option><option>Home addition</option><option>Renovation</option><option>Design only</option><option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Estimated budget range
+          <select name="budget">
+            <option>Under $500,000</option><option>$500,000 to $1,000,000</option><option>$1,000,000 to $2,000,000</option><option>Over $2,000,000</option><option>Not sure yet</option>
+          </select>
+        </label>
+      </div>
+      <label class="full"><span id="descL">How can we help?</span><textarea name="desc" rows="4"></textarea></label>
+      <button class="btn solid full" type="submit" id="fSend">Send real estate inquiry</button>
       <p class="fnote" id="fnote" role="status">This is a demo form. It does not send anything yet.</p>
     </form>
   </div>
 </section>
 
 <footer class="foot">
-  <p>Website demo by Riverbend Web Co. All photographs are AI concept renders, not real projects.</p>
+  <div class="fw">
+    <div class="fl"><span class="pl"><img class="fw1" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></span><i aria-hidden="true"></i><img class="fe" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141" decoding="async"></div>
+    <nav class="fn" aria-label="Footer">
+      <a href="#design" data-t="1.5">Design</a>
+      <a href="#build" data-t="5.3">Build</a>
+      <a href="#interiors" data-t="13.55">Interiors</a>
+      <a href="#projects" data-s="projects">Projects</a>
+      <a href="#about" data-s="about">About</a>
+      <a href="#contact" data-s="contact">Contact</a>
+    </nav>
+  </div>
+  <div class="fine">
+    <p>Phone, email, office address and brokerage details are added from verified information before launch. Equal Housing Opportunity.</p>
+    <p>Wausau Homes and eXp Realty names and logos belong to their owners. This is an independent design demo, not affiliated with or endorsed by either company, and the business relationship shown is pending owner confirmation. All photographs are AI concept renders, not real projects.</p>
+    <p>Website demo by Riverbend Web Co.</p>
+  </div>
 </footer>
 
 </main>
 <script src="scene.js"></script>
 <script src="door.js"></script>
 <script src="site.js"></script>
+<script src="brand.js"></script>
 </body>
 </html>

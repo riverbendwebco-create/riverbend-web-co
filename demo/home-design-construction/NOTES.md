@@ -35,3 +35,10 @@ One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dim
 
 ## Journey list (#jny)
 - Ten steps (walk the land, draw the plan, model the home, pour the foundation, frame, close in, stone/wood/glass, roof and trim, step inside, live in it) shown as a list at the top left. The current step is bright with a one-line explanation, finished steps dim, upcoming steps stay faint. On phones only the current step shows. Times are in JNY in site.js.
+
+## Wausau Homes x eXp Realty branding (Dec 23)
+- Added without touching scene.js, door.js or the film timeline. New: brand.js (nav shade on scroll, blueprint title block timing, expertise reveal, inquiry tabs), logo files in img/logos/.
+- Where: floating nav (Wausau Homes on a warm plate so the blue stays readable), hero line "Real estate and sales" with white eXp logo, blueprint title block during the plan (hidden on phones), "Two areas of expertise. One vision." split (eXp left on charcoal, Wausau right on stone, owner photo slots left empty), contact tabs (Real estate inquiry / Home design and construction inquiry change fields, mark and button), footer with both logos side by side (never combined).
+- LOGO FILES ARE STAND-INS: wausau-color.png was cut from a ChatGPT redraw of a screenshot (not Wausau's official art); eXp black, white and color PNGs were cut from screenshot renders. Replace with the official files (eXp: Canva brand kit via the agent login; Wausau: from the owner) keeping the same file names.
+- Nothing invented: no names, ownership, phone, email, address or license. The relationship between the two businesses is pending owner confirmation and the footer says so. The house is labeled an AI concept render, not a Wausau Homes project.
+- Before launch: owner approval, eXp brand guidelines and the broker's advertising review, and Wausau Homes brand rules.
