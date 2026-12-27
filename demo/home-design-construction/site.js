@@ -207,14 +207,14 @@ raf(tick);
 window.addEventListener('scroll',finalFx,{passive:true});finalFx();
 
 /* ---------- keep nav link highlight ---------- */
-var secs=['projects','about','contact'].map(function(id){return document.getElementById(id)});
+var secs=['people','about','projects','contact'].map(function(id){return document.getElementById(id)});
 var navLinks=$$('.links a');
 function navOn(){
   var y=window.pageYOffset+vh*.4,k=-1;
   secs.forEach(function(s,i){if(s.offsetTop<=y)k=i});
   var stageEnd=stageTop()+stage.offsetHeight;
   navLinks.forEach(function(a){a.classList.remove('on')});
-  if(k>=0){var id=secs[k].id;navLinks.forEach(function(a){if(a.getAttribute('data-s')===id)a.classList.add('on')})}
+  if(k>=0){var id=secs[k].id;if(id==='people')id='about';navLinks.forEach(function(a){if(a.getAttribute('data-s')===id)a.classList.add('on')})}
   else{
     var t=cur,name=t<1.45?'Home':t<5.3?'Design':t<13.55?'Build':'Interiors';
     navLinks.forEach(function(a){if(a.textContent===name)a.classList.add('on')});
