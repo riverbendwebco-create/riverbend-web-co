@@ -73,7 +73,7 @@ var hint=$('#scrollHint'),barFill=$('#barFill'),vw=window.innerWidth,vh=window.i
 
 function sizeStage(){
   vw=window.innerWidth;vh=window.innerHeight;
-  unit=vh*(vw<700?.56:.6);
+  unit=vh*(vw<700?.45:.48);
   stage.style.height=(TOTAL*unit+vh)+'px';
   var dp=Math.min(window.devicePixelRatio||1,1.5);dc.width=Math.round(vw*dp);dc.height=Math.round(vh*dp);
 }
