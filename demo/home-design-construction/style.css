@@ -34,7 +34,11 @@ a{color:inherit}
 .layers{position:absolute;inset:0}
 .L{position:absolute;inset:0;overflow:hidden;will-change:clip-path,opacity,transform}
 .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#Lland{background:#0b0d0a}
+#Lland{background:#e4dfd3}
+.xs{position:absolute;top:0;width:1600px;height:1066px;overflow:hidden;pointer-events:none}
+.xs img{display:block;width:100%;height:100%;transform:scaleX(-1)}
+.xl{left:-1600px}.xr{left:1600px}
+.sl+.sl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent)}
 .stack{position:absolute;left:0;top:0;width:1600px;height:1066px;transform-origin:0 0;will-change:transform}
 .sl{position:absolute;inset:0;will-change:opacity}
 .sl img{display:block;width:100%;height:100%}

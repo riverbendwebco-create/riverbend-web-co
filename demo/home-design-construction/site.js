@@ -32,7 +32,7 @@ function tweenTo(y,ms){
   function st(ts){if(t0===null)t0=ts;var p=cl((ts-t0)/ms);window.scrollTo(0,y0+d*ez(p));if(p<1)raf(st);else jumping=false}
   raf(st);
 }
-var stage=$('#stage'),unit=600,TOTAL=20.6;
+var stage=$('#stage'),unit=600,TOTAL=20.6;var plateEl=document.querySelector('.plate'),hdrH=64;
 function stageTop(){return stage.getBoundingClientRect().top+window.pageYOffset}
 function yForT(t){return Math.round(stageTop()+t*unit)}
 function jump(el,ms){
@@ -74,6 +74,7 @@ var hint=$('#scrollHint'),barFill=$('#barFill'),vw=window.innerWidth,vh=window.i
 function sizeStage(){
   vw=window.innerWidth;vh=window.innerHeight;
   unit=vh*(vw<700?.45:.48);
+  hdrH=(plateEl&&plateEl.offsetHeight)||64;
   stage.style.height=(TOTAL*unit+vh)+'px';
   var dp=Math.min(window.devicePixelRatio||1,1.5);dc.width=Math.round(vw*dp);dc.height=Math.round(vh*dp);
 }
@@ -123,7 +124,14 @@ function camera(t){
      a gentle approach on the finished home. Zoom pivots on the house so nothing slides. */
   var port=vw/vh<1,s,ox,oy;
   if(port){s=vw/1400;ox=(vw-1600*s)/2;oy=vh*.14}
-  else{s=Math.max(vw/1600,vh/1066);ox=(vw-1600*s)/2;oy=(vh-1066*s)/2}
+  else{
+    /* keep the whole house in view on any screen: the roof clears the header and the base stays on screen.
+       Wider screens scale to the height; the sides are filled by the mirrored lot (.xs). */
+    var hb=hdrH,M=hb+18,cover=Math.max(vw/1600,vh/1066);
+    s=Math.max((vh-(hb-6))/1066,Math.min(cover,(vh-M-8)/840));
+    ox=(vw-1600*s)/2;
+    oy=Math.min(hb-6,Math.max(vh-1066*s,M-60*s));
+  }
   var k=1,cx=860,cy=790;
   var push=ez(seg(t,0,1.9));
   k=1+.16*push;
@@ -131,7 +139,7 @@ function camera(t){
   k=lerp(k,1,back);
   cx=lerp(860,800,back);cy=lerp(790,560,back);
   var ap=ez(seg(t,11.6,13.4));
-  k+=.07*ap;
+  k+=.07*ap;cy=lerp(cy,130,ap);
   var tx=ox+cx*s*(1-k),ty=oy+cy*s*(1-k);
   stack.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0) scale('+(s*k).toFixed(4)+')';
 }
