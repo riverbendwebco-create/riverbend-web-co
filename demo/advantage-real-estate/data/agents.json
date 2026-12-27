@@ -1,0 +1,28 @@
+{
+ "_note": "Names from the existing expadvantagegroup.com homepage list supplied by the owner (22 people). Emails are NOT included for anyone except Nate (supplied by the owner) because the existing site has duplicated or wrong emails. Photos exist only for Nate and Jennifer. Add a person here and run build.py to update the directory, gallery and profile pages.",
+ "office": {"name":"Advantage Real Estate Group, eXp Realty","street":"521 6th Street","city":"Monroe","state":"WI","zip":"53566","phone":"608-329-2200","phoneHref":"+16083292200"},
+ "agents": [
+  {"slug":"nate-lancaster","name":"Nate Lancaster","role":"Broker and Owner","photo":"img/people/nate-lancaster.webp","phone":"608-214-4435","phoneHref":"+16082144435","email":"nate.lancaster@exprealty.com","areas":["Green County","Lafayette County","Rock County"],"credentials":["Wisconsin broker license","Accredited Buyer Representative (ABR)"],"bio":"A Monroe, Wisconsin native, Nate Lancaster is the Broker and Owner of Advantage Real Estate Group, eXp Realty. He has more than twenty years of real estate experience in southwest Wisconsin. He led the brokerage as Century 21 Advantage from 2014 to 2023 and moved the team to eXp Realty in March 2024.","featured":true},
+  {"slug":"jennifer-krogman","name":"Jennifer Krogman","role":"Realtor","photo":"img/people/jennifer-krogman.webp","phone":"608-214-5777","phoneHref":"+16082145777","areas":["South Wayne","Browntown","Wayne","Monroe"],"bio":"Jen Krogman is a Realtor with the EXP Advantage Group in Monroe, Wisconsin, serving South Wayne, Browntown, Wayne and Monroe.","profile":"https://www.realty.com/a/Jennifer-Krogman-1784300682004","site":"/demo/jen-krogman/"},
+  {"slug":"kelly-lancaster","name":"Kelly Lancaster","role":"Realtor"},
+  {"slug":"rhonda-pehl","name":"Rhonda Pehl","role":"Realtor"},
+  {"slug":"margene-dagle","name":"Margene Dagle","role":"Realtor"},
+  {"slug":"jane-lee","name":"Jane Lee","role":"Realtor"},
+  {"slug":"joey-van-matre","name":"Joey Van Matre","role":"Realtor"},
+  {"slug":"mindy-moyer","name":"Mindy Moyer","role":"Realtor"},
+  {"slug":"brian-jeglum","name":"Brian Jeglum","role":"Realtor"},
+  {"slug":"patrick-doyle","name":"Patrick Doyle","role":"Realtor"},
+  {"slug":"ellen-wells","name":"Ellen Wells","role":"Realtor"},
+  {"slug":"matt-baker","name":"Matt Baker","role":"Realtor"},
+  {"slug":"amanda-spotts","name":"Amanda Spotts","role":"Realtor"},
+  {"slug":"madisen-lancaster","name":"Madisen Lancaster","role":"Realtor"},
+  {"slug":"jeff-babler","name":"Jeff Babler","role":"Realtor"},
+  {"slug":"bridget-creighton","name":"Bridget Creighton","role":"Realtor"},
+  {"slug":"trevor-gilson","name":"Trevor Gilson","role":"Realtor"},
+  {"slug":"emily-schnabel","name":"Emily Schnabel","role":"Realtor"},
+  {"slug":"travis-schnabel","name":"Travis Schnabel","role":"Realtor"},
+  {"slug":"justin-thomas","name":"Justin Thomas","role":"Realtor"},
+  {"slug":"jeff-moyer","name":"Jeff Moyer","role":"Realtor"},
+  {"slug":"reese-leistikow","name":"Reese Leistikow","role":"Realtor"}
+ ]
+}

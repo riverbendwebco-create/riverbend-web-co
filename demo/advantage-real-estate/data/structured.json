@@ -1,0 +1,284 @@
+{
+ "office": {
+  "name": "Advantage Real Estate Group, eXp Realty",
+  "street": "521 6th Street",
+  "city": "Monroe",
+  "state": "WI",
+  "zip": "53566",
+  "phone": "608-329-2200",
+  "phoneHref": "+16083292200"
+ },
+ "agents": [
+  {
+   "slug": "nate-lancaster",
+   "name": "Nate Lancaster",
+   "role": "Broker and Owner",
+   "photo": "img/people/nate-lancaster.webp",
+   "phone": "608-214-4435",
+   "phoneHref": "+16082144435",
+   "email": "nate.lancaster@exprealty.com",
+   "areas": [
+    "Green County",
+    "Lafayette County",
+    "Rock County"
+   ],
+   "credentials": [
+    "Wisconsin broker license",
+    "Accredited Buyer Representative (ABR)"
+   ],
+   "bio": "A Monroe, Wisconsin native, Nate Lancaster is the Broker and Owner of Advantage Real Estate Group, eXp Realty. He has more than twenty years of real estate experience in southwest Wisconsin. He led the brokerage as Century 21 Advantage from 2014 to 2023 and moved the team to eXp Realty in March 2024.",
+   "featured": true
+  },
+  {
+   "slug": "jennifer-krogman",
+   "name": "Jennifer Krogman",
+   "role": "Realtor",
+   "photo": "img/people/jennifer-krogman.webp",
+   "phone": "608-214-5777",
+   "phoneHref": "+16082145777",
+   "areas": [
+    "South Wayne",
+    "Browntown",
+    "Wayne",
+    "Monroe"
+   ],
+   "bio": "Jen Krogman is a Realtor with the EXP Advantage Group in Monroe, Wisconsin, serving South Wayne, Browntown, Wayne and Monroe.",
+   "profile": "https://www.realty.com/a/Jennifer-Krogman-1784300682004",
+   "site": "/demo/jen-krogman/"
+  },
+  {
+   "slug": "kelly-lancaster",
+   "name": "Kelly Lancaster",
+   "role": "Realtor"
+  },
+  {
+   "slug": "rhonda-pehl",
+   "name": "Rhonda Pehl",
+   "role": "Realtor"
+  },
+  {
+   "slug": "margene-dagle",
+   "name": "Margene Dagle",
+   "role": "Realtor"
+  },
+  {
+   "slug": "jane-lee",
+   "name": "Jane Lee",
+   "role": "Realtor"
+  },
+  {
+   "slug": "joey-van-matre",
+   "name": "Joey Van Matre",
+   "role": "Realtor"
+  },
+  {
+   "slug": "mindy-moyer",
+   "name": "Mindy Moyer",
+   "role": "Realtor"
+  },
+  {
+   "slug": "brian-jeglum",
+   "name": "Brian Jeglum",
+   "role": "Realtor"
+  },
+  {
+   "slug": "patrick-doyle",
+   "name": "Patrick Doyle",
+   "role": "Realtor"
+  },
+  {
+   "slug": "ellen-wells",
+   "name": "Ellen Wells",
+   "role": "Realtor"
+  },
+  {
+   "slug": "matt-baker",
+   "name": "Matt Baker",
+   "role": "Realtor"
+  },
+  {
+   "slug": "amanda-spotts",
+   "name": "Amanda Spotts",
+   "role": "Realtor"
+  },
+  {
+   "slug": "madisen-lancaster",
+   "name": "Madisen Lancaster",
+   "role": "Realtor"
+  },
+  {
+   "slug": "jeff-babler",
+   "name": "Jeff Babler",
+   "role": "Realtor"
+  },
+  {
+   "slug": "bridget-creighton",
+   "name": "Bridget Creighton",
+   "role": "Realtor"
+  },
+  {
+   "slug": "trevor-gilson",
+   "name": "Trevor Gilson",
+   "role": "Realtor"
+  },
+  {
+   "slug": "emily-schnabel",
+   "name": "Emily Schnabel",
+   "role": "Realtor"
+  },
+  {
+   "slug": "travis-schnabel",
+   "name": "Travis Schnabel",
+   "role": "Realtor"
+  },
+  {
+   "slug": "justin-thomas",
+   "name": "Justin Thomas",
+   "role": "Realtor"
+  },
+  {
+   "slug": "jeff-moyer",
+   "name": "Jeff Moyer",
+   "role": "Realtor"
+  },
+  {
+   "slug": "reese-leistikow",
+   "name": "Reese Leistikow",
+   "role": "Realtor"
+  }
+ ],
+ "communities": [
+  {
+   "slug": "monroe",
+   "name": "Monroe",
+   "county": "Green County",
+   "lat": 42.601,
+   "lon": -89.639
+  },
+  {
+   "slug": "south-wayne",
+   "name": "South Wayne",
+   "county": "Lafayette County",
+   "lat": 42.571,
+   "lon": -89.883
+  },
+  {
+   "slug": "browntown",
+   "name": "Browntown",
+   "county": "Green County",
+   "lat": 42.491,
+   "lon": -89.763
+  },
+  {
+   "slug": "monticello",
+   "name": "Monticello",
+   "county": "Green County",
+   "lat": 42.745,
+   "lon": -89.585
+  },
+  {
+   "slug": "new-glarus",
+   "name": "New Glarus",
+   "county": "Green County",
+   "lat": 42.813,
+   "lon": -89.636
+  },
+  {
+   "slug": "brodhead",
+   "name": "Brodhead",
+   "county": "Green and Rock counties",
+   "lat": 42.617,
+   "lon": -89.377
+  },
+  {
+   "slug": "darlington",
+   "name": "Darlington",
+   "county": "Lafayette County",
+   "lat": 42.683,
+   "lon": -90.116
+  },
+  {
+   "slug": "albany",
+   "name": "Albany",
+   "county": "Green County",
+   "lat": 42.711,
+   "lon": -89.434
+  },
+  {
+   "slug": "madison",
+   "name": "Madison and surrounding communities",
+   "county": "Dane County",
+   "lat": 43.073,
+   "lon": -89.401
+  }
+ ],
+ "properties": [
+  {
+   "id": "concept-farmhouse",
+   "type": "Residential",
+   "title": "Concept farmhouse with a wraparound porch",
+   "town": "Southern Wisconsin",
+   "beds": 4,
+   "baths": 3,
+   "sqft": "2,600",
+   "price": "Sample price",
+   "images": [
+    "img/hero.webp",
+    "img/porch.webp",
+    "img/country.webp"
+   ],
+   "desc": "A concept property shown to demonstrate how a listing page will look. It is not a real listing."
+  },
+  {
+   "id": "concept-acreage",
+   "type": "Farms and acreage",
+   "title": "Concept farm and acreage",
+   "town": "Southern Wisconsin",
+   "beds": 3,
+   "baths": 2,
+   "sqft": "2,100",
+   "price": "Sample price",
+   "images": [
+    "img/country.webp",
+    "img/hero.webp"
+   ],
+   "desc": "A concept farm property with rolling fields, shown to demonstrate acreage listings. It is not a real listing."
+  },
+  {
+   "id": "concept-land",
+   "type": "Vacant land",
+   "title": "Concept building lot",
+   "town": "Southern Wisconsin",
+   "beds": "",
+   "baths": "",
+   "sqft": "",
+   "price": "Sample price",
+   "images": [
+    "img/land.webp"
+   ],
+   "desc": "A concept vacant lot shown to demonstrate land listings. It is not a real listing."
+  },
+  {
+   "id": "concept-new",
+   "type": "New construction",
+   "title": "Concept new construction home",
+   "town": "Southern Wisconsin",
+   "beds": 3,
+   "baths": 2.5,
+   "sqft": "2,300",
+   "price": "Sample price",
+   "images": [
+    "img/modern.webp",
+    "img/dusk.webp"
+   ],
+   "desc": "A concept new build shown to demonstrate new construction listings. It is not a real listing."
+  }
+ ],
+ "stats": {
+  "transactions": "2,000+",
+  "sales": "$400M+",
+  "years": "20+",
+  "source": "eXp Realty profile of Nate Lancaster and team (career totals)"
+ },
+ "testimonials": []
+}

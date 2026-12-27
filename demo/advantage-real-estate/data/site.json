@@ -1,0 +1,19 @@
+{
+ "communities":[
+  {"slug":"monroe","name":"Monroe","county":"Green County","lat":42.601,"lon":-89.639},
+  {"slug":"south-wayne","name":"South Wayne","county":"Lafayette County","lat":42.571,"lon":-89.883},
+  {"slug":"browntown","name":"Browntown","county":"Green County","lat":42.491,"lon":-89.763},
+  {"slug":"monticello","name":"Monticello","county":"Green County","lat":42.745,"lon":-89.585},
+  {"slug":"new-glarus","name":"New Glarus","county":"Green County","lat":42.813,"lon":-89.636},
+  {"slug":"brodhead","name":"Brodhead","county":"Green and Rock counties","lat":42.617,"lon":-89.377},
+  {"slug":"darlington","name":"Darlington","county":"Lafayette County","lat":42.683,"lon":-90.116},
+  {"slug":"albany","name":"Albany","county":"Green County","lat":42.711,"lon":-89.434},
+  {"slug":"madison","name":"Madison and surrounding communities","county":"Dane County","lat":43.073,"lon":-89.401}
+ ],
+ "properties":[
+  {"id":"concept-farmhouse","type":"Residential","title":"Concept farmhouse with a wraparound porch","town":"Southern Wisconsin","beds":4,"baths":3,"sqft":"2,600","price":"Sample price","images":["img/hero.webp","img/porch.webp","img/country.webp"],"desc":"A concept property shown to demonstrate how a listing page will look. It is not a real listing."},
+  {"id":"concept-acreage","type":"Farms and acreage","title":"Concept farm and acreage","town":"Southern Wisconsin","beds":3,"baths":2,"sqft":"2,100","price":"Sample price","images":["img/country.webp","img/hero.webp"],"desc":"A concept farm property with rolling fields, shown to demonstrate acreage listings. It is not a real listing."},
+  {"id":"concept-land","type":"Vacant land","title":"Concept building lot","town":"Southern Wisconsin","beds":"","baths":"","sqft":"","price":"Sample price","images":["img/land.webp"],"desc":"A concept vacant lot shown to demonstrate land listings. It is not a real listing."},
+  {"id":"concept-new","type":"New construction","title":"Concept new construction home","town":"Southern Wisconsin","beds":3,"baths":2.5,"sqft":"2,300","price":"Sample price","images":["img/modern.webp","img/dusk.webp"],"desc":"A concept new build shown to demonstrate new construction listings. It is not a real listing."}
+ ]
+}
