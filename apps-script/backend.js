@@ -4137,7 +4137,7 @@ var CUSTOM_AGREEMENTS = {
     next: 'we will send a secure Square link to save a card for the monthly payments' },
   /* Wausau Homes: $749 design fee, $99/month (hosting, security, unlimited custom updates live within an hour), optional
      $79/month marketing, plus a Riverbend sales representative signature. Built by tools/wausau_agreement.py. */
-  'wausau-homes-2026-12-28': { business: 'Wausau Homes', dba: 'Wausau Homes', version: '2026-12-28 / WH Rev. 1', url: 'https://' + SITE + '/apps-script/agreement-wausau-homes.html', needle: 'Agreement version: 2026-12-28 / WH Rev. 1', riverbend: 'Kruz Kitelinger, Owner, December 28, 2026',
+  'wausau-homes-2026-12-28': { business: 'Wausau Homes', dba: 'Wausau Homes', version: '2026-12-28 / WH Rev. 2', url: 'https://' + SITE + '/apps-script/agreement-wausau-homes.html', needle: 'Agreement version: 2026-12-28 / WH Rev. 2', riverbend: 'Kruz Kitelinger, Owner, December 28, 2026',
     mkPrice: '$79', rep: true, next: 'we will send a secure Square link to pay the $749 design fee and save a card for the monthly payments' }
 };
 function customAgreementTemplate_(A) {
