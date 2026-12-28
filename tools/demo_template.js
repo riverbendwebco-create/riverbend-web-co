@@ -129,6 +129,7 @@ function build(d){
   if(/^green\s+valley\s+dental\b/i.test(String(C.name||'').trim())&&(!(C.city||C.addr)||/monroe|monticello/i.test(String(C.city||'')+' '+String(C.addr||'')))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/green-valley-dental/'); return; }
   if(/krogman/i.test(String(C.name||''))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/jen-krogman/'); return; }
   if(/^home\s+design\s*(&|&amp;|and)\s*construction\b/i.test(String(C.name||'').trim())&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/home-design-construction/'); return; }
+  if(/wausau/i.test(String(C.name||''))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/home-design-construction/'); return; }
   if(/^everest\s+nutrition\b/i.test(String(C.name||'').trim())&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/everest-nutrition/'); return; }
   if(/^seffrood/i.test(String(C.name||'').trim())&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/seffroods-show-pigs/'); return; }
   if(/^t\s*(&|&amp;|and)\s*d\W{0,2}s\s+elite\b/i.test(String(C.name||'').trim())&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/tds-elite-window-cleaning/'); return; }
