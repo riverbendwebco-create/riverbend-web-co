@@ -19,3 +19,7 @@
 - Hero is the approved mockup (img/hero-brand.webp, 2x Lanczos upscale of the 1672x941 source; upscaling adds no real detail). Real links sit over the baked buttons on desktop; phones crop to the logo and use live text and buttons below. Condensation clears from the glass on load (about 2.3 s). Hero is no longer pinned.
 - Total scroll now 14.0 screens desktop, 13.0 phone (was 22.6 and 22.0).
 - The mockup contains a baked-in em dash in the ownership line. Replace the art if that matters.
+
+## Fifth pass (Dec 27, 2026): six sections
+Order: hero, van with ownership intro (plays once on view, not pinned), 3D house walk (two windows, 200vh), Residential and Commercial services, "See the Elite Difference" drag-to-clean comparison (canvas, mouse, touch and arrow keys, labeled illustrative), quote and contact (glass clears once on view). Removed the light sections, the "Let the light back in" scene, the commercial window pane, gallery, area and reviews placeholder sections (gallery pages still exist). Total scroll 7.2 screens (was 14.0 before this pass, 22.6 originally).
+Photos per section: hero mockup, van drive.webp, procedural 3D house, house.webp and store.webp (services), hero.webp (comparison), interior.webp (contact).
