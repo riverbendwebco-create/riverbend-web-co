@@ -45,60 +45,51 @@ function hero(img){
  var c=$('#cue');if(c)c.onclick=function(){scrollTo({top:wrap.offsetTop+wrap.offsetHeight-innerHeight,behavior:'smooth'})}
 }
 
-/* ---------- PASS THROUGH THE GLASS ---------- */
-function pass(hi,inter){
- var wrap=$('#pass'),cv=$('#pc'),inEl=wrap.querySelector('.in'),sh=$('#ps'),cp=$('#pcopy'),g,W,H,fit,hole=[455,540,1115,355];
+/* ---------- PASS: push toward the hero window, the light blooms, the page turns bright ---------- */
+function pass(hi){
+ var wrap=$('#pass'),cv=$('#pc'),cp=$('#pcopy'),g,W,H,fit,hole=[455,540,1115,355];
  function build(){var r=cv.getBoundingClientRect(),z=TD.size(cv,r.width,r.height);W=z.W;H=z.H;g=cv.getContext('2d');fit=TD.fit(hi.width,hi.height,W,H,.5)}
  function draw(){
-  var t=prog(wrap),e=SS(0,.62,t);
-  var gx=fit.x+hole[0]*fit.s,gy=fit.y+hole[1]*fit.s,gw=hole[2]*fit.s,gh=hole[3]*fit.s,cx=gx+gw/2,cyy=gy+gh/2;
-  var sMax=1.06*H/gh,s=1+(sMax-1)*e;
+  var t=prog(wrap),e=SS(0,.5,t),s=1+.55*e;
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
-  var fa=1-SS(.6,.8,t);cv.style.opacity=fa;
-  if(fa>0){
-   g.save();g.translate((W/2-cx)*e,(H/2-cyy)*e);g.translate(cx,cyy);g.scale(s,s);g.translate(-cx,-cyy);
-   g.imageSmoothingQuality='high';
-   /* interior seen through the glass, with its own parallax zoom */
-   g.save();g.beginPath();g.rect(gx,gy,gw,gh);g.clip();var k=Math.max(gw/inter.width,gh/inter.height)*(1+.3*e),iw=inter.width*k,ih=inter.height*k;g.drawImage(inter,cx-iw/2,cyy-ih/2,iw,ih);
-   var vg=g.createLinearGradient(gx,gy,gx+gw,gy+gh);vg.addColorStop(0,'rgba(255,255,255,.18)');vg.addColorStop(.5,'rgba(255,255,255,0)');vg.addColorStop(1,'rgba(255,255,255,.08)');g.fillStyle=vg;g.fillRect(gx,gy,gw,gh);g.restore();
-   /* house with the glass cut out */
-   g.beginPath();g.rect(-1e5,-1e5,2e5,2e5);g.rect(gx,gy,gw,gh);g.clip('evenodd');g.drawImage(hi,fit.x,fit.y,fit.w,fit.h);
-   g.restore()}
-  var ta=SS(.7,.88,t);sh.style.opacity=ta;cp.style.opacity=ta;cp.style.transform='translateY('+(24*(1-ta))+'px)'}
+  var cx=fit.x+(hole[0]+hole[2]/2)*fit.s,cy=fit.y+(hole[1]+hole[3]/2)*fit.s;
+  var w=SS(.3,.62,t);
+  if(w<1){g.save();g.translate(W/2,H/2);g.scale(s,s);g.translate(-W/2,-H/2);g.translate((W/2-cx)*e*.8,(H/2-cy)*e*.8);g.imageSmoothingQuality='high';g.drawImage(hi,fit.x,fit.y,fit.w,fit.h);
+   /* the glass catches the sun more and more */
+   var gx=fit.x+hole[0]*fit.s,gy=fit.y+hole[1]*fit.s,gw=hole[2]*fit.s,gh=hole[3]*fit.s;var gr=g.createRadialGradient(cx,cy,0,cx,cy,Math.max(gw,gh)*.9);gr.addColorStop(0,'rgba(255,255,255,'+(.95*SS(.1,.5,t))+')');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);g.restore()}
+  g.fillStyle='rgba(243,250,255,'+w+')';g.fillRect(0,0,W,H);
+  var ta=SS(.62,.8,t);cp.style.opacity=ta;cp.style.transform='translateY(calc(-50% + '+(26*(1-ta))+'px))'}
  build();reg({build:build,draw:draw})
 }
 
-
-/* ---------- WINDOW FRAME PASS: residential to commercial ---------- */
-function gpass(a,b){
- var wrap=$('#gpass'),cv=$('#gc'),cp=$('#gcopy'),g,W,H,fitB,baseB,dirtB,SR=[[222,487,423,360],[665,560,110,295],[790,563,168,290],[1395,480,435,385],[1010,600,100,260],[1210,605,100,240]];
- function build(){var r=cv.getBoundingClientRect(),z=TD.size(cv,r.width,r.height);W=z.W;H=z.H;g=cv.getContext('2d');fitB=TD.fit(b.width,b.height,W,H,portrait()?.5:.5);baseB=TD.scene(b,W,H,fitB);dirtB=TD.dirt(baseB,W,H,{seed:10,milky:1.8,haze:.45,drops:60})}
- function u2(){return Math.max(W/1440,.8*Math.min(devicePixelRatio||1,2))}
+/* ---------- WALK: a real 3D house, three windows ---------- */
+function walk(){
+ var wrap=$('#residential'),cv=$('#w3'),ov=$('#wo'),cp=$('#wcopy'),cn=$('#wcnt'),rn=$('#rn'),cur=0,tgt=0,og;
+ if(!(TD.House&&TD.water&&TD.House.init(cv,ov))){wrap.classList.add('nogl');return}
+ og=ov.getContext('2d');
+ function build(){TD.House.resize()}
  function draw(){
-  var t=prog(wrap),e=SS(.12,.9,t),ee=e*e*(3-2*e),U=u2();
-  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
-  var fa=TD.fit(a.width,a.height,W,H,.5);
-  g.save();g.translate(W/2,H/2);g.scale(1+ee*.5,1+ee*.5);g.translate(-W/2,-H/2);g.imageSmoothingQuality='high';g.drawImage(a,fa.x,fa.y,fa.w,fa.h);g.fillStyle='rgba(7,27,53,'+(.1+.55*ee)+')';g.fillRect(0,0,W,H);g.restore();
-  var fw0=Math.min(W*.3,H*.34),fh0=fw0*1.25;var gw=fw0+(W*1.55-fw0)*ee,gh=fh0+(H*1.6-fh0)*ee;
-  var cx=W/2,cy=H/2,x=cx-gw/2,y=cy-gh/2,bw=Math.max(9*U,Math.min(gw,gh)*.03);
-  g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=60*U;g.shadowOffsetY=24*U;g.fillStyle='#050c16';g.fillRect(x-bw,y-bw,gw+2*bw,gh+2*bw);g.restore();
-  /* storefront through the glass: same fit as the commercial section so the hand-off is seamless; it zooms back from 1.35 to 1 */
-  g.save();g.beginPath();g.rect(x,y,gw,gh);g.clip();
-  var k=1.35-.35*ee;g.translate(cx,cy);g.scale(k,k);g.translate(-cx,-cy);g.drawImage(baseB,0,0);
-  var al=SS(.5,.95,ee);if(al>0){SR.forEach(function(r){var rx=fitB.x+r[0]*fitB.s,ry=fitB.y+r[1]*fitB.s,rw=r[2]*fitB.s,rh=r[3]*fitB.s;g.save();g.beginPath();g.rect(rx,ry,rw,rh);g.clip();g.globalAlpha=al;g.drawImage(dirtB,0,0);g.restore()})}
-  g.restore();
-  g.save();g.beginPath();g.rect(x,y,gw,gh);g.clip();g.globalCompositeOperation='screen';g.translate(x+gw*(-.2+1.4*t),cy);g.rotate(-.5);var rg=g.createLinearGradient(-gw*.12,0,gw*.12,0);rg.addColorStop(0,'rgba(255,255,255,0)');rg.addColorStop(.5,'rgba(255,255,255,'+(.2*(1-ee))+')');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(-gw*.12,-gh,gw*.24,gh*2);g.restore();
-  function bar(px,py,pw,ph,vert,o){var gr=vert?g.createLinearGradient(px,0,px+pw,0):g.createLinearGradient(0,py,0,py+ph);gr.addColorStop(0,'#050c16');gr.addColorStop(.3,'#1b3350');gr.addColorStop(.5,'#3e607f');gr.addColorStop(.72,'#14283f');gr.addColorStop(1,'#040a13');g.globalAlpha=o==null?1:o;g.fillStyle=gr;g.fillRect(px,py,pw,ph);g.globalAlpha=1}
-  var fo=1-SS(.82,.98,ee);
-  bar(x-bw,y-bw,gw+2*bw,bw,false,fo);bar(x-bw,y+gh,gw+2*bw,bw,false,fo);bar(x-bw,y-bw,bw,gh+2*bw,true,fo);bar(x+gw,y-bw,bw,gh+2*bw,true,fo);
-  var mw=bw*.55;bar(cx-mw/2,y,mw,gh,true,fo);bar(x,cy+gh*.1-mw/2,gw,mw,false,fo);
-  var vg=g.createRadialGradient(cx,cy,Math.min(W,H)*.3,cx,cy,Math.max(W,H)*.9);vg.addColorStop(0,'rgba(7,27,53,0)');vg.addColorStop(1,'rgba(7,27,53,'+(.55*(1-ee))+')');g.fillStyle=vg;g.fillRect(0,0,W,H);
-  var ta=SS(.0,.14,t)*(1-SS(.34,.5,t));cp.style.opacity=ta;cp.style.transform='translateY(calc(-50% + '+(-60*SS(.1,.5,t))+'px))'}
+  tgt=prog(wrap);cur+=(tgt-cur)*.2;if(Math.abs(tgt-cur)<.0005)cur=tgt;
+  TD.House.draw(cur,performance.now());var u=Math.max(TD.House.state.W/1440,.8*Math.min(devicePixelRatio||1,2));var r=TD.House.overlay(og,cur,performance.now(),u);
+  rn.textContent=r.done;cp.style.opacity=1-SS(.03,.09,cur);cp.style.transform='translateY('+(-30*SS(.02,.09,cur))+'px)';cn.style.opacity=SS(.06,.12,cur)*(1-SS(.82,.9,cur))}
+ build();reg({build:build,draw:draw,anim:function(){return true}})
+}
+/* ---------- FINALE: a bright interior, fogged glass wipes clear ---------- */
+function finale(img){
+ var sec=$('#contact'),cv=$('#fc'),g,W,H,base,dirt,done=false;
+ function build(){var r=cv.getBoundingClientRect(),z=TD.size(cv,r.width,r.height);W=z.W;H=z.H;g=cv.getContext('2d');var f=TD.fit(img.width,img.height,W,H,.5);base=TD.scene(img,W,H,f);dirt=TD.dirt(base,W,H,{seed:41,haze:.22,milky:.8,drops:30,wa:.9})}
+ function draw(){
+  var p=prog(sec),q=SS(.04,.5,p),tn=.12,bx=(-.1+1.25*q)*W,cy=H*.5;function ex(y){return bx-(y-cy)*tn}
+  g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
+  if(q<1){g.save();g.beginPath();g.moveTo(ex(-80),-80);g.lineTo(W+120,-80);g.lineTo(W+120,H+80);g.lineTo(ex(H+80),H+80);g.closePath();g.clip();g.drawImage(base,0,0);g.drawImage(dirt,0,0);g.restore();
+   if(q>0){var uu=Math.max(W/1440,.8);TD.beads(g,ex,H,uu*.7,q*3,rnd);var gl=g.createLinearGradient(bx-14*uu,0,bx+4*uu,0);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.8,'rgba(240,250,255,.5)');gl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gl;g.fillRect(bx-60*uu,-80,100*uu,H+160)}}
+  else g.clearRect(0,0,W,H);
+  if(p>.16&&!done){done=true;sec.classList.add('on')}else if(p<.04&&done){done=false;sec.classList.remove('on')}}
  build();reg({build:build,draw:draw})
 }
 
 /* ---------- PANES: windows turn clear one by one ---------- */
-function panes(id,img,rects,focus,cnt){
+function panes(id,img,rects,focus,cnt,opt){opt=opt||{};
  var wrap=$('#'+id),cv=wrap.querySelector('canvas'),g,W,H,fit,base,dirt,cnEl=cnt&&$(cnt);
  function build(){var r=cv.getBoundingClientRect(),z=TD.size(cv,r.width,r.height);W=z.W;H=z.H;g=cv.getContext('2d');fit=TD.fit(img.width,img.height,W,H,portrait()?focus:.5);base=TD.scene(img,W,H,fit);dirt=TD.dirt(base,W,H,{seed:id.length*5,milky:1.8,haze:.45,drops:60})}
  function draw(){
@@ -109,6 +100,10 @@ function panes(id,img,rects,focus,cnt){
    var s=SS(a0-.02,a0+.2,p)*(1-SS(a0+.2,a0+.34,p));if(s>.01){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();TD.sheen(g,x-w*.3,y,w*1.6,h,.5*s);g.restore()}
    if(a<.5){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();TD.sheen(g,x,y,w,h,.1*(1-a));g.restore()}});
   g.fillStyle='rgba(255,236,200,'+(.1*SS(.1,.85,p))+')';g.fillRect(0,0,W,H);
+  if(opt.bloomIn){var ba=1-SS(0,.16,p);if(ba>0){g.fillStyle='rgba(243,250,255,'+ba+')';g.fillRect(0,0,W,H)}}
+  if(opt.wipeOut&&p>.84){var q=SS(.84,.99,p),tn=.07,bx=(-.1+1.2*q)*W,cy=H*.5;function ex(y){return bx-(y-cy)*tn}
+   g.save();g.globalCompositeOperation='destination-out';g.beginPath();g.moveTo(-10,-80);g.lineTo(ex(-80),-80);g.lineTo(ex(H+80),H+80);g.lineTo(-10,H+80);g.closePath();g.fill();g.restore();
+   if(q>0&&q<1){var uu=Math.max(W/1440,.8*(W/(cv.clientWidth||W)));TD.beads(g,ex,H,uu*.7,q*3,rnd);TD.squeegee(g,bx,cy,H*1.12,tn,uu)}}
   if(cnEl)cnEl.textContent=done}
  build();reg({build:build,draw:draw})
 }
@@ -135,7 +130,6 @@ function diff(imgs){
  rg.addEventListener('input',function(){var x=rg.value/100*W,prev=last?last[0]:0;sweep(Math.min(prev,x),H/2,x,H/2,H*.8);last=[x,H/2];set(pct());render(x,H/2)});
  function reset(){rg.value=0;build()}
  $('#rs').onclick=reset;
- [['#t1',0],['#t2',1]].forEach(function(a){$(a[0]).onclick=function(){scene=a[1];$('#t1').setAttribute('aria-pressed',scene==0);$('#t2').setAttribute('aria-pressed',scene==1);reset()}});
  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!hasDrawn){hasDrawn=true;build()}},{rootMargin:'200px'});io.observe(cv);
  reg({build:function(){if(hasDrawn)build()},draw:function(){}})
 }
@@ -157,13 +151,12 @@ function area(){fetch(B+'data/areas.json').then(function(r){return r.json()}).th
  s+='<text x="24" y="'+(H-22)+'" style="font-size:12px;fill:#7fb2d3">Only the business location is marked</text></svg>';$('#map').innerHTML=s}).catch(function(){})}
 $('#zf').onsubmit=function(e){e.preventDefault();$('#zm').textContent='This demo does not send your ZIP. In the live site it would go to the business. For now, call 608-214-4406 to ask about '+$('#zi').value+'.'};
 
-Promise.all([TD.load(B+'img/hero.webp'),TD.load(B+'img/interior.webp'),TD.load(B+'img/house.webp'),TD.load(B+'img/store.webp'),TD.load(B+'img/squeegee.webp').then(function(i){TD.sq=i},function(){}),TD.load(B+'img/water.webp').then(function(i){TD.water=i},function(){})]).then(function(im){
+Promise.all([TD.load(B+'img/hero.webp'),TD.load(B+'img/store.webp'),TD.load(B+'img/house.webp'),TD.load(B+'img/interior.webp'),TD.load(B+'img/squeegee.webp').then(function(i){TD.sq=i},function(){}),TD.load(B+'img/water.webp').then(function(i){TD.water=i},function(){})]).then(function(im){
  if(!document.documentElement.classList.contains('nofx')){
-  hero(im[0]);pass(im[0],im[1]);
-  panes('residential',im[2],[[515,435,60,130],[770,455,60,105],[975,462,55,103],[1375,437,57,126],[513,690,62,140],[768,697,60,123],[1370,695,63,128],[1565,697,60,126],[327,710,32,120]],.45,'#rn');
-  panes('commercial',im[3],[[222,487,423,360],[665,560,110,295],[790,563,168,290],[1395,480,435,385],[1010,600,100,260],[1210,605,100,240]],.5,null);
-  gpass(im[2],im[3]);diff(im.slice(2));loop()
- }else{var c=$('#pcopy');c.style.opacity=1;c.style.transform='none';$('#ps').style.opacity=1;['residential','commercial'].forEach(function(id){var cvs=$('#'+id+' canvas');cvs.style.display='none'})}
+  hero(im[0]);pass(im[0]);walk();
+  panes('commercial',im[1],[[222,487,423,360],[790,563,168,290],[1395,480,435,385],[1010,600,100,260]],.5,null,{bloomIn:1,wipeOut:1});
+  diff([im[2]]);finale(im[3]);loop()
+ }else{['#pcopy','#wcopy'].forEach(function(q){var c=$(q);if(c){c.style.opacity=1;c.style.transform='none'}});var cvs=$('#commercial canvas');if(cvs)cvs.style.display='none';var fl=$('.finale');if(fl)fl.classList.add('on')}
 });
 story();van();latest();area();
 (function(){var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('section.ownsec,.ownh').forEach(function(el){io.observe(el)});
