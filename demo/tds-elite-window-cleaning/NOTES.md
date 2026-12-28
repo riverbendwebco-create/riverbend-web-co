@@ -14,3 +14,8 @@
 - Finale rebuilt: bright interior (interior.webp), headline, two buttons, logo, ownership lines.
 - Quote builder uses a code-drawn elevation model with selectable windows (no photos).
 - No new photos were generated (free generator quota exhausted). Still needed from the owner: original logo, real photos, service area, hours.
+
+## Fourth pass (Dec 27, 2026): new hero
+- Hero is the approved mockup (img/hero-brand.webp, 2x Lanczos upscale of the 1672x941 source; upscaling adds no real detail). Real links sit over the baked buttons on desktop; phones crop to the logo and use live text and buttons below. Condensation clears from the glass on load (about 2.3 s). Hero is no longer pinned.
+- Total scroll now 14.0 screens desktop, 13.0 phone (was 22.6 and 22.0).
+- The mockup contains a baked-in em dash in the ownership line. Replace the art if that matters.
