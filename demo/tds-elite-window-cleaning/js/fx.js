@@ -24,6 +24,7 @@ TD.dirt=function(base,W,H,o){o=o||{};var R=TD.rng(o.seed||11),mil=o.milky||0,u=M
  for(i=0;i<150*W/1440;i++){var sx=R()*W,sy=R()*H*.8,L=(90+R()*520)*u,w=(1+R()*3.2)*u;var lg=g.createLinearGradient(0,sy,0,sy+L);var lite=R()<.35;var cc=lite?'255,255,255':'72,82,78';var al=lite?.22:.2;lg.addColorStop(0,'rgba('+cc+',0)');lg.addColorStop(.25,'rgba('+cc+','+al+')');lg.addColorStop(1,'rgba('+cc+',0)');g.fillStyle=lg;g.fillRect(sx,sy,w,L)}
  for(i=0;i<1500*W*H/2e6;i++){var px=R()*W,py=R()*H,pr=(.6+R()*2.2)*u;g.fillStyle='rgba(60,66,60,'+(.18+R()*.25)+')';g.beginPath();g.arc(px,py,pr,0,6.283);g.fill()}
  for(i=0;i<140*W*H/2e6;i++){var qx=R()*W,qy=R()*H,qr=(3+R()*8)*u;g.strokeStyle='rgba(235,240,236,'+(.16+R()*.14)+')';g.lineWidth=1.2*u;g.beginPath();g.arc(qx,qy,qr,0,6.283);g.stroke();g.fillStyle='rgba(95,100,92,.10)';g.fill()}
+ var wi=o.water||TD.water;if(wi&&wi.width){var ws=Math.max(W/wi.width,H/wi.height),ww=wi.width*ws,wh=wi.height*ws;g.save();g.globalCompositeOperation='screen';g.globalAlpha=o.wa==null?.8:o.wa;g.drawImage(wi,(W-ww)/2,(H-wh)/2,ww,wh);g.globalAlpha=.35*(o.wa==null?1:o.wa/.8);g.translate(W,0);g.scale(-1,1);g.drawImage(wi,(W-ww)/3,(H-wh)/2-H*.08,ww*1.1,wh*1.1);g.restore()}
  var nd=Math.round((o.drops==null?300:o.drops)*W*H/2e6);
  for(i=0;i<nd;i++){var dx=R()*W,dy=R()*H,dr=(3+Math.pow(R(),2.2)*11)*u;
   g.save();g.beginPath();g.arc(dx,dy,dr,0,6.283);g.clip();g.translate(dx,dy);g.scale(-1,-1);var s=dr*1.05;g.drawImage(base,dx-s,dy-s,s*2,s*2,-dr,-dr,dr*2,dr*2);
@@ -33,7 +34,7 @@ TD.dirt=function(base,W,H,o){o=o||{};var R=TD.rng(o.seed||11),mil=o.milky||0,u=M
   g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=Math.max(.7,dr*.1);g.beginPath();g.arc(dx,dy,dr*.78,2.4,3.5);g.stroke()}
  return c};
 /* Squeegee. Contact edge at x=0, blade runs along y, channel and handle trail to the LEFT. u = pixel unit. */
-TD.squeegee=function(g,x,y,L,ang,u){
+TD.squeegeeDrawn=function(g,x,y,L,ang,u){
  g.save();g.translate(x,y);g.rotate(ang);g.scale(-1,1);
  g.shadowColor='rgba(0,0,0,.38)';g.shadowBlur=20*u;g.shadowOffsetX=-12*u;g.shadowOffsetY=14*u;
  var bw=5*u,cw=17*u;
@@ -54,6 +55,15 @@ TD.squeegee=function(g,x,y,L,ang,u){
  g.shadowColor='transparent';g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=1.4*u;for(var k=0;k<14;k++){var gx=(90+k*20)*u;g.beginPath();g.moveTo(gx,-13*u);g.lineTo(gx,13*u);g.stroke()}
  g.fillStyle='rgba(255,255,255,.14)';g.fillRect(70*u,-11*u,310*u,3*u);
  g.restore();g.restore()};
+
+/* Real squeegee photo sprite (keyed from a green-screen image). Rubber contact edge is the right edge at SQX; blade runs vertical, handle trails left. */
+TD.SQX=936;TD.SQW=948;TD.SQH=1677;
+TD.squeegee=function(g,x,y,L,ang,u){
+ var im=TD.sq;if(!im||!im.width){return TD.squeegeeDrawn(g,x,y,L,ang,u)}
+ var s=L/TD.SQH;g.save();g.translate(x,y);g.rotate(ang+.0044);
+ g.shadowColor='rgba(0,10,25,.42)';g.shadowBlur=30*u;g.shadowOffsetX=-22*u;g.shadowOffsetY=24*u;
+ g.imageSmoothingQuality='high';g.drawImage(im,-TD.SQX*s,-TD.SQH*s/2,TD.SQW*s,TD.SQH*s);
+ g.restore()};
 /* Water bead line along the leading edge plus runners that slide downward. */
 TD.beads=function(g,ex,H,u,t,R){
  var y;for(y=-20;y<H+20;y+=Math.round(7*u)){var r=(1.6+R(y)*3.4)*u,x=ex(y)+(2+R(y+7)*13)*u;g.fillStyle='rgba(235,245,250,'+(.35+R(y+3)*.3)+')';g.beginPath();g.ellipse(x,y,r*.8,r,0,0,6.283);g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(x-r*.3,y-r*.3,Math.max(.6,r*.28),0,6.283);g.fill()}
