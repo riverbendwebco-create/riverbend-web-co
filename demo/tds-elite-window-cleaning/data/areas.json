@@ -1,0 +1,4 @@
+{
+ "_note": "Only Monroe is confirmed. Add a town with confirmed true once the owners approve it; it will appear on the map and in the list.",
+ "towns": [ {"name":"Monroe","state":"WI","lat":42.601,"lon":-89.639,"confirmed":true} ]
+}
