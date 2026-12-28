@@ -143,7 +143,7 @@ function buildScene(){
  /* windows */
  addWindow({id:0,ax:'z',s:1,c:[-4.3,1.55,0],w:3,h:1.9,cols:3,rows:2,sill:1,target:1,name:'Front picture window'});
  addWindow({id:9,ax:'z',s:1,c:[3.3,1.5,0],w:1.3,h:1.7,cols:2,rows:3,sill:1,shutters:1,name:'Front small'});
- addWindow({id:1,ax:'x',s:-1,c:[-7,1.5,-3.8],w:2.6,h:1.7,cols:3,rows:2,sill:1,target:1,name:'Side window'});
+ addWindow({id:1,ax:'x',s:-1,c:[-7,1.5,-3.8],w:2.6,h:1.7,cols:3,rows:2,sill:1,name:'Side window'});
  addWindow({id:11,ax:'x',s:-1,c:[-7,1.5,-6.9],w:.9,h:1.7,cols:1,rows:3,sill:1,name:'Side small'});
  addWindow({id:2,ax:'z',s:-1,c:[-2.4,1.25,-8],w:4,h:2.3,cols:4,rows:1,target:1,name:'Back sliding doors'});
  addWindow({id:12,ax:'z',s:-1,c:[2.6,1.5,-8],w:1.6,h:1.6,cols:2,rows:2,sill:1,name:'Back small'});
@@ -187,16 +187,15 @@ House.init=function(cv,ov){
  function winPose(i,asp){var w=TW[i],tn=Math.tan(st.fov/2);var dW=w.w*1.12/(2*tn*asp),dH=w.h*1.15/(2*tn);var d=Math.min(dW,dH*1.35);var visW=2*d*tn*asp;var c=w.cw,n=w.n;return{c:c,d:d,n:n,pan:visW<w.w*.98,visW:visW}}
  function buildPath(asp){var A=[],P=[];var tn=Math.tan(st.fov/2);
   function wp(i){var q=winPose(i,asp),n=q.n,c=q.c;return{pos:[c[0]+n[0]*q.d,c[1]+n[1]*q.d,c[2]+n[2]*q.d],tgt:[c[0],c[1]-.02,c[2]]}}
-  var a=wp(0),b=wp(1),c=wp(2);st.pose=[winPose(0,asp),winPose(1,asp),winPose(2,asp)];
-  var k=[[0,[3,1.8,17],[-3.2,1.55,0]],[.09,[a.pos[0]+.6,a.pos[1]+.05,a.pos[2]+.4],a.tgt],[.1,a.pos,a.tgt],[.25,a.pos,a.tgt],
-   [.31,[-8.1,1.65,3.4],[-6.4,1.6,-.6]],[.355,[-9.9,1.65,.9],[-7,1.6,-2.8]],[.4,[b.pos[0]-.2,b.pos[1],b.pos[2]+.5],b.tgt],[.42,b.pos,b.tgt],[.56,b.pos,b.tgt],
-   [.61,[-10.6,1.7,-7],[-7.3,1.6,-9.2]],[.655,[-9.6,1.7,-11.6],[-5,1.5,-8.4]],[.69,[c.pos[0]-1.6,c.pos[1]+.1,c.pos[2]-1],c.tgt],[.705,c.pos,c.tgt],[.82,c.pos,c.tgt],
-   [.89,[-9.5,3.5,-19.5],[-1.2,1.9,-5]],[.945,[c.tgt[0]-.4,c.tgt[1]+.25,c.tgt[2]+st.pose[2].n[2]*st.pose[2].d*2.4],c.tgt],[1,[c.tgt[0],c.tgt[1],c.tgt[2]+st.pose[2].n[2]*st.pose[2].d*.2],c.tgt]];
+  var a=wp(0),c=wp(1);st.pose=[winPose(0,asp),winPose(1,asp)];var pz=st.pose[1];
+  var k=[[0,[3,1.8,17],[-3.2,1.55,0]],[.095,[a.pos[0]+.6,a.pos[1]+.05,a.pos[2]+.4],a.tgt],[.12,a.pos,a.tgt],[.36,a.pos,a.tgt],
+   [.42,[-8.1,1.65,3.4],[-6.4,1.6,-.6]],[.47,[-9.9,1.65,.9],[-7,1.6,-2.8]],[.52,[-10.6,1.7,-7],[-7.3,1.6,-9.2]],[.57,[-9.6,1.7,-11.6],[-5,1.5,-8.4]],[.61,[c.pos[0]-1.6,c.pos[1]+.1,c.pos[2]-1],c.tgt],[.64,c.pos,c.tgt],[.82,c.pos,c.tgt],
+   [.88,[-9.5,3.5,-19.5],[-1.2,1.9,-5]],[.945,[c.tgt[0]-.4,c.tgt[1]+.25,c.tgt[2]+pz.n[2]*pz.d*2.4],c.tgt],[1,[c.tgt[0],c.tgt[1],c.tgt[2]+pz.n[2]*pz.d*.2],c.tgt]];
   st.path=k}
  function spl(p0,p1,p2,p3,u){var u2=u*u,u3=u2*u;return .5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3)}
  function cam(t){var k=st.path,i=0;while(i<k.length-2&&t>k[i+1][0])i++;var a=k[Math.max(0,i-1)],b=k[i],c=k[i+1],d=k[Math.min(k.length-1,i+2)];var u=C((t-b[0])/(c[0]-b[0]),0,1);u=u*u*(3-2*u)*.6+u*.4;
   var pos=[],tg=[];for(var j=0;j<3;j++){/*smooth between keys, hold flat on dwell pairs*/var hold=(JSON.stringify(b[1])===JSON.stringify(c[1])&&JSON.stringify(b[2])===JSON.stringify(c[2]));pos[j]=hold?b[1][j]:spl(a[1][j],b[1][j],c[1][j],d[1][j],u);tg[j]=hold?b[2][j]:spl(a[2][j],b[2][j],c[2][j],d[2][j],u)}return{pos:pos,tgt:tg}}
- var RNG=[[.10,.25],[.42,.56],[.705,.82]];
+ var RNG=[[.12,.36],[.64,.82]];
  function wipeW(i,t){var r=RNG[i];return C((t-r[0])/(r[1]-r[0]),0,1)}
  function ease(x){return x*x*(3-2*x)}
  function resize(){var r=cv.getBoundingClientRect(),z=TD.size(cv,r.width,r.height);TD.size(ov,r.width,r.height);st.W=z.W;st.H=z.H;st.asp=z.W/z.H;st.fov=st.asp<.8?.98:.9;gl.viewport(0,0,z.W,z.H);buildPath(st.asp)}
@@ -207,13 +206,13 @@ House.init=function(cv,ov){
  House.draw=function(t,time){
   st.t=t;var c=cam(t),pos=c.pos.slice(),tgt=c.tgt.slice();
   /* phones and tablets: slide along the glass with the blade */
-  var panO=[0,0,0];for(var i=0;i<3;i++){var q=st.pose[i];var wgt=SS(RNG[i][0]-.03,RNG[i][0],t)*(1-SS(RNG[i][1],RNG[i][1]+.03,t));if(q.pan&&wgt>0){var w=TW[i],u=w.uax,e=ease(wipeW(i,t)),sh=(e-.5)*(w.w-q.visW*.45)*wgt;panO[0]+=u[0]*sh;panO[1]+=u[1]*sh;panO[2]+=u[2]*sh}}
+  var panO=[0,0,0];for(var i=0;i<2;i++){var q=st.pose[i];var wgt=SS(RNG[i][0]-.03,RNG[i][0],t)*(1-SS(RNG[i][1],RNG[i][1]+.03,t));if(q.pan&&wgt>0){var w=TW[i],u=w.uax,e=ease(wipeW(i,t)),sh=(e-.5)*(w.w-q.visW*.45)*wgt;panO[0]+=u[0]*sh;panO[1]+=u[1]*sh;panO[2]+=u[2]*sh}}
   for(var j=0;j<3;j++){pos[j]+=panO[j];tgt[j]+=panO[j]}
   /* gentle handheld drift */
   var dr=Math.sin(time*.0009)*.012;pos[1]+=dr;
   var L=look(pos,tgt),P=persp(st.fov,st.asp,.08,420),VP=mul(P,L.m);st.vp=VP;st.cam=pos;st.L=L;
   var tw=TW;
-  for(i=0;i<3;i++){st.wip[i]=0;var w2=wipeW(i,t);st.done[i]=t>=RNG[i][1]?1:0;if(t>RNG[i][0]&&t<RNG[i][1])st.wip[i]=1;st.ed[i]=-.06-.1+(1.22)*ease(w2)}
+  for(i=0;i<2;i++){st.wip[i]=0;var w2=wipeW(i,t);st.done[i]=t>=RNG[i][1]?1:0;if(t>RNG[i][0]&&t<RNG[i][1])st.wip[i]=1;st.ed[i]=-.06-.1+(1.22)*ease(w2)}
   var bl=SS(.93,1,t),bo=SS(0,.05,t);st.bloom=bl;st.reflK=1-SS(.9,.985,t);
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(.8,.89,.97,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   /* sky */
@@ -226,7 +225,7 @@ House.init=function(cv,ov){
   /* glass */
   gl.useProgram(PG);gl.uniformMatrix4fv(PG.u.uVP,false,VP);setU(PG,'uCam',pos);setU(PG,'uSun',SUN);setU(PG,'uRes',[st.W,st.H]);gl.uniform1i(PG.u.uWater,1);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,waterT);gl.activeTexture(gl.TEXTURE0);
   glass.forEach(function(m){var g=m.g,ti=tw.indexOf(g),isT=ti>-1;setU(PG,'uN',g.n);setU(PG,'uSize',[g.w,g.h]);setU(PG,'uGrid',[g.cols,g.rows]);setU(PG,'uWA',g.w/g.h);
-   setU(PG,'uClean',isT?st.done[ti]:1);setU(PG,'uWipe',isT?st.wip[ti]:0);setU(PG,'uEdge',isT?st.ed[ti]:0);setU(PG,'uTilt',.07);setU(PG,'uReflK',st.reflK);setU(PG,'uBloom',isT&&ti===2?bl:0);setU(PG,'uSh',((t*2.4)%1.6)-.3);
+   setU(PG,'uClean',isT?st.done[ti]:1);setU(PG,'uWipe',isT?st.wip[ti]:0);setU(PG,'uEdge',isT?st.ed[ti]:0);setU(PG,'uTilt',.07);setU(PG,'uReflK',st.reflK);setU(PG,'uBloom',isT&&ti===1?bl:0);setU(PG,'uSh',((t*2.4)%1.6)-.3);
    gl.bindBuffer(gl.ARRAY_BUFFER,m.b);attr(PG);gl.drawArrays(gl.TRIANGLES,0,m.n)});
   /* billboards, far to near */
   gl.useProgram(PA);setU(PA,'uBill',1);setU(PA,'uGround',0);setU(PA,'uTint',[1,1,1]);
@@ -240,7 +239,7 @@ House.init=function(cv,ov){
  /* overlay: squeegee, beads and bloom, drawn in 2D over the GL canvas */
  House.overlay=function(g,t,time,u){
   var W=st.W,H=st.H;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);var tw=TW;
-  for(var i=0;i<3;i++){if(!st.wip[i])continue;var w=tw[i],uax=w.uax,c=w.cw,e=st.ed[i],tl=.07;
+  for(var i=0;i<2;i++){if(!st.wip[i])continue;var w=tw[i],uax=w.uax,c=w.cw,e=st.ed[i],tl=.07;
    function wpnt(eu,v){var x=eu,s=x-.5;return[c[0]+uax[0]*s*w.w,c[1]+(v-.5)*w.h,c[2]+uax[2]*s*w.w]}
    /* blade line in uv: edge(v)=e-(v-.5)*tilt */
    var top=proj(st.vp,wpnt(e-.5*tl,1),W,H),bot=proj(st.vp,wpnt(e+.5*tl,0),W,H),mid=proj(st.vp,wpnt(e,.5),W,H);
@@ -252,6 +251,6 @@ House.init=function(cv,ov){
   if(st.bloom>0){g.fillStyle='rgba(255,255,255,'+st.bloom+')';g.fillRect(0,0,W,H)}
   /* walking into the scene from the light: an exposure settle */
   var ex0=1-SS(0,.06,t);if(ex0>0){g.fillStyle='rgba(243,250,255,'+ex0+')';g.fillRect(0,0,W,H)}
-  return{done:st.done[0]+st.done[1]+st.done[2],t:t}};
+  return{done:st.done[0]+st.done[1],t:t}};
  House.resize=resize;resize();return true};
 })();
