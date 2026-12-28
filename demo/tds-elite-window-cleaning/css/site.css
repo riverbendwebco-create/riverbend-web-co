@@ -242,3 +242,65 @@ dialog.lb .top{display:flex;justify-content:space-between;align-items:center;pad
 
 .gc{display:block;width:100%}
 @media(max-width:900px){body:not([data-qs="0"]):not([data-qs="2"]) .qview{display:none}}
+
+/* ---- van scene ---- */
+.vsec{position:relative;height:250vh;background:#0a1d33}
+.vsec .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.vbg{max-width:none;position:absolute;left:-4%;top:0;width:108%;height:100%;object-fit:cover;will-change:transform}
+.vshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,27,53,.72) 0%,rgba(7,27,53,.1) 42%,rgba(7,27,53,0) 70%)}
+.vcopy{position:absolute;left:var(--pad);top:clamp(86px,13vh,150px);z-index:3;max-width:640px}
+.vcopy h2{font-size:clamp(40px,5.6vw,92px);color:#fff}
+.vcopy p{margin-top:16px;color:#e4f1f9;font-size:clamp(16px,1.4vw,20px)}
+.vcopy a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.vs{position:absolute;left:0;bottom:10%;width:clamp(330px,60vw,880px);aspect-ratio:2378/940;will-change:transform;z-index:2}
+.vs .vb{position:absolute;inset:0;width:100%;height:100%}
+.vs .wh{position:absolute;width:11.8%;height:auto;aspect-ratio:1;top:68.8%;left:15.2%;will-change:transform}
+.vs #wf{left:81.4%;top:68.9%}
+.vs .vsh{position:absolute;left:2%;width:96%;bottom:-2.5%;height:8%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));filter:blur(4px);z-index:-1}
+.vnote{position:absolute;left:var(--pad);right:var(--pad);bottom:16px;font:500 12px var(--body);color:#cfe3f0;z-index:3}
+@media(max-width:700px){.vs{width:min(116vw,720px);bottom:19%}.vsec{height:230vh}}
+
+/* ---- window frame transition ---- */
+.gpass{position:relative;height:300vh;background:var(--navy)}
+.gpass .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.gpass canvas{position:absolute;inset:0;width:100%;height:100%}
+.gcopy{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);z-index:3;text-align:center;pointer-events:none}
+.gcopy h2{font-size:clamp(38px,6.6vw,110px);color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.nofx .gpass{height:auto}.nofx .gpass .stage{position:relative;height:50svh}
+
+/* ---- ownership, editorial ---- */
+section.ownsec{position:relative;background:radial-gradient(120% 90% at 15% 0%,#0d3b63 0%,#071B35 55%,#04111f 100%);color:#fff;overflow:hidden;padding:clamp(110px,14vw,220px) 0 clamp(90px,11vw,180px)}
+section.ownsec .ownin{position:relative;z-index:2;display:block}
+section.ownsec .own{margin-bottom:clamp(22px,3vw,40px)}
+.ownh{font-size:clamp(50px,10.6vw,190px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+.ownh .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ownh .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.in .ownh .ln>span,.ownh.in .ln>span{transform:none}
+.ownp{max-width:46ch;margin:clamp(28px,4vw,56px) 0 0 clamp(0px,18vw,320px);font-size:clamp(17px,1.5vw,22px);line-height:1.6;color:#d6e8f4}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,90px);margin-top:clamp(50px,7vw,120px)}
+.nm small{display:block;font:600 14px var(--body);color:#7fd8ec;margin-bottom:12px}
+.nm b{display:block;font:700 clamp(40px,7.2vw,124px)/.92 var(--head);text-transform:uppercase;letter-spacing:-.01em}
+.nm:nth-child(2){margin-top:clamp(30px,6vw,110px)}
+.ownn{margin-top:clamp(40px,5vw,70px);color:#8fb6cf}
+.ownimg{max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%);position:absolute;right:clamp(-120px,-4vw,0px);bottom:-60px;width:clamp(260px,34vw,560px);aspect-ratio:4/5;object-fit:cover;border-radius:34px;opacity:.5;z-index:1;box-shadow:0 40px 120px rgba(0,0,0,.5);transform:translateY(var(--py,0px))}
+section.ownsec .refl{position:absolute;inset:-20% -30%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(180,230,255,.10) 48%,rgba(255,255,255,.2) 50%,rgba(180,230,255,.08) 52%,transparent 60%);animation:sweep 9s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-45%)}60%,100%{transform:translateX(45%)}}
+.rvx{opacity:0;transform:translateY(26px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.in .rvx,.rvx.in{opacity:1;transform:none}
+.nofx .rvx,.nofx .ownh .ln>span{opacity:1;transform:none}
+@media(max-width:760px){.ownp{margin-left:0}.names{grid-template-columns:1fr}.nm:nth-child(2){margin-top:0}.ownimg{opacity:.28;width:70vw}}
+@media(prefers-reduced-motion:reduce){.rvx,.ownh .ln>span{opacity:1!important;transform:none!important}section.ownsec .refl{animation:none}}
+.btn .ar svg{transition:transform .3s}.btn:hover .ar svg{transform:rotate(-45deg)}
+.btn{will-change:transform}
+
+/* ---- quote: glowing selectable windows and live count ---- */
+.qview .hs{border:1.5px solid rgba(80,200,255,.55);border-radius:3px;background:rgba(0,170,230,.06);animation:hsp 2.8s ease-in-out infinite}
+.qview .hs:hover,.qview .hs:focus-visible{border-color:#7fe3ff;background:rgba(0,207,234,.16);box-shadow:0 0 18px rgba(0,207,234,.65);animation:none}
+.qview .hs[aria-pressed=true]{border-color:#9ff0ff;background:rgba(0,207,234,.28);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 22px rgba(0,207,234,.85),inset 0 0 20px rgba(160,240,255,.5);animation:none}
+@keyframes hsp{0%,100%{box-shadow:0 0 0 rgba(0,207,234,0)}50%{box-shadow:0 0 12px rgba(0,207,234,.5)}}
+.qview .wc{position:absolute;left:14px;top:14px;z-index:3;display:flex;align-items:baseline;gap:10px;padding:10px 18px;border-radius:999px;color:#fff;background:rgba(7,27,53,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.28)}
+.qview .wc b{font:700 34px/1 var(--head)}.qview .wc b.pop{animation:wcpop .35s ease}.qview .wc span{font:600 13px var(--body)}
+@keyframes wcpop{0%{transform:scale(1.5);color:#7fe3ff}100%{transform:scale(1)}}
+.qview .wh{position:absolute;left:14px;bottom:44px;z-index:3;font:600 13px var(--body);color:#fff;background:rgba(7,27,53,.55);padding:7px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+.panel{animation:pin .45s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.qview .hs{animation:none}}

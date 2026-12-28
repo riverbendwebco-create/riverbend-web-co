@@ -2,6 +2,7 @@
 - Pages: index.html, quote/, gallery/, gallery/<slug>/ (built by `python3 build.py` from data/projects.json), privacy not included.
 - Add a project: edit data/projects.json, add photos to img/gallery/, run `python3 build.py`. Set "illustrative" to false only for real customer photos.
 - Add a service town: data/areas.json (confirmed:true). Only Monroe is confirmed.
-- Logo and van photo are real pixels extracted from the owners' Facebook announcement (img/logo*.png, img/van.webp); no vector redraw. Get the original logo file from the owners for production.
-- Scene photos are AI-generated concept images (Z-Image Turbo, 2048 px). Hero dirt, droplets and squeegee are drawn live in canvas (js/fx.js), not photos.
+- Logo (img/logo.svg, logo-light.svg, logo-on-white.svg, favicon.svg, PNG renders) is a PROVISIONAL vector reconstruction traced by eye from the owners' Facebook van photo (text converted to paths from Liberation Serif Bold and Liberation Sans Narrow Bold). It is not the owners' artwork; replace with the original file for production. img/van.webp is the cropped van photo; img/van-cut.webp and wheel-*.webp are a GrabCut cutout of that van (rough edges at roof rack).
+- Scene photos are AI-generated concept images (Z-Image Turbo, 2048 px). Hero dirt, haze and grime are drawn live in canvas (js/fx.js) with a generated droplet texture (img/water.webp). The squeegee is a generated green-screen photo keyed to img/squeegee.webp; the clean-glass mask follows its rubber edge (TD.SQX). img/drive.webp is the generated driveway behind the van.
 - The quote form never sends anything and never shows a fake success message. No prices anywhere.
+- Second pass: SVG logo, photo squeegee, droplet-texture hero, driving van with rotating wheel sprites (scroll driven), window-frame transition between residential and commercial (#gpass), editorial ownership section, glowing window hotspots and live count in the quote builder, magnetic buttons.
