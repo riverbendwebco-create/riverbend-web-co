@@ -11,40 +11,21 @@ lastW=innerWidth;lastH=innerHeight;
 if(TD.reduce||!document.createElement('canvas').getContext){document.documentElement.classList.add('nofx')}
 
 /* ---------- HERO: scroll drives the squeegee ---------- */
-function hero(img){
- var wrap=$('#hero'),cv=$('#hc'),g,W,H,d,u,fit,base,dirt,wet,cur=0,tgt=0;
- function build(){var r=cv.getBoundingClientRect(),z=TD.size(cv,r.width,r.height);W=z.W;H=z.H;d=z.d;g=cv.getContext('2d');fit=TD.fit(img.width,img.height,W,H,.5);base=TD.scene(img,W,H,fit);dirt=TD.dirt(base,W,H,{seed:3,haze:.34,drops:50,wa:.95});u=Math.max(W/1440,.8*d);
-  /* water texture prepared once at screen size for the wet film behind the blade */
-  wet=document.createElement('canvas');wet.width=W;wet.height=H;var wg=wet.getContext('2d');if(TD.water&&TD.water.width){var ws=Math.max(W/TD.water.width,H/TD.water.height);wg.drawImage(TD.water,0,0,TD.water.width*ws,TD.water.height*ws)}}
- function band(ex,x0,x1,a,tex,off){
-  g.save();g.beginPath();g.moveTo(ex(-80)-x1,-80);g.lineTo(ex(-80)-x0,-80);g.lineTo(ex(H+80)-x0,H+80);g.lineTo(ex(H+80)-x1,H+80);g.closePath();g.clip();
-  g.globalCompositeOperation='screen';g.globalAlpha=a;g.drawImage(tex,0,off-H);g.drawImage(tex,0,off);g.restore()}
+function hero(art){
+ var cv=$('#hc'),g,W,H,fog,t0=0,done=false,dur=2300;
+ function build(){var r=cv.getBoundingClientRect(),z=TD.size(cv,r.width,r.height);W=z.W;H=z.H;g=cv.getContext('2d');
+  fog=document.createElement('canvas');fog.width=W;fog.height=H;var f=fog.getContext('2d');
+  f.filter='blur('+Math.round(W/90)+'px)';f.drawImage(art,-W*.03,-H*.03,W*1.06,H*1.06);f.filter='none';
+  f.fillStyle='rgba(205,228,242,.38)';f.fillRect(0,0,W,H);
+  if(TD.water&&TD.water.width){f.globalCompositeOperation='screen';f.globalAlpha=.5;var ws=Math.max(W/TD.water.width,H/TD.water.height);f.drawImage(TD.water,0,0,TD.water.width*ws,TD.water.height*ws);f.globalAlpha=1;f.globalCompositeOperation='source-over'}}
  function draw(){
-  tgt=prog(wrap);cur+=(tgt-cur)*.22;if(Math.abs(tgt-cur)<.0006)cur=tgt;
-  var p=cur,q=C((p-.03)/.9,0,1);q=q*q*(3-2*q)*.45+q*.55;
-  var tilt=.07,tn=Math.tan(tilt),bx=(-.12+1.24*q)*W,cy=H*.5+Math.sin(q*9)*H*.012;
-  function ex(y){return bx-(y-cy)*tn}
-  g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(base,0,0);
-  /* dirty, cloudy glass ahead of the blade (the clean photo shows behind it) */
-  g.save();g.beginPath();g.moveTo(ex(-80),-80);g.lineTo(W+120,-80);g.lineTo(W+120,H+80);g.lineTo(ex(H+80),H+80);g.closePath();g.clip();g.drawImage(dirt,0,0);
-  /* soap and moisture pushed ahead of the blade */
-  var wb=g.createLinearGradient(bx-20*u,0,bx+150*u,0);wb.addColorStop(0,'rgba(255,255,255,.0)');wb.addColorStop(.12,'rgba(244,251,255,.34)');wb.addColorStop(.5,'rgba(235,246,252,.12)');wb.addColorStop(1,'rgba(235,246,252,0)');g.fillStyle=wb;g.fillRect(bx-200*u,-80,W,H+160);g.restore();
-  /* thin wet film left behind: droplet texture fading away from the blade, drifting down */
-  if(q>0&&q<1){var off=(q*H*.35)%H,k;for(k=0;k<6;k++)band(ex,k*30*u,(k+1)*30*u+2,.7*Math.pow(1-k/6,1.7),wet,off)}
-  /* water gathering on the rubber edge, then the squeegee itself */
-  if(q>0&&q<1){
-   var gl=g.createLinearGradient(bx-9*u,0,bx+3*u,0);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.7,'rgba(240,250,255,.55)');gl.addColorStop(1,'rgba(255,255,255,0)');
-   g.save();g.beginPath();g.moveTo(ex(-80)-9*u,-80);g.lineTo(ex(-80)+3*u,-80);g.lineTo(ex(H+80)+3*u,H+80);g.lineTo(ex(H+80)-9*u,H+80);g.closePath();g.fillStyle=gl;g.fill();g.restore();
-   TD.beads(g,ex,H,u*.7,q*3,rnd);TD.squeegee(g,bx,cy,H*1.12,tilt,u)}
-  /* slow glass reflection that travels with the scroll */
-  g.save();g.globalCompositeOperation='screen';g.translate(W*(.1+p*1.1),H*.5);g.rotate(-.42);var rg=g.createLinearGradient(-W*.16,0,W*.16,0);rg.addColorStop(0,'rgba(255,255,255,0)');rg.addColorStop(.5,'rgba(255,255,255,.12)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(-W*.16,-H,W*.32,H*2);
-  var rg2=g.createLinearGradient(W*.2,0,W*.25,0);rg2.addColorStop(0,'rgba(255,255,255,0)');rg2.addColorStop(.5,'rgba(255,255,255,.08)');rg2.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg2;g.fillRect(W*.2,-H,W*.05,H*2);g.restore();
-  var cue=$('#cue');if(cue)cue.style.opacity=p>.05?0:1;
-  hero.p=p}
- build();reg({build:build,draw:draw,anim:function(){return Math.abs(prog(wrap)-cur)>.0006}});
- var c=$('#cue');if(c)c.onclick=function(){scrollTo({top:wrap.offsetTop+wrap.offsetHeight-innerHeight,behavior:'smooth'})}
+  if(done)return;var now=performance.now();if(!t0)t0=now;var p=Math.min(1,(now-t0-350)/dur);if(p<0)p=0;var e=p*p*(3-2*p);
+  g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.drawImage(fog,0,0);
+  var cx=W*.5,cy=H*.4,R=Math.hypot(W*.56,H*.62)*e*1.08+1;
+  g.save();g.translate(cx,cy);g.scale(1.45,1);g.globalCompositeOperation='destination-out';var gr=g.createRadialGradient(0,0,R*.55,0,0,R);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(-W*3,-H*3,W*6,H*6);g.restore();
+  if(p>=1){done=true;cv.style.display='none'}}
+ build();cv.style.background='none';cv.style.backdropFilter='none';cv.style.webkitBackdropFilter='none';reg({build:build,draw:draw,anim:function(){return !done}})
 }
-
 /* ---------- PASS: push toward the hero window, the light blooms, the page turns bright ---------- */
 function pass(hi){
  var wrap=$('#pass'),cv=$('#pc'),cp=$('#pcopy'),g,W,H,fit,hole=[455,540,1115,355];
@@ -151,11 +132,11 @@ function area(){fetch(B+'data/areas.json').then(function(r){return r.json()}).th
  s+='<text x="24" y="'+(H-22)+'" style="font-size:12px;fill:#7fb2d3">Only the business location is marked</text></svg>';$('#map').innerHTML=s}).catch(function(){})}
 $('#zf').onsubmit=function(e){e.preventDefault();$('#zm').textContent='This demo does not send your ZIP. In the live site it would go to the business. For now, call 608-214-4406 to ask about '+$('#zi').value+'.'};
 
-Promise.all([TD.load(B+'img/hero.webp'),TD.load(B+'img/store.webp'),TD.load(B+'img/house.webp'),TD.load(B+'img/interior.webp'),TD.load(B+'img/squeegee.webp').then(function(i){TD.sq=i},function(){}),TD.load(B+'img/water.webp').then(function(i){TD.water=i},function(){})]).then(function(im){
+Promise.all([TD.load(B+'img/hero.webp'),TD.load(B+'img/store.webp'),TD.load(B+'img/hero-brand.webp'),TD.load(B+'img/house.webp'),TD.load(B+'img/interior.webp'),TD.load(B+'img/squeegee.webp').then(function(i){TD.sq=i},function(){}),TD.load(B+'img/water.webp').then(function(i){TD.water=i},function(){})]).then(function(im){
  if(!document.documentElement.classList.contains('nofx')){
-  hero(im[0]);pass(im[0]);walk();
+  hero(im[2]);pass(im[0]);walk();
   panes('commercial',im[1],[[222,487,423,360],[790,563,168,290],[1395,480,435,385],[1010,600,100,260]],.5,null,{bloomIn:1,wipeOut:1});
-  diff([im[2]]);finale(im[3]);loop()
+  diff([im[3]]);finale(im[4]);loop()
  }else{['#pcopy','#wcopy'].forEach(function(q){var c=$(q);if(c){c.style.opacity=1;c.style.transform='none'}});var cvs=$('#commercial canvas');if(cvs)cvs.style.display='none';var fl=$('.finale');if(fl)fl.classList.add('on')}
 });
 story();van();latest();area();
