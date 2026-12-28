@@ -65,6 +65,7 @@ var pin=$('#pin');
 var L={land:$('#Lland'),frame:$('#Lframe'),wrap:$('#Lwrap'),late:$('#Llate'),house:$('#Lhouse'),door:$('#Ldoor'),hall:$('#Lhall'),film:$('#Lfilm')};
 var dc=$('#dc'),dctx=dc.getContext('2d');
 var stack=$('#stack'),sc=$('#sc'),sctx=sc.getContext('2d'),film=$('#film'),col=$('#col'),veil=$('#veil');
+if(window.innerWidth<700){sc.width=1200;sc.height=800}/* phones draw the flying pieces at a lighter size */
 var SK=sc.width/1600;
 var cps=$$('.cp').map(function(el){var r=el.getAttribute('data-r').split(',').map(Number);return{el:el,r:r,link:!!el.querySelector('a')}});
 var steps=$$('#steps li'),stepAt=[6.0,7.9,8.5,9.1,9.6,10.0,10.3];
@@ -72,14 +73,19 @@ var rail=$$('#rail li'),railAt=[0,1.45,5.3,7.7,11.9,13.55,17.0];
 var hint=$('#scrollHint'),barFill=$('#barFill'),vw=window.innerWidth,vh=window.innerHeight;
 
 function sizeStage(){
-  vw=window.innerWidth;vh=window.innerHeight;
+  /* the pin is 100svh, so it stays put when a phone's address bar slides away; window.innerHeight does not */
+  vw=window.innerWidth;vh=pin.clientHeight||window.innerHeight;
   unit=vh*(vw<700?.45:.48);
   hdrH=(plateEl&&plateEl.offsetHeight)||64;
   stage.style.height=(TOTAL*unit+vh)+'px';
   var dp=Math.min(window.devicePixelRatio||1,1.5);dc.width=Math.round(vw*dp);dc.height=Math.round(vh*dp);
 }
 sizeStage();
-window.addEventListener('resize',function(){sizeStage();target=read();lastT=-1;});
+var rzW=window.innerWidth,rzH=pin.clientHeight;
+window.addEventListener('resize',function(){
+  /* phones fire resize while scrolling as the address bar hides; nothing changed for the film, so do not re-measure (that made it jump) */
+  var w2=window.innerWidth,h2=pin.clientHeight;if(w2===rzW&&h2===rzH)return;rzW=w2;rzH=h2;
+  sizeStage();target=read();lastT=-1;});
 
 function show(el,on){var d=on?'':'none';if(el.style.display!==d)el.style.display=d}
 function feather(el,p){
