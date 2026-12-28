@@ -1,0 +1,7 @@
+{
+ "_note": "Add a project here (and photos in img/gallery/), then run python3 build.py. Fields: slug, title, category (Residential, Commercial), date, description, before, after, video, featured, published, illustrative. Set illustrative to false only for real customer photos.",
+ "projects": [
+  {"slug":"illustrative-farmhouse","title":"Farmhouse windows, cloudy to clear","category":"Residential","date":"2026-12-27","description":"An illustrative cleaning demonstration. The before image is a digital simulation, not a customer result.","before":"img/gallery/illus-res-before.webp","after":"img/gallery/illus-res-after.webp","video":"","featured":true,"published":true,"illustrative":true},
+  {"slug":"illustrative-storefront","title":"Downtown storefront glass","category":"Commercial","date":"2026-12-26","description":"An illustrative cleaning demonstration. The before image is a digital simulation, not a customer result.","before":"img/gallery/illus-com-before.webp","after":"img/gallery/illus-com-after.webp","video":"","featured":false,"published":true,"illustrative":true}
+ ]
+}
