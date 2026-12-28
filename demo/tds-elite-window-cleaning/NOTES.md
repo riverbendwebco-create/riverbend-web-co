@@ -6,3 +6,11 @@
 - Scene photos are AI-generated concept images (Z-Image Turbo, 2048 px). Hero dirt, haze and grime are drawn live in canvas (js/fx.js) with a generated droplet texture (img/water.webp). The squeegee is a generated green-screen photo keyed to img/squeegee.webp; the clean-glass mask follows its rubber edge (TD.SQX). img/drive.webp is the generated driveway behind the van.
 - The quote form never sends anything and never shows a fake success message. No prices anywhere.
 - Second pass: SVG logo, photo squeegee, droplet-texture hero, driving van with rotating wheel sprites (scroll driven), window-frame transition between residential and commercial (#gpass), editorial ownership section, glowing window hotspots and live count in the quote builder, magnetic buttons.
+
+## Third pass (Dec 27, 2026)
+- Scroll shortened: desktop 22.6 to 16.6 screens, phone 22.0 to 14.8. Pinned travel roughly halved (hero 1.5 to .85, pass 2.2 to .7, residential+frame 3.8 to 2.0, commercial 1.8 to .85, van 1.5 to .65).
+- Residential is now a real-time 3D house (js/house3d.js, hand-written WebGL, no libraries): front window, around the corner to a side window, around the back to the patio sliding doors, then a pull-back and a dolly through the glass. Three windows. Stylized procedural model, labeled "Illustrative 3D model". Falls back to house.webp when WebGL or motion is off.
+- Removed the frame/hole transitions (#gpass and the hero hole-clip). Hero pushes into its window and blooms to an ice scene; walk exits through the glass in white; commercial enters from white and exits with a squeegee wipe; finale glass wipes clear.
+- Finale rebuilt: bright interior (interior.webp), headline, two buttons, logo, ownership lines.
+- Quote builder uses a code-drawn elevation model with selectable windows (no photos).
+- No new photos were generated (free generator quota exhausted). Still needed from the owner: original logo, real photos, service area, hours.
