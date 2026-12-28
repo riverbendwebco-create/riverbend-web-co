@@ -10,7 +10,8 @@ const post=o=>{const r=B.doPost({postData:{contents:JSON.stringify(o)}});return 
 const ID='wausau-homes-2026-12-28';
 const good={kind:'custom_agreement',id:ID,signature:png,sigMode:'draw',repSignature:png,repSigMode:'draw',fields:{business:'Stonefield Custom Homes, LLC <b>',address:'1 Main St, Monroe, WI',email:'nate@example.com',phone:'(608) 555-0100',marketing:'YES',signer:'Nate Lancaster',title:'Owner',repName:'Owen Seffrood',clientTime:'Mon Dec 28 2026 15:40'}};
 ok('Template has $749, $99, $79, one-hour turnaround, unlimited updates and both placeholders',/\$749/.test(tpl)&&/\$99/.test(tpl)&&/\$79/.test(tpl)&&/within one hour/.test(tpl)&&/Unlimited custom updates/i.test(tpl)&&/\{\{CLIENT\}\}/.test(tpl)&&/\{\{SIGNATURES\}\}/.test(tpl));
-ok('Combined monthly total is $178 and no Titze prices remain',/\$178/.test(tpl)&&!/\$49(?![.\d])|\$89|\$794|\$200/.test(tpl)&&!/itze/.test(tpl+page));
+ok('Combined $178, first payment January 1 2027, renewal $89 / $69 / $158, no launch proration, no Titze prices',/\$178/.test(tpl)&&/January 1, 2027/.test(tpl)&&/\$89\/month/.test(tpl)&&/\$69\/month/.test(tpl)&&/\$158/.test(tpl)&&!/prorated launch|prorated amount for the rest/.test(tpl)&&!/\$49(?![.\d])|\$794|\$200/.test(tpl)&&!/itze/.test(tpl+page));
+ok('Page shows the January 1 start and the $10 renewal drop',/January 1, 2027/.test(page)&&/drops \$10|each price drops/.test(page));
 ok('No em dashes in page or template',!/\u2014/.test(tpl)&&!/\u2014/.test(page));
 ok('Page has Kruz pre-signed, the sales rep signature box and the client box',/Kruz Kitelinger/.test(page)&&/December 28, 2026/.test(page)&&/id="rcv"/.test(page)&&/id="ccv"/.test(page)&&/Owen Seffrood/.test(page));
 ok('Page posts the right agreement id and the rep fields',/wausau-homes-2026-12-28/.test(page)&&/repSignature:rsig/.test(page)&&/repName:v\.rep/.test(page));
