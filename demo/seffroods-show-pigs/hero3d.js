@@ -5,6 +5,7 @@ import * as THREE from './vendor/three.module.min.js';
 const SM=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},LP=(a,b,t)=>a+(b-a)*t;
 export default async function start(o){
   const B=o.base,cv=o.canvas,mobile=matchMedia('(max-width:820px)').matches;
+  let lost=null,run=false;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();run=false;if(lost)lost()});
   const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
   let dpr=Math.min(devicePixelRatio||1,mobile?1.5:2);R.setPixelRatio(dpr);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.setClearColor(0x040305);
   const sc=new THREE.Scene();sc.fog=new THREE.FogExp2(0x0a0408,.028);
@@ -82,7 +83,7 @@ export default async function start(o){
   let W=1,H=1,px=0,py=0,pxs=0,pys=0;
   function size(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;if(w===W&&h===H)return;W=w;H=h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?64:w/h<1.2?56:48;cam.updateProjectionMatrix()}
   function frame_(t,s){
-    const te=Math.max(t,Math.min(1,s*6)*4),e=x=>x*x*(3-2*x);
+    const tl=t;if(o.calm)t=3.6;const te=Math.max(o.calm?tl*2:t,Math.min(1,s*6)*4),e=x=>x*x*(3-2*x);
     /* lights come on in sequence */
     fix.forEach(f=>{const k=SM(.5+f.i*.22,1.7+f.i*.22,te);f.sp.intensity=k*260;f.cm.uniforms.op.value=k*.5;f.lamp.material.color.setScalar(.15+.85*k)});
     const pk=SM(1.2,2.7,te);pts.forEach(p=>p.intensity=pk*55);pinkEm.emissiveIntensity=pk*1.5;bm.emissiveIntensity=SM(1.4,2.9,te)*.55;hemi.intensity=.18+.5*SM(.4,2.4,te);
@@ -102,11 +103,15 @@ export default async function start(o){
     dust.position.z=(t*.15)%2;
   }
   function fog_(te){sc.fog.density=LP(.05,.027,SM(.5,2.8,te))}
-  let t0=performance.now(),manual=false,t=0,S=0,run=false,slow=0,fc=0,last=0;
+  let manual=false,t=0,S=0,slow=0,fc=0,last=0;
   function draw(){size();pxs+=(px-pxs)*.06;pys+=(py-pys)*.06;frame_(t,S);R.render(sc,cam)}
-  function loop(now){if(!run)return;requestAnimationFrame(loop);if(!manual)t=(now-t0)/1000;if(last){const dt=now-last;if(fc++>20&&fc<140){slow+=dt>40?1:0;if(fc===139&&slow>70&&dpr>1){dpr=1;R.setPixelRatio(1);W=0}}}last=now;draw()}
+  function loop(now){if(!run)return;requestAnimationFrame(loop);if(!manual&&last)t+=Math.min(.05,(now-last)/1000);if(last){const dt=now-last;if(fc++>20&&fc<140){slow+=dt>40?1:0;if(fc===139&&slow>70&&dpr>1){dpr=1;R.setPixelRatio(1);W=0}}}last=now;draw()}
   addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5)*2;py=(e.clientY/innerHeight-.5)*2},{passive:true});
   size();draw();
-  return{play(){if(run)return;run=true;last=0;requestAnimationFrame(loop)},pause(){run=false},setScroll(s){S=s},get t(){return t},
+  /* The intro clock only advances while frames are really being shown, so a slow first load can never skip it.
+     Time a few real frames first: if this device cannot keep up, the page uses the pre-drawn frames instead. */
+  if(!o.force){const gl=R.getContext(),px1=new Uint8Array(4),sync=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px1),bench=()=>{t=3.6;draw();sync();const a=performance.now();for(let i=0;i<4;i++){draw();sync()}return(performance.now()-a)/4};
+    let ms=bench();if(ms>28&&dpr>1){dpr=1;R.setPixelRatio(1);W=0;ms=bench()}t=0;if(ms>45){R.dispose();throw new Error('slow graphics')}draw()}
+  return{mode:'3d',onLost(f){lost=f},dispose(){run=false;R.dispose()},play(){if(run)return;run=true;last=0;requestAnimationFrame(loop)},pause(){run=false},setScroll(s){S=s},get t(){return t},
     seek(tt,ss,w,h){manual=true;t=tt;S=ss;if(w){cv.style.width=w+'px';cv.style.height=h+'px'}W=0;draw()},still(){manual=true;t=4;S=0;draw()},front(){manual=true;t=4;S=0;size();sc.fog.density=0;cam.fov=22;cam.updateProjectionMatrix();cam.position.set(0,3.75,-9+11);cam.lookAt(0,3.75,-9);R.render(sc,cam)},renderer:R};
 }
