@@ -13,11 +13,13 @@ import os, re, shutil
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(HERE, 'demo', 'backwater'), os.path.join(HERE, 'backwater-domain')
 SITE, DEMO = 'https://backwaterhatco.com/', '/demo/backwater/'
-HIDDEN = ('checkout/', 'pages/investor-pitch/')       # stay out of search results
+HIDDEN = ('checkout/',)       # stay out of search results
+GONE = 'pages/investor-pitch'  # on the demo only (Ray, Dec 29, 2026: off the live site)
 NOINDEX = '<meta name="robots" content="noindex,nofollow">'
 
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(SRC, OUT, ignore=shutil.ignore_patterns('*.md'))
+shutil.rmtree(os.path.join(OUT, GONE))
 urls = []
 for folder, _, files in os.walk(OUT):
     for name in files:
@@ -30,6 +32,8 @@ for folder, _, files in os.walk(OUT):
         if name.endswith('.html'):
             path = os.path.relpath(folder, OUT).replace(os.sep, '/') + '/'; path = '' if path == './' else path
             t = re.sub(r'<(span|p)[^>]*>\s*Preview site\.\s*</\1>', '', t).replace(' Preview site.', '')
+            t = re.sub(r'(<li>)?<a [^>]*href="/' + GONE + r'/?"[^>]*>[^<]*</a>(?(1)</li>)', '', t)
+            assert GONE not in t, f
             assert NOINDEX in t and 'Preview site' not in t, f
             if path not in HIDDEN:
                 t = t.replace(NOINDEX, f'<link rel="canonical" href="{SITE}{path}">'); urls.append(SITE + path)
