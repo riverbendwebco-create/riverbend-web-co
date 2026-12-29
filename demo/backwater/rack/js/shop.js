@@ -1,5 +1,6 @@
 // One shopping section: filters, the 3D view (clothing rack or hat wall), grid view and
-// the product panel. Mounted on <div data-shop="rack|hats" data-in="m|w|c|h" data-limit="8">.
+// the product panel. Mounted on <div data-shop="rack|hats|all" data-in="m|w|c|h">.
+// "all" is the whole catalog as a grid. The homepage puts these behind tabs (showroom.js).
 import { BASE, STORE, catalog, money, nice, el, $, $$, low, priceOf, inStock, link, thumb, toast, fly, saves, bag } from './shell.js';
 import { sound } from './sound.js';
 
@@ -10,69 +11,77 @@ const CATS = [['m', "Men's"], ['w', "Women's"], ['c', 'Backwater Classics']];
 let about; const words = () => about ||= fetch(new URL('about.json', BASE)).then(r => r.json()).catch(() => ({}));
 const BLUE = /fuck|shit|titties|pull out|plan b/i, all = [];
 
-export async function mount(root) { if (root.shop) return; root.shop = true; const s = new Shop(root, await catalog()); all.push(s); (window.bwShops ||= {})[s.kind] = s; await s.start(); }
+export async function mount(root, opts = {}) { if (root.shop) return root.shop; let ok; root.shop = new Promise(r => ok = r); const s = new Shop(root, await catalog(), opts); all.push(s); (window.bwShops ||= {})[s.kind] = s; await s.start(); ok(s); return s; }
 
 class Shop {
-  constructor(root, data) {
-    this.root = root; this.kind = root.dataset.shop; this.hats = this.kind === 'hats'; this.home = root.dataset.in || ''; this.limit = +root.dataset.limit || 0;
-    this.pool = data.products.filter(p => this.hats ? p.hat : p.lead);
+  constructor(root, data, opts) { this.data = data; this.opts = opts; this.flatAll = root.dataset.shop === 'all';
+    this.root = root; this.kind = root.dataset.shop; this.hats = this.kind === 'hats'; this.home = root.dataset.in || ''; this.home1 = !!opts.tabs;
+    this.pool = data.products.filter(p => this.flatAll || (this.hats ? p.hat : p.lead)); if (this.flatAll) this.pool = [...this.pool].sort((a, b) => !!b.kind - !!a.kind);
     if (this.hats) { const k = p => p.in.includes('h') ? 0 : BLUE.test(p.t) ? 2 : 1; this.pool.sort((a, b) => k(a) - k(b)); }      // the store's Hats page first, the saltiest jokes last
     else if (this.home) this.pool = this.pool.filter(p => p.in.includes(this.home));
-    this.first = data.start; this.sel = new Map(); this.f = { cat: '', type: '', size: '', color: '', price: '', stock: false, sort: '' };
-    const u = new URLSearchParams(location.search); for (const k of ['type', 'size', 'color']) if (u.get(k) && !this.limit) this.f[k] = u.get(k);
-    this.item = this.limit ? null : u.get('item');
+    this.full = this.pool; if (opts.scope) this.pool = this.full.filter(opts.scope); this.first = data.start; this.sel = new Map(); this.f = { cat: '', type: '', size: '', color: '', price: '', stock: false, sort: '' };
+    const u = new URLSearchParams(location.search); for (const k of ['type', 'size', 'color']) if (u.get(k) && !this.home1) this.f[k] = u.get(k);
+    this.item = this.home1 ? null : u.get('item');
     this.markup(); this.wire();
   }
-  s(p) { let s = this.sel.get(p.h); if (!s) this.sel.set(p.h, s = { color: p.colors[0], size: p.sizes.length === 1 ? p.sizes[0] : null, qty: 1 }); return s; }
+  s(p) { let s = this.sel.get(p.h); if (!s) this.sel.set(p.h, s = { color: (p.colors.find(c => !c.as) || p.colors[0]), size: p.sizes.length === 1 ? p.sizes[0] : null, qty: 1 }); return s; }
   get p() { return this.shown[this.cur]; }
   variant() { const p = this.p, s = this.s(p), c = p.colors.indexOf(s.color), z = p.sizes.indexOf(s.size); return p.v.find(v => v[1] === c && v[2] === z); }
 
   markup() {
     const n = this.hats ? 'hat' : 'garment', u = this.kind;
-    this.root.classList.add('shop'); this.root.innerHTML = `
-<div class="tools2"><button class="fbtn" type="button" aria-expanded="false">Filter</button><div class="filters2"></div>
-<div class="seg views" role="group" aria-label="View"><button type="button" data-view="3d" aria-pressed="true">${this.hats ? 'Wall' : 'Rack'}</button><button type="button" data-view="grid" aria-pressed="false">Grid</button></div></div>
+    this.root.classList.add('shop', 'k-' + u); this.root.innerHTML = `
+<div class="tools2"><div class="lead"></div><button class="fbtn" type="button" aria-expanded="false">Filters</button>${this.flatAll ? '' : `
+<div class="seg views" role="group" aria-label="View"><button type="button" data-view="3d" aria-pressed="true"><span class="long">Interactive</span><span class="short">${this.hats ? 'Wall' : 'Rack'}</span></button><button type="button" data-view="grid" aria-pressed="false">Grid</button></div>`}
+<div class="filters2"></div></div>
 <div class="none" hidden><p>Nothing matches those filters.</p><button type="button" class="btn">Clear filters</button></div>
 <div class="gridv" hidden></div>
-<div class="show"><div class="stage" tabindex="0" role="group" aria-label="${this.hats ? 'Hat wall' : 'Clothing rack'}. Use the left and right arrow keys to browse and Enter to look closer."></div>
-<div class="views2"><div class="seg faces" role="group" aria-label="View"></div><div class="seg" role="group" aria-label="Zoom"><button type="button" class="zout" aria-label="Zoom out" disabled>&minus;</button><button type="button" class="zin" aria-label="Zoom in">+</button></div></div>
-<section class="bar" aria-label="Selected ${n}"><div class="who"><span class="count"></span><h3 data-name></h3><p data-price></p></div><div class="sws s1" role="group" aria-label="Color"></div>
-<div class="go"><button type="button" class="prev" aria-label="Previous ${n}">${I.l}</button><button type="button" class="next" aria-label="Next ${n}">${I.r}</button>${this.hats ? '' : `<button type="button" class="snd" aria-pressed="false" aria-label="Turn rack sounds on">${I.s}</button>`}<button type="button" class="btn look">Look closer</button></div></section>
-<section class="panel" inert aria-label="Product details"><button type="button" class="back">${I.l}${this.hats ? 'Return to wall' : 'Return to rack'}</button>
-<h3 class="big" data-name></h3><p class="price" data-price></p>
+<div class="show"><div class="stage" tabindex="0" role="group" aria-label="${this.hats ? 'Hat wall' : 'Clothing rack'}. Use the left and right arrow keys to browse and Enter to look closer."><div class="fell" hidden><p>This picture did not load.</p><button type="button" class="btn">Try again</button></div><p class="wait">Setting up the ${this.hats ? 'hat wall' : 'rack'}</p></div>
+<div class="views2"><div class="seg faces" role="group" aria-label="Side"></div><div class="seg zoomer" role="group" aria-label="Zoom"><button type="button" class="zout" aria-label="Zoom out" disabled>&minus;</button><button type="button" class="zin" aria-label="Zoom in">+</button></div></div>
+<section class="bar" aria-label="Selected ${n}"><div class="who"><h3 data-name></h3><p><span data-price></span><span class="count"></span></p></div><div class="sws s1" role="group" aria-label="Color"></div>
+<div class="go"><button type="button" class="prev" aria-label="Previous ${n}">${I.l}</button><button type="button" class="btn look">View ${n === 'hat' ? 'hat' : 'details'}</button><button type="button" class="next" aria-label="Next ${n}">${I.r}</button>${this.hats ? '' : `<button type="button" class="snd" aria-pressed="false" aria-label="Turn rack sounds on">${I.s}</button>`}</div></section>
+<section class="panel" inert aria-label="Product details"><div class="ph"><button type="button" class="back">${I.l}${this.hats ? 'Return to wall' : 'Return to rack'}</button><button type="button" class="save" aria-pressed="false">${I.h}<span>Save</span></button></div>
+<div class="pb"><div class="pt"><h3 class="big" data-name></h3><p class="price" data-price></p></div>
 <div class="cbox"><h4>Color <span class="cname"></span></h4><div class="sws s2" role="group" aria-label="Color"></div></div>
-<div class="zbox"><h4>Size</h4><div class="sizes" role="group" aria-label="Size"></div><p class="need" role="alert" hidden>Pick a size first.</p></div><p class="stk"></p>
+<div class="zbox"><h4>Size <span class="stk"></span></h4><div class="sizes" role="group" aria-label="Size"></div><p class="need" role="alert" hidden>Pick a size first.</p></div>
 <div class="buy"><div class="qty2"><button type="button" class="less" aria-label="One less">&minus;</button><input class="qn" id="qty-${u}" inputmode="numeric" value="1" aria-label="Quantity"><button type="button" class="more" aria-label="One more">+</button></div><button type="button" class="btn add">Add to bag</button></div>
-<button type="button" class="save" aria-pressed="false">${I.h}<span>Save</span></button>
-<div class="about"></div><details class="specbox"><summary>Fabric and fit</summary><ul class="specs"></ul></details>
-<details><summary>Shipping</summary><p>Allow 2-3 days to process your order before it ships. Taxes and shipping calculated at checkout.</p></details><a class="full">Open the full product page</a></section></div><p class="note" hidden></p>`;
+<div class="extra"><div class="about"></div><details class="specbox"><summary>Fabric and fit</summary><ul class="specs"></ul></details>
+${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for this item have not been published yet. <a href="${STORE}pages/contact">Ask us about sizing</a> before you order.</p></details>`}
+<details><summary>Shipping</summary><p>Allow 2-3 days to process your order before it ships. Taxes and shipping calculated at checkout.</p></details><a class="full">Open the full product page</a></div></div></section></div><p class="note" hidden></p>`;
     this.$ = q => $(q, this.root); this.$$ = q => $$(q, this.root);
-    const pool = this.pool, uniq = a => [...new Set(a)], F = this.$('.filters2');
+    if (this.opts.head) this.$('.lead').append(...[].concat(this.opts.head)); this.options();
+  }
+  options() {
+    const pool = this.pool, uniq = a => [...new Set(a)], F = this.$('.filters2'); F.replaceChildren(); this.selects = {}; this.chk = null;
     const pick = (k, label, opts) => { if (opts.length < 2) return; const s = el('select', { onchange: () => { this.f[k] = s.value; this.apply(); } }, el('option', { value: '', textContent: k === 'sort' ? 'Featured' : 'All' }), ...opts.map(([v, t]) => el('option', { value: v, textContent: t }))); s.value = this.f[k]; if (s.selectedIndex < 0) { s.value = ''; this.f[k] = ''; } F.append(el('label', { textContent: label }, s)); (this.selects ||= {})[k] = s; };
-    if (!this.hats && !this.home) pick('cat', 'Collection', CATS);
+    if (!this.hats && !this.home && !this.home1) pick('cat', 'Collection', CATS);
     pick('type', 'Type', uniq(pool.map(p => p.type)).map(t => [t, t]));
     const z = ['0-3MOS', '3-6MOS', '6-12MOS', '12-18MOS', '18-24MOS', '2T', '4T', '5/6', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL']; if (!this.hats) pick('size', 'Size', uniq(pool.flatMap(p => p.sizes)).filter(x => z.includes(x)).sort((a, b) => z.indexOf(a) - z.indexOf(b)).map(t => [t, t]));
     pick('color', 'Color', uniq(pool.flatMap(p => p.colors.map(c => c.fam))).sort().map(t => [t, t]));
-    pick('price', 'Price', PRICES[this.kind].map((x, i) => [String(i), x[0]]));
+    pick('price', 'Price', (PRICES[this.kind] || PRICES.rack).map((x, i) => [String(i), x[0]]));
     if (pool.some(p => !inStock(p))) F.append(el('label', { className: 'chk' }, this.chk = el('input', { type: 'checkbox', onchange: e => { this.f.stock = e.target.checked; this.apply(); } }), 'In stock'));
     pick('sort', 'Sort', [['up', 'Price, low to high'], ['down', 'Price, high to low'], ['az', 'Name, A to Z']]);
+    F.append(el('button', { type: 'button', className: 'clr', textContent: 'Clear', onclick: () => this.clear() }));
   }
+
+  // ---- another part of the store on the same rack (homepage tabs)
+  scope(fn) { this.pool = this.full.filter(fn); for (const k in this.f) this.f[k] = k === 'stock' ? false : ''; this.first = this.pool.find(p => p.h === this.data.start) ? this.data.start : ''; this.options(); this.apply(); }
 
   // ---- filters change what is really on the rack
   match() {
-    const f = this.f, r = f.price && PRICES[this.kind][+f.price];
+    const f = this.f, r = f.price && (PRICES[this.kind] || PRICES.rack)[+f.price];
     const L = this.pool.filter(p => (!f.cat || p.in.includes(f.cat)) && (!f.type || p.type === f.type) && (!f.color || p.colors.some(c => c.fam === f.color)) && (!r || (low(p) >= r[1] && low(p) < r[2]))
       && ((!f.size && !f.stock) || p.v.some(v => (!f.size || p.sizes[v[2]] === f.size) && (v[4] || !f.stock) && (!f.color || p.colors[v[1]].fam === f.color))));
     return f.sort === 'az' ? L.sort((a, b) => a.t.localeCompare(b.t)) : f.sort ? L.sort((a, b) => (low(a) - low(b)) * (f.sort === 'up' ? 1 : -1)) : L;
   }
   apply() {
-    this.inspect(false); this.found = this.match(); const hang = this.hats ? this.found : this.found.filter(p => p.kind); this.shown = hang === this.found ? [...hang] : hang;
+    this.inspect(false); this.found = this.match(); const hang = this.hats ? this.found : this.found.filter(p => p.kind && !p.colors.some(c => this.data.photo?.includes(c.f))); this.shown = hang === this.found ? [...hang] : hang; if (this.flatAll) this.shown = [];
     if (this.f.color) for (const p of this.found) { const c = p.colors.find(c => c.fam === this.f.color); if (c && this.s(p).color.fam !== this.f.color) this.s(p).color = c; }
     if (this.f.size) for (const p of this.found) if (p.sizes.includes(this.f.size)) this.s(p).size = this.f.size;
     if (!this.hats && !this.f.sort && hang.length > 9) { const k = hang.findIndex(p => p.h === this.first), mv = Math.max(0, 6 - k); if (k >= 0) hang.unshift(...hang.splice(hang.length - mv, mv)); }      // open with shirts on both sides
     const at = hang.findIndex(p => p.h === (this.item || this.last || (this.hats ? '' : this.first))); this.cur = at < 0 ? (this.hats ? 0 : Math.min(4, Math.max(0, hang.length - 1))) : at;
-    const on = Object.entries(this.f).some(([k, v]) => v && k !== 'sort'); this.$('.none').hidden = !!this.found.length; this.$('.fbtn').textContent = on ? 'Filter (on)' : 'Filter';
-    const fold = this.found.length - hang.length, N = this.$('.note'); N.hidden = !fold || !this.found.length;
+    const on = Object.entries(this.f).some(([k, v]) => v && k !== 'sort'); this.$('.none').hidden = !!this.found.length; this.$('.fbtn').textContent = on ? 'Filters (on)' : 'Filters';
+    const fold = this.flatAll ? 0 : this.found.length - hang.length, N = this.$('.note'); N.hidden = !fold || !this.found.length;
     N.replaceChildren(hang.length ? `${fold} more ${fold === 1 ? 'piece is' : 'pieces are'} folded, not hung. ` : 'These pieces are folded, not hung, so here they are in the grid.', ...(hang.length ? [el('button', { type: 'button', textContent: 'See them in the grid', onclick: () => this.view('grid', true) })] : []));
     if (this.stage && hang.length) { this.stage.setItems(hang, this.cur); }
     this.paintView(); if (hang.length) this.paint();
@@ -80,35 +89,36 @@ class Shop {
   clear() { for (const k in this.f) this.f[k] = k === 'stock' ? false : ''; for (const s of Object.values(this.selects || {})) s.value = ''; if (this.chk) this.chk.checked = false; this.apply(); }
 
   // ---- rack or grid
-  view(v, user) { this.mode = v; if (user) try { sessionStorage.setItem('bw-view', v); } catch { } if (v === 'grid') this.inspect(false); this.paintView(); if (v === '3d') this.stage?.resize(true); }
+  view(v, user) { this.mode = v; if (user && !this.home1) try { sessionStorage.setItem('bw-view', v); } catch { } if (v === 'grid') this.inspect(false); this.paintView(); if (v === '3d') this.stage?.resize(true); this.opts.view?.(v); }
   paintView() {
-    const grid = this.mode === 'grid' || !this.stage || !this.shown.length, G = this.$('.gridv');
-    this.$('.show').hidden = grid || !this.found.length; G.hidden = !grid || !this.found.length; if (grid) this.$('.note').hidden = !!this.shown.length;
+    const grid = this.flatAll || this.mode === 'grid' || !this.stage || !this.shown.length, G = this.$('.gridv');
+    this.root.classList.toggle('gridon', grid); this.$('.show').hidden = grid || !this.found.length; G.hidden = !grid || !this.found.length; if (grid) this.$('.note').hidden = !!this.shown.length;
     for (const b of this.$$('[data-view]')) b.setAttribute('aria-pressed', (b.dataset.view === 'grid') === grid);
     if (!grid) return;
-    const list = this.limit && !this.more ? this.found.slice(0, this.limit) : this.found;
+    const page = this.home1 ? 12 : 48, list = this.found.slice(0, (this.more || 1) * page);
     G.replaceChildren(...list.map(p => {
-      const s = this.s(p), can = this.stage && this.shown.includes(p), b = el(can ? 'button' : 'a', can ? { type: 'button', onclick: () => { this.view('3d'); this.pick(this.shown.indexOf(p)); this.inspect(true); } } : { href: link(p) });
+      const s = this.s(p), can = this.opts.open ? !!(p.kind || p.hat) : this.stage && this.shown.includes(p), b = el(can ? 'button' : 'a', can ? { type: 'button', onclick: () => { if (this.opts.open && this.flatAll) return this.opts.open(p, s.color); this.view('3d'); this.pick(this.shown.indexOf(p)); this.inspect(true); } } : { href: link(p) });
       b.append(el('img', { src: thumb(p, s.color), alt: '', loading: 'lazy', width: 448, height: 448 }), el('b', { textContent: p.t }), el('span', { textContent: priceOf(p) + (inStock(p) ? '' : ', sold out') }), el('span', { textContent: p.colors.length > 1 ? `${p.colors.length} colors` : '' })); return b;
     }));
-    if (list.length < this.found.length) G.append(el('button', { type: 'button', className: 'btn line all', textContent: `Show all ${this.found.length}`, onclick: () => { this.more = true; this.paintView(); } }));
+    if (list.length < this.found.length) G.append(el('button', { type: 'button', className: 'btn line all', textContent: `Show ${Math.min(page * 2, this.found.length - list.length)} more`, onclick: () => { this.more = (this.more || 1) + 2; this.paintView(); } }));
   }
   pick(i) { this.stage.jump(i); this.cur = i; this.paint(); }
+  show(p, color) { if (color) this.s(p).color = color; const i = this.shown.indexOf(p); if (i < 0) return; this.view('3d'); if (color) this.stage.setItems(this.shown, i); this.pick(i); this.inspect(true); }
 
   // ---- details
   sws(box) {
-    const p = this.p, s = this.s(p); box.replaceChildren(...p.colors.map(c => { const b = el('button', { type: 'button', className: 'sw', title: nice(c.n), ariaLabel: nice(c.n), ariaPressed: String(c === s.color), onclick: () => { s.color = c; this.stage?.setColor(c); const v = this.variant(); if (s.size && p.sizes.length > 1 && !v?.[4]) s.size = null; sound.click(); this.paint(); box.children[p.colors.indexOf(c)]?.focus({ preventScroll: true }); } }); b.style.setProperty('--c', c.hex); return b; }));
+    const p = this.p, s = this.s(p); box.replaceChildren(...p.colors.map(c => { const b = el('button', { type: 'button', className: 'sw', title: nice(c.n), ariaLabel: nice(c.n), ariaPressed: String(c === s.color), onclick: () => { s.color = c; this.stage?.setColor(c); const v = this.variant(); if (s.size && p.sizes.length > 1 && !v?.[4]) s.size = null; sound.click(); this.paint(); box.children[p.colors.indexOf(c)]?.focus({ preventScroll: true }); } }); b.style.setProperty('--c', c.sw || c.hex); return b; }));
     box.hidden = p.colors.length < 2;
   }
   paint() {
     const p = this.p; if (!p) return; const s = this.s(p), v = this.variant(), c = p.colors.indexOf(s.color); this.last = p.h; this.item = null;
     for (const e of this.$$('[data-name]')) e.textContent = p.t; for (const e of this.$$('[data-price]')) e.textContent = v ? money(v[3]) : priceOf(p);
-    const N = this.shown.length, two = x => String(x).padStart(2, '0'); this.$('.count').textContent = `${two(this.cur + 1)} / ${two(N)}`;
-    this.sws(this.$('.s1')); this.sws(this.$('.s2')); this.$('.cname').textContent = nice(s.color.n); this.$('.cbox').hidden = s.color.n === 'One color';
+    const N = this.shown.length; this.$('.count').textContent = `${this.cur + 1} of ${N}`;
+    this.sws(this.$('.s1')); this.sws(this.$('.s2')); this.$('.cname').textContent = nice(s.color.n) + (s.color.as ? `, shown in ${nice(s.color.as)}` : ''); const F = this.$('.fell'), out = this.fell === p; F.hidden = !out; this.$('.cbox').hidden = s.color.n === 'One color';
     this.$('.zbox').hidden = p.sizes.length < 2;
     this.$('.sizes').replaceChildren(...p.sizes.map((z, i) => { const w = p.v.find(x => x[1] === c && x[2] === i); return el('button', { type: 'button', className: 'sz', textContent: z, disabled: !w?.[4], ariaPressed: String(s.size === z), onclick: () => { s.size = z; this.$('.need').hidden = true; sound.click(); this.paint(); this.$$('.sz')[i].focus({ preventScroll: true }); } }); }));
-    this.$('.stk').textContent = v ? (v[4] ? 'In stock' : 'Sold out') : 'Choose a size to see stock';
-    this.$('.qn').value = s.qty; const add = this.$('.add'); add.textContent = v ? (v[4] ? 'Add to bag, ' + money(v[3] * s.qty) : 'Sold out') : 'Add to bag'; add.disabled = !!v && !v[4];
+    this.$('.stk').textContent = v ? (v[4] ? 'In stock' : 'Sold out') : '';
+    this.$('.qn').value = s.qty; const add = this.$('.add'); add.replaceChildren(v && !v[4] ? 'Sold out' : 'Add to bag', ...(v?.[4] ? [el('span', { className: 'amt', textContent: ', ' + money(v[3] * s.qty) })] : [])); add.disabled = !!v && !v[4];
     const on = saves.has(p.h), sv = this.$('.save'); sv.setAttribute('aria-pressed', on); $('span', sv).textContent = on ? 'Saved' : 'Save'; this.$('.full').href = link(p);
     this.$('.prev').disabled = this.cur === 0; this.$('.next').disabled = this.cur === N - 1; this.faces();
     if (this.open) this.tell();
@@ -121,8 +131,8 @@ class Shop {
   }
   inspect(on) {
     on = !!on; if (!!this.open === on) return; this.open = on; if (on) for (const o of all) if (o !== this) o.inspect(false);
-    this.root.classList.toggle('inspect', on); document.body.classList.toggle('looking', on); this.stage?.inspect(on); this.$('.panel').inert = !on; this.$('.bar').inert = on; this.$('.panel').scrollTop = 0;
-    if (on) { sound.cloth(); this.tell(); this.faces(); this.$('.back').focus({ preventScroll: true }); const y = this.$('.show').getBoundingClientRect().top; if (y < 60 || y > 180 || innerWidth <= 860) scrollTo({ top: scrollY + y - 64, behavior: 'smooth' }); }
+    this.root.classList.toggle('inspect', on); document.body.classList.toggle('looking', on); this.stage?.inspect(on); this.$('.panel').inert = !on; this.$('.bar').inert = on; this.$('.pb').scrollTop = 0;
+    if (on) { sound.cloth(); this.tell(); this.faces(); this.$('.back').focus({ preventScroll: true }); const q = this.root.getBoundingClientRect(), H = $('header.top').offsetHeight; if (Math.abs(q.top - H) > 12) scrollTo({ top: scrollY + q.top - H, behavior: 'smooth' }); }
     else { this.$('.need').hidden = true; if (this.root.contains(document.activeElement)) this.$('.look').focus({ preventScroll: true }); }
   }
   add() {
@@ -137,27 +147,31 @@ class Shop {
     on('.save', () => { saves.toggle(this.p.h); this.paint(); }); document.addEventListener('saved', () => this.shown?.length && this.paint());
     on('.zin', () => this.stage.setZoom(this.stage.zoom * 1.5)); on('.zout', () => this.stage.setZoom(this.stage.zoom / 1.5)); on('.none .btn', () => this.clear());
     on('.snd', e => { const o = sound.toggle(), b = e.currentTarget; b.setAttribute('aria-pressed', o); b.setAttribute('aria-label', o ? 'Turn rack sounds off' : 'Turn rack sounds on'); });
+    on('.fell button', () => { this.fell = null; this.stage?.again(); this.paint(); }); document.addEventListener('pointerdown', e => { if (this.root.classList.contains('filtering') && !e.target.closest('.filters2,.fbtn')) { this.root.classList.remove('filtering'); this.$('.fbtn').setAttribute('aria-expanded', false); } });
     on('.fbtn', e => { const o = this.root.classList.toggle('filtering'); e.currentTarget.setAttribute('aria-expanded', o); });
     for (const b of this.$$('[data-view]')) b.onclick = () => this.view(b.dataset.view, true);
     this.root.addEventListener('keydown', e => {
       if (!this.stage || this.$('.show').hidden || e.target.matches('input,select')) return;
-      if (e.key === 'Escape' && this.open) this.inspect(false);
+      if (e.key === 'Escape' && this.open) { e.preventDefault(); this.inspect(false); }
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const d = e.key === 'ArrowLeft' ? -1 : 1; e.preventDefault(); if (!this.open) step(d); else if (this.hats) this.stage.setFace(Math.max(0, Math.min(this.s(this.p).color.views.length - 1, this.stage.face + d))); else this.stage.setFace(this.stage.face === 'f' ? 'b' : 'f'); }
       else if (e.key === 'Enter' && e.target === this.$('.stage') && !this.open) { e.preventDefault(); this.inspect(true); }
     });
   }
+  // how much of the picture is covered by the bar or, on a phone, by the open product
+  pad() { if (!this.open) return this.$('.bar').offsetHeight; return this.low ? this.$('.panel').offsetHeight : this.$('.views2').offsetHeight + 28; }
+  get low() { return getComputedStyle(this.$('.panel')).getPropertyValue('--sheet').trim() === '1'; }
   async start() {
     this.found = this.shown = []; this.cur = 0; const hold = this.root.nextElementSibling; if (hold?.matches('.static')) hold.hidden = true;
-    const flat = () => { this.stage = null; this.$('.views').hidden = true; this.view('grid'); this.root.classList.add('flat'); };
+    const flat = () => { this.stage = null; if (this.$('.views')) this.$('.views').hidden = true; this.view('grid'); this.root.classList.add('flat'); };
     try {
-      if (new URLSearchParams(location.search).has('flat')) throw 0;
+      if (this.flatAll || new URLSearchParams(location.search).has('flat')) throw 0;
       const M = this.hats ? await import('./hatwall.js') : await import('./stage.js');
       this.stage = new (this.hats ? M.HatWallStage : M.RackStage)(this.$('.stage'), {
-        color: p => this.s(p).color, change: i => { if (i === this.cur && this.last === this.shown[i]?.h) return; this.cur = i; this.paint(); }, want: () => this.inspect(true), tap: () => sound.click(), slide: v => sound.metal(v),
-        face: f => this.faces(f), zoom: z => { this.$('.zout').disabled = z <= 1; this.$('.zin').disabled = z >= 3; }, lost: flat, rest: () => this.root.classList.add('ready'),
+        color: p => this.s(p).color, pad: () => this.pad(), side: () => this.low ? 0 : this.$('.panel').offsetWidth / this.root.offsetWidth, wood: k => this.data.shapes[k] ?? 1, box: k => this.data.box[k] || [-.42, -1, .42, 0], miss: p => { this.fell = p; this.root.classList.add('seen'); this.paint(); }, change: i => { if (i === this.cur && this.last === this.shown[i]?.h) return; this.cur = i; this.paint(); }, want: () => this.inspect(true), tap: () => sound.click(), slide: v => sound.metal(v),
+        face: f => this.faces(f), zoom: z => { this.$('.zout').disabled = z <= 1; this.$('.zin').disabled = z >= 3; }, lost: flat, rest: () => this.root.classList.add('ready'), first: () => this.root.classList.add('seen'),
       });
     } catch (e) { if (e) console.error(e); flat(); }
-    try { if (sessionStorage.getItem('bw-view') === 'grid') this.mode = 'grid'; } catch { }
-    const item = this.item; this.apply(); this.root.classList.add('up'); if (item && this.stage && this.p?.h === item && this.mode !== 'grid') this.inspect(true);
+    if (!this.home1) try { if (sessionStorage.getItem('bw-view') === 'grid') this.mode = 'grid'; } catch { }
+    const item = this.item; this.apply(); this.root.classList.add('up'); if (this.stage) { const RO = new ResizeObserver(() => { this.stage?.frame(); this.stage?.wake(); }); RO.observe(this.$('.bar')); RO.observe(this.$('.panel')); } if (item && this.stage && this.p?.h === item && this.mode !== 'grid') this.inspect(true);
   }
 }

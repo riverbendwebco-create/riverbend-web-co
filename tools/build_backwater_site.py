@@ -39,8 +39,8 @@ def tidy(page):
 
 def thumb(h):
     p = BY[h]; c = p['colors'][0]
-    if 'views' in c: return f"{R}h/{c['views'][0][1]}-s.webp"
-    return f"{R}g/{c[p['lead']]}-s.webp"
+    if 'views' in c: return f"{R}h/v2/{c['views'][0][1]}-s.webp"
+    return f"{R}cut/v2/{c[p['lead']]}-s.webp"
 
 
 def mega(links, picks):
@@ -122,24 +122,45 @@ def pitch(m):
     return re.sub(r'^\s+(KK|RA)\s*$', '', m, flags=re.M)
 
 
-CLUB = f'''<section class="split" style="" aria-labelledby="t-club"><div class="pic"><img src="{R}img/club.webp" alt="A Backwater hat resting on an open shipping box" loading="lazy" width="1400" height="1200"></div><div class="tx"><h2 id="t-club">One new hat. Every month.</h2><p>Get one exclusive, handcrafted hat delivered monthly. Each limited-run design is made in small batches and never restocked.</p>
+CLUB = f'''<section class="split" style="" aria-labelledby="t-club"><div class="pic"><img src="{R}img/club-v2.webp" alt="A Backwater hat resting on an open shipping box" loading="lazy" width="1400" height="1200"></div><div class="tx"><h2 id="t-club">One new hat. Every month.</h2><p>Get one exclusive, handcrafted hat delivered monthly. Each limited-run design is made in small batches and never restocked.</p>
 <ul class="facts"><li><b>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)} a month</b></li><li>Men's or women's</li><li>Surprise extras in select drops</li><li>Pause or cancel anytime</li></ul>
 <div class="cta"><a class="btn" href="{NEW}products/mens-backwater-hatco-monthly-subscription">Men's Hat Club</a><a class="btn ghost" href="{NEW}products/womens-backwater-hatco-monthly-subscription">Women's Hat Club</a></div></div></section>'''
 
+_D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backwater_renders', 'spots')
+SPOTS = {f[:-5]: json.load(open(os.path.join(_D, f))) for f in sorted(os.listdir(_D))}
+PAUSE = '<svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>'
+HERO_ALT = ['Backwater tees and a hoodie on a steel rail under a shelf of Backwater hats, with the sun going down over the river behind them', 'A Backwater jacket, hoodie and tees under a shelf of hats at sunset', "Women's Backwater tees and a hoodie under a shelf of hats at sunset"]
+
+
+def shot(n):
+    """One hero picture. Each garment and hat in it is a link, placed where the renderer put it."""
+    def pins(k):
+        out = ''
+        for q in SPOTS[k]:
+            x, w = max(0, q['x']), q['w'] + min(0, q['x']); w = min(w, 100 - x)
+            if w < 3 or q['y'] > 96: continue
+            y = max(0, q['y']); out += f'<a class="pin" href="{NEW}products/{esc(q["h"])}" data-pick="{esc(q["h"])}" data-color="{esc(q["c"])}" aria-label="{esc(q["t"])}" style="left:{x:.1f}%;top:{y:.1f}%;width:{w:.1f}%;height:{min(100 - y, q["d"] + min(0, q["y"])):.1f}%"><span>{esc(q["t"])}</span></a>'
+        return out
+    on, src = ' on' if n == 1 else '', 'src' if n == 1 else 'data-src'
+    img = lambda f, w, h: f'<img {src}="{R}img/{f}.webp" alt="{esc(HERO_ALT[n - 1])}" width="{w}" height="{h}" decoding="async"{" fetchpriority=high" if n == 1 else ""}>'
+    return f'<div class="shot{on}"><div class="frame wide">{img(f"hero-{n}-v2", 2400, 1350)}{pins(f"hero-{n}")}</div><div class="frame tall">{img(f"hero-{n}-phone-v2", 1080, 1152)}{pins(f"hero-{n}-phone")}</div></div>'
+
+
 HOME = f'''<main id="main">
-<section class="hero"><picture><source media="(max-width:640px)" srcset="{R}img/hero-phone.webp"><img src="{R}img/hero.webp" alt="Backwater shirts and hoodies on a steel rack beside a wall of Backwater hats" width="2400" height="1350" fetchpriority="high"></picture>
-<div class="in"><p class="vet">Veteran owned</p><h1>Built for the backroads.</h1><p>From early mornings on the water to late nights under the lights.</p><div class="cta"><a class="btn" href="#rack">Shop the rack</a><a class="btn ghost" href="#hats">Explore hats</a></div></div></section>
-<section class="sec" id="rack" aria-labelledby="t-rack"><div class="sh"><div><h2 id="t-rack">Shop the rack</h2><p>Slide the hangers. Pull a shirt forward to see the front, the back and the print up close.</p></div></div><div data-shop="rack" data-limit="12"></div></section>
-<section class="sec" id="hats" aria-labelledby="t-hats"><div class="sh"><div><h2 id="t-hats">Shop the hat wall</h2><p>Skyline rope hats, truckers and snapbacks. Pick one up for a closer look.</p></div><a class="btn ghost" href="{NEW}collections/hats">Shop all hats</a></div><div data-shop="hats" data-limit="8"></div></section>
+<section class="hero" aria-label="The Backwater Showroom"><div class="shots">{shot(1)}{shot(2)}{shot(3)}</div><div class="hold" role="group" aria-label="Featured displays"><button type="button" aria-label="Display 1" aria-current="true"><i></i></button><button type="button" aria-label="Display 2"><i></i></button><button type="button" aria-label="Display 3"><i></i></button><button type="button" class="stop" aria-label="Pause the displays">{PAUSE}</button></div>
+<div class="in"><p class="vet">Veteran owned &amp; operated</p><h1>Built for the backroads.</h1><p>From early mornings on the water to late nights under the lights.</p><div class="cta"><a class="btn" href="#rack">Shop the rack</a><a class="btn ghost" href="#hats">Shop hats</a></div></div></section>
+<section class="room" id="rack" data-showroom aria-label="Shop hats and apparel"><div class="tabs" role="group" aria-label="Department"><button type="button" data-tab="hats" aria-pressed="false">Hats</button><button type="button" data-tab="tees" aria-pressed="true">Tees</button><button type="button" data-tab="hoodies" aria-pressed="false">Hoodies</button><button type="button" data-tab="womens" aria-pressed="false">Women's</button><button type="button" data-tab="all" aria-pressed="false">All</button></div>
+<div data-shop="rack" class="shop"></div><div data-shop="hats" class="shop" hidden></div><div data-shop="all" class="shop" hidden></div>
+<noscript><p class="page"><a href="{NEW}collections/hats">Hats</a>, <a href="{NEW}collections/mens-clothing">men's</a>, <a href="{NEW}collections/womens-clothing">women's</a> or <a href="{NEW}collections/all">everything</a>.</p></noscript></section>
 <section class="sec" aria-labelledby="t-col"><div class="sh"><h2 id="t-col">Collections</h2></div><div class="cols">
-<a href="{NEW}collections/backwater-classics"><img src="{R}img/col-classics.webp" alt="" loading="lazy" width="800" height="1000"><span>Backwater Classics</span></a>
-<a href="{NEW}collections/mens-clothing"><img src="{R}img/col-mens.webp" alt="" loading="lazy" width="800" height="1000"><span>Men's apparel</span></a>
-<a href="{NEW}collections/womens-clothing"><img src="{R}img/col-womens.webp" alt="" loading="lazy" width="800" height="1000"><span>Women's apparel</span></a>
-<a href="{NEW}collections/all/?type=Hoodies"><img src="{R}img/col-hoodies.webp" alt="" loading="lazy" width="800" height="1000"><span>Hoodies</span></a></div></section>
-{CLUB}
-<section class="split light" style="margin-top:0" aria-labelledby="t-biz"><div class="tx"><h2 id="t-biz">Your logo on a hat people keep.</h2><p>Custom hats and apparel for your company. Send us your project, approve a digital mockup, and we handcraft the run in Maryland and ship it to your door.</p>
-<ul class="facts"><li>Leather, embroidered or 3D puff patches</li><li>12 hat minimum, volume discounts from 50</li><li>Bulk orders take 2-3 weeks, rush turnaround available</li></ul>
-<a class="btn" href="{NEW}pages/hats-for-companies">Get a custom quote</a></div><div class="pic"><img src="{R}img/custom.webp" alt="Backwater trucker hats in four colors on steel brackets" loading="lazy" width="1400" height="1200"></div></section>
+<a href="{NEW}collections/backwater-classics"><img src="{R}img/col-classics-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Backwater Classics</span></a>
+<a href="{NEW}collections/mens-clothing"><img src="{R}img/col-mens-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Men's apparel</span></a>
+<a href="{NEW}collections/womens-clothing"><img src="{R}img/col-womens-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Women's apparel</span></a>
+<a href="{NEW}collections/all/?type=Hoodies"><img src="{R}img/col-hoodies-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Hoodies</span></a></div></section>
+<div class="duo"><article aria-labelledby="t-club"><div class="pic"><img src="{R}img/club-v2.webp" alt="A Backwater hat on a black shipping box" loading="lazy" width="1400" height="1200"></div><div class="tx"><h2 id="t-club">One new hat. Every month.</h2><p>One exclusive, handcrafted hat a month. Each limited run is made in small batches and never restocked.</p><p><b>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)} a month.</b> Pause or cancel anytime.</p>
+<div class="cta"><a class="btn" href="{NEW}collections/hat-club">Join the Hat Club</a></div></div></article>
+<article aria-labelledby="t-biz"><div class="pic"><img src="{R}img/custom-v2.webp" alt="Backwater trucker hats in four colors on steel brackets" loading="lazy" width="1400" height="1200"></div><div class="tx"><h2 id="t-biz">Custom hats for your business.</h2><p>Leather, embroidered or 3D puff patches. You approve a digital mockup, and we handcraft the run in Maryland.</p><p><b>12 hat minimum.</b> Volume discounts from 50.</p>
+<div class="cta"><a class="btn" href="{NEW}pages/hats-for-companies">Get a custom quote</a></div></div></article></div>
 <section class="story" aria-labelledby="t-story"><h2 id="t-story">The story of Backwater Hat Co.</h2><div>%STORY%<a class="btn ghost" href="{NEW}pages/our-story">Read our story</a></div></section>
 <section class="follow" aria-labelledby="t-soc"><div><h2 id="t-soc">Wear it. Tag us.</h2><p>We love to see our customers show their love by tagging us in their photos and videos.</p></div><div class="soc">{''.join(f'<a href="{u}" rel="noopener">{v}{n}</a>' for u, n, v in SOC)}</div></section>
 </main>'''
@@ -164,7 +185,9 @@ def build():
         if not rel:
             story = re.search(r'<div class="story-body">(.*?)</div>', m, re.S).group(1)
             story = re.sub(r'<p[^>]*><a class="btn.*?</p>|<a class="btn.*?</a>', '', story, flags=re.S)
-            pre = f'<link rel="preload" as="image" href="{R}img/hero.webp" media="(min-width:641px)" fetchpriority="high"><link rel="preload" as="image" href="{R}img/hero-phone.webp" media="(max-width:640px)" fetchpriority="high">'
+            story = '<p class="lead">' + re.sub(r'<[^>]+>', ' ', re.search(r'<p[^>]*>(.*?)</p>', story, re.S)[1]).strip() + '</p>'      # the first paragraph; the rest is on the story page
+            tall = '(max-width:860px),(max-aspect-ratio:1/1)'
+            pre = f'<link rel="preload" as="image" href="{R}img/hero-1-phone-v2.webp" media="{tall}" fetchpriority="high"><link rel="preload" as="image" href="{R}img/hero-1-v2.webp" media="not all and (max-width:860px), not all and (max-aspect-ratio:1/1)" fetchpriority="high">'
             page = shell(links(head) + links(ld), HOME.replace('%STORY%', links(story)), '', 'home', pre)
         else:
             body, kind = 'inner', rel.split('/')
@@ -186,7 +209,7 @@ def build():
             wall = {'collections/hats': ('hats', 'h'), 'pages/hats': ('hats', 'h'), 'collections/mens-clothing': ('rack', 'm'), 'collections/womens-clothing': ('rack', 'w'), 'collections/backwater-classics': ('rack', 'c'), 'collections/all': ('rack', '')}.get(rel)
             if wall:
                 h1 = re.search(r'<h1>(.*?)</h1>', m, re.S).group(1)
-                m = f'<main id="main"><section class="shoppage"><div class="sh"><h1>{h1}</h1></div><div data-shop="{wall[0]}" data-in="{wall[1]}"></div><div class="static">' + m.replace('<main id="main">', '').replace('</main>', '') + '</div></section></main>'
+                m = f'<main id="main"><section class="shoppage"><div class="shophead"><h1>{h1}</h1></div><div class="shop" data-shop="{wall[0]}" data-in="{wall[1]}"></div><div class="static">' + m.replace('<main id="main">', '').replace('</main>', '') + '</div></section></main>'
                 m = re.sub(r'(class="static">.*?)<h1>.*?</h1>', r'\1', m, count=1, flags=re.S)
             page = shell(links(head) + links(ld) if '"Product"' not in m else links(head), links(m), rel, body)
         page = tidy(page)

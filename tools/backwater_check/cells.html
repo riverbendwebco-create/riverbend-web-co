@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="module">
+// Draws every garment side and hat with the live showroom's own code and lights, one 400px cell each.
+const R = '/demo/backwater/rack/', C = 400, T = await import(R + 'js/three.min.js'), { Garment, readShape, DROP } = await import(R + 'js/garment.js'), { buildRoom, surface } = await import(R + 'js/room.js'), { CUT, SHAPE, HATS } = await import(R + 'js/assets.js');
+const cat = await (await fetch(R + 'catalog.json')).json(), r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.NoToneMapping; r.setPixelRatio(1); r.setSize(C, C); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
+const S = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 30), tl = new T.TextureLoader(), shapes = {}, tex = async u => { const m = await tl.loadAsync(u); m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; return m; }; buildRoom(S, r, -1.42); await new Promise(f => setTimeout(f, 1200));
+window.draw = async list => {
+  const out = document.createElement('canvas'); out.width = C * 6; out.height = C * 6; const g2 = out.getContext('2d'); let n = 0;
+  for (const q of list) {
+    let o, m = [];
+    if (q.hat) { const { hatShape } = await import(R + 'js/hatwall.js'), v = q.view, w = .8 * Math.min(1, v[2] / 1.1); o = new T.Group(); const mt = new T.MeshLambertMaterial({ map: m[0] = await tex(`${R}${HATS}${v[1]}.webp`), transparent: true, side: 2, alphaTest: .02 }); mt.color.setRGB(1, 1.03, 1.07); const h = new T.Mesh(hatShape(), mt); h.scale.set(w, w / v[2], .5); h.position.set(0, -.6, .2); h.castShadow = true; o.add(h); cam.position.set(0, -.6, 2.7); cam.lookAt(0, -.6, 0); }
+    else { const k = q.s; shapes[k] ||= readShape(await (await fetch(`${R}${SHAPE}${k}.bin`)).arrayBuffer()); const g = new Garment({ kind: q.kind, lead: q.side, h: q.id, colors: [{ hex: q.hex }] }, 0, shapes[k], cat.shapes[k], true); m = [await tex(`${R}${CUT}${q.f}.webp`), await tex(`${R}${CUT}${q.b}.webp`)]; for (const [z, t] of [['f', m[0]], ['b', m[1]], ['i', m[0]]]) { g.mat[z].map = t; g.mat[z].needsUpdate = true; g.mat[z].userData.u.uCloth.value.set(q.hex); g.mesh[z].visible = true; } g.step(1e-4, { x: 0, yaw: 0, near: 0 }, true); o = g.group; cam.position.set(0, -.46, 2.62); cam.lookAt(0, -.5, 0); }
+    S.add(o); r.render(S, cam); g2.drawImage(r.domElement, n % 6 * C, Math.floor(n / 6) * C); S.remove(o); for (const t of m) t.dispose(); n++;
+  }
+  return out.toDataURL('image/webp', .84);
+};
+document.documentElement.dataset.ready = 1;
+</script>

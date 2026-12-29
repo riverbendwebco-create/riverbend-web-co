@@ -1,11 +1,12 @@
 // InteractiveClothingRack: owns the 3D view. Knows nothing about prices or the bag.
 import * as T from './three.min.js';
 import { RackPhysics, Spring, place } from './physics.js';
-import { buildRoom } from './room.js';
-import { Garment, readShape } from './garment.js';
+import { buildRoom, onSurface } from './room.js';
+import { Garment, readShape, DROP } from './garment.js';
+import { CUT, SHAPE } from './assets.js';
 
 const BASE = new URL('../', import.meta.url);
-const FLOOR = -1.52, FOV = 26;
+const FLOOR = -1.42, FOV = 26;
 
 export class RackStage {
   constructor(host, on) {
@@ -18,18 +19,19 @@ export class RackStage {
     this.dpr = Math.min(devicePixelRatio || 1, 2); r.setPixelRatio(this.dpr);
     this.el = r.domElement; host.prepend(this.el);
     this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(FOV, 1, .1, 30);
-    this.lights = buildRoom(this.scene, r, FLOOR);
+    this.lights = buildRoom(this.scene, r, FLOOR); onSurface(() => this.wake());
     if (phone) this.lights.key.shadow.mapSize.set(1024, 1024);
     this.tex = new Map(); this.loader = new T.TextureLoader();
     this.phys = new RackPhysics(1, 0);
-    this.open = new Spring(0, 60, 15); this.cx = new Spring(0, 55, 15); this.cy = new Spring(0, 55, 15); this.vh = new Spring(2, 55, 15);
+    this.open = new Spring(0, 85, 18); this.cx = new Spring(0, 85, 18); this.cy = new Spring(0, 85, 18); this.vh = new Spring(1.4, 85, 18);
     this.inspecting = false; this.zoom = 1; this.pan = { x: 0, y: 0 }; this.shown = -1;
-    this.visible = true; this.awake = 0; this.slow = 0; this.frames = [];
+    this.visible = true; this.reach = 6; this.over = -1; this.slow = 0; this.frames = [];
     this.input();
     new ResizeObserver(() => this.resize()).observe(host);
     new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) this.wake(); }).observe(host);
     document.addEventListener('visibilitychange', () => this.wake());
-    this.el.addEventListener('webglcontextlost', e => { e.preventDefault(); this.dead = true; on.lost(); });
+    this.el.addEventListener('webglcontextlost', e => { e.preventDefault(); this.dead = true; this.gone = setTimeout(() => on.lost(), 1500); });
+    this.el.addEventListener('webglcontextrestored', () => { clearTimeout(this.gone); this.dead = false; for (const l of [this.lights.key]) l.shadow.map = null; this.running = false; this.resize(); this.wake(); });
     this.resize(true);
   }
 
@@ -37,22 +39,23 @@ export class RackStage {
   setItems(list, i = 0) {
     for (const g of this.garments.values()) this.drop(g);
     this.items = list; this.phys.count = list.length; this.phys.pos.set(Math.min(i, list.length - 1)); this.shown = -1;
-    for (const k of new Set(list.slice(Math.max(0, i - 9), i + 10).map(p => p.kind))) this.shape(k);
+    for (const k of new Set(list.slice(Math.max(0, i - 6), i + 7).map(p => this.on.color(p).s))) this.shape(k);
     this.frame(true); this.wake();
   }
   shape(kind) {
     if (this.shapes[kind]) return this.shapes[kind].geo;
     const s = this.shapes[kind] = { geo: null };
-    fetch(new URL(`shape-${kind}.bin`, BASE)).then(r => r.arrayBuffer()).then(b => { s.geo = readShape(b); this.wake(); }).catch(() => { delete this.shapes[kind]; });
+    s.ready = fetch(new URL(`${SHAPE}${kind}.bin`, BASE)).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => { s.geo = readShape(b); this.wake(); }); s.ready.catch(() => { setTimeout(() => { delete this.shapes[kind]; this.wake(); }, 900); });
     return null;
   }
-  drop(g) { this.scene.remove(g.group); for (const s of 'fb') { g.want = null; g.mat[s].dispose(); } this.garments.delete(g.i); }
+  fetchShape(k) { this.shape(k); return this.shapes[k].ready; }
+  drop(g) { g.gone = true; this.scene.remove(g.group); g.want = null; for (const s of 'fbi') g.mat[s].dispose(); this.garments.delete(g.i); }
   stock() {
-    const c = this.phys.pos.x, a = Math.max(0, Math.ceil(c - 8.6)), b = Math.min(this.items.length - 1, Math.floor(c + 8.6)); let made = false;
-    for (const g of [...this.garments.values()]) if (Math.abs(g.i - c) > 11) this.drop(g);
+    const c = this.phys.pos.x, a = Math.max(0, Math.ceil(c - this.reach)), b = Math.min(this.items.length - 1, Math.floor(c + this.reach)); let made = false;
+    for (const g of [...this.garments.values()]) if (Math.abs(g.i - c) > this.reach + 2.4) this.drop(g);
     for (let i = a; i <= b; i++) {
-      if (this.garments.has(i)) continue; const p = this.items[i], geo = this.shape(p.kind); if (!geo) continue;
-      const g = new Garment(p, i, geo, true); g.color = this.on.color(p); this.garments.set(i, g); this.scene.add(g.group); this.dress(g); made = true;
+      if (this.garments.has(i)) continue; const p = this.items[i], k = this.on.color(p), geo = this.shape(k.s); if (!geo) continue;
+      const g = new Garment(p, i, geo, this.on.wood(k.s), true); g.color = k; this.garments.set(i, g); this.scene.add(g.group); this.dress(g); made = true;
     }
     return made;
   }
@@ -63,26 +66,26 @@ export class RackStage {
     let t = this.tex.get(key);
     if (t) { this.tex.delete(key); this.tex.set(key, t); return t; }
     t = { ready: null, map: null };
-    t.ready = this.loader.loadAsync(new URL(`g/${key}.webp`, BASE).href).then(m => {
+    t.ready = this.loader.loadAsync(new URL(`${CUT}${key}.webp`, BASE).href).then(m => {
       m.colorSpace = T.SRGBColorSpace; m.anisotropy = Math.min(8, this.r.capabilities.getMaxAnisotropy()); t.map = m; return m;
     });
     this.tex.set(key, t); return t;
   }
   dress(g) {
     const d = Math.abs(g.i - this.phys.pos.t), big = d < 1.6, want = g.color.n + (big ? 1 : 0);
-    if (d > 8 || g.want === want) return;
+    if (d > this.reach + 2 || g.want === want) return;
     g.want = want;
-    for (const s of 'fb') this.texture(g.color[s], big).ready.then(m => {
-      if (g.want !== want) return;
-      const mat = g.mat[s]; const first = !mat.map; mat.map = m; if (first) mat.needsUpdate = true;
-      mat.userData.u.uCloth.value.set(g.color.hex);
-      if (g.mat.f.map && g.mat.b.map) g.mesh.f.visible = g.mesh.b.visible = true;
-      this.wake();
-    }).catch(() => { g.want = null; });
+    const c = g.color;                       // both sides change together, so a garment never wears two colors
+    Promise.all([this.texture(c.f, big).ready, this.texture(c.b, big).ready, this.shapes[c.s]?.geo || this.fetchShape(c.s)]).then(([f, b]) => {
+      if (g.want !== want || g.gone) return;
+      for (const [s, m] of [['f', f], ['b', b], ['i', f]]) { const mat = g.mat[s], first = !mat.map; mat.map = m; if (first) mat.needsUpdate = true; mat.userData.u.uCloth.value.set(c.hex); g.mesh[s].visible = true; }
+      g.shape(this.shapes[c.s].geo, this.on.wood(c.s)); g.bad = 0; if (g.i === this.index) this.frame(); this.wake();
+    }).catch(() => { if (g.gone) return; g.want = null; for (const k of [c.f, c.b]) for (const z of ['', '-s']) if (!this.tex.get(k + z)?.map) this.tex.delete(k + z); if ((g.bad = (g.bad || 0) + 1) < 3) setTimeout(() => { this.dress(g); this.wake(); }, 700 * g.bad); else this.on.miss(g.product); });
   }
+  again() { const g = this.current; if (g) { g.bad = 0; g.want = null; this.dress(g); } this.wake(); }
   trim() {                                   // free pictures we have not looked at lately
-    const used = new Set(); for (const g of this.garments.values()) for (const s of 'fb') if (g.mat[s].map) used.add(g.mat[s].map);
-    for (const [k, t] of this.tex) { if (this.tex.size <= 70) break; if (t.map && !used.has(t.map)) { t.map.dispose(); this.tex.delete(k); } }
+    const used = new Set(); for (const g of this.garments.values()) for (const s of 'fbi') if (g.mat[s].map) used.add(g.mat[s].map);
+    for (const [k, t] of this.tex) { if (this.tex.size <= 60) break; if (t.map && !used.has(t.map)) { t.map.dispose(); this.tex.delete(k); } }
   }
 
   // ---- commands
@@ -99,7 +102,7 @@ export class RackStage {
     const g = this.current; if (g) g.flip.t = on ? Math.cos(g.flip.t) > 0 ? 0 : Math.PI : g.face;
     this.el.style.touchAction = 'pan-y'; this.frame(); this.wake();
   }
-  aim() { this.pan = this.face === 'b' ? { x: 0, y: .24 } : { x: .13, y: .24 }; }      // toward the print
+  aim() { this.pan = this.face === 'b' ? { x: 0, y: .2 } : { x: .12, y: .24 }; }      // toward the print
   setZoom(z) { const was = this.zoom; this.zoom = Math.max(1, Math.min(3, z)); if (was === 1 && this.zoom > 1) this.aim(); if (this.zoom === 1) this.pan = { x: 0, y: 0 }; this.el.style.touchAction = this.zoom > 1 ? 'none' : 'pan-y'; this.frame(); this.wake(); this.on.zoom(this.zoom); }
 
   // ---- camera
@@ -107,22 +110,28 @@ export class RackStage {
     const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return;
     this.r.setSize(w, h); this.cam.aspect = w / h; this.w = w; this.h = h; this.frame(snap); this.wake();
   }
+  // Fit what matters into the part of the picture nothing covers: the whole selected
+  // garment with its hanger and hem, plus as many neighbors as the width allows.
   frame(snap) {
-    const a = this.w / this.h; let vh, x = 0, y;
+    if (!this.w || !this.items.length) return;
+    const H = this.h, pad = Math.min(H * .7, this.on.pad()), hv = H - pad, a = this.w / hv; let v, x = 0, top, low, y;
     if (this.inspecting) {
-      const side = this.w > 860, room = side ? .6 : 1;
-      vh = Math.max(1.3, 1.08 / (a * room)) / this.zoom * 1.0; y = -.66;
-      if (side) x = vh * a * .2;
-      x += this.pan.x; y += this.pan.y;
-    } else { vh = Math.max(1.86, 1.22 / a); y = .27 - vh / 2; if (a < 1) y = .2 - vh / 2; }
-    this.vh.t = vh; this.cx.t = x; this.cy.t = y;
+      const b = this.on.box(this.on.color(this.items[this.index]).s), side = this.on.side(), room = 1 - side; top = .055; low = b[1] - DROP;
+      v = Math.max((top - low) * 1.07, (Math.max(-b[0], b[2]) * 2) * 1.12 / (a * room)); y = (top + low) / 2; x = v * a * side / 2;
+    } else {
+      top = .1; low = -1.2; const W = this.w < 600 ? .96 : this.w < 1100 ? Math.min(1.9, 1.34 * a * 1.25) : 2.3;
+      v = Math.max(top - low + .05, W / a); y = (top + low) / 2 - (v - 1.35) * .16;
+    }
+    let vh = v * H / hv; y -= pad / 2 / H * vh;
+    if (this.inspecting) { vh /= this.zoom; if (this.zoom > 1) { y = (top + low) / 2 + this.pan.y - pad / 2 / H * vh; x = this.pan.x + vh * this.w / H * this.on.side() / 2; } }
+    this.reach = Math.min(8, Math.max(2.3, (v * a / 2 + .42 - .36) / .29)); this.vh.t = vh; this.cx.t = x; this.cy.t = y;
     if (snap || this.still) { this.vh.set(vh); this.cx.set(x); this.cy.set(y); }
   }
 
   // ---- hands
   input() {
     const el = this.el, pts = new Map(); let sx, sy, moved, hist, pinch, axis;
-    const per = () => this.w / (this.vh.x * this.cam.aspect) * .42;     // pixels per hanger
+    const per = () => this.w / (this.vh.x * this.cam.aspect) * .46;     // pixels per hanger
     el.style.touchAction = 'pan-y';
     el.addEventListener('pointerdown', e => {
       if (e.button) return;
@@ -134,7 +143,7 @@ export class RackStage {
     });
     el.addEventListener('pointermove', e => {
       const p = pts.get(e.pointerId);
-      if (!p) { if (e.pointerType === 'mouse') { const g = this.pick(e); el.style.cursor = this.inspecting ? 'grab' : g ? 'pointer' : 'grab'; } return; }
+      if (!p) { if (e.pointerType === 'mouse') { const g = this.pick(e); el.style.cursor = this.inspecting ? 'grab' : g ? 'pointer' : 'grab'; const o = g && !this.inspecting ? g.i : -1; if (o !== this.over) { this.over = o; this.wake(); } } return; }
       const dx = e.clientX - p.clientX, dy = e.clientY - p.clientY; pts.set(e.pointerId, e);
       if (pts.size === 2 && pinch && this.inspecting) { const [a, b] = [...pts.values()]; this.setZoom(pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d); return; }
       if (Math.hypot(e.clientX - sx, e.clientY - sy) > 6) moved = true;
@@ -172,7 +181,7 @@ export class RackStage {
   pick(e) {
     const b = this.el.getBoundingClientRect(), v = new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2);
     const ray = new T.Raycaster(); ray.setFromCamera(v, this.cam);
-    const m = []; for (const g of this.garments.values()) if (g.group.visible) m.push(g.mesh.f, g.mesh.b);
+    const m = []; for (const g of this.garments.values()) if (g.group.visible) m.push(g.mesh.f, g.mesh.b, g.mesh.i);
     const hit = ray.intersectObjects(m, false)[0]; return hit && hit.object.userData.garment;
   }
 
@@ -183,7 +192,7 @@ export class RackStage {
     const gap = this.last ? t - this.last : 16; this.last = t;
     const on = this.advance(Math.min(.05, gap / 1000)); this.pace(gap);
     this.draw();                             // last: changing quality clears the picture
-    if (on) { requestAnimationFrame(x => this.loop(x)); } else { this.running = false; this.trim(); this.on.rest(); }
+    if (!this.seen && this.current?.mesh.f.visible) { this.seen = 1; this.on.first?.(); } if (on) { requestAnimationFrame(x => this.loop(x)); } else { this.running = false; this.trim(); this.on.rest(); }
   }
   advance(dt) {
     let on = this.stock(); const n = Math.max(1, Math.ceil(dt / .009)), h = dt / n;
@@ -193,20 +202,20 @@ export class RackStage {
       this.open.t = this.inspecting ? 1 : 0;
       for (const g of this.garments.values()) {
         const d = g.i - this.phys.pos.x, pl = place(d, this.open.x), me = this.inspecting && g.i === this.index;
-        g.tilt.t = me ? 0 : pl.near * .13; g.lift.t = me ? 1 : 0; g.dim.t = me ? .74 : this.inspecting ? .3 : .92;
+        g.tilt.t = me ? 0 : pl.near * .05; g.lift.t = me ? 1 : 0; g.dim.t = me ? 1 : this.inspecting ? .42 : g.i === this.over ? 1 : .8 + .2 * pl.near;
         on = g.step(h, pl, this.still) || on;
-        g.group.visible = Math.abs(d) < 8.6;
+        g.group.visible = Math.abs(d) < this.reach;
       }
     }
     const i = this.index;
     if (i !== this.shown) { this.shown = i; for (const g of this.garments.values()) this.dress(g); this.on.change(i); }
-    this.lights.wash.intensity = 14 - this.open.x * 10; for (const m of this.lights.mats) m.userData.c ||= m.color.clone(), m.color.copy(m.userData.c).multiplyScalar(1 - .5 * this.open.x);
+    for (const m of this.lights.glow) m.opacity = 1 - .6 * this.open.x; for (const m of this.lights.mats) m.userData.c ||= m.color.clone(), m.color.copy(m.userData.c).multiplyScalar(1 - .45 * this.open.x);
     return on;
   }
   destroy() { this.dead = true; for (const g of [...this.garments.values()]) this.drop(g); for (const t of this.tex.values()) t.map?.dispose(); this.r.dispose(); this.el.remove(); }
   draw() {
     const d = this.vh.x / 2 / Math.tan(FOV * Math.PI / 360);
-    this.cam.position.set(this.cx.x, this.cy.x + (this.inspecting ? 0 : .16), d + this.open.x * .75);
+    this.cam.position.set(this.cx.x, this.cy.x + .14 * (1 - this.open.x), d + this.open.x * .75);
     this.cam.lookAt(this.cx.x, this.cy.x, this.open.x * .75); this.cam.updateProjectionMatrix();
     this.r.render(this.scene, this.cam);
   }
