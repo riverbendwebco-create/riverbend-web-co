@@ -4,7 +4,8 @@ Route: `/demo/backwater/` (noindex). The store as first imported is kept in `too
 
 ## How it is built
 1. `python3 tools/build_backwater_rack.py` reads `tools/backwater_source/` and `media/products/` and writes `catalog.json`, `about.json`, `cut/v2/` (garment cutouts), `shape/v3/` (one mesh per garment outline) and `h/v2/` (hat cutouts). Only what is missing is made; delete `cut/v2/made.json`, `shape/v2/shapes.json` or `h/v2/hats.json` to make that part again.
-2. `node tools/backwater_renders/render.js` makes the hero and collection pictures in `img/` and the positions of the hero links (`spots/`).
+2. `node tools/backwater_renders/render.js` makes the collection pictures in `img/` (and the three earlier hero displays, `hero-1` to `hero-3`, no longer shown).
+   `python3 tools/backwater_hero.py` makes the homepage hero from Ray's design in `tools/backwater_hero/source.png`: it takes the painted-in words out (they are real text on the page) and adds sky on top for upright screens.
 3. `python3 tools/build_backwater_site.py` writes all 136 pages in `demo/backwater/`, plus `js/store.js`.
 
 Never hand edit an output. `media/` holds the original photos and is only read.

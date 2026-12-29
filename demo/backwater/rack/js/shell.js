@@ -79,7 +79,7 @@ function open(id) { const d = $(id); if (!d.open) d.showModal(); return d; }
 export function start() {
   const H = $('header.top'), hero = document.body.classList.contains('home'); const solid = () => H.classList.toggle('solid', !hero || scrollY > 40); solid(); addEventListener('scroll', solid, { passive: true });
   count();
-  $('#bagbtn').onclick = () => { open('#bag'); paintBag(); }; $('#savebtn').onclick = () => { open('#saved'); paintSaved(); }; $('#acctbtn').onclick = () => open('#account'); $('#menubtn').onclick = () => open('#menu');
+  $('#bagbtn').onclick = () => { open('#bag'); paintBag(); }; for (const b of $$('[data-saved]')) b.onclick = () => { b.closest('dialog')?.close(); open('#saved'); paintSaved(); }; $('#acctbtn').onclick = () => open('#account'); $('#menubtn').onclick = () => open('#menu');
   $('#searchbtn').onclick = () => { open('#search'); catalog(); $('#q').focus(); };
   for (const d of $$('dialog')) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   let n = 0; const go = async () => { const me = ++n, q = $('#q').value.trim(), r = q ? await find(q) : []; if (me !== n) return; $('#hits').replaceChildren(...r.slice(0, 24).map(p => row(p))); $('#nohits').textContent = !q ? 'Try a design, a color or a type, like "pink tee" or "rope hat".' : r.length ? `${r.length} result${r.length === 1 ? '' : 's'}` : `Nothing matches "${q}".`; };
@@ -102,14 +102,6 @@ export function start() {
     let m = $('.demo-note', e.target); if (!m) e.target.append(m = el('p', { className: 'demo-note', role: 'status' })); m.textContent = 'This is a preview, so forms are turned off here. Nothing was sent.';
   }, true);
   const sv = $('#pdsave'); if (sv) { const p = sv.dataset.h, paint = on => { sv.setAttribute('aria-pressed', on); $('span', sv).textContent = on ? 'Saved' : 'Save'; }; paint(saves.has(p)); sv.onclick = () => paint(saves.toggle(p)); document.addEventListener('saved', () => paint(saves.has(p))); }
-  // hero: one display at a time, changing slowly. Later pictures load after the page is ready
-  const shots = $$('.hero .shot'); if (shots.length > 1) {
-    const B = $$('.hold button:not(.stop)'), S = $('.hold .stop'); let at = 0, halt = calm, t = 0; const load = k => { for (const m of $$('img[data-src]', shots[k])) if (m.offsetParent || getComputedStyle(m.parentNode).display !== 'none') { m.src = m.dataset.src; m.removeAttribute('data-src'); } return Promise.all($$('img', shots[k]).filter(m => m.src).map(m => m.decode().catch(() => { }))); };
-    const turn = async k => { k = (k + shots.length) % shots.length; const me = turn.n = (turn.n || 0) + 1; await load(k); if (me !== turn.n) return; shots[at].classList.remove('on'); shots[at = k].classList.add('on'); B.forEach((b, i) => b.setAttribute('aria-current', i === at)); t = performance.now(); };
-    const face = () => { S.classList.toggle('off', halt); S.setAttribute('aria-label', halt ? 'Play the displays' : 'Pause the displays'); }; face(); S.onclick = () => { halt = !halt; face(); }; B.forEach((b, i) => b.onclick = () => { halt = true; face(); turn(i); });
-    t = performance.now(); setInterval(() => { if (!halt && !document.hidden && scrollY < innerHeight * .6 && performance.now() - t > 8000 && !$('.hero .shots:hover,.hero .shots:focus-within')) turn(at + 1); }, 1000);
-    addEventListener('resize', () => load(at));
-  }
   // 3D parts start only when they are close to the screen
   const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); e.target.matches('[data-showroom]') ? import('./showroom.js').then(m => m.start(e.target)) : import('./shop.js').then(m => m.mount(e.target, { head: $('.shophead') || [] })); } }, { rootMargin: '500px 0px' });
   for (const s of $$('[data-shop]:not([data-showroom] *),[data-showroom]')) io.observe(s);
