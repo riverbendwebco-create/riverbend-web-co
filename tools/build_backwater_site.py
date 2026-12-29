@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the redesigned Backwater store as a preview: demo/backwater/new/.
+"""Build the Backwater demo store: demo/backwater/.
 
-Every page comes from the store page that already exists (same address under /new/,
+Every page comes from the imported store page in tools/backwater_source/ (same address,
 same words, title, description, product data and forms). Only the header, footer,
 homepage and styling are new. Run after build_backwater_rack.py:
     python3 tools/build_backwater_site.py
@@ -9,7 +9,8 @@ homepage and styling are new. Run after build_backwater_rack.py:
 import html, json, os, re, shutil
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'demo', 'backwater')
-OLD, NEW = '/demo/backwater/', '/demo/backwater/new/'
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backwater_source')      # the store as first imported
+OLD = NEW = '/demo/backwater/'
 R = OLD + 'rack/'
 cat = json.load(open(ROOT + '/rack/catalog.json'))
 BY = {p['h']: p for p in cat['products']}
@@ -60,7 +61,7 @@ NAV = [
     ('Custom Apparel', 'pages/hats-for-companies', ''),
 ]
 MORE = [('Backwater Classics', 'collections/backwater-classics'), ('All products', 'collections/all'), ('Our story', 'pages/our-story'), ('Ambassador program', 'pages/ambassador-program'), ('Investor pitch', 'pages/investor-pitch'), ('Contact', 'pages/contact')]
-SOC = re.findall(r'<a href="(https://[^"]+)" aria-label="(\w+)" rel="noopener">(<svg.*?</svg>)</a>', open(ROOT + '/index.html').read().split('site-footer')[1], re.S)
+SOC = re.findall(r'<a href="(https://[^"]+)" aria-label="(\w+)" rel="noopener">(<svg.*?</svg>)</a>', open(SRC + '/index.html').read().split('site-footer')[1], re.S)
 
 
 def header(path):
@@ -104,8 +105,7 @@ def shell(head, main, path, body='', extra=''):
 
 
 def links(s):
-    """Point store links at the preview pages; photos and files stay where they are."""
-    s = re.sub(r'(href=")/demo/backwater/(?=(products|collections|pages)/|")', r'\1' + NEW, s)
+    """Tidy addresses left over from the import."""
     return s.replace('http://localhost:3000/', 'https://riverbendwebco.com' + OLD)
 
 
@@ -146,15 +146,15 @@ HOME = f'''<main id="main">
 
 
 def build():
-    out = ROOT + '/new'
-    js = open(ROOT + '/js/store.js').read().split('  // checkout: live tax/shipping')[0] + '})();\n'      # the store's own variant picker
+    out = ROOT
+    js = open(SRC + '/js/store.js').read().split('  // checkout: live tax/shipping')[0] + '})();\n'      # the store's own variant picker
     js = js.replace("'Add to cart'", "'Add to bag'").replace('s.textContent=o[+s.dataset.i]', "s.textContent=(/[a-z]/.test(o[+s.dataset.i])||!/[A-Z ]{4}/.test(o[+s.dataset.i]))?o[+s.dataset.i]:o[+s.dataset.i].toLowerCase().replace(/\\b[a-z]/g,function(c){return c.toUpperCase()})")
     open(ROOT + '/rack/js/store.js', 'w').write('// GENERATED from js/store.js by tools/build_backwater_site.py\n' + js)
-    if os.path.exists(out): shutil.rmtree(out)
+    for x in ('products', 'collections', 'pages'): shutil.rmtree(f'{out}/{x}', ignore_errors=True)
     n = 0
-    for d, dirs, files in os.walk(ROOT):
-        rel = os.path.relpath(d, ROOT).replace('.', '', 1) if d == ROOT else os.path.relpath(d, ROOT)
-        if rel.split('/')[0] in ('new', 'rack', 'media', 'js', 'css', 'fonts'): dirs[:] = []; continue
+    for d, dirs, files in os.walk(SRC):
+        rel = '' if d == SRC else os.path.relpath(d, SRC)
+        if rel.split('/')[0] in ('js', 'css', 'fonts'): dirs[:] = []; continue
         if 'index.html' not in files: continue
         s = open(d + '/index.html').read()
         head = '\n'.join(re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<meta property="og:[^>]*>', s, re.S))

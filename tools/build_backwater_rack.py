@@ -2,7 +2,7 @@
 """Build the data for the Backwater clothing rack (demo/backwater/rack/).
 
 Everything comes from the store itself: names, prices, colors, sizes and stock
-from each product page's variant data, and garments cut out of the store's own
+from the variant data on the pages in tools/backwater_source/, and garments cut out of the store's own
 photos. Only the white studio background is removed; artwork is never touched.
 Original photos stay where they are. Needs: pip install pillow numpy scipy
 Run: python3 tools/build_backwater_rack.py
@@ -16,6 +16,7 @@ from PIL import Image
 from scipy import ndimage as nd
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'demo', 'backwater')
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backwater_source')
 MEDIA = ROOT + '/media/products/'
 OUT = ROOT + '/rack/'
 FILES = sorted(os.listdir(MEDIA))
@@ -46,7 +47,7 @@ HATS = {
 # the store points this color at a photo of someone wearing it; this is its plain front photo
 FRONT = {'629636332183773455': '13418'}
 COLLECTIONS = {'mens-clothing': 'm', 'womens-clothing': 'w', 'backwater-classics': 'c', 'hats': 'h'}
-SIZES = ['NB', '6M', '12M', '18M', '24M', 'XXS', 'XS', 'S', 'M', 'L', 'XL', '2XL', 'XXL', '3XL', '4XL', '5XL', '6XL']
+SIZES = ['NB', '0-3MOS', '3-6MOS', '6-12MOS', '12-18MOS', '18-24MOS', '2T', '3T', '4T', '5T', '5/6', '6M', '12M', '18M', '24M', 'XXS', 'XS', 'S', 'M', 'L', 'XL', '2XL', 'XXL', '3XL', '4XL', '5XL', '6XL']
 NAME = re.compile(r'_([fb])_([A-Z0-9]+)_([A-Za-z0-9]+)_[fb](?:_[0-9a-f-]+)?\.')
 
 
@@ -180,7 +181,7 @@ def member():
     """Which store collections each product is in, from the collection pages."""
     got = {}
     for c, k in COLLECTIONS.items():
-        base = f'{ROOT}/collections/{c}'
+        base = f'{SRC}/collections/{c}'
         for d in [base] + sorted(f'{base}/{x}' for x in os.listdir(base) if x.startswith('page-')):
             for h in re.findall(r'class="card"><a href="/demo/backwater/products/([^"]+)"', open(d + '/index.html').read()):
                 got.setdefault(html.unescape(h), set()).add(k)
@@ -188,7 +189,7 @@ def member():
 
 
 def order():
-    base, out = f'{ROOT}/collections/all', []
+    base, out = f'{SRC}/collections/all', []
     for d in [base] + [f'{base}/page-{n}' for n in range(2, 99) if os.path.exists(f'{base}/page-{n}')]:
         out += re.findall(r'class="card"><a href="/demo/backwater/products/([^"]+)"', open(d + '/index.html').read())
     return [html.unescape(h) for h in dict.fromkeys(out)]
@@ -202,7 +203,7 @@ def other(f, m):
 
 
 def product(h):
-    s = open(f'{ROOT}/products/{h}/index.html').read()
+    s = open(f'{SRC}/products/{h}/index.html').read()
     V = json.loads(re.search(r'id="vdata">(.*?)</script>', s, re.S).group(1))['variants']
     leg = [x.strip() for x in re.findall(r'<legend>([^:<]+)', s)]
     ci, si = (leg.index(k) if k in leg else None for k in ('Color', 'Size'))
@@ -244,7 +245,7 @@ def product(h):
         colors.sort(key=lambda c: lead not in c['f'])     # hang the color the store leads with
     names = [c['n'] for c in colors]
     size = lambda v: v['o'][si] if si is not None else (v['o'][0] if p['type'] == 'Gift cards' else 'One size')
-    sizes = sorted({size(v) for v in V}, key=lambda x: SIZES.index(x) if x in SIZES else 99)
+    sizes = sorted({size(v) for v in V}, key=lambda x: (SIZES.index(x) if x in SIZES else 99, x))
     if p['type'] == 'Gift cards': sizes = list(dict.fromkeys(size(v) for v in V))
     p.update(colors=colors, sizes=sizes, v=[[v['id'], names.index(col(v)), sizes.index(size(v)), v['price'], int(v['avail'])] for v in V if col(v) in names])
     about = dict(about=[x if x[-1] in '.!?' else x + '.' for x in lines if not x.startswith('\u2022') and x != title and x.lower() != 'details'][:2],

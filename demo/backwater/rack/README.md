@@ -1,10 +1,10 @@
 # Backwater storefront: rack, hat wall and shared parts
 
-Preview route: `/demo/backwater/new/` (noindex, not linked from the live demo). The live demo at `/demo/backwater/` is untouched. Ordering is off: the bag lives in the shopper's browser and never creates an order.
+Route: `/demo/backwater/` (noindex). The store as first imported is kept in `tools/backwater_source/` and is what the pages are built from: edit words, prices and stock there. Ordering is off: the bag lives in the shopper's browser and never creates an order.
 
 ## How it is built
-1. `python3 tools/build_backwater_rack.py` reads the product pages and `media/products/` and writes `catalog.json`, `about.json`, `shape-*.bin` and `g/` (cutouts of clothing).
-2. `python3 tools/build_backwater_site.py` reads the original pages and writes all 136 pages in `../new/`, plus `js/store.js`.
+1. `python3 tools/build_backwater_rack.py` reads `tools/backwater_source/` and `media/products/` and writes `catalog.json`, `about.json`, `shape-*.bin` and `g/` (cutouts of clothing).
+2. `python3 tools/build_backwater_site.py` reads the same pages and writes all 136 pages in `demo/backwater/`, plus `js/store.js`.
 3. `tools/backwater_renders/` makes the still pictures in `img/` from the same 3D parts and real product photos.
 
 Run 1 then 2 after changing a product. Never hand edit an output. `h/` holds finished hat cutouts that were trimmed by hand once; add new hats there.
