@@ -1,0 +1,32 @@
+"""Cuts the homepage photos out of Ray's two designs (tools/backwater_home/) and takes the painted-in
+words out, so the page can draw them as real text. Run: python3 tools/backwater_home.py"""
+import os, cv2, numpy as np
+from scipy import ndimage as nd
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import spsolve
+HERE=os.path.dirname(os.path.abspath(__file__));OUT=os.path.join(HERE,'..','demo','backwater','rack','img')
+def smooth(I,M):
+    H,W=M.shape;w=(~M).astype(np.float32);b=cv2.GaussianBlur(I*w[...,None],(0,0),2)/np.maximum(cv2.GaussianBlur(w,(0,0),2),1e-3)[...,None]
+    idx=-np.ones((H,W),int);ys,xs=np.where(M);n=len(ys);idx[ys,xs]=np.arange(n);R,C,V,B=[np.arange(n)],[np.arange(n)],[np.zeros(n)],np.zeros((n,3))
+    for dy,dx in((0,1),(1,0),(0,-1),(-1,0)):
+        y,x=ys+dy,xs+dx;k=np.where((y>=0)&(y<H)&(x>=0)&(x<W))[0];V[0][k]+=1;j=idx[y[k],x[k]];q=j>=0
+        R.append(k[q]);C.append(j[q]);V.append(-np.ones(q.sum()));B[k[~q]]+=b[y[k[~q]],x[k[~q]]]
+    A=coo_matrix((np.concatenate(V),(np.concatenate(R),np.concatenate(C))),shape=(n,n)).tocsc();o=I.copy()
+    for c in range(3):o[ys,xs,c]=spsolve(A,B[:,c])
+    o[M]+=np.random.default_rng(1).normal(0,1.6,(n,1));return o
+def cut(src,name,box,words=(),rel=26,scale=1.7,q=80,grow=5):
+    x0,y0,x1,y1=box;I=cv2.imread(f'{HERE}/backwater_home/{src}.png').astype(np.float32);g=I.max(2);M=np.zeros(g.shape,bool)
+    for a,b,c,d in words:
+        s=np.s_[b:d,a:c];base=cv2.erode(cv2.medianBlur(g.astype('uint8'),71),None)[s].astype(float);M[s]|=nd.binary_dilation(g[s]>base+rel,iterations=grow)
+    if words:I=smooth(I,M)
+    p=I[y0:y1,x0:x1].clip(0,255).astype('uint8');r=cv2.resize(p,None,fx=scale,fy=scale,interpolation=cv2.INTER_LANCZOS4);r=cv2.addWeighted(r,1.4,cv2.GaussianBlur(r,(0,0),1.5),-.4,0)
+    f=f'{OUT}/{name}.webp';cv2.imwrite(f,r,[cv2.IMWRITE_WEBP_QUALITY,q]);print(name,r.shape[1],r.shape[0],os.path.getsize(f)//1024,'KB')
+C='collections'
+cut(C,'home-classics',(25,103,452,544),[(40,484,364,532),(404,494,444,528)],grow=6)
+cut(C,'home-mens',(465,103,881,544),[(478,484,716,534),(828,494,870,528)],grow=6)
+cut(C,'home-womens',(895,103,1308,544),[(908,484,1202,534),(1260,494,1300,528)],grow=6)
+cut(C,'home-hoodies',(1321,103,1749,544),[(1336,484,1484,534),(1700,494,1740,528)],grow=6)
+cut(C,'home-club',(25,565,880,858),[(56,600,380,753),(56,752,240,788),(56,798,276,834)],scale=1.9,rel=16,grow=7)
+cut(C,'home-custom',(896,565,1749,858),[(930,600,1216,753),(930,752,1120,788),(936,798,1142,834)],scale=1.9)
+cut('story','home-story',(0,0,1774,386),[(70,64,300,96),(86,104,796,176),(86,190,656,262),(88,282,344,318)],rel=22)
+for i,x in enumerate(((523,815),(829,1114),(1128,1424),(1438,1733)),1):cut('story',f'home-wear-{i}',(x[0],406,x[1],578),scale=1.9)

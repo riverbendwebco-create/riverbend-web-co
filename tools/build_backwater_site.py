@@ -84,11 +84,11 @@ def header(path):
 
 def footer():
     col = lambda t, L: f'<div><h2>{t}</h2>' + ''.join(f'<a href="{NEW}{u}">{esc(x)}</a>' for x, u in L) + '</div>'
-    return f'''<footer class="foot"><div class="fg"><div><a class="logo" href="{NEW}" aria-label="Backwater Hat Co. home"><img src="{OLD}media/logo.svg" alt="" width="126" height="52" loading="lazy"></a><p class="tag">Country Inspired. Modern Flare.<br>Patriot Made Gear.<br>For the Makers and Doers.</p></div>
+    return f'''<footer class="foot"><div class="fg"><div><a class="logo" href="{NEW}" aria-label="Backwater Hat Co. home"><img src="{OLD}media/logo.svg" alt="" width="126" height="52" loading="lazy"></a><p class="tag">Country inspired. Veteran owned.</p></div>
 {col('Shop', [('Hats', 'collections/hats'), ("Men's", 'collections/mens-clothing'), ("Women's", 'collections/womens-clothing'), ('Backwater Classics', 'collections/backwater-classics'), ('Hat Club', 'collections/hat-club'), ('Gift card', 'products/gift-card')])}
 {col('Company', [('Our story', 'pages/our-story'), ('Ambassador program', 'pages/ambassador-program'), ('Custom apparel', 'pages/hats-for-companies'), ('Investor pitch', 'pages/investor-pitch')])}
 {col('Help', [('Contact', 'pages/contact'), ('Shipping and returns', 'pages/refund-policy'), ('Privacy policy', 'pages/privacy-policy'), ('Terms of service', 'pages/terms-of-service')])}</div>
-<div class="fb"><span>&copy; 2026 Backwater Hat Co. Veteran owned.</span><span>{NOTE}</span></div></footer>'''
+<div class="fb"><span>&copy; 2026 Backwater Hat Co.</span><span>{NOTE}</span></div></footer>'''
 
 
 def shell(head, main, path, body='', extra=''):
@@ -132,21 +132,19 @@ CLUB = f'''<section class="split" style="" aria-labelledby="t-club"><div class="
 TALL = '(max-aspect-ratio:1/1)'      # the same shape switch is in site.css
 ARROW = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h25M18.5 4l8.5 8-8.5 8"/></svg>'
 OUTW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg>'
+TILES = [('collections/backwater-classics', 'classics', 726, 'Backwater Classics', 'A white Backwater license plate tee and a black rope hat on a wood dock'), ('collections/mens-clothing', 'mens', 707, 'Men’s Apparel', 'A man in a green Backwater Outlaw tee by an old truck at the river'), ('collections/womens-clothing', 'womens', 702, 'Women’s Apparel', 'A woman in a black Backwater tee with a pink camo print, leaning on a fence'), ('collections/all/?type=Hoodies', 'hoodies', 728, 'Hoodies', 'A man in a dark Backwater hoodie and hat by the water')]
+WEAR = ['A black Backwater rope hat on a dock next to a fishing lure', 'A woman in a black tee in a field', 'Two friends in hats at an outdoor concert', 'A golden retriever in an old truck next to a Backwater hat']
 HOME = f'''<main id="main">
 <section class="hero" aria-label="Backwater Hat Co."><picture class="scene"><source media="{TALL}" srcset="{R}img/hero-river-phone-v3.webp"><img src="{R}img/hero-river-v3.webp" srcset="{R}img/hero-river-m-v3.webp 1672w, {R}img/hero-river-v3.webp 2508w" sizes="100vw" alt="A black Backwater Hat Co. rope cap with a white rope on a wood dock, with the sun coming up over a misty river" width="2508" height="2162" decoding="async" fetchpriority="high"></picture>
 <div class="in"><p class="vet">Veteran owned &amp; operated</p><h1>River mornings.<br>Backroad nights.</h1><div class="cta"><a class="btn" href="{NEW}collections/hats">Shop hats {ARROW}</a><a class="btn ghost" href="{NEW}collections/all">Shop the rack</a></div></div>
 <a class="capt" href="{NEW}products/{ROPE}">Shop the rope cap {OUTW}</a></section>
-<section class="sec" aria-labelledby="t-col"><div class="sh"><h2 id="t-col">Collections</h2></div><div class="cols">
-<a href="{NEW}collections/backwater-classics"><img src="{R}img/col-classics-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Backwater Classics</span></a>
-<a href="{NEW}collections/mens-clothing"><img src="{R}img/col-mens-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Men's apparel</span></a>
-<a href="{NEW}collections/womens-clothing"><img src="{R}img/col-womens-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Women's apparel</span></a>
-<a href="{NEW}collections/all/?type=Hoodies"><img src="{R}img/col-hoodies-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Hoodies</span></a></div></section>
-<div class="duo"><article aria-labelledby="t-club"><div class="pic"><img src="{R}img/club-v2.webp" alt="A Backwater hat on a black shipping box" loading="lazy" width="1400" height="1200"></div><div class="tx"><h2 id="t-club">One new hat. Every month.</h2><p>One exclusive, handcrafted hat a month. Each limited run is made in small batches and never restocked.</p><p><b>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)} a month.</b> Pause or cancel anytime.</p>
-<div class="cta"><a class="btn" href="{NEW}collections/hat-club">Join the Hat Club</a></div></div></article>
-<article aria-labelledby="t-biz"><div class="pic"><img src="{R}img/custom-v2.webp" alt="Backwater trucker hats in four colors on steel brackets" loading="lazy" width="1400" height="1200"></div><div class="tx"><h2 id="t-biz">Custom hats for your business.</h2><p>Leather, embroidered or 3D puff patches. You approve a digital mockup, and we handcraft the run in Maryland.</p><p><b>12 hat minimum.</b> Volume discounts from 50.</p>
-<div class="cta"><a class="btn" href="{NEW}pages/hats-for-companies">Get a custom quote</a></div></div></article></div>
-<section class="story" aria-labelledby="t-story"><h2 id="t-story">The story of Backwater Hat Co.</h2><div>%STORY%<a class="btn ghost" href="{NEW}pages/our-story">Read our story</a></div></section>
-<section class="follow" aria-labelledby="t-soc"><div><h2 id="t-soc">Wear it. Tag us.</h2><p>We love to see our customers show their love by tagging us in their photos and videos.</p></div><div class="soc">{''.join(f'<a href="{u}" rel="noopener">{v}{n}</a>' for u, n, v in SOC)}</div></section>
+<section class="shopcol" aria-labelledby="t-col"><div class="sh2"><h2 id="t-col">Shop the Collections</h2><a class="more" href="{NEW}collections/all">View all {OUTW}</a></div>
+<div class="tiles">{''.join(f'<a href="{NEW}{u}"><img src="{R}img/home-{i}.webp" alt="{a}" loading="lazy" width="{w}" height="750"><span>{t} {ARROW}</span></a>' for u, i, w, t, a in TILES)}</div>
+<div class="promos"><article class="promo" aria-labelledby="t-club"><img src="{R}img/home-club.webp" alt="A black Backwater hat with a leather patch in an open shipping box" loading="lazy" width="1624" height="557"><div class="tx"><p class="eye">The Hat Club</p><h2 id="t-club">One hat.<br>Every month.</h2><p>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)} / month</p><a class="more" href="{NEW}collections/hat-club">Join the club {ARROW}</a></div></article>
+<article class="promo" aria-labelledby="t-biz"><img src="{R}img/home-custom.webp" alt="An embroidery machine stitching Backwater Hat Co. onto a black hat" loading="lazy" width="1621" height="557"><div class="tx"><p class="eye">Custom apparel</p><h2 id="t-biz">Your brand,<br>stitched.</h2><p>12 hat minimum</p><a class="more" href="{NEW}pages/hats-for-companies">Get a quote {ARROW}</a></div></article></div></section>
+<section class="tale" aria-labelledby="t-story"><img src="{R}img/home-story.webp" alt="Two Backwater hats on a wood table by a window over the river at sunset" loading="lazy" width="3016" height="656"><div class="tx"><p class="eye">Our story</p><h2 id="t-story">Two friends. One brand.</h2>%STORY%<a class="more" href="{NEW}pages/our-story">Read our story {ARROW}</a></div></section>
+<section class="wear" aria-labelledby="t-soc"><div class="wt"><h2 id="t-soc">Wear it. Tag us.</h2><p>Show us where you wear Backwater.</p><div class="soc2">{''.join(f'<a href="{u}" rel="noopener" aria-label="{n}">{v}</a>' for u, n, v in SOC)}</div></div>
+<div class="shots4">{''.join(f'<img src="{R}img/home-wear-{i}.webp" alt="{a}" loading="lazy" width="555" height="327">' for i, a in enumerate(WEAR, 1))}</div></section>
 </main>'''
 
 
