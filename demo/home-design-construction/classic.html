@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wausau Homes and eXp Realty | Home design and construction website demo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demo website for a custom home design and construction company. The whole site is one film of a home being designed and built, controlled by scrolling.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<script src="/demo/motion-ok.js" data-label="Play the home being built"></script>
+<link rel="stylesheet" href="style.css?v=20261228">
+<link rel="preload" as="image" href="img/m_lot.webp">
+<link rel="preload" as="image" href="img/logos/wausau-color.png">
+<noscript><style>.stage{display:none}.fb{display:block!important}</style></noscript>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="plate">
+    <a class="brand" href="#top" data-t="0" aria-label="Wausau Homes, top of page"><img class="lg" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></a>
+    <nav class="links" aria-label="Main">
+      <a href="#top" data-t="0">Home</a>
+      <a href="#design" data-t="1.5">Design</a>
+      <a href="#build" data-t="5.3">Build</a>
+      <a href="#interiors" data-t="13.55">Interiors</a>
+      <a href="#projects" data-s="projects">Gallery</a>
+      <a href="#about" data-s="about">About</a>
+      <a href="#contact" data-s="contact">Contact</a>
+    </nav>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <a href="#top" data-t="0">Home</a>
+  <a href="#design" data-t="1.5">Design</a>
+  <a href="#build" data-t="5.3">Build</a>
+  <a href="#interiors" data-t="13.55">Interiors</a>
+  <a href="#projects" data-s="projects">Gallery</a>
+  <a href="#about" data-s="about">About</a>
+  <a href="#contact" data-s="contact">Contact</a>
+</div>
+
+<main id="top">
+
+<!-- ONE FILM: scenes 1 to 7 are scrubbed by scroll -->
+<div class="stage" id="stage">
+<div class="pin" id="pin">
+
+  <div class="layers" id="layers">
+    <div class="L" id="Lland">
+      <div class="stack" id="stack">
+        <div class="xs xl" aria-hidden="true"><img src="img/m_lot.webp" alt="" width="1600" height="1066"></div>
+        <div class="xs xr" aria-hidden="true"><img src="img/m_lot.webp" alt="" width="1600" height="1066"></div>
+        <div class="sl"><img src="img/m_lot.webp" alt="Open countryside lot at golden hour with a graded building pad and survey stakes" width="1600" height="1066" fetchpriority="high"></div>
+        <div class="sl" id="Lframe"><img src="img/m_frame_b.webp" alt="Timber structural frame of the two storey home" width="1600" height="1066"></div>
+        <canvas class="sc" id="sc" width="2000" height="1333" aria-hidden="true"></canvas>
+        <div class="sl" id="Lwrap"><img src="img/m_wrap.webp" alt="Home wrapped in weather barrier with windows installed" width="1600" height="1066" loading="lazy"></div>
+        <div class="sl" id="Llate"><img src="img/m_late.webp" alt="Stone and oak exterior nearly complete with scaffolding" width="1600" height="1066" loading="lazy"></div>
+        <div class="sl" id="Lhouse"><img src="img/m_house_b.webp" alt="Finished home with limestone, white oak and black steel windows at golden hour" width="1600" height="1066" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="L" id="Ldoor"><canvas id="dc" aria-hidden="true"></canvas></div>
+    <div class="L" id="Lhall"><img class="im" src="img/m_hall.webp" alt="Entry hall with limestone walls and a view of the hills" width="1600" height="1066" loading="lazy"></div>
+    <div class="L" id="Lfilm">
+      <div class="film" id="film">
+        <div class="room"><img class="im" src="img/m_living.webp" alt="Living room with stone fireplace and floor to ceiling windows" width="1600" height="1066" loading="lazy"></div>
+        <div class="room"><img class="im" src="img/m_kitchen.webp" alt="Kitchen with limestone island and oak cabinetry" width="1600" height="1066" loading="lazy"></div>
+        <div class="room"><img class="im" src="img/m_bed.webp" alt="Primary bedroom with stone wall and glass wall to the hills" width="1600" height="1066" loading="lazy"></div>
+      </div>
+      <div class="col" id="col"></div>
+    </div>
+  </div>
+
+  <div class="veil" id="veil"></div>
+
+  <!-- copy for each scene -->
+  <div class="cp hero" id="c1" data-r="0,0,.7,1.15">
+    <p class="kick">Custom home design and construction</p>
+    <h1>Every extraordinary home begins with a vision.</h1>
+    <div class="cta">
+      <a class="btn solid" href="#design" data-t="1.5">Explore Our Process</a>
+      <a class="btn line" href="#contact" data-s="contact">Start Your Project</a>
+    </div>
+    <div class="via"><span>Real estate and sales</span><img class="vx" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141" decoding="async"></div>
+  </div>
+  <div class="cp" id="c2" data-r="1.45,1.8,3.0,3.4">
+    <h2>Designed around the way you live.</h2>
+    <p>Every project starts on paper. We draw the plan over your land, then shape it into a home that fits the site, the light and your daily routine.</p>
+    <p class="svc">Architectural design, planning and customization</p>
+  </div>
+  <div class="cp" id="c3" data-r="5.3,5.7,7.2,7.6">
+    <h2>Great homes begin with a strong foundation.</h2>
+    <p>The site is staked and graded, the trench is cut and a level concrete slab is poured before anything rises.</p>
+    <p class="svc">Site preparation, project planning and construction management</p>
+  </div>
+  <div class="cp" id="c4" data-r="7.7,8.0,10.4,10.8">
+    <h2>Craftsmanship in every detail.</h2>
+    <p>Frame, roof, sheathing, windows and finishes go up in order, each one checked before the next begins.</p>
+    <p class="svc">Construction quality, attention to detail and project execution</p>
+    <ol class="steps" id="steps" aria-label="Construction stages">
+      <li>Foundation</li><li>Structural framing</li><li>Roof framing</li><li>Exterior sheathing</li><li>Windows and doors</li><li>Roofing</li><li>Exterior finishes</li>
+    </ol>
+  </div>
+  <div class="cp" id="c5" data-r="12.0,12.3,13.1,13.5">
+    <h2>Built to be extraordinary.</h2>
+    <p>Stone, timber and glass, set into the land they were designed for.</p>
+    <p class="svc">Custom home construction</p>
+    <a class="btn line" href="#projects" data-s="projects">Explore completed projects</a>
+  </div>
+  <div class="cp" id="c6" data-r="13.5,13.85,15.0,15.4">
+    <h2>Thoughtfully designed. Beautifully lived.</h2>
+    <p>The door opens and the house takes over. Light, stone and oak carry you inside.</p>
+    <p class="svc">Interior design and personalized finishes</p>
+  </div>
+  <div class="cp" id="c7a" data-r="17.1,17.45,17.6,17.9">
+    <h2>A room built around the view.</h2>
+    <p class="svc">Custom cabinetry and interior finishes</p>
+  </div>
+  <div class="cp" id="c7b" data-r="18.3,18.6,19.15,19.45">
+    <h2>A kitchen made for how you cook.</h2>
+    <p class="svc">Kitchen and bathroom design, with lighting planned in from the start</p>
+  </div>
+  <div class="cp" id="c7c" data-r="19.75,20.05,99,100">
+    <h2>Rest, with the valley outside.</h2>
+    <p class="svc">Material selection and personalized floor plans</p>
+    <a class="btn line" href="#projects" data-s="projects">See concept projects</a>
+  </div>
+
+  <div class="scroll" id="scrollHint" aria-hidden="true"><p>Scroll to watch your home get built</p><span></span></div>
+  <aside class="jny" id="jny" aria-label="Build steps">
+    <ol id="jnyList"></ol>
+  </aside>
+  <ul class="rail" id="rail" aria-label="Journey progress">
+    <li data-t="0"><a href="#top"><i></i><b>The land</b></a></li>
+    <li data-t="1.5"><a href="#design"><i></i><b>The vision</b></a></li>
+    <li data-t="5.3"><a href="#build"><i></i><b>Breaking ground</b></a></li>
+    <li data-t="7.7"><a href="#build"><i></i><b>The structure</b></a></li>
+    <li data-t="11.9"><a href="#build"><i></i><b>The reveal</b></a></li>
+    <li data-t="13.6"><a href="#interiors"><i></i><b>The entrance</b></a></li>
+    <li data-t="17.0"><a href="#interiors"><i></i><b>The interior</b></a></li>
+  </ul>
+  <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+  <aside class="tb" id="tb" aria-label="Drawing title block">
+    <div class="tl"><img class="lg" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"><span>Design set</span></div>
+    <dl>
+      <div><dt>Drawing</dt><dd>Concept floor plan</dd></div>
+      <div><dt>Status</dt><dd>Illustrative, not for construction</dd></div>
+      <div><dt>Note</dt><dd>AI concept render. Not a Wausau Homes project.</dd></div>
+    </dl>
+  </aside>
+  <p class="tag">AI concept renders for a website demo</p>
+</div>
+</div>
+
+<!-- Fallback: shown with reduced motion or no script -->
+<section class="fb" id="fb" aria-label="The journey, step by step">
+  <article><img src="img/m_lot.webp" alt="Aerial view of open countryside property" loading="lazy"><div><h2>Every extraordinary home begins with a vision.</h2><p>Custom home design and construction.</p></div></article>
+  <article><img src="img/m_frame.webp" alt="Timber frame going up on the foundation" loading="lazy"><div><h2>Great homes begin with a strong foundation.</h2><p>Site preparation, project planning and construction management.</p></div></article>
+  <article><img src="img/m_wrap.webp" alt="Weather barrier and windows" loading="lazy"><div><h2>Craftsmanship in every detail.</h2><p>Construction quality, attention to detail and project execution.</p></div></article>
+  <article><img src="img/m_house.webp" alt="Finished home at dusk" loading="lazy"><div><h2>Built to be extraordinary.</h2><p>Custom home construction.</p></div></article>
+  <article><img src="img/m_hall.webp" alt="Entry hall" loading="lazy"><div><h2>Thoughtfully designed. Beautifully lived.</h2><p>Interior design and personalized finishes.</p></div></article>
+  <article><img src="img/m_living.webp" alt="Living room" loading="lazy"><div><h2>A room built around the view.</h2><p>Custom cabinetry and interior finishes.</p></div></article>
+  <article><img src="img/m_kitchen.webp" alt="Kitchen" loading="lazy"><div><h2>A kitchen made for how you cook.</h2><p>Kitchen and bathroom design, with lighting planned in from the start.</p></div></article>
+</section>
+
+<!-- PEOPLE -->
+<section class="people" id="people" aria-labelledby="pph">
+  <div class="band stone" id="bandW">
+    <svg class="arch" viewBox="0 0 520 220" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path pathLength="1" d="M10 190H510M60 190V110L190 36L320 110V190M320 190V130H440V190M110 190V140H150V190M215 190V140H270V190M60 110H320M190 36V110"/><path pathLength="1" d="M10 208H510M10 202V214M510 202V214M260 208V214"/></g></svg>
+    <div class="wrap">
+      <h2 id="pph" class="rv">The people behind<br>your dream home.</h2>
+      <div class="bh rv">
+        <img class="pk" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601" loading="lazy">
+        <div><b>Wausau Homes Monroe</b><span>Stonefield Custom Homes, LLC</span></div>
+      </div>
+      <div class="duo2">
+        <article class="pp rv">
+          <figure class="ph"><img src="img/people/nate-lancaster.webp?v=2" alt="Portrait of Nate Lancaster" width="1122" height="1402" loading="lazy"></figure>
+          <h3>Nate Lancaster</h3>
+          <p class="role">Co-owner, Real Estate and Sales</p>
+          <details class="more"><summary>About Nate</summary><p>Nate brings his background in real estate and knowledge of southern Wisconsin to the custom home-building experience. His role focuses on helping prospective homeowners explore property opportunities and navigate the early stages of their home-building journey.</p></details>
+        </article>
+        <article class="pp rv">
+          <figure class="ph"><img src="img/people/todd-seffrood.webp" alt="Portrait of Todd Seffrood" width="960" height="1200" loading="lazy"></figure>
+          <h3>Todd Seffrood</h3>
+          <p class="role">Co-owner, Home Construction</p>
+          <details class="more"><summary>About Todd</summary><p>Todd represents the construction side of Wausau Homes Monroe, focusing on bringing custom home designs to life. His role complements the real estate and sales side of the business, connecting the homeowner's vision with the building process.</p></details>
+        </article>
+      </div>
+      <p class="prov rv">Both ownership titles and role descriptions are provisional until the owners confirm them.</p>
+      <dl class="info rv">
+        <div><dt>Business</dt><dd>Stonefield Custom Homes, LLC</dd></div>
+        <div><dt>Location</dt><dd>521 6th Street, Monroe, WI 53566</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+16082144435">(608) 214-4435</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:lancastern@wausauhomes.com">lancastern@wausauhomes.com</a></dd></div>
+        <div><dt>Hours</dt><dd>Monday to Friday, 9 AM to 4 PM, or by appointment</dd></div>
+        <div><dt>Service area</dt><dd>Southwestern Wisconsin, northern Illinois and surrounding communities</dd></div>
+        <div><dt>Builder license</dt><dd>#100701725</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="band char" id="bandE">
+    <div class="wrap ex">
+      <div class="rv exw"><figure class="ph"><img src="img/people/nate-lancaster.webp?v=2" alt="Portrait of Nate Lancaster" width="1122" height="1402" loading="lazy"></figure></div>
+      <div class="exc">
+        <div class="rv"><img class="pk" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141" loading="lazy"></div>
+        <h3 class="rv">Nate Lancaster</h3>
+        <p class="role rv">Broker and Owner, Advantage Real Estate Group, eXp Realty</p>
+        <details class="more rv"><summary>About Nate</summary><p class="rv">A Monroe, Wisconsin native, Nate Lancaster brings more than two decades of real estate experience to buyers and sellers throughout southern Wisconsin. As the Broker and Owner of Advantage Real Estate Group, eXp Realty, Nate combines extensive local market knowledge with a relationship-focused approach to real estate.</p>
+        <p class="rv">A licensed Wisconsin broker and Accredited Buyer Representative, Nate has built his career around personal service, long-term client relationships and helping families navigate important real estate decisions.</p></details>
+        <div class="nums rv" id="nums">
+          <div><b data-to="2000" data-suf="+">2,000+</b><span>completed transactions</span></div>
+          <div><b data-to="400" data-pre="$" data-suf="M+">$400M+</b><span>in career sales</span></div>
+        </div>
+        <p class="prov rv">Figures are reported in Nate's company biography and will be confirmed before launch.</p>
+        <p class="links3 rv"><a href="tel:+16082144435">(608) 214-4435</a><a href="mailto:nate.lancaster@exprealty.com">nate.lancaster@exprealty.com</a><a href="https://expadvantagegroup.com/" rel="noopener" target="_blank">expadvantagegroup.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec duo" id="about" aria-labelledby="ah">
+  <div class="wrap">
+    <h2 id="ah">Two areas of expertise.<br>One vision.</h2>
+  </div>
+  <div class="split wrap" id="split">
+    <article class="half re">
+      <figure><img src="img/m_dusk.webp" alt="Concept render of a stone and oak home at dusk" loading="lazy" width="1600" height="1066"><figcaption>Concept render</figcaption></figure>
+      <div class="hb"><img class="mk" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141" decoding="async">
+        <h3>Real estate and sales</h3>
+        <p>Buying, selling and finding the right property.</p>
+      </div>
+    </article>
+    <article class="half hc">
+      <figure><img src="img/m_frame.webp" alt="Concept render of a timber frame going up on a foundation" loading="lazy" width="1600" height="1066"><figcaption>Concept render</figcaption></figure>
+      <div class="hb"><span class="pl"><img class="mk" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></span>
+        <h3>Home design and construction</h3>
+        <p>Designing and building the home from the first sketch to the last finish.</p>
+      </div>
+    </article>
+  </div>
+  <div class="wrap">
+    <p class="supply">Ownership titles and role descriptions below are provisional until the owners confirm them.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec gal" id="projects" aria-labelledby="ph">
+  <div class="wrap ghead">
+    <div>
+      <h2 id="ph">Explore the Possibilities</h2>
+      <p class="lead">Discover the craftsmanship, architectural styles and possibilities of building a custom Wausau Home.</p>
+    </div>
+    <div class="gcredit"><span class="glogo"><img src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></span><p>Example homes from the Wausau Homes photo gallery, shown as enhanced images. Builder and location are not shown for each home.</p></div>
+  </div>
+  <div class="gslider" id="gsl" aria-roledescription="carousel" aria-label="Wausau Homes photo gallery">
+    <div class="gtrack" id="gtr">
+      <button type="button" class="gi" data-full="img/gallery/wausau-6.webp" data-thumb="img/gallery/wausau-6-t.webp" data-title="Contemporary farmhouse with landscaped grounds" data-alt="Large white contemporary farmhouse with a three-car garage and landscaped front yard" aria-label="Open photo: Contemporary farmhouse with landscaped grounds"><span class="gm"><img src="img/gallery/wausau-6.webp" alt="Large white contemporary farmhouse with a three-car garage and landscaped front yard" width="1752" height="897" loading="eager" decoding="async"></span><span class="gc"><b>Contemporary farmhouse with landscaped grounds</b><i>View photo</i></span></button>
+      <button type="button" class="gi" data-full="img/gallery/wausau-1.webp" data-thumb="img/gallery/wausau-1-t.webp" data-title="Timber-trussed gable at dusk" data-alt="Gray craftsman home at dusk with a timber-trussed gable, two white garage doors and a stone base" aria-label="Open photo: Timber-trussed gable at dusk"><span class="gm"><img src="img/gallery/wausau-1.webp" alt="Gray craftsman home at dusk with a timber-trussed gable, two white garage doors and a stone base" width="1755" height="896" loading="eager" decoding="async"></span><span class="gc"><b>Timber-trussed gable at dusk</b><i>View photo</i></span></button>
+      <button type="button" class="gi" data-full="img/gallery/wausau-3.webp" data-thumb="img/gallery/wausau-3-t.webp" data-title="Board and batten farmhouse with porch" data-alt="White board and batten farmhouse with a covered porch, black metal roof accents and a wood front door" aria-label="Open photo: Board and batten farmhouse with porch"><span class="gm"><img src="img/gallery/wausau-3.webp" alt="White board and batten farmhouse with a covered porch, black metal roof accents and a wood front door" width="1536" height="1024" loading="eager" decoding="async"></span><span class="gc"><b>Board and batten farmhouse with porch</b><i>View photo</i></span></button>
+      <button type="button" class="gi" data-full="img/gallery/wausau-2.webp" data-thumb="img/gallery/wausau-2-t.webp" data-title="Timber gable entry and wall of windows" data-alt="Rear of a light home with a large timber gable entry and a wall of windows" aria-label="Open photo: Timber gable entry and wall of windows"><span class="gm"><img src="img/gallery/wausau-2.webp" alt="Rear of a light home with a large timber gable entry and a wall of windows" width="1754" height="896" loading="eager" decoding="async"></span><span class="gc"><b>Timber gable entry and wall of windows</b><i>View photo</i></span></button>
+      <button type="button" class="gi" data-full="img/gallery/wausau-4.webp" data-thumb="img/gallery/wausau-4-t.webp" data-title="Gray ranch with wood porch columns" data-alt="Single-story gray lap siding home with wood porch columns and a stone base" aria-label="Open photo: Gray ranch with wood porch columns"><span class="gm"><img src="img/gallery/wausau-4.webp" alt="Single-story gray lap siding home with wood porch columns and a stone base" width="1754" height="897" loading="eager" decoding="async"></span><span class="gc"><b>Gray ranch with wood porch columns</b><i>View photo</i></span></button>
+      <button type="button" class="gi" data-full="img/gallery/wausau-5.webp" data-thumb="img/gallery/wausau-5-t.webp" data-title="Front porch and screened porch" data-alt="White two-story home with a front porch and a screened porch beside a lake" aria-label="Open photo: Front porch and screened porch"><span class="gm"><img src="img/gallery/wausau-5.webp" alt="White two-story home with a front porch and a screened porch beside a lake" width="1754" height="897" loading="eager" decoding="async"></span><span class="gc"><b>Front porch and screened porch</b><i>View photo</i></span></button>
+      <button type="button" class="gi" data-full="img/gallery/wausau-7.webp" data-thumb="img/gallery/wausau-7-t.webp" data-title="Gray home with wood-tone garage doors" data-alt="Gray ranch home with brown garage doors, stone accents and a concrete driveway" aria-label="Open photo: Gray home with wood-tone garage doors"><span class="gm"><img src="img/gallery/wausau-7.webp" alt="Gray ranch home with brown garage doors, stone accents and a concrete driveway" width="1752" height="897" loading="eager" decoding="async"></span><span class="gc"><b>Gray home with wood-tone garage doors</b><i>View photo</i></span></button>
+      <button type="button" class="gi" data-full="img/gallery/wausau-8.webp" data-thumb="img/gallery/wausau-8-t.webp" data-title="Green ranch with cedar-toned gables" data-alt="Green ranch home with cedar-toned gables, wood-tone garage doors and a front porch" aria-label="Open photo: Green ranch with cedar-toned gables"><span class="gm"><img src="img/gallery/wausau-8.webp" alt="Green ranch home with cedar-toned gables, wood-tone garage doors and a front porch" width="1752" height="897" loading="eager" decoding="async"></span><span class="gc"><b>Green ranch with cedar-toned gables</b><i>View photo</i></span></button>
+    </div>
+    <div class="gctl">
+      <div class="gprog" aria-hidden="true"><span id="gpb"></span></div>
+      <div class="gnav"><span class="gcount" id="gcnt" aria-live="off">1 / 8</span><button type="button" class="gar" id="gprev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" class="gar" id="gnext" aria-label="Next photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 4 8 8-8 8"/></svg></button><button type="button" class="gar gpp" id="gpp" aria-label="Pause slideshow" aria-pressed="false"><svg class="ip" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg><svg class="ia" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY CALL TO ACTION -->
+<section class="gcta" id="gcta" aria-labelledby="gch">
+  <div class="gcbg"><img src="img/gallery/wausau-2.webp" alt="" width="1920" height="1053" loading="lazy"></div>
+  <div class="gcveil"></div>
+  <div class="gcframe" aria-hidden="true"></div>
+  <div class="wrap gcin">
+    <h2 id="gch">Your Vision.<br>Your Custom Home.</h2>
+    <p class="lead">Explore the possibilities and start planning a home designed around your lifestyle.</p>
+    <a class="btn solid gbtn" href="#contact" data-s="contact">Start Designing Your Home</a>
+  </div>
+</section>
+
+<div class="gv" id="gv" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="gvtop"><span class="gvn" id="gvn" aria-live="polite"></span><button type="button" class="gvx" id="gvx">Close</button></div>
+  <div class="gvstage" id="gvs">
+    <button type="button" class="gvb gvp" id="gvp" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 4 7 12l8 8"/></svg></button>
+    <img id="gvi" alt="" decoding="async">
+    <button type="button" class="gvb gvnx" id="gvnx" aria-label="Next photo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 4 8 8-8 8"/></svg></button>
+  </div>
+  <div class="gvcap" id="gvc"></div>
+  <div class="gvth" id="gvt" role="tablist" aria-label="Photos"></div>
+</div>
+
+<!-- CONTACT / FINAL SCENE -->
+<section class="final" id="contact" aria-labelledby="fh">
+  <div class="fbg"><img id="nightImg" src="img/m_dusk.webp" alt="" loading="lazy"></div>
+  <div class="fveil"></div>
+  <div class="wrap two">
+    <div class="fcopy">
+      <h2 id="fh">Let's build something extraordinary.</h2>
+      <p class="lead">Choose the kind of help you need. Tell us about your plans and we will reply to set up a conversation.</p>
+      <p class="supply sm">Wausau Homes Monroe, Stonefield Custom Homes, LLC<br>521 6th Street, Monroe, WI 53566<br><a href="tel:+16082144435">(608) 214-4435</a> and <a href="mailto:lancastern@wausauhomes.com">lancastern@wausauhomes.com</a><br>Monday to Friday, 9 AM to 4 PM, or by appointment</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="seg full" role="tablist" aria-label="Type of inquiry">
+        <button type="button" role="tab" id="tabRe" aria-selected="true" aria-controls="form" data-k="re">Real estate inquiry</button>
+        <button type="button" role="tab" id="tabHc" aria-selected="false" aria-controls="form" data-k="hc">Home design and construction inquiry</button>
+      </div>
+      <div class="fmark full" aria-hidden="false">
+        <span data-k="re"><img class="fx" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141" decoding="async"></span>
+        <span data-k="hc" hidden><span class="pl"><img class="fx2" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></span></span>
+        <b id="fmTxt">Real estate and sales</b>
+      </div>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <div class="grp" data-k="re">
+        <label>I want to
+          <select name="goal"><option>Buy a home</option><option>Sell a home</option><option>Buy and sell</option><option>Not sure yet</option></select>
+        </label>
+        <label>Town or area<input name="area" autocomplete="address-level2"></label>
+        <label>Timeline
+          <select name="when"><option>As soon as possible</option><option>Within 3 months</option><option>3 to 6 months</option><option>Just exploring</option></select>
+        </label>
+      </div>
+      <div class="grp" data-k="hc" hidden>
+        <label>Project location<input name="loc" autocomplete="address-level2"></label>
+        <label>Project type
+          <select name="type">
+            <option>New custom home</option><option>Home addition</option><option>Renovation</option><option>Design only</option><option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Estimated budget range
+          <select name="budget">
+            <option>Under $500,000</option><option>$500,000 to $1,000,000</option><option>$1,000,000 to $2,000,000</option><option>Over $2,000,000</option><option>Not sure yet</option>
+          </select>
+        </label>
+      </div>
+      <label class="full"><span id="descL">How can we help?</span><textarea name="desc" rows="4"></textarea></label>
+      <button class="btn solid full" type="submit" id="fSend">Send real estate inquiry</button>
+      <p class="fnote" id="fnote" role="status">This is a demo form. It does not send anything yet.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="fw">
+    <div class="fl"><span class="pl"><img class="fw1" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"></span><i aria-hidden="true"></i><img class="fe" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141" decoding="async"></div>
+    <nav class="fn" aria-label="Footer">
+      <a href="#design" data-t="1.5">Design</a>
+      <a href="#build" data-t="5.3">Build</a>
+      <a href="#interiors" data-t="13.55">Interiors</a>
+      <a href="#projects" data-s="projects">Gallery</a>
+      <a href="#about" data-s="about">About</a>
+      <a href="#contact" data-s="contact">Contact</a>
+    </nav>
+  </div>
+  <div class="fine">
+    <p>Stonefield Custom Homes, LLC, doing business as Wausau Homes Monroe. 521 6th Street, Monroe, WI 53566. (608) 214-4435. Builder license #100701725. Equal Housing Opportunity.</p>
+    <p>Wausau Homes and eXp Realty names and logos belong to their owners. This is an independent design demo, not affiliated with or endorsed by either company, and ownership titles, roles and the business relationship shown are provisional until the owners confirm them. All photographs are AI concept renders, not real projects.</p>
+    <p>Website demo by Riverbend Web Co.</p>
+  </div>
+</footer>
+
+</main>
+<script src="scene.js"></script>
+<script src="door.js"></script>
+<script src="site.js"></script>
+<script src="brand.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>
