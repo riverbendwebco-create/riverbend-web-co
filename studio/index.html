@@ -1658,11 +1658,22 @@ function tabNotes(d){
       d.created?el('li',{class:'d-n sys'},el('i',{class:'av sysdot','aria-hidden':'true'}),el('div',{class:'bd'},el('div',{class:'who'},el('b',{text:'Demo created'}),el('time',{text:fmtWhen(d.created)})))):null,
       !items.length&&!d.created?el('li',{class:'d-none',text:'No notes yet. Post the first update above.'}):null));
 }
-const PLAN_NOTES={'bi-s-nails':[['Plan 1','$200 down, then $59 a month for 6 months, then $49 a month after.'],['Plan 2','$0 down, $109 a month.']]};
-function planCard(d){ const p=PLAN_NOTES[d.slug]||(/^bi['\u2019]?s\s+nails/i.test(String(d.name||d.business||'').trim())||/^bi-s-nails/i.test(String(d.slug||''))?PLAN_NOTES['bi-s-nails']:null); if(!p)return null;
+/* Pricing notes: saved on the demo's private record (demo_meta), never in this file. This repo and page are public. */
+function planCard(d){
+  const saved=P.demo&&P.demo.private?String(P.demo.private.pricing||''):'', ready=!!P.demo;
+  const ta=el('textarea',{class:'d-in',id:'pxTa',rows:'5',maxlength:'1000','aria-label':'Pricing for '+(d.name||'this demo'),placeholder:P.err?'Could not load the pricing. Close and try again.':ready?'Example: Plan 1: down payment, monthly price, what it changes to':'Loading pricing…'});
+  ta.value=P.priceDraft!==undefined?P.priceDraft:saved; if(!ready) ta.disabled=true; ta.addEventListener('input',()=>{ P.priceDraft=ta.value; });
+  const b=el('button',{type:'button',class:'btn btn-primary btn-sm'},document.createTextNode('Save Pricing')); if(!ready) b.disabled=true;
+  b.addEventListener('click',async()=>{
+    const panel=P, text=ta.value; b.disabled=true; b.textContent='Saving…';
+    const r=await api({action:'demo_meta',slug:d.slug,pricing:text}).catch(()=>null);
+    if(!r||!r.ok||r.pricing===undefined){ b.disabled=false; b.textContent='Save Pricing'; toast((r&&r.detail)||'Could not save the pricing. Try again.',true); return; }
+    panel.demo.private=panel.demo.private||{}; panel.demo.private.pricing=r.pricing; delete panel.priceDraft;
+    toast('Pricing saved.'); if(P===panel) renderPanel();
+  });
   return el('div',{class:'d-card'},el('h3',{text:'Pricing for the contract'}),
-    el('p',{class:'d-help',text:'Plans written on the sales card, for reference when making the contract or terms of service. Not shown on the demo.'}),
-    ...p.map(r=>el('p',null,el('strong',{text:r[0]+': '}),document.createTextNode(r[1])))); }
+    el('p',{class:'d-help',text:'For the team only, to use when making the contract. Never shown on the demo.'}),ta,el('div',{class:'d-btns'},b));
+}
 function tabMarketing(d){
   return el('div',null,planCard(d),el('div',{class:'d-card'},el('h3',{text:'Marketing view'}),
     el('p',{class:'d-help',text:'Opens the marketing version of this demo in a new tab, the same view the Marketing button always opened.'}),
