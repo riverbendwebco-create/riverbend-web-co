@@ -486,3 +486,9 @@ html.flat .fb{display:block}
   .foot{padding:30px var(--pad) 22px}
   .fine p{font-size:12px;margin-top:8px}
 }
+
+/* short laptop screens: only the current step, so the list never meets the headline */
+@media (min-width:901px) and (max-height:800px) and (min-aspect-ratio:1/1){
+  .jny{top:76px;width:min(420px,36vw);padding:12px 40px 12px 0}
+  .jny li{display:none}.jny li.on{display:block}
+}
