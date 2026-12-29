@@ -16,18 +16,20 @@ if(!document.createElement('canvas').getContext){document.documentElement.classL
 /* ---------- WALK: around one house, three windows (js/walk.js) ---------- */
 function walk(){
  var wrap=$('#residential'),stage=wrap.querySelector('.stage'),cv=$('#w3'),cp=$('#wcopy'),cn=$('#wcnt'),rn=$('#rn'),cur=-1,vel=0,tgt=0,last=0,api=TD.Walk(wrap,cv),set={},pinned=null,top=0,span=1,job,
-  STIFF=matchMedia('(pointer:coarse)').matches?17:12.5;                               /* how closely the camera follows the scroll */
+  COARSE=matchMedia('(pointer:coarse)').matches,K=155/TD.walkLen,STIFF;                               /* how closely the camera follows the scroll */
  api.kick=function(){job.dirty=true;kick()};
  function css(el,k,v){var id=k+(el.id||'w');if(set[id]!==v){set[id]=v;el.style[k]=v}}
  var io='IntersectionObserver' in window?new IntersectionObserver(function(e){if(e[0].isIntersecting){api.want=true;api.load();io.disconnect()}},{rootMargin:'220% 0px'}):null;if(io)io.observe(wrap);else{api.want=true;api.load()}
  function draw(now){
   var r=wrap.getBoundingClientRect(),h=stage.clientHeight,dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;tgt=C(-r.top/Math.max(1,r.height-h),0,1);
+  /* at a window the blade stays closer to the hand than the camera does on the way there. About a tenth of a second of smoothing: enough to take the steps out of a mouse wheel */
+  STIFF=api.atWindow?(COARSE?26:20):(COARSE?17:12.5);
   /* critically damped spring: same feel at 60, 90 or 120 Hz, no overshoot, no jump in speed */
   if(cur<0||Math.abs(tgt-cur)>.6){cur=tgt;vel=0}else{var x=cur-tgt,q=(vel+STIFF*x)*dt,e=Math.exp(-STIFF*dt);vel=(vel-STIFF*q)*e;cur=tgt+(x+q)*e;if(Math.abs(cur-tgt)<.00008&&Math.abs(vel)<.0008){cur=tgt;vel=0}}
   var pin=r.top<=-.07*h&&r.bottom>=h*.4;if(pin!==pinned){pinned=pin;wrap.classList.toggle('pinned',pin);document.documentElement.classList.toggle('walking',pin)}
   api.dirty=false;api.draw(cur);if(api.ready!==set.live){set.live=api.ready;wrap.classList.toggle('live',api.ready)}
   if(set.n!==api.done){set.n=api.done;rn.textContent=api.done}
-  var o=1-SS(.045,.105,cur);css(cp,'opacity',o.toFixed(3));css(cp,'visibility',o<=0?'hidden':'visible');css(cp,'transform','translate3d(0,'+(-24*SS(.045,.105,cur)).toFixed(1)+'px,0)');css(cn,'opacity',(SS(.11,.15,cur)*(1-SS(.95,.99,cur))).toFixed(3))}
+  var o=1-SS(.045*K,.105*K,cur);css(cp,'opacity',o.toFixed(3));css(cp,'visibility',o<=0?'hidden':'visible');css(cp,'transform','translate3d(0,'+(-24*SS(.045*K,.105*K,cur)).toFixed(1)+'px,0)');css(cn,'opacity',(SS(.11*K,.15*K,cur)*(1-SS(1-.05*K,1-.01*K,cur))).toFixed(3))}
  job={el:wrap,onscroll:true,build:function(){api.build()},draw:draw,anim:function(){return cur!==tgt||vel!==0||api.dirty}};reg(job)
 }
 /* ---------- shared: play once when a section scrolls into view ---------- */

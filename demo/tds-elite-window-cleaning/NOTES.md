@@ -52,3 +52,9 @@ Photos per section: hero mockup, van drive.webp, procedural 3D house, house.webp
 
 ## Same on every device (Dec 29, 2026, Owen's rule)
 Every section, animation and menu link must be there on every device. Backups that keep it so: animated picture when a phone blocks video (`img/van/*-drive.webp`), plain-canvas walk without a graphics chip, the camera restarts if the browser drops it, "Reduce Motion" keeps the whole walk and the cleaning but melts between windows, phone menu (`js/nav.js`), full-height walk on phones whose toolbar hides. Check Chrome and WebKit (`webkit2gtk-driver`) at 320 to 1920 wide before merging.
+
+## Cleaning by hand (Dec 29, 2026)
+- Scrolling is the squeegee. `LEN` at the top of js/walk.js gives each camera move and each window its share of scrolling, in hundredths of a screen (23, 82, 20, 82, 19, 70, 14 = 310); `.walk` in site.css must be that sum plus 100. The windows got about 2.9 times what they had, the camera moves are unchanged.
+- Inside a window the steps are `WET`, `IN`, `ON`, `OFF`, `OUT`: soap, blade arrives, wiping, blade leaves, clear glass. Blade, clean edge and water all come from one number, so any position looks the same forward or backward and nothing plays by itself.
+- Smoothing is about a tenth of a second (stiffer at a window than on the way to it). No library.
+- Once the glass is soaped the view holds still and the soapy and clean pictures are kept at screen size and copied, which made cleaning faster than before.
