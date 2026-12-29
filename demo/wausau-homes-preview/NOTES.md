@@ -31,3 +31,6 @@ The Studio opens `/demo/home-design-construction/`. That page and `/demo/wausau-
 - `enter()` in `homes.js`: one copy of the stage is laid over the picked photo and seen through a window the size of its tile; window and scene grow together (GROW), and the house dissolves over the last part (LAP, GONE). Works for all six homes, no library.
 - `img/<id>_tall.webp` (from `tools/homes/tall.py`) is the sky and lawn beyond the photo on upright screens.
 - The build ends on the whole finished home (TOTAL 13). No zoom to the door. The page then scrolls on. In the Modern film the walk inside is only added by its "Walk inside" button (`walk()` in `site.js`).
+
+## Picker fits one screen (Dec 29, 2026)
+- All six homes are always visible with nothing to scroll: three across on wide screens, two across and three down on upright ones. Phones show the photo and name only, so the home is not covered by text. Checked from 320 px phones to ultrawide monitors.
