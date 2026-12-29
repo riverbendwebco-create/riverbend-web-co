@@ -45,3 +45,5 @@ Brand Your Gear page (`pages/hats-for-companies`): `GEAR` in `tools/build_backwa
 Our Story page: `ROOTS` in `tools/build_backwater_site.py` and the `.roots` block of `site.css`, from Ray's picture (`tools/backwater_home/roots.png`). The older, longer story text is still in `tools/backwater_source/pages/our-story`.
 
 Clothing pages are grid only since Dec 29, 2026, at Ray's request. The 3D rack files are kept but not loaded; `RACK` at the top of `js/shop.js` turns it back on. The hats page keeps its Hat Wall.
+
+Clothing tiles: built from Ray's picture (`tools/backwater_clothes/design.png`) by `tile` in `js/shop.js` (short names and order in `TEES1`) and the `.k-rack` block of `site.css`. `python3 tools/backwater_clothes.py` makes the folded tee pictures in `t/v1/` (the shirt from the picture, each product's own artwork and color from the store photos) and the slate. Run it after adding a tee or a color. Product pages keep the real photos.

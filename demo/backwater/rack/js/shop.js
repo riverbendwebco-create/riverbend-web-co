@@ -14,7 +14,10 @@ const CATS = [['m', "Men's"], ['w', "Women's"], ['c', 'Backwater Classics']];
 const HATS1 = { 'backwater-hat-co-rope-cap-vintage-snapback-hat': 'Black Rope Cap', 'sunwashed-rope-cap': 'Vintage Rope Cap', 'backwater-hat-co-snapback-trucker-cap-black': 'Snapback Trucker', 'backwater-hat-co-trucker-cap': 'Classic Trucker', 'tennessee-nashville-skyline-with-smokey-mountains-rope-cap': 'Tennessee Skyline', 'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848': 'Wisconsin Skyline', 'maryland-skyline-rope-hat': 'Maryland Skyline', 'all-black-two-tone': 'All Black Two Tone' }, ORDER = Object.keys(HATS1);
 const short = p => HATS1[p.h] || p.t.replace(/ (Classic Snapback|(Hat )?Snapback( Hat)?)$/i, '');
 const HT = [['', 'All Hats'], ['Rope hats', 'Rope Caps'], ['Truckers', 'Truckers'], ['Snapbacks', 'Snapbacks']], SORT = [['up', 'Price, low to high'], ['down', 'Price, high to low'], ['az', 'Name, A to Z']];
-const V = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, IC = { f: V('<path d="M2 7h11M19 7h3M2 17h4M12 17h10"/><circle cx="16" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/>'), g: V('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'), w: V('<path d="M2.500 5h19v14h-19zM12.500 5v14M17 8.500v4"/>'), d: V('<path d="M5 9l7 7 7-7"/>') };
+// the clothing pages: the order and short names of Ray's design. The full name stays on the product.
+const TEES1 = { 'camo-collection': 'Earth Camo Tee', 'pink-camo': 'Pink Camo Tee', 'backwater-motorcycle-club': 'Motorcycle Club Tee', 'backwater-outlaw': 'Outlaw Tee', 'backwater-buck': 'Buck Tee', 'backwater-garage': 'Milwaukee Garage Tee', 'ben-drinkin': 'Ben Drinkin Tee', 'backwater-fishing-club-dark': 'Fishing Club Dark Tee' }, TORDER = Object.keys(TEES1);
+const shortC = p => TEES1[p.h] || p.t.replace(/^Backwater (Hat Co )?(?=\S+ \S)/, '').replace(/^b(?=aby)/, 'B');
+const V = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, IC = { f: V('<path d="M2 7h11M19 7h3M2 17h4M12 17h10"/><circle cx="16" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/>'), g: V('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'), w: V('<path d="M2.500 5h19v14h-19zM12.500 5v14M17 8.500v4"/>'), d: V('<path d="M5 9l7 7 7-7"/>'), h: V('<path d="M9.4 6.600a2.600 2.600 0 1 1 3.800 2.300c-.8.4-1.200.9-1.200 1.900l9.300 5.200c1.300.8.8 2.500-.7 2.500H3.400c-1.500 0-2-1.700-.7-2.500l9.300-5.200"/>') };
 let about; const words = () => about ||= fetch(new URL('about.json', BASE)).then(r => r.json()).catch(() => ({}));
 const BLUE = /fuck|shit|titties|pull out|plan b/i, all = [];
 
@@ -26,6 +29,8 @@ class Shop {
     this.pool = data.products.filter(p => whole || (this.hats ? p.hat : p.lead)); if (whole) this.pool = [...this.pool].sort((a, b) => !!b.kind - !!a.kind);
     if (this.hats) { const k = p => p.in.includes('h') ? 0 : BLUE.test(p.t) ? 2 : 1; this.pool.sort((a, b) => k(a) - k(b)); this.pool = [...ORDER.map(h => this.pool.find(p => p.h === h)).filter(Boolean), ...this.pool.filter(p => !HATS1[p.h])]; }      // the store's Hats page first, the saltiest jokes last
     else if (this.home) this.pool = this.pool.filter(p => p.in.includes(this.home));
+    if (!this.hats && !whole) this.pool = [...TORDER.map(h => this.pool.find(p => p.h === h)).filter(Boolean), ...this.pool.filter(p => !TEES1[p.h])];
+    this.look = !this.hats && !whole;
     this.full = this.pool; if (opts.scope) this.pool = this.full.filter(opts.scope); this.first = data.start; this.sel = new Map(); this.f = { cat: '', type: '', size: '', color: '', price: '', stock: false, sort: '' };
     const u = new URLSearchParams(location.search); for (const k of ['type', 'size', 'color']) if (u.get(k) && !this.home1) this.f[k] = u.get(k);
     this.item = this.home1 ? null : u.get('item');
@@ -40,7 +45,7 @@ class Shop {
     this.root.classList.add('shop', 'k-' + u); this.root.innerHTML = `
 ${this.hats ? `<div class="tools2 hathead"><div class="lead"></div><div class="hrow"><div class="htabs" role="group" aria-label="Kind of hat">${HT.map(([v, t]) => `<button type="button" data-type="${v}">${t}</button>`).join('')}</div>
 <div class="htools"><button class="fbtn" type="button" aria-expanded="false">${IC.f}<span>Filters</span></button><label class="hsort"><span>Sort by</span>${IC.d}<select aria-label="Sort by"><option value="">Featured</option>${SORT.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
-<div class="seg views" role="group" aria-label="View"><button type="button" data-view="grid" aria-pressed="true">${IC.g}Grid</button><button type="button" data-view="3d" aria-pressed="false">${IC.w}Hat Wall</button></div></div></div><div class="filters2"></div></div>` : `<div class="tools2"><div class="lead"></div><button class="fbtn" type="button" aria-expanded="false">Filters</button>${this.flatAll ? '' : `
+<div class="seg views" role="group" aria-label="View"><button type="button" data-view="grid" aria-pressed="true">${IC.g}Grid</button><button type="button" data-view="3d" aria-pressed="false">${IC.w}Hat Wall</button></div></div></div><div class="filters2"></div></div>` : this.look ? `<div class="tools2 clohead"><div class="lead"></div><div class="ctools"><button class="fbtn" type="button" aria-expanded="false">${IC.f}<span>Filters</span></button><span class="cgrid">${IC.g}Grid</span>${this.home ? `<a href="${STORE}collections/all/">${IC.h}Shop the Rack</a>` : ''}</div><div class="filters2"></div></div>` : `<div class="tools2"><div class="lead"></div><button class="fbtn" type="button" aria-expanded="false">Filters</button>${this.flatAll ? '' : `
 <div class="seg views" role="group" aria-label="View"><button type="button" data-view="3d" aria-pressed="true"><span class="long">Interactive</span><span class="short">${this.hats ? 'Wall' : 'Rack'}</span></button><button type="button" data-view="grid" aria-pressed="false">Grid</button></div>`}
 <div class="filters2"></div></div>`}
 <div class="none" hidden><p>Nothing matches those filters.</p><button type="button" class="btn">Clear filters</button></div>
@@ -87,7 +92,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
     this.inspect(false); this.found = this.match(); const hang = this.hats ? this.found : this.found.filter(p => p.kind && !p.colors.some(c => this.data.photo?.includes(c.f))); this.shown = hang === this.found ? [...hang] : hang; if (this.flatAll) this.shown = [];
     if (this.f.color) for (const p of this.found) { const c = p.colors.find(c => c.fam === this.f.color); if (c && this.s(p).color.fam !== this.f.color) this.s(p).color = c; }
     if (this.f.size) for (const p of this.found) if (p.sizes.includes(this.f.size)) this.s(p).size = this.f.size;
-    if (!this.hats && !this.f.sort && hang.length > 9) { const k = hang.findIndex(p => p.h === this.first), mv = Math.max(0, 6 - k); if (k >= 0) hang.unshift(...hang.splice(hang.length - mv, mv)); }      // open with shirts on both sides
+    if (RACK && !this.hats && !this.f.sort && hang.length > 9) { const k = hang.findIndex(p => p.h === this.first), mv = Math.max(0, 6 - k); if (k >= 0) hang.unshift(...hang.splice(hang.length - mv, mv)); }      // open with shirts on both sides
     const at = hang.findIndex(p => p.h === (this.item || this.last || (this.hats ? '' : this.first))); this.cur = at < 0 ? (this.hats ? 0 : Math.min(4, Math.max(0, hang.length - 1))) : at;
     const on = Object.entries(this.f).some(([k, v]) => v && k !== 'sort'); this.$('.none').hidden = !!this.found.length; (this.$('.fbtn span') || this.$('.fbtn')).textContent = (this.hats ? this.f.color || this.f.stock : on) ? 'Filters (on)' : 'Filters';
     if (this.hats) { for (const b of this.$$('[data-type]')) b.setAttribute('aria-pressed', b.dataset.type === this.f.type); this.$('.hsort select').value = this.f.sort; }
@@ -108,7 +113,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
     if (!grid) return;
     const page = this.home1 ? 12 : 48, list = this.found.slice(0, (this.more || 1) * page);
     G.replaceChildren(...list.map(p => {
-      if (this.hats) return this.card(p);
+      if (this.hats) return this.card(p); if (this.look) return this.tile(p);
       const s = this.s(p), can = this.opts.open ? !!(p.kind || p.hat) : this.stage && this.shown.includes(p), b = el(can ? 'button' : 'a', can ? { type: 'button', onclick: () => { if (this.opts.open && this.flatAll) return this.opts.open(p, s.color); this.view('3d'); this.pick(this.shown.indexOf(p)); this.inspect(true); } } : { href: link(p) });
       b.append(el('img', { src: thumb(p, s.color), alt: '', loading: 'lazy', width: 448, height: 448 }), el('b', { textContent: p.t }), el('span', { textContent: priceOf(p) + (inStock(p) ? '' : ', sold out') }), el('span', { textContent: p.colors.length > 1 ? `${p.colors.length} colors` : '' })); return b;
     }));
@@ -120,6 +125,15 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
     const open = el(can ? 'button' : 'a', { className: 'hopen', ...(can ? { type: 'button', onclick: () => { this.back = scrollY; this.view('3d'); this.pick(this.shown.indexOf(p)); this.inspect(true); } } : { href: link(p) }) });
     open.append(el('span', { className: 'hpic' }, el('img', { src: k('-s'), alt: '', loading: 'lazy' })), el('span', { className: 'hname', textContent: n, title: p.t }), el('span', { className: 'hprice', textContent: priceOf(p) + (inStock(p) ? '' : ', sold out') })); $('img', open).srcset = `${k('-s')} 1x, ${k('')} 2x`; open.dataset.h = p.h;
     const heart = el('button', { type: 'button', className: 'heart', ariaLabel: `Save ${n}`, ariaPressed: String(saves.has(p.h)), onclick: () => { heart.setAttribute('aria-pressed', saves.toggle(p.h)); document.dispatchEvent(new Event('saved')); } }); heart.innerHTML = I.h; heart.dataset.h = p.h; d.append(open, heart); return d;
+  }
+  // a piece of clothing on the slate: heart, name, price and its real colors, which change the picture
+  tile(p) {
+    const s = this.s(p), n = shortC(p), d = el('div', { className: 'ccard' }), tee = p.kind === 'tee', im = el('img', { alt: '', loading: 'lazy', width: 400, height: 400 });
+    const show = () => { const c = s.color, f = c[p.lead], k = q => new URL(`${tee ? 't/v1' : 'cut/v2'}/${f}${q}.webp`, BASE).href; if (f) { im.srcset = `${k('-s')} 400w, ${k('')} 800w`; im.sizes = '(max-width:680px) 50vw, (max-width:1080px) 33vw, 25vw'; im.src = k('-s'); } else im.src = thumb(p, c); };
+    const open = el('a', { className: 'copen', href: link(p), title: p.t }); open.append(el('span', { className: 'cpic' + (tee ? ' tee' : '') }, im), el('span', { className: 'cname2', textContent: n }), el('span', { className: 'cprice', textContent: priceOf(p) + (inStock(p) ? '' : ', sold out') })); open.firstChild.dataset.type = p.type;
+    const heart = el('button', { type: 'button', className: 'heart', ariaLabel: `Save ${n}`, ariaPressed: String(saves.has(p.h)), onclick: () => { heart.setAttribute('aria-pressed', saves.toggle(p.h)); document.dispatchEvent(new Event('saved')); } }); heart.innerHTML = I.h; heart.dataset.h = p.h;
+    const dots = el('div', { className: 'cdots', role: 'group', ariaLabel: `Colors of ${n}` }); if (p.colors.length > 1 || p.colors[0].n !== 'One color') for (const c of p.colors) { const b = el('button', { type: 'button', title: nice(c.n), ariaLabel: nice(c.n), ariaPressed: String(c === s.color), onclick: () => { s.color = c; show(); for (const o of dots.children) o.setAttribute('aria-pressed', o === b); } }); b.style.setProperty('--c', c.sw || c.hex); dots.append(b); }
+    show(); d.append(open, heart, dots); return d;
   }
   pick(i) { this.stage.jump(i); this.cur = i; this.paint(); }
   show(p, color) { if (color) this.s(p).color = color; const i = this.shown.indexOf(p); if (i < 0) return; this.view('3d'); if (color) this.stage.setItems(this.shown, i); this.pick(i); this.inspect(true); }
