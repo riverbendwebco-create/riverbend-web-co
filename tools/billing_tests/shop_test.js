@@ -67,4 +67,25 @@ ok('Live settings cannot be blanked',S({action:'store_settings',save:'store',fla
 r=order({expect:tot,env:'production'}); ok('Live order: store key, customer and shop both emailed',r.ok&&!r.test&&last(Q.pays).env==='production'&&last(Q.calls).t===T&&last(H.mails).to==='buyer@example.com'&&!/TEST/.test(last(H.mails).subject),r);
 r=S({action:'store_ship',env:'production',no:r.order.no,carrier:'UPS',tracking:'1Z'}); ok('Shipped email with tracking',r.mailed&&/UPS 1Z/.test(last(H.mails).body));
 delete H.props.SHOP_TOKEN_PRODUCTION; ok('Live never falls back to another key',P({action:'shop_quote',items:bag}).error==='closed'&&order({expect:tot,env:'production'}).error==='closed');
+
+// ---- customers: email and one-time code
+H.props.SHOP_ENV='sandbox'; const wipe=()=>Object.keys(H.cache).forEach(x=>/^rl_/.test(x)&&delete H.cache[x]), ask=e=>{ wipe(); const c=P({action:'shop_code',email:e}); return [c,(last(H.mails).subject.match(/\d{6}$/)||[])[0]]; };
+let [c1,code]=ask(' Buyer@Example.com ');
+ok('The code goes to that email only, never into the answer',c1.ok&&last(H.mails).to==='buyer@example.com'&&!JSON.stringify(c1).includes(code)&&!JSON.stringify(H.cache).includes(code));
+const m0=H.mails.length; for(const x of ['x','5635550100','a@b.co,c@d.co','a@b.co;c@d.co','<a@b.co>','',null]) ok('Email refused: '+x,(wipe(),P({action:'shop_code',email:x}).error==='email')); ok('and nothing was sent',H.mails.length===m0);
+ok('Wrong code',P({action:'shop_login',email:'buyer@example.com',code:code==='000000'?'111111':'000000'}).error==='code');
+ok('Right code, wrong email',P({action:'shop_login',email:'other@example.com',code}).error==='expired');
+let me=P({action:'shop_login',email:'BUYER@example.com',code}); ok('Right code logs in',me.ok&&/^c[a-f0-9]{16}\.[a-f0-9]{64}$/.test(me.cust),me);
+ok('The code works once',P({action:'shop_login',email:'buyer@example.com',code}).error==='expired');
+ok('Guest orders with this email are listed without address, phone, name or receipt',me.orders.length>0&&me.orders.every(o=>!o.to&&!o.receipt)&&!/5635550100|Main St|Test Person/.test(JSON.stringify(me)),me.orders[0]);
+ok('Only a hash of the session is stored',!JSON.stringify(H.sheets['Store Customers'].rows).includes(me.cust.split('.')[1]));
+[c1,code]=ask('try@example.com'); wipe(); for(let i=0;i<5;i++) P({action:'shop_login',email:'try@example.com',code:String((+code+1+i)%1e6).padStart(6,'0')}); ok('Five wrong tries lock it, even for the right code',P({action:'shop_login',email:'try@example.com',code}).error==='tries');
+wipe(); ok('Too many codes to one email',[1,2,3,4].map(()=>P({action:'shop_code',email:'many@example.com'}).ok).join()==='true,true,true,false');
+wipe(); H.quota=30; ok('Codes stop before they use up the emails orders and billing need',P({action:'shop_code',email:'q@example.com'}).error==='mail'); H.quota=100;
+r=order({expect:tot,cust:me.cust,email:'someone@else.com'}); const mine=P({action:'shop_me',cust:me.cust}); ok('Order while logged in: account email, full details, address remembered',r.ok&&r.order.email==='buyer@example.com'&&mine.orders[0].no===r.order.no&&/1 Main St/.test(mine.orders[0].to)&&mine.me.to.zip==='52001'&&mine.me.phone==='5635550100',mine);
+[c1,code]=ask('other@example.com'); const other=P({action:'shop_login',email:'other@example.com',code}); ok('Another customer sees none of it',other.ok&&other.orders.length===0&&!other.me.to,other);
+ok('A made-up or swapped session is refused',[me.cust.split('.')[0]+'.'+other.cust.split('.')[1],me.cust.slice(0,-1)+'x','',null].every(x=>P({action:'shop_me',cust:x}).error==='signin'));
+r=order({expect:tot,cust:'c0.bad'}); ok('A dead session still checks out as a guest',r.ok);
+P({action:'shop_logout',cust:me.cust}); ok('Log out ends it',P({action:'shop_me',cust:me.cust}).error==='signin'&&P({action:'shop_me',cust:other.cust}).ok);
+H.props.SHOP_ENV='production'; ok('Test accounts do not carry over to live',P({action:'shop_me',cust:other.cust}).error==='signin'); H.props.SHOP_ENV='sandbox';
 console.log(`${n-bad} of ${n} passed`); process.exit(bad?1:0);

@@ -113,6 +113,7 @@ Key reminders:
 - Prices and stock are read by the server from `demo/backwater/rack/catalog.json`, never from the browser. Card entry is Square's own form. One order key per attempt, so a retry never charges twice. Gift cards and the Hat Club are refused at checkout (no code delivery or monthly plan yet).
 - Test mode (Square sandbox, Riverbend's sandbox key unless the store saves its own) is the default. Live needs the store's own key, shipping, sales tax (or "Do not charge"), the order email, and the owner typing GO LIVE. Live never falls back to another key.
 - Orders: "Store Orders" tab of the Riverbend Leads sheet and Square (SHIPMENT). Clothing is not sent to Ninja POD automatically; refunds are done in Square.
+- Customer accounts: email plus a 6-digit code (Ray, Dec 29, 2026: email, so texting costs nothing), `rack/js/account.js`, `shop_code/login/me/logout`, "Store Customers" tab. Codes stop when 30 of Google's daily emails are left (kept for orders and billing). Guest orders show in an account without name, address, phone or receipt, because a guest can mistype an email.
 - Tests: node tools/billing_tests/shop_test.js
 
 ## Hearth platform integration (required on every customer website)

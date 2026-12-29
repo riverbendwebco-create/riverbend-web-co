@@ -22,7 +22,7 @@ function load(){
       newBlob:(b,t,n)=>{ const o={b,t,n,getDataAsString:()=>Buffer.from(b).toString(),getContentType:()=>t,getBytes:()=>Array.from(Buffer.from(b)),setName(x){o.n=x;return o},copyBlob(){return o},getName:()=>o.n,
         getAs:(m)=>{ H.lastPdfHtml=String(b); const pdf={pdf:true,n:o.n,setName(x){pdf.n=x;return pdf},copyBlob(){return pdf},getName:()=>pdf.n,getBytes:()=>Array.from(Buffer.from(String(b)))}; return pdf; }}; return o; },
       base64EncodeWebSafe:s=>Buffer.from(String(s)).toString('base64url'), base64DecodeWebSafe:s=>Array.from(Buffer.from(s,'base64url')) },
-    MailApp:{sendEmail:o=>H.mails.push(o)},
+    MailApp:{sendEmail:o=>H.mails.push(o),getRemainingDailyQuota:()=>H.quota??100},
     ContentService:{createTextOutput:t=>({t,setMimeType(){return this},text:t}),MimeType:{JSON:1}},
     DriveApp:(()=>{ const F={getFoldersByName:()=>({hasNext:()=>false}),createFolder:()=>F,createFile:f=>{ H.driveFiles=(H.driveFiles||[]).concat([f.n]); return {getUrl:()=>'https://drive/x'}; },getId:()=>'F'}; return {getFolderById:()=>F,createFolder:()=>F,getFileById:()=>({moveTo(){}})}; })(), SpreadsheetApp:{},
     Session:{getScriptTimeZone:()=>'America/Chicago'},
