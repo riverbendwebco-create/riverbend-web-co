@@ -97,6 +97,11 @@ def cut(job):
     d = nd.distance_transform_edt(np.pad(a > .98, 20, mode='edge'))[20:-20, 20:-20]
     i = nd.distance_transform_edt(d < 2.6, return_distances=False, return_indices=True)
     rgb = c[i[0], i[1]]                                    # edge pixels take the cloth color beside them: no white fringe
+    out = nd.distance_transform_edt(a < .5); near = c[i[0], i[1]]; M = (d >= 2.6).astype(float); W = nd.gaussian_filter(M, 6)
+    soft = np.dstack([nd.gaussian_filter(rgb[..., k] * M, 6) / np.maximum(W, 1e-6) for k in range(3)])      # past the edge the cloth fades on smoothly
+    soft = np.where(W[..., None] > .02, soft, np.dstack([nd.gaussian_filter(near[..., k], 8) for k in range(3)]))
+    row = np.maximum.accumulate(a > .5, 1) & np.maximum.accumulate((a > .5)[:, ::-1], 1)[:, ::-1]; row[:300] = False      # between sleeve and body: a soft crease
+    soft *= 1 - .3 * (row * np.clip(out / 5, 0, 1))[..., None]; k = np.clip(out / 2, 0, 1)[..., None]; rgb = rgb * (1 - k) + soft * k
     im = Image.fromarray(np.dstack([rgb, a * 255]).round().clip(0, 255).astype('uint8'), 'RGBA')
     im.save(OUT + n + '.webp', quality=86, method=5, exact=True)
     im.resize((448, 448), Image.LANCZOS).save(OUT + n + '-s.webp', quality=80, method=5, exact=True)
