@@ -93,6 +93,14 @@ def footer():
 
 def shell(head, main, path, body='', extra=''):
     top, dialogs = header(path)
+    # what iMessage, Facebook and others show when a link is shared
+    head += '\n<meta property="og:site_name" content="Backwater Hat Co.">'
+    if 'og:description' not in head:
+        d = re.search(r'<meta name="description" content="([^"]*)"', head)
+        if d: head += f'\n<meta property="og:description" content="{d[1]}">'
+    if 'og:image' not in head:
+        head += f'\n<meta property="og:image" content="https://riverbendwebco.com{R}img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Backwater Hat Co. Country inspired. Veteran owned.">'
+    head += '\n<meta name="twitter:card" content="summary_large_image">'
     return f'''<!doctype html><html lang="en" data-store="{NEW}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B0B0B">
 {head}
 <link rel="icon" href="{OLD}media/circle-logo.png"><link rel="preload" as="font" type="font/woff2" href="{R}fonts/barlow-condensed-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{R}fonts/manrope-latin-wght-normal.woff2" crossorigin>{extra}
