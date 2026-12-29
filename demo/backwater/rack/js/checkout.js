@@ -1,8 +1,7 @@
 // Checkout. The browser sends which variants and how many; the server (shop_* in apps-script/backend.js)
 // decides every price, shipping, tax and the total. The card form is Square's own.
 import { $, el, money, catalog, bag, describe, link, thumb } from './shell.js';
-const API = 'https://script.google.com/macros/s/AKfycbwkosfcFSHGXy8EUaAFZ7Q-SFDFllV_k4n8qBABRxoj2hv59RspTU9APLQabwP_ohaW/exec';
-const call = b => fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) }).then(r => r.json()).catch(() => ({ ok: false, error: 'network' }));
+import { call, token, me, paint } from './account.js';
 const F = $('#pay'), btn = $('#paybtn'), SAY = {
   closed: 'Checkout is not open yet. Your bag is saved in this browser.', network: 'We lost the connection before getting an answer. Press the button to check your order. You will not be charged twice.', busy: 'Too many tries. Please wait a few minutes.',
   declined: 'Your card was declined and was not charged. Check the details or try another card.', card: 'Check your card details.', name: 'Add your full name.', email: 'Check your email address.', phone: 'Check your phone number, or leave it empty.', address: 'Check your shipping address.',
@@ -56,7 +55,7 @@ async function pay() {
     const [first, ...rest] = v('name').split(/\s+/), who = { givenName: first, familyName: rest.join(' ') || first, email: v('email'), addressLines: [v('line1'), v('line2')].filter(Boolean), city: v('city'), state: v('state'), countryCode: 'US', postalCode: v('zip').slice(0, 5) };
     const t = await card.tokenize({ amount: (Q.total / 100).toFixed(2), currencyCode: 'USD', intent: 'CHARGE', customerInitiated: true, sellerKeyedIn: false, billingContact: who }).catch(() => null);
     if (!t || t.status !== 'OK') return say(SAY.card);
-    wait({ action: 'shop_order', env: Q.env, idem: crypto.randomUUID(), source: t.token, items: items(), expect: Q.total, email: v('email'), phone: v('phone'), to: { name: v('name'), line1: v('line1'), line2: v('line2'), city: v('city'), state: v('state'), zip: v('zip') } });
+    wait({ action: 'shop_order', env: Q.env, idem: crypto.randomUUID(), source: t.token, items: items(), expect: Q.total, email: v('email'), phone: v('phone'), cust: token(), to: { name: v('name'), line1: v('line1'), line2: v('line2'), city: v('city'), state: v('state'), zip: v('zip') } });
   }
   const r = await call(sent);
   if (r.error === 'network' || r.error === 'server') return say(SAY.network);
@@ -77,4 +76,12 @@ F.addEventListener('submit', async e => {
   try { await go; } catch (x) { console.error(x); say(sent ? SAY.network : 'Something went wrong and your card was not charged. Please try again.'); }
   busy = false; paintBtn();
 });
+// Logged in: use the account's email and fill what is still empty with the last address.
+async function known() {
+  const r = await me(), a = r?.me, in_ = !!a; $('#cologin').hidden = in_; $('#coas').hidden = !in_; F.email.readOnly = in_; if (!in_ || sent) return;
+  $('#coas').textContent = `Logged in as ${a.email}. This order will be saved to your account.`; F.email.value = a.email;
+  const had = F.state.value; if (a.phone && !F.phone.value) F.phone.value = a.phone; if (a.to && !F.line1.value) for (const k in a.to) if (F[k]) F[k].value = a.to[k];
+  if (F.state.value !== had) refresh();
+}
+$('#cologin').onclick = () => { $('#account').showModal(); paint(); }; document.addEventListener('login', known); known();
 F.state.addEventListener('change', refresh); document.addEventListener('bag', refresh); refresh();

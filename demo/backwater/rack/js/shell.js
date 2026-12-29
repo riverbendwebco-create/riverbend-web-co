@@ -82,7 +82,7 @@ function open(id) { const d = $(id); if (!d.open) d.showModal(); return d; }
 export function start() {
   const H = $('header.top'), hero = document.body.classList.contains('home'); const solid = () => H.classList.toggle('solid', !hero || scrollY > 40); solid(); addEventListener('scroll', solid, { passive: true });
   count();
-  $('#bagbtn').onclick = () => { open('#bag'); paintBag(); }; for (const b of $$('[data-saved]')) b.onclick = () => { b.closest('dialog')?.close(); open('#saved'); paintSaved(); }; $('#acctbtn').onclick = () => open('#account'); $('#menubtn').onclick = () => open('#menu');
+  $('#bagbtn').onclick = () => { open('#bag'); paintBag(); }; for (const b of $$('[data-saved]')) b.onclick = () => { b.closest('dialog')?.close(); open('#saved'); paintSaved(); }; $('#acctbtn').onclick = () => { open('#account'); import('./account.js').then(m => m.paint()); }; $('#menubtn').onclick = () => open('#menu');
   $('#searchbtn').onclick = () => { open('#search'); catalog(); $('#q').focus(); };
   for (const d of $$('dialog')) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   let n = 0; const go = async () => { const me = ++n, q = $('#q').value.trim(), r = q ? await find(q) : []; if (me !== n) return; $('#hits').replaceChildren(...r.slice(0, 24).map(p => row(p))); $('#nohits').textContent = !q ? 'Try a design, a color or a type, like "pink tee" or "rope hat".' : r.length ? `${r.length} result${r.length === 1 ? '' : 's'}` : `Nothing matches "${q}".`; };
@@ -97,7 +97,7 @@ export function start() {
   // product pages: the store's own picker chooses the variant, the bag keeps it
   const f = $('#addform');
   document.addEventListener('submit', async e => {
-    if (e.target.method === 'dialog' || e.target.closest('#search,#pay')) return; e.preventDefault();
+    if (e.target.method === 'dialog' || e.target.closest('#search,#pay,#account')) return; e.preventDefault();
     if (e.target === f) {
       const { by } = await catalog(), h = decodeURIComponent(location.pathname.replace(/\/(index\.html)?$/, '').split('/').pop()), p = by.get(h), id = +$('#variant_id').value, v = p?.v.find(x => x[0] === id); if (!v) { toast('This color is not available right now'); return; }
       bag.add(p.h, id, Math.max(1, Math.min(99, +f.qty.value || 1))); fly(thumb(p, p.colors[v[1]]), $('.gallery-main') || f); toast(`${p.t} is in your bag`); return;
