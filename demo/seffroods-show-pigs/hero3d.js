@@ -8,6 +8,7 @@ export default async function start(o){
   let lost=null,run=false;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();run=false;if(lost)lost()});
   const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});
   let dpr=Math.min(devicePixelRatio||1,mobile?1.5:2);R.setPixelRatio(dpr);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.setClearColor(0x040305);
+  R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false; /* nothing that casts a shadow moves, so shadows are drawn once */
   const sc=new THREE.Scene();sc.fog=new THREE.FogExp2(0x0a0408,.028);
   const cam=new THREE.PerspectiveCamera(50,1,.1,80);
   const aniso=Math.min(8,R.capabilities.getMaxAnisotropy());
@@ -24,37 +25,76 @@ export default async function start(o){
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,56),floorM);floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-6);sc.add(floor);
   /* hall */
   const dark=new THREE.MeshStandardMaterial({color:0x121014,roughness:.9,metalness:.1}),steel=new THREE.MeshStandardMaterial({color:0x5a5a64,roughness:.42,metalness:.6});
-  const wallM=new THREE.MeshStandardMaterial({color:0x17121a,roughness:.95});
+  /* a small lit room for metal to reflect: dark hall, cool roof lights, warm floor, a little pink from the ring */
+  {const es=new THREE.Scene(),q=(w,h,c,k,x,y,z,rx,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);es.add(m)};
+    q(40,40,0x4a3320,.35,0,-3,0,Math.PI/2);q(40,40,0x0c0a0e,1,0,9,0,Math.PI/2);[-9,-3,3,9].forEach(z=>[-3.4,3.4].forEach(x=>q(1.3,.8,0xfff0dd,9,x,7,z,Math.PI/2)));[-1,1].forEach(d=>{q(40,8,0x15101a,1,d*10,1,0,0,Math.PI/2);q(40,.35,0xff1f8e,1.3,d*9.6,-2.6,0,0,Math.PI/2)});
+    const pm=new THREE.PMREMGenerator(R);sc.environment=pm.fromScene(es,.03).texture;pm.dispose()}
+  const zinc=new THREE.MeshStandardMaterial({color:0xaeb1b8,roughness:.36,metalness:.92,envMapIntensity:.85}),paint=new THREE.MeshStandardMaterial({color:0x2b2b31,roughness:.5,metalness:.35,envMapIntensity:.7}),alu=new THREE.MeshStandardMaterial({color:0x83868d,roughness:.44,metalness:.85,envMapIntensity:.8});
+  [dark,steel].forEach(m=>m.envMapIntensity=.35);
+  /* several shapes joined into one, so a whole panel or lamp is a single draw */
+  const join=L=>{const P=[],N=[],U=[],I=[];let o=0;L.forEach(g=>{const n=g.attributes.position.count,ix=g.index?g.index.array:null;P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);U.push(...g.attributes.uv.array);for(let i=0,m=ix?ix.length:n;i<m;i++)I.push((ix?ix[i]:i)+o);o+=n;g.dispose()});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);return g};
+  const cyl=(r,h,x,y,z,ax,n)=>{const g=new THREE.CylinderGeometry(r,r,h,n||12);if(ax==='x')g.rotateZ(Math.PI/2);if(ax==='z')g.rotateX(Math.PI/2);return g.translate(x,y,z)},cube=(w,h,d,x,y,z)=>new THREE.BoxGeometry(w,h,d).translate(x,y,z);
+  const rb=document.createElement('canvas');rb.width=128;rb.height=4;{const x=rb.getContext('2d'),g=x.createLinearGradient(0,0,128,0);g.addColorStop(0,'#444');g.addColorStop(.62,'#444');g.addColorStop(.7,'#fff');g.addColorStop(.84,'#fff');g.addColorStop(.92,'#444');g.addColorStop(1,'#444');x.fillStyle=g;x.fillRect(0,0,128,4)}
+  const rib=new THREE.CanvasTexture(rb);rib.wrapS=rib.wrapT=THREE.RepeatWrapping;rib.repeat.set(186,1);rib.anisotropy=aniso; /* ribbed barn steel */
+  const wallM=new THREE.MeshStandardMaterial({color:0x1b1520,roughness:.9,metalness:.05,bumpMap:rib,bumpScale:3,envMapIntensity:.25});
   [[-8,0,-6,Math.PI/2],[8,0,-6,-Math.PI/2]].forEach(p=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(56,10),wallM);w.position.set(p[0],5,p[2]);w.rotation.y=p[3];sc.add(w)});
   const back=new THREE.Mesh(new THREE.PlaneGeometry(16,10),wallM);back.position.set(0,5,-27);sc.add(back);
   const ceil=new THREE.Mesh(new THREE.PlaneGeometry(16,56),new THREE.MeshStandardMaterial({color:0x0b090c,roughness:1}));ceil.rotation.x=Math.PI/2;ceil.position.set(0,9.6,-6);sc.add(ceil);
   const box=(w,h,d,m,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);sc.add(b);return b};
   for(let z=14;z>-27;z-=5){box(16,.28,.22,steel,0,8.6,z);box(.22,1.3,.22,dark,-3,9,z);box(.22,1.3,.22,dark,3,9,z);const d1=box(8.6,.14,.14,steel,-4,9.0,z);d1.rotation.z=.2;const d2=box(8.6,.14,.14,steel,4,9.0,z);d2.rotation.z=-.2}
   [-6,-3,0,3,6].forEach(x=>box(.2,.3,56,steel,x,8.9,-6));
-  /* arena fence: corridor of metal livestock panels, with pink LED base strip */
+  /* show ring: separate steel livestock panels. Each one is a rounded tube frame with evenly sized rails that end in the frame,
+     a middle upright, feet and hinge pins, and the next panel starts where it stops. Nothing runs past an end post. */
   const pinkEm=new THREE.MeshStandardMaterial({color:0xff1f8e,emissive:0xff1f8e,emissiveIntensity:0,roughness:.4});
-  const rail=new THREE.CylinderGeometry(.035,.035,1,10),post=new THREE.CylinderGeometry(.05,.05,1.55,10),FX=4.3,Z0=11,Z1=-26,LEN=Z0-Z1;
-  [-1,1].forEach(sd=>{[.32,.7,1.08,1.46].forEach(y=>{const m=new THREE.Mesh(rail,steel);m.scale.y=LEN;m.rotation.x=Math.PI/2;m.position.set(sd*FX,y,(Z0+Z1)/2);sc.add(m)});
-    const ps=new THREE.InstancedMesh(post,steel,Math.floor(LEN/2.4)+1),mm=new THREE.Matrix4();for(let i=0;i<ps.count;i++){mm.setPosition(sd*FX,.78,Z0-i*2.4);ps.setMatrixAt(i,mm)}sc.add(ps);
-    box(.06,.06,LEN,pinkEm,sd*(FX-.07),.09,(Z0+Z1)/2)});
+  const FX=4.3,Z0=11,PL=3,GAP=.075,PN=12,PH=1.42,FT=.12;
+  function panel(L){const rf=.0255,rr=.0185,rad=.13,a=-L/2+rf,b=L/2-rf,y0=FT+rf,y1=PH-rf,c=new THREE.CurvePath(),v=(x,y)=>new THREE.Vector3(x,y,0),ln=(p,q)=>c.add(new THREE.LineCurve3(p,q)),bend=(p,m,q)=>c.add(new THREE.QuadraticBezierCurve3(p,m,q));
+    ln(v(a+rad,y0),v(b-rad,y0));bend(v(b-rad,y0),v(b,y0),v(b,y0+rad));ln(v(b,y0+rad),v(b,y1-rad));bend(v(b,y1-rad),v(b,y1),v(b-rad,y1));ln(v(b-rad,y1),v(a+rad,y1));bend(v(a+rad,y1),v(a,y1),v(a,y1-rad));ln(v(a,y1-rad),v(a,y0+rad));bend(v(a,y0+rad),v(a,y0),v(a+rad,y0));
+    const G=[new THREE.TubeGeometry(c,mobile?72:120,rf,mobile?8:12,true)];
+    for(let i=1;i<=4;i++)G.push(cyl(rr,b-a,0,LP(y0,y1,i/5),0,'x')); /* four rails, the same tube, cut to the frame */
+    G.push(cyl(rr,y1-y0,0,(y0+y1)/2,.034)); /* middle upright sits just behind the rails */
+    [a,b].forEach(x=>{G.push(cyl(rf*1.04,FT+rad,x,(FT+rad)/2,0));G.push(cube(.1,.012,.2,x,.006,0));[.42,1.12].forEach(y=>G.push(cyl(rf*1.35,.07,x,y,0)))});
+    return join(G)}
+  const runs=[];for(let i=0;i<PN;i++)[-1,1].forEach(sd=>runs.push([sd*FX,Z0-PL/2-i*(PL+GAP),Math.PI/2]));
+  const Zend=Z0-PN*(PL+GAP)+GAP,bw=(2*FX-.16-2*GAP)/3;
+  const place=(g,m,L)=>{const im=new THREE.InstancedMesh(g,m,L.length),o=new THREE.Object3D();L.forEach((p,i)=>{o.position.set(p[0],p[3]||0,p[1]);o.rotation.set(0,p[2],0);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=im.receiveShadow=true;im.frustumCulled=false;sc.add(im);return im};
+  const ends=[-1,0,1].map(k=>[k*(bw+GAP),Zend-.04,0]);place(panel(PL),zinc,runs);place(panel(bw),zinc,ends);
+  const pins=[];for(let i=0;i<=PN;i++)[-1,1].forEach(sd=>pins.push([sd*FX,Z0+GAP/2-i*(PL+GAP),0]));place(join([cyl(.011,.2,0,.42,0),cyl(.011,.2,0,1.12,0),cyl(.02,.03,0,.53,0),cyl(.02,.03,0,1.23,0)]),alu,pins);
+  /* slim pink light clipped under each panel's bottom tube, shorter than the panel */
+  const led=L=>cyl(.011,L-.42,0,FT-.012,.012,'x',8);[[led(PL),runs],[led(bw),ends]].forEach(q=>{const m=place(q[0],pinkEm,q[1]);m.castShadow=m.receiveShadow=false});
   /* entrance gate frame */
   [-1,1].forEach(sd=>box(.22,3.4,.22,dark,sd*3.2,1.7,10));box(6.9,.26,.26,dark,0,3.4,10);box(6.2,.05,.05,pinkEm,0,3.22,10);
-  /* industrial fixtures + light cones */
-  const gradC=document.createElement('canvas');gradC.width=4;gradC.height=256;{const x=gradC.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#fff');g.addColorStop(.35,'#555');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,4,256)}
-  const gradT=new THREE.CanvasTexture(gradC),fix=[];
-  [7,-1,-9,-17].forEach((z,i)=>[-3.4,3.4].forEach(x=>{
-    const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.5,.12,.35),new THREE.MeshBasicMaterial({color:0xfff2e0,toneMapped:false}));lamp.position.set(x,7.9,z);sc.add(lamp);
-    const sp=new THREE.SpotLight(0xffe9d2,0,22,.5,.85,1.6);sp.position.set(x,7.8,z);sp.target.position.set(x*.5,0,z);sc.add(sp,sp.target);
-    const cm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{op:{value:0},col:{value:new THREE.Color(0xffe4cc)}},vertexShader:'varying vec3 vN;varying vec3 vW;varying float vV;void main(){vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vV=uv.y;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:'uniform float op;uniform vec3 col;varying vec3 vN;varying vec3 vW;varying float vV;void main(){float f=abs(dot(normalize(vN),normalize(cameraPosition-vW)));float a=pow(f,2.4)*pow(vV,1.7)*op;gl_FragColor=vec4(col*a,a);}'});
-    const cone=new THREE.Mesh(new THREE.ConeGeometry(2.7,7.4,28,1,true),cm);cone.position.set(x,4.1,z);sc.add(cone);fix.push({sp,cm,lamp,i})}));
+  /* roof lights. Two kinds, both hung from the steel: floodlights on yokes, turned toward the banners, and round high-bays over the ring.
+     Every beam starts at its own lens and leaves in the direction the lamp is facing. */
+  const BZ=[5,-3,-12,-20],FZ=[3.7,-4.35,-13.3,-21.3],LX=3.6,LY=6.05,LS=1.42,fix=[];
+  const lensC=document.createElement('canvas');lensC.width=192;lensC.height=128;{const x=lensC.getContext('2d');x.fillStyle='#8d857a';x.fillRect(0,0,192,128);for(let i=0;i<6;i++)for(let j=0;j<4;j++){const cx=16+i*32,cy=16+j*32,g=x.createRadialGradient(cx,cy,1,cx,cy,15);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#fff3df');g.addColorStop(1,'#a89a86');x.fillStyle=g;x.beginPath();x.arc(cx,cy,14,0,7);x.fill()}}
+  const lensT=tex(lensC),bayC=document.createElement('canvas');bayC.width=bayC.height=160;{const x=bayC.getContext('2d');x.fillStyle='#8d857a';x.fillRect(0,0,160,160);for(const [n,q] of [[1,0],[8,30],[16,60]])for(let i=0;i<n;i++){const a=i/n*6.283,cx=80+Math.cos(a)*q,cy=80+Math.sin(a)*q,g=x.createRadialGradient(cx,cy,1,cx,cy,11);g.addColorStop(0,'#fff');g.addColorStop(.5,'#fff3df');g.addColorStop(1,'rgba(168,154,134,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,11,0,7);x.fill()}}
+  const bayT=tex(bayC),W0=.62,H0=.42;
+  /* floodlight, lens facing +z */
+  const fins=[];for(let i=0;i<11;i++)fins.push(cube(.012,H0-.07,.085,-W0/2+.06+i*(W0-.12)/10,0,-.115));
+  const floodBody=join([cube(W0,H0,.1,0,0,-.03),cube(W0-.06,H0-.05,.02,0,0,-.078),...fins,cube(.2,.13,.07,0,0,-.17),cube(W0+.03,.028,.05,0,H0/2+.002,.035),cube(W0+.03,.028,.05,0,-H0/2-.002,.035),cube(.028,H0+.03,.05,-W0/2-.002,0,.035),cube(.028,H0+.03,.05,W0/2+.002,0,.035),cube(W0+.03,.012,.13,0,H0/2+.02,.1)]);
+  const yoke=join([cube(.014,.4,.05,-W0/2-.045,.18,0),cube(.014,.4,.05,W0/2+.045,.18,0),cube(W0+.104,.014,.05,0,.385,0),cyl(.03,.03,-W0/2-.055,0,0,'x'),cyl(.03,.03,W0/2+.055,0,0,'x'),cyl(.016,.16,0,.46,0),cube(.09,.07,.09,0,.55,0),cyl(.055,.07,0,.62,0,'x')]);
+  const bayBody=join([cyl(.27,.07,0,0,0,'y',36),cyl(.2,.05,0,.06,0,'y',30),cyl(.1,.12,0,.14,0,'y',20),...Array.from({length:18},(_,i)=>cube(.012,.1,.1,.2,.085,0).rotateY(i/18*6.283)),new THREE.TorusGeometry(.262,.014,8,40).rotateX(Math.PI/2).translate(0,-.036,0),new THREE.TorusGeometry(.035,.007,6,16).translate(0,.23,0),cyl(.006,1.75,0,1.12,0,'y',6)]);
+  const glow=(m)=>new THREE.MeshBasicMaterial({map:m,toneMapped:false,color:0x111111});
+  /* lighting rail each side: a steel pipe hung from the roof on drop rods, with the power cable tied along it */
+  const drops=[];for(let z=10;z>-26;z-=5)drops.push(cyl(.012,1.55,0,LY+.88+.78,z,'y',6),cube(.07,.1,.07,0,LY+.9,z));
+  const pipe=join([cyl(.03,37,0,LY+.88,-7.5,'z',14),cyl(.011,37,.036,LY+.9,-7.5,'z',6),...drops]);[-1,1].forEach(sd=>{const m=new THREE.Mesh(pipe,alu);m.position.x=sd*LX;sc.add(m)});
+  FZ.forEach((z,i)=>{[-1,1].forEach(sd=>{
+      const g=new THREE.Group(),aim=new THREE.Vector3(sd*6.9,4.15,BZ[i]);g.position.set(sd*LX,LY,z);g.scale.setScalar(LS);
+      /* the yoke hangs straight down and only turns; the lamp tilts inside it */
+      const d=aim.clone().sub(g.position),yaw=Math.atan2(d.x,d.z),pitch=Math.atan2(-d.y,Math.hypot(d.x,d.z));g.rotation.y=yaw;
+      const yk=new THREE.Mesh(yoke,alu),head=new THREE.Group();head.rotation.x=pitch;const bd=new THREE.Mesh(floodBody,paint),lm=glow(lensT),ln=new THREE.Mesh(new THREE.PlaneGeometry(W0-.03,H0-.03),lm);ln.position.z=.024;head.add(bd,ln);g.add(yk,head);sc.add(g);
+      const sp=new THREE.SpotLight(0xffead2,0,15,.46,.7,1.7);sp.position.copy(g.position).addScaledVector(d.clone().normalize(),.16);sp.target.position.copy(aim);sp.castShadow=!mobile;sp.shadow.mapSize.set(1024,1024);sp.shadow.camera.near=.4;sp.shadow.camera.far=14;sp.shadow.bias=-.0006;sp.shadow.normalBias=.02;sp.shadow.radius=3;sc.add(sp,sp.target);fix.push({sp,lm,i,k:175})});
+    const b=new THREE.Group(),bm2=glow(bayT),dsk=new THREE.Mesh(new THREE.CircleGeometry(.25,40),bm2);dsk.rotation.x=Math.PI/2;dsk.position.y=-.037;b.add(new THREE.Mesh(bayBody,paint),dsk);b.scale.setScalar(1.25);b.position.set(0,6.9,z-1.2);sc.add(b);
+    const sp=new THREE.SpotLight(0xfff0dc,0,17,.72,.9,1.5);sp.position.set(0,6.83,z-1.2);sp.target.position.set(0,0,z-1.2);sp.castShadow=i<2&&!mobile;sp.shadow.mapSize.set(1024,1024);sp.shadow.camera.near=.5;sp.shadow.camera.far=10;sp.shadow.bias=-.0006;sp.shadow.normalBias=.02;sp.shadow.radius=4;sc.add(sp,sp.target);fix.push({sp,lm:bm2,i,k:250})});
   /* pink accent points */
-  const pts=[];[8,0,-8,-16].forEach(z=>[-1,1].forEach(sd=>{const p=new THREE.PointLight(0xff1f8e,0,9,1.7);p.position.set(sd*3.6,1.1,z);sc.add(p);pts.push(p)}));
-  const hemi=new THREE.HemisphereLight(0x3a2030,0x120a0c,.0);sc.add(hemi);
+  const pts=[];[4,-13].forEach(z=>[-1,1].forEach(sd=>{const p=new THREE.PointLight(0xff1f8e,0,11,1.5);p.position.set(sd*3.9,.35,z);sc.add(p);pts.push(p)}));
+  const hemi=new THREE.HemisphereLight(0x4a3a48,0x2c1d16,.0);sc.add(hemi);
   /* banners (original logo on black fabric with pink edge) */
   const bc=document.createElement('canvas');bc.width=512;bc.height=1152;{const x=bc.getContext('2d');x.fillStyle='#0b0a0c';x.fillRect(0,0,512,1152);const g=x.createLinearGradient(0,0,0,1152);g.addColorStop(0,'rgba(255,31,142,.25)');g.addColorStop(1,'rgba(255,31,142,0)');x.fillStyle=g;x.fillRect(0,0,512,1152);
     x.strokeStyle='#ff1f8e';x.lineWidth=10;x.strokeRect(10,10,492,1132);const s=410/logoImg.width;x.drawImage(logoImg,51,300,logoImg.width*s,logoImg.height*s)}
-  const bt=tex(bc),bm=new THREE.MeshStandardMaterial({map:bt,emissiveMap:bt,emissive:0xffffff,emissiveIntensity:0,roughness:.85,side:THREE.DoubleSide});
-  [[6.9,5],[6.9,-3],[6.9,-12],[6.9,-20]].forEach(([x,z])=>[-1,1].forEach(sd=>{const b=new THREE.Mesh(new THREE.PlaneGeometry(1.5,3.4),bm);b.position.set(sd*x,4.3,z);b.rotation.y=-sd*Math.PI/2;sc.add(b);box(.04,.04,1.7,steel,sd*(x-.02),6.05,z)}));
+  const bt=tex(bc),bm=new THREE.MeshLambertMaterial({map:bt,emissiveMap:bt,emissive:0xffffff,emissiveIntensity:0,side:THREE.DoubleSide,toneMapped:false,color:new THREE.Color(.6,.6,.6)}) /* cloth: no shine, so the logo keeps its own black, pink and white */;
+  [[6.9,5],[6.9,-3],[6.9,-12],[6.9,-20]].forEach(([x,z])=>[-1,1].forEach(sd=>{const b=new THREE.Mesh(new THREE.PlaneGeometry(1.5,3.4),bm);b.position.set(sd*x,4.3,z);b.rotation.y=-sd*Math.PI/2;sc.add(b);box(.04,.04,1.7,steel,sd*(x-.02),6.05,z);b.receiveShadow=true}));
+  floor.receiveShadow=true;sc.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.material===dark)o.castShadow=true});
   /* THE LOGO: extruded original contours + original art on the front face */
   const LH=4.2,K=LH/shapes.h,toV=p=>new THREE.Vector2(p[0]*K-shapes.w*K/2,-(p[1]*K-shapes.h*K/2));
   const inside=(pt,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){if(((poly[i][1]>pt[1])!==(poly[j][1]>pt[1]))&&pt[0]<(poly[j][0]-poly[i][0])*(pt[1]-poly[i][1])/(poly[j][1]-poly[i][1])+poly[i][0])c=!c}return c};
@@ -80,14 +120,15 @@ export default async function start(o){
   const dc=document.createElement('canvas');dc.width=dc.height=32;{const x=dc.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32)}
   const dust=new THREE.Points(pg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(dc),size:.11,transparent:true,opacity:0,depthWrite:false,color:0xffd9ec,blending:THREE.AdditiveBlending,sizeAttenuation:true}));sc.add(dust);
   /* ---- state ---- */
+  R.shadowMap.needsUpdate=true;
   let W=1,H=1,px=0,py=0,pxs=0,pys=0;
   function size(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;if(w===W&&h===H)return;W=w;H=h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?64:w/h<1.2?56:48;cam.updateProjectionMatrix()}
   function frame_(t,s){
     const tl=t;if(o.calm)t=3.6;const te=Math.max(o.calm?tl*2:t,Math.min(1,s*6)*4),e=x=>x*x*(3-2*x);
     /* lights come on in sequence */
-    fix.forEach(f=>{const k=SM(.5+f.i*.22,1.7+f.i*.22,te);f.sp.intensity=k*260;f.cm.uniforms.op.value=k*.5;f.lamp.material.color.setScalar(.15+.85*k)});
-    const pk=SM(1.2,2.7,te);pts.forEach(p=>p.intensity=pk*55);pinkEm.emissiveIntensity=pk*1.5;bm.emissiveIntensity=SM(1.4,2.9,te)*.55;hemi.intensity=.18+.5*SM(.4,2.4,te);
-    dust.material.opacity=SM(.9,2.6,te)*.55;fog_(te);
+    fix.forEach(f=>{const k=SM(.5+f.i*.22,1.7+f.i*.22,te);f.sp.intensity=k*f.k;f.lm.color.setScalar(.05+1.05*k)});sc.environment&&(zinc.envMapIntensity=.12+.75*SM(.4,2.2,te));alu.envMapIntensity=paint.envMapIntensity=zinc.envMapIntensity;
+    const pk=SM(1.2,2.7,te);pts.forEach(p=>p.intensity=pk*8);pinkEm.emissiveIntensity=pk*1.25;bm.emissiveIntensity=.02+SM(1.4,2.9,te)*.14;hemi.intensity=.18+2.3*SM(.4,2.4,te);
+    dust.material.opacity=SM(.9,2.6,te)*.3;fog_(te);
     /* logo: edges first, then sweep, then full colour */
     const edgeK=SM(1.6,2.4,te),sweepT=SM(2.35,3.4,te),fullK=SM(2.7,3.5,te);
     pigM.emissiveIntensity=.12+.25*edgeK;rim.intensity=edgeK*30;logoSp.intensity=SM(2.2,3.4,te)*300;pool.material.opacity=SM(2.2,3.6,te)*.55;

@@ -293,7 +293,7 @@ function entryPage(){
 function framesHero(old){
   var cv=old.cloneNode(false);cv.removeAttribute('style');old.parentNode.replaceChild(cv,old);
   var g=cv.getContext('2d'),NI=72,NS=40,END=3.6,im={},t=0,S=0,run=false,last=0,stall=0,sk=innerWidth/innerHeight<.9?'t':'w';
-  function url(k){return B+'img/hero/'+sk+'-'+k[0]+('00'+k.slice(1)).slice(-3)+'.webp'}
+  function url(k){return B+'img/hero/'+sk+'-'+k[0]+('00'+k.slice(1)).slice(-3)+'.webp'+(SFP.data.indexOf('?')>0?'?'+SFP.data.split('?')[1]:'')}
   function get(k){return im[k]||(im[k]=new Promise(function(ok,no){var i=new Image();i.onload=function(){im[k].img=i;ok(i)};i.onerror=function(){im[k].bad=true;no(new Error('frame'))};i.src=url(k)}))}
   function has(k){return im[k]&&im[k].img}
   function near(p,i){for(;i>=0;i--)if(has(p+i))return has(p+i);return null}
