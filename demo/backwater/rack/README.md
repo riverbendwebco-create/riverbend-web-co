@@ -3,7 +3,7 @@
 Route: `/demo/backwater/` (noindex). The store as first imported is kept in `tools/backwater_source/` and is what the pages are built from: edit words, prices and stock there. Ordering is off: the bag lives in the shopper's browser and never creates an order.
 
 ## How it is built
-1. `python3 tools/build_backwater_rack.py` reads `tools/backwater_source/` and `media/products/` and writes `catalog.json`, `about.json`, `cut/v2/` (garment cutouts), `shape/v2/` (one mesh per garment outline) and `h/v2/` (hat cutouts). Only what is missing is made; delete `cut/v2/made.json`, `shape/v2/shapes.json` or `h/v2/hats.json` to make that part again.
+1. `python3 tools/build_backwater_rack.py` reads `tools/backwater_source/` and `media/products/` and writes `catalog.json`, `about.json`, `cut/v2/` (garment cutouts), `shape/v3/` (one mesh per garment outline) and `h/v2/` (hat cutouts). Only what is missing is made; delete `cut/v2/made.json`, `shape/v2/shapes.json` or `h/v2/hats.json` to make that part again.
 2. `node tools/backwater_renders/render.js` makes the hero and collection pictures in `img/` and the positions of the hero links (`spots/`).
 3. `python3 tools/build_backwater_site.py` writes all 136 pages in `demo/backwater/`, plus `js/store.js`.
 
@@ -25,6 +25,7 @@ Never hand edit an output. `media/` holds the original photos and is only read.
 ## Assets still needed
 - Photos of 2,000 px or more, or print files. The largest today is 900 px, which limits zoom.
 - Full length photos for the garments that are cropped too tightly to hang (North Face men's jacket, crop hoodies, shorts, both sweatpants, baby piece). They show as photos in the grid.
+- The tops of both hoodies (SS4500 and 1567), front and back. The photos cut the hood off, so `crown()` in tools/backwater_shapes.py closes it with a low rounded top made from the same cloth.
 - Photos of the Show Me Your Rack sweatshirt in White and Grey Heather. The store uses its orange photo for all three.
 - Photos of the Fishing Club dark tee in white.
 - Back and side photos for the hats that only have a front.
