@@ -31,4 +31,4 @@ Photos per section: hero mockup, van drive.webp, procedural 3D house, house.webp
 - `js/walk.js`: at each window the clean plate is shown only where the blade has been. The blade path is worked out in metres on that window and projected with that shot's camera, so blade and clean edge always match, forward or backward. Windows 1 and 3 use straight pulls, window 2 one unbroken path. If a frame has not loaded the nearest one is shown.
 - Raise `V` in js/walk.js and the `?v=` numbers in index.html after changing any frame.
 - The property is a 3D scene and is labeled that way. Reduced motion gets a still picture.
-- Section joins now melt into each other (mask on .walk and .svc). Page length on a laptop is about 7.4 screens (7.1 before) with three windows in place of two.
+- Section joins now melt into each other (mask on .walk and .svc). Page length on a laptop is about 7.5 screens (7.1 before) with three windows in place of two.
