@@ -74,6 +74,13 @@ if __name__=='__main__':
     st=lambda i:[0]*PATH[i][0]+[1]*(3-PATH[i][0])
     if WHAT.startswith('test:'):
         for i in map(int,WHAT[5:].split(',')): shot(PATH[i][1],st(i),f'{OUT}/t{i:03d}.png',[k//2 for k in SIZE],12)
+    if WHAT=='depth':   # how far every point is from the camera, one small map per frame, for the page to move between frames (js/walk.js)
+        import cv2; dw,dh=(160,90) if WIDE else (90,180); m,n=H.nt('depth'); m.cycles.emission_sampling='NONE'; L=n.links.new; o=H.N(n,'OutputMaterial'); e=H.N(n,'Emission'); c=H.N(n,'CameraData'); q=H.N(n,'CombineXYZ'); [L(c.outputs['View Z Depth'],q.inputs[k]) for k in range(3)]; L(q.outputs[0],e.inputs[0]); L(e.outputs[0],o.inputs[0]); [me.materials.__setitem__(k,m) for me in bpy.data.meshes for k in range(len(me.materials))]; S.world=None
+        H.cycles(S,dw,dh,1); cy=S.cycles; cy.use_adaptive_sampling=False; cy.use_denoising=False; cy.max_bounces=0; cy.pixel_filter_type='BOX'; cy.filter_width=.01; S.render.image_settings.file_format='OPEN_EXR'; S.render.image_settings.color_depth='32'; S.view_settings.view_transform='Raw'; S.view_settings.look='None'; S.view_settings.exposure=0; cams=[]
+        for i,(_,v) in enumerate(PATH):
+            H.aim(cam,v[:3],v[3:6],v[6]); S.view_settings.exposure=0; bpy.context.view_layer.update(); r=cam.matrix_world.to_quaternion(); cams.append([round(float(k),5) for k in (*v[:3],r.x,r.y,r.z,r.w,math.tan(math.radians(v[6])/2))]); f=f'{OUT}/z{i:03d}.exr'
+            if not os.path.exists(f): t=time.time(); S.render.filepath=f; bpy.ops.render.render(write_still=True); print('z',i,round(time.time()-t,1),flush=True)
+        json.dump(cams,open(f'{OUT}/cams.json','w')); sys.exit()
     if WHAT=='card': shot(np.array([-2.2,-11.6,1.75,.6,0,2.0,41,.82]),[0,0,0],f'{OUT}/card.png',(1500,1000),14)   # clean house for the services card
     if WHAT in('plates','all'):
         for i in range(3):
