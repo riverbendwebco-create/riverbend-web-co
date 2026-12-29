@@ -30,7 +30,7 @@ picker=f'''<section class="picker" id="picker" aria-labelledby="pkq">
 '''
 stage='''<div class="hstage" id="hstage" hidden>
 <div class="hpin" id="hpin">
-  <div class="hstack" id="hstack"><img class="hm up" alt="" aria-hidden="true"><img class="hm dn" alt="" aria-hidden="true"><img id="hlot" alt="The empty building site with a level base" width="1672" height="941"><canvas id="hcv" aria-hidden="true"></canvas><img id="hdone" alt="" width="1672" height="941"></div>
+  <img class="hbg" id="hbg" alt="" aria-hidden="true"><div class="hstack" id="hstack"><img id="hlot" alt="The empty building site with a level base" width="1672" height="941"><canvas id="hcv" aria-hidden="true"></canvas><img id="hdone" alt="" width="1672" height="941"></div>
   <div class="hshade"></div>
   <aside class="hstep" id="hstep" aria-live="polite"><b></b><span></span></aside>
   <button type="button" class="again" id="again">Try another style</button>

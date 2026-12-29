@@ -39,7 +39,10 @@ html.home .stage,html.skipped .stage,html.picking .stage,html.home .fb,html.skip
 .hpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0e0f10;color:#fff}
 .hstack{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;will-change:transform}
 .hstack img,.hstack canvas{position:absolute;left:0;top:0;width:1672px;height:941px;max-width:none}
-.hstack .hm{transform:scaleY(-1)}.hstack .up{top:-940px}.hstack .dn{top:940px}
+.hbg{display:none}
+.port .hbg{display:block;position:absolute;left:-8%;top:-8%;width:116%;height:116%;max-width:none;object-fit:cover;filter:blur(34px) brightness(.5) saturate(1.1)}
+.port .hstack{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 91%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 91%,transparent 100%)}
+.port .hshade{background:none}.port .hcp{top:var(--ib);bottom:auto}
 #hdone{opacity:0}
 .hshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(6,9,10,.74) 0,rgba(6,9,10,.38) 17%,rgba(6,9,10,0) 32%)}
 .hcp{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(30px,5vh,54px);opacity:0;visibility:hidden;display:grid;grid-template-columns:1fr;gap:4px;max-width:880px}
@@ -58,3 +61,10 @@ html.flat .hstage{height:auto!important}html.flat #hdone{opacity:1}html.flat .hc
 @media (max-width:640px){.hstep{top:74px;right:auto;max-width:56vw;padding:8px 11px}.hstep span{font-size:13px}.again{top:74px;padding:0 12px;font-size:13px}.hcp{bottom:44px}.hcp h2{font-size:29px}.htag{left:var(--pad);right:auto}
  .hshade{background:linear-gradient(to top,rgba(6,9,10,.8) 0,rgba(6,9,10,.45) 26%,rgba(6,9,10,0) 44%)}}
 .links a.on{border-bottom-color:transparent}html.film-modern .links a.on{border-bottom-color:#1c211f}
+.port .hbg{filter:blur(44px) brightness(.34) saturate(1.05)}
+.port .hcp.last{top:auto;bottom:64px}
+@media (max-height:480px) and (min-aspect-ratio:1/1){.hcp{bottom:16px}.hcp h2{font-size:21px}.hcp p,.hcp .btn,.hstep span,.htag{display:none}.hstep{top:72px;padding:6px 10px}.hstep b{font-size:13px}.again:not(.float){top:72px;min-height:44px}
+ .hshade{background:linear-gradient(to top,rgba(6,9,10,.7) 0,rgba(6,9,10,0) 26%)}}
+html.flat .hstage .htag{bottom:auto;top:138px}
+@media (max-height:480px) and (min-aspect-ratio:1/1){.hstage .htag{display:block;bottom:14px}}
+html.flat .hstage .htag{background:rgba(12,16,18,.72);padding:5px 9px;bottom:auto}

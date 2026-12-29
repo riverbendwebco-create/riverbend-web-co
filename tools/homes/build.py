@@ -16,10 +16,11 @@ def lot(h):
     done=cv2.imread(f"{OUT}/img/{h['id']}_done.webp"); raw=cv2.imread(f"{SRC}/{h['id']}_lot.webp"); raw=cv2.resize(raw,(W,Hh),interpolation=cv2.INTER_LANCZOS4)
     G=ground(h); foot=[G(p) for p in h['foot']]
     # the image tool leaves a gravel patch: keep only what sits under the house, grow grass back over the rest
-    hsv=cv2.cvtColor(raw,cv2.COLOR_BGR2HSV); area=mask(h['lot_area'])
+    hsv=cv2.cvtColor(raw,cv2.COLOR_BGR2HSV); area=mask(h.get('lot_area',[(0,560),(W,560),(W,760),(0,760)]))
     sand=((hsv[...,1]<h.get('sand_s',88))&(hsv[...,2]>95)&(area>0)).astype(np.uint8)*255
     sand=cv2.morphologyEx(sand,cv2.MORPH_OPEN,np.ones((5,5),np.uint8)); n,l,st,_=cv2.connectedComponentsWithStats(sand)
-    if n>1: sand=(l==1+np.argmax(st[1:,4])).astype(np.uint8)*255
+    if h.get('nosand'): sand[:]=0
+    elif n>1: sand=(l==1+np.argmax(st[1:,4])).astype(np.uint8)*255
     sand=cv2.morphologyEx(sand,cv2.MORPH_CLOSE,np.ones((25,25),np.uint8)); sand=cv2.dilate(sand,np.ones((h.get('lip',45),51),np.uint8))
     out=raw.copy(); rng=np.random.default_rng(3); sm=cv2.GaussianBlur(raw,(0,0),7).astype(np.float32)
     # rebuild the lawn: smooth colour carried across the gap from the grass above and below, plus real grass texture
@@ -29,11 +30,12 @@ def lot(h):
         ys=np.where(sand[:,x])[0]
         if not len(ys): continue
         a,b=max(1,ys[0]-3),min(Hh-2,ys[-1]+3); f=((np.arange(a,b+1)-a)/(b-a+1))[:,None]; fill[a:b+1,x]=sm[a,x]*(1-f)+sm[b,x]*f
-    fill=cv2.GaussianBlur(fill,(0,0),6); k=np.linspace(.25,.8,Hh)[:,None,None]; t2=np.zeros_like(fill)
+    fill=cv2.GaussianBlur(fill,(0,0),sigmaX=34,sigmaY=7); k=np.linspace(.25,.8,Hh)[:,None,None]; t2=np.zeros_like(fill)
     for y in range(Hh): t2[y]=tx[y%(2*hh)]
     soft=cv2.GaussianBlur(cv2.dilate(sand,np.ones((9,9),np.uint8)),(0,0),5)[...,None]/255.; out=np.clip((fill+t2*k)*soft+raw*(1-soft),0,255).astype(np.uint8)
     # colours outside the edit stay the photo's own pixels
-    ed=cv2.GaussianBlur(cv2.dilate(mask(h['edit']),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(61,61))),(0,0),13)[...,None]/255.
+    if h.get('nosand'): done=raw.copy()   # hand-built lots already carry the photo outside the house
+    ed=cv2.GaussianBlur(cv2.dilate(mask(h['edit'] or [(0,0),(1,0),(1,1)]),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(61,61))),(0,0),13)[...,None]/255.
     for f in h.get('fg',[]): ed=ed*(1-cv2.GaussianBlur(mask(f),(0,0),1.5)[...,None]/255.)
     comp=out*ed+done*(1-ed)
     # plain base: a level pad exactly under the house
@@ -50,7 +52,9 @@ def lot(h):
     return np.clip(withpad,0,255).astype(np.uint8)
 
 def pieces(h):
-    rnd=random.Random(5); G=ground(h); D=dict(id=h['id'],name=h['name'],stone=h.get('stone_tex'),planes=[],lum=[],pan=[],frag=[],slab=[],trim=[],door=h['door'],steps=h.get('steps'),lights=h.get('lights',[]),fg=h.get('fg',[]),flora=h.get('flora',[]))
+    rnd=random.Random(5); G=ground(h)
+    P=lambda q:[c for p in q for c in(round(float(p[0]),1),round(float(p[1]),1))]
+    D=dict(id=h['id'],name=h['name'],stone=h.get('stone_tex'),planes=[],lum=[],pan=[],frag=[],slab=[],trim=[],door=h['door'],steps=h.get('steps'),lights=h.get('lights',[]),fg=[P(f) for f in h.get('fg',[])],flora=h.get('flora',[]))
     r=lambda v:round(float(v),1); P=lambda q:[c for p in q for c in(r(p[0]),r(p[1]))]
     D['foot']=P([G(p) for p in h['foot']]); D['rooms']=[P([G(a),G(b)]) for a,b in h['rooms']]
     xs=[p[0] for p in D and h['foot']]; zs=[p[1] for p in h['foot']]

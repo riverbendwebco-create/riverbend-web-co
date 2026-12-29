@@ -11,7 +11,7 @@ function rng(s){return function(){return(s=s*16807%2147483647)/2147483647}}
 function cv(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c}
 function poly(g,p,n){for(var i=0;i<(n||p.length);i+=2)i?g.lineTo(p[i],p[i+1]):g.moveTo(p[i],p[i+1]);g.closePath()}
 
-function Film(canvas,D,photo,res){
+function Film(canvas,D,photo,res,lotImg){
   var self=this,g=canvas.getContext('2d'),R=res||1,r=rng(77);
   canvas.width=Math.round(W*R);canvas.height=Math.round(H*R);
   /* ---- materials ---- */
@@ -124,7 +124,8 @@ function Film(canvas,D,photo,res){
     for(k=done+1;k<stages.length;k++){var S=stages[k];if(t<=S.start)break;var fly=[];
       for(i=0;i<S.length;i++){var o=S[i],u=(t-o.t0)/o.dur;if(u<=0)continue;if(u<1){o.u=u;fly.push(o)}else piece(g,o,1)}
       for(i=0;i<fly.length;i++)piece(g,fly[i],fly[i].u)}
-    g.setTransform(R,0,0,R,0,0);wire(t)};
+    g.setTransform(R,0,0,R,0,0);wire(t);
+    if(D.fg.length&&lotImg){g.save();g.beginPath();D.fg.forEach(function(f){poly(g,f)});g.clip();g.drawImage(lotImg,0,0,W,H);g.restore()}}; /* trees that stand in front of the house */
   /* draw each finished stage once up front, a little at a time, so scrolling never waits */
   self.prepare=function(cb){var k=0;(function nx(){if(self.dead)return;if(k>=stages.length){cb();return}bake(k++);setTimeout(nx,0)})()};
   self.free=function(){self.dead=true;clean.width=clean.height=1;bakes.forEach(function(c){if(c)c.width=c.height=1});sheets.forEach(function(c){c.width=c.height=1});bakes=[];sheets=[];canvas.width=canvas.height=1};
