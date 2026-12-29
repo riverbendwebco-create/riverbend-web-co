@@ -49,34 +49,35 @@ def mega(links, picks):
     return f'<div class="mega"><div class="links">{a}</div><div class="pics">{b}</div></div>'
 
 
+ROPE = 'backwater-hat-co-rope-cap-vintage-snapback-hat'
 NAV = [
-    ('Home', '', ''),
     ('Hats', 'collections/hats', mega([('All hats', 'collections/hats'), ('Rope hats', 'collections/hats/?type=Rope+hats'), ('Truckers', 'collections/hats/?type=Truckers'), ('Snapbacks', 'collections/hats/?type=Snapbacks')],
         ['maryland-skyline-rope-hat', 'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848', 'backwater-hat-co-trucker-cap', 'southern-snap-usa-snapback-hat'])),
-    ("Men's", 'collections/mens-clothing', mega([("All men's", 'collections/mens-clothing'), ('Tees', 'collections/mens-clothing/?type=Tees'), ('Hoodies', 'collections/mens-clothing/?type=Hoodies'), ('Jackets', 'collections/all/?type=Jackets'), ('Backwater Classics', 'collections/backwater-classics')],
-        ['backwater-motorcycle-club', 'camo-collection', 'backwater-outlaw', 'backwater-fishing-club-sweatshirt'])),
-    ("Women's", 'collections/womens-clothing', mega([("All women's", 'collections/womens-clothing'), ('Tees', 'collections/womens-clothing/?type=Tees'), ('Crop tops', 'collections/womens-clothing/?type=Crop+tops'), ('Backwater Classics', 'collections/backwater-classics')],
-        ['pink-camo', 'backwater-cowgirl-club-red', 'backwater-cowgirl', 'backwater-cowgirl-club-pink-crop-top'])),
+    ('Apparel', 'collections/mens-clothing', mega([("Men's", 'collections/mens-clothing'), ("Women's", 'collections/womens-clothing'), ('Tees', 'collections/all/?type=Tees'), ('Hoodies', 'collections/all/?type=Hoodies'), ('Jackets', 'collections/all/?type=Jackets'), ('Crop tops', 'collections/womens-clothing/?type=Crop+tops'), ('Backwater Classics', 'collections/backwater-classics')],
+        ['backwater-motorcycle-club', 'backwater-fishing-club-sweatshirt', 'pink-camo', 'backwater-cowgirl-club-pink-crop-top'])),
     ('Hat Club', 'collections/hat-club', ''),
-    ('Custom Apparel', 'pages/hats-for-companies', ''),
+    ('Custom Gear', 'pages/hats-for-companies', ''),
+    ('Our Story', 'pages/our-story', ''),
 ]
-MORE = [('Backwater Classics', 'collections/backwater-classics'), ('All products', 'collections/all'), ('Our story', 'pages/our-story'), ('Ambassador program', 'pages/ambassador-program'), ('Investor pitch', 'pages/investor-pitch'), ('Contact', 'pages/contact')]
+# the phone menu lists men's and women's by themselves
+PHONE = [('Home', ''), ('Hats', 'collections/hats'), ("Men's", 'collections/mens-clothing'), ("Women's", 'collections/womens-clothing'), ('Hat Club', 'collections/hat-club'), ('Custom Gear', 'pages/hats-for-companies'), ('Our Story', 'pages/our-story')]
+MORE = [('Backwater Classics', 'collections/backwater-classics'), ('All products', 'collections/all'), ('Ambassador program', 'pages/ambassador-program'), ('Investor pitch', 'pages/investor-pitch'), ('Contact', 'pages/contact')]
 SOC = re.findall(r'<a href="(https://[^"]+)" aria-label="(\w+)" rel="noopener">(<svg.*?</svg>)</a>', open(SRC + '/index.html').read().split('site-footer')[1], re.S)
 
 
 def header(path):
-    li = ''.join(f'<li><a href="{NEW}{u}"{" aria-current=page" if u == path else ""}>{esc(t)}</a>{m}</li>' for t, u, m in NAV)
-    m1 = ''.join(f'<a href="{NEW}{u}">{esc(t)}</a>' for t, u, _ in NAV)
-    m2 = ''.join(f'<a href="{NEW}{u}">{esc(t)}</a>' for t, u in MORE)
+    li = ''.join(f'<li><a href="{NEW}{u}"{" aria-current=page" if u == path or (t == "Apparel" and path == "collections/womens-clothing") else ""}>{esc(t)}</a>{m}</li>' for t, u, m in NAV)
+    m1 = ''.join(f'<a href="{NEW}{u}">{esc(t)}</a>' for t, u in PHONE)
+    m2 = ''.join(f'<a href="{NEW}{u}">{esc(t)}</a>' for t, u in MORE) + '<button type="button" data-saved>Saved items</button>'
     dh = lambda t: f'<div class="dh"><h2>{t}</h2><button type="button" data-close aria-label="Close">{X}</button></div>'
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="news" role="region" aria-label="Announcements"><p>Veteran owned and operated</p><p hidden><a href="{NEW}collections/hat-club">Hat Club: one newly designed hat every month</a></p><p hidden><a href="{NEW}pages/hats-for-companies">Custom apparel for your business</a></p><button type="button" aria-label="Pause announcements"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button><span class="off-note">{NOTE}</span></div>
 <header class="top"><a class="logo" href="{NEW}" aria-label="Backwater Hat Co. home"><img src="{OLD}media/logo.svg" alt="Backwater Hat Co." width="126" height="52"></a>
 <nav aria-label="Main"><ul>{li}</ul></nav>
-<div class="tools"><button type="button" id="searchbtn" aria-label="Search">{SEARCH}</button><button type="button" id="acctbtn" aria-label="Account">{USER}</button><button type="button" id="savebtn" aria-label="Saved items">{HEART}<i id="saven" hidden></i></button><button type="button" id="bagbtn" aria-label="Bag">{BAG}<i id="bagn" hidden></i></button><button type="button" id="menubtn" aria-label="Menu">{MENU}</button></div></header>''', f'''<dialog id="menu" aria-label="Menu">{dh('Menu')}<nav aria-label="Menu"><div class="m1">{m1}</div><div class="m2">{m2}</div></nav></dialog>
+<div class="tools"><button type="button" id="searchbtn" aria-label="Search">{SEARCH}</button><button type="button" id="acctbtn" aria-label="Account">{USER}</button><button type="button" id="bagbtn" aria-label="Bag">{BAG}<i id="bagn" hidden></i></button><button type="button" id="menubtn" aria-label="Menu">{MENU}</button></div></header>''', f'''<dialog id="menu" aria-label="Menu">{dh('Menu')}<nav aria-label="Menu"><div class="m1">{m1}</div><div class="m2">{m2}</div></nav></dialog>
 <dialog id="search" aria-label="Search">{dh('Search')}<form><input id="q" type="search" placeholder="Search hats, tees, hoodies" aria-label="Search the store" autocomplete="off"></form><p id="nohits" role="status">Try a design, a color or a type, like "pink tee" or "rope hat".</p><ul class="list" id="hits"></ul></dialog>
 <dialog id="saved" aria-label="Saved items">{dh('Saved')}<p id="nosaved">Tap the heart on anything you like and it will be kept here, in this browser.</p><ul class="list" id="savedlist"></ul></dialog>
-<dialog id="account" aria-label="Account">{dh('Account')}<p>Customer accounts are not open on this preview site.</p><p>Your saved items and your bag are kept in this browser.</p><a class="btn" href="{NEW}pages/contact">Contact us</a></dialog>
+<dialog id="account" aria-label="Account">{dh('Account')}<p>Customer accounts are not open on this preview site.</p><p>Your saved items and your bag are kept in this browser.</p><button type="button" class="btn line" id="savebtn" data-saved>{HEART}Saved items <b id="saven" hidden></b></button><a class="btn" href="{NEW}pages/contact">Contact us</a></dialog>
 <dialog id="bag" aria-label="Shopping bag">{dh('Your bag')}<p id="empty">Nothing in here yet.</p><ul class="list" id="lines"></ul><div id="more" hidden><h3></h3><div></div></div><div id="tot" hidden><p><span>Subtotal</span><b id="sub"></b></p><button type="button" class="btn" disabled>Checkout is off in this preview</button></div><button type="button" class="btn line" data-close>Keep shopping</button></dialog>
 <div id="toast" role="status"></div>'''
 
@@ -126,29 +127,15 @@ CLUB = f'''<section class="split" style="" aria-labelledby="t-club"><div class="
 <ul class="facts"><li><b>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)} a month</b></li><li>Men's or women's</li><li>Surprise extras in select drops</li><li>Pause or cancel anytime</li></ul>
 <div class="cta"><a class="btn" href="{NEW}products/mens-backwater-hatco-monthly-subscription">Men's Hat Club</a><a class="btn ghost" href="{NEW}products/womens-backwater-hatco-monthly-subscription">Women's Hat Club</a></div></div></section>'''
 
-_D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backwater_renders', 'spots')
-SPOTS = {f[:-5]: json.load(open(os.path.join(_D, f))) for f in sorted(os.listdir(_D))}
-PAUSE = '<svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>'
-HERO_ALT = ['Backwater tees and a hoodie on a steel rail under a shelf of Backwater hats, with the sun going down over the river behind them', 'A Backwater jacket, hoodie and tees under a shelf of hats at sunset', "Women's Backwater tees and a hoodie under a shelf of hats at sunset"]
 
 
-def shot(n):
-    """One hero picture. Each garment and hat in it is a link, placed where the renderer put it."""
-    def pins(k):
-        out = ''
-        for q in SPOTS[k]:
-            x, w = max(0, q['x']), q['w'] + min(0, q['x']); w = min(w, 100 - x)
-            if w < 3 or q['y'] > 96: continue
-            y = max(0, q['y']); out += f'<a class="pin" href="{NEW}products/{esc(q["h"])}" data-pick="{esc(q["h"])}" data-color="{esc(q["c"])}" aria-label="{esc(q["t"])}" style="left:{x:.1f}%;top:{y:.1f}%;width:{w:.1f}%;height:{min(100 - y, q["d"] + min(0, q["y"])):.1f}%"><span>{esc(q["t"])}</span></a>'
-        return out
-    on, src = ' on' if n == 1 else '', 'src' if n == 1 else 'data-src'
-    img = lambda f, w, h: f'<img {src}="{R}img/{f}.webp" alt="{esc(HERO_ALT[n - 1])}" width="{w}" height="{h}" decoding="async"{" fetchpriority=high" if n == 1 else ""}>'
-    return f'<div class="shot{on}"><div class="frame wide">{img(f"hero-{n}-v2", 2400, 1350)}{pins(f"hero-{n}")}</div><div class="frame tall">{img(f"hero-{n}-phone-v2", 1080, 1152)}{pins(f"hero-{n}-phone")}</div></div>'
-
-
+TALL = '(max-aspect-ratio:1/1)'      # the same shape switch is in site.css
+ARROW = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h25M18.5 4l8.5 8-8.5 8"/></svg>'
+OUTW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg>'
 HOME = f'''<main id="main">
-<section class="hero" aria-label="The Backwater Showroom"><div class="shots">{shot(1)}{shot(2)}{shot(3)}</div><div class="hold" role="group" aria-label="Featured displays"><button type="button" aria-label="Display 1" aria-current="true"><i></i></button><button type="button" aria-label="Display 2"><i></i></button><button type="button" aria-label="Display 3"><i></i></button><button type="button" class="stop" aria-label="Pause the displays">{PAUSE}</button></div>
-<div class="in"><p class="vet">Veteran owned &amp; operated</p><h1>Built for the backroads.</h1><p>From early mornings on the water to late nights under the lights.</p><div class="cta"><a class="btn" href="#rack">Shop the rack</a><a class="btn ghost" href="#hats">Shop hats</a></div></div></section>
+<section class="hero" aria-label="Backwater Hat Co."><picture class="scene"><source media="{TALL}" srcset="{R}img/hero-river-phone-v3.webp"><img src="{R}img/hero-river-v3.webp" srcset="{R}img/hero-river-m-v3.webp 1672w, {R}img/hero-river-v3.webp 2508w" sizes="100vw" alt="A black Backwater Hat Co. rope cap with a white rope on a wood dock, with the sun coming up over a misty river" width="2508" height="2162" decoding="async" fetchpriority="high"></picture>
+<div class="in"><p class="vet">Veteran owned &amp; operated</p><h1>River mornings.<br>Backroad nights.</h1><div class="cta"><a class="btn" href="#hats">Shop hats {ARROW}</a><a class="btn ghost" href="#rack">Shop the rack</a></div></div>
+<a class="capt" href="{NEW}products/{ROPE}" data-pick="{ROPE}" data-color="Black">Shop the rope cap {OUTW}</a></section>
 <section class="room" id="rack" data-showroom aria-label="Shop hats and apparel"><div class="tabs" role="group" aria-label="Department"><button type="button" data-tab="hats" aria-pressed="false">Hats</button><button type="button" data-tab="tees" aria-pressed="true">Tees</button><button type="button" data-tab="hoodies" aria-pressed="false">Hoodies</button><button type="button" data-tab="womens" aria-pressed="false">Women's</button><button type="button" data-tab="all" aria-pressed="false">All</button></div>
 <div data-shop="rack" class="shop"></div><div data-shop="hats" id="hats" class="shop" hidden></div><div data-shop="all" class="shop" hidden></div>
 <noscript><p class="page"><a href="{NEW}collections/hats">Hats</a>, <a href="{NEW}collections/mens-clothing">men's</a>, <a href="{NEW}collections/womens-clothing">women's</a> or <a href="{NEW}collections/all">everything</a>.</p></noscript></section>
@@ -186,8 +173,8 @@ def build():
             story = re.search(r'<div class="story-body">(.*?)</div>', m, re.S).group(1)
             story = re.sub(r'<p[^>]*><a class="btn.*?</p>|<a class="btn.*?</a>', '', story, flags=re.S)
             story = '<p class="lead">' + re.sub(r'<[^>]+>', ' ', re.search(r'<p[^>]*>(.*?)</p>', story, re.S)[1]).strip() + '</p>'      # the first paragraph; the rest is on the story page
-            tall = '(max-width:860px),(max-aspect-ratio:1/1)'
-            pre = f'<link rel="preload" as="image" href="{R}img/hero-1-phone-v2.webp" media="{tall}" fetchpriority="high"><link rel="preload" as="image" href="{R}img/hero-1-v2.webp" media="not all and (max-width:860px), not all and (max-aspect-ratio:1/1)" fetchpriority="high">'
+            f2 = f'<link rel="preload" as="font" type="font/woff2" href="{R}fonts/bebas-neue-latin-400-normal.woff2" crossorigin>'
+            pre = f2 + f'<link rel="preload" as="image" href="{R}img/hero-river-phone-v3.webp" media="{TALL}" fetchpriority="high"><link rel="preload" as="image" href="{R}img/hero-river-v3.webp" imagesrcset="{R}img/hero-river-m-v3.webp 1672w, {R}img/hero-river-v3.webp 2508w" imagesizes="100vw" media="not all and (max-aspect-ratio:1/1)" fetchpriority="high">'
             page = shell(links(head) + links(ld), HOME.replace('%STORY%', links(story)), '', 'home', pre)
         else:
             body, kind = 'inner', rel.split('/')
