@@ -2,17 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/demo/home-design-construction/">
+<script>/* relative links and #anchors belong to the page they are on */
+(function(){var r=history.replaceState;history.replaceState=function(s,t,u){if(typeof u==='string'&&u.charAt(0)==='#')u=location.pathname+location.search+u;return r.call(history,s,t,u)};document.documentElement.classList.add('picking')})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Wausau Homes and eXp Realty | Home design and construction website demo</title>
+<title>Wausau Homes Monroe | Choose your home style</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Demo website for a custom home design and construction company. The whole site is one film of a home being designed and built, controlled by scrolling.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <script src="/demo/motion-ok.js" data-label="Play the home being built"></script>
 <link rel="stylesheet" href="style.css?v=20261228">
-<link rel="preload" as="image" href="img/m_lot.webp">
 <link rel="preload" as="image" href="img/logos/wausau-color.png">
 <noscript><style>.stage{display:none}.fb{display:block!important}</style></noscript>
+<link rel="stylesheet" href="/demo/wausau-homes-preview/homes.css?v=202612282330">
+<noscript><style>.picker{display:none}</style></noscript>
 </head>
 <body>
 
@@ -41,7 +45,35 @@
   <a href="#contact" data-s="contact">Contact</a>
 </div>
 
+<section class="picker" id="picker" aria-labelledby="pkq">
+  <div class="pkh">
+    <div class="pkl"><img class="w" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"><img class="e" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141"></div>
+    <div class="pkt"><h1 id="pkq">What kind of home are you thinking about?</h1><p>Choose a style that feels like home.</p></div>
+    <button type="button" class="skip" id="pkSkip">Skip to website</button>
+  </div>
+  <div class="pkg"><button type="button" class="pt p-farm" data-home="farm"><img src="/demo/wausau-homes-preview/img/farm_done.webp" alt="White farmhouse with black metal roofs, a timber porch and farm fields behind it" width="1672" height="941" decoding="async"><span class="pn"><b>Modern Farmhouse</b><i>White siding and a dark metal roof on open farmland</i></span></button><button type="button" class="pt p-ranch" data-home="ranch"><img src="/demo/wausau-homes-preview/img/ranch_done.webp" alt="One-story ranch with dark siding, stone base and a timber entry" width="1672" height="941" decoding="async"><span class="pn"><b>Country Ranch</b><i>One level on an acre or two at the edge of town</i></span></button><button type="button" class="pt p-craft" data-home="craft"><img src="/demo/wausau-homes-preview/img/craft_done.webp" alt="Craftsman home with a deep porch, tapered columns and a wood garage door" width="1672" height="941" decoding="async"><span class="pn"><b>Craftsman</b><i>A deep front porch on a tree-lined street</i></span></button><button type="button" class="pt p-family" data-home="family"><img src="/demo/wausau-homes-preview/img/family_done.webp" alt="Two-story gray home with a covered porch and three-car garage" width="1672" height="941" decoding="async"><span class="pn"><b>Two-Story Family Home</b><i>Room for everyone in a new neighborhood</i></span></button><button type="button" class="pt p-chalet" data-home="chalet"><img src="/demo/wausau-homes-preview/img/chalet_done.webp" alt="Wood and stone chalet with a balcony in front of oak woods" width="1672" height="941" decoding="async"><span class="pn"><b>Hillside Chalet</b><i>Warm wood and stone on a wooded hillside</i></span></button><button type="button" class="pt p-modern" data-home="modern"><img src="img/m_house.webp" alt="Two-story modern home in stone and white oak at golden hour" width="1672" height="941" decoding="async"><span class="pn"><b>Modern</b><i>Stone, white oak and glass on open land</i></span></button></div>
+  <p class="pkn">All six homes are AI concept images, not completed Wausau Homes projects.</p>
+</section>
 <main id="top">
+<div class="hstage" id="hstage" hidden>
+<div class="hpin" id="hpin">
+  <img class="hbg" id="hbg" alt="" aria-hidden="true"><div class="hstack" id="hstack"><img id="hlot" alt="The empty building site with a level base" width="1672" height="941"><canvas id="hcv" aria-hidden="true"></canvas><img id="hdone" alt="" width="1672" height="941"></div>
+  <div class="hshade"></div>
+  <aside class="hstep" id="hstep" aria-live="polite"><b></b><span></span></aside>
+  <button type="button" class="again" id="again">Try another style</button>
+  <div class="hcp" data-r="-1,-.5,.45,.95"><h2>This is where it starts.</h2><p>Your land, level and ready. Scroll to build your <span class="hn"></span>.</p></div>
+  <div class="hcp" data-r="1.15,1.45,2.9,3.3"><h2>Designed around the way you live.</h2><p>The plan is drawn on your land first, then raised into a full outline.</p></div>
+  <div class="hcp" data-r="3.45,3.7,4.35,4.65"><h2>Great homes begin with a strong foundation.</h2><p>Concrete goes in to the exact footprint of the home.</p></div>
+  <div class="hcp" data-r="4.8,5.1,9.4,9.8"><h2>Craftsmanship in every detail.</h2><p>Framing, walls, siding and stone go up in order, piece by piece.</p></div>
+  <div class="hcp" data-r="12.45,12.75,13.25,13.55"><h2>Built to be extraordinary.</h2><p>Your <span class="hn"></span>, finished.</p><a class="btn solid" href="#contact" data-s="contact">Start planning this home</a></div>
+  <div class="hcp last" data-r="13.75,14.0,99,100"><h2>Now make it yours.</h2><p>Every room starts with a conversation about your land and how you live. The Modern style shows a walk inside.</p><a class="btn solid" href="#contact" data-s="contact">Start planning this home</a></div>
+  <div class="hload" id="hload" role="status">Getting your home ready</div>
+  <p class="htag">AI concept image, not a completed project</p>
+  <div class="hbar" aria-hidden="true"><span id="hbar"></span></div>
+</div>
+</div>
+<button type="button" class="again float" id="pickFloat" hidden>Choose a home style</button>
+
 
 <!-- ONE FILM: scenes 1 to 7 are scrubbed by scroll -->
 <div class="stage" id="stage">
@@ -329,6 +361,7 @@
         </label>
       </div>
       <div class="grp" data-k="hc" hidden>
+        <label>Home style<select name="style" id="styleSel"><option value="">No preference yet</option><option value="farm">Modern Farmhouse</option><option value="ranch">Country Ranch</option><option value="craft">Craftsman</option><option value="family">Two-Story Family Home</option><option value="chalet">Hillside Chalet</option><option value="modern">Modern</option></select></label>
         <label>Project location<input name="loc" autocomplete="address-level2"></label>
         <label>Project type
           <select name="type">
@@ -373,5 +406,7 @@
 <script src="site.js"></script>
 <script src="brand.js"></script>
 <script src="gallery.js"></script>
+<script src="/demo/wausau-homes-preview/film.js?v=202612282330"></script>
+<script src="/demo/wausau-homes-preview/homes.js?v=202612282330"></script>
 </body>
 </html>

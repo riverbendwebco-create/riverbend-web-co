@@ -1,3 +1,5 @@
+**index.html is GENERATED since Dec 28, 2026. Edit `classic.html`, then run `python3 tools/homes/page.py`. See `demo/wausau-homes-preview/NOTES.md`.**
+
 # Home Design & Construction demo
 
 One scroll film of ONE house: open lot, survey stakes, drawn floor plan with dimensions, 3D wireframe, trench and concrete slab, timber frame, wrapped and glazed, nearly finished, finished at golden hour, front door, hall, living room, kitchen, bedroom. Then Projects, The company, Contact.
