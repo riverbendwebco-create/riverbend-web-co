@@ -38,6 +38,7 @@ def lot(h):
     ed=cv2.GaussianBlur(cv2.dilate(mask(h['edit'] or [(0,0),(1,0),(1,1)]),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(61,61))),(0,0),13)[...,None]/255.
     for f in h.get('fg',[]): ed=ed*(1-cv2.GaussianBlur(mask(f),(0,0),1.5)[...,None]/255.)
     comp=out*ed+done*(1-ed)
+    ground0=comp.copy()
     # plain base: a level pad exactly under the house
     cxm=sum(p[0] for p in h['foot'])/len(h['foot']); czm=sum(p[1] for p in h['foot'])/len(h['foot'])
     pad=[G((p[0]+(.18 if p[0]>cxm else -.18), p[1]+(.25 if p[1]>czm else -.14))) for p in h['foot']]
@@ -47,6 +48,7 @@ def lot(h):
     tex=tone[None,None]*(1+(.018*n1+.022*n2+.02*n3)[...,None])*(0.90+.18*yy)[...,None]
     sh=cv2.GaussianBlur(np.roll(m,7,0),(0,0),5)[...,None]/255.; comp=comp*(1-.42*sh*(1-ms))
     lip=np.roll(m,5,0); lipm=((lip>0)&(m==0))[...,None]; comp=np.where(lipm,tone*.62,comp)
+    os.makedirs(os.environ.get('HOME_RENDERS','/tmp/work/r'),exist_ok=True); cv2.imwrite(f"{os.environ.get('HOME_RENDERS','/tmp/work/r')}/{h['id']}_ground.png",np.clip(ground0,0,255).astype(np.uint8))   # grass only, for render.py
     withpad=comp*(1-ms)+tex*ms
     cv2.imwrite(f"{OUT}/img/{h['id']}_lot.webp",np.clip(withpad,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,90])
     return np.clip(withpad,0,255).astype(np.uint8)
