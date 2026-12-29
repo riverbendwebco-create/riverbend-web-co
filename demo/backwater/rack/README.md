@@ -35,3 +35,5 @@ Never hand edit an output. `media/` holds the original photos and is only read.
 - Real customer photos or reviews, if the community section should show any.
 - A photo of the real Hat Club box. The current picture is an illustration.
 - A real name for the product called "baby 1".
+
+Hats page: built from Ray's picture (cream page, tabs, grid first, Hat Wall as the other view) in `js/shop.js` (`card`, `HATS1` short names) and the last block of `site.css`. The tan backdrop comes from `python3 tools/backwater_backdrop.py`; every hat is its real cutout on top of it.
