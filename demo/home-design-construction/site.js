@@ -32,10 +32,13 @@ function tweenTo(y,ms){
   function st(ts){if(t0===null)t0=ts;var p=cl((ts-t0)/ms);window.scrollTo(0,y0+d*ez(p));if(p<1)raf(st);else jumping=false}
   raf(st);
 }
-var stage=$('#stage'),unit=600,TOTAL=20.6;var plateEl=document.querySelector('.plate'),hdrH=64;
+var stage=$('#stage'),unit=600,FULL=20.6,WHOLE=13,TOTAL=WHOLE; /* the film ends on the whole finished home; the walk inside is only added when someone asks for it */
+function walk(on){if((TOTAL===FULL)===on)return;TOTAL=on?FULL:WHOLE;stage.classList.toggle('inside',on);stage.style.height=(TOTAL*unit+vh)+'px'}
+var plateEl=document.querySelector('.plate'),hdrH=64;
 function stageTop(){return stage.getBoundingClientRect().top+window.pageYOffset}
 function yForT(t){return Math.round(stageTop()+t*unit)}
 function jump(el,ms){
+  if(+el.getAttribute('data-t')>WHOLE&&!reduce)walk(true);
   if(el.getAttribute('data-t')!==null&&!reduce){tweenTo(yForT(+el.getAttribute('data-t')),ms==null?1300:ms)}
   else{
     var id=el.getAttribute('data-s')||el.getAttribute('href').slice(1);var tg=document.getElementById(id)||document.getElementById('fb');
@@ -85,7 +88,8 @@ var rzW=window.innerWidth,rzH=pin.clientHeight;
 window.addEventListener('resize',function(){
   /* phones fire resize while scrolling as the address bar hides; nothing changed for the film, so do not re-measure (that made it jump) */
   var w2=window.innerWidth,h2=pin.clientHeight;if(w2===rzW&&h2===rzH)return;rzW=w2;rzH=h2;
-  sizeStage();target=read();lastT=-1;});
+  sizeStage();pin.classList.toggle('port',vw/vh<1);target=read();lastT=-1;});
+pin.classList.toggle('port',vw/vh<1);
 
 function show(el,on){var d=on?'':'none';if(el.style.display!==d)el.style.display=d}
 function feather(el,p){
@@ -115,7 +119,7 @@ JNY.forEach(function(s,i){var li=document.createElement('li');
   li.innerHTML='<span class="hd"><span class="sn">'+(i+1)+'</span><span>'+s[1]+'</span></span><span class="ds">'+s[2]+'</span>';jl.appendChild(li);jli.push(li)});
 function journey(t){
   var k=-1;for(var i=0;i<JNY.length;i++){if(t>=JNY[i][0])k=i}
-  var vis=t>.85&&t<TOTAL-.4;
+  var vis=t>.85&&t<(TOTAL===FULL?TOTAL-.4:12.7);
   if(jny.classList.contains('on')!==vis)jny.classList.toggle('on',vis);
   if(k===jcur)return;jcur=k;
   jli.forEach(function(li,i){li.className=i===k?'on':(i<k?'done':'')});
@@ -144,13 +148,14 @@ function camera(t){
   var back=ez(seg(t,2.6,5.4));
   k=lerp(k,1,back);
   cx=lerp(860,800,back);cy=lerp(790,560,back);
-  var ap=ez(seg(t,11.6,13.4));
+  var ap=TOTAL===FULL?ez(seg(t,13,14)):0;
   k+=.07*ap;cy=lerp(cy,130,ap);
   var tx=ox+cx*s*(1-k),ty=oy+cy*s*(1-k);
   stack.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0) scale('+(s*k).toFixed(4)+')';
 }
 
 function render(t){
+  if(TOTAL===FULL&&t<11)walk(false);
   camera(t);journey(t);
   if(t!==lastT){
     lastT=t;
@@ -189,12 +194,12 @@ function render(t){
   var rooms=film.children;
   zoom(rooms[0],1.08-.08*seg(t,10.1+D1,11.0+D1));
   zoom(rooms[1],1+.05*seg(t,11.8+D1,12.6+D1));
-  zoom(rooms[2],1+.05*seg(t,13.3+D1,TOTAL));
-  veil.style.opacity=t>10.1+D1?.75:1;
+  zoom(rooms[2],1+.05*seg(t,13.3+D1,FULL));
+  veil.style.opacity=t>10.1+D1?.75:TOTAL===WHOLE?1-.62*seg(t,12.1,12.7):1;
 
 /* copy */
   cps.forEach(function(c){
-    var r=c.r,i=seg(t,r[0],r[1]),o=1-seg(t,r[2],r[3]),a=i*o;
+    var r=c.r,i=seg(t,r[0],r[1]),o=1-seg(t,r[2],r[3]),a=i*o;if(c.el.id==='c5'&&TOTAL===WHOLE)a=i;
     if(c.el.id==='c1'){a=1-seg(t,r[2],r[3])}
     var y=(1-i)*26-(1-o)*18;
     c.el.style.opacity=a.toFixed(3);
