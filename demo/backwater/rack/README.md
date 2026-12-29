@@ -39,3 +39,5 @@ Never hand edit an output. `media/` holds the original photos and is only read.
 Hats page: built from Ray's picture (cream page, tabs, grid first, Hat Wall as the other view) in `js/shop.js` (`card`, `HATS1` short names) and the last block of `site.css`. The tan backdrop comes from `python3 tools/backwater_backdrop.py`; every hat is its real cutout on top of it.
 
 Hat Club page: `CLUB` in `tools/build_backwater_site.py` and the `.hclub` block of `site.css`, from Ray's picture (`tools/backwater_home/club.png`). The price comes from the catalog.
+
+Brand Your Gear page (`pages/hats-for-companies`): `GEAR` in `tools/build_backwater_site.py`, `js/gear.js` (prices and discounts at the top) and the `.gear` block of `site.css`, from Ray's picture (`tools/backwater_home/gear.png`).

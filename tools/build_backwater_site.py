@@ -56,11 +56,11 @@ NAV = [
     ('Apparel', 'collections/mens-clothing', mega([("Men's", 'collections/mens-clothing'), ("Women's", 'collections/womens-clothing'), ('Tees', 'collections/all/?type=Tees'), ('Hoodies', 'collections/all/?type=Hoodies'), ('Jackets', 'collections/all/?type=Jackets'), ('Crop tops', 'collections/womens-clothing/?type=Crop+tops'), ('Backwater Classics', 'collections/backwater-classics')],
         ['backwater-motorcycle-club', 'backwater-fishing-club-sweatshirt', 'pink-camo', 'backwater-cowgirl-club-pink-crop-top'])),
     ('Hat Club', 'collections/hat-club', ''),
-    ('Custom Gear', 'pages/hats-for-companies', ''),
+    ('Brand Your Gear', 'pages/hats-for-companies', ''),
     ('Our Story', 'pages/our-story', ''),
 ]
 # the phone menu lists men's and women's by themselves
-PHONE = [('Home', ''), ('Hats', 'collections/hats'), ("Men's", 'collections/mens-clothing'), ("Women's", 'collections/womens-clothing'), ('Hat Club', 'collections/hat-club'), ('Custom Gear', 'pages/hats-for-companies'), ('Our Story', 'pages/our-story')]
+PHONE = [('Home', ''), ('Hats', 'collections/hats'), ("Men's", 'collections/mens-clothing'), ("Women's", 'collections/womens-clothing'), ('Hat Club', 'collections/hat-club'), ('Brand Your Gear', 'pages/hats-for-companies'), ('Our Story', 'pages/our-story')]
 MORE = [('Backwater Classics', 'collections/backwater-classics'), ('All products', 'collections/all'), ('Ambassador program', 'pages/ambassador-program'), ('Investor pitch', 'pages/investor-pitch'), ('Contact', 'pages/contact')]
 SOC = re.findall(r'<a href="(https://[^"]+)" aria-label="(\w+)" rel="noopener">(<svg.*?</svg>)</a>', open(SRC + '/index.html').read().split('site-footer')[1], re.S)
 
@@ -71,7 +71,7 @@ def header(path):
     m2 = ''.join(f'<a href="{NEW}{u}">{esc(t)}</a>' for t, u in MORE) + '<button type="button" data-saved>Saved items</button>'
     dh = lambda t: f'<div class="dh"><h2>{t}</h2><button type="button" data-close aria-label="Close">{X}</button></div>'
     return f'''<a class="skip" href="#main">Skip to content</a>
-<div class="news" role="region" aria-label="Announcements"><p>Veteran owned and operated</p><p hidden><a href="{NEW}collections/hat-club">Hat Club: one newly designed hat every month</a></p><p hidden><a href="{NEW}pages/hats-for-companies">Custom apparel for your business</a></p><button type="button" aria-label="Pause announcements"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button><span class="off-note">{NOTE}</span></div>
+<div class="news" role="region" aria-label="Announcements"><p>Veteran owned and operated</p><p hidden><a href="{NEW}collections/hat-club">Hat Club: one newly designed hat every month</a></p><p hidden><a href="{NEW}pages/hats-for-companies">Brand your gear: custom hats and apparel</a></p><button type="button" aria-label="Pause announcements"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button><span class="off-note">{NOTE}</span></div>
 <header class="top"><a class="logo" href="{NEW}" aria-label="Backwater Hat Co. home"><img src="{OLD}media/logo.svg" alt="Backwater Hat Co." width="126" height="52"></a>
 <nav aria-label="Main"><ul>{li}</ul></nav>
 <div class="tools"><button type="button" id="searchbtn" aria-label="Search">{SEARCH}</button><button type="button" id="acctbtn" aria-label="Account">{USER}</button><button type="button" id="bagbtn" aria-label="Bag">{BAG}<i id="bagn" hidden></i></button><button type="button" id="menubtn" aria-label="Menu">{MENU}</button></div></header>''', f'''<dialog id="menu" aria-label="Menu">{dh('Menu')}<nav aria-label="Menu"><div class="m1">{m1}</div><div class="m2">{m2}</div></nav></dialog>
@@ -86,7 +86,7 @@ def footer():
     col = lambda t, L: f'<div><h2>{t}</h2>' + ''.join(f'<a href="{NEW}{u}">{esc(x)}</a>' for x, u in L) + '</div>'
     return f'''<footer class="foot"><div class="fg"><div><a class="logo" href="{NEW}" aria-label="Backwater Hat Co. home"><img src="{OLD}media/logo.svg" alt="" width="126" height="52" loading="lazy"></a><p class="tag">Country inspired. Veteran owned.</p></div>
 {col('Shop', [('Hats', 'collections/hats'), ("Men's", 'collections/mens-clothing'), ("Women's", 'collections/womens-clothing'), ('Backwater Classics', 'collections/backwater-classics'), ('Hat Club', 'collections/hat-club'), ('Gift card', 'products/gift-card')])}
-{col('Company', [('Our story', 'pages/our-story'), ('Ambassador program', 'pages/ambassador-program'), ('Custom apparel', 'pages/hats-for-companies'), ('Investor pitch', 'pages/investor-pitch')])}
+{col('Company', [('Our story', 'pages/our-story'), ('Ambassador program', 'pages/ambassador-program'), ('Brand your gear', 'pages/hats-for-companies'), ('Investor pitch', 'pages/investor-pitch')])}
 {col('Help', [('Contact', 'pages/contact'), ('Shipping and returns', 'pages/refund-policy'), ('Privacy policy', 'pages/privacy-policy'), ('Terms of service', 'pages/terms-of-service')])}</div>
 <div class="fb"><span>&copy; 2026 Backwater Hat Co.</span><span>{NOTE}</span></div></footer>'''
 
@@ -124,6 +124,16 @@ def pitch(m):
 
 
 ARROW = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h25M18.5 4l8.5 8-8.5 8"/></svg>'
+TICK = '<span class="gck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4 8-9"/></svg></span>'
+tile = lambda n, v, t, on, h: f'<label class="gt"><input type="radio" name="{n}" value="{v}"{" checked" if on else ""}><span class="gp"><img src="{R}img/gear-{v}.webp" alt="" width="570" height="{h}">{TICK}</span><b>{t}</b></label>'
+GEAR = f'''<section class="gear"><div class="gban"><img src="{R}img/gear-banner.webp" alt="A black Backwater trucker hat with a leather patch beside folded shirts and a jacket" width="2536" height="486"><div class="gbt"><p class="geye">Backwater Hat Co.</p><h1>Custom Hats &amp; Apparel</h1><p>Shirts, sweatshirts &amp; jackets &nbsp;•&nbsp; Embroidery or DTF</p><p>Hats &nbsp;•&nbsp; Leather patches, acrylic patches, embroidery or DTF</p></div></div>
+<div class="gwrap"><form id="gear"><h2 id="build">Build your estimate</h2>
+<fieldset><legend><i>1</i>Choose a product</legend><div class="gts">{tile("product", "hats", "Hats", 1, 460)}{tile("product", "shirts", "Shirts", 0, 460)}{tile("product", "sweatshirts", "Sweatshirts", 0, 460)}{tile("product", "jackets", "Jackets", 0, 460)}</div></fieldset>
+<fieldset><legend><i>2</i>Choose a finish</legend><div class="gts fin">{tile("finish", "leather", "Leather patch", 0, 304)}{tile("finish", "acrylic", "Acrylic patch", 0, 304)}{tile("finish", "embroidery", "Embroidery", 1, 304)}{tile("finish", "dtf", "DTF print", 0, 304)}</div></fieldset>
+<div class="gqr"><label for="gq" class="gl"><i>3</i>Quantity</label><div class="gqb"><button type="button" id="gless" aria-label="One less">&minus;</button><input id="gq" inputmode="numeric" value="20" autocomplete="off"><button type="button" id="gmore" aria-label="One more">+</button></div><p id="grule">12 hat minimum • Volume discounts start at 50 hats</p></div></form>
+<aside class="gest" aria-labelledby="gestt"><h2 id="gestt">Your estimate</h2><div id="glines"></div><div class="gtot" aria-live="polite"><span id="gtl">Estimated total</span><strong id="gt">$599.80</strong></div><button type="button" id="gadd">+ Add another product</button><button type="button" id="ggo">Continue to project details{ARROW}</button><p class="gfin">Final quote confirmed by email within one business day.</p></aside></div>
+<section id="details" class="gdet" hidden><div><h2>Project details</h2><p class="gs">For <span id="gsum"></span></p><p>Send us your project details, approve a digital mockup, and we handcraft the run in Maryland and ship it to your door. Bulk orders take 2-3 weeks, rush turnaround available.</p><p>This is a non-binding estimate; final pricing depends on patch complexity, decoration method and current material costs.</p></div>
+<form class="contact-form" method="post" action="{NEW}forms/b2b"><div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="products" id="gprod"><label>Name<input name="name" type="text" autocomplete="name" required></label><label>Company<input name="company" type="text" autocomplete="organization"></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label id="hatrow">Hat style<select name="hat_type"><option>Snapback Trucker (Richardson)</option><option>Mid Profile (OTTO)</option><option>Sunwashed Rope</option><option>Flat Bill Snapback</option><option>Camo Trucker</option><option>Not sure yet</option></select></label><label id="puff" class="gpuff"><input type="checkbox" name="puff" value="yes">Make the hat embroidery 3D puff (raised stitching)</label><label class="wide">Project details (logo, colors, deadline). Write SAMPLE here to request a sample kit.<textarea name="notes" rows="5"></textarea></label><button class="gsend" type="submit">Send my info{ARROW}</button></form></section></section><script type="module" src="{R}js/gear.js"></script>'''
 CK = I('<path d="M3 13l6 6L21 6"/>')
 CLUB = f'''<section class="hclub" aria-labelledby="t-club"><div class="hcpic"><img src="{R}img/hat-club-box.webp" alt="A black Backwater hat with a leather patch in an open shipping box" width="1598" height="1552"></div><div class="hctx"><div class="hcin"><p class="hceye">Backwater Hat Club</p><h1 id="t-club">One new hat. <br>Every month.</h1><p class="hcp">An exclusive, handcrafted hat delivered to your door. Made in small batches and never restocked.</p>
 <p class="hcpr"><b>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)}</b> / month</p><ul><li>{CK}Surprise extras in select drops</li><li>{CK}Pause or cancel anytime</li></ul>
@@ -187,6 +197,8 @@ def build():
             m = re.sub(r'<p>(?:\s|&nbsp;|\u00a0)*</p>\s*', '', m)
             m = re.sub(r'(<input type="radio"[^>]*><span>)([A-Z][A-Z ]{3,})(</span>)', lambda x: x[1] + x[2].title() + x[3], m)
             if rel == 'pages/investor-pitch': m = pitch(m)
+            if rel == 'pages/hats-for-companies':
+                m = '<main id="main">' + GEAR + '</main>'; head = head.replace('Hats for Companies |', 'Brand Your Gear: Custom Hats and Apparel |')
             if rel == 'collections/hat-club':
                 m = re.sub(r'<section class="page"><h1>.*?</form>.*?</section>', lambda x: CLUB, m, flags=re.S)      # its two products are the two buttons
             wall = {'collections/hats': ('hats', 'h'), 'pages/hats': ('hats', 'h'), 'collections/mens-clothing': ('rack', 'm'), 'collections/womens-clothing': ('rack', 'w'), 'collections/backwater-classics': ('rack', 'c'), 'collections/all': ('rack', '')}.get(rel)
