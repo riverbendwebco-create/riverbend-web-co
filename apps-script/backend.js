@@ -25,6 +25,7 @@ function doPost(e) {
     if (data.action && /^pay_/.test(String(data.action))) return json_(pay_(data)); // client payment page (private link)
     if (data.action && /^auth_/.test(String(data.action))) return json_(auth_(data)); // sign-in (individual accounts)
     if (data.action && /^rest_/.test(String(data.action))) return json_(rest_(data)); // restaurant online ordering (public)
+    if (data.action && /^shop_/.test(String(data.action))) return json_(shop_(data)); // Backwater store checkout (public)
     if (data.action) return json_(studio_(data)); // Demo Studio (password protected)
     if (data._honey) return json_({ ok: true }); // bot trap: pretend success
     if (!throttle_()) return json_({ ok: false, error: 'busy' });
@@ -84,7 +85,7 @@ function doPost(e) {
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.action === 'version') return json_({ ok: true, billing: BILL_VERSION, restaurant: REST_V, book: BOOK_V });
+  if (p.action === 'version') return json_({ ok: true, billing: BILL_VERSION, restaurant: REST_V, shop: SHOP_V, book: BOOK_V });
   if (p.action === 'cal') { try { return calFeedGet_(p.k); } catch (ec) { console.error(ec); return ContentService.createTextOutput('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Riverbend Web Co.//Studio Calendar//EN\r\nEND:VCALENDAR\r\n').setMimeType(ContentService.MimeType.ICAL); } }
   if (p.action === 'book_taken') { try { return json_(bookTaken_()); } catch (eb) { console.error(eb); return json_({ ok: false, error: 'server' }); } }
   if (p.action === 'unsub') { try { return json_(outUnsub_(String(p.t || ''))); } catch (eu) { console.error(eu); return json_({ ok: false, error: 'server' }); } }
@@ -453,6 +454,7 @@ function studio_(d) {
   if (me && me.role === 'sales' && /^leads_/.test(d.action)) return leadsForRep_(d, me);
   if (/^outreach_/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return outreach_(d, me); }
   if (/^restaurant_/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return restaurant_(d, me); }
+  if (/^store_/.test(String(d.action))) { if (!me || me.role !== 'owner') return { ok: false, error: 'auth' }; return store_(d); }
   switch (d.action) {
     case 'list': return { ok: true, demos: demoUpdateCounts_(listDemos_()) };
     case 'updates_list': return demoUpdatesList_(String(d.slug || ''));
@@ -2835,7 +2837,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-28price1';
+var BILL_VERSION = '2026-12-29shop1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -5936,4 +5938,248 @@ function calFeedGet_(key) {
   var ics = calIcs_(calFeedItems_(today), today, stamp);
   try { if (ics.length < 95000) c.put('calfeed', ics, 300); } catch (e) {}
   return ContentService.createTextOutput(ics).setMimeType(ContentService.MimeType.ICAL);
+}
+
+/* ===================== BACKWATER HAT CO. STORE CHECKOUT (/demo/backwater/checkout/, /store-orders/) =====================
+   Public actions (shop_*): shop_quote (prices, shipping, tax for a bag) and shop_order (Square order + card payment).
+   Owner actions (store_*, owners only): orders, mark shipped, Square keys, shipping, tax, go live.
+   The browser only says which variants and how many. Prices and stock come from the store's own catalog.json, read here.
+   Test mode uses Square's sandbox (Riverbend's sandbox key if the store has none). Live only ever uses the store's own key,
+   and is refused until shipping, sales tax and the order email are set. Card numbers go straight to Square, never here. */
+var SHOP_V = '2026-12-29a';
+var SHOP_ROOT = 'https://riverbendwebco.com/demo/backwater/';
+var SHOP_NAME = 'Backwater Hat Co.';
+var SHOP_NOT_ONLINE = { 'Gift cards': 1, 'Hat Club': 1 }; // gift cards need codes, the club needs a monthly plan
+var SHOP_STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+var SHOP_HEADERS = ['Ordered', 'Order', 'Name', 'Email', 'Phone', 'Ship to', 'Items', 'Subtotal', 'Shipping', 'Tax', 'Total', 'Status', 'Carrier', 'Tracking', 'Square order', 'Square payment', 'Receipt', 'Mode', 'Data'];
+
+function shopProps_() { return PropertiesService.getScriptProperties(); }
+function shopEnv_() { return shopProps_().getProperty('SHOP_ENV') === 'production' ? 'production' : 'sandbox'; }
+function shopConn_(env) {
+  env = env || shopEnv_();
+  var g = function (k) { return shopProps_().getProperty('SHOP_' + k + '_' + env.toUpperCase()) || ''; };
+  var tok = g('TOKEN'), app = g('APP'), loc = g('LOC'), own = !!tok;
+  if (env === 'sandbox' && !(tok && app && loc)) { own = false; tok = sqProp_('TOKEN', 'sandbox'); app = sqProp_('APP', 'sandbox'); loc = tok ? sqLocation_('sandbox') : ''; }
+  return { env: env, token: tok, app: app, loc: loc, own: own, ready: !!(tok && app && loc) };
+}
+/* { ship: {flat, free} | null, tax: {IA: 6, ...} | null, email } . null means the owner has not decided yet. */
+function shopSet_() { var s = {}; try { s = JSON.parse(shopProps_().getProperty('SHOP_SET') || '{}'); } catch (e) {} return { ship: s.ship || null, tax: s.tax || null, email: s.email || '' }; }
+function shopMissing_() {
+  var s = shopSet_(), out = [];
+  if (!shopConn_('production').ready) out.push('the live Square key and application ID');
+  if (!s.ship) out.push('shipping prices');
+  if (!s.tax) out.push('sales tax');
+  if (!s.email) out.push('the email for new orders');
+  return out;
+}
+/* Only the products in the bag, from the store's published catalog (kept 5 minutes). */
+function shopProducts_(handles) {
+  var c = CacheService.getScriptCache(), out = {}, miss = [], key = function (h) { return 'shp_' + sha256Hex_(h).slice(0, 24); }; // some names have a cross in them
+  handles.forEach(function (h) { var x = c.get(key(h)); if (x) out[h] = JSON.parse(x); else miss.push(h); });
+  if (!miss.length) return out;
+  var r = UrlFetchApp.fetch(SHOP_ROOT + 'rack/catalog.json', { muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return null;
+  var by = {}; JSON.parse(r.getContentText()).products.forEach(function (p) { by[p.h] = p; });
+  miss.forEach(function (h) {
+    var p = by[h]; if (!p) return;
+    out[h] = { t: p.t, type: p.type, c: p.colors.map(function (x) { return x.n; }), s: p.sizes, v: p.v };
+    try { c.put(key(h), JSON.stringify(out[h]), 300); } catch (e) {}
+  });
+  return out;
+}
+function shopNice_(s) { s = String(s); return /[a-z]/.test(s) ? s : s.toLowerCase().replace(/\b[a-z]/g, function (x) { return x.toUpperCase(); }); }
+function shopTotals_(items, state) {
+  if (!Array.isArray(items) || !items.length) return { error: 'empty' };
+  if (items.length > 40) return { error: 'toomany' };
+  var ask = [], seen = {};
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i] || {}, h = String(it.h || ''), id = Number(it.id), q = Number(it.q);
+    if (!/^[^\s"'<>\\\/]{1,150}$/.test(h) || !(id > 0) || !(q >= 1 && q <= 99) || q !== Math.floor(q) || seen[id]) return { error: 'item' };
+    seen[id] = 1; ask.push({ h: h, id: id, q: q });
+  }
+  var P = shopProducts_(ask.map(function (a) { return a.h; }).filter(function (h, i, a) { return a.indexOf(h) === i; }));
+  if (!P) return { error: 'catalog' };
+  var lines = [], sub = 0;
+  for (var j = 0; j < ask.length; j++) {
+    var a = ask[j], p = P[a.h], v = p && p.v.filter(function (x) { return x[0] === a.id; })[0];
+    if (!v || !(v[3] > 0)) return { error: 'gone', item: a.id };
+    if (SHOP_NOT_ONLINE[p.type]) return { error: 'notonline', item: a.id, name: p.t };
+    if (!v[4]) return { error: 'soldout', item: a.id, name: p.t };
+    var opt = [p.c[v[1]], p.s[v[2]]].filter(function (x) { return x && x !== 'One color' && x !== 'One size'; });
+    if (opt[0] === p.c[v[1]]) opt[0] = shopNice_(opt[0]);
+    lines.push({ h: a.h, id: a.id, name: p.t, opt: opt.join(', '), price: v[3], q: a.q, hat: /Snapbacks|Rope hats|Truckers/.test(p.type) }); sub += v[3] * a.q;
+  }
+  var S = shopSet_(), ship = S.ship ? (S.ship.free && sub >= S.ship.free ? 0 : S.ship.flat) : 0;
+  var rate = S.tax && state ? Number(S.tax[state] || 0) : 0, tax = Math.round(sub * rate / 100);
+  return { lines: lines, sub: sub, ship: ship, rate: rate, tax: tax, total: sub + ship + tax, shipSet: !!S.ship, taxSet: !!S.tax, free: S.ship ? S.ship.free || 0 : 0 };
+}
+function shop_(d) {
+  try {
+    if (d.action === 'shop_quote') return shopQuote_(d);
+    if (d.action === 'shop_order') return shopOrder_(d);
+  } catch (e) { console.error(e); return { ok: false, error: 'server' }; }
+  return { ok: false, error: 'action' };
+}
+function shopQuote_(d) {
+  var c = shopConn_(), live = c.env === 'production';
+  if (!c.ready || (live && shopMissing_().length)) return { ok: false, error: 'closed' };
+  if (!restLimit_('shopquote', 600, 600)) return { ok: false, error: 'busy' };
+  var st = SHOP_STATES.indexOf(String(d.state)) >= 0 ? String(d.state) : '', T = shopTotals_(d.items, st);
+  if (T.error) return { ok: false, error: T.error, item: T.item, name: T.name };
+  return { ok: true, v: SHOP_V, test: !live, env: c.env, appId: c.app, loc: c.loc, state: st, lines: T.lines, sub: T.sub, ship: T.ship, tax: T.tax, total: T.total, shipSet: T.shipSet, taxSet: T.taxSet, free: T.free };
+}
+function shopText_(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
+function shopOrder_(d) {
+  var c = shopConn_(), live = c.env === 'production';
+  if (!c.ready || (live && shopMissing_().length)) return { ok: false, error: 'closed' };
+  if (d.env !== c.env) return { ok: false, error: 'changed' };
+  if (!/^[A-Za-z0-9\-]{16,40}$/.test(String(d.idem || ''))) return { ok: false, error: 'bad' };
+  if (!/^[A-Za-z0-9:_\-]{8,400}$/.test(String(d.source || ''))) return { ok: false, error: 'card' };
+  var a = d.to || {}, to = { name: shopText_(a.name, 60), line1: shopText_(a.line1, 100), line2: shopText_(a.line2, 60), city: shopText_(a.city, 60), state: String(a.state || ''), zip: String(a.zip || '').trim() };
+  var email = restContact_(d.email), phone = d.phone ? restContact_(d.phone) : null;
+  if (!to.name) return { ok: false, error: 'name' };
+  if (!email || email.kind !== 'email') return { ok: false, error: 'email' };
+  if (d.phone && (!phone || phone.kind !== 'phone')) return { ok: false, error: 'phone' };
+  if (!to.line1 || !to.city || SHOP_STATES.indexOf(to.state) < 0 || !/^\d{5}(-\d{4})?$/.test(to.zip)) return { ok: false, error: 'address' };
+  var cache = CacheService.getScriptCache(), ck = 'sho_' + d.idem, done = cache.get(ck);
+  if (done) return JSON.parse(done); // same order sent twice: same answer, no second charge
+  if (!restLimit_('shop:' + email.v, 8, 600) || !restLimit_('shopall', 60, 600)) return { ok: false, error: 'busy' };
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    done = cache.get(ck); if (done) return JSON.parse(done);
+    var T = shopTotals_(d.items, to.state);
+    if (T.error) return { ok: false, error: T.error, item: T.item, name: T.name };
+    if (T.total !== Number(d.expect) && Math.abs(T.total - Number(d.expect)) > 1) return { ok: false, error: 'total', total: T.total };
+    // The number comes from the order's own key, so a retry sends Square exactly the same request.
+    var no = 'BW-' + sha256Hex_('shop:' + d.idem).slice(0, 7).toUpperCase(), usd = function (n) { return { amount: n, currency: 'USD' }; };
+    var rcpt = { display_name: to.name, email_address: email.v, address: { address_line_1: to.line1, locality: to.city, administrative_district_level_1: to.state, postal_code: to.zip, country: 'US' } };
+    if (to.line2) rcpt.address.address_line_2 = to.line2;
+    if (phone) rcpt.phone_number = '+1' + phone.v;
+    var order = { location_id: c.loc, reference_id: no, source: { name: SHOP_NAME + ' website' },
+      line_items: T.lines.map(function (l) { var x = { uid: 'v' + l.id, name: l.name, quantity: String(l.q), base_price_money: usd(l.price) }; if (l.opt) x.variation_name = l.opt; return x; }),
+      fulfillments: [{ type: 'SHIPMENT', state: 'PROPOSED', shipment_details: { recipient: rcpt } }] };
+    if (T.rate) order.taxes = [{ uid: 'tax', name: 'Sales tax (' + to.state + ')', percentage: String(T.rate), scope: 'ORDER' }];
+    if (T.ship) order.service_charges = [{ uid: 'ship', name: 'Shipping', amount_money: usd(T.ship), calculation_phase: 'TOTAL_PHASE', taxable: false }];
+    var ro = restSq_(c, 'post', '/v2/orders', { idempotency_key: d.idem + '-o', order: order });
+    if (!ro.ok || !ro.order) return { ok: false, error: ro.network ? 'network' : 'square' };
+    var total = Number(ro.order.total_money && ro.order.total_money.amount);
+    if (!(Math.abs(total - T.total) <= 1)) return { ok: false, error: 'square' };
+    // Never charge a cent that was not on the button. A half-cent of tax can round the other way at Square.
+    if (total !== Number(d.expect)) return { ok: false, error: 'total', total: total };
+    var pay = { idempotency_key: d.idem + '-p', source_id: String(d.source), amount_money: usd(total), order_id: ro.order.id, location_id: c.loc, autocomplete: true, reference_id: no, note: SHOP_NAME + ' order ' + no, buyer_email_address: email.v };
+    var rp = restSq_(c, 'post', '/v2/payments', pay);
+    if (!rp.ok || !rp.payment || rp.payment.status !== 'COMPLETED') return rp.network ? { ok: false, error: 'network' } : { ok: false, error: 'declined', detail: (rp.errors && rp.errors[0] && rp.errors[0].code) || 'DECLINED' };
+    // Paid. Nothing below may turn a paid order into an error.
+    var rec = { no: no, env: c.env, at: new Date().toISOString(), to: to, email: email.v, phone: phone ? phone.v : '', lines: T.lines, sub: T.sub, ship: T.ship, tax: total - T.sub - T.ship, total: total,
+      status: 'New', order: ro.order.id, payment: rp.payment.id, receipt: rp.payment.receipt_url || '' };
+    var out = { ok: true, test: !live, order: { no: no, total: total, email: email.v, receipt: rec.receipt } };
+    try { cache.put(ck, JSON.stringify(out), 21600); } catch (e) { console.error(e); }
+    var saved = false; try { if (!shopFind_(no, c.env)) shopSheet_().appendRow(shopRow_(rec)); saved = true; } catch (e) { console.error(e); }
+    try { shopMail_(rec, saved); } catch (e) { console.error(e); }
+    return out;
+  } finally { lock.releaseLock(); }
+}
+function shopSheet_() { return restSheet_('Store Orders', SHOP_HEADERS); }
+function shopAddr_(t) { return [t.line1, t.line2, t.city + ', ' + t.state + ' ' + t.zip].filter(Boolean).join(', '); }
+function shopItems_(r) { return r.lines.map(function (l) { return l.q + ' x ' + l.name + (l.opt ? ' (' + l.opt + ')' : ''); }); }
+function shopRow_(r) {
+  return [new Date(r.at), r.no, restSafe_(r.to.name), restSafe_(r.email), r.phone, restSafe_(shopAddr_(r.to)), restSafe_(shopItems_(r).join('; ')), r.sub / 100, r.ship / 100, r.tax / 100, r.total / 100, r.status, restSafe_(r.carrier || ''), restSafe_(r.tracking || ''),
+    r.order, r.payment, r.receipt, r.env === 'production' ? 'Live' : 'Test', JSON.stringify(r)];
+}
+function shopAll_(env) {
+  var sh = shopSheet_(), n = sh.getLastRow(); if (n < 2) return [];
+  var from = Math.max(2, n - 999);
+  return sh.getRange(from, SHOP_HEADERS.length, n - from + 1, 1).getValues().map(function (v, i) { try { var r = JSON.parse(v[0]); r._row = from + i; return r; } catch (e) { return null; } }).filter(function (r) { return r && r.env === env; });
+}
+function shopFind_(no, env) { return shopAll_(env).filter(function (r) { return r.no === no; })[0] || null; }
+function shopMail_(r, saved) {
+  var S = shopSet_(), live = r.env === 'production', items = shopItems_(r).join('\n');
+  var sums = 'Subtotal ' + usdC_(r.sub) + '\nShipping ' + usdC_(r.ship) + '\nSales tax ' + usdC_(r.tax) + '\nTotal ' + usdC_(r.total);
+  // Test orders never email the address typed in the form.
+  if (S.email && (live || restLimit_('shoptestmail', 10, 3600))) MailApp.sendEmail({ to: S.email, name: SHOP_NAME, replyTo: live ? r.email : S.email, subject: (live ? '' : '[TEST] ') + 'New order ' + r.no + ', ' + usdC_(r.total),
+    body: (live ? '' : 'TEST ORDER. No real card was charged. Do not ship.\n\n') + (saved ? '' : 'This order is PAID but could not be saved to the orders list. Keep this email.\n\n') + items + '\n\n' + sums + '\n\nShip to\n' + r.to.name + '\n' + shopAddr_(r.to) + '\n' + r.email + (r.phone ? '\n' + r.phone : '') + '\n\nOrders: https://riverbendwebco.com/store-orders/' });
+  if (live) MailApp.sendEmail({ to: r.email, name: SHOP_NAME, replyTo: S.email, subject: 'Your Backwater order ' + r.no,
+    body: 'Thanks for your order, ' + r.to.name + '.\n\nOrder ' + r.no + '\n' + items + '\n\n' + sums + '\n\nShipping to\n' + shopAddr_(r.to) + '\n\nPlease allow 2-3 days to process your order before it ships. We will email you when it does.' + (r.receipt ? '\n\nReceipt: ' + r.receipt : '') + '\n\nQuestions? Reply to this email.\n\n' + SHOP_NAME });
+}
+
+/* ---------- owner actions (riverbendwebco.com/store-orders) ---------- */
+function store_(d) {
+  try {
+    if (d.action === 'store_summary') return storeSummary_(d);
+    if (d.action === 'store_settings') return storeSettings_(d);
+    if (d.action === 'store_ship') return storeShip_(d);
+  } catch (e) { console.error(e); return { ok: false, error: 'server', detail: String(e).slice(0, 200) }; }
+  return { ok: false, error: 'action' };
+}
+function storeView_() {
+  var out = { env: shopEnv_(), set: shopSet_(), missing: shopMissing_() };
+  ['sandbox', 'production'].forEach(function (e) { var c = shopConn_(e); out[e] = { connected: c.ready, own: c.own, location: c.loc }; });
+  return out;
+}
+function storeSummary_(d) {
+  var env = d.env === 'production' || d.env === 'sandbox' ? d.env : shopEnv_(), all = shopAll_(env), now = Date.now();
+  var sum = function (days) { var o = all.filter(function (r) { return now - new Date(r.at).getTime() < days * 864e5; }), t = function (k) { return o.reduce(function (s, r) { return s + r[k]; }, 0); }; return { orders: o.length, total: t('total'), tax: t('tax') }; };
+  return { ok: true, env: env, settings: storeView_(), toShip: all.filter(function (r) { return r.status === 'New'; }).length, week: sum(7), month: sum(30),
+    orders: all.slice(-100).reverse().map(function (r) { var x = JSON.parse(JSON.stringify(r)); delete x._row; return x; }) };
+}
+function storeSettings_(d) {
+  var p = shopProps_();
+  if (d.save === 'key') {
+    var env = d.target === 'production' ? 'production' : 'sandbox', E = env.toUpperCase(), t = String(d.sqToken || '').trim(), app = String(d.appId || '').trim();
+    if (!/^[A-Za-z0-9_\-]{20,200}$/.test(t)) return { ok: false, error: 'badtoken' };
+    if (!/^(sandbox-)?sq0id[a-z]-[A-Za-z0-9_\-]{10,60}$/.test(app)) return { ok: false, error: 'badapp' };
+    if ((env === 'sandbox') !== /^sandbox-/.test(app)) return { ok: false, error: 'appenv' };
+    var r = sq_('get', '/v2/locations', null, env, t);
+    if (!r.ok) return { ok: false, error: 'square', detail: sqErr_(r) };
+    var want = String(d.location || '').trim(), locs = (r.locations || []).filter(function (x) { return x.status === 'ACTIVE' && (!want || x.id === want); });
+    if (!locs.length) return { ok: false, error: 'location' };
+    // Several locations: the owner has to say which one gets the money.
+    if (locs.length > 1) return { ok: false, error: 'pick', locations: locs.map(function (x) { return { id: x.id, name: x.name || x.id }; }) };
+    p.setProperty('SHOP_TOKEN_' + E, t); p.setProperty('SHOP_APP_' + E, app); p.setProperty('SHOP_LOC_' + E, locs[0].id);
+    return { ok: true, settings: storeView_(), business: locs[0].business_name || locs[0].name || '' };
+  }
+  if (d.save === 'store') {
+    var s = shopSet_(), cents = function (v) { v = String(v == null ? '' : v).replace(/[$,\s]/g, ''); return /^\d{1,4}(\.\d{1,2})?$/.test(v) ? Math.round(Number(v) * 100) : -1; };
+    if (String(d.flat || '').trim() === '') s.ship = null;
+    else { var flat = cents(d.flat), free = String(d.free || '').trim() === '' ? 0 : cents(d.free); if (flat < 0 || flat > 10000 || free < 0) return { ok: false, error: 'shipping' }; s.ship = { flat: flat, free: free }; }
+    if (d.noTax === true) s.tax = {};
+    else {
+      var tax = {}, bad = false;
+      String(d.tax || '').toUpperCase().split(/[\n,;]+/).forEach(function (row) { row = row.trim(); if (!row) return; var m = /^([A-Z]{2})[\s:=]+(\d{1,2}(\.\d{1,4})?)\s*%?$/.exec(row); if (!m || SHOP_STATES.indexOf(m[1]) < 0 || Number(m[2]) > 15) bad = true; else tax[m[1]] = Number(m[2]); });
+      if (bad) return { ok: false, error: 'tax' };
+      s.tax = Object.keys(tax).length ? tax : null;
+    }
+    var em = String(d.email || '').trim(), ct = em ? restContact_(em) : null;
+    if (em && (!ct || ct.kind !== 'email')) return { ok: false, error: 'email' };
+    s.email = em ? ct.v : '';
+    if (shopEnv_() === 'production' && !(s.ship && s.tax && s.email)) return { ok: false, error: 'livesettings' };
+    p.setProperty('SHOP_SET', JSON.stringify(s));
+  }
+  if (d.mode === 'production') {
+    if (String(d.confirmText || '') !== 'GO LIVE') return { ok: false, error: 'confirm' };
+    var miss = shopMissing_(); if (miss.length) return { ok: false, error: 'notready', missing: miss };
+    p.setProperty('SHOP_ENV', 'production');
+  } else if (d.mode === 'sandbox') p.setProperty('SHOP_ENV', 'sandbox');
+  return { ok: true, settings: storeView_() };
+}
+/* Mark an order shipped: updates Square, the sheet, and (live orders) emails the customer the tracking number. */
+function storeShip_(d) {
+  var env = d.env === 'production' ? 'production' : 'sandbox', carrier = shopText_(d.carrier, 40), tracking = shopText_(d.tracking, 60);
+  var lock = LockService.getScriptLock(); lock.waitLock(25000);
+  try {
+    var r = shopFind_(String(d.no || ''), env); if (!r) return { ok: false, error: 'notfound' };
+    if (r.status === 'Shipped') return { ok: false, error: 'already' };
+    var c = shopConn_(env), g = restSq_(c, 'get', '/v2/orders/' + encodeURIComponent(r.order)), f = g.ok && g.order && (g.order.fulfillments || [])[0];
+    if (!f) return { ok: false, error: 'square', detail: sqErr_(g) };
+    if (f.state !== 'COMPLETED') {
+      var det = {}; if (carrier) det.carrier = carrier; if (tracking) det.tracking_number = tracking;
+      var u = restSq_(c, 'put', '/v2/orders/' + encodeURIComponent(r.order), { idempotency_key: Utilities.getUuid(), order: { location_id: g.order.location_id, version: g.order.version, fulfillments: [{ uid: f.uid, type: 'SHIPMENT', state: 'COMPLETED', shipment_details: det }] } });
+      if (!u.ok) return { ok: false, error: 'square', detail: sqErr_(u) };
+    }
+    var row = r._row; delete r._row; r.status = 'Shipped'; r.carrier = carrier; r.tracking = tracking; r.shipped = new Date().toISOString();
+    shopSheet_().getRange(row, 1, 1, SHOP_HEADERS.length).setValues([shopRow_(r)]);
+    var mailed = false;
+    if (env === 'production') { try { MailApp.sendEmail({ to: r.email, name: SHOP_NAME, replyTo: shopSet_().email || OWNER_EMAIL, subject: 'Your Backwater order ' + r.no + ' has shipped', body: 'Good news, ' + r.to.name + '. Your order is on its way.\n\n' + shopItems_(r).join('\n') + (carrier || tracking ? '\n\n' + [carrier, tracking].filter(Boolean).join(' ') : '') + '\n\nShipping to\n' + shopAddr_(r.to) + '\n\nQuestions? Reply to this email.\n\n' + SHOP_NAME }); mailed = true; } catch (e) { console.error(e); } }
+    return { ok: true, order: r, mailed: mailed };
+  } finally { lock.releaseLock(); }
 }

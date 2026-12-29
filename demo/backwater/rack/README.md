@@ -1,6 +1,6 @@
 # Backwater storefront: rack, hat wall and shared parts
 
-Route: `/demo/backwater/` (noindex). The store as first imported is kept in `tools/backwater_source/` and is what the pages are built from: edit words, prices and stock there. Ordering is off: the bag lives in the shopper's browser and never creates an order.
+Route: `/demo/backwater/` (noindex). The store as first imported is kept in `tools/backwater_source/` and is what the pages are built from: edit words, prices and stock there. The bag lives in the shopper's browser; `checkout/` (`js/checkout.js`) takes payment through Square, in test mode until an owner goes live at /store-orders/ (see CLAUDE.md).
 
 ## How it is built
 1. `python3 tools/build_backwater_rack.py` reads `tools/backwater_source/` and `media/products/` and writes `catalog.json`, `about.json`, `cut/v2/` (garment cutouts), `shape/v3/` (one mesh per garment outline) and `h/v2/` (hat cutouts). Only what is missing is made; delete `cut/v2/made.json`, `shape/v2/shapes.json` or `h/v2/hats.json` to make that part again.
