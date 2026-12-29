@@ -5,6 +5,7 @@ html.home .stage,html.skipped .stage,html.picking .stage,html.home .fb,html.skip
 .picker{position:fixed;inset:0;z-index:70;background:#0e0f10;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;transition:opacity .5s ease;visibility:visible}
 .picker[hidden]{display:none}
 .picker.out{opacity:0;pointer-events:none}
+.picker.enter{pointer-events:none}.picker.enter .pkh,.picker.enter .pkn,.picker.enter .pt{opacity:0;transition:opacity .85s cubic-bezier(.4,0,.3,1)}.picker.enter .pt .pn{opacity:0;transition:opacity .25s}
 .pkh{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(18px,3.4vw,56px);padding:clamp(14px,2.4vh,28px) var(--pad)}
 .pkl{display:flex;align-items:center;gap:18px}
 .pkl .w{height:clamp(38px,4.4vh,54px);width:auto;background:#f8f9fa;padding:5px 9px;border-radius:2px}
@@ -36,16 +37,17 @@ html.home .stage,html.skipped .stage,html.picking .stage,html.home .fb,html.skip
  .pkg{grid-template-columns:1fr;grid-auto-rows:60vw}.pkh{padding-top:14px;padding-bottom:18px}.pkt h1{font-size:34px}.pkl{gap:12px}.pkl .w{height:40px}.pkl .e{height:24px}.skip{min-height:44px;padding:0 14px}}
 
 /* the photo that grows out of its tile */
-.fly{position:fixed;z-index:75;overflow:hidden;background:#0e0f10}
-.fly img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+.fly{position:fixed;inset:0;z-index:75;overflow:hidden;pointer-events:none;contain:strict;will-change:clip-path}
+.fly>.hstack,.fly>.stack{visibility:visible;will-change:transform}
 
 .hstage{position:relative;background:#0e0f10}.hstage[hidden]{display:none}
 .hpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0e0f10;color:#fff}
 .hstack{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;will-change:transform}
 .hstack img,.hstack canvas{position:absolute;left:0;top:0;width:1672px;height:941px;max-width:none}
-.hbg{display:none}
-.port .hbg{display:block;position:absolute;left:-8%;top:-8%;width:116%;height:116%;max-width:none;object-fit:cover;filter:blur(34px) brightness(.5) saturate(1.1)}
-.port .hstack{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 91%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 91%,transparent 100%)}
+/* sky and lawn that carry the photo on past its edges, only on upright screens */
+.hstack .tall,.stack .tall{display:none;position:absolute;left:0;top:-1500px;max-width:none;pointer-events:none}.hstack .tall{width:1672px;height:5041px}.stack .tall{width:1600px;height:5166px}
+.port .hstack .tall,.port .stack .tall{display:block}
+.stack{-webkit-mask-image:none!important;mask-image:none!important}
 .port .hshade{background:none}.port .hcp{top:var(--ib);bottom:auto}
 #hdone{opacity:0}
 .hshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(6,9,10,.74) 0,rgba(6,9,10,.38) 17%,rgba(6,9,10,0) 32%)}
@@ -65,10 +67,12 @@ html.flat .hstage{height:auto!important}html.flat #hdone{opacity:1}html.flat .hc
 @media (max-width:640px){.hstep{top:74px;right:auto;max-width:56vw;padding:8px 11px}.hstep span{font-size:13px}.again{top:74px;padding:0 12px;font-size:13px}.hcp{bottom:44px}.hcp h2{font-size:29px}.htag{left:var(--pad);right:auto}
  .hshade{background:linear-gradient(to top,rgba(6,9,10,.8) 0,rgba(6,9,10,.45) 26%,rgba(6,9,10,0) 44%)}}
 .links a.on{border-bottom-color:transparent}html.film-modern .links a.on{border-bottom-color:#1c211f}
-.port .hbg{filter:blur(44px) brightness(.34) saturate(1.05)}
-.port .hcp.last{top:auto;bottom:64px}
 @media (max-height:480px) and (min-aspect-ratio:1/1){.hcp{bottom:16px}.hcp h2{font-size:21px}.hcp p,.hcp .btn,.hstep span,.htag{display:none}.hstep{top:72px;padding:6px 10px}.hstep b{font-size:13px}.again:not(.float){top:72px;min-height:44px}
  .hshade{background:linear-gradient(to top,rgba(6,9,10,.7) 0,rgba(6,9,10,0) 26%)}}
 html.flat .hstage .htag{bottom:auto;top:138px}
 @media (max-height:480px) and (min-aspect-ratio:1/1){.hstage .htag{display:block;bottom:14px}}
 html.flat .hstage .htag{background:rgba(12,16,18,.72);padding:5px 9px;bottom:auto}
+/* the finished home is the picture: its caption stays small and low, off the house */
+@media (min-aspect-ratio:21/20){
+ .hcp.end{max-width:none;display:flex;align-items:flex-end;gap:10px 26px;flex-wrap:wrap;bottom:clamp(24px,3.6vh,38px)}.hcp.end h2{font-size:clamp(23px,2.1vw,34px)}.hcp.end p{padding-bottom:3px}.hcp.end .btn{margin:0 0 -4px;min-height:44px}
+ #stage:not(.inside) #c5{bottom:clamp(24px,3.6vh,38px);top:auto;max-width:none;display:flex;align-items:flex-end;gap:10px 26px}#stage:not(.inside) #c5 h2{font-size:clamp(23px,2.1vw,34px);margin:0}#stage:not(.inside) #c5>p{display:none}#stage:not(.inside) #c5 .cta{margin:0 0 -4px}}
