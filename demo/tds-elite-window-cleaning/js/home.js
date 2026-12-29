@@ -52,45 +52,21 @@ function finale(img){
  build();reg({build:build,draw:function(){draw()},anim:function(){return q<1}});
  once(sec,.45,function(){t0=performance.now();sec.classList.add('on')})
 }
-/* ---------- SEE THE ELITE DIFFERENCE: drag a squeegee across the glass ---------- */
-function compare(img){
- var cv=$('#cmc'),g,W,H,base,dirt,pos=.16,tgt=.16,drag=false,u=1,sq=!!TD.sq,nudged=false,t0=0;
- function build(){var r=cv.getBoundingClientRect(),z=TD.size(cv,r.width,r.height);W=z.W;H=z.H;g=cv.getContext('2d');u=Math.max(W/1440,.8*Math.min(devicePixelRatio||1,2));var f=TD.fit(img.width,img.height,W,H,.5);base=TD.scene(img,W,H,f);dirt=TD.dirt(base,W,H,{seed:23,haze:.4,milky:.55,drops:260,wa:.85})}
- function set(x){var r=cv.getBoundingClientRect();tgt=Math.max(.02,Math.min(.98,(x-r.left)/r.width));cv.setAttribute('aria-valuenow',Math.round(tgt*100))}
- cv.addEventListener('pointerdown',function(e){drag=true;nudged=true;cv.setPointerCapture(e.pointerId);set(e.clientX);e.preventDefault()});
- cv.addEventListener('pointermove',function(e){if(drag)set(e.clientX)});
- ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=false})});
- cv.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowUp'?.06:e.key==='ArrowLeft'||e.key==='ArrowDown'?-.06:0;if(d){tgt=Math.max(.02,Math.min(.98,tgt+d));nudged=true;cv.setAttribute('aria-valuenow',Math.round(tgt*100));e.preventDefault()}});
- function draw(){
-  if(!nudged&&t0){var k=Math.min(1,(performance.now()-t0)/1400);tgt=.16+.34*(k*k*(3-2*k))}
-  pos+=(tgt-pos)*.25;if(Math.abs(tgt-pos)<.0004)pos=tgt;
-  var tn=.06,bx=pos*W,cy=H*.5;function ex(y){return bx-(y-cy)*tn}
-  g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.drawImage(base,0,0);
-  g.save();g.beginPath();g.moveTo(ex(-80),-80);g.lineTo(W+120,-80);g.lineTo(W+120,H+80);g.lineTo(ex(H+80),H+80);g.closePath();g.clip();g.drawImage(dirt,0,0);
-  var wb=g.createLinearGradient(bx,0,bx+120*u,0);wb.addColorStop(0,'rgba(244,251,255,.38)');wb.addColorStop(1,'rgba(235,246,252,0)');g.fillStyle=wb;g.fillRect(bx-40*u,-80,200*u+Math.abs(H*tn),H+160);g.restore();
-  TD.beads(g,ex,H,u*.7,pos*4,rnd);
-  var gl=g.createLinearGradient(bx-9*u,0,bx+3*u,0);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.7,'rgba(240,250,255,.55)');gl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gl;g.fillRect(bx-40*u,-80,70*u,H+160);
-  if(sq)TD.squeegee(g,bx,cy,H*1.04,tn,u)}
- build();reg({build:build,draw:draw,anim:function(){return pos!==tgt||(!nudged&&t0&&performance.now()-t0<1600)}});
- once(cv,.5,function(){t0=performance.now();dirty=true})
-}
-/* ---------- VAN: drives in once when it scrolls into view ---------- */
+/* ---------- VAN: one filmed shot of the van driving up to the house (tools/tds/van.py). Plays once, then rests on its last frame ---------- */
 function van(){
- var sec=$('#van'),st=$('#vstage'),vs=$('#vs'),bg=$('#vbg'),wr=$('#wr'),wf=$('#wf'),t0=0,dur=1700;
- function place(m){var W=st.clientWidth,vw=vs.offsetWidth,e=eio(m);
-  var x0=-vw*1.08,x1=(W-vw)/2,x=x0+(x1-x0)*e;
-  var wpx=vw*.118/2,ang=(x-x0)/wpx*57.2958;wr.style.transform='rotate('+ang.toFixed(1)+'deg)';wf.style.transform='rotate('+ang.toFixed(1)+'deg)';
-  var br=Math.sin(Math.PI*C((m-.72)/.28,0,1))*.4*(1-e);var bob=m<1?Math.sin(m*60)*(1-m)*1.4:0;
-  vs.style.transform='translate3d('+x.toFixed(1)+'px,'+bob.toFixed(2)+'px,0) rotate('+br.toFixed(2)+'deg)';
-  bg.style.transform='translate3d('+(-m*W*.03).toFixed(1)+'px,0,0) scale('+(1.04+.03*m)+')'}
- function tick(){var m=Math.min(1,(performance.now()-t0)/dur);place(m);if(m<1)requestAnimationFrame(tick)}
- place(TD.reduce?1:0);addEventListener('resize',function(){place(t0||TD.reduce?1:0)});
- if(!TD.reduce)once(sec,.4,function(){t0=performance.now();tick()})
+ var sec=$('#van'),v=$('#vvid'),im=$('#vbg'),k=innerWidth/innerHeight<.95?'t':'w',B2=B+'img/van/',Q='?v=1',seen=false,done=false;
+ if(TD.reduce||!v||!v.play||!('IntersectionObserver' in window))return;            /* the parked van stays as a picture */
+ function parked(){if(done)return;done=true;sec.classList.remove('drive')}
+ function go(){var p=v.play();if(p&&p.catch)p.catch(parked)}                        /* a phone in low power mode will not play it */
+ sec.classList.add('drive');v.poster=B2+k+'-start.webp'+Q;v.src=B2+k+'.mp4'+Q;v.muted=true;v.addEventListener('error',parked);
+ var near=new IntersectionObserver(function(e){if(e[0].isIntersecting){near.disconnect();v.preload='auto';v.load()}},{rootMargin:'120% 0px'});near.observe(sec);
+ once(sec,.45,function(){seen=true;go();setTimeout(function(){if(v.currentTime===0&&!done)parked()},6000)});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&seen&&!done&&!v.ended&&v.paused)go()});
 }
 $('#zf')&&($('#zf').onsubmit=function(e){e.preventDefault()});
-Promise.all([TD.load(B+'img/hero-brand.webp'),TD.load(B+'img/hero.webp'),TD.load(B+'img/interior.webp'),TD.load(B+'img/squeegee.webp').then(function(i){TD.sq=i},function(){}),TD.load(B+'img/water.webp').then(function(i){TD.water=i},function(){})]).then(function(im){
- if(!document.documentElement.classList.contains('nofx')){hero(im[0]);walk();compare(im[1]);finale(im[2]);loop()}
- else{var c=$('#wcopy');if(c){c.style.opacity=1;c.style.transform='none'}var fl=$('.finale');if(fl)fl.classList.add('on');var cm=$('#cmc');if(cm)cm.style.display='none'}
+Promise.all([TD.load(B+'img/hero-brand.webp'),TD.load(B+'img/interior.webp'),TD.load(B+'img/water.webp').then(function(i){TD.water=i},function(){})]).then(function(im){
+ if(!document.documentElement.classList.contains('nofx')){hero(im[0]);walk();finale(im[1]);loop()}
+ else{var c=$('#wcopy');if(c){c.style.opacity=1;c.style.transform='none'}var fl=$('.finale');if(fl)fl.classList.add('on');}
 });
 van();
 (function(){var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('section.ownsec,.ownh').forEach(function(el){io.observe(el)});
