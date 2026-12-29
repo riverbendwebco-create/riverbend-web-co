@@ -852,7 +852,6 @@ main:has(#calView:not(.hidden)){max-width:none}
             </div>
           </div>
           <div id="cLeadsView" class="c-lv">
-            <div id="cDue" class="c-due hidden"></div>
             <div class="d-stats c-stats" id="cStats"></div>
             <div class="d-tb" id="cTb"></div>
             <div id="cBulk" class="c-bulk hidden"></div>
@@ -1777,7 +1776,7 @@ function cReload(){ const tok=++CS.tok; CS.load=true;
 function cSet(patch,resetPage=true){ Object.assign(CS,patch); if(resetPage) CS.page=1; CS.sel.clear(); cSave(); cReload(); }
 function cFilter(k,v){ const f=Object.assign({},CS.f); if(v) f[k]=v; else delete f[k]; CS.f=f; CS.page=1; CS.sel.clear(); cSave(); cReload(); }
 function cClear(){ CS.f={}; CS.queue='all'; CS.page=1; CS.sel.clear(); cSave(); cReload(); }
-function cRender(){ cSide(); cStats(); cToolbar(); cDue(); cList(); cBulkBar(); $('#cSub').textContent=CS.counts?CS.counts.all.toLocaleString()+' leads · '+CS.counts.attempts.toLocaleString()+' call attempts recorded':''; }
+function cRender(){ cSide(); cStats(); cToolbar(); cList(); cBulkBar(); $('#cSub').textContent=CS.counts?CS.counts.all.toLocaleString()+' leads · '+CS.counts.attempts.toLocaleString()+' call attempts recorded':''; }
 /* ---------- Sidebar ---------- */
 function cSide(){
   const c=CS.counts, box=$('#cSide'); if(!c) return;
@@ -1808,11 +1807,6 @@ function closeSide(){ $('#cdash').classList.remove('side-open'); }
 /* ---------- Stats ---------- */
 function cStats(){
   const c=CS.counts; $('#cStats').replaceChildren(...C_STATS.map(([k,l,cl])=>el('button',{type:'button',class:'d-stat '+cl+(CS.queue===k&&!CS.f.follow?' on':''),'aria-pressed':CS.queue===k&&!CS.f.follow?'true':'false',onclick:()=>cSet({queue:k,f:Object.assign({},CS.f,{follow:undefined})})},el('span',{class:'l',text:l}),el('b',{text:(c[k]||0).toLocaleString()}))));
-}
-function cDue(){
-  const c=CS.counts, n=c.follow.overdue, t=c.follow.today, box=$('#cDue');
-  if(!n&&!t){ box.classList.add('hidden'); return; }
-  box.className='c-due'+(n?' over':''); box.replaceChildren(el('span',{text:(n?n+' overdue callback'+(n===1?'':'s'):'')+(n&&t?' and ':'')+(t?t+' due today':'')}),el('button',{class:'btn btn-ghost',type:'button',onclick:()=>cStartModal('due')},document.createTextNode('Work due callbacks')));
 }
 /* ---------- Toolbar ---------- */
 function cSelect(label,key,opts,cur,fn){ const s=el('select',{class:'d-sel'+(cur?' on':''),'aria-label':label,onchange:e=>fn(e.target.value)},el('option',{value:'',text:label}),opts.map(([v,l])=>el('option',{value:v,text:l}))); s.value=cur||''; return s; }
