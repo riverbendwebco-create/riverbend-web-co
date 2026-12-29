@@ -31,7 +31,7 @@ picker=f'''<section class="picker" id="picker" aria-labelledby="pkq">
 '''
 stage='''<div class="hstage" id="hstage" hidden>
 <div class="hpin" id="hpin">
-  <img class="hbg" id="hbg" alt="" aria-hidden="true"><div class="hstack" id="hstack"><img id="hlot" alt="The empty building site with a level base" width="1672" height="941"><canvas id="hcv" aria-hidden="true"></canvas><img id="hdone" alt="" width="1672" height="941"></div>
+  <div class="hstack" id="hstack"><img id="hlot" alt="The empty building site with a level base" width="1672" height="941"><canvas id="hcv" aria-hidden="true"></canvas><img id="hdone" class="hhouse" alt="" width="1672" height="941"><img id="htall" class="tall" alt="" aria-hidden="true"></div>
   <div class="hshade"></div>
   <aside class="hstep" id="hstep" aria-live="polite"><b></b><span></span></aside>
   <button type="button" class="again" id="again">Try another style</button>
@@ -39,8 +39,7 @@ stage='''<div class="hstage" id="hstage" hidden>
   <div class="hcp" data-r="1.15,1.45,2.9,3.3"><h2>Designed around the way you live.</h2><p>The plan is drawn on your land first, then raised into a full outline.</p></div>
   <div class="hcp" data-r="3.45,3.7,4.35,4.65"><h2>Great homes begin with a strong foundation.</h2><p>Concrete goes in to the exact footprint of the home.</p></div>
   <div class="hcp" data-r="4.8,5.1,9.4,9.8"><h2>Craftsmanship in every detail.</h2><p>Framing, walls, siding and stone go up in order, piece by piece.</p></div>
-  <div class="hcp" data-r="12.45,12.75,13.25,13.55"><h2>Built to be extraordinary.</h2><p>Your <span class="hn"></span>, finished.</p><a class="btn solid" href="#contact" data-s="contact">Start planning this home</a></div>
-  <div class="hcp last" data-r="13.75,14.0,99,100"><h2>Now make it yours.</h2><p>Every room starts with a conversation about your land and how you live. The Modern style shows a walk inside.</p><a class="btn solid" href="#contact" data-s="contact">Start planning this home</a></div>
+  <div class="hcp end" data-r="12.45,12.8,99,100"><h2>Built to be extraordinary.</h2><p>Your <span class="hn"></span>, finished.</p><a class="btn solid" href="#contact" data-s="contact">Start planning this home</a></div>
   <div class="hload" id="hload" role="status">Getting your home ready</div>
   <p class="htag">AI concept image, not a completed project</p>
   <div class="hbar" aria-hidden="true"><span id="hbar"></span></div>

@@ -243,7 +243,8 @@ function Film(canvas,D,photo,res,lotImg,mat){
   /* ---- one frame ---- */
   self.draw=function(t){
     g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,canvas.width,canvas.height);
-    if(self.dead||!acc||t<T.stake[0]||t>T.photo[1]+.05)return;
+    if(self.dead||t<T.stake[0]||t>T.photo[1]+.05)return;
+    if(!self.ok){g.setTransform(R,0,0,R,0,0);plan(t);stakes(t);wire(t);if(D.fg.length&&lotImg){g.save();g.beginPath();D.fg.forEach(function(f){poly(g,f)});g.clip();g.drawImage(lotImg,0,0,W,H);g.restore()}return} /* pieces still being cut: the drawing on the land already works */
     var a=0,b=items.length,m;while(a<b){m=(a+b)>>1;items[m].end<=t?a=m+1:b=m}
     settle(a);g.drawImage(acc,0,0);g.setTransform(R,0,0,R,0,0);if(t<5.2)plan(t);stakes(t);
     if(RL){for(var z=a;z<items.length;z++){var y=items[z];if((y.pour||y.under)&&y.t0<t)piece(g,y,(t-y.t0)/y.dur)}g.setTransform(R,0,0,R,0,0);g.globalAlpha=1;wire(t)} /* concrete goes in under the standing outline */

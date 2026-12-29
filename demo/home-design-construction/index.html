@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css?v=20261228">
 <link rel="preload" as="image" href="img/logos/wausau-color.png">
 <noscript><style>.stage{display:none}.fb{display:block!important}</style></noscript>
-<link rel="stylesheet" href="/demo/wausau-homes-preview/homes.css?v=202612290222">
+<link rel="stylesheet" href="/demo/wausau-homes-preview/homes.css?v=202612290253">
 <noscript><style>.picker{display:none}</style></noscript>
 </head>
 <body>
@@ -57,7 +57,7 @@
 <main id="top">
 <div class="hstage" id="hstage" hidden>
 <div class="hpin" id="hpin">
-  <img class="hbg" id="hbg" alt="" aria-hidden="true"><div class="hstack" id="hstack"><img id="hlot" alt="The empty building site with a level base" width="1672" height="941"><canvas id="hcv" aria-hidden="true"></canvas><img id="hdone" alt="" width="1672" height="941"></div>
+  <div class="hstack" id="hstack"><img id="hlot" alt="The empty building site with a level base" width="1672" height="941"><canvas id="hcv" aria-hidden="true"></canvas><img id="hdone" class="hhouse" alt="" width="1672" height="941"><img id="htall" class="tall" alt="" aria-hidden="true"></div>
   <div class="hshade"></div>
   <aside class="hstep" id="hstep" aria-live="polite"><b></b><span></span></aside>
   <button type="button" class="again" id="again">Try another style</button>
@@ -65,8 +65,7 @@
   <div class="hcp" data-r="1.15,1.45,2.9,3.3"><h2>Designed around the way you live.</h2><p>The plan is drawn on your land first, then raised into a full outline.</p></div>
   <div class="hcp" data-r="3.45,3.7,4.35,4.65"><h2>Great homes begin with a strong foundation.</h2><p>Concrete goes in to the exact footprint of the home.</p></div>
   <div class="hcp" data-r="4.8,5.1,9.4,9.8"><h2>Craftsmanship in every detail.</h2><p>Framing, walls, siding and stone go up in order, piece by piece.</p></div>
-  <div class="hcp" data-r="12.45,12.75,13.25,13.55"><h2>Built to be extraordinary.</h2><p>Your <span class="hn"></span>, finished.</p><a class="btn solid" href="#contact" data-s="contact">Start planning this home</a></div>
-  <div class="hcp last" data-r="13.75,14.0,99,100"><h2>Now make it yours.</h2><p>Every room starts with a conversation about your land and how you live. The Modern style shows a walk inside.</p><a class="btn solid" href="#contact" data-s="contact">Start planning this home</a></div>
+  <div class="hcp end" data-r="12.45,12.8,99,100"><h2>Built to be extraordinary.</h2><p>Your <span class="hn"></span>, finished.</p><a class="btn solid" href="#contact" data-s="contact">Start planning this home</a></div>
   <div class="hload" id="hload" role="status">Getting your home ready</div>
   <p class="htag">AI concept image, not a completed project</p>
   <div class="hbar" aria-hidden="true"><span id="hbar"></span></div>
@@ -89,7 +88,8 @@
         <canvas class="sc" id="sc" width="2000" height="1333" aria-hidden="true"></canvas>
         <div class="sl" id="Lwrap"><img src="img/m_wrap.webp" alt="Home wrapped in weather barrier with windows installed" width="1600" height="1066" loading="lazy"></div>
         <div class="sl" id="Llate"><img src="img/m_late.webp" alt="Stone and oak exterior nearly complete with scaffolding" width="1600" height="1066" loading="lazy"></div>
-        <div class="sl" id="Lhouse"><img src="img/m_house_b.webp" alt="Finished home with limestone, white oak and black steel windows at golden hour" width="1600" height="1066" loading="lazy"></div>
+        <div class="sl hhouse" id="Lhouse"><img src="img/m_house_b.webp" alt="Finished home with limestone, white oak and black steel windows at golden hour" width="1600" height="1066"></div>
+        <img class="tall" src="/demo/wausau-homes-preview/img/modern_tall.webp" alt="" aria-hidden="true">
       </div>
     </div>
     <div class="L" id="Ldoor"><canvas id="dc" aria-hidden="true"></canvas></div>
@@ -138,7 +138,7 @@
     <h2>Built to be extraordinary.</h2>
     <p>Stone, timber and glass, set into the land they were designed for.</p>
     <p class="svc">Custom home construction</p>
-    <a class="btn line" href="#projects" data-s="projects">Explore completed projects</a>
+    <div class="cta"><a class="btn solid" href="#interiors" data-t="14.7">Walk inside</a><a class="btn line" href="#projects" data-s="projects">Explore completed projects</a></div>
   </div>
   <div class="cp" id="c6" data-r="13.5,13.85,15.0,15.4">
     <h2>Thoughtfully designed. Beautifully lived.</h2>
@@ -403,10 +403,10 @@
 </main>
 <script src="scene.js?v=20261229"></script>
 <script src="door.js"></script>
-<script src="site.js"></script>
+<script src="site.js?v=20261229c"></script>
 <script src="brand.js"></script>
 <script src="gallery.js"></script>
-<script src="/demo/wausau-homes-preview/film.js?v=202612290222"></script>
-<script src="/demo/wausau-homes-preview/homes.js?v=202612290222"></script>
+<script src="/demo/wausau-homes-preview/film.js?v=202612290253"></script>
+<script src="/demo/wausau-homes-preview/homes.js?v=202612290253"></script>
 </body>
 </html>
