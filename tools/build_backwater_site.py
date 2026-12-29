@@ -25,6 +25,17 @@ MENU = I('<path d="M3 7h18M3 12h18M3 17h18"/>')
 X = I('<path d="M5 5l14 14M19 5L5 19"/>')
 
 
+EMOJI = re.compile('[\U0001F1E6-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]+')
+def clean(t): return re.sub(r' {2,}', ' ', re.sub(r'\s*\u2014\s*', ', ', EMOJI.sub('', t)))
+def tidy(page):
+    """House rules for words shoppers see: no emoji, no em dashes, one h1. Links, scripts and file names are untouched."""
+    parts = re.split(r'(<script.*?</script>|<style.*?</style>|<[^>]+>)', page, flags=re.S)
+    for i, p in enumerate(parts):
+        if not p.startswith('<'): parts[i] = clean(p)
+        elif p.startswith(('<img', '<meta')): parts[i] = re.sub(r'((?:alt|content)=")([^"]*)', lambda m: m[1] + (m[2] if '/' in m[2] and ' ' not in m[2] else clean(m[2])), p)
+    page = ''.join(parts); a, b, rest = page.partition('</h1>')
+    return a + b + rest.replace('<h1', '<h2').replace('</h1>', '</h2>')
+
 def thumb(h):
     p = BY[h]; c = p['colors'][0]
     if 'views' in c: return f"{R}h/{c['views'][0][1]}-s.webp"
@@ -116,7 +127,7 @@ CLUB = f'''<section class="split" style="" aria-labelledby="t-club"><div class="
 <div class="cta"><a class="btn" href="{NEW}products/mens-backwater-hatco-monthly-subscription">Men's Hat Club</a><a class="btn ghost" href="{NEW}products/womens-backwater-hatco-monthly-subscription">Women's Hat Club</a></div></div></section>'''
 
 HOME = f'''<main id="main">
-<section class="hero"><picture><source media="(max-width:860px)" srcset="{R}img/hero-phone.webp"><img src="{R}img/hero.webp" alt="Backwater shirts and hoodies on a steel rack beside a wall of Backwater hats" width="2400" height="1350" fetchpriority="high"></picture>
+<section class="hero"><picture><source media="(max-width:640px)" srcset="{R}img/hero-phone.webp"><img src="{R}img/hero.webp" alt="Backwater shirts and hoodies on a steel rack beside a wall of Backwater hats" width="2400" height="1350" fetchpriority="high"></picture>
 <div class="in"><p class="vet">Veteran owned</p><h1>Built for the backroads.</h1><p>From early mornings on the water to late nights under the lights.</p><div class="cta"><a class="btn" href="#rack">Shop the rack</a><a class="btn ghost" href="#hats">Explore hats</a></div></div></section>
 <section class="sec" id="rack" aria-labelledby="t-rack"><div class="sh"><div><h2 id="t-rack">Shop the rack</h2><p>Slide the hangers. Pull a shirt forward to see the front, the back and the print up close.</p></div></div><div data-shop="rack" data-limit="12"></div></section>
 <section class="sec" id="hats" aria-labelledby="t-hats"><div class="sh"><div><h2 id="t-hats">Shop the hat wall</h2><p>Skyline rope hats, truckers and snapbacks. Pick one up for a closer look.</p></div><a class="btn ghost" href="{NEW}collections/hats">Shop all hats</a></div><div data-shop="hats" data-limit="8"></div></section>
@@ -153,7 +164,7 @@ def build():
         if not rel:
             story = re.search(r'<div class="story-body">(.*?)</div>', m, re.S).group(1)
             story = re.sub(r'<p[^>]*><a class="btn.*?</p>|<a class="btn.*?</a>', '', story, flags=re.S)
-            pre = f'<link rel="preload" as="image" href="{R}img/hero.webp" media="(min-width:861px)" fetchpriority="high"><link rel="preload" as="image" href="{R}img/hero-phone.webp" media="(max-width:860px)" fetchpriority="high">'
+            pre = f'<link rel="preload" as="image" href="{R}img/hero.webp" media="(min-width:641px)" fetchpriority="high"><link rel="preload" as="image" href="{R}img/hero-phone.webp" media="(max-width:640px)" fetchpriority="high">'
             page = shell(links(head) + links(ld), HOME.replace('%STORY%', links(story)), '', 'home', pre)
         else:
             body, kind = 'inner', rel.split('/')
@@ -178,6 +189,7 @@ def build():
                 m = f'<main id="main"><section class="shoppage"><div class="sh"><h1>{h1}</h1></div><div data-shop="{wall[0]}" data-in="{wall[1]}"></div><div class="static">' + m.replace('<main id="main">', '').replace('</main>', '') + '</div></section></main>'
                 m = re.sub(r'(class="static">.*?)<h1>.*?</h1>', r'\1', m, count=1, flags=re.S)
             page = shell(links(head) + links(ld) if '"Product"' not in m else links(head), links(m), rel, body)
+        page = tidy(page)
         os.makedirs(f'{out}/{rel}', exist_ok=True); open(f'{out}/{rel}/index.html' if rel else out + '/index.html', 'w').write(page); n += 1
     print(n, 'pages')
 
