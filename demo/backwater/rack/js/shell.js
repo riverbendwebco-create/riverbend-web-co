@@ -1,5 +1,5 @@
-// Header, search, saved items and the bag, shared by every page. Ordering is off:
-// the bag remembers choices in this browser and never creates an order.
+// Header, search, saved items and the bag, shared by every page. The bag only remembers
+// choices in this browser; orders are made on the checkout page (checkout.js).
 import { CUT, HATS } from "./assets.js";
 export const BASE = new URL('../', import.meta.url), STORE = document.documentElement.dataset.store;
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -38,7 +38,10 @@ export const saves = {
 let lines = keep('bw-bag');
 export const bag = {
   add(h, id, q) { const l = lines.find(x => x.id === id && x.h === h); l ? l.q = Math.min(99, l.q + q) : lines.push({ h, id, q }); keep('bw-bag', lines); count(); },
+  all: () => lines.map(l => ({ ...l })), clear() { lines = []; keep('bw-bag', lines); count(); },
+  drop(id) { lines = lines.filter(l => l.id !== id); keep('bw-bag', lines); count(); },
 };
+export const describe = (p, v) => [p.colors[v[1]].n !== 'One color' && nice(p.colors[v[1]].n), p.sizes[v[2]] !== 'One size' && p.sizes[v[2]]].filter(Boolean).join(', ');
 function count() {
   const n = lines.reduce((a, l) => a + l.q, 0), s = saved.length, set = (b, i, v, w) => { $(i).textContent = v; $(i).hidden = !v; $(b).setAttribute('aria-label', `${w}, ${v} item${v === 1 ? '' : 's'}`); };
   set('#bagbtn', '#bagn', n, 'Bag'); set('#savebtn', '#saven', s, 'Saved items');
@@ -46,8 +49,8 @@ function count() {
 async function paintBag() {
   const { by } = await catalog(), ul = $('#lines'); lines = lines.filter(l => by.get(l.h)?.v.some(v => v[0] === l.id));
   ul.replaceChildren(...lines.map((l, i) => {
-    const p = by.get(l.h), v = p.v.find(x => x[0] === l.id), c = p.colors[v[1]], set = q => { q < 1 ? lines.splice(i, 1) : l.q = Math.min(99, q); keep('bw-bag', lines); count(); paintBag(); };
-    const what = [c.n !== 'One color' && nice(c.n), p.sizes[v[2]] !== 'One size' && p.sizes[v[2]]].filter(Boolean).join(', ');
+    const p = by.get(l.h), v = p.v.find(x => x[0] === l.id), c = p.colors[v[1]], set = q => { q < 1 ? lines.splice(i, 1) : l.q = Math.min(99, q); keep('bw-bag', lines); count(); paintBag(); document.dispatchEvent(new Event('bag')); };
+    const what = describe(p, v);
     return el('li', {}, el('img', { src: thumb(p, c), alt: '', width: 84, height: 84 }),
       el('div', {}, el('a', { href: link(p), textContent: p.t }), el('span', { textContent: what }), el('div', { className: 'q' },
         el('button', { type: 'button', textContent: '−', ariaLabel: `One less ${p.t}`, onclick: () => set(l.q - 1) }), el('i', { textContent: l.q }), el('button', { type: 'button', textContent: '+', ariaLabel: `One more ${p.t}`, onclick: () => set(l.q + 1) }),
@@ -94,7 +97,7 @@ export function start() {
   // product pages: the store's own picker chooses the variant, the bag keeps it
   const f = $('#addform');
   document.addEventListener('submit', async e => {
-    if (e.target.method === 'dialog' || e.target.closest('#search')) return; e.preventDefault();
+    if (e.target.method === 'dialog' || e.target.closest('#search,#pay')) return; e.preventDefault();
     if (e.target === f) {
       const { by } = await catalog(), h = decodeURIComponent(location.pathname.replace(/\/(index\.html)?$/, '').split('/').pop()), p = by.get(h), id = +$('#variant_id').value, v = p?.v.find(x => x[0] === id); if (!v) { toast('This color is not available right now'); return; }
       bag.add(p.h, id, Math.max(1, Math.min(99, +f.qty.value || 1))); fly(thumb(p, p.colors[v[1]]), $('.gallery-main') || f); toast(`${p.t} is in your bag`); return;

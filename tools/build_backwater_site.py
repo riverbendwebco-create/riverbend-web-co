@@ -15,7 +15,7 @@ R = OLD + 'rack/'
 cat = json.load(open(ROOT + '/rack/catalog.json'))
 BY = {p['h']: p for p in cat['products']}
 esc = lambda s: html.escape(s, quote=True)
-NOTE = 'Preview. Ordering is off.'
+NOTE = 'Preview site.'
 
 I = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
 SEARCH = I('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500 21 21"/>')
@@ -78,7 +78,7 @@ def header(path):
 <dialog id="search" aria-label="Search">{dh('Search')}<form><input id="q" type="search" placeholder="Search hats, tees, hoodies" aria-label="Search the store" autocomplete="off"></form><p id="nohits" role="status">Try a design, a color or a type, like "pink tee" or "rope hat".</p><ul class="list" id="hits"></ul></dialog>
 <dialog id="saved" aria-label="Saved items">{dh('Saved')}<p id="nosaved">Tap the heart on anything you like and it will be kept here, in this browser.</p><ul class="list" id="savedlist"></ul></dialog>
 <dialog id="account" aria-label="Account">{dh('Account')}<p>Customer accounts are not open on this preview site.</p><p>Your saved items and your bag are kept in this browser.</p><button type="button" class="btn line" id="savebtn" data-saved>{HEART}Saved items <b id="saven" hidden></b></button><a class="btn" href="{NEW}pages/contact">Contact us</a></dialog>
-<dialog id="bag" aria-label="Shopping bag">{dh('Your bag')}<p id="empty">Nothing in here yet.</p><ul class="list" id="lines"></ul><div id="more" hidden><h3></h3><div></div></div><div id="tot" hidden><p><span>Subtotal</span><b id="sub"></b></p><button type="button" class="btn" disabled>Checkout is off in this preview</button></div><button type="button" class="btn line" data-close>Keep shopping</button></dialog>
+<dialog id="bag" aria-label="Shopping bag">{dh('Your bag')}<p id="empty">Nothing in here yet.</p><ul class="list" id="lines"></ul><div id="more" hidden><h3></h3><div></div></div><div id="tot" hidden><p><span>Subtotal</span><b id="sub"></b></p><p class="small muted">Shipping and tax are added at checkout.</p><a class="btn" href="{NEW}checkout/">Checkout</a></div><button type="button" class="btn line" data-close>Keep shopping</button></dialog>
 <div id="toast" role="status"></div>'''
 
 
@@ -161,6 +161,22 @@ HOME = f'''<main id="main">
 </main>'''
 
 
+STATES = 'AL Alabama,AK Alaska,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware,DC District of Columbia,FL Florida,GA Georgia,HI Hawaii,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas,KY Kentucky,LA Louisiana,ME Maine,MD Maryland,MA Massachusetts,MI Michigan,MN Minnesota,MS Mississippi,MO Missouri,MT Montana,NE Nebraska,NV Nevada,NH New Hampshire,NJ New Jersey,NM New Mexico,NY New York,NC North Carolina,ND North Dakota,OH Ohio,OK Oklahoma,OR Oregon,PA Pennsylvania,RI Rhode Island,SC South Carolina,SD South Dakota,TN Tennessee,TX Texas,UT Utah,VT Vermont,VA Virginia,WA Washington,WV West Virginia,WI Wisconsin,WY Wyoming'.split(',')
+CHECKOUT = f'''<main id="main"><section class="page co" id="co"><h1>Checkout</h1><p class="cotest" id="cotest" hidden></p>
+<div class="cog"><aside class="cosum" aria-labelledby="t-sum"><h2 id="t-sum">Your order</h2><ul class="list" id="colines"></ul>
+<dl><div><dt>Subtotal</dt><dd id="s-sub"></dd></div><div><dt>Shipping</dt><dd id="s-ship"></dd></div><div><dt>Sales tax</dt><dd id="s-tax"></dd></div><div class="cotot"><dt>Total</dt><dd id="s-total"></dd></div></dl></aside>
+<form id="pay" class="contact-form"><h2>Contact</h2><label>Email<input name="email" type="email" autocomplete="email" maxlength="190" required></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+<h2>Ship to</h2><label>Full name<input name="name" autocomplete="name" maxlength="60" required></label><label>Street address<input name="line1" autocomplete="address-line1" maxlength="100" required></label><label>Apartment or unit (optional)<input name="line2" autocomplete="address-line2" maxlength="60"></label>
+<div class="co3"><label>City<input name="city" autocomplete="address-level2" maxlength="60" required></label><label>State<select name="state" autocomplete="address-level1" required><option value="">Choose</option>{''.join(f'<option value="{x[:2]}">{x[3:]}</option>' for x in STATES)}</select></label><label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{{5}}(-[0-9]{{4}})?" title="5-digit ZIP code" maxlength="10" required></label></div>
+<h2>Card</h2><div id="cardbox"><p class="muted" id="cardwait">Loading the secure card form.</p><div id="card"></div></div>
+<p class="small muted">Your card goes straight to Square. We never see or store the number.</p>
+<p class="small muted">Clothing is made for you after you order, so it can only be refunded for a production error. By placing this order you agree to our <a href="{NEW}pages/terms-of-service">terms</a> and <a href="{NEW}pages/refund-policy">refund policy</a>.</p>
+<p class="coerr" id="coerr" role="alert" hidden></p><button class="btn" id="paybtn" disabled>Pay</button></form></div>
+<div id="coempty" hidden><p>Your bag is empty.</p><a class="btn" href="{NEW}collections/hats">Shop hats</a></div></section>
+<section class="page co" id="codone" hidden tabindex="-1"><h1>Thank you</h1><p class="cotest" id="donetest" hidden>This was a test order. No real card was charged and nothing will ship.</p><p id="donemsg"></p><p><a id="donercpt" target="_blank" rel="noopener" hidden>See your receipt</a></p><a class="btn" href="{NEW}">Keep shopping</a></section></main>
+<script type="module" src="{R}js/checkout.js"></script>'''
+
+
 def build():
     out = ROOT
     js = open(SRC + '/js/store.js').read().split('  // checkout: live tax/shipping')[0] + '})();\n'      # the store's own variant picker
@@ -213,7 +229,9 @@ def build():
             page = shell(links(head) + links(ld) if '"Product"' not in m else links(head), links(m), rel, body)
         page = tidy(page)
         os.makedirs(f'{out}/{rel}', exist_ok=True); open(f'{out}/{rel}/index.html' if rel else out + '/index.html', 'w').write(page); n += 1
-    print(n, 'pages')
+    os.makedirs(out + '/checkout', exist_ok=True)
+    open(out + '/checkout/index.html', 'w').write(tidy(shell('<title>Checkout | Backwater Hat Co.</title><meta name="description" content="Pay for your Backwater order.">', CHECKOUT, 'checkout')))
+    print(n + 1, 'pages')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<title>Backwater orders</title>
+<link rel="icon" href="/demo/backwater/media/circle-logo.png">
+<meta name="theme-color" content="#0B0B0B">
+<style>
+@font-face{font-family:Manrope;src:url(/demo/backwater/rack/fonts/manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:BarlowC;src:url(/demo/backwater/rack/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');font-weight:700}
+:root{--k:#0b0b0b;--c:#171717;--g:#242424;--l:#3a3835;--w:#f5f3ee;--m:#b9b4ab;--b:#c9a66d;--bad:#ffb59c;--good:#a9d6a2}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--k);color:var(--w);font:16px/1.5 Manrope,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 70px}h1,h2{font-family:BarlowC,sans-serif;text-transform:uppercase;line-height:1;margin:0}h1{font-size:44px}h2{font-size:28px;margin-bottom:14px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:2px}button{min-height:44px;padding:0 16px;border:1px solid #6d6860;background:none;font-weight:700;cursor:pointer}button:hover{background:var(--g)}button.main,button[aria-pressed=true]{background:var(--w);color:var(--k);border-color:var(--w)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;background:var(--g);border:1px solid #55524d}textarea{min-height:92px;resize:vertical}label{display:grid;gap:6px;font-weight:600;margin-top:14px}label.ck{display:flex;gap:10px;align-items:center}label.ck input{width:20px;min-height:20px}
+header{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:22px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.card{background:var(--c);padding:22px;margin-top:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.muted{color:var(--m)}.mode{padding:13px 16px;font-weight:600;background:var(--w);color:var(--k)}.mode.live{background:#cfe8ca}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.nums div{background:var(--c);padding:18px 22px}.nums b{display:block;font:700 40px/1.1 BarlowC,sans-serif}
+.o{display:grid;grid-template-columns:150px minmax(0,1.4fr) minmax(0,1fr) 230px;gap:18px;padding:18px 0;border-top:1px solid var(--l)}.o b{display:block}.o ul{margin:0;padding:0;list-style:none}.o a{color:inherit}.o input{min-height:40px;margin-bottom:8px}.o p{margin:0}.err{color:var(--bad)}.good{color:var(--good)}.msg{min-height:24px;margin:12px 0 0;font-weight:600}ul.miss{margin:8px 0 0;padding-left:20px}
+@media(max-width:900px){.two{grid-template-columns:1fr}.o{grid-template-columns:1fr;gap:10px}.nums{grid-template-columns:1fr;gap:8px}.nums div{display:flex;justify-content:space-between;align-items:center;padding:10px 16px}.nums b{font-size:28px}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<main>
+<p id="load">Loading</p>
+<div id="app" hidden>
+<header><h1>Backwater orders</h1><div class="row" style="margin:0"><button type="button" data-env="production">Live orders</button><button type="button" data-env="sandbox">Test orders</button><button type="button" id="again">Refresh</button></div></header>
+<p class="mode" id="mode"></p>
+<div class="nums" id="nums"></div>
+<section class="card"><h2>Orders</h2><p class="muted">Hats ship from you. Clothing has to be ordered from Ninja POD for each sale. Refunds are done in Square: open the payment there and choose Refund.</p><div id="orders"></div><p class="msg" id="omsg" role="status"></p></section>
+<div class="two">
+<section class="card"><h2>Connect Square</h2><p class="muted" id="conn"></p>
+<label>Which key is this?<select id="target"><option value="production">Live (real cards)</option><option value="sandbox">Test (sandbox)</option></select></label>
+<label>Access token<input id="tok" type="password" autocomplete="off"></label><label>Application ID<input id="appid" autocomplete="off" placeholder="sq0idp-..."></label>
+<label id="locbox" hidden>Which location gets the money?<select id="loc"></select></label>
+<div class="row"><button class="main" type="button" id="savekey">Save and check with Square</button></div><p class="msg" id="kmsg" role="status"></p>
+<p class="muted">Find both at developer.squareup.com: sign in with the Square account that should get the money, open or create an application, choose Production, then Credentials. The token is checked with Square, kept in the private backend settings and never shown again.</p></section>
+<section class="card"><h2>Shipping, tax and email</h2>
+<label>Shipping price per order<input id="flat" inputmode="decimal" placeholder="Example: 6.50. Use 0 for free."></label><label>Free shipping when the order is over (optional)<input id="free" inputmode="decimal"></label>
+<label>Sales tax, one state per line<textarea id="tax" placeholder="Example: IA 6"></textarea></label><label class="ck"><input type="checkbox" id="notax"> Do not charge sales tax</label>
+<p class="muted">One rate is used for the whole state, on the items and not on shipping. Ask your accountant which states and rates apply to you.</p>
+<label>Email for new orders<input id="email" type="email"></label><div class="row"><button class="main" type="button" id="saveset">Save</button></div><p class="msg" id="smsg" role="status"></p></section>
+</div>
+<section class="card"><h2>Take real payments</h2><div id="need"></div><label>Type GO LIVE to start charging real cards<input id="word" autocomplete="off"></label><div class="row"><button type="button" id="live">Go live</button><button type="button" id="test">Back to test mode</button></div><p class="msg" id="gmsg" role="status"></p></section>
+</div>
+</main>
+<script src="/login/auth.js"></script>
+<script>
+(function(){'use strict';
+const $=s=>document.querySelector(s),el=(t,p,...k)=>{const e=document.createElement(t);Object.assign(e,p||{});e.append(...k.filter(x=>x!=null&&x!==false));return e},usd=c=>'$'+(c/100).toFixed(2);
+const login=()=>RBAuth.requireLogin('/store-orders/');if(!RBAuth.token()){login();return}
+let D=null,env='';const call=async b=>{const r=await RBAuth.call(b)||{ok:false};if(r.error==='auth'){RBAuth.clear();login()}return r};
+const say=(q,t,ok)=>{const m=$(q);m.textContent=t;m.className='msg '+(ok?'good':'err')};
+const ERR={badtoken:'That does not look like a Square access token.',badapp:'That does not look like a Square application ID.',appenv:'The key and the application ID must both be live, or both be test.',location:'That Square account has no active location.',shipping:'Check the shipping prices.',tax:'Write each state as two letters and a rate, like IA 6.',email:'Check the email address.',livesettings:'The store is live, so shipping, tax and the email cannot be empty.',confirm:'Type GO LIVE exactly.',already:'That order is already marked shipped.',network:'No connection. Try again.'};
+const why=r=>r.missing?'Still needed: '+r.missing.join(', ')+'.':ERR[r.error]||(r.error==='square'?'Square said: '+(r.detail||'no'):'That did not work. Try again.');
+async function load(){const r=await call({action:'store_summary',env});if(!r.ok){$('#load').textContent='Could not load the orders. Refresh to try again.';return}D=r;env=r.env;$('#load').hidden=true;$('#app').hidden=false;orders();settings(true)}
+function orders(){
+  document.querySelectorAll('[data-env]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.env===env));
+  $('#nums').replaceChildren(...[['To ship',D.toShip],['Last 7 days',usd(D.week.total)],['Last 30 days',usd(D.month.total)]].map(([a,b])=>el('div',{},el('span',{textContent:a}),el('b',{textContent:b}))));
+  $('#orders').replaceChildren(...(D.orders.length?D.orders.map(order):[el('p',{className:'muted',textContent:env==='production'?'No live orders yet.':'No test orders yet. Place one at checkout.'})]));
+}
+function order(o){
+  const act=el('div');
+  if(o.status==='Shipped')act.append(el('b',{textContent:'Shipped'}),el('p',{className:'muted',textContent:[o.carrier,o.tracking].filter(Boolean).join(' ')}));
+  else{const c=el('input',{placeholder:'Carrier, like USPS',ariaLabel:'Carrier for '+o.no}),t=el('input',{placeholder:'Tracking number',ariaLabel:'Tracking number for '+o.no}),b=el('button',{type:'button',textContent:'Mark shipped'});
+    b.onclick=async()=>{b.disabled=true;const r=await call({action:'store_ship',env:o.env,no:o.no,carrier:c.value,tracking:t.value});b.disabled=false;if(!r.ok)return say('#omsg',why(r));Object.assign(o,r.order);D.toShip--;orders();say('#omsg',o.no+' is marked shipped.'+(r.mailed?' The customer was emailed.':''),true)};act.append(c,t,b)}
+  const rc=/^https:\/\//.test(o.receipt||'')?el('a',{href:o.receipt,target:'_blank',rel:'noopener',textContent:'Receipt'}):null;
+  return el('div',{className:'o'},el('div',{},el('b',{textContent:o.no}),el('span',{className:'muted',textContent:new Date(o.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}),el('b',{textContent:usd(o.total)}),rc),
+    el('div',{},el('ul',{},...o.lines.map(l=>el('li',{textContent:l.q+' x '+l.name+(l.opt?' ('+l.opt+')':'')+(l.hat?'':', order from Ninja POD')}))),el('p',{className:'muted',textContent:'Shipping '+usd(o.ship)+', tax '+usd(o.tax)})),
+    el('div',{},el('b',{textContent:o.to.name}),el('p',{textContent:[o.to.line1,o.to.line2].filter(Boolean).join(', ')}),el('p',{textContent:o.to.city+', '+o.to.state+' '+o.to.zip}),el('p',{className:'muted',textContent:[o.email,o.phone].filter(Boolean).join(' ')})),act);
+}
+function settings(fill){const s=D.settings,live=s.env==='production',m=$('#mode');
+  m.className='mode'+(live?' live':'');m.textContent=live?'The store is live. Real cards are charged.':'The store is in test mode. No real card can be charged.';
+  const st=(k,n)=>n+': '+(s[k].connected?(s[k].own?'connected, location '+s[k].location:'using the Riverbend test account'):'not connected')+'. ';$('#conn').textContent=st('production','Live')+st('sandbox','Test');
+  $('#need').replaceChildren(...(s.missing.length?[el('p',{textContent:'Still needed before real payments:'}),el('ul',{className:'miss'},...s.missing.map(x=>el('li',{textContent:x})))]:[el('p',{textContent:'Everything is filled in.'})]));$('#live').disabled=live;$('#test').disabled=!live;
+  if(fill){const x=s.set;$('#flat').value=x.ship?(x.ship.flat/100).toFixed(2):'';$('#free').value=x.ship&&x.ship.free?(x.ship.free/100).toFixed(2):'';$('#tax').value=Object.entries(x.tax||{}).map(a=>a.join(' ')).join('\n');$('#notax').checked=!!x.tax&&!Object.keys(x.tax).length;$('#tax').disabled=$('#notax').checked;$('#email').value=x.email}}
+async function set(btn,msg,body,good){btn.disabled=true;say(msg,'Checking',true);const r=await call({action:'store_settings',...body});btn.disabled=false;if(r.ok){D.settings=r.settings;settings(body.save==='store');say(msg,good,true)}else{if(D)settings();say(msg,why(r))}return r}
+$('#savekey').onclick=async e=>{const r=await set(e.currentTarget,'#kmsg',{save:'key',target:$('#target').value,sqToken:$('#tok').value,appId:$('#appid').value,location:$('#locbox').hidden?'':$('#loc').value},'Connected to Square.');
+  if(r.error==='pick'){$('#loc').replaceChildren(...r.locations.map(l=>el('option',{value:l.id,textContent:l.name})));$('#locbox').hidden=false;say('#kmsg','That account has more than one location. Choose one and save again.')}
+  if(r.ok){$('#tok').value='';$('#locbox').hidden=true;if(r.business)say('#kmsg','Connected to Square: '+r.business+'.',true)}};
+$('#tok').oninput=()=>{$('#locbox').hidden=true};
+$('#notax').onchange=e=>{$('#tax').disabled=e.target.checked};
+$('#saveset').onclick=e=>set(e.currentTarget,'#smsg',{save:'store',flat:$('#flat').value,free:$('#free').value,tax:$('#tax').value,noTax:$('#notax').checked,email:$('#email').value},'Saved.');
+$('#live').onclick=async e=>{const r=await set(e.currentTarget,'#gmsg',{mode:'production',confirmText:$('#word').value.trim()},'The store is live. Real cards are charged now.');if(r.ok)$('#word').value=''};
+$('#test').onclick=e=>set(e.currentTarget,'#gmsg',{mode:'sandbox'},'Back in test mode.');
+$('#again').onclick=load;document.querySelectorAll('[data-env]').forEach(b=>b.onclick=()=>{env=b.dataset.env;load()});load();
+})();
+</script>
+</body>
+</html>
