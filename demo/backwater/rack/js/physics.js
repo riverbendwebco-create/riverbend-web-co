@@ -12,7 +12,7 @@ export class Spring {
 export class RackPhysics {
   constructor(count, start) {
     this.count = count;
-    this.pos = new Spring(start, 70, 15);
+    this.pos = new Spring(start, 130, 21.5);
     this.dragging = false;
     this.hand = start;
   }
@@ -27,22 +27,23 @@ export class RackPhysics {
   release(v) {
     this.dragging = false;
     this.pos.v = Math.max(-16, Math.min(16, v));
-    this.pos.t = this.clamp(Math.round(this.pos.x + this.pos.v * .2));
+    this.pos.t = this.clamp(Math.round(this.pos.x + this.pos.v * .14));
   }
   go(i) { this.dragging = false; this.pos.t = this.clamp(i); }
   step(dt) {
-    this.pos.k = this.dragging ? 420 : 70;
-    this.pos.c = this.dragging ? 40 : 15;
+    this.pos.k = this.dragging ? 460 : 130;
+    this.pos.c = this.dragging ? 42 : 21.5;
     return this.pos.step(dt) || this.dragging;
   }
 }
 
 // Where a hanger sits and how far it is turned, by its distance from the middle.
+// The one in the middle faces you; the rest hang side on, evenly spaced along the rail.
 export function place(d, open) {
-  const s = Math.sign(d), u = Math.abs(d), th = Math.tanh(1.5 * u);
+  const s = Math.sign(d), u = Math.abs(d);
   return {
-    x: s * ((.6 + open * .75) * th + 1.62 * (1 - Math.exp(-u / 6.2))),
-    yaw: -s * 1.14 * Math.tanh(1.25 * u),
+    x: s * ((.36 + open * .8) * Math.tanh(1.7 * u) + .29 * u),
+    yaw: -s * 1.08 * Math.tanh(1.35 * u),
     near: Math.max(0, 1 - u * 1.6),
   };
 }

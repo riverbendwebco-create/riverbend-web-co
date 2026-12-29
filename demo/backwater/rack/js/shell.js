@@ -1,5 +1,6 @@
 // Header, search, saved items and the bag, shared by every page. Ordering is off:
 // the bag remembers choices in this browser and never creates an order.
+import { CUT, HATS } from "./assets.js";
 export const BASE = new URL('../', import.meta.url), STORE = document.documentElement.dataset.store;
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const money = c => '$' + (c / 100).toFixed(2);
@@ -14,8 +15,8 @@ export const priceOf = p => low(p) === high(p) ? money(low(p)) : 'From ' + money
 export const inStock = p => p.v.some(v => v[4]);
 export const link = p => STORE + 'products/' + encodeURIComponent(p.h);
 export function thumb(p, c = p.colors[0], side = p.lead) {
-  if (c.views) return new URL(`h/${c.views[0][1]}-s.webp`, BASE).href;
-  if (c.f) return new URL(`g/${c[side || 'f']}-s.webp`, BASE).href;
+  if (c.views) return new URL(`${HATS}${c.views[0][1]}-s.webp`, BASE).href;
+  if (c.f) return new URL(`${CUT}${c[side || "f"]}-s.webp`, BASE).href;
   return new URL('../media/products/' + c.img, BASE).href;
 }
 
@@ -101,8 +102,16 @@ export function start() {
     let m = $('.demo-note', e.target); if (!m) e.target.append(m = el('p', { className: 'demo-note', role: 'status' })); m.textContent = 'This is a preview, so forms are turned off here. Nothing was sent.';
   }, true);
   const sv = $('#pdsave'); if (sv) { const p = sv.dataset.h, paint = on => { sv.setAttribute('aria-pressed', on); $('span', sv).textContent = on ? 'Saved' : 'Save'; }; paint(saves.has(p)); sv.onclick = () => paint(saves.toggle(p)); document.addEventListener('saved', () => paint(saves.has(p))); }
+  // hero: one display at a time, changing slowly. Later pictures load after the page is ready
+  const shots = $$('.hero .shot'); if (shots.length > 1) {
+    const B = $$('.hold button:not(.stop)'), S = $('.hold .stop'); let at = 0, halt = calm, t = 0; const load = k => { for (const m of $$('img[data-src]', shots[k])) if (m.offsetParent || getComputedStyle(m.parentNode).display !== 'none') { m.src = m.dataset.src; m.removeAttribute('data-src'); } return Promise.all($$('img', shots[k]).filter(m => m.src).map(m => m.decode().catch(() => { }))); };
+    const turn = async k => { k = (k + shots.length) % shots.length; const me = turn.n = (turn.n || 0) + 1; await load(k); if (me !== turn.n) return; shots[at].classList.remove('on'); shots[at = k].classList.add('on'); B.forEach((b, i) => b.setAttribute('aria-current', i === at)); t = performance.now(); };
+    const face = () => { S.classList.toggle('off', halt); S.setAttribute('aria-label', halt ? 'Play the displays' : 'Pause the displays'); }; face(); S.onclick = () => { halt = !halt; face(); }; B.forEach((b, i) => b.onclick = () => { halt = true; face(); turn(i); });
+    t = performance.now(); setInterval(() => { if (!halt && !document.hidden && scrollY < innerHeight * .6 && performance.now() - t > 8000 && !$('.hero .shots:hover,.hero .shots:focus-within')) turn(at + 1); }, 1000);
+    addEventListener('resize', () => load(at));
+  }
   // 3D parts start only when they are close to the screen
-  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); import('./shop.js').then(m => m.mount(e.target)); } }, { rootMargin: '500px 0px' });
-  for (const s of $$('[data-shop]')) io.observe(s);
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); e.target.matches('[data-showroom]') ? import('./showroom.js').then(m => m.start(e.target)) : import('./shop.js').then(m => m.mount(e.target, { head: $('.shophead') || [] })); } }, { rootMargin: '500px 0px' });
+  for (const s of $$('[data-shop]:not([data-showroom] *),[data-showroom]')) io.observe(s);
 }
 start();

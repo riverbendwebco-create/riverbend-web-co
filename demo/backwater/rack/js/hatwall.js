@@ -2,13 +2,14 @@
 // Every angle shown is a real photo; angles nobody photographed are simply not offered.
 import * as T from './three.min.js';
 import { Spring } from './physics.js';
-import { walnut } from './room.js';
+import { surface, onSurface, env, pool } from './room.js';
+import { HATS } from './assets.js';
 
-const BASE = new URL('../', import.meta.url), FOV = 24, STEP = .56, ROW = .5, SIZE = .4;
+const BASE = new URL('../', import.meta.url), FOV = 24, STEP = .54, ROW = .47, SIZE = .315;
 const ease = t => t * t * (3 - 2 * t);
 
 // a hat front bulges out and the brim reaches toward you; the photo is laid over that shape
-function hatShape() {
+export function hatShape() {
   const g = new T.PlaneGeometry(1, 1, 28, 28), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), r = (x / .56) ** 2 + ((y + .1) / .78) ** 2, b = ease(Math.max(0, Math.min(1, (-.12 - y) / .34)));
@@ -26,42 +27,42 @@ export class HatWallStage {
     this.dpr = Math.min(devicePixelRatio || 1, 2); r.setPixelRatio(this.dpr); this.el = r.domElement; host.prepend(this.el);
     this.scene = new T.Scene(); this.scene.background = new T.Color('#0b0b0b'); this.cam = new T.PerspectiveCamera(FOV, 1, .1, 30);
     this.wall = new T.Group(); this.scene.add(this.wall); this.shape = hatShape(); this.tex = new Map(); this.loader = new T.TextureLoader();
-    this.x = new Spring(0, 60, 15); this.open = new Spring(0, 60, 15); this.vh = new Spring(1.3, 55, 15); this.cy = new Spring(0, 55, 15); this.cx = new Spring(0, 55, 15);
+    this.x = new Spring(0, 120, 21); this.open = new Spring(0, 85, 18); this.vh = new Spring(1.3, 85, 18); this.cy = new Spring(0, 85, 18); this.room = new Spring(0, 85, 18); this.sink = new Spring(0, 85, 18);
     this.focus = 0; this.view = 0; this.zoom = 1; this.pan = { x: 0, y: 0 }; this.turn = new Spring(0, 60, 13); this.tip = new Spring(0, 60, 13); this.spin = 0; this.shown = -1;
-    this.visible = true; this.slow = 0; this.lights(); this.soft(); this.input();
+    this.visible = true; this.slow = 0; onSurface(() => this.wake()); this.scene.environment = env(r); this.scene.environmentIntensity = .4; this.lights(); this.soft(); this.input();
     new ResizeObserver(() => this.resize()).observe(host);
-    new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) this.wake(); }).observe(host);
+    this.io = new IntersectionObserver(e => { this.visible = e.at(-1).isIntersecting; if (this.visible) this.wake(); }).observe(host);
     document.addEventListener('visibilitychange', () => this.wake());
-    this.el.addEventListener('webglcontextlost', e => { e.preventDefault(); this.dead = true; on.lost(); });
+    this.el.addEventListener('webglcontextlost', e => { e.preventDefault(); this.dead = true; this.gone = setTimeout(() => on.lost(), 1500); });
+    this.el.addEventListener('webglcontextrestored', () => { clearTimeout(this.gone); this.dead = false; this.key.shadow.map = null; this.running = false; this.resize(); this.wake(); });
     this.resize(true);
   }
 
-  // ---- the wall
+  // ---- the wall: walnut slats, and one matte black arm per hat, set where that hat's brim rests
   build() {
-    for (const c of [...this.wall.children]) { this.wall.remove(c); if (c.geometry && c.geometry !== this.plate) c.geometry.dispose(); }
-    const cols = Math.ceil(this.items.length / this.rows), L = Math.max(0, cols - 1) * STEP + 8, mid = (cols - 1) * STEP / 2, H = this.rows * ROW + 1.5;
+    for (const c of [...this.wall.children]) { this.wall.remove(c); if (c.geometry && !this.keep?.includes(c.geometry)) c.geometry.dispose(); }
+    const cols = Math.ceil(this.items.length / this.rows), L = Math.max(0, cols - 1) * STEP + 8, mid = (cols - 1) * STEP / 2, H = this.rows * ROW + 3;
     if (!this.wood) {
-      this.wood = [0, 1, 2].map(i => { const t = new T.CanvasTexture(walnut()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; t.offset.set(i * .37, i * .29); return new T.MeshStandardMaterial({ map: t, color: ['#8d8078', '#7d716a', '#9a8c83'][i], roughness: .55, envMapIntensity: .3 }); });
-      this.steel = new T.MeshStandardMaterial({ color: '#0c0c0d', roughness: .5, metalness: .2 });
-      this.gap = new T.MeshStandardMaterial({ color: '#0d0b0a', roughness: 1 });
-      this.plate = new T.BoxGeometry(.24, .01, .17); this.back = new T.BoxGeometry(.24, .07, .01); this.lip = new T.BoxGeometry(.24, .02, .006);
+      this.wood = [0, 1, 2].map(i => new T.MeshStandardMaterial({ map: surface('walnut-v2', 5 + i, .5), color: ['#a8988c', '#95867b', '#b7a698'][i], roughness: .5, envMapIntensity: .45 }));
+      this.steel = new T.MeshStandardMaterial({ color: '#17171a', roughness: .5, metalness: .5 }); this.gap = new T.MeshStandardMaterial({ color: '#0e0b09', roughness: 1 });
+      const s = new T.Shape(), w = .085, d = .15, q = .03; s.moveTo(-w, 0); s.lineTo(w, 0); s.lineTo(w, d - q); s.quadraticCurveTo(w, d, w - q, d); s.lineTo(q - w, d); s.quadraticCurveTo(-w, d, -w, d - q); s.lineTo(-w, 0);
+      this.plate = new T.ExtrudeGeometry(s, { depth: .005, bevelEnabled: true, bevelSize: .002, bevelThickness: .002, bevelSegments: 2 }); this.plate.rotateX(Math.PI / 2);
+      this.back = new T.BoxGeometry(.15, .045, .008); this.arm = new T.BoxGeometry(.012, .03, .1); this.keep = [this.plate, this.back, this.arm];
     }
-    for (const m of this.wood) m.map.repeat.set(L / 1.6, .55);
     const add = (g, m, x, y, z, cast) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.receiveShadow = true; o.castShadow = !!cast; this.wall.add(o); return o; };
     add(new T.PlaneGeometry(L, H), this.gap, mid, 0, -.03);
-    const slat = new T.BoxGeometry(L, .088, .03);
-    for (let y = -H / 2, i = 0; y < H / 2; y += .1, i++) add(slat, this.wood[(i * 7) % 3], mid, y, -.015);
-    this.pegs = this.items.map((_, i) => { const [x, y] = this.spot(i); add(this.back, this.steel, x, y - .2, .006); add(this.plate, this.steel, x, y - .172, .085, true); add(this.lip, this.steel, x, y - .167, .172, true); });
-    // the light bar and its glow
-    const top = this.rows * ROW / 2 + .13;
-    add(new T.BoxGeometry(L, .05, .1), this.steel, mid, top, .05); const bar = new T.Mesh(new T.BoxGeometry(L, .008, .05), new T.MeshBasicMaterial({ color: '#ffe6bf' })); bar.position.set(mid, top - .028, .06); this.wall.add(bar);
-    const g = document.createElement('canvas'); g.width = 8; g.height = 128; const c = g.getContext('2d'), q = c.createLinearGradient(0, 0, 0, 128); q.addColorStop(0, 'rgba(255,214,158,.55)'); q.addColorStop(.35, 'rgba(255,206,146,.16)'); q.addColorStop(1, 'rgba(255,200,140,0)'); c.fillStyle = q; c.fillRect(0, 0, 8, 128);
-    const gl = new T.Mesh(new T.PlaneGeometry(L, .62), new T.MeshBasicMaterial({ map: new T.CanvasTexture(g), transparent: true, depthWrite: false })); gl.position.set(mid, top - .34, .003); this.wall.add(gl);
+    const slat = new T.BoxGeometry(L, .1, .03);
+    for (let y = -H / 2, i = 0; y < H / 2; y += .1115, i++) add(slat, this.wood[(i * 7) % 3], mid, y, -.015);
+    this.items.forEach((p, i) => { const [x, y] = this.spot(i), v = this.on.color(p).views[0], X = x + (v[4] - .5) * SIZE * v[3], Y = y - .178 + Math.max(0, y) * .15 / (this.rows * ROW + .17); add(this.back, this.steel, X, Y - .024, .005); add(this.arm, this.steel, X, Y - .02, .05); add(this.plate, this.steel, X, Y, 0, true); });
+    // a slim lamp above each row, and the light it leaves on the wood
+    const glow = this.glow ||= pool(1, 1, '255,206,144', .34), at = r => (this.rows - 1) * ROW / 2 - r * ROW + ROW / 2 + .03;
+    for (let r = 0; r < this.rows; r++) for (let x = -3; x < L - 3; x += STEP * 2) { const g = new T.Mesh(glow.geometry, glow.material); g.scale.set(STEP * 2.6, ROW * 1.25, 1); g.position.set(x, at(r) - ROW * .5, .003); this.wall.add(g); }
+    const y = at(0) + .05; add(new T.BoxGeometry(L, .028, .07), this.steel, mid, y, .035); const bar = new T.Mesh(new T.BoxGeometry(L, .006, .03), new T.MeshBasicMaterial({ color: '#ffe2b4' })); bar.position.set(mid, y - .016, .045); this.wall.add(bar); this.keep.push(glow.geometry);
   }
   lights() {
-    this.scene.add(new T.HemisphereLight('#ffffff', '#6a625a', 1.3));
-    const k = this.key = new T.SpotLight('#fff6ea', 16, 0, .7, .9, 1.4); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.camera.near = .8; k.shadow.camera.far = 6; k.shadow.bias = -.0008; k.shadow.normalBias = .01; k.shadow.radius = 6;
-    this.scene.add(k, k.target); const f = new T.DirectionalLight('#ffffff', .9); f.position.set(-.4, .1, 4); this.scene.add(f);
+    this.scene.add(new T.HemisphereLight('#ffffff', '#cdc8c2', 1.6));
+    const k = this.key = new T.DirectionalLight('#fffaf3', 1.2); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); const c = k.shadow.camera; c.left = -2.6; c.right = 2.6; c.top = 1.3; c.bottom = -1.3; c.near = .2; c.far = 5; k.shadow.bias = -.0005; k.shadow.normalBias = .02; k.shadow.radius = 8; k.shadow.intensity = .8;
+    this.scene.add(k, k.target); const f = new T.DirectionalLight('#ffffff', .75); f.position.set(-.4, .1, 4); this.scene.add(f);
   }
   soft() {                                   // the wall goes out of focus behind an open hat
     this.rt = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, minFilter: T.LinearFilter });
@@ -83,30 +84,31 @@ export class HatWallStage {
     for (const h of [...this.hats.values()]) this.drop(h);
     this.items = list; this.focus = Math.min(i, list.length - 1); this.shown = -1; this.layout(true); this.wake();
   }
-  layout(snap) { const rows = this.h > 560 && this.w < 700 ? 3 : 2; if (rows !== this.rows || snap) { this.rows = rows; for (const h of [...this.hats.values()]) this.drop(h); this.build(); } this.frame(snap); if (snap) this.x.set(this.clamp(this.spot(this.focus)[0])); }
+  layout(snap) { const hv = this.h - Math.min(this.h * .7, this.inspecting ? 0 : this.on.pad()), a = this.w / hv, rows = hv < 300 ? 1 : a < .95 ? Math.min(4, Math.max(2, Math.round(2.1 * STEP / a / ROW))) : hv > 780 ? 3 : 2; if (rows !== this.rows || snap) { this.rows = rows; for (const h of [...this.hats.values()]) this.drop(h); this.build(); } this.frame(snap); if (snap) this.x.set(this.clamp(this.spot(this.focus)[0])); }
   clamp(x) { const w = Math.max(0, Math.ceil(this.items.length / this.rows) - 1) * STEP, half = this.wide() / 2 - STEP * .62; return w <= half * 2 ? w / 2 : Math.max(half, Math.min(w - half, x)); }
   wide() { return this.fit * this.w / this.h; }
   texture(name, big) {
     const key = name + (big ? '' : '-s'); let t = this.tex.get(key); if (t) return t; t = { map: null };
-    t.ready = this.loader.loadAsync(new URL(`h/${key}.webp`, BASE).href).then(m => { m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; return t.map = m; }); this.tex.set(key, t); return t;
+    t.ready = this.loader.loadAsync(new URL(`${HATS}${key}.webp`, BASE).href).then(m => { m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; return t.map = m; }); this.tex.set(key, t); return t;
   }
   stock() {
     const c = this.x.x / STEP, n = this.wide() / STEP / 2 + 2; let made = false;
     for (const h of [...this.hats.values()]) if (Math.abs(Math.floor(h.i / this.rows) - c) > n + 2) this.drop(h);
     for (let k = Math.max(0, Math.floor(c - n)); k <= c + n; k++) for (let i = k * this.rows; i < Math.min(this.items.length, (k + 1) * this.rows); i++) {
       if (this.hats.has(i)) continue; const p = this.items[i], [x, y] = this.spot(i);
-      const mat = new T.MeshLambertMaterial({ alphaTest: .5, alphaToCoverage: true, side: T.DoubleSide }), m = new T.Mesh(this.shape, mat); m.castShadow = true; m.receiveShadow = true; m.visible = false;
-      const h = { i, p, m, mat, x, y, lift: new Spring(0, 90, 16), glow: new Spring(1, 70, 16), open: new Spring(0, 60, 15), color: this.on.color(p) }; m.userData.hat = h; this.hats.set(i, h); this.scene.add(m); this.wear(h, 0, false); made = true;
+      const mat = new T.MeshLambertMaterial({ transparent: true, alphaTest: .04, side: T.DoubleSide }), m = new T.Mesh(this.shape, mat); m.castShadow = true; m.receiveShadow = false; m.visible = false; m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: 3201, alphaTest: .5 });
+      const h = { i, p, m, mat, x, y, lift: new Spring(0, 130, 20), glow: new Spring(1, 90, 18), open: new Spring(0, 85, 18), color: this.on.color(p) }; m.userData.hat = h; this.hats.set(i, h); this.scene.add(m); this.wear(h, 0, false); made = true;
     }
     return made;
   }
+  again() { const h = this.current; if (h) { h.bad = 0; this.wear(h, this.view, this.inspecting); } this.wake(); }
   drop(h) { this.scene.remove(h.m); h.mat.dispose(); h.gone = true; this.hats.delete(h.i); }
   wear(h, v, big) {
-    const [label, name, ratio] = h.color.views[v] || h.color.views[0], want = name + big; h.want = want;
+    const [label, name, ratio, size] = h.color.views[v] || h.color.views[0], want = name + big; h.want = want;
     return this.texture(name, big).ready.then(map => {
-      if (h.gone || h.want !== want) return; const first = !h.mat.map; h.mat.map = map; if (first) h.mat.needsUpdate = true;
-      const worn = /^Worn/.test(label), s = worn ? SIZE * 1.15 : SIZE; h.ratio = ratio; h.sx = ratio >= 1 ? s : s * ratio; h.sy = h.sx / ratio; h.sz = worn ? .05 : SIZE * .8; h.m.visible = true; this.wake();
-    }).catch(() => { });
+      if (h.gone || h.want !== want) return; const first = !h.mat.map; h.mat.map = map; h.m.customDepthMaterial.map = map; if (first) h.mat.needsUpdate = h.m.customDepthMaterial.needsUpdate = true;
+      const worn = /^Worn/.test(label), s = SIZE * (worn ? 1.1 : size); h.ratio = ratio; h.sx = s; h.sy = s / ratio; h.sz = worn ? .05 : SIZE * .8; h.m.visible = true; this.wake();
+    }).catch(() => { this.tex.delete(name + (big ? '' : '-s')); if (h.gone || h.want !== want) return; h.want = null; if ((h.bad = (h.bad || 0) + 1) < 3) setTimeout(() => !h.gone && this.wear(h, v, big), 700 * h.bad); else this.on.miss(h.p); });
   }
 
   // ---- commands
@@ -127,10 +129,13 @@ export class HatWallStage {
   }
   setZoom(z) { this.zoom = Math.max(1, Math.min(3, z)); if (this.zoom === 1) this.pan = { x: 0, y: 0 }; this.el.style.touchAction = this.zoom > 1 ? 'none' : 'pan-y'; this.frame(); this.wake(); this.on.zoom(this.zoom); }
 
-  resize(snap) { const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return; this.w = w; this.h = h; this.r.setSize(w, h); this.cam.aspect = w / h; const k = this.dpr / 3; this.rt.setSize(Math.max(8, w * k | 0), Math.max(8, h * k | 0)); if (this.items.length) this.layout(snap); this.wake(); }
+  resize(snap) { const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return; const b = this.host.getBoundingClientRect(); this.visible = b.bottom > 0 && b.top < innerHeight; this.w = w; this.h = h; this.r.setSize(w, h); this.cam.aspect = w / h; const k = this.dpr / 3; this.rt.setSize(Math.max(8, w * k | 0), Math.max(8, h * k | 0)); if (this.items.length) this.layout(snap); this.wake(); }
   frame(snap) {
-    this.fit = Math.max(this.rows * ROW + .34, this.w < 700 ? STEP * 2.05 * this.h / this.w : 0);
-    this.vh.t = this.fit; this.cy.t = .03; if (snap || this.still) { this.vh.set(this.vh.t); this.cy.set(.03); }
+    if (!this.w || !this.items.length) return; const pad = Math.min(this.h * .7, this.on.pad()), hv = this.h - pad;
+    if (!this.inspecting) this.fit = Math.max(this.rows * ROW + .17, this.w < 700 ? STEP * 2.02 * hv / this.w : 0) * this.h / hv;
+    this.vh.t = this.fit; this.cy.t = .035 - (this.inspecting ? this.base : (this.base = pad / 2 / this.h * this.fit)); this.room.t = this.inspecting ? this.on.side() : 0; this.sink.t = this.inspecting ? pad / this.h : 0;
+    if (snap || this.still) for (const q of [this.vh, this.cy, this.room, this.sink]) q.set(q.t);
+    if (!this.inspecting && this.rows) this.x.t = this.clamp(this.x.t);
   }
 
   // ---- hands
@@ -155,7 +160,7 @@ export class HatWallStage {
       this.wake();
     });
     const up = e => {
-      if (!pts.delete(e.pointerId) || pts.size) return; pinch = null; el.style.cursor = 'grab'; this.x.k = 60; this.x.c = 15;
+      if (!pts.delete(e.pointerId) || pts.size) return; pinch = null; el.style.cursor = 'grab'; this.x.k = 120; this.x.c = 21;
       if (this.inspecting) { if (e.pointerType !== 'mouse' && this.zoom === 1) { const n = this.current?.color.views.length || 1, far = e.clientX - sx; if (Math.abs(far) > 70 && n > 1) { const v = this.view + (far < 0 ? 1 : -1); if (v >= 0 && v < n) this.setFace(v); } this.turn.t = 0; } }
       else if (moved) {
         const a = hist[0], b = hist[hist.length - 1], dt = (e.timeStamp - a[0]) / 1000, v = e.timeStamp - b[0] < 80 && dt > 0 ? -(b[1] - a[1]) / dt * unit() : 0;
@@ -172,36 +177,36 @@ export class HatWallStage {
   }
   pick(e) {
     const b = this.el.getBoundingClientRect(), y = this.cy.x - ((e.clientY - b.top) / b.height - .5) * this.vh.x * .97, x = this.x.x + ((e.clientX - b.left) / b.width - .5) * this.vh.x * this.w / this.h * .97;
-    for (const h of this.hats.values()) if (Math.abs(x - h.x) < SIZE * .55 && Math.abs(y - h.y) < ROW * .44) return h;
+    for (const h of this.hats.values()) if (Math.abs(x - h.x) < STEP * .47 && Math.abs(y - h.y) < ROW * .46) return h;
   }
 
   // ---- time
   wake() { if (this.running || this.dead) return; this.running = true; this.last = 0; requestAnimationFrame(t => this.loop(t)); }
   loop(t) {
     if (!this.visible || document.hidden || this.dead || !this.items.length) { this.running = false; return; }
-    const gap = this.last ? t - this.last : 16; this.last = t; const on = this.advance(Math.min(.05, gap / 1000));
+    const gap = this.last ? t - this.last : 16; this.last = t; const on = this.advance(Math.min(.12, gap / 1000));
     if (gap > 26) this.slow++; else this.slow = Math.max(0, this.slow - 1);
     if (this.slow > 40 && this.dpr > 1) { this.slow = 0; this.dpr = Math.max(1, this.dpr - .5); this.r.setPixelRatio(this.dpr); this.resize(); }
-    this.draw(); if (on) requestAnimationFrame(x => this.loop(x)); else { this.running = false; this.on.rest(); }
+    this.draw(); if (!this.seen && this.current?.m.visible) { this.seen = 1; this.on.first?.(); } if (on) requestAnimationFrame(x => this.loop(x)); else { this.running = false; this.on.rest(); }
   }
   advance(dt) {
     let on = this.stock(); const n = Math.max(1, Math.ceil(dt / .009)), s = dt / n; this.open.t = this.inspecting ? 1 : 0;
-    if (this.turning) { const u = this.turning; u.t += dt / .52; on = true; if (u.t >= .5 && !u.done) { u.done = true; const h = this.current; if (h) this.wear(h, u.v, true); } this.spin = u.t < .5 ? ease(u.t * 2) * Math.PI / 2 * -u.d : (1 - ease(Math.min(1, u.t * 2 - 1))) * Math.PI / 2 * u.d; if (u.t >= 1) { this.turning = null; this.spin = 0; } }
+    if (this.turning) { const u = this.turning; u.t += dt / .46; on = true; if (u.t >= .5 && !u.done) { u.done = true; const h = this.current; if (h) this.wear(h, u.v, true); } this.spin = u.t < .5 ? ease(u.t * 2) * Math.PI / 2 * -u.d : (1 - ease(Math.min(1, u.t * 2 - 1))) * Math.PI / 2 * u.d; if (u.t >= 1) { this.turning = null; this.spin = 0; } }
     for (let k = 0; k < n; k++) {
-      for (const q of [this.x, this.open, this.vh, this.cy, this.turn, this.tip]) on = q.step(s) || on;
-      for (const h of this.hats.values()) { const me = h.i === this.focus; h.lift.t = me && !this.inspecting ? 1 : 0; h.open.t = me && this.inspecting ? 1 : 0; h.glow.t = me ? (this.inspecting ? .84 : 1.04) : this.inspecting ? .5 : .9; for (const q of [h.lift, h.open, h.glow]) on = q.step(s) || on; }
+      for (const q of [this.x, this.open, this.vh, this.cy, this.room, this.sink, this.turn, this.tip]) on = q.step(s) || on;
+      for (const h of this.hats.values()) { const me = h.i === this.focus; h.lift.t = me && !this.inspecting ? 1 : 0; h.open.t = me && this.inspecting ? 1 : 0; h.glow.t = me ? 1 : this.inspecting ? .5 : .9; for (const q of [h.lift, h.open, h.glow]) on = q.step(s) || on; }
     }
-    const phone = this.w <= 860, vis = this.vh.x, a = this.w / this.h;
+    const vis = this.vh.x, a = this.w / this.h, wide = vis * a * (1 - this.room.x), tall = vis * (1 - this.sink.x), far = vis / 2 / Math.tan(FOV * Math.PI / 360), near = (far - .8) / far;     // an open hat floats closer, so it is drawn that much smaller
     for (const h of this.hats.values()) {
       if (!h.ratio) continue; const o = h.open.x, me = h.i === this.focus;
-      const big = o > .001 ? 1 + o * ((Math.min(vis * .62, vis * a * (phone ? .8 : .44)) / Math.max(h.sx, h.sy)) * .72 * this.zoom - 1) : 1;
+      const big = o > .001 ? 1 + o * (Math.min(tall * .74 / h.sy, wide * .8 / h.sx) * near * this.zoom - 1) : 1;
       h.m.scale.set(h.sx * big, h.sy * big, h.sz * big);
-      const tx = this.x.x - (phone ? 0 : vis * a * .15) + this.pan.x * 1, ty = .05 + this.pan.y;
-      h.m.position.set(h.x + (tx - h.x) * o, (h.y - .165 + h.sy / 2) * (1 - o) + ty * o + h.lift.x * .012, .03 + h.lift.x * .11 + o * .75);
-      h.m.rotation.set(-.05 * (1 - o) + (me ? this.tip.x * o : 0), me ? (this.turn.x + this.spin) * o : 0, 0); h.mat.color.setScalar(h.glow.x);
+      const tx = this.x.x - vis * a * this.room.x / 2 * near + this.pan.x, ty = this.cy.x + vis * this.sink.x / 2 * near + this.pan.y;
+      h.m.position.set(h.x + (tx - h.x) * o, (h.y - .176 + h.sy / 2) * (1 - o) + ty * o + h.lift.x * .014, .035 + h.lift.x * .07 + o * .75);
+      h.m.rotation.set(-.05 * (1 - o) + (me ? this.tip.x * o : 0), me ? (this.turn.x + this.spin) * o : 0, 0); h.mat.color.setRGB(h.glow.x, h.glow.x * 1.04, h.glow.x * 1.085);
     }
     if (this.focus !== this.shown) { this.shown = this.focus; this.on.change(this.focus); }
-    this.key.intensity = 16 - 4.5 * this.open.x; this.key.position.set(this.x.x + .35, 1.9, 2.1); this.key.target.position.set(this.x.x, -.15, 0);
+    this.key.position.set(this.x.x + .5, 2.2, 1.9); this.key.target.position.set(this.x.x, -.1, 0);
     return on;
   }
   draw() {

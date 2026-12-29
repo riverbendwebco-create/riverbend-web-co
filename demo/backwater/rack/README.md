@@ -3,13 +3,20 @@
 Route: `/demo/backwater/` (noindex). The store as first imported is kept in `tools/backwater_source/` and is what the pages are built from: edit words, prices and stock there. Ordering is off: the bag lives in the shopper's browser and never creates an order.
 
 ## How it is built
-1. `python3 tools/build_backwater_rack.py` reads `tools/backwater_source/` and `media/products/` and writes `catalog.json`, `about.json`, `shape-*.bin` and `g/` (cutouts of clothing).
-2. `python3 tools/build_backwater_site.py` reads the same pages and writes all 136 pages in `demo/backwater/`, plus `js/store.js`.
-3. `tools/backwater_renders/` makes the still pictures in `img/` from the same 3D parts and real product photos.
+1. `python3 tools/build_backwater_rack.py` reads `tools/backwater_source/` and `media/products/` and writes `catalog.json`, `about.json`, `cut/v2/` (garment cutouts), `shape/v3/` (one mesh per garment outline) and `h/v2/` (hat cutouts). Only what is missing is made; delete `cut/v2/made.json`, `shape/v2/shapes.json` or `h/v2/hats.json` to make that part again.
+2. `node tools/backwater_renders/render.js` makes the hero and collection pictures in `img/` and the positions of the hero links (`spots/`).
+3. `python3 tools/build_backwater_site.py` writes all 136 pages in `demo/backwater/`, plus `js/store.js`.
 
-Run 1 then 2 after changing a product. Never hand edit an output. `h/` holds finished hat cutouts that were trimmed by hand once; add new hats there.
+Never hand edit an output. `media/` holds the original photos and is only read.
+
+## Fixing one photo by hand
+- Garments: `tools/backwater_overrides/overrides.json` (openings to clear, areas to keep or drop, hanger width) and `necks.json` (neck openings). Then delete that photo from `made.json` and run step 1.
+- Hats: repaint `tools/backwater_overrides/hats/<name>.png` (white is hat), delete that hat from `hats.json`, run step 1.
+- Check it: `python3 tools/backwater_check/make.py /tmp/check` makes a page with the original, the cutout and the rendered result of every product and color side by side.
+- When a corrected set replaces pictures that are already live, raise VERSION in the tool so browsers fetch the new files.
 
 ## Parts
+- `js/showroom.js` the homepage showroom with its department tabs.
 - `js/shell.js` header, search, saved items, bag, announcements. `js/shop.js` filters, grid, product panel. `js/stage.js`, `garment.js`, `room.js`, `physics.js` the rack. `js/hatwall.js` the hat wall. `js/sound.js` optional sounds, off at first.
 - `js/three.min.js` is three.js 0.188.0 (MIT) with only the parts used here.
 - `site.css` styles every new page.
@@ -17,7 +24,9 @@ Run 1 then 2 after changing a product. Never hand edit an output. `h/` holds fin
 
 ## Assets still needed
 - Photos of 2,000 px or more, or print files. The largest today is 900 px, which limits zoom.
-- Full length photos for the 9 garments that are cropped too tightly to hang. They show folded in the grid.
+- Full length photos for the garments that are cropped too tightly to hang (North Face men's jacket, crop hoodies, shorts, both sweatpants, baby piece). They show as photos in the grid.
+- The tops of both hoodies (SS4500 and 1567), front and back. The photos cut the hood off, so `crown()` in tools/backwater_shapes.py closes it with a low rounded top made from the same cloth.
+- Photos of the Show Me Your Rack sweatshirt in White and Grey Heather. The store uses its orange photo for all three.
 - Photos of the Fishing Club dark tee in white.
 - Back and side photos for the hats that only have a front.
 - A size chart. Dates or sales numbers, if New Arrivals or Best Sellers are wanted.
