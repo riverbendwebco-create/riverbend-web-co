@@ -1,5 +1,6 @@
 /* Plays one home being built from data made by tools/homes/build.py.
-   Every siding board, stone, window and roof panel is a real piece of the finished photo, so the build ends exactly on it.
+   Lumber, sheathing and siding grain come from real framing photos (tools/homes/textures.py). Siding, windows, roofing and trim are pieces of the
+   finished photo, so the build ends exactly on it. Every piece is a solid with lit faces, thickness and its own way of moving.
    The state depends only on t, so scrolling back up takes the house apart again. */
 (function(){
 'use strict';
@@ -7,87 +8,180 @@ var W=1672,H=941,TAU=Math.PI*2;
 var cl=function(x){return x<0?0:x>1?1:x},sg=function(t,a,b){return cl((t-a)/(b-a))},ez=function(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2},lp=function(a,b,p){return a+(b-a)*p};
 /* when each stage runs */
 var T={stake:[.35,1.2],plan:[1.05,2.25],wire:[2.1,3.5],slab:[3.35,4.6],frame:[4.45,7.5],pan:[7.4,8.6],clad:[8.45,9.95],win:[9.8,10.6],roof:[10.45,12.0],photo:[11.95,12.6]};
+/* how each material travels: distance sideways and up, turn, tilt, how much nearer the camera it starts, how firmly it slows down */
+var MOVE={slab:{x:[0,60],y:[-330,-190],z:.03,t:.35,s:[.1,.25],p:3.4},wood:{x:[240,640],y:[-560,-250],z:.75,t:.75,s:[.7,2.6],p:3},osb:{x:[220,560],y:[-460,-150],z:.25,t:.95,s:[.3,.8],p:3},
+ board:{x:[130,360],y:[-150,30],z:.10,t:.7,s:[.35,1],p:3},stone:{x:[60,250],y:[60,190],z:.5,t:.6,s:[.7,1.9],p:4},glass:{x:[20,130],y:[30,110],z:.04,t:.6,s:[.45,.7],p:3.4},roof:{x:[20,190],y:[-470,-240],z:.16,t:.8,s:[.3,.8],p:2.7},trim:{x:[90,300],y:[-300,-60],z:.3,t:.6,s:[.4,1],p:3}};
 function rng(s){return function(){return(s=s*16807%2147483647)/2147483647}}
 function cv(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h));return c}
 function poly(g,p,n){for(var i=0;i<(n||p.length);i+=2)i?g.lineTo(p[i],p[i+1]):g.moveTo(p[i],p[i+1]);g.closePath()}
+function box4(s,m){var X=[s[0],s[2],s[4],s[6]],Y=[s[1],s[3],s[5],s[7]];m=m||0;return[Math.floor(Math.min.apply(0,X))-m,Math.floor(Math.min.apply(0,Y))-m,Math.ceil(Math.max.apply(0,X))+m,Math.ceil(Math.max.apply(0,Y))+m]}
 
-function Film(canvas,D,photo,res,lotImg){
-  var self=this,g=canvas.getContext('2d'),R=res||1,r=rng(77);
+/* mat: {wood,osb,detail,conc} images shared by all homes */
+function Film(canvas,D,photo,res,lotImg,mat){
+  var self=this,g=canvas.getContext('2d'),R=res||1,q=rng(4242),r=rng(77);
   canvas.width=Math.round(W*R);canvas.height=Math.round(H*R);
-  /* ---- materials ---- */
-  var wood=[0,1,2,3,4].map(function(i){var c=cv(220,14),x=c.getContext('2d'),b=[[196,146,92],[206,158,104],[184,134,82],[214,170,118],[190,142,96]][i];
-    x.fillStyle='rgb('+b+')';x.fillRect(0,0,220,14);
-    for(var k=0;k<46;k++){x.strokeStyle='rgba('+(r()<.6?'96,60,28':'240,205,150')+','+(.06+r()*.16).toFixed(2)+')';x.lineWidth=.5+r();var y=r()*14;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(70,y+r()*3-1.5,150,y+r()*3-1.5,220,y+r()*2-1);x.stroke()}
-    if(i%2){x.fillStyle='rgba(92,54,24,.5)';x.beginPath();x.ellipse(40+r()*140,7,4,2,0,0,TAU);x.fill()}
-    x.fillStyle='rgba(255,240,210,.38)';x.fillRect(0,0,220,2.2);x.fillStyle='rgba(58,32,12,.5)';x.fillRect(0,10.4,220,3.6);return c});
-  var back=wood.map(function(w){var c=cv(220,14),x=c.getContext('2d');x.drawImage(w,0,0);x.fillStyle='rgba(38,24,14,.58)';x.fillRect(0,0,220,14);return c});
-  var osb=cv(256,256);(function(){var x=osb.getContext('2d');x.fillStyle='#c79f68';x.fillRect(0,0,256,256);for(var i=0;i<1700;i++){x.save();x.translate(r()*256,r()*256);x.rotate(r()*TAU);x.fillStyle=['rgba(226,190,132,.5)','rgba(160,116,66,.4)','rgba(236,208,158,.4)','rgba(126,86,46,.28)'][i%4];x.fillRect(-7,-1.6,5+r()*11,1.5+r()*3);x.restore()}})();
-  var felt=cv(128,128);(function(){var x=felt.getContext('2d');x.fillStyle='#5d6266';x.fillRect(0,0,128,128);for(var i=0;i<900;i++){x.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(0,0,0,.08)';x.fillRect(r()*128,r()*128,2,2)}})();
-  var conc=cv(256,256);(function(){var x=conc.getContext('2d');x.fillStyle='#c6c6c2';x.fillRect(0,0,256,256);for(var i=0;i<4200;i++){x.fillStyle=i%2?'rgba(255,255,255,.12)':'rgba(70,72,74,.10)';var s=1+r()*2.4;x.fillRect(r()*256,r()*256,s,s)}})();
+  var SS=R>=.95?2:R>=.75?1.6:1.35;      /* cut pieces are kept larger than they sit, so they stay crisp when they fly close */
+  var sun=D.sun,sl=Math.hypot(sun[0],sun[1],sun[2]);sun=[sun[0]/sl,sun[1]/sl,sun[2]/sl];
+  var tasks=[],items=[],made=[];
+  function keep(c){made.push(c);return c}
+  function shade(n){return cl(.44+.62*Math.max(0,n[0]*sun[0]+n[1]*sun[1]+n[2]*sun[2])+.10*Math.max(0,-n[1]))}
 
-  /* ---- every cut-out piece is packed into shared sheets ---- */
-  var sheets=[],SH=2048,cx=0,cy=0,rowH=0;
-  function slot(w,h){if(!sheets.length||cx+w+2>SH){cx=0;cy+=rowH+2;rowH=0}if(!sheets.length||cy+h+2>SH){sheets.push(cv(SH,SH));cx=cy=rowH=0}var o={s:sheets[sheets.length-1],x:cx,y:cy};cx+=w+2;rowH=Math.max(rowH,h);return o}
-  function sprite(cell,pl,bx,paint,edge,clad){
-    var w=bx[2]-bx[0],h=bx[3]-bx[1],c=cv(w,h),x=c.getContext('2d');x.translate(-bx[0],-bx[1]);
-    x.save();x.beginPath();poly(x,cell,8);x.clip();if(pl){x.beginPath();poly(x,pl.p);x.clip()}paint(x);x.restore();
-    if(edge){x.globalCompositeOperation='source-atop';x.strokeStyle=edge;x.lineWidth=1.2;x.beginPath();poly(x,cell,8);x.stroke()}
+  /* ---- lumber: the board photo at eight light levels, edges eased so they catch the sun ---- */
+  var LV=8,woods=[],BW=960,BH=40,ends=[];
+  tasks.push(function(){for(var i=0;i<LV;i++){var c=keep(cv(BW,560)),x=c.getContext('2d'),k=.34+.66*i/(LV-1);x.drawImage(mat.wood,0,0);
+      x.fillStyle='rgba('+[44,26,16]+','+((1-k)*1.02).toFixed(3)+')';x.fillRect(0,0,BW,560);if(i===LV-1){x.fillStyle='rgba(255,244,222,.10)';x.fillRect(0,0,BW,560)}
+      for(var b=0;b<14;b++){x.fillStyle='rgba(255,246,226,'+(.34*k).toFixed(2)+')';x.fillRect(0,b*BH,BW,3);x.fillStyle='rgba(255,246,226,'+(.14*k).toFixed(2)+')';x.fillRect(0,b*BH+3,BW,3);x.fillStyle='rgba(52,28,12,.30)';x.fillRect(0,b*BH+34,BW,3);x.fillStyle='rgba(44,22,10,.56)';x.fillRect(0,b*BH+37,BW,3)}
+      woods.push(c)}
+    /* cut ends show growth rings */
+    for(i=0;i<3;i++){var e=keep(cv(48,48)),y=e.getContext('2d');y.fillStyle=['#d9b07a','#cfa36b','#e0bb88'][i];y.fillRect(0,0,48,48);for(var n=0;n<17;n++){y.strokeStyle='rgba(122,74,34,'+(.22+r()*.3).toFixed(2)+')';y.lineWidth=.7+r();y.beginPath();y.ellipse(10+i*13,60-i*7,6+n*4.2,5+n*3.8,.2,0,TAU);y.stroke()}y.strokeStyle='rgba(60,32,12,.5)';y.lineWidth=2;y.strokeRect(0,0,48,48);ends.push(e)}});
+
+  /* ---- detail maps ---- */
+  var dt={};tasks.push(function(){[['lap',0,0],['rough',512,0],['shingle',0,512],['metal',512,512]].forEach(function(d){var c=keep(cv(512,512));c.getContext('2d').drawImage(mat.detail,d[1],d[2],512,512,0,0,512,512);dt[d[0]]=c})});
+
+  /* ---- whole-house layers at the larger size; pieces are cut out of these ---- */
+  function layer(){var c=cv(W*SS,H*SS),x=c.getContext('2d');x.scale(SS,SS);return{c:c,x:x}}
+  function tile(x,c,k,rot){x.save();x.scale(k,k);if(rot)x.rotate(Math.PI/2);x.fillStyle=x.createPattern(c,'repeat');if(rot)x.fillRect(0,-W/k,H/k,W/k);else x.fillRect(0,0,W/k,H/k);x.restore()}
+  var Lp,Lc,Lr,Li;
+  function clipP(x,p){x.beginPath();poly(x,p);x.clip()}
+  tasks.push(function(){Lp=layer();var x=Lp.x;   /* sheathing: OSB with the light each wall has in the photo, darker under the eaves */
+    D.planes.forEach(function(p){x.save();clipP(x,p.p);x.save();x.translate((q()*200)|0,(q()*200)|0);x.translate(-256,-256);tile(x,mat.osb,.42);x.translate(256,256);x.restore();
+      x.fillStyle='rgba(34,20,10,'+(p.roof?.30:(1-p.lit)*.95).toFixed(3)+')';x.fillRect(0,0,W,H);
+      x.shadowColor='rgba(24,14,6,.75)';x.shadowBlur=16*SS;x.shadowOffsetY=7*SS;x.strokeStyle='rgba(30,18,8,.55)';x.lineWidth=2;
+      p.sub.forEach(function(j){x.beginPath();poly(x,D.planes[j].p);x.stroke()});if(!p.roof)D.planes.forEach(function(o){if(o.roof){x.beginPath();poly(x,o.p);x.stroke()}});x.restore()})});
+
+  /* ---- cut pieces are packed into shared sheets; each sheet has a darker twin used for edges and shaded faces ---- */
+  var sheets=[],twins=[],SH=2048,px=0,py=0,rowH=0;
+  function slot(w,h){if(!sheets.length||px+w+3>SH){px=0;py+=rowH+3;rowH=0}if(!sheets.length||py+h+3>SH){sheets.push(cv(SH,SH));px=py=rowH=0}var o={n:sheets.length-1,x:px,y:py};px+=w+3;rowH=Math.max(rowH,h);return o}
+  var tmp=cv(16,16),tx=tmp.getContext('2d');
+  function sprite(cell,pl,b,paint,opt){opt=opt||{};
+    var w=Math.min(SH-4,Math.ceil((b[2]-b[0])*SS)),h=Math.min(SH-4,Math.ceil((b[3]-b[1])*SS));if(tmp.width<w||tmp.height<h){tmp.width=Math.max(tmp.width,w);tmp.height=Math.max(tmp.height,h)}
+    var x=tx;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,tmp.width,tmp.height);x.setTransform(SS,0,0,SS,-b[0]*SS,-b[1]*SS);
+    x.save();x.beginPath();poly(x,opt.path||cell,opt.path?0:8);x.clip();if(pl){x.beginPath();poly(x,pl.p);x.clip()}paint(x,b,w,h);x.restore();
+    if(opt.rim){x.globalCompositeOperation='source-atop';x.lineWidth=1.1;x.strokeStyle=opt.rim[0];x.beginPath();x.moveTo(cell[6],cell[7]);x.lineTo(cell[0],cell[1]);x.lineTo(cell[2],cell[3]);x.stroke();x.strokeStyle=opt.rim[1];x.lineWidth=1.6;x.beginPath();x.moveTo(cell[2],cell[3]);x.lineTo(cell[4],cell[5]);x.lineTo(cell[6],cell[7]);x.stroke()}
     x.globalCompositeOperation='destination-out';x.fillStyle='#000';
-    if(pl){pl.o.forEach(function(o){x.beginPath();poly(x,o);x.fill()});pl.sub.forEach(function(j){x.beginPath();poly(x,D.planes[j].p);x.fill()});if(clad)pl.clad.forEach(function(o){x.beginPath();poly(x,o);x.fill()})}
-    var o=slot(w,h);o.s.getContext('2d').drawImage(c,o.x,o.y);o.w=w;o.h=h;return o}
-  var img=function(x){x.drawImage(photo,0,0,W,H)};
-  /* siding behind shrubs and planters: carry the clean boards above straight down, so planting only arrives with the landscaping */
-  var clean=cv(W,H);(function(){var x=clean.getContext('2d');img(x);D.flora.forEach(function(f){x.drawImage(clean,f[0],f[1]-12,f[2]-f[0],10,f[0],f[1]-2,f[2]-f[0],f[3]-f[1]+2)})})();
-  var side=function(x){x.drawImage(clean,0,0)};
-  function pat(c){return function(x){x.fillStyle=x.createPattern(c,'repeat');x.fillRect(0,0,W,H)}}
+    if(pl){pl.o.forEach(function(o){x.beginPath();poly(x,o);x.fill()});pl.sub.forEach(function(j){x.beginPath();poly(x,D.planes[j].p);x.fill()});if(opt.clad)pl.clad.forEach(function(o){x.beginPath();poly(x,o);x.fill()})}
+    var o=slot(w,h);sheets[o.n].getContext('2d').drawImage(tmp,0,0,w,h,o.x,o.y,w,h);o.sw=w;o.sh=h;o.w=w/SS;o.h=h/SS;o.cx=b[0]+o.w/2;o.cy=b[1]+o.h/2;return o}
+  function from(L){return function(x,b,w,h){x.setTransform(1,0,0,1,0,0);x.drawImage(L.c,Math.round(b[0]*SS),Math.round(b[1]*SS),w,h,0,0,w,h);x.setTransform(SS,0,0,SS,-b[0]*SS,-b[1]*SS)}}
 
-  /* stone comes from a clean patch of the photo, so no planting is stuck to it before the landscaping goes in */
-  var rock=null;if(D.stone){var q0=D.stone,sw=q0[2]-q0[0],sh=q0[3]-q0[1],kx=photo.naturalWidth/W,ky=photo.naturalHeight/H;rock=cv(sw*2,sh*2);(function(){var x=rock.getContext('2d');[[0,0,1,1],[1,0,-1,1],[0,1,1,-1],[1,1,-1,-1]].forEach(function(m){x.save();x.translate(m[0]*sw+(m[2]<0?sw:0),m[1]*sh+(m[3]<0?sh:0));x.scale(m[2],m[3]);x.drawImage(photo,q0[0]*kx,q0[1]*ky,sw*kx,sh*ky,0,0,sw,sh);x.restore()})})()}
-  function rockP(x){x.save();var a=(q()*200)|0,b=(q()*200)|0;x.translate(a,b);x.fillStyle=x.createPattern(rock,'repeat');x.fillRect(-a,-b,W,H);x.restore()}
-
-  /* ---- pieces: c centre, off start offset, spin, depth ---- */
-  var stages=[],q=rng(4242);
-  function add(st,o,t0,dur,z,wide){
-    var a=st===0?-1.57+(q()-.5)*.6:-Math.PI*(.12+.76*q()),d=(st===1?430:st===0?300:360)+q()*430;
-    o.t0=t0;o.dur=dur;o.z=z;o.ox=Math.cos(a)*d*1.15;o.oy=Math.sin(a)*d*.86;o.arc=(q()-.5)*170;o.rot=(q()-.5)*(st===1?4.4:st===0?.5:2.6);o.flip=(q()-.5)*(st===0?.6:3.2);o.sc=.45+q()*.9;
-    (stages[st]=stages[st]||[]).push(o)}
+  /* ---- movement ---- */
+  function add(kind,o,t0,dur,side){var m=MOVE[kind],u=function(a){return lp(a[0],a[1],q())},s=side||(o.cx<W/2?-1:1);if(q()<.12)s=-s;
+    o.t0=t0;o.dur=dur;o.end=t0+dur;o.ox=s*u(m.x);o.oy=u(m.y);o.rz=(q()-.5)*2*m.z;o.rx=(q()-.5)*2*m.t;o.ry=(.35+.65*q())*m.t*s;o.sc=u(m.s);o.pw=m.p;o.up=kind==='stone'?70+q()*60:18;o.kind=kind;items.push(o);return o}
   function at(s,f,dur){return lp(s[0],s[1]-dur,cl(f))}
-  D.slab.forEach(function(s,i){var X=[s[0],s[2],s[4],s[6]],Y=[s[1],s[3],s[5],s[7]],b=[Math.floor(Math.min.apply(0,X))-1,Math.floor(Math.min.apply(0,Y))-1,Math.ceil(Math.max.apply(0,X))+1,Math.ceil(Math.max.apply(0,Y))+1];
-    var o=sprite(s,{p:D.foot,o:[],sub:[]},b,function(x){pat(conc)(x)},'rgba(70,74,78,.5)');o.cx=(b[0]+b[2])/2;o.cy=(b[1]+b[3])/2;add(0,o,at(T.slab,.25+.62*(i%11)/11+.12*q(),.62),.62,0)});
-  D.lum.forEach(function(l){var dx=l[2]-l[0],dy=l[3]-l[1],L=Math.hypot(dx,dy);add(1,{lum:l[7],bk:l[8],w:L+2,h:l[4],ang:Math.atan2(dy,dx),cx:(l[0]+l[2])/2,cy:(l[1]+l[3])/2},at(T.frame,l[6],.6),.6,l[5])});
-  D.pan.forEach(function(s){var pl=D.planes[s[8]],b=s.slice(9,13),o=sprite(s,pl,b,pat(pl.roof?felt:osb),pl.roof?'rgba(20,22,24,.5)':'rgba(90,58,26,.55)');o.cx=(b[0]+b[2])/2;o.cy=(b[1]+b[3])/2;add(2,o,at(T.pan,s[13],.5),.5,pl.z)});
-  D.frag.forEach(function(s){var pl=D.planes[s[8]],b=s.slice(9,13),k=s[14],o=sprite(s,pl,b,k===2&&rock?rockP:k===1?side:img,k===2?'rgba(40,38,36,.35)':0,k<3);o.cx=(b[0]+b[2])/2;o.cy=(b[1]+b[3])/2;o.stone=k===2;if(k===3)add(5,o,at(T.roof,s[13]*.94,.5),.5,pl.z);else add(3,o,at(T.clad,s[13],.46),.46,pl.z)});
-  var nW=0;D.planes.forEach(function(p){nW+=p.o.length});var iw=0;
-  D.planes.forEach(function(p){p.o.forEach(function(o){var X=[],Y=[],m=[0,0];for(var i=0;i<o.length;i+=2){X.push(o[i]);Y.push(o[i+1])}m=[(Math.min.apply(0,X)+Math.max.apply(0,X))/2,(Math.min.apply(0,Y)+Math.max.apply(0,Y))/2];
-    var e=[];for(i=0;i<o.length;i+=2)e.push(o[i]+(o[i]<m[0]?-5:5),o[i+1]+(o[i+1]<m[1]?-5:4));
-    X=[e[0],e[2],e[4],e[6]];Y=[e[1],e[3],e[5],e[7]];var b=[Math.floor(Math.min.apply(0,X)),Math.floor(Math.min.apply(0,Y)),Math.ceil(Math.max.apply(0,X)),Math.ceil(Math.max.apply(0,Y))];
-    var s=sprite(e,null,b,img);s.cx=(b[0]+b[2])/2;s.cy=(b[1]+b[3])/2;s.big=1;add(4,s,at(T.win,iw++/Math.max(1,nW-1),.5),.5,p.z)})});
-  D.trim.forEach(function(s){var X=[s[0],s[2],s[4],s[6]],Y=[s[1],s[3],s[5],s[7]],b=[Math.floor(Math.min.apply(0,X))-1,Math.floor(Math.min.apply(0,Y))-1,Math.ceil(Math.max.apply(0,X))+1,Math.ceil(Math.max.apply(0,Y))+1],o=sprite(s,null,b,img);o.cx=(b[0]+b[2])/2;o.cy=(b[1]+b[3])/2;add(5,o,at(T.roof,s[9],.45),.45,s[8]+.5)});
-  stages.forEach(function(s){s.forEach(function(o,i){o.i=i});s.sort(function(a,b){return a.z-b.z||a.i-b.i});s.end=Math.max.apply(0,s.map(function(o){return o.t0+o.dur}));s.start=Math.min.apply(0,s.map(function(o){return o.t0}))});
-  self.count=stages.reduce(function(a,s){return a+s.length},0);
+  /* a moment that is drawn by a function instead of a piece: footing, floor shadows, dark rooms */
+  function moment(t0,dur,fn){items.push({t0:t0,dur:dur,end:t0+dur,fn:fn})}
 
-  /* ---- drawing one piece at progress u ---- */
+  /* foundation */
+  tasks.push(function(){var F={p:D.foot,o:[],sub:[]};
+    D.slab.forEach(function(s,i){var b=box4(s,1),o=sprite(s,F,b,function(x){x.save();x.scale(1,.5);tile(x,mat.conc,.8);x.restore();var v=(q()-.5)*.09;x.fillStyle=v>0?'rgba(255,255,255,'+v+')':'rgba(40,42,44,'+(-v)+')';x.fillRect(0,0,W,H)},{rim:['rgba(255,255,255,.22)','rgba(58,60,62,.42)']});o.th=13;add('slab',o,at(T.slab,.2+.62*(i%11)/11+.14*q(),.66),.66)});
+    moment(3.5,.95,footing);moment(T.frame[0]+.35,1.5,floorShade);
+    /* framing */
+    D.lum.forEach(function(l){var dx=l[2]-l[0],dy=l[3]-l[1],L=Math.hypot(dx,dy),o={lum:l[7],far:l[8],L:L,w:l[4],a:Math.atan2(dy,dx),dx:l[9],dy:l[10],cx:(l[0]+l[2])/2,cy:(l[1]+l[3])/2,src:q(),e:l[7]%3};
+      add('wood',o,at(T.frame,l[6],.62),.62);if(o.far){o.sc*=.4;o.ox*=.6}});
+    moment(7.6,.75,rooms)});
+  function cuts(list,fn,n){for(var a=0;a<list.length;a+=n)(function(a){tasks.push(function(){for(var i=a;i<Math.min(list.length,a+n);i++)fn(list[i],i)})})(a)}
+  cuts(D.pan,function(s){var pl=D.planes[s[8]],o=sprite(s,pl,s.slice(9,13),from(Lp),{rim:['rgba(255,232,190,.38)','rgba(52,30,12,.62)']});o.th=3.2;add('osb',o,at(T.pan,s[13],.52),.52)},40);
+  tasks.push(function(){Lp.c.width=Lp.c.height=1});   /* big layers are let go as soon as their pieces are cut, so phones have room */
+  tasks.push(function(){Lc=layer();var x=Lc.x;   /* siding: the photo, with real siding grain and raised battens over it */
+    x.imageSmoothingQuality='high';x.drawImage(photo,0,0,W,H);
+    D.flora.forEach(function(f){x.drawImage(Lc.c,f[0]*SS,(f[1]-12)*SS,(f[2]-f[0])*SS,10*SS,f[0],f[1]-2,f[2]-f[0],f[3]-f[1]+2)}); /* clean boards carried down behind shrubs, so planting only arrives with the landscaping */
+    D.planes.forEach(function(p){if(p.roof)return;x.save();clipP(x,p.p);var syn=!D.field&&p.col;
+      if(syn){x.fillStyle='rgb('+p.col+')';x.fillRect(0,0,W,H)} /* clean new boards in the wall's own colour: no lamps, shrubs or shadows printed on them */
+      x.globalCompositeOperation='hard-light';x.globalAlpha=syn?.13:.15;tile(x,dt.lap,p.bd?.55:.5,!p.bd);x.globalCompositeOperation='source-over';x.globalAlpha=1;
+      if(syn){if(p.bd)for(var u=p.x0;u<p.x0+900;u+=p.bd){ /* raised battens: sunlit face, bright edge, shadow beside it */
+          x.fillStyle='rgba(255,255,255,.20)';x.fillRect(u-1.9,0,3.8,H);x.fillStyle='rgba(255,255,255,.5)';x.fillRect(u-1.9,0,.7,H);x.fillStyle='rgba(22,28,38,.30)';x.fillRect(u+1.9,0,1,H);x.fillStyle='rgba(22,28,38,.10)';x.fillRect(u+2.9,0,1.6,H)}
+        else for(var v=p.ly;v>0;v-=9){x.fillStyle='rgba(255,255,255,.20)';x.fillRect(0,v-8.6,W,1);x.fillStyle='rgba(18,20,24,.16)';x.fillRect(0,v-2.4,W,1.2);x.fillStyle='rgba(14,16,20,.44)';x.fillRect(0,v-1.2,W,1.2)}
+        x.shadowColor='rgba(16,20,28,.55)';x.shadowBlur=13*SS;x.shadowOffsetY=6*SS;x.strokeStyle='rgba(20,24,30,.35)';x.lineWidth=1.5; /* soft shade under eaves and beside deeper walls */
+        p.sub.forEach(function(j){x.beginPath();poly(x,D.planes[j].p);x.stroke()});D.planes.forEach(function(o){if(o.roof){x.beginPath();poly(x,o.p);x.stroke()}})}
+      else if(p.bd)for(var u=p.x0;u<p.x0+900;u+=p.bd){x.fillStyle='rgba(255,255,255,.22)';x.fillRect(u-1.5,0,1,H);x.fillStyle='rgba(20,24,30,.17)';x.fillRect(u+1.5,0,1.1,H);x.fillStyle='rgba(20,24,30,.06)';x.fillRect(u+2.6,0,1.6,H)}
+      x.restore()})});
+  tasks.push(function(){Lr=layer();var x=Lr.x;x.imageSmoothingQuality='high';x.drawImage(photo,0,0,W,H);x.globalCompositeOperation='hard-light';if(D.metal){x.globalAlpha=.5;tile(x,dt.metal,.5)}else{x.globalAlpha=.30;tile(x,dt.shingle,.36);x.globalAlpha=.22;tile(x,dt.rough,.3)}});
+  /* stone: each one has its own outline, colour and rough face, set in mortar */
+  var tint=[];tasks.push(function(){if(!D.stone)return;var c=cv(16,16),x=c.getContext('2d'),k=photo.naturalWidth/W,s=D.stone;x.drawImage(photo,s[0]*k,s[1]*k,(s[2]-s[0])*k,(s[3]-s[1])*k,0,0,16,16);var d=x.getImageData(0,0,16,16).data;for(var i=0;i<d.length;i+=4)if(d[i]+d[i+1]+d[i+2]>150)tint.push([d[i],d[i+1],d[i+2]]);if(!tint.length)tint.push([160,150,138]);var me=[0,1,2].map(function(i){return tint.reduce(function(a,c){return a+c[i]},0)/tint.length}),pull=D.field?.5:.15;tint=tint.map(function(c){return c.map(function(v,i){return Math.min(196,lp(v,me[i],pull))})})});
+  function rock(s){var w=s[2]-s[0],h=s[7]-s[1],p=[],n=D.field?.3:.16,gp=D.field?1.3:.75,x0=s[0]+gp,y0=s[1]+gp,x1=s[2]-gp,y1=s[5]-gp,c=Math.min(w,h)*n,j=function(a){return q()*a};
+    p.push(x0+c*(.3+j(1)),y0+j(c*.4),(x0+x1)/2+(q()-.5)*w*.2,y0+j(c*.25),x1-c*(.3+j(1)),y0+j(c*.4),x1-j(c*.35),y0+c*(.3+j(1)),x1-j(c*.35),y1-c*(.3+j(1)),x1-c*(.3+j(1)),y1-j(c*.4),(x0+x1)/2+(q()-.5)*w*.2,y1-j(c*.2),x0+c*(.3+j(1)),y1-j(c*.4),x0+j(c*.35),y1-c*(.3+j(1)),x0+j(c*.35),y0+c*(.3+j(1)));return p}
+  cuts(D.frag,function(s){var pl=D.planes[s[8]],b=s.slice(9,13),k=s[14],o;
+    if(k===2){var pt=rock(s),c=tint[(q()*tint.length)|0],v=.92+q()*.34,hue=(q()-.4)*16,m=[0,1,2].map(function(i){return Math.min(255,c[i]*v+(1-i)*hue)|0});
+      var mo=sprite(s,pl,b,function(x){x.fillStyle='rgb(138,131,121)';x.fillRect(b[0],b[1],W,H);x.globalCompositeOperation='hard-light';x.globalAlpha=.35;tile(x,dt.rough,.35);x.globalAlpha=1;x.globalCompositeOperation='source-over'},{clad:1});
+      o=sprite(s,pl,b,function(x){x.fillStyle='rgb('+m+')';x.fillRect(b[0]-1,b[1]-1,W,H);x.save();x.globalCompositeOperation='hard-light';x.globalAlpha=.40;x.translate(-(q()*300|0),-(q()*300|0));tile(x,dt.rough,.5);x.restore();
+        var gr=x.createLinearGradient(b[0],s[1],b[0]+4,s[5]);gr.addColorStop(0,'rgba(255,248,232,.24)');gr.addColorStop(.45,'rgba(255,248,232,0)');gr.addColorStop(1,'rgba(24,18,12,.34)');x.fillStyle=gr;x.fillRect(b[0]-1,b[1]-1,W,H);
+        x.lineWidth=1.5;x.strokeStyle='rgba(28,22,16,.42)';x.beginPath();poly(x,pt);x.stroke()},{path:pt,clad:1});
+      o.mortar=mo;o.th=6;add('stone',o,at(T.clad,s[13],.5),.5)}
+    else if(k===1){o=sprite(s,pl,b,from(Lc),{clad:1,rim:['rgba(255,255,255,.20)','rgba(16,20,26,.24)']});o.th=2.6;add('board',o,at(T.clad,s[13],.38),.38)}
+    else{o=sprite(s,pl,b,from(Lr),{rim:['rgba(255,255,255,.16)','rgba(0,0,0,.34)']});o.th=D.metal?2.2:2.8;o.metal=D.metal;add('roof',o,at(T.roof,s[13]*(pl.awn?1:.78),.5),.5)}},60);
+  tasks.push(function(){Lc.c.width=Lc.c.height=Lr.c.width=Lr.c.height=1});
+  tasks.push(function(){Li=layer();var x=Li.x;x.imageSmoothingQuality='high';x.drawImage(photo,0,0,W,H)});
+  tasks.push(function(){var n=0,i=0;D.planes.forEach(function(p){n+=p.o.length});
+    D.planes.forEach(function(p){p.o.forEach(function(o){var b=box4(o),mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2,e=[];for(var k=0;k<8;k+=2)e.push(o[k]+(o[k]<mx?-5:5),o[k+1]+(o[k+1]<my?-5:4));
+      var s=sprite(e,null,box4(e),from(Li));s.th=8;s.glass=1;add('glass',s,at(T.win,i++/Math.max(1,n-1),.5),.5)})})});
+  cuts(D.trim,function(s){var o=sprite(s,null,box4(s,1),from(Li));o.th=5;add('trim',o,at(T.roof,s[9],.46),.46)},60);
+  tasks.push(function(){Li.c.width=Li.c.height=1;tmp.width=tmp.height=1;
+    sheets.forEach(function(c){var d=cv(SH,SH),x=d.getContext('2d');x.drawImage(c,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(20,14,9,.56)';x.fillRect(0,0,SH,SH);twins.push(d)});
+    items.forEach(function(o,i){o.i=i});items.sort(function(a,b){return a.end-b.end||a.i-b.i});self.count=items.length});
+
+  /* ---- one piece at progress u ---- */
+  var I=[1,0,0,0,1,0,0,0,1];
+  function turn(o,k){if(k<=0)return I;var a=o.rx*k,b=o.ry*k,c=o.rz*k,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c);
+    return[cc*cb,cc*sb*sa-sc*ca,cc*sb*ca+sc*sa,sc*cb,sc*sb*sa+cc*ca,sc*sb*ca-cc*sa,-sb,cb*sa,cb*ca]}
   function piece(c,o,u){
-    var e=1-Math.pow(1-u,3),k=1-e,pa=Math.sin(Math.PI*u)*k,fly=u<1;
     c.setTransform(R,0,0,R,0,0);
-    if(fly){c.globalAlpha=Math.min(1,u*7);
-      var s=1+o.sc*k,ca=Math.cos(o.flip*k);if(Math.abs(ca)<.12)ca=ca<0?-.12:.12;
-      c.translate(o.cx+o.ox*k+o.arc*pa,o.cy+o.oy*k-Math.abs(o.arc)*.4*pa);c.rotate(o.rot*k);c.scale(s*(o.lum===undefined?ca:1),s)}
-    else c.translate(o.cx,o.cy);
-    if(o.lum!==undefined){c.rotate(o.ang);
-      if(o.bk&&(!fly||u>.8)){c.globalAlpha=fly?(u-.8)*5:1;var ox=6,oy=5,cs=Math.cos(-o.ang),sn=Math.sin(-o.ang);c.drawImage(back[o.lum],-o.w/2+ox*cs-oy*sn,-o.h/2+ox*sn+oy*cs,o.w,o.h);c.globalAlpha=fly?Math.min(1,u*7):1}
-      c.drawImage(wood[o.lum],-o.w/2,-o.h/2,o.w,o.h)}
-    else c.drawImage(o.s,o.x,o.y,o.w,o.h,-o.w/2,-o.h/2,o.w,o.h);
+    if(o.fn){o.fn(c,ez(u));return}
+    var fly=u<1,e=fly?1-Math.pow(1-u,o.pw):1,k=1-e,kr=k*Math.sqrt(k),M=turn(o,kr),s=1+o.sc*k,X=o.cx+o.ox*k,Y=o.cy+o.oy*k-(fly?Math.sin(Math.PI*e)*o.up:0),al=fly?Math.min(1,u*(o.kind==='wood'?9:16)):1;
+    if(o.lum!==undefined){board(c,o,M,s,X,Y,al,fly?0:1);return}
+    var A=R*s,a0=A*M[0],b0=A*M[3],c0=A*M[1],d0=A*M[4],hw=o.w/2,hh=o.h/2,S=sheets[o.n],D2=twins[o.n];
+    if(!fly){if(o.mortar){var m=o.mortar;c.drawImage(sheets[m.n],m.x,m.y,m.sw,m.sh,m.cx-m.w/2,m.cy-m.h/2,m.w,m.h)}
+      if(o.kind==='trim'){c.globalAlpha=.22;c.drawImage(D2,o.x,o.y,o.sw,o.sh,o.cx-hw+1.2,o.cy-hh+2.4,o.w,o.h);c.globalAlpha=1}
+      c.drawImage(S,o.x,o.y,o.sw,o.sh,o.cx-hw,o.cy-hh,o.w,o.h);return}
+    /* shadow gathers on the wall as the piece comes in */
+    if(!self.lite&&u>.35&&(o.kind==='board'||o.kind==='stone'||o.kind==='glass')){c.globalAlpha=.30*sg(u,.35,.9);var f=26*k;c.drawImage(D2,o.x,o.y,o.sw,o.sh,o.cx-hw-sun[0]*f,o.cy-hh-sun[1]*f,o.w,o.h)}
+    c.globalAlpha=al;
+    if(self.lite&&o.w*o.h*s<260){c.setTransform(a0,b0,c0,d0,X*R,Y*R);c.drawImage(S,o.x,o.y,o.sw,o.sh,-hw,-hh,o.w,o.h);c.globalAlpha=1;return}
+    /* thickness: the edge of the piece, seen past its face */
+    var th=o.th,ex=-M[2]*th*A-(o.cx-W/2)*.0011*th*A*k,ey=-M[5]*th*A+.25*th*A*k,n=self.lite?1:Math.min(3,Math.ceil(Math.hypot(ex,ey)/2.2)),i;
+    for(i=n;i>0;i--){c.setTransform(a0,b0,c0,d0,X*R+ex*i/n,Y*R+ey*i/n);c.drawImage(D2,o.x,o.y,o.sw,o.sh,-hw,-hh,o.w,o.h)}
+    c.setTransform(a0,b0,c0,d0,X*R,Y*R);c.drawImage(S,o.x,o.y,o.sw,o.sh,-hw,-hh,o.w,o.h);
+    /* the face turns in the light */
+    var lit=shade([M[2],M[5],M[8]])-shade([0,0,1]);
+    if(lit<(self.lite?-.16:-.03)){c.globalAlpha=al*Math.min(.7,-lit*1.05);c.drawImage(D2,o.x,o.y,o.sw,o.sh,-hw,-hh,o.w,o.h)}
+    else if((o.metal||o.glass)&&lit>.02){c.globalCompositeOperation='lighter';c.globalAlpha=al*Math.min(.32,lit*1.6);c.drawImage(S,o.x,o.y,o.sw,o.sh,-hw,-hh,o.w,o.h);c.globalCompositeOperation='source-over'}
     c.globalAlpha=1}
-  function rooms(c,a){ /* dark interior behind the openings once walls close in */
-    if(a<=0)return;c.setTransform(R,0,0,R,0,0);c.globalAlpha=a;D.planes.forEach(function(p){p.o.forEach(function(o){var g2=c.createLinearGradient(0,o[1],0,o[5]);g2.addColorStop(0,'#17130f');g2.addColorStop(1,'#3a2d20');c.fillStyle=g2;c.beginPath();poly(c,o);c.fill()})});c.globalAlpha=1}
-  function footing(c,a){if(a<=0)return;c.setTransform(R,0,0,R,0,0);var f=D.foot,n=f.length,i,h=9*a;
-    for(i=0;i<n;i+=2){var x0=f[i],y0=f[i+1],x1=f[(i+2)%n],y1=f[(i+3)%n];if(x1-x0<=1)continue; /* front faces only: the outline runs left to right along the front */
-      c.fillStyle='#9d9e9b';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.lineTo(x1,y1+h);c.lineTo(x0,y0+h);c.closePath();c.fill();c.fillStyle='rgba(0,0,0,.16)';c.fillRect(x0,y0+h-1,x1-x0,2)}}
+  /* lumber is a true box: two or three faces, each with its own light, plus the cut end */
+  function board(c,o,M,s,X,Y,al,set){
+    var ca=Math.cos(o.a),sa=Math.sin(o.a),A=R*s,dl=Math.hypot(o.dx,o.dy)||1,dp=Math.max(dl,o.w*(set?0:1.7)),sx=-o.dx/dp,sy=-o.dy/dp;
+    var v=function(x,y,z){return[M[0]*x+M[1]*y+M[2]*z,M[3]*x+M[4]*y+M[5]*z,M[6]*x+M[7]*y+M[8]*z]};
+    var U=v(ca,sa,0),V=v(-sa,ca,0),N=v(0,0,1),p2=function(a){return[a[0]+a[2]*sx,a[1]+a[2]*sy]},u2=p2(U),v2=p2(V),n2=p2(N),hl=o.L/2,hw=o.w/2,row=o.lum*BH,tl=Math.min(BW,Math.max(60,o.L/o.w*BH)),t0=(BW-tl)*o.src,far=o.far?.70:1;
+    var see=function(n){return n[0]*-sx+n[1]*-sy+n[2]>.001},lev=function(n,m){return Math.max(0,Math.min(LV-1,Math.round((shade(n)*(m||1)*far-.34)/.66*(LV-1))))};
+    c.globalAlpha=al;
+    if(set&&!o.far){c.fillStyle='rgba(34,18,8,.30)';c.setTransform(R*ca,R*sa,-R*sa,R*ca,(X-sun[0]*3.2+o.dx*.5)*R,(Y-sun[1]*2.4+o.dy*.5)*R);c.fillRect(-hl,-hw,o.L,o.w)}
+    /* long side */
+    var sd=see(V)?1:-1,VN=[V[0]*sd,V[1]*sd,V[2]*sd],cx=X*R+(v2[0]*sd*hw-n2[0]*dp/2)*A,cy=Y*R+(v2[1]*sd*hw-n2[1]*dp/2)*A;
+    var kx=o.L/tl,ky=dp/BH,r2=((o.lum+5)%14)*BH;
+    c.setTransform(u2[0]*A*kx,u2[1]*A*kx,-n2[0]*A*ky,-n2[1]*A*ky,cx,cy);c.drawImage(woods[lev(VN,.9)],t0,r2,tl,BH,-tl/2,-BH/2,tl,BH);
+    /* cut end */
+    if(!set){var es=see(U)?1:-1;c.setTransform(v2[0]*A*o.w/48,v2[1]*A*o.w/48,-n2[0]*A*dp/48,-n2[1]*A*dp/48,X*R+(u2[0]*es*hl-n2[0]*dp/2)*A,Y*R+(u2[1]*es*hl-n2[1]*dp/2)*A);c.drawImage(ends[o.e],-24,-24)}
+    /* face */
+    c.setTransform(u2[0]*A*kx,u2[1]*A*kx,v2[0]*A*o.w/BH,v2[1]*A*o.w/BH,X*R,Y*R);c.drawImage(woods[lev(N,1.06)],t0,row,tl,BH,-tl/2,-BH/2,tl,BH);
+    c.globalAlpha=1}
+  function rooms(c,a){ /* dark interior behind the openings once walls close in, with the cut edge of the wall around it */
+    c.globalAlpha=a;D.planes.forEach(function(p){p.o.forEach(function(o){var b=box4(o),mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2,dx=(W/2-mx)*.012,dy=(520-my)*.012+1;
+      c.save();c.beginPath();poly(c,o);c.clip();c.fillStyle='#8d6a43';c.fillRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);c.fillStyle='rgba(30,18,8,.35)';c.fillRect(b[0],b[1],b[2]-b[0],5);
+      var g2=c.createLinearGradient(0,b[1],0,b[3]);g2.addColorStop(0,'#14100d');g2.addColorStop(.7,'#2a2019');g2.addColorStop(1,'#4a3b2c');c.fillStyle=g2;c.fillRect(b[0]+Math.max(0,dx),b[1]+Math.max(0,dy)+2,b[2]-b[0]-Math.abs(dx),b[3]-b[1]-Math.abs(dy)-2);c.restore()})});c.globalAlpha=1}
+  function front(fn){var f=D.foot,n=f.length;for(var i=0;i<n;i+=2){var x1=f[(i+2)%n];if(x1-f[i]>1)fn(f[i],f[i+1],x1,f[(i+3)%n])}} /* the outline runs left to right along the front */
+  function footing(c,a){var h=12*a;c.save();
+    c.fillStyle='rgba(18,16,10,.13)';for(var k=1;k<6;k++)front(function(x0,y0,x1,y1){c.beginPath();c.moveTo(x0-k*1.6,y0+h-2);c.lineTo(x1+k*1.6,y1+h-2);c.lineTo(x1+k*1.6-sun[0]*k*2,y1+h+k*2*a);c.lineTo(x0-k*1.6-sun[0]*k*2,y0+h+k*2*a);c.fill()});
+    front(function(x0,y0,x1,y1){var t=(y1-y0)/Math.max(1,x1-x0),l=cl(.80-t*1.1*(sun[0]<0?-1:1));c.save();c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.lineTo(x1,y1+h);c.lineTo(x0,y0+h);c.closePath();c.clip();tile(c,mat.conc,.5);c.fillStyle='rgba(28,28,28,'+(1-l).toFixed(2)+')';c.fillRect(0,0,W,H);
+      var gr=c.createLinearGradient(0,Math.min(y0,y1),0,Math.max(y0,y1)+h);gr.addColorStop(0,'rgba(255,255,255,.10)');gr.addColorStop(1,'rgba(20,18,14,.42)');c.fillStyle=gr;c.fillRect(0,0,W,H);c.restore();
+      c.strokeStyle='rgba(255,255,255,'+.45*a+')';c.lineWidth=1;c.beginPath();c.moveTo(x0,y0+.4);c.lineTo(x1,y1+.4);c.stroke()});c.restore()}
+  /* sun through the studs falls across the slab */
+  function floorShade(c,a){c.save();c.beginPath();poly(c,D.foot);c.clip();c.fillStyle='rgba(38,26,16,.17)';c.globalAlpha=a;
+    D.lum.forEach(function(l){if(l[8]||Math.abs(l[0]-l[2])>1||Math.abs(l[3]-l[1])<40)return;var x=l[0],y=Math.max(l[1],l[3]),w=l[4];if(y<520)return;c.beginPath();c.moveTo(x-w/2,y);c.lineTo(x+w/2,y);c.lineTo(x+w/2-sun[0]*150,y-44);c.lineTo(x-w/2-sun[0]*150,y-44);c.fill()});c.restore()}
 
-  /* finished stages are kept as one picture, so only moving pieces are redrawn */
-  var bakes=[];
-  function bake(k){if(bakes[k])return bakes[k];var c=cv(canvas.width,canvas.height),x=c.getContext('2d');if(k>0)x.drawImage(bake(k-1),0,0);if(k===0)footing(x,1);if(k===2)rooms(x,1);stages[k].forEach(function(o){piece(x,o,1)});return bakes[k]=c}
+  /* finished pieces are kept in one picture that grows as you scroll; a few saved copies make scrolling back just as quick */
+  var acc,ax,have=-1,marks=[];
+  function wipe(){ax.setTransform(1,0,0,1,0,0);ax.clearRect(0,0,acc.width,acc.height)}
+  function settle(n){if(n===have)return;
+    if(n<have||have<0){var b=null;marks.forEach(function(m){if(m.n<=n&&(!b||m.n>b.n))b=m});wipe();if(b){ax.drawImage(b.c,0,0);have=b.n}else have=0}
+    else{b=null;marks.forEach(function(m){if(m.n<=n&&m.n>have&&(!b||m.n>b.n))b=m});if(b){wipe();ax.drawImage(b.c,0,0);have=b.n}}
+    for(;have<n;have++)piece(ax,items[have],1)}
 
   /* ---- drawing on the land ---- */
   function ink(w,a){g.lineWidth=w;g.strokeStyle='rgba(24,34,42,'+a+')'}
@@ -114,21 +208,20 @@ function Film(canvas,D,photo,res,lotImg){
 
   /* ---- one frame ---- */
   self.draw=function(t){
-    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);g.setTransform(R,0,0,R,0,0);
-    if(t<T.stake[0]||t>T.photo[1]+.05)return;
-    var done=-1,k,i;for(k=0;k<stages.length;k++){if(t>=stages[k].end)done=k;else break}
-    plan(t);
-    if(done>=0){g.setTransform(1,0,0,1,0,0);g.drawImage(bake(done),0,0)}else footing(g,sg(t,T.slab[0]+.2,T.slab[1]-.2));
-    g.setTransform(R,0,0,R,0,0);if(t<5.2)plan(t);stakes(t);
-    if(done<2)rooms(g,sg(t,7.9,8.5));
-    for(k=done+1;k<stages.length;k++){var S=stages[k];if(t<=S.start)break;var fly=[];
-      for(i=0;i<S.length;i++){var o=S[i],u=(t-o.t0)/o.dur;if(u<=0)continue;if(u<1){o.u=u;fly.push(o)}else piece(g,o,1)}
-      for(i=0;i<fly.length;i++)piece(g,fly[i],fly[i].u)}
+    g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,canvas.width,canvas.height);
+    if(self.dead||!acc||t<T.stake[0]||t>T.photo[1]+.05)return;
+    var a=0,b=items.length,m;while(a<b){m=(a+b)>>1;items[m].end<=t?a=m+1:b=m}
+    settle(a);g.drawImage(acc,0,0);g.setTransform(R,0,0,R,0,0);if(t<5.2)plan(t);stakes(t);
+    for(;a<items.length;a++){var o=items[a];if(o.t0<t)piece(g,o,(t-o.t0)/o.dur);else if(o.t0>t+3.5)break}
     g.setTransform(R,0,0,R,0,0);wire(t);
     if(D.fg.length&&lotImg){g.save();g.beginPath();D.fg.forEach(function(f){poly(g,f)});g.clip();g.drawImage(lotImg,0,0,W,H);g.restore()}}; /* trees that stand in front of the house */
-  /* draw each finished stage once up front, a little at a time, so scrolling never waits */
-  self.prepare=function(cb){var k=0;(function nx(){if(self.dead)return;if(k>=stages.length){cb();return}bake(k++);setTimeout(nx,0)})()};
-  self.free=function(){self.dead=true;clean.width=clean.height=1;bakes.forEach(function(c){if(c)c.width=c.height=1});sheets.forEach(function(c){c.width=c.height=1});bakes=[];sheets=[];canvas.width=canvas.height=1};
+  /* everything is cut and lit in short steps, so the page stays responsive while it gets ready */
+  self.prepare=function(cb,bad){
+    tasks.push(function(){acc=cv(canvas.width,canvas.height);ax=acc.getContext('2d');have=0;
+      var mb=canvas.width*canvas.height*4/1048576,n=Math.max(4,Math.min(12,Math.floor((R<.95?34:84)/mb))),N=items.length;
+      for(var k=1;k<=n;k++)(function(k){tasks.push(function(){var u=Math.round(N*k/n);settle(u);var c=cv(acc.width,acc.height);c.getContext('2d').drawImage(acc,0,0);marks.push({n:u,c:c})})})(k)});
+    var i=0;(function go(){if(self.dead)return;try{var t0=performance.now();while(i<tasks.length&&performance.now()-t0<14)tasks[i++]();if(i<tasks.length)setTimeout(go,0);else cb()}catch(e){self.dead=true;(bad||cb)(e)}})()};
+  self.free=function(){self.dead=true;[tmp,acc].concat(made,sheets,twins,marks.map(function(m){return m.c}),[Lp,Lc,Lr,Li].map(function(l){return l&&l.c})).forEach(function(c){if(c)c.width=c.height=1});sheets=[];twins=[];marks=[];items=[];canvas.width=canvas.height=1};
 }
 Film.T=T;Film.W=W;Film.H=H;window.HomeFilm=Film;
 })();

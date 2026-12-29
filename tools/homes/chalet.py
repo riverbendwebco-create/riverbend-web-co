@@ -1,6 +1,6 @@
 """Hillside Chalet. Pixels in img/chalet_done.webp (1672 x 941)."""
 H = dict(
- id='chalet', name='Hillside Chalet', eye=dict(hz=520, k=3400, f=1500, cx=836), grass=(850,930), nosand=1,
+ id='chalet', field=1,  name='Hillside Chalet', eye=dict(hz=520, k=3400, f=1500, cx=836), grass=(850,930), nosand=1,
  foot=[(-4.55,14.1),(4.68,13.75),(4.9,21),(-4.75,21)],
  rooms=[((-1.45,14),(-1.5,21)),((2.1,13.9),(2.2,21)),((-4.65,17.6),(4.8,17.6)),((.3,17.6),(.3,21))],
  edit=[],
