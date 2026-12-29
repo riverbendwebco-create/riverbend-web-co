@@ -14,7 +14,7 @@ function hom(q,w,h){ /* metres on the pane (x right, y down) to 0..1 of the pict
 function noise(i,s){var n=Math.sin(i*12.9898+s*78.233)*43758.5453;return n-Math.floor(n)}
 function ez(a,b,v){v=C((v-a)/(b-a),0,1);return v<.12?v*v/.2112:v>.88?1-(1-v)*(1-v)/.2112:(v-.06)/.88}
 TD.Walk=function(sec,cv){
- var g=cv.getContext('2d'),W=1,H=1,kind='',im={},run=0,win=[],tools={},shad={},busy=0,queue=[],files={},glide=null,flat=false,gc=null,mode='',scale=1,tried=0,sum=0,cnt=0,was=0,lastT=0,lastF=0,dir=1,api={done:0,ready:false},SRC={w:[1120,630],t:[560,1120]};
+ var calm=TD.reduce,losses=0,g=cv.getContext('2d'),W=1,H=1,kind='',im={},run=0,win=[],tools={},shad={},busy=0,queue=[],files={},glide=null,flat=false,gc=null,mode='',scale=1,tried=0,sum=0,cnt=0,was=0,lastT=0,lastF=0,dir=1,api={done:0,ready:false},SRC={w:[1120,630],t:[560,1120]};
  function wake(){api.dirty=true;if(api.kick)api.kick()}
  function pad(n){return('00'+n).slice(-3)}
  function url(k){return B+kind+'/'+k+'.webp'+V}
@@ -22,7 +22,7 @@ TD.Walk=function(sec,cv){
  function pump(){var t=run;while(busy<6&&queue.length){busy++;(function(k){fetch(url(k)).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(t===run){files[k]=b;wake()}},function(){}).then(function(){if(t===run){busy--;pump()}})})(queue.shift())}}
  function load(){if(run)return;run=Date.now();busy=0;var q=[],i,st;for(st=8;st>=1;st=st>>1)for(i=0;i<=LAST;i+=st)if(STOPS.indexOf(i)<0)q.push('m'+pad(i));
   q.splice(5,0,'p1d','p1s','p1c');q.splice(22,0,'p2d','p2s','p2c','p3d','p3s','p3c');queue=q.filter(function(k,j){return q.indexOf(k)===j});pump();
-  ['q1','q2','q3'].forEach(function(k){if(tools[k])return;TD.load(B+k+'.webp'+V).then(function(i){tools[k]=i;var c=document.createElement('canvas'),s=.25,m=14;c.width=i.width*s+2*m;c.height=i.height*s+2*m;var x=c.getContext('2d');x.filter='blur(5px)';x.drawImage(i,m,m,i.width*s,i.height*s);x.filter='none';x.globalCompositeOperation='source-in';x.fillStyle='#050a10';x.fillRect(0,0,c.width,c.height);shad[k]={c:c,m:m/s,s:s};wake()},function(){})})}
+  ['q1','q2','q3'].forEach(function(k){if(tools[k])return;TD.load(B+k+'.webp'+V).then(function(i){tools[k]=i;var c=document.createElement('canvas'),s=.25,m=14;c.width=i.width*s+2*m;c.height=i.height*s+2*m;var x=c.getContext('2d');var y=document.createElement('canvas'),n;y.width=Math.ceil(c.width/6);y.height=Math.ceil(c.height/6);y.getContext('2d').drawImage(i,m/6,m/6,i.width*s/6,i.height*s/6);x.imageSmoothingQuality='high';x.globalAlpha=.2;for(n=0;n<9;n++)x.drawImage(y,(n%3-1)*2.5,((n/3|0)-1)*2.5,c.width,c.height);x.globalAlpha=1;x.globalCompositeOperation='source-in';x.fillStyle='#050a10';x.fillRect(0,0,c.width,c.height);shad[k]={c:c,m:m/s,s:s};wake()},function(){})})}
  api.load=load;
  function show(m){if(m===mode)return;mode=m;cv.style.visibility=m==='flat'?'visible':'hidden';if(gc)gc.style.visibility=m==='glide'?'visible':'hidden'}
  /* a device that cannot keep up: try the moving picture a little softer, and keep that only if it really runs faster (a phone in low power mode is held at
@@ -31,9 +31,9 @@ TD.Walk=function(sec,cv){
  function pace(){var n=performance.now(),d=n-lastT;lastT=n;if(d>250||mode!=='glide'||tried>2)return;sum+=d;if(++cnt<16)return;var m=sum/cnt;sum=cnt=0;
   if(tried===0){if(m>25){was=m;tried=1;size(.7)}}else if(tried===1){if(m>was*.85){size(1);if(was>60){flat=true;glide.end();glide=null;gc.remove();gc=null;mode='';wake()}}tried=3}}
  function engine(){ /* the smooth camera; without WebGL the nearest picture is shown instead */
-  if(glide)glide.end();if(gc)gc.remove();glide=null;gc=null;mode='';if(flat)return;
+  if(glide)glide.end();if(gc)gc.remove();glide=null;gc=null;mode='';if(flat||calm)return;
   gc=document.createElement('canvas');gc.className='cv';gc.setAttribute('aria-hidden','true');cv.parentNode.insertBefore(gc,cv);
-  try{glide=window.createImageBitmap?TD.Glide(gc,CAM[kind],SRC[kind],B+kind+'/depth.png'+V,function(k){return files[k]},{max:kind==='w'?20:22,wake:wake,lost:function(){flat=true;glide=null;gc.remove();gc=null;mode='';wake()}}):null}catch(e){glide=null}
+  try{glide=window.createImageBitmap?TD.Glide(gc,CAM[kind],SRC[kind],B+kind+'/depth.png'+V,function(k){return files[k]},{max:kind==='w'?20:22,wake:wake,lost:function(){glide=null;if(++losses>4)flat=true;setTimeout(function(){engine();wake()},60)}}):null}catch(e){glide=null}
   if(!glide){flat=true;gc.remove();gc=null}}
  api.build=function(){var r=cv.getBoundingClientRect(),k=r.width/r.height<.95?'t':'w',cap=k==='w'?1600:900,d=Math.min(devicePixelRatio||1,k==='t'?1.7:2,cap/r.width);d=Math.max(d,Math.min(1,cap/r.width));W=Math.max(1,Math.round(r.width*d));H=Math.max(1,Math.round(r.height*d));
   if(k!==kind){kind=k;Object.keys(im).forEach(drop);im={};files={};queue=[];run=0;engine();if(api.want)load()}
@@ -108,10 +108,11 @@ TD.Walk=function(sec,cv){
   var a=w?STOPS[w-1]:0,b=w<3?STOPS[w]:LAST,e=l*.45+.55*l*l*(3-2*l),f=a+(b-a)*e,z=1,c=[.5,.5],k;if(w){z=1+ZM*(1-SS(0,.45,l));c=focus(w-1)}
   if(f!==lastF)dir=f<lastF?-1:1;lastF=f;function key(n){return n===a&&w?'p'+w+'c':n===b&&w<3?'p'+(w+1)+'d':'m'+pad(n)}
   if(w<3&&l>.35)plates(w);if(w&&l<.65)plates(w-1);
+  if(calm){var A=need(key(a)),Z=need(key(b)),m=SS(.3,.7,l),q=place(kind==='w'?16:1,kind==='w'?9:2,1,.5,.5);if(A&&A.ok||Z&&Z.ok){api.ready=true;if(!(A&&A.ok))m=1;if(m<1)pic(A,q);if(m>0&&Z&&Z.ok){g.globalAlpha=m;pic(Z,q);g.globalAlpha=1}show('flat')}return} /* reduce motion: one view melts into the next, nothing flies */
   if(glide){pace();if(glide&&glide.draw(f,a,b,key,dir,z,c[0],c[1])){api.ready=true;show('glide')}if(glide)return}
   for(var j=0,o=null;j<=b-a&&!o;j++)[Math.round(f)-j,Math.round(f)+j].forEach(function(n){if(!o&&n>=a&&n<=b){k=key(n);need(k);if(im[k]&&im[k].ok)o=im[k]}});
   if(o){api.ready=true;pic(o,place(kind==='w'?16:1,kind==='w'?9:2,z,c[0],c[1]));show('flat')}for(k in im)if(k.charAt(0)==='m'&&Math.abs(+k.slice(1)-f)>10)drop(k)}
- var ZM=.05;
+ var ZM=calm?0:.05;
  api.draw=function(s){
   if(!win||!win.length)return;var seg=0;while(seg<6&&s>=T[seg+1])seg++;var l=C((s-T[seg])/(T[seg+1]-T[seg]),0,1),w=seg>>1,i;api.done=0;for(i=0;i<3;i++)if(s>=T[2*i+1]+(T[2*i+2]-T[2*i+1])*.94)api.done++;
   if(seg%2){plates(w);if(!have(w)){leg(w,1);return}var c=focus(w);g.imageSmoothingQuality='high';clean(w,l,place(kind==='w'?16:1,kind==='w'?9:2,1+ZM*SS(0,1,l),c[0],c[1]));api.ready=true;show('flat');
