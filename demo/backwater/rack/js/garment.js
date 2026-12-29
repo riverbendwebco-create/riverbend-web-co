@@ -62,12 +62,19 @@ export function clothMaterial(seed, hem, neck) {
   return m;
 }
 
-export function clothGeometry(d) {
-  const g = new T.BufferGeometry();
-  g.setAttribute('position', new T.BufferAttribute(new Float32Array(d.p), 3));
-  g.setAttribute('uv', new T.BufferAttribute(new Float32Array(d.u), 2));
-  g.setIndex(d.t); g.computeVertexNormals(); g.computeBoundingSphere(); g.boundingSphere.radius *= 1.3;
-  return g;
+// shape-*.bin: triangle counts, then points (x10000) on a 57 x 57 grid, then triangles, front and back
+const N = 57, P = N * N;
+export function readShape(b) {
+  const [nf, nb] = new Uint32Array(b, 0, 2), uv = new Float32Array(P * 2);
+  for (let j = 0, k = 0; j < N; j++) for (let i = 0; i < N; i++) { uv[k++] = Math.min(899, Math.floor(i * 900 / 56)) / 900; uv[k++] = 1 - Math.min(899, Math.floor(j * 900 / 56)) / 900; }
+  const U = new T.BufferAttribute(uv, 2); let at = 8 + P * 12;
+  const one = (o, n) => {
+    const g = new T.BufferGeometry(), p = Float32Array.from(new Int16Array(b, o, P * 3), v => v / 10000);
+    g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('uv', U);
+    g.setIndex(new T.BufferAttribute(new Uint16Array(b, at, n), 1)); at += n * 2;
+    g.computeVertexNormals(); g.computeBoundingSphere(); g.boundingSphere.radius *= 1.3; return g;
+  };
+  return { f: one(8, nf), b: one(8 + P * 6, nb) };
 }
 
 export class Garment {
@@ -79,7 +86,7 @@ export class Garment {
     this.turn = new T.Group();              // swivels at the hook
     this.group.add(this.swing); this.swing.add(this.turn);
     const add = (g, m, to, y) => { const o = new T.Mesh(g, m); o.position.y = y; o.castShadow = shadows; to.add(o); return o; };
-    add(p.hook, p.metal, this.swing, 0); add(p.ferrule, p.metal, this.turn, -.136); add(p.wood, p.woodMat, this.turn, -DROP);
+    add(p.hook, p.metal, this.swing, 0); add(p.ferrule, p.metal, this.turn, -.136); const w = add(p.wood, p.woodMat, this.turn, -DROP); if (product.kind.startsWith('jacket')) w.scale.x = product.kind === 'jacketw' ? .55 : .6;      // jackets hang on a narrower hanger, hidden inside the shoulders
     const seed = i * 2.1 + 1;
     this.mat = { f: clothMaterial(seed, product.kind === 'tee', product.kind === 'tee'), b: clothMaterial(seed, product.kind === 'tee', false) };
     this.mesh = {};
