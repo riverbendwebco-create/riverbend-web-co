@@ -26,17 +26,15 @@ function hero(art){
   if(p>=1){done=true;cv.style.display='none'}}
  build();cv.style.background='none';cv.style.backdropFilter='none';cv.style.webkitBackdropFilter='none';reg({build:build,draw:draw,anim:function(){return !done}})
 }
-/* ---------- WALK: a real 3D house, three windows ---------- */
+/* ---------- WALK: around one house, three windows (js/walk.js) ---------- */
 function walk(){
- var wrap=$('#residential'),cv=$('#w3'),ov=$('#wo'),cp=$('#wcopy'),cn=$('#wcnt'),rn=$('#rn'),cur=0,tgt=0,og;
- if(!(TD.House&&TD.water&&TD.House.init(cv,ov))){wrap.classList.add('nogl');return}
- og=ov.getContext('2d');
- function build(){TD.House.resize()}
+ var wrap=$('#residential'),cv=$('#w3'),cp=$('#wcopy'),cn=$('#wcnt'),rn=$('#rn'),cur=-1,tgt=0,last=0,shown=-1,api=TD.Walk(wrap,cv);
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(e){if(e[0].isIntersecting){api.want=true;api.load();io.disconnect()}},{rootMargin:'150% 0px'}):null;if(io)io.observe(wrap);else{api.want=true;api.load()}
  function draw(){
-  tgt=prog(wrap);cur+=(tgt-cur)*.2;if(Math.abs(tgt-cur)<.0005)cur=tgt;
-  TD.House.draw(cur,performance.now());var u=Math.max(TD.House.state.W/1440,.8*Math.min(devicePixelRatio||1,2));var r=TD.House.overlay(og,cur,performance.now(),u);
-  rn.textContent=r.done;cp.style.opacity=1-SS(.03,.09,cur);cp.style.transform='translateY('+(-30*SS(.02,.09,cur))+'px)';cn.style.opacity=SS(.06,.12,cur)*(1-SS(.82,.9,cur))}
- build();reg({build:build,draw:draw,anim:function(){return true}})
+  var now=performance.now(),dt=Math.min(.05,(now-last)/1000||.016);last=now;tgt=prog(wrap);if(cur<0)cur=tgt;cur+=(tgt-cur)*(1-Math.exp(-dt*7));if(Math.abs(tgt-cur)<.0004)cur=tgt;
+  if(cur===shown&&!api.dirty)return;shown=cur;api.dirty=false;api.draw(cur);wrap.classList.toggle('live',api.ready);
+  rn.textContent=api.done;cp.style.opacity=1-SS(.04,.10,cur);cp.style.visibility=cur>.1?'hidden':'visible';cp.style.transform='translateY('+(-30*SS(.03,.10,cur))+'px)';cn.style.opacity=SS(.10,.15,cur)*(1-SS(.95,.99,cur))}
+ reg({build:function(){api.build();shown=-1},draw:draw,anim:function(){return cur!==tgt||api.dirty}})
 }
 /* ---------- shared: play once when a section scrolls into view ---------- */
 function once(el,th,fn){if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.disconnect();fn()}})},{threshold:th});io.observe(el)}

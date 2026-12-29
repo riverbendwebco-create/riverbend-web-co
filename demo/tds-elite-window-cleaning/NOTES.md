@@ -23,3 +23,12 @@
 ## Fifth pass (Dec 27, 2026): six sections
 Order: hero, van with ownership intro (plays once on view, not pinned), 3D house walk (two windows, 200vh), Residential and Commercial services, "See the Elite Difference" drag-to-clean comparison (canvas, mouse, touch and arrow keys, labeled illustrative), quote and contact (glass clears once on view). Removed the light sections, the "Let the light back in" scene, the commercial window pane, gallery, area and reviews placeholder sections (gallery pages still exist). Total scroll 7.2 screens (was 14.0 before this pass, 22.6 originally).
 Photos per section: hero mockup, van drive.webp, procedural 3D house, house.webp and store.webp (services), hero.webp (comparison), interior.webp (contact).
+
+## Sixth pass (Dec 29, 2026): photoreal walk
+- The WebGL house (js/house3d.js, removed) is replaced by one Blender scene rendered with Cycles along one continuous camera path: front of the house, window 1, around the corner, side window 2, around the back, patio door 3, pull back. No cuts, no overlays, no fades.
+- Source: `tools/tds/house.py` (house, siding, stone, roof, plants, lawn, trees, light, all procedural, no outside assets), `tools/tds/render.py` (camera path, plates, squeegees), `tools/tds/pack.py` (grade, webp, writes the window geometry into js/walk.js). Rendering both sets takes about 3.5 hours on two cores.
+- Files: `img/walk/w` (wide) and `img/walk/t` (tall, for upright phones and tablets). m### = moving frames, p1 to p3 with d, s, c = the same window dirty, soapy and clean. `img/walk/q1..q3.webp` = the squeegees.
+- `js/walk.js`: at each window the clean plate is shown only where the blade has been. The blade path is worked out in metres on that window and projected with that shot's camera, so blade and clean edge always match, forward or backward. Windows 1 and 3 use straight pulls, window 2 one unbroken path. If a frame has not loaded the nearest one is shown.
+- Raise `V` in js/walk.js and the `?v=` numbers in index.html after changing any frame.
+- The property is a 3D scene and is labeled that way. Reduced motion gets a still picture.
+- Section joins now melt into each other (mask on .walk and .svc). Page length on a laptop is about 7.4 screens (7.1 before) with three windows in place of two.
