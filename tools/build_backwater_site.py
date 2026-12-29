@@ -134,11 +134,8 @@ ARROW = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h25M18.5 4l8.
 OUTW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg>'
 HOME = f'''<main id="main">
 <section class="hero" aria-label="Backwater Hat Co."><picture class="scene"><source media="{TALL}" srcset="{R}img/hero-river-phone-v3.webp"><img src="{R}img/hero-river-v3.webp" srcset="{R}img/hero-river-m-v3.webp 1672w, {R}img/hero-river-v3.webp 2508w" sizes="100vw" alt="A black Backwater Hat Co. rope cap with a white rope on a wood dock, with the sun coming up over a misty river" width="2508" height="2162" decoding="async" fetchpriority="high"></picture>
-<div class="in"><p class="vet">Veteran owned &amp; operated</p><h1>River mornings.<br>Backroad nights.</h1><div class="cta"><a class="btn" href="#hats">Shop hats {ARROW}</a><a class="btn ghost" href="#rack">Shop the rack</a></div></div>
-<a class="capt" href="{NEW}products/{ROPE}" data-pick="{ROPE}" data-color="Black">Shop the rope cap {OUTW}</a></section>
-<section class="room" id="rack" data-showroom aria-label="Shop hats and apparel"><div class="tabs" role="group" aria-label="Department"><button type="button" data-tab="hats" aria-pressed="false">Hats</button><button type="button" data-tab="tees" aria-pressed="true">Tees</button><button type="button" data-tab="hoodies" aria-pressed="false">Hoodies</button><button type="button" data-tab="womens" aria-pressed="false">Women's</button><button type="button" data-tab="all" aria-pressed="false">All</button></div>
-<div data-shop="rack" class="shop"></div><div data-shop="hats" id="hats" class="shop" hidden></div><div data-shop="all" class="shop" hidden></div>
-<noscript><p class="page"><a href="{NEW}collections/hats">Hats</a>, <a href="{NEW}collections/mens-clothing">men's</a>, <a href="{NEW}collections/womens-clothing">women's</a> or <a href="{NEW}collections/all">everything</a>.</p></noscript></section>
+<div class="in"><p class="vet">Veteran owned &amp; operated</p><h1>River mornings.<br>Backroad nights.</h1><div class="cta"><a class="btn" href="{NEW}collections/hats">Shop hats {ARROW}</a><a class="btn ghost" href="{NEW}collections/all">Shop the rack</a></div></div>
+<a class="capt" href="{NEW}products/{ROPE}">Shop the rope cap {OUTW}</a></section>
 <section class="sec" aria-labelledby="t-col"><div class="sh"><h2 id="t-col">Collections</h2></div><div class="cols">
 <a href="{NEW}collections/backwater-classics"><img src="{R}img/col-classics-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Backwater Classics</span></a>
 <a href="{NEW}collections/mens-clothing"><img src="{R}img/col-mens-v2.webp" alt="" loading="lazy" width="840" height="1050"><span>Men's apparel</span></a>
