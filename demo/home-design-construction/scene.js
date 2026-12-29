@@ -572,7 +572,18 @@ function eul(a,b,c){
 }
 var BF=[[0,2,6,4,[-1,0,0]],[1,3,7,5,[1,0,0]],[0,1,5,4,[0,-1,0]],[2,3,7,6,[0,1,0]],[0,1,3,2,[0,0,-1]],[4,5,7,6,[0,0,1]]];
 var LDIR=[-.35,.85,-.4];
+/* real board photos (see tools/homes/textures.py) laid along each lumber and oak piece, at six light levels */
+var WTX=null;(function(){var im=new Image();im.onload=function(){var a=[];for(var i=0;i<6;i++){var c=document.createElement('canvas');c.width=960;c.height=560;var x=c.getContext('2d'),k=.45+.55*i/5;x.drawImage(im,0,0);
+  x.fillStyle='rgba(58,30,14,'+(1-k).toFixed(2)+')';x.fillRect(0,0,960,560);x.fillStyle='rgba(255,170,84,.10)';x.fillRect(0,0,960,560); /* golden hour */
+  for(var b=0;b<14;b++){x.fillStyle='rgba(255,240,210,'+(.32*k).toFixed(2)+')';x.fillRect(0,b*40,960,4);x.fillStyle='rgba(44,22,10,.5)';x.fillRect(0,b*40+36,960,4)}a.push(c)}WTX=a};im.src='/demo/wausau-homes-preview/img/mat_wood.webp'})();
+function grain(o,a,b,d,m,al){
+  var ux=b[0]-a[0],uy=b[1]-a[1],vx=d[0]-a[0],vy=d[1]-a[1],lu=Math.hypot(ux,uy),lv=Math.hypot(vx,vy),x0=a[0],y0=a[1],k;
+  if(lv>lu){k=ux;ux=vx;vx=k;k=uy;uy=vy;vy=k;k=lu;lu=lv;lv=k}
+  if(lv<1.2||lu<5||lu<lv*1.6)return;
+  var tl=Math.min(960,Math.max(60,lu/lv*40)),sx=(960-tl)*((o.id*37%97)/97);
+  C.save();C.globalAlpha=al;C.transform(ux/tl,uy/tl,vx/40,vy/40,x0,y0);C.drawImage(WTX[Math.max(0,Math.min(5,Math.round((m-.5)/.62*5)))],sx,(o.id*5%14)*40,tl,40,0,0,tl,40);C.restore()}
 function drawBox(o,pos,M,col,alpha,sh,stroke){
+  var wd=WTX&&alpha>.35&&col===o.col?(o.kind==='lumber'?1:o.kind==='oak'?.26:0):0;
   var h=o.h,pts=[],i,k;
   for(i=0;i<8;i++){
     var lx=(i&1?1:-1)*h[0],ly=(i&2?1:-1)*h[1],lz=(i&4?1:-1)*h[2];
@@ -590,6 +601,7 @@ function drawBox(o,pos,M,col,alpha,sh,stroke){
     var r=Math.min(255,col[0]*m*sh)|0,g=Math.min(255,col[1]*m*sh)|0,b=Math.min(255,col[2]*m*sh)|0;
     C.beginPath();for(var j=0;j<4;j++){var q2=pts[f[j]];j?C.lineTo(q2[0],q2[1]):C.moveTo(q2[0],q2[1])}C.closePath();
     C.fillStyle='rgba('+r+','+g+','+b+','+alpha+')';C.fill();
+    if(wd)grain(o,pts[f[0]],pts[f[1]],pts[f[3]],m,alpha*wd);
     if(stroke){C.strokeStyle='rgba(0,0,0,'+(.3*alpha)+')';C.lineWidth=.8;C.stroke()}
   }
   return true;
