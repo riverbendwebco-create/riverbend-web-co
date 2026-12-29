@@ -748,7 +748,7 @@ function saveDemo_(d) {
     ['reviews', 'reviewsSource', 'reviewLink', 'heroUrl', 'storyPhoto', 'variant', 'x'].forEach(function (k) { if (src[k] === undefined && prev[k] !== undefined) demo[k] = prev[k]; });
     if (d.hero || d.removeHero) demo.heroUrl = '';
     demo.private = demo.private || {};
-    ['assignee', 'followUp', 'created'].forEach(function (k) { if (!demo.private[k] && prev.private && prev.private[k]) demo.private[k] = prev.private[k]; });
+    ['assignee', 'followUp', 'created', 'pricing'].forEach(function (k) { if (!demo.private[k] && prev.private && prev.private[k]) demo.private[k] = prev.private[k]; });
     if (!demo.private.created && !row) demo.private.created = new Date().toISOString();
     demo.logoId = prev.logoId || '';
     demo.heroId = prev.heroId || '';
@@ -868,8 +868,9 @@ function setDemoMeta_(d, me) {
       demo.private.assignee = a;
     }
     if (d.followUp !== undefined) demo.private.followUp = d.followUp === null ? null : fuClean_(d.followUp);
+    if (d.pricing !== undefined) demo.private.pricing = String(d.pricing == null ? '' : d.pricing).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f<>]/g, ' ').trim().slice(0, 1000); // team only, never on the public demo
     sh.getRange(row, 7).setValue(JSON.stringify(demo));
-    return { ok: true, slug: slug, assignee: demo.private.assignee || '', followUp: demo.private.followUp || null };
+    return { ok: true, slug: slug, assignee: demo.private.assignee || '', followUp: demo.private.followUp || null, pricing: demo.private.pricing || '' };
   } finally { lock.releaseLock(); }
 }
 function setDemoStatus_(slug, status) {
@@ -956,6 +957,7 @@ function normalizeDemo_(s) {
       contact: t(p.contact, 80),
       contactPhone: t(p.contactPhone, 40),
       notes: t(p.notes, 2000, true),
+      pricing: t(p.pricing, 1000, true),
       status: DEMO_STATUS.indexOf(p.status) >= 0 ? p.status : 'Draft',
       assignee: /^[^\s@]{1,64}@[^\s@]{1,120}$/.test(String(p.assignee || '')) ? String(p.assignee).toLowerCase() : '',
       followUp: fuClean_(p.followUp),
@@ -2833,7 +2835,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-17lost1';
+var BILL_VERSION = '2026-12-28price1';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
