@@ -511,3 +511,7 @@ footer{padding:30px 0 86px}footer .legal{margin-top:16px;padding-top:14px;line-h
 @media(max-width:350px){.vsec{min-height:930px}.vbg,.vvid,.vanim{height:660px}.vnote{bottom:calc(6vh + 80px)}.hero2 .row{flex-wrap:wrap}.wcopy h2{font-size:44px}.finale{min-height:800px}}
 .walk .tag{white-space:nowrap}@media(max-width:350px){.walk .tag{font-size:13px;padding:6px 10px}}
 @media(min-width:821px){.svc{min-height:500px}}
+
+/* the walk: 310 hundredths of a screen of scrolling (LEN in js/walk.js) plus the screen itself, the same on every device */
+.walk{height:calc(310*var(--lvh) + 100*var(--lvh))}
+.nofx .walk,.walk.nogl{height:auto}
