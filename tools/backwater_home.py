@@ -31,3 +31,11 @@ cut(C,'home-custom',(896,565,1749,858),[(930,600,1216,753),(930,752,1120,788),(9
 cut('story','home-story',(0,0,1774,386),[(70,64,300,96),(86,104,796,176),(86,190,656,262),(88,282,344,318)],rel=22)
 for i,x in enumerate(((523,815),(829,1114),(1128,1424),(1438,1733)),1):cut('story',f'home-wear-{i}',(x[0],406,x[1],578),scale=1.9)
 cut('club','hat-club-box',(0,0,913,887),scale=1.75)      # the Hat Club page
+# the Brand Your Gear page: fill in the two check marks first, then cut the banner and the eight tiles
+G='gear';P=f'{HERE}/backwater_home/gear.png';I=cv2.imread(P).astype(np.float32);yy,xx=np.mgrid[:I.shape[0],:I.shape[1]]
+I=smooth(I,(xx-267)**2+(yy-478.5)**2<17.5**2)
+a=np.clip((18.5-np.hypot(xx-742,yy-755.5))/2,0,1)[...,None];I=I*(1-a)+np.roll(I,75,1)*a
+cv2.imwrite(f'{HERE}/backwater_home/gear-clean.png',I.clip(0,255).astype('uint8'));G='gear-clean'
+cut(G,'gear-banner',(0,0,1585,304),[(52,50,350,78),(54,88,700,152),(54,162,545,192),(54,193,640,224)],scale=1.6,rel=18,grow=5)
+for n,b in dict(hats=(64,462,287,638),shirts=(307,459,523,640),sweatshirts=(541,459,758,640),jackets=(776,459,995,640),leather=(61,740,288,857),acrylic=(306,740,525,857),embroidery=(544,741,759,857),dtf=(779,740,996,857)).items():cut(G,'gear-'+n,b,scale=2.6,q=82)
+os.remove(f'{HERE}/backwater_home/gear-clean.png')
