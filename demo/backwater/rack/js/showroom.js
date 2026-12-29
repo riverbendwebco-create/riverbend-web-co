@@ -29,5 +29,5 @@ export async function start(root) {
   const real = k => { k = k.replace('#', ''); return k === 'rack' ? 'tees' : k; }, jump = k => { const t = real(k); if (TABS[t]) { show(t); root.scrollIntoView(); } };
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"],a[data-pick]'); if (!a) return; const t = real(a.getAttribute('href')); if (TABS[t] || a.dataset.pick) { e.preventDefault(); a.dataset.pick ? pick(a.dataset.pick, a.dataset.color) : jump(t); } });
   async function pick(h, n) { const { catalog } = await import('./shell.js'), d = await catalog(), p = d.by.get(h); root.scrollIntoView({ behavior: 'smooth' }); await openIn(p, p.colors.find(c => c.n === n)); }
-  root.dataset.on = 1; await show(TABS[real(location.hash)] ? real(location.hash) : 'tees');
+  root.dataset.on = 1; await show(TABS[real(location.hash)] ? real(location.hash) : 'tees'); if (TABS[real(location.hash)]) root.scrollIntoView();
 }

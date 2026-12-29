@@ -29,8 +29,10 @@ header.top{height:var(--h);display:grid;grid-template-columns:1fr auto 1fr;align
 
 /* the showroom: one block that always fits the space under the header. The picture fills it;
    the bar and the open product sit on top, so nothing resizes while you shop */
-.shop{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);height:calc(100svh - var(--h));min-height:300px;max-height:1500px;background:var(--k);container-type:inline-size}
-.shop.gridon,.shop.flat,.shop.k-all{height:auto;min-height:calc(100svh - var(--h));max-height:none}
+.room,.shoppage{overflow-anchor:none}
+.shop{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);height:calc(100svh - var(--h));min-height:300px;max-height:2100px;background:var(--k);container-type:inline-size}
+.shoppage .shop{height:calc(100svh - var(--h) - var(--news))}
+.shop.gridon,.shop.flat,.shop.k-all,.shoppage .shop.gridon,.shoppage .shop.flat{height:auto;min-height:calc(100svh - var(--h));max-height:none}
 .tools2{position:relative;z-index:4;display:flex;align-items:center;gap:8px;padding:8px var(--pad);min-height:60px}.tools2 .lead{flex:1;min-width:0;display:flex}
 .fbtn{height:44px;padding:0 18px;background:var(--g);font:600 18px/1 BarlowC,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}.fbtn[aria-expanded=true]{background:var(--w);color:var(--k)}
 .filters2{display:none;position:absolute;right:var(--pad);top:100%;width:min(560px,calc(100% - 2*var(--pad)));background:#1b1a19;padding:18px;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));box-shadow:0 24px 50px rgba(0,0,0,.6)}.filtering .filters2{display:grid}.filters2 label{display:grid;gap:4px;font-size:14px;color:var(--m)}
@@ -72,7 +74,7 @@ dialog h2{font-size:34px}.dh{display:flex;justify-content:space-between;align-it
 
 /* home. The hero picture is wider than its frame needs to be; .frame keeps its shape so the
    links on top of the products always line up with them */
-.hero{position:relative;height:clamp(400px,min(100svh - var(--news),58vw),1700px);overflow:hidden;background:#17100b;container-type:size}
+.hero{position:relative;height:clamp(400px,min(100svh - var(--news),58vw),2200px);overflow:hidden;background:#17100b;container-type:size}
 .shot{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.6s ease,visibility 0s 1.6s}.shot.on{opacity:1;visibility:visible;transition:opacity 1.6s ease,visibility 0s}
 .frame{position:absolute;right:0;top:50%;transform:translateY(-50%);aspect-ratio:16/9;width:max(100cqw,177.8cqh)}@container (min-aspect-ratio:2/1){.frame.wide{width:196cqh;-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}}.frame img{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
 .frame.tall{display:none}.pin{position:absolute;border-radius:2px}.pin span{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,6px);background:rgba(13,11,10,.94);color:var(--w);padding:8px 13px;font:600 18px/1.1 BarlowC,sans-serif;white-space:nowrap;border-radius:2px;opacity:0;transition:.18s;pointer-events:none}.pin:hover span,.pin:focus-visible span{opacity:1;transform:translate(-50%,0)}
@@ -104,6 +106,11 @@ dialog h2{font-size:34px}.dh{display:flex;justify-content:space-between;align-it
 @media(min-width:861px){.looking #toast{left:30%}}
 @media(max-width:1180px){#menubtn{display:grid!important}.top nav{display:none}header.top{grid-template-columns:auto 1fr}.duo article{grid-template-columns:1fr}.duo .pic{min-height:220px}}
 @media(max-width:1000px){.views .long{display:none}.views .short{display:inline}.cols{grid-template-columns:1fr 1fr}.cols a{height:34vw}}
+/* very large screens: controls and small text grow with the room */
+@media(min-width:2200px) and (min-height:1100px){:root{--h:80px;--news:42px}.news>*,header.top>*,.tools2>*,.bar>*,.ph>*,.pb,.hero .btn,.hold,.views2>*,.duo .tx>p,.foot>*{zoom:1.35}}
+@media(min-width:3500px) and (min-height:1700px){:root{--h:112px;--news:56px}.news>*,header.top>*,.tools2>*,.bar>*,.ph>*,.pb,.hero .btn,.hold,.views2>*,.duo .tx>p,.foot>*{zoom:1.85}.hero h1+p{font-size:36px}.hero .vet{font-size:34px}}
+/* the header links fill the header, whatever its scale */
+@media(min-width:2200px) and (min-height:1100px){header.top>*{--h:59px}}@media(min-width:3500px) and (min-height:1700px){header.top>*{--h:60px}}
 /* tall or narrow screens: the hero stacks, picture on top, and an open product becomes a sheet under the garment */
 @media(max-width:860px),(max-aspect-ratio:1/1){
 .hero{height:auto;container-type:inline-size;display:flex;flex-direction:column;max-height:max(480px,calc(100svh - var(--news)))}.shots{position:relative;flex:0 1 106.7cqw;min-height:210px;container-type:size;overflow:hidden}

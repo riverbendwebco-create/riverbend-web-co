@@ -31,7 +31,7 @@ export class HatWallStage {
     this.focus = 0; this.view = 0; this.zoom = 1; this.pan = { x: 0, y: 0 }; this.turn = new Spring(0, 60, 13); this.tip = new Spring(0, 60, 13); this.spin = 0; this.shown = -1;
     this.visible = true; this.slow = 0; onSurface(() => this.wake()); this.scene.environment = env(r); this.scene.environmentIntensity = .4; this.lights(); this.soft(); this.input();
     new ResizeObserver(() => this.resize()).observe(host);
-    new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) this.wake(); }).observe(host);
+    this.io = new IntersectionObserver(e => { this.visible = e.at(-1).isIntersecting; if (this.visible) this.wake(); }).observe(host);
     document.addEventListener('visibilitychange', () => this.wake());
     this.el.addEventListener('webglcontextlost', e => { e.preventDefault(); this.dead = true; this.gone = setTimeout(() => on.lost(), 1500); });
     this.el.addEventListener('webglcontextrestored', () => { clearTimeout(this.gone); this.dead = false; this.key.shadow.map = null; this.running = false; this.resize(); this.wake(); });
@@ -129,7 +129,7 @@ export class HatWallStage {
   }
   setZoom(z) { this.zoom = Math.max(1, Math.min(3, z)); if (this.zoom === 1) this.pan = { x: 0, y: 0 }; this.el.style.touchAction = this.zoom > 1 ? 'none' : 'pan-y'; this.frame(); this.wake(); this.on.zoom(this.zoom); }
 
-  resize(snap) { const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return; this.w = w; this.h = h; this.r.setSize(w, h); this.cam.aspect = w / h; const k = this.dpr / 3; this.rt.setSize(Math.max(8, w * k | 0), Math.max(8, h * k | 0)); if (this.items.length) this.layout(snap); this.wake(); }
+  resize(snap) { const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return; const b = this.host.getBoundingClientRect(); this.visible = b.bottom > 0 && b.top < innerHeight; this.w = w; this.h = h; this.r.setSize(w, h); this.cam.aspect = w / h; const k = this.dpr / 3; this.rt.setSize(Math.max(8, w * k | 0), Math.max(8, h * k | 0)); if (this.items.length) this.layout(snap); this.wake(); }
   frame(snap) {
     if (!this.w || !this.items.length) return; const pad = Math.min(this.h * .7, this.on.pad()), hv = this.h - pad;
     if (!this.inspecting) this.fit = Math.max(this.rows * ROW + .17, this.w < 700 ? STEP * 2.02 * hv / this.w : 0) * this.h / hv;
@@ -184,7 +184,7 @@ export class HatWallStage {
   wake() { if (this.running || this.dead) return; this.running = true; this.last = 0; requestAnimationFrame(t => this.loop(t)); }
   loop(t) {
     if (!this.visible || document.hidden || this.dead || !this.items.length) { this.running = false; return; }
-    const gap = this.last ? t - this.last : 16; this.last = t; const on = this.advance(Math.min(.05, gap / 1000));
+    const gap = this.last ? t - this.last : 16; this.last = t; const on = this.advance(Math.min(.12, gap / 1000));
     if (gap > 26) this.slow++; else this.slow = Math.max(0, this.slow - 1);
     if (this.slow > 40 && this.dpr > 1) { this.slow = 0; this.dpr = Math.max(1, this.dpr - .5); this.r.setPixelRatio(this.dpr); this.resize(); }
     this.draw(); if (!this.seen && this.current?.m.visible) { this.seen = 1; this.on.first?.(); } if (on) requestAnimationFrame(x => this.loop(x)); else { this.running = false; this.on.rest(); }

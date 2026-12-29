@@ -114,7 +114,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
     const p = this.p; if (!p) return; const s = this.s(p), v = this.variant(), c = p.colors.indexOf(s.color); this.last = p.h; this.item = null;
     for (const e of this.$$('[data-name]')) e.textContent = p.t; for (const e of this.$$('[data-price]')) e.textContent = v ? money(v[3]) : priceOf(p);
     const N = this.shown.length; this.$('.count').textContent = `${this.cur + 1} of ${N}`;
-    this.sws(this.$('.s1')); this.sws(this.$('.s2')); this.$('.cname').textContent = nice(s.color.n) + (s.color.as ? `, shown in ${nice(s.color.as)}` : ''); const F = this.$('.fell'), out = this.fell === p; F.hidden = !out; this.$('.cbox').hidden = s.color.n === 'One color';
+    this.sws(this.$('.s1')); this.sws(this.$('.s2')); this.$('.cname').textContent = nice(s.color.n) + (s.color.as ? `, shown in ${nice(s.color.as)}` : ''); const F = this.$('.fell'), out = !!this.fell?.has(p); F.hidden = !out; this.$('.cbox').hidden = s.color.n === 'One color';
     this.$('.zbox').hidden = p.sizes.length < 2;
     this.$('.sizes').replaceChildren(...p.sizes.map((z, i) => { const w = p.v.find(x => x[1] === c && x[2] === i); return el('button', { type: 'button', className: 'sz', textContent: z, disabled: !w?.[4], ariaPressed: String(s.size === z), onclick: () => { s.size = z; this.$('.need').hidden = true; sound.click(); this.paint(); this.$$('.sz')[i].focus({ preventScroll: true }); } }); }));
     this.$('.stk').textContent = v ? (v[4] ? 'In stock' : 'Sold out') : '';
@@ -132,7 +132,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
   inspect(on) {
     on = !!on; if (!!this.open === on) return; this.open = on; if (on) for (const o of all) if (o !== this) o.inspect(false);
     this.root.classList.toggle('inspect', on); document.body.classList.toggle('looking', on); this.stage?.inspect(on); this.$('.panel').inert = !on; this.$('.bar').inert = on; this.$('.pb').scrollTop = 0;
-    if (on) { sound.cloth(); this.tell(); this.faces(); this.$('.back').focus({ preventScroll: true }); const q = this.root.getBoundingClientRect(), H = $('header.top').offsetHeight; if (Math.abs(q.top - H) > 12) scrollTo({ top: scrollY + q.top - H, behavior: 'smooth' }); }
+    if (on) { sound.cloth(); this.tell(); this.faces(); this.$('.back').focus({ preventScroll: true }); const q = this.root.getBoundingClientRect(), H = $('header.top').getBoundingClientRect().height; if (Math.abs(q.top - H) > 12) scrollTo({ top: scrollY + q.top - H, behavior: 'smooth' }); }
     else { this.$('.need').hidden = true; if (this.root.contains(document.activeElement)) this.$('.look').focus({ preventScroll: true }); }
   }
   add() {
@@ -147,7 +147,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
     on('.save', () => { saves.toggle(this.p.h); this.paint(); }); document.addEventListener('saved', () => this.shown?.length && this.paint());
     on('.zin', () => this.stage.setZoom(this.stage.zoom * 1.5)); on('.zout', () => this.stage.setZoom(this.stage.zoom / 1.5)); on('.none .btn', () => this.clear());
     on('.snd', e => { const o = sound.toggle(), b = e.currentTarget; b.setAttribute('aria-pressed', o); b.setAttribute('aria-label', o ? 'Turn rack sounds off' : 'Turn rack sounds on'); });
-    on('.fell button', () => { this.fell = null; this.stage?.again(); this.paint(); }); document.addEventListener('pointerdown', e => { if (this.root.classList.contains('filtering') && !e.target.closest('.filters2,.fbtn')) { this.root.classList.remove('filtering'); this.$('.fbtn').setAttribute('aria-expanded', false); } });
+    on('.fell button', () => { this.fell.delete(this.p); this.stage?.again(); this.paint(); }); document.addEventListener('pointerdown', e => { if (this.root.classList.contains('filtering') && !e.target.closest('.filters2,.fbtn')) { this.root.classList.remove('filtering'); this.$('.fbtn').setAttribute('aria-expanded', false); } });
     on('.fbtn', e => { const o = this.root.classList.toggle('filtering'); e.currentTarget.setAttribute('aria-expanded', o); });
     for (const b of this.$$('[data-view]')) b.onclick = () => this.view(b.dataset.view, true);
     this.root.addEventListener('keydown', e => {
@@ -167,7 +167,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
       if (this.flatAll || new URLSearchParams(location.search).has('flat')) throw 0;
       const M = this.hats ? await import('./hatwall.js') : await import('./stage.js');
       this.stage = new (this.hats ? M.HatWallStage : M.RackStage)(this.$('.stage'), {
-        color: p => this.s(p).color, pad: () => this.pad(), side: () => this.low ? 0 : this.$('.panel').offsetWidth / this.root.offsetWidth, wood: k => this.data.shapes[k] ?? 1, box: k => this.data.box[k] || [-.42, -1, .42, 0], miss: p => { this.fell = p; this.root.classList.add('seen'); this.paint(); }, change: i => { if (i === this.cur && this.last === this.shown[i]?.h) return; this.cur = i; this.paint(); }, want: () => this.inspect(true), tap: () => sound.click(), slide: v => sound.metal(v),
+        color: p => this.s(p).color, pad: () => this.pad(), side: () => this.low ? 0 : this.$('.panel').getBoundingClientRect().width / this.root.getBoundingClientRect().width, wood: k => this.data.shapes[k] ?? 1, box: k => this.data.box[k] || [-.42, -1, .42, 0], miss: p => { (this.fell ||= new Set()).add(p); this.root.classList.add('seen'); this.paint(); }, change: i => { if (i === this.cur && this.last === this.shown[i]?.h) return; this.cur = i; this.paint(); }, want: () => this.inspect(true), tap: () => sound.click(), slide: v => sound.metal(v),
         face: f => this.faces(f), zoom: z => { this.$('.zout').disabled = z <= 1; this.$('.zin').disabled = z >= 3; }, lost: flat, rest: () => this.root.classList.add('ready'), first: () => this.root.classList.add('seen'),
       });
     } catch (e) { if (e) console.error(e); flat(); }

@@ -28,7 +28,7 @@ export class RackStage {
     this.visible = true; this.reach = 6; this.over = -1; this.slow = 0; this.frames = [];
     this.input();
     new ResizeObserver(() => this.resize()).observe(host);
-    new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) this.wake(); }).observe(host);
+    this.io = new IntersectionObserver(e => { this.visible = e.at(-1).isIntersecting; if (this.visible) this.wake(); }).observe(host);
     document.addEventListener('visibilitychange', () => this.wake());
     this.el.addEventListener('webglcontextlost', e => { e.preventDefault(); this.dead = true; this.gone = setTimeout(() => on.lost(), 1500); });
     this.el.addEventListener('webglcontextrestored', () => { clearTimeout(this.gone); this.dead = false; for (const l of [this.lights.key]) l.shadow.map = null; this.running = false; this.resize(); this.wake(); });
@@ -107,7 +107,7 @@ export class RackStage {
 
   // ---- camera
   resize(snap) {
-    const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return;
+    const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return; const b = this.host.getBoundingClientRect(); this.visible = b.bottom > 0 && b.top < innerHeight;
     this.r.setSize(w, h); this.cam.aspect = w / h; this.w = w; this.h = h; this.frame(snap); this.wake();
   }
   // Fit what matters into the part of the picture nothing covers: the whole selected
@@ -190,7 +190,7 @@ export class RackStage {
   loop(t) {
     if (!this.visible || document.hidden || this.dead) { this.running = false; return; }
     const gap = this.last ? t - this.last : 16; this.last = t;
-    const on = this.advance(Math.min(.05, gap / 1000)); this.pace(gap);
+    const on = this.advance(Math.min(.12, gap / 1000)); this.pace(gap);
     this.draw();                             // last: changing quality clears the picture
     if (!this.seen && this.current?.mesh.f.visible) { this.seen = 1; this.on.first?.(); } if (on) { requestAnimationFrame(x => this.loop(x)); } else { this.running = false; this.trim(); this.on.rest(); }
   }
