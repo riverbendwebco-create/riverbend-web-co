@@ -11,17 +11,17 @@ function loop(now){raf=0;var more=false;jobs.forEach(function(j){if(!j.vis)retur
 addEventListener('scroll',function(){jobs.forEach(function(j){if(j.vis&&j.onscroll)j.dirty=true});kick()},{passive:true});
 var lastW=0,lastH=0,rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(Math.abs(innerWidth-lastW)>2||Math.abs(innerHeight-lastH)>140){lastW=innerWidth;lastH=innerHeight;jobs.forEach(function(j){j.build&&j.build();j.dirty=true});kick()}},160)});
 lastW=innerWidth;lastH=innerHeight;
-if(TD.reduce||!document.createElement('canvas').getContext){document.documentElement.classList.add('nofx')}
+if(!document.createElement('canvas').getContext){document.documentElement.classList.add('nofx')}
 
 /* ---------- WALK: around one house, three windows (js/walk.js) ---------- */
 function walk(){
- var wrap=$('#residential'),cv=$('#w3'),cp=$('#wcopy'),cn=$('#wcnt'),rn=$('#rn'),cur=-1,vel=0,tgt=0,last=0,api=TD.Walk(wrap,cv),set={},pinned=null,top=0,span=1,job,
+ var wrap=$('#residential'),stage=wrap.querySelector('.stage'),cv=$('#w3'),cp=$('#wcopy'),cn=$('#wcnt'),rn=$('#rn'),cur=-1,vel=0,tgt=0,last=0,api=TD.Walk(wrap,cv),set={},pinned=null,top=0,span=1,job,
   STIFF=matchMedia('(pointer:coarse)').matches?17:12.5;                               /* how closely the camera follows the scroll */
  api.kick=function(){job.dirty=true;kick()};
  function css(el,k,v){var id=k+(el.id||'w');if(set[id]!==v){set[id]=v;el.style[k]=v}}
  var io='IntersectionObserver' in window?new IntersectionObserver(function(e){if(e[0].isIntersecting){api.want=true;api.load();io.disconnect()}},{rootMargin:'220% 0px'}):null;if(io)io.observe(wrap);else{api.want=true;api.load()}
  function draw(now){
-  var r=wrap.getBoundingClientRect(),h=innerHeight,dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;tgt=C(-r.top/Math.max(1,r.height-h),0,1);
+  var r=wrap.getBoundingClientRect(),h=stage.clientHeight,dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;tgt=C(-r.top/Math.max(1,r.height-h),0,1);
   /* critically damped spring: same feel at 60, 90 or 120 Hz, no overshoot, no jump in speed */
   if(cur<0||Math.abs(tgt-cur)>.6){cur=tgt;vel=0}else{var x=cur-tgt,q=(vel+STIFF*x)*dt,e=Math.exp(-STIFF*dt);vel=(vel-STIFF*q)*e;cur=tgt+(x+q)*e;if(Math.abs(cur-tgt)<.00008&&Math.abs(vel)<.0008){cur=tgt;vel=0}}
   var pin=r.top<=-.07*h&&r.bottom>=h*.4;if(pin!==pinned){pinned=pin;wrap.classList.toggle('pinned',pin);document.documentElement.classList.toggle('walking',pin)}
@@ -31,7 +31,7 @@ function walk(){
  job={el:wrap,onscroll:true,build:function(){api.build()},draw:draw,anim:function(){return cur!==tgt||vel!==0||api.dirty}};reg(job)
 }
 /* ---------- shared: play once when a section scrolls into view ---------- */
-function once(el,th,fn){if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.disconnect();fn()}})},{threshold:th});io.observe(el)}
+function once(el,th,fn){th=Math.min(th,.8*innerHeight/Math.max(1,el.offsetHeight));if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.disconnect();fn()}})},{threshold:th});io.observe(el)}
 function eio(m){return 1-Math.pow(1-m,2.6)}
 /* ---------- FINALE: fogged glass wipes clear once, then stays clear ---------- */
 function finale(img){
@@ -51,15 +51,17 @@ function van(){
  var sec=$('#van'),v=$('#vvid'),im=$('#vbg'),k=innerWidth/innerHeight<.95?'t':'w',B2=B+'img/van/',Q='?v=1',seen=false,done=false;
  if(TD.reduce||!v||!v.play||!('IntersectionObserver' in window))return;            /* the parked van stays as a picture */
  function parked(){if(done)return;done=true;sec.classList.remove('drive')}
- function go(){var p=v.play();if(p&&p.catch)p.catch(parked)}                        /* a phone in low power mode will not play it */
- sec.classList.add('drive');v.poster=B2+k+'-start.webp'+Q;v.src=B2+k+'.mp4'+Q;v.muted=true;v.addEventListener('error',parked);
+ /* a phone in low power mode will not play video, but it does play an animated picture of the same drive */
+ var alt=false;function stand(){if(done||alt)return;alt=true;fetch(B2+k+'-drive.webp'+Q).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var i=new Image(),u=URL.createObjectURL(b);i.className='vanim';i.alt='';i.onload=function(){v.parentNode.insertBefore(i,v.nextSibling);setTimeout(function(){parked();i.remove();URL.revokeObjectURL(u)},(k==='w'?3967:3100)+700)};i.onerror=parked;i.src=u}).catch(parked)}
+ function go(){if(alt)return;var p=v.play();if(p&&p.catch)p.catch(function(e){if(!document.hidden)stand()})}
+ sec.classList.add('drive');v.poster=B2+k+'-start.webp'+Q;v.src=B2+k+'.mp4'+Q;v.muted=true;v.addEventListener('error',function(){if(seen)stand()});
  var near=new IntersectionObserver(function(e){if(e[0].isIntersecting){near.disconnect();v.preload='auto';v.load()}},{rootMargin:'120% 0px'});near.observe(sec);
- once(sec,.45,function(){seen=true;go();setTimeout(function(){if(v.currentTime===0&&!done)parked()},6000)});
+ once(sec,.6,function(){seen=true;go();setTimeout(function(){if(v.currentTime===0&&!done)stand()},4000)});
  document.addEventListener('visibilitychange',function(){if(!document.hidden&&seen&&!done&&!v.ended&&v.paused)go()});
 }
 $('#zf')&&($('#zf').onsubmit=function(e){e.preventDefault()});
-Promise.all([TD.load(B+'img/interior.webp'),TD.load(B+'img/water.webp').then(function(i){TD.water=i},function(){})]).then(function(im){
- if(!document.documentElement.classList.contains('nofx')){finale(im[0])}
+Promise.all([TD.load(B+'img/interior.webp'),TD.load(B+'img/water.webp').then(function(i){TD.water=i},function(){})]).catch(function(){return null}).then(function(im){
+ if(im&&!document.documentElement.classList.contains('nofx')){finale(im[0])}
  else{var c=$('#wcopy');if(c){c.style.opacity=1;c.style.transform='none'}var fl=$('.finale');if(fl)fl.classList.add('on');}
 });
 if(!document.documentElement.classList.contains('nofx'))walk();

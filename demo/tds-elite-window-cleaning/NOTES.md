@@ -49,3 +49,6 @@ Photos per section: hero mockup, van drive.webp, procedural 3D house, house.webp
 - **Reading.** Body text 17 to 24 px, notes 13 to 15 px, shade sits only behind the words and leaves with them. Contrast was measured on the page at 1440, 1366, 834 and 390 wide, at 12 camera positions: everything is 4.5:1 or better.
 - **Rebuild:** `render.py <w|t> <out> <part> <parts> frames`, `depth`, then `pack.py`, `depth_pack.py`.
 - **Profiling** (Chrome, no graphics chip, 15 s of scripted scrolling; a real phone or laptop is faster): see the pull request. Not tested on a real iPhone, iPad or Safari.
+
+## Same on every device (Dec 29, 2026, Owen's rule)
+Every section, animation and menu link must be there on every device. Backups that keep it so: animated picture when a phone blocks video (`img/van/*-drive.webp`), plain-canvas walk without a graphics chip, the camera restarts if the browser drops it, "Reduce Motion" keeps the whole walk and the cleaning but melts between windows, phone menu (`js/nav.js`), full-height walk on phones whose toolbar hides. Check Chrome and WebKit (`webkit2gtk-driver`) at 320 to 1920 wide before merging.
