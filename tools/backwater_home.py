@@ -39,3 +39,6 @@ cv2.imwrite(f'{HERE}/backwater_home/gear-clean.png',I.clip(0,255).astype('uint8'
 cut(G,'gear-banner',(0,0,1585,304),[(52,50,350,78),(54,88,700,152),(54,162,545,192),(54,193,640,224)],scale=1.6,rel=18,grow=5)
 for n,b in dict(hats=(64,462,287,638),shirts=(307,459,523,640),sweatshirts=(541,459,758,640),jackets=(776,459,995,640),leather=(61,740,288,857),acrylic=(306,740,525,857),embroidery=(544,741,759,857),dtf=(779,740,996,857)).items():cut(G,'gear-'+n,b,scale=2.6,q=82)
 os.remove(f'{HERE}/backwater_home/gear-clean.png')
+# the Our Story page
+cut('roots','roots-banner',(0,0,1536,323),[(78,56,314,90),(82,98,574,166),(82,172,528,212)],scale=1.7,rel=18,grow=6)
+cut('roots','roots-patch',(56,364,760,705),scale=2,q=80)

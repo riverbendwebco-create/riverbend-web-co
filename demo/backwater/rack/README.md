@@ -41,3 +41,5 @@ Hats page: built from Ray's picture (cream page, tabs, grid first, Hat Wall as t
 Hat Club page: `CLUB` in `tools/build_backwater_site.py` and the `.hclub` block of `site.css`, from Ray's picture (`tools/backwater_home/club.png`). The price comes from the catalog.
 
 Brand Your Gear page (`pages/hats-for-companies`): `GEAR` in `tools/build_backwater_site.py`, `js/gear.js` (prices and discounts at the top) and the `.gear` block of `site.css`, from Ray's picture (`tools/backwater_home/gear.png`).
+
+Our Story page: `ROOTS` in `tools/build_backwater_site.py` and the `.roots` block of `site.css`, from Ray's picture (`tools/backwater_home/roots.png`). The older, longer story text is still in `tools/backwater_source/pages/our-story`.
