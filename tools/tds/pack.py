@@ -7,8 +7,9 @@ x=np.arange(256)/255; y=x**1.10; y=y+.16*(y*y*(3-2*y)-y); LUT=(np.clip(y,0,1)*25
 def one(a):
     k,f=a; n=os.path.basename(f)[:-4]; o=f'{O}/{k}/{n}.webp'
     if os.path.exists(o) and os.path.getmtime(o)>os.path.getmtime(f): return
-    a=np.asarray(Image.open(f).convert('RGB')).astype(np.float32); g=a@np.array([.3,.59,.11],np.float32); a=np.clip((g[...,None]+(a-g[...,None])*1.08)*np.array([.99,.982,1.03],np.float32),0,255); a=LUT[a.astype(np.uint8)]; Image.fromarray(a).save(o,quality=74 if n[0]=='p' else 56,method=6)
+    a=np.asarray(Image.open(f).convert('RGB')).astype(np.float32); g=a@np.array([.3,.59,.11],np.float32); a=np.clip((g[...,None]+(a-g[...,None])*1.08)*np.array([.993,.992,1.013],np.float32),0,255); a=LUT[a.astype(np.uint8)]; Image.fromarray(a).save(o,quality=74 if n[0]=='p' else 56,method=6)
 for k in 'wt': os.makedirs(f'{O}/{k}',exist_ok=True)
+if os.path.exists(f'{R}/card/card.png'): os.makedirs(O+'/s',exist_ok=True); one(('s',f'{R}/card/card.png'))
 list(T(2).map(one,[(k,f) for k in 'wt' for f in sorted(glob.glob(f'{R}/{k}/[pm]*.png')) if '.tmp.' not in f]))
 for f in glob.glob(f'{R}/tool/q*.png'): Image.open(f).save(f'{O}/{os.path.basename(f)[:-4]}.webp',quality=88,method=6)
 r=lambda o:round(o,5) if isinstance(o,float) else [r(i) for i in o] if isinstance(o,list) else o
