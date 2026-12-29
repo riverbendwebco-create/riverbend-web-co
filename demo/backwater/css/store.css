@@ -130,3 +130,4 @@ h1,h2,h3{font-weight:700;letter-spacing:.005em}
   .main-nav .nav-co{display:block;color:var(--green-d)}
 }
 @media(max-width:1100px) and (max-height:760px){.nav-open .main-nav{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;flex-wrap:nowrap}}
+@media(min-width:1401px){.main-nav{flex-wrap:wrap;min-width:0}}
