@@ -16,14 +16,18 @@ html.home .stage,html.skipped .stage,html.picking .stage,html.home .fb,html.skip
 .pkg{flex:1;min-height:0;display:grid;gap:3px;grid-template-columns:repeat(24,1fr);grid-template-rows:1.12fr 1fr}
 .pt{position:relative;overflow:hidden;border:0;padding:0;background:#1a1c1e;color:#fff;cursor:pointer;text-align:left;min-height:0}
 .pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.pt::after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(to top,rgba(6,8,10,.78),rgba(6,8,10,0));pointer-events:none}
+.pt::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(to top,rgba(6,8,10,.86),rgba(6,8,10,.46) 42%,rgba(6,8,10,0));pointer-events:none}
 .p-farm{grid-column:span 10}.p-ranch{grid-column:span 8}.p-craft{grid-column:span 6}.p-family{grid-column:span 7}.p-chalet{grid-column:span 8}.p-modern{grid-column:span 9}
 .p-craft img{object-position:58% 50%}.p-family img{object-position:44% 50%}
 .pn{position:absolute;left:clamp(16px,1.6vw,28px);right:16px;bottom:clamp(14px,1.6vw,24px);z-index:2;display:block}
 .pn b{display:block;font:400 clamp(23px,2.1vw,36px)/1.08 var(--serif);text-shadow:0 1px 16px rgba(0,0,0,.5)}
 .pn i{display:block;font:500 14px/1.4 var(--sans);color:#eef1f3;margin-top:5px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .pt:focus-visible{outline:3px solid #fff;outline-offset:-6px;z-index:3}
-@media (hover:hover){.pt:hover img{transform:scale(1.045)}}
+/* pointing at one home brings it forward and quiets the others */
+.pt img{transition:transform 1.3s cubic-bezier(.2,.7,.2,1),filter .6s ease}.pt b,.pt i{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pn::after{content:"";display:block;height:2px;margin-top:12px;background:#fff;transform:scaleX(0);transform-origin:0 0;transition:transform .6s cubic-bezier(.2,.7,.2,1);width:min(120px,40%)}
+@media (hover:hover){.pt:hover img{transform:scale(1.04)}.pkg:hover .pt:not(:hover) img{filter:brightness(.62) saturate(.85)}.pt:hover .pn::after{transform:scaleX(1)}}
+.pt:focus-visible .pn::after{transform:scaleX(1)}
 .pkn{padding:9px var(--pad) 11px;font-size:13px;color:#b9bec2}
 @media (max-width:1100px),(max-aspect-ratio:11/10){
  .pkh{grid-template-columns:1fr auto;gap:14px 20px}.pkt{grid-column:1/-1;grid-row:2}

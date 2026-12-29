@@ -4,7 +4,8 @@ The Studio opens `/demo/home-design-construction/`. That page and `/demo/wausau-
 
 - Page: run `python3 tools/homes/page.py`. It reads `demo/home-design-construction/classic.html` (the original page, also the backup) and writes both `index.html` files. Edit `classic.html`, `homes.js`, `homes.css` or `film.js`, never the outputs.
 - Roll back: copy `classic.html` over `demo/home-design-construction/index.html`.
-- Homes: `cd tools/homes && python3 build.py farm ranch craft family chalet` writes `img/<id>_lot.webp` and `data/<id>.json` from the measured files `<id>.py`.
+- Homes: in `tools/homes`, for each id (farm ranch craft family chalet): `python3 build.py <id>`, then `python render.py <id> 01234 1672 56`, then `python render.py <id> export`. Always in that order. About 13 minutes a home on 2 cores.
+- `render.py` needs Blender as a Python package, free: `pip install bpy opencv-python-headless "shapely>=2.1"` (Python 3.13). Working pictures go to `$HOME_RENDERS` (default /tmp/work/r).
 - Each build ends on the finished photo (`img/<id>_done.webp`). Modern uses the live demo's own film.
 - Empty lots for the two-story and chalet are hand assembled by `handlots.py`. Replace them with proper edited photos when available.
 - Not made yet: opening front door and interior rooms for the five new homes.
@@ -17,3 +18,11 @@ The Studio opens `/demo/home-design-construction/`. That page and `/demo/wausau-
 - After a home is picked the finished house holds, then only the house dissolves (HOLD and FADE in `homes.js`). Scrolling back still takes the build apart.
 - Slow devices switch to `film.lite` on their own. If a device cannot run the build at all it shows the finished home (`still()`).
 - The Modern film (`demo/home-design-construction/scene.js`) uses the same lumber photo.
+
+## Photoreal stages (Dec 29, 2026)
+- `render.py` turns the photo measurements into real 3D (walls, studs, headers, trusses, joists, inside walls, sheathing, battens, single stones, slab, graded earth), puts Blender's camera where the photo's camera was, and renders empty land, foundation, frame, sheathing and siding with sunlight, bounced light and shadows on the ground.
+- `export` writes `img/<id>_s1..s4.webp` (the stages) and `img/<id>_m1..m4.png` (which piece owns which pixel). `film.js` flies each piece in as a solid, then hands over to its own pixels of the render, so a finished stage is exactly the render. Shade far from any piece deepens slowly over the stage.
+- Per home settings in `<id>.py`: `d` = depth of a surface in metres at a picture point, `light` = sun, `paint`, `storey`, `up` = upper floor area, `gables` = trusses behind a gable, `noback`/`noosb`/`nolum` = leave a hidden piece out.
+- Windows, roofing and trim are still cut from the finished photo. The old drawn-material path in `film.js` only runs for data without `cells`.
+- These are illustrations, not engineered plans.
+- Rollback: the version before this is commit 72c4765 on main.

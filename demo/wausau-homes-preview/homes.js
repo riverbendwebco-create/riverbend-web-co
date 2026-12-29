@@ -35,8 +35,8 @@ function tick(id){if(id!==run)return;requestAnimationFrame(function(){tick(id)})
   if(!film)return;var y=(pageYOffset-hs.offsetTop)/unit,g=y<0?0:y>TOTAL?TOTAL:y,d=g-cur;
   if(Math.abs(d)<.0008){if(cur!==g||last!==g){cur=g;render(g)}}else{cur+=d*.16;render(cur)}}
 /* ---------- tile photo grows into the full scene ---------- */
-function expand(btn,to,then){var im=btn.querySelector('img'),r=btn.getBoundingClientRect(),nw=im.naturalWidth||W,nh=im.naturalHeight||H,vw=innerWidth,vh=innerHeight;
-  var s0=Math.max(r.width/nw,r.height/nh),pos=getComputedStyle(im).objectPosition.split(' ').map(parseFloat),x0=r.left+(r.width-nw*s0)*(isNaN(pos[0])?.5:pos[0]/100),y0=r.top+(r.height-nh*s0)*(isNaN(pos[1])?.5:pos[1]/100);
+function expand(btn,to,then){var im=btn.querySelector('img'),r=btn.getBoundingClientRect(),ri=im.getBoundingClientRect(),nw=im.naturalWidth||W,nh=im.naturalHeight||H,vw=innerWidth,vh=innerHeight;
+  var s0=Math.max(ri.width/nw,ri.height/nh),pos=getComputedStyle(im).objectPosition.split(' ').map(parseFloat),x0=ri.left+(ri.width-nw*s0)*(isNaN(pos[0])?.5:pos[0]/100),y0=ri.top+(ri.height-nh*s0)*(isNaN(pos[1])?.5:pos[1]/100);
   var f=document.createElement('div'),c=new Image();f.className='fly';c.src=im.currentSrc||im.src;c.alt='';f.appendChild(c);document.body.appendChild(f);
   function set(p){var l=lp(r.left,0,p),t=lp(r.top,0,p),w=lp(r.width,vw,p),h=lp(r.height,vh,p),s=lp(s0,to.s,p),x=lp(x0,to.x,p),y=lp(y0,to.y,p);
     f.style.cssText='left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px';c.style.width=nw+'px';c.style.height=nh+'px';c.style.transform='translate3d('+(x-l)+'px,'+(y-t)+'px,0) scale('+s+')'}
@@ -47,7 +47,9 @@ function mode(m){R.classList.remove('picking','home','skipped','film-modern');if
 function drop(f,ms){f.style.transition='opacity '+ms+'ms';requestAnimationFrame(function(){f.style.opacity=0});setTimeout(function(){f.remove()},ms+60)}
 function closePicker(){pk.hidden=true;pk.classList.remove('out')}
 /* ---------- building materials, shared by every home and only loaded once ---------- */
-var mats=null;function materials(){if(!mats){mats=Promise.all(['wood','osb','detail','conc'].map(function(k){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok([k,i])};i.onerror=no;i.src=P+'img/mat_'+k+'.webp?'+V})})).then(function(a){var m={};a.forEach(function(x){m[x[0]]=x[1]});return m});mats.catch(function(){mats=null})}return mats}
+var mats=null;function materials(){if(!mats){mats=Promise.all(['wood','detail'].map(function(k){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok([k,i])};i.onerror=no;i.src=P+'img/mat_'+k+'.webp?'+V})})).then(function(a){var m={};a.forEach(function(x){m[x[0]]=x[1]});return m});mats.catch(function(){mats=null})}return mats}
+/* the rendered stages of one home: s = picture, m = which piece owns which pixel */
+function stages(id){return Promise.all(['s1','s2','s3','s4','m1','m2','m3','m4'].map(function(k){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok([k,i])};i.onerror=no;i.src=P+'img/'+id+'_'+k+(k[0]==='s'?'.webp?':'.png?')+V})})).then(function(a){var m={};a.forEach(function(x){m[x[0]]=x[1]});return m})}
 /* ---------- choose ---------- */
 function choose(id,btn){if(busy)return;busy=true;style(id);stop();var my=++run;flt.hidden=true;try{flat?sessionStorage.setItem('whStill',id):sessionStorage.removeItem('whStill')}catch(e){}
   if(id==='modern'){mode('film-modern');hs.hidden=true;scrollTo(0,0);dispatchEvent(new Event('resize'));R.classList.add('picking');
@@ -59,8 +61,8 @@ function choose(id,btn){if(busy)return;busy=true;style(id);stop();var my=++run;f
   expand(btn,L,function(f){mode('home');closePicker();scrollTo(0,0);layout();place(0);setTimeout(nav,60);
     Promise.all([ready(done)]).then(function(){f.remove();busy=false;seen=performance.now();if(flat||my!==run){fin();return}
       var tm=setTimeout(function(){load.classList.add('on')},1500);
-      Promise.all([data,ready(lot),mt]).then(function(v){if(my!==run){clearTimeout(tm);return}var D=v[0];door=D.door;
-        setTimeout(function(){if(my!==run)return;try{var touch=matchMedia('(pointer:coarse)').matches,small=(navigator.deviceMemory||8)<=4;var res=Math.min(small?.85:touch?1:1.25,Math.max(.5,L.s*Math.min(devicePixelRatio||1,innerWidth<700?2.3:3)));var F=new HomeFilm(cvs,D,done,res,lot,v[2]);
+      Promise.all([data,ready(lot),mt,data.then(function(D){return D.cells?stages(id):{}})]).then(function(v){if(my!==run){clearTimeout(tm);return}var D=v[0],M=Object.assign({},v[2],v[3]);door=D.door;
+        setTimeout(function(){if(my!==run)return;try{var touch=matchMedia('(pointer:coarse)').matches,small=(navigator.deviceMemory||8)<=4;var res=Math.min(small?.85:touch?1:1.25,Math.max(.5,L.s*Math.min(devicePixelRatio||1,innerWidth<700?2.3:3)));var F=new HomeFilm(cvs,D,done,res,lot,M);
           F.prepare(function(){clearTimeout(tm);load.classList.remove('on');if(my!==run){F.free();return}film=F;prev=0;slow=16;intro=Math.max(performance.now()+30,seen+HOLD);tick(my)},function(){clearTimeout(tm);load.classList.remove('on');if(my===run)still()})}catch(e){clearTimeout(tm);load.classList.remove('on');still()}},40)})
       .catch(function(){clearTimeout(tm);load.classList.remove('on');still()})})})}
 function fin(){cps.forEach(function(c){c.e.classList.toggle('fin',c.r[0]===12.45)});if(!flat)cps[4].e.style.cssText='opacity:1;visibility:visible'}
