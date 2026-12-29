@@ -1,11 +1,13 @@
 // One shopping section: filters, the 3D view (clothing rack or hat wall), grid view and
 // the product panel. Mounted on <div data-shop="rack|hats|all" data-in="m|w|c|h">.
+// Clothing is grid only since Dec 29, 2026 (Ray); the 3D rack (stage.js) is kept but not loaded: set RACK to true to bring it back.
 // "all" is the whole catalog as a grid. The homepage puts these behind tabs (showroom.js).
 import { BASE, STORE, catalog, money, nice, el, $, $$, low, priceOf, inStock, link, thumb, toast, fly, saves, bag } from './shell.js';
 import { sound } from './sound.js';
 
 const I = { l: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>', r: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>', h: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.2A4.2 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20z"/></svg>',
   s: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>' };
+const RACK = false;
 const PRICES = { rack: [['Under $25', 0, 2500], ['$25 to $45', 2500, 4500], ['$45 and up', 4500, 1e9]], hats: [] };
 const CATS = [['m', "Men's"], ['w', "Women's"], ['c', 'Backwater Classics']];
 // the Hats page: the order, tabs and short names of the design. The full name stays on the product.
@@ -19,9 +21,9 @@ const BLUE = /fuck|shit|titties|pull out|plan b/i, all = [];
 export async function mount(root, opts = {}) { if (root.shop) return root.shop; let ok; root.shop = new Promise(r => ok = r); const s = new Shop(root, await catalog(), opts); all.push(s); (window.bwShops ||= {})[s.kind] = s; await s.start(); ok(s); return s; }
 
 class Shop {
-  constructor(root, data, opts) { this.data = data; this.opts = opts; this.flatAll = root.dataset.shop === 'all';
+  constructor(root, data, opts) { this.data = data; this.opts = opts; const whole = root.dataset.shop === 'all'; this.flatAll = whole || (root.dataset.shop !== 'hats' && !RACK);
     this.root = root; this.kind = root.dataset.shop; this.hats = this.kind === 'hats'; this.home = root.dataset.in || ''; this.home1 = !!opts.tabs;
-    this.pool = data.products.filter(p => this.flatAll || (this.hats ? p.hat : p.lead)); if (this.flatAll) this.pool = [...this.pool].sort((a, b) => !!b.kind - !!a.kind);
+    this.pool = data.products.filter(p => whole || (this.hats ? p.hat : p.lead)); if (whole) this.pool = [...this.pool].sort((a, b) => !!b.kind - !!a.kind);
     if (this.hats) { const k = p => p.in.includes('h') ? 0 : BLUE.test(p.t) ? 2 : 1; this.pool.sort((a, b) => k(a) - k(b)); this.pool = [...ORDER.map(h => this.pool.find(p => p.h === h)).filter(Boolean), ...this.pool.filter(p => !HATS1[p.h])]; }      // the store's Hats page first, the saltiest jokes last
     else if (this.home) this.pool = this.pool.filter(p => p.in.includes(this.home));
     this.full = this.pool; if (opts.scope) this.pool = this.full.filter(opts.scope); this.first = data.start; this.sel = new Map(); this.f = { cat: '', type: '', size: '', color: '', price: '', stock: false, sort: '' };
@@ -101,7 +103,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
   view(v, user) { this.mode = v; if (user && !this.home1) try { sessionStorage.setItem(this.vkey, v); } catch { } if (v === 'grid') this.inspect(false); this.paintView(); if (v === '3d') this.stage?.resize(true); this.opts.view?.(v); }
   paintView() {
     const grid = this.flatAll || this.mode === 'grid' || !this.stage || !this.shown.length, G = this.$('.gridv');
-    this.root.classList.toggle('gridon', grid); this.$('.show').hidden = grid || !this.found.length; G.hidden = !grid || !this.found.length; if (grid) this.$('.note').hidden = !!this.shown.length;
+    this.root.classList.toggle('gridon', grid); this.$('.show').hidden = grid || !this.found.length; G.hidden = !grid || !this.found.length; if (grid) this.$('.note').hidden = this.flatAll || !!this.shown.length;
     for (const b of this.$$('[data-view]')) b.setAttribute('aria-pressed', (b.dataset.view === 'grid') === grid);
     if (!grid) return;
     const page = this.home1 ? 12 : 48, list = this.found.slice(0, (this.more || 1) * page);

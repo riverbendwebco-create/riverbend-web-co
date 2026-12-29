@@ -190,8 +190,8 @@ def build():
             if kind[0] == 'products':
                 h = kind[1]
                 m = m.replace('Add to cart</button>', 'Add to bag</button>')
-                where = 'hats' if BY[h].get('hat') else 'all' if BY[h].get('kind') else ''
-                see = f'<a href="{NEW}collections/{where}/?item={esc(h)}">{"See it on the hat wall" if where == "hats" else "See it on the rack"}</a>' if where else ''
+                where = 'hats' if BY[h].get('hat') else ''      # clothing is grid only since Dec 29, 2026
+                see = f'<a href="{NEW}collections/{where}/?item={esc(h)}">See it on the hat wall</a>' if where else ''
                 m = m.replace('</form>', f'</form><div class="pdl"><button type="button" class="save" id="pdsave" data-h="{esc(h)}" aria-pressed="false">{HEART}<span>Save</span></button>{see}</div>', 1)
                 vd = re.search(r'<script type="application/json" id="vdata">.*?</script>', s, re.S)
                 if vd and vd.group(0) not in m: m += vd.group(0)
