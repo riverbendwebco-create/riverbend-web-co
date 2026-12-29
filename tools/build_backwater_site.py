@@ -123,14 +123,15 @@ def pitch(m):
     return re.sub(r'^\s+(KK|RA)\s*$', '', m, flags=re.M)
 
 
-CLUB = f'''<section class="split" style="" aria-labelledby="t-club"><div class="pic"><img src="{R}img/club-v2.webp" alt="A Backwater hat resting on an open shipping box" loading="lazy" width="1400" height="1200"></div><div class="tx"><h2 id="t-club">One new hat. Every month.</h2><p>Get one exclusive, handcrafted hat delivered monthly. Each limited-run design is made in small batches and never restocked.</p>
-<ul class="facts"><li><b>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)} a month</b></li><li>Men's or women's</li><li>Surprise extras in select drops</li><li>Pause or cancel anytime</li></ul>
-<div class="cta"><a class="btn" href="{NEW}products/mens-backwater-hatco-monthly-subscription">Men's Hat Club</a><a class="btn ghost" href="{NEW}products/womens-backwater-hatco-monthly-subscription">Women's Hat Club</a></div></div></section>'''
+ARROW = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h25M18.5 4l8.5 8-8.5 8"/></svg>'
+CK = I('<path d="M3 13l6 6L21 6"/>')
+CLUB = f'''<section class="hclub" aria-labelledby="t-club"><div class="hcpic"><img src="{R}img/hat-club-box.webp" alt="A black Backwater hat with a leather patch in an open shipping box" width="1598" height="1552"></div><div class="hctx"><div class="hcin"><p class="hceye">Backwater Hat Club</p><h1 id="t-club">One new hat. <br>Every month.</h1><p class="hcp">An exclusive, handcrafted hat delivered to your door. Made in small batches and never restocked.</p>
+<p class="hcpr"><b>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)}</b> / month</p><ul><li>{CK}Surprise extras in select drops</li><li>{CK}Pause or cancel anytime</li></ul>
+<div class="hcb"><a href="{NEW}products/mens-backwater-hatco-monthly-subscription">Men’s Hat Club{ARROW}</a><a href="{NEW}products/womens-backwater-hatco-monthly-subscription">Women’s Hat Club{ARROW}</a></div></div></div></section>'''
 
 
 
 TALL = '(max-aspect-ratio:1/1)'      # the same shape switch is in site.css
-ARROW = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h25M18.5 4l8.5 8-8.5 8"/></svg>'
 OUTW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg>'
 TILES = [('collections/backwater-classics', 'classics', 726, 'Backwater Classics', 'A white Backwater license plate tee and a black rope hat on a wood dock'), ('collections/mens-clothing', 'mens', 707, 'Men’s Apparel', 'A man in a green Backwater Outlaw tee by an old truck at the river'), ('collections/womens-clothing', 'womens', 702, 'Women’s Apparel', 'A woman in a black Backwater tee with a pink camo print, leaning on a fence'), ('collections/all/?type=Hoodies', 'hoodies', 728, 'Hoodies', 'A man in a dark Backwater hoodie and hat by the water')]
 WEAR = ['A black Backwater rope hat on a dock next to a fishing lure', 'A woman in a black tee in a field', 'Two friends in hats at an outdoor concert', 'A golden retriever in an old truck next to a Backwater hat']
@@ -187,7 +188,7 @@ def build():
             m = re.sub(r'(<input type="radio"[^>]*><span>)([A-Z][A-Z ]{3,})(</span>)', lambda x: x[1] + x[2].title() + x[3], m)
             if rel == 'pages/investor-pitch': m = pitch(m)
             if rel == 'collections/hat-club':
-                m = re.sub(r'<section class="page"><h1>(.*?)</h1>.*?</form>', lambda x: CLUB.replace('h2', 'h1').replace('style=""', 'style="margin-top:0"').replace('loading="lazy" ', '') + '<section class="page">', m, flags=re.S)
+                m = re.sub(r'<section class="page"><h1>.*?</form>.*?</section>', lambda x: CLUB, m, flags=re.S)      # its two products are the two buttons
             wall = {'collections/hats': ('hats', 'h'), 'pages/hats': ('hats', 'h'), 'collections/mens-clothing': ('rack', 'm'), 'collections/womens-clothing': ('rack', 'w'), 'collections/backwater-classics': ('rack', 'c'), 'collections/all': ('rack', '')}.get(rel)
             if wall:
                 h1 = re.search(r'<h1>(.*?)</h1>', m, re.S).group(1)
