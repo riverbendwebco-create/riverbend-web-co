@@ -29,6 +29,7 @@ HATS_NEW = [
     ('two-tone-circle-patch-hat', 'Backwater Hat Co. Two Tone Circle Patch Hat', 'Ivory / Olive', 'two-tone-circle-patch', ['Front', 'Side'], 3046, 2405,
      f'An ivory crown with an olive bill, button and eyelets. The round brown front patch reads Backwater Hat Co., Est. 2025. {SIDE}'),
 ]
+STOCK = 100      # how many of each there are to sell (Ray, Dec 29, 2026). The checkout counts paid orders and stops at this number; raise it after a restock
 LISTS = ['collections/hats', 'pages/hats', 'collections/all/page-5']
 
 
@@ -46,7 +47,7 @@ def page(h, t, color, f, views, cents, vid, words):
     s = sub(r'(name="variant_id" id="variant_id" value=")\d+"', f'name="variant_id" id="variant_id" value="{vid}"', s)
     s = s.replace('Black / White', color)
     s = sub(r'<div class="rte">.*?</div>', f'<div class="rte">{words}</div>', s)
-    vd = dict(variants=[dict(id=vid, o=['One size', color, None], price=cents, compare=None, avail=True, img=M + img[0], title=f'One size / {color}')], opts=2)
+    vd = dict(variants=[dict(id=vid, o=['One size', color, None], price=cents, compare=None, avail=True, stock=STOCK, img=M + img[0], title=f'One size / {color}')], opts=2)
     s = sub(r'id="vdata">.*?</script>', f'id="vdata">{json.dumps(vd, separators=(",", ":"))}</script>', s)
     ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': t, 'image': [f'http://localhost:3000/media/products/{x}' for x in img], 'description': words, 'brand': 'Backwater Hat Co',
           'offers': {'@type': 'Offer', 'priceCurrency': 'USD', 'price': f'{cents / 100:.2f}', 'availability': 'https://schema.org/InStock', 'url': f'http://localhost:3000/products/{h}'}}

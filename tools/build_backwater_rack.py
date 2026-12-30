@@ -154,7 +154,7 @@ def product(h):
     size = lambda v: v['o'][si] if si is not None else (v['o'][0] if p['type'] == 'Gift cards' else 'One size')
     sizes = sorted({size(v) for v in V}, key=lambda x: (SIZES.index(x) if x in SIZES else 99, x))
     if p['type'] == 'Gift cards': sizes = list(dict.fromkeys(size(v) for v in V))
-    p.update(colors=colors, sizes=sizes, v=[[v['id'], names.index(col(v)), sizes.index(size(v)), v['price'], int(v['avail'])] for v in V if col(v) in names])
+    p.update(colors=colors, sizes=sizes, v=[[v['id'], names.index(col(v)), sizes.index(size(v)), v['price'], int(v['avail'])] + ([v['stock']] if 'stock' in v else []) for v in V if col(v) in names])
     about = dict(about=[x if x[-1] in '.!?' else x + '.' for x in lines if not x.startswith('\u2022') and x != title and x.lower() != 'details'][:2],
                  specs=[x.lstrip('\u2022 ') for x in lines if x.startswith('\u2022')])
     return p, about, gaps

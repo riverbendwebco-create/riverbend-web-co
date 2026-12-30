@@ -2837,7 +2837,7 @@ function billPlanText_(book, tier, pay) {
 var BILL_TZ = 'America/Chicago';
 var BILL_HEADERS = ['ID', 'Business', 'Owner', 'Email', 'Phone', 'Package', 'Payment option', 'Setup fee', 'Monthly', 'Status', 'Launch date', 'Next bill', 'Full payments', 'Mode', 'Updated', 'Pay key', 'Data (do not edit)'];
 var SQ_VERSION = '2025-01-23';
-var BILL_VERSION = '2026-12-29shop2';
+var BILL_VERSION = '2026-12-29shop3';
 // Everything that charges, changes money or payment settings needs an individual owner account.
 // The old shared billing password can only view billing until owners turn it off.
 var BILL_OWNER_ONLY = { billing_settings: 1, billing_catalog: 1, billing_plans: 1, billing_postest: 1, billing_selftest: 1, billing_paylink: 1, billing_manual: 1, billing_end: 1, billing_setup_inperson: 1,
@@ -5946,7 +5946,7 @@ function calFeedGet_(key) {
    The browser only says which variants and how many. Prices and stock come from the store's own catalog.json, read here.
    Test mode uses Square's sandbox (Riverbend's sandbox key if the store has none). Live only ever uses the store's own key,
    and is refused until shipping, sales tax and the order email are set. Card numbers go straight to Square, never here. */
-var SHOP_V = '2026-12-29b';
+var SHOP_V = '2026-12-29c';
 var SHOP_ROOT = 'https://riverbendwebco.com/demo/backwater/';
 var SHOP_NAME = 'Backwater Hat Co.';
 var SHOP_NOT_ONLINE = { 'Gift cards': 1, 'Hat Club': 1 }; // gift cards need codes, the club needs a monthly plan
@@ -5988,7 +5988,16 @@ function shopProducts_(handles) {
   return out;
 }
 function shopNice_(s) { s = String(s); return /[a-z]/.test(s) ? s : s.toLowerCase().replace(/\b[a-z]/g, function (x) { return x.toUpperCase(); }); }
-function shopTotals_(items, state) {
+/* How many of each variant have been sold in this mode, from the saved orders. skip: this order's own number, so a retry never counts itself. */
+function shopSold_(skip) {
+  var env = shopEnv_(), sh = shopSheet_(), n = sh.getLastRow(), out = {}; if (n < 2) return out;
+  sh.getRange(2, SHOP_HEADERS.length, n - 1, 1).getValues().forEach(function (v) {
+    var r; try { r = JSON.parse(v[0]); } catch (e) { return; }
+    if (r && r.env === env && r.no !== skip && r.status !== 'Canceled') (r.lines || []).forEach(function (l) { out[l.id] = (out[l.id] || 0) + l.q; });
+  });
+  return out;
+}
+function shopTotals_(items, state, no) {
   if (!Array.isArray(items) || !items.length) return { error: 'empty' };
   if (items.length > 40) return { error: 'toomany' };
   var ask = [], seen = {};
@@ -5999,12 +6008,17 @@ function shopTotals_(items, state) {
   }
   var P = shopProducts_(ask.map(function (a) { return a.h; }).filter(function (h, i, a) { return a.indexOf(h) === i; }));
   if (!P) return { error: 'catalog' };
-  var lines = [], sub = 0;
+  var lines = [], sub = 0, sold = null;
   for (var j = 0; j < ask.length; j++) {
     var a = ask[j], p = P[a.h], v = p && p.v.filter(function (x) { return x[0] === a.id; })[0];
     if (!v || !(v[3] > 0)) return { error: 'gone', item: a.id };
     if (SHOP_NOT_ONLINE[p.type]) return { error: 'notonline', item: a.id, name: p.t };
     if (!v[4]) return { error: 'soldout', item: a.id, name: p.t };
+    if (v.length > 5) { // this one is counted: v[5] is how many there were to sell
+      sold = sold || shopSold_(no); var left = v[5] - (sold[a.id] || 0);
+      if (left < 1) return { error: 'soldout', item: a.id, name: p.t };
+      if (a.q > left) return { error: 'few', item: a.id, name: p.t, left: left };
+    }
     var opt = [p.c[v[1]], p.s[v[2]]].filter(function (x) { return x && x !== 'One color' && x !== 'One size'; });
     if (opt[0] === p.c[v[1]]) opt[0] = shopNice_(opt[0]);
     lines.push({ h: a.h, id: a.id, name: p.t, opt: opt.join(', '), price: v[3], q: a.q, hat: /Snapbacks|Rope hats|Truckers/.test(p.type) }); sub += v[3] * a.q;
@@ -6029,7 +6043,7 @@ function shopQuote_(d) {
   if (!c.ready || (live && shopMissing_().length)) return { ok: false, error: 'closed' };
   if (!restLimit_('shopquote', 600, 600)) return { ok: false, error: 'busy' };
   var st = SHOP_STATES.indexOf(String(d.state)) >= 0 ? String(d.state) : '', T = shopTotals_(d.items, st);
-  if (T.error) return { ok: false, error: T.error, item: T.item, name: T.name };
+  if (T.error) return { ok: false, error: T.error, item: T.item, name: T.name, left: T.left };
   return { ok: true, v: SHOP_V, test: !live, env: c.env, appId: c.app, loc: c.loc, state: st, lines: T.lines, sub: T.sub, ship: T.ship, tax: T.tax, total: T.total, shipSet: T.shipSet, taxSet: T.taxSet, free: T.free };
 }
 function shopText_(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
@@ -6053,11 +6067,11 @@ function shopOrder_(d) {
     done = cache.get(ck); if (done) return JSON.parse(done);
     var cu = null; try { cu = shopCustomer_(d.cust); } catch (e) { console.error(e); }
     if (cu) email = { kind: 'email', v: cu.email };
-    var T = shopTotals_(d.items, to.state);
-    if (T.error) return { ok: false, error: T.error, item: T.item, name: T.name };
-    if (T.total !== Number(d.expect) && Math.abs(T.total - Number(d.expect)) > 1) return { ok: false, error: 'total', total: T.total };
     // The number comes from the order's own key, so a retry sends Square exactly the same request.
-    var no = 'BW-' + sha256Hex_('shop:' + d.idem).slice(0, 7).toUpperCase(), usd = function (n) { return { amount: n, currency: 'USD' }; };
+    var no = 'BW-' + sha256Hex_('shop:' + d.idem).slice(0, 7).toUpperCase(), T = shopTotals_(d.items, to.state, no);
+    if (T.error) return { ok: false, error: T.error, item: T.item, name: T.name, left: T.left };
+    if (T.total !== Number(d.expect) && Math.abs(T.total - Number(d.expect)) > 1) return { ok: false, error: 'total', total: T.total };
+    var usd = function (n) { return { amount: n, currency: 'USD' }; };
     var rcpt = { display_name: to.name, email_address: email.v, address: { address_line_1: to.line1, locality: to.city, administrative_district_level_1: to.state, postal_code: to.zip, country: 'US' } };
     if (to.line2) rcpt.address.address_line_2 = to.line2;
     if (phone) rcpt.phone_number = '+1' + phone.v;

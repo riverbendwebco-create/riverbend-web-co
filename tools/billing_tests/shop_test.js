@@ -87,5 +87,13 @@ r=order({expect:tot,cust:me.cust,email:'someone@else.com'}); const mine=P({actio
 ok('A made-up or swapped session is refused',[me.cust.split('.')[0]+'.'+other.cust.split('.')[1],me.cust.slice(0,-1)+'x','',null].every(x=>P({action:'shop_me',cust:x}).error==='signin'));
 r=order({expect:tot,cust:'c0.bad'}); ok('A dead session still checks out as a guest',r.ok);
 P({action:'shop_logout',cust:me.cust}); ok('Log out ends it',P({action:'shop_me',cust:me.cust}).error==='signin'&&P({action:'shop_me',cust:other.cust}).ok);
+// ---- counted stock
+{ const hv=cat.products.find(p=>p.h==='compass-hat'), v=hv.v[0], n0=v[5], one=q=>[{h:hv.h,id:v[0],q}], qt=q=>(clr(),P({action:'shop_quote',items:one(q),state:'WI'})), buy=(q,x={})=>order({items:one(q),to:{...to,state:'WI'},expect:qt(q).total,...x}); v[5]=3;
+  ok('New hats start with 100 to sell',n0===100&&cat.products.filter(p=>p.v.some(x=>x.length>5)).length===5);
+  const i3=crypto.randomUUID(), a=buy(2,{idem:i3}), pays=Q.pays.length; ok('Two of three sold',a.ok,a);
+  let z=qt(2); ok('More than are left is refused with the number left',z.error==='few'&&z.left===1&&order({items:one(2),expect:1}).error==='few'&&Q.pays.length===pays,z);
+  delete H.cache['sho_'+i3]; const b=order({items:one(2),to:{...to,state:'WI'},expect:a.order.total,idem:i3}); ok('A retry does not count itself',b.ok&&b.order.no===a.order.no&&Q.pays.length===pays,b);
+  ok('The last one sells, then it is sold out',buy(1).ok&&qt(1).error==='soldout'&&order({items:one(1),expect:1}).error==='soldout');
+  H.props.SHOP_ENV='production'; H.props.SHOP_TOKEN_PRODUCTION=T; ok('Test orders do not use up live stock',qt(3).ok,qt(3)); delete H.props.SHOP_TOKEN_PRODUCTION; H.props.SHOP_ENV='sandbox'; v[5]=n0; }
 H.props.SHOP_ENV='production'; ok('Test accounts do not carry over to live',P({action:'shop_me',cust:other.cust}).error==='signin'); H.props.SHOP_ENV='sandbox';
 console.log(`${n-bad} of ${n} passed`); process.exit(bad?1:0);
