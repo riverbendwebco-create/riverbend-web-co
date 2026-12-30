@@ -24,7 +24,7 @@
   function bgFor(c) { return mtn("#000") + ",radial-gradient(900px 520px at 72% 0%," + c.bg[2] + "66,transparent 65%),linear-gradient(180deg," + c.bg[0] + "," + c.bg[1] + ")"; }
   function setTheme(c, first) { menuEl.style.setProperty("--a", c.a); menuEl.style.setProperty("--b", c.b); var layer = $(alt ? ".bgA" : ".bgB", menuEl); layer.style.background = bgFor(c); if (!first) { alt = !alt; menuEl.classList.toggle("alt", alt); } else { $(".bgA", menuEl).style.background = bgFor(c); } }
   function list(id) { var a = EV.drinks.filter(function (d) { return d.cat === id; }); return a; }
-  function renderCats() { var el = $("#cats"); el.innerHTML = ""; cats.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="lg">' + esc(c.name) + '</span><span class="sh">' + esc(c.short) + '</span>'; b.setAttribute("aria-pressed", c.id === curCat); b.addEventListener("click", function () { if (curCat === c.id) return; curCat = c.id; $$("button", el).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setTheme(c); renderGrid(); }); el.appendChild(b); }); }
+  function renderCats() { var el = $("#cats"); el.innerHTML = ""; cats.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="lg">' + esc(c.name) + '</span><span class="sh">' + esc(c.short) + '</span>'; b.setAttribute("aria-pressed", c.id === curCat); b.addEventListener("click", function () { if (curCat === c.id) return; var pc = cat(curCat); curCat = c.id; $$("button", el).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setTheme(c); flowGrid(pc, c); }); el.appendChild(b); }); }
   function cardEl(d, i, opt) {
     var s = EVS.settings(), out = !!s.soldOut[d.id], el = document.createElement("article"), cc = cat(d.cat);
     el.className = "card" + (out ? " out" : ""); el.style.setProperty("--a", cc.a);
@@ -36,6 +36,18 @@
   function renderGrid() {
     var c = cat(curCat) || cats[0], g = $("#grid"); $("#catline").textContent = c.line; g.innerHTML = "";
     list(curCat).forEach(function (d, i) { g.appendChild(cardEl(d, i)); });
+  }
+  /* moving to another kind of drink: the liquid runs down the part of the menu on screen. The new drinks are already there and can be tapped, the old ones leave with the sheet */
+  function catTone(c) { return [c.a, deep(c.b, 3)]; }
+  function flowGrid(pc, c) {
+    var g = $("#grid"), W = g.parentNode; $$(".gwas,.gliq", W).forEach(function (x) { x.remove(); }); EVLiquid.stop(); flavor(c.a, c.b);
+    if (reduce) { renderGrid(); return; }
+    var r0 = g.getBoundingClientRect(), old = g.cloneNode(true); renderGrid(); $$("img", g).forEach(function (i) { i.loading = "eager"; });
+    var vh = window.innerHeight, top = Math.max(0, -r0.top), h = Math.min(Math.max(r0.height, g.offsetHeight), top + vh - Math.max(0, r0.top)) - top; if (h < 80) return;
+    old.removeAttribute("id"); old.className = "grid gwas"; old.setAttribute("aria-hidden", "true"); $$("button", old).forEach(function (b) { b.tabIndex = -1; }); $$("img", old).forEach(function (i) { i.loading = "eager"; });
+    var host = document.createElement("div"); host.className = "gliq"; host.setAttribute("aria-hidden", "true"); var x = g.offsetLeft, y = g.offsetTop, bleed = Math.max(0, r0.left);
+    old.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + r0.width + "px"; host.style.cssText = "left:" + (x - bleed) + "px;top:" + (y + top) + "px;width:" + Math.min(document.documentElement.clientWidth, r0.width + 2 * bleed) + "px;height:" + h + "px"; W.appendChild(old); W.appendChild(host);
+    EVLiquid.play(host, { ca: catTone(pc), cb: catTone(c), dur: 950, at: function (k) { old.style.clipPath = "inset(" + (top + Math.max(0, k) * h) + "px -20px -20px -20px)"; g.style.clipPath = k > 1 ? "" : "inset(-20px -20px " + (g.offsetHeight - top - Math.max(0, k) * h) + "px -20px)"; if (k > 1) old.style.visibility = "hidden"; }, done: function () { old.remove(); host.remove(); g.style.clipPath = ""; } });
   }
   function renderFeatured() {
     var f = $("#fgrid"), s = $("#strip"), FE = ["tulip-twist", "reeses", "spring-splash", "caramel-nut-roll"]; f.innerHTML = ""; s.innerHTML = "";
@@ -176,19 +188,39 @@
     el.reveal.classList.toggle("on", B.step === 5); if (B.step === 5) paintReveal();
   }
   function paintReveal() { el.reveal.innerHTML = '<b>' + esc(B.d.name) + '</b><span>' + esc(descLine()) + '</span><span><strong>' + (B.qty > 1 ? B.qty + " x " : "") + money(unit()) + '</strong>' + (B.qty > 1 ? " each, " + money(total()) + " total" : "") + '</span>'; }
+  /* the color of the drink picked last, for the liquid and for the buttons. The deep pair is darkened until white words on it are easy to read */
+  function rgb(c) { return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+  function lum(v) { return v.map(function (x) { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }).reduce(function (a, x, i) { return a + x * [.2126, .7152, .0722][i]; }, 0); }
+  function css(v) { return "#" + v.map(function (x) { return ("0" + Math.round(Math.max(0, Math.min(255, x))).toString(16)).slice(-2); }).join(""); }
+  function deep(c, want) { var v = rgb(c), n = 0; while (1.05 / (lum(v) + .05) < want && n++ < 60) v = v.map(function (x) { return x * .95; }); return css(v); }
+  function bright(c) { var v = rgb(c), n = 0; while (lum(v) < .30 && n++ < 40) v = v.map(function (x) { return x + (255 - x) * .08; }); return css(v); }
+  function tone(d) { var c = d.c || ["#ff4fa3", "#7a2cff"]; return [c[0], c[1] || c[0]]; }
+  /* bright drinks (mango, lime) keep their real color and get dark words, darker drinks get white words. Either way the words stay easy to read */
+  function light(c, want) { var v = rgb(c), n = 0; while ((lum(v) + .05) / .056 < want && n++ < 60) v = v.map(function (x) { return x + (255 - x) * .06; }); return css(v); }
+  function flavor(c0, c1) { var R = document.documentElement.style, l = lum(rgb(c0)) > .27; c1 = c1 || c0; R.setProperty("--fl1", l ? light(c0, 9) : bright(c0)); R.setProperty("--fl2", l ? light(c0, 6) : deep(c0, 5)); R.setProperty("--fl3", l ? light(c1, 5) : deep(c1, 7)); R.setProperty("--flt", l ? "#0b0a24" : "#fff"); }
+  var pics = {}; function pic(u) { return pics[u] || (pics[u] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = u; })); }
+  var pour = 0;
+  /* the old picture stays on top until the liquid is ready to carry it away. The name, options and price have already changed by then */
+  function swap(from, d, old) {
+    var my = ++pour; EVLiquid.stop(); $$(".was", el.cw).forEach(function (x) { x.remove(); }); var hold = new Image(); hold.src = from; hold.alt = ""; hold.className = "was"; el.cw.insertBefore(hold, el.tint);
+    function off() { hold.remove(); el.cw.classList.remove("pouring"); }
+    var late = setTimeout(function () { if (my === pour) { my = -1; off(); } }, 1400); el.cw.classList.add("pouring");
+    Promise.all([pic(from), pic(d.img)]).then(function (im) { if (my !== pour) { clearTimeout(late); hold.remove(); return; } clearTimeout(late); EVLiquid.play(el.cw, { a: im[0], b: im[1], ca: tone(old), cb: tone(d), w: el.cw.offsetWidth, h: el.cw.offsetHeight, done: off }); requestAnimationFrame(function () { hold.remove(); }); }, function () { clearTimeout(late); off(); });
+  }
   function snap() {
     if (reduce) return; var cw = el.cw; cw.classList.remove("snap"); void cw.offsetWidth; cw.classList.add("snap");
     ["ring", "shine"].forEach(function (c) { var e = $("." + c, el.cw); e.classList.remove("go"); void e.offsetWidth; e.classList.add("go"); });
   }
   function setDrink(d, instant) {
-    var changed = !B.d || B.d.id !== d.id; B.d = d; B.cat = d.cat; var cc = cat(d.cat), bs = $("#build"); bs.style.setProperty("--a", cc.a); bs.style.setProperty("--b", cc.b);
+    var changed = !B.d || B.d.id !== d.id, old = B.d, was = el.img.getAttribute("src"); B.d = d; B.cat = d.cat; var cc = cat(d.cat), bs = $("#build"); bs.style.setProperty("--a", cc.a); bs.style.setProperty("--b", cc.b);
     if (d.boba) B.addons = B.addons.filter(function (a) { return a !== "boba"; });
     if (changed) {
-      fx.items = []; var im = el.img;
-      if (instant || reduce) { im.src = d.img; im.alt = d.name + ", preview"; setBox(); paintAll(); }
-      else { im.classList.add("sw"); setTimeout(function () { im.onload = function () { im.classList.remove("sw"); }; im.src = d.img; im.alt = d.name + ", preview"; setBox(); fx.items = []; paintAll(); setTimeout(function () { im.classList.remove("sw"); }, 400); }, 220); }
+      if (!first) flavor(tone(d)[0], tone(d)[1]); first = false; fx.items = [];
+      if (!instant && !reduce && old && was !== d.img) swap(was, d, old); else { ++pour; EVLiquid.stop(); }
+      el.img.src = d.img; el.img.alt = d.name + ", preview"; setBox(); paintAll();
     }
   }
+  var first = true;
   /* panels */
   function chips() { return '<div class="mini" role="group" aria-label="Category">' + EV.cats.map(function (c) { return '<button type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === B.cat) + '"><span class="lg">' + esc(c.name) + '</span><span class="sh">' + esc(c.short) + '</span></button>'; }).join("") + '</div>'; }
   function panel() {
@@ -238,7 +270,7 @@
       var t = e.target, was = B.addons.slice();
       if (t.name === "sz") { B.size = t.value; paintAll(); }
       if (t.name === "ic") { B.ice = t.value; syncParts("ice", iceCount()); paintSum(); }
-      if (t.name === "sh") { B.shots = $$("input[name=sh]:checked", el.panel).map(function (x) { return x.value; }); paintTint(); paintSum(); panel(); var f = $("input[value=" + t.value + "]", el.panel); if (f) f.focus(); }
+      if (t.name === "sh") { B.shots = $$("input[name=sh]:checked", el.panel).map(function (x) { return x.value; }); paintTint(); if (t.checked && !reduce) { var so = EV.shots.filter(function (x) { return x.id === t.value; })[0]; flavor(so.c, tone(B.d)[1]); if (!EVLiquid.busy()) EVLiquid.play(el.tint, { ca: tone(B.d), cb: [so.c, deep(so.c, 2)], dur: 900 }); } paintSum(); panel(); var f = $("input[value=" + t.value + "]", el.panel); if (f) f.focus(); }
       if (t.name === "ad") { B.addons = $$("input[name=ad]:checked", el.panel).map(function (x) { return x.value; }); syncParts("boba", bobaCount()); if (B.addons.indexOf("collagen") > -1 && was.indexOf("collagen") < 0) sparkle(); paintSum(); }
     });
     if ("ResizeObserver" in window) new ResizeObserver(function () { sizeCv(); }).observe($("#bst")); else window.addEventListener("resize", sizeCv);
