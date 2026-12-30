@@ -12,7 +12,7 @@ var film=null,home=null,run=0,cur=0,intro=-1,unit=400,L={s:1,x:0,y:0},door=[836,
 var STEPS=[[.35,'Survey the land','Stakes mark exactly where the home will sit.'],[1.1,'Draw the plan','Walls and rooms are laid out on the ground.'],[2.15,'Raise the outline','Every wall, window and roofline is checked first.'],[3.4,'Set the foundation','Concrete fills the footprint of the home.'],[4.5,'Frame the structure','Studs, headers and rafters go up piece by piece.'],[7.45,'Close in the walls','Panels wrap the frame and the roof is decked.'],[8.5,'Add siding and stone','The outside finishes lock into place.'],[9.9,'Set windows and doors','Each one drops into the opening framed for it.'],[10.55,'Finish roof and trim','Roofing, trim and beams complete the home.'],[12.2,'Your finished home','Landscaping goes in and the home is ready.']];
 /* ---------- chosen style, shared with the contact form ---------- */
 function style(id){home=id;try{id?sessionStorage.setItem('whStyle',id):sessionStorage.removeItem('whStyle')}catch(e){}if(sel){sel.value=id||'';if(id){var t=$('#tabHc');if(t)t.click()}}
-  [].forEach.call(document.querySelectorAll('.hn'),function(e){e.textContent=(NAME[id]||'').toLowerCase().replace('two-story','two-story')})}
+  [].forEach.call(document.querySelectorAll('.hn'),function(e){e.textContent=id==='modern'?'modern home':id==='craft'?'Craftsman home':(NAME[id]||'').toLowerCase()})}
 /* ---------- where the photo sits on this screen ---------- */
 function layout(){var vw=innerWidth,vh=pin.clientHeight||innerHeight,port=vw/vh<1.05,s,x,y;
   if(port){s=Math.max(vw/1590,0);x=(vw-W*s)/2;y=Math.max(122,vh*.42-H*s*.5);pin.style.setProperty('--ib',Math.round(y+H*s+10)+'px')}

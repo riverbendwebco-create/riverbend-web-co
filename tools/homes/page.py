@@ -50,6 +50,7 @@ stage='''<div class="hstage" id="hstage" hidden>
 rep('<main id="top">',picker+'<main id="top">\n'+stage)
 walk='''<section class="wk" id="walkin" hidden aria-label="Walk inside the finished home">
 <div class="wkp" id="wkp">
+  <div class="wkl" aria-hidden="true"></div>
   <div class="wks" id="wks" aria-hidden="true"></div>
   <div class="wkd"></div>
   <div class="wkt a"><h2>Now, step inside.</h2><p>Follow the front walk of your <span class="hn"></span> and go through the door.</p></div>
