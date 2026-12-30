@@ -39,10 +39,13 @@ The Studio opens `/demo/home-design-construction/`. That page and `/demo/wausau-
 - Every tile is a window onto a photo that is always the size of the open tile, so opening one shows more of the house and never stretches it. Computers: pointing opens a home, a click picks it. Touch: the first tap opens it, the second tap (or "Build this home") picks it. Keyboard focus opens it too. Upright screens show six strips with one open. Code: "the photo accordion" in `homes.js`.
 - The picked photo still grows from exactly where it is into the building stage, for all six homes.
 
-## Walking in (Dec 30, 2026)
-- New section `#walkin` after the film. The finished home stays whole on screen and scrolls away by itself first; only then does the walk start. There is still no automatic zoom to the door.
-- `walkin.js` is one camera and a stack of pictures by distance: plants, porch posts and beam, planters, the wall with its doorway cut open, the door leaves on their hinges, things near the door inside, the room. Each grows by d / (d - c). Plain CSS transforms, no WebGL. "Interiors" and "Walk inside" both go here.
-- Front entries: made with FLUX Kontext (free Hugging Face space) from crops of each home's own finished photo (`tools/homes/ref/door_*.jpg`), so the door, posts and stone match. `tools/homes/entry.py` cuts the layers and fills in what was behind them.
-- Rooms: `tools/homes/inside.py`, an original 3D great room dressed five ways (shiplap and black steel, timber beams, Craftsman trim, painted trim, pine and stone), with that home's own lot photo outside the windows. Modern keeps its existing hall picture.
-- To redo one: `python inside.py OUT <id>` then `python entry.py SRC OUT <id>` then `page.py`.
+## Walking in (rebuilt Dec 30, 2026: six 3D front entrances)
+- Section `#walkin` after the film. The finished home stays whole on screen and scrolls away by itself first; only then does the walk start. No automatic zoom, and the finished photo is never enlarged.
+- Why it was rebuilt: the first version cut its layers from 1168 px pictures, so a door leaf was only about 150 to 270 px wide and went blurry when it filled the screen.
+- `tools/homes/kit.py` (timber, siding, stone laid piece by piece, doors with stiles, rails, glass and hardware, plants) and `tools/homes/entrance.py` (one function per home, matched to its finished photo; the photo wins over any mockup). The rooms come from `inside.py` with photographed materials.
+- Doors: farm and ranch have black double doors, craft a single oak door with three lites and a transom, family a black door with one side window, chalet a honey wood door with one window, modern black-framed glass double doors.
+- `entrance.py` renders each layer (wall, posts and gable, planters, shrubs, front plants, each door leaf, room, things near the door) from several spots along the walk, each at its own full size. `entrance_pack.py` cuts them to p (upright phones), l (wide screens) and t (tablets), and writes `data/in_<id>.json`.
+- `walkin.js` is a small WebGL2 viewer, no library. The pictures are projected onto the real shapes they show, one camera walks through, and every surface uses the closest picture of it. The door leaves are real slabs turning on their hinges. Only the picked home's pictures load.
+- Devices: slow ones get a lighter picture while moving and a sharp one at rest. No WebGL2: two stills (`img/in/<id>/still_a|b.webp`). Animations off: the porch with a "Step inside" button.
+- To redo one: get the files in `tools/homes/entrance_assets.txt` (Poly Haven, CC0, copies at github.com/zuujis-cc0) into HOME_ASSETS, then `python entrance.py <id> OUT all 100 13`, `python3 entrance_pack.py OUT <id>`, `python3 page.py`. About 40 minutes a home on 2 cores, one at a time (each needs 4 GB of memory). `entrance.py <id> OUT test 36 9` is a 40 second preview.
 - All of it is illustrative and labeled on screen. Not a real home, not a floor plan.
