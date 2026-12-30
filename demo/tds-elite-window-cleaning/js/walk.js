@@ -38,8 +38,8 @@ TD.Walk=function(sec,cv){
   gc=document.createElement('canvas');gc.className='cv';gc.setAttribute('aria-hidden','true');cv.parentNode.insertBefore(gc,cv);
   try{glide=window.createImageBitmap?TD.Glide(gc,CAM[kind],SRC[kind],B+kind+'/depth.png'+V,function(k){return files[k]},{max:kind==='w'?20:22,wake:wake,lost:function(){glide=null;if(++losses>4)flat=true;setTimeout(function(){engine();wake()},60)}}):null}catch(e){glide=null}
   if(!glide){flat=true;gc.remove();gc=null}}
- api.build=function(){var r=cv.getBoundingClientRect(),k=r.width/r.height<.95?'t':'w',cap=k==='w'?1600:900,d=Math.min(devicePixelRatio||1,k==='t'?1.7:2,cap/r.width);d=Math.max(d,Math.min(1,cap/r.width));W=Math.max(1,Math.round(r.width*d));H=Math.max(1,Math.round(r.height*d));
-  if(k!==kind){kind=k;Object.keys(im).forEach(drop);im={};files={};queue=[];run=0;engine();if(api.want)load()}
+ api.build=function(){var r=cv.getBoundingClientRect(),k=r.width/r.height<.95?'t':'w',cap=k==='w'?1600:900,d=Math.min(devicePixelRatio||1,k==='t'?1.7:2,cap/r.width);d=Math.max(d,Math.min(1,cap/r.width));cssW=r.width;cssH=r.height;W=Math.max(1,Math.round(r.width*d));H=Math.max(1,Math.round(r.height*d));
+  if(k!==kind){kind=k;Object.keys(im).forEach(drop);im={};files={};queue=[];run=0;engine();if(api.want)load();plantSet()}
   win=GEO[kind];cv.width=W;cv.height=H;if(gc){gc.width=Math.round(W*scale);gc.height=Math.round(H*scale)}};
  function place(iw,ih,zoom,cx,cy){var s0=Math.max(W/iw,H/ih),s=s0*zoom,w=iw*s,h=ih*s,w0=iw*s0,h0=ih*s0; /* keep the point (cx,cy) where it sits at zoom 1 */
   return{x:(W-w0)/2+cx*w0-cx*w,y:(H-h0)/2+cy*h0-cy*h,w:w,h:h}}
@@ -118,18 +118,46 @@ TD.Walk=function(sec,cv){
    if(i!==1&&st.x&&K)X+=st.x*(X-over(Hm[K],Hm[K-1](P[K-1][4]/2,P[K-1][5]/2)[0],P[K][5]/2));
    drawTool(i,Hm[K],X,Y,st.a,st.lift)}
  }
+ /* ---- where a point of the house is in the picture: 0..1 across and down, and how far away */
+ function see(v,p){var x=p[0]-v[0],y=p[1]-v[1],z=p[2]-v[2],a=-v[3],b=-v[4],c=-v[5],w=v[6],A=b*z-c*y+w*x,D=c*x-a*z+w*y,E=a*y-b*x+w*z,W,as=SRC[kind][0]/SRC[kind][1];x+=2*(b*E-c*D);y+=2*(c*A-a*E);z+=2*(a*D-b*A);W=-z;return[.5+.5*x/(W*v[7]*as),.5-.5*y/(W*v[7]),W]}
+ /* the panes in the house's own metres, from the stop pictures, their cameras and the known width of the glass */
+ function panes3(i){var v=CAM[kind].cam[STOPS[i]],n=i===1?0:1,as=SRC[kind][0]/SRC[kind][1];return GEO[kind][i].panes.map(function(p){var hit=p.slice(0,4).map(function(c){var x=(2*c[0]-1)*v[7]*as,y=(1-2*c[1])*v[7],z=-1,a=v[3],b=v[4],d=v[5],w=v[6],A=b*z-d*y+w*x,D=d*x-a*z+w*y,E=a*y-b*x+w*z,r=[x+2*(b*E-d*D),y+2*(d*A-a*E),z+2*(a*D-b*A)],k=1/Math.abs(r[n]);return[r[0]*k,r[1]*k,r[2]*k]}),q=p[4]/Math.hypot(hit[1][0]-hit[0][0],hit[1][1]-hit[0][1],hit[1][2]-hit[0][2]);
+  return hit.map(function(h){return[v[0]+h[0]*q,v[1]+h[1]*q,v[2]+h[2]*q]}).concat([p[4],p[5]])})}
+ /* the glass alone inside a stop picture (left, top, width, height), so a reflection never shows a frame or a wall */
+ function inner(i){var p=GEO[kind][i].panes,a=p[0],b=p[p.length-1],x=Math.max(a[0][0],a[3][0])+.012,y=Math.max(a[0][1],b[1][1])+.012;return p.length>1?[Math.max(b[0][0],b[3][0])+.012,y,Math.min(b[1][0],b[2][0])-Math.max(b[0][0],b[3][0])-.024,Math.min(a[3][1],b[2][1])-y-.012]:[x,y,(Math.min(b[1][0],b[2][0])-x-.012)*.90,Math.min(a[3][1],b[2][1])-y-.012]}
+ var P3={};function glass(i){var k=kind+i;return P3[k]||(P3[k]=panes3(i))}
+ /* liquid between windows, worked out from l alone, so it stops and runs backwards with the scroll. The glass just cleaned starts to move and carries the next view;
+    the glass ahead is still moving when it comes round the corner and lies flat when the camera gets there */
+ function water(w,l,a,b,key){var r=[],u;if(w&&(u=SS(.015,.11,l)*(1-SS(.44,.66,l)))>0)r.push({cam:a,panes:glass(w-1),pic:key(a),next:w<3?'p'+(w+1)+'c':key(a),nr:inner(w<3?w:2),ph:.08+l*1.55,al:u,am:SS(0,.2,l),rf:w<3?.72*SS(.05,.34,l):0});
+  if(w<3&&(u=SS(.50,.74,l)*(1-SS(.95,1,l)))>0)r.push({cam:b,panes:glass(w),pic:key(b),next:key(b),nr:inner(w),ph:.25+(1-l)*2,al:u,am:.85*(1-SS(.66,.985,l)),rf:0});return r.length?r:null}
+ function own(cam,i){var p=GEO[kind][STOPS.indexOf(cam)].panes[i];return[p[0][0],p[0][1],p[1][0]-p[0][0],p[3][1]-p[0][1]]}
+ /* the same on the plain canvas: the picture on the pane is drawn again in thin bands that slide with the wave */
+ function flatWater(k,n,f){var A=need(k.next),v=CAM[kind].cam[n];if(!A||!A.ok)return;k.panes.forEach(function(p,i){var c=p.slice(0,4).map(function(q){return see(v,q)}),t,b,L,R,N,j,h,q;if(c.some(function(q){return q[2]<.4}))return;c=c.map(function(q){return[f.x+q[0]*f.w,f.y+q[1]*f.h]});
+   t=Math.min(c[0][1],c[1][1]);b=Math.max(c[2][1],c[3][1]);L=Math.min(c[0][0],c[3][0]);R=Math.max(c[1][0],c[2][0]);if(R<L){h=L;L=R;R=h}if(R<0||L>W||b<0||t>H||R-L<4)return;N=Math.min(30,Math.ceil((b-t)/4));h=(b-t)/N;
+   g.save();g.beginPath();poly(c);g.clip();g.globalAlpha=k.al*(k.rf?k.rf*.8:.5);
+   for(j=0;j<N;j++){var u=j/N,d=Math.abs(u-.72)*p[5]-k.ph*2.7,o=k.am*(Math.sin(d*15)*Math.exp(-d*d*2.2)+.35*Math.sin(u*21+k.ph*9))*(R-L)*.022,m=A.img.width;q=k.rf?[k.nr[0]+k.nr[2]*i/k.panes.length,k.nr[1],k.nr[2]/k.panes.length,k.nr[3]]:own(k.cam,i);g.drawImage(A.img,m*q[0],A.img.height*(q[1]+u*q[3]),m*q[2],A.img.height*q[3]/N+1,L+o-(R-L)*.04,Math.round(t+j*h),(R-L)*1.08,Math.round(t+(j+1)*h)-Math.round(t+j*h))}
+   g.restore()})}
+ /* ---- plants right beside the camera: standing on the ground in the same house, seen through the same camera, so they sweep past faster than anything behind them.
+    One small out of focus picture each, moved by the compositor. They are gone before the glass is worked on */
+ var PL=/*PL*/{"w":[[0,"a",-2.15,-9.45,1.05,0],[1,"a",6.25,-2.45,1.25,0],[1,"a",9.05,-0.7,1.25,1],[2,"c",8.35,6.3,1.05,0],[2,"a",8.35,10.5,1.25,1],[3,"a",5.9,13.65,1.05,0]],"t":[[0,"a",1.35,-6.65,1.05,1],[1,"a",5.9,-4.9,1.05,0],[1,"a",9.05,-3.15,1.05,1],[2,"a",9.75,4.55,1.05,0],[2,"a",10.1,8.75,1.05,1],[2,"a",8.35,11.9,1.05,0],[3,"a",5.55,13.65,1.05,1]]}/*END*/,pl=[],PZ={a:[2.10,1.11],c:[1.70,1.58]};
+ function plantSet(){pl.forEach(function(o){o.el.remove()});pl=calm?[]:PL[kind].map(function(d){var e=new Image();e.src=B+'near-'+d[1]+'.webp?v=1';e.alt='';e.className='near';e.setAttribute('aria-hidden','true');e.style.visibility='hidden';cv.parentNode.insertBefore(e,cv.nextSibling);return{el:e,d:d,on:false}})}
+ function plants(w,l,f,z,c){if(!pl.length)return;var v=null,k=cssW/W,fr;pl.forEach(function(o){var d=o.d,on=false;if(w===d[0]&&(l>0||!w)&&(l<1||w===3)){v=v||TD.camAt(CAM[kind].cam,f);fr=fr||place(kind==='w'?16:1,kind==='w'?9:2,z,c[0],c[1]);var s=see(v,[d[2],d[3],0]),q=PZ[d[1]];if(s[2]>.35&&s[2]<9){var hh=q[1]*d[4]/(2*s[2]*v[7])*fr.h*k,ww=hh*q[0]/q[1],x=(fr.x+s[0]*fr.w)*k-ww/2,y=(fr.y+s[1]*fr.h)*k-hh*.93;
+    if(x<cssW&&x+ww>0&&y<cssH){on=true;o.el.style.transform='translate3d('+(d[5]?x+ww:x).toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+((d[5]?-ww:ww)/500).toFixed(4)+','+(hh/400).toFixed(4)+')';o.el.style.opacity=(SS(.35,.8,s[2])*(1-SS(8,9,s[2]))*(w?SS(0,.06,l):1)*(w<3?1-SS(.94,1,l):1)).toFixed(3)}}}
+   if(on!==o.on){o.on=on;o.el.style.visibility=on?'visible':'hidden'}})}
+ var cssW=1,cssH=1;
  function leg(w,l){ /* the camera between two windows. l 0..1 */
   var a=w?STOPS[w-1]:0,b=w<3?STOPS[w]:LAST,e=l*.45+.55*l*l*(3-2*l),f=a+(b-a)*e,z=1,c=[.5,.5],k;if(w){z=1+ZM*(1-SS(0,.45,l));c=focus(w-1)}
   if(f!==lastF)dir=f<lastF?-1:1;lastF=f;function key(n){return n===a&&w?'p'+w+'c':n===b&&w<3?'p'+(w+1)+'d':'m'+pad(n)}
   if(w<3&&l>.35)plates(w);if(w&&l<.65)plates(w-1);
   if(calm){var A=need(key(a)),Z=need(key(b)),m=SS(.3,.7,l),q=place(kind==='w'?16:1,kind==='w'?9:2,1,.5,.5);if(A&&A.ok||Z&&Z.ok){api.ready=true;if(!(A&&A.ok))m=1;if(m<1)pic(A,q);if(m>0&&Z&&Z.ok){g.globalAlpha=m;pic(Z,q);g.globalAlpha=1}show('flat')}return} /* reduce motion: one view melts into the next, nothing flies */
-  if(glide){pace();if(glide&&glide.draw(f,a,b,key,dir,z,c[0],c[1])){api.ready=true;show('glide')}if(glide)return}
-  for(var j=0,o=null;j<=b-a&&!o;j++)[Math.round(f)-j,Math.round(f)+j].forEach(function(n){if(!o&&n>=a&&n<=b){k=key(n);need(k);if(im[k]&&im[k].ok)o=im[k]}});
-  if(o){api.ready=true;pic(o,place(kind==='w'?16:1,kind==='w'?9:2,z,c[0],c[1]));show('flat')}for(k in im)if(k.charAt(0)==='m'&&Math.abs(+k.slice(1)-f)>10)drop(k)}
+  var wt=water(w,l,a,b,key);
+  if(glide){pace();plants(w,l,f,z,c);if(glide&&glide.draw(f,a,b,key,dir,z,c[0],c[1],wt)){api.ready=true;show('glide')}if(glide)return}
+  for(var j=0,o=null;j<=b-a&&!o;j++)[Math.round(f)-j,Math.round(f)+j].forEach(function(n){if(!o&&n>=a&&n<=b){k=key(n);need(k);if(im[k]&&im[k].ok){o=im[k];o.n=n}}});
+  if(o){api.ready=true;var fr=place(kind==='w'?16:1,kind==='w'?9:2,z,c[0],c[1]);pic(o,fr);if(wt)wt.forEach(function(k){flatWater(k,o.n,fr)});plants(w,l,o.n,z,c);show('flat')}for(k in im)if(k.charAt(0)==='m'&&Math.abs(+k.slice(1)-f)>10)drop(k)}
  var ZM=calm?0:.05;
  api.draw=function(s){
   if(!win||!win.length)return;var seg=0;while(seg<6&&s>=T[seg+1])seg++;var l=C((s-T[seg])/(T[seg+1]-T[seg]),0,1),w=seg>>1,i;api.done=0;for(i=0;i<3;i++)if(s>=T[2*i+1]+(T[2*i+2]-T[2*i+1])*OFF)api.done++;
-  api.atWindow=seg%2===1;if(seg%2){plates(w);if(!have(w)){leg(w,1);return}var c=focus(w);g.imageSmoothingQuality='high';clean(w,l,place(kind==='w'?16:1,kind==='w'?9:2,1+ZM*SS(0,WET,l),c[0],c[1]));api.ready=true;show('flat');
+  api.atWindow=seg%2===1;if(seg%2){plants(-1);plates(w);if(!have(w)){leg(w,1);return}var c=focus(w);g.imageSmoothingQuality='high';clean(w,l,place(kind==='w'?16:1,kind==='w'?9:2,1+ZM*SS(0,WET,l),c[0],c[1]));api.ready=true;show('flat');
    if(glide&&l>.6)glide.warm(['p'+(w+1)+'c'].concat([1,2,3,4].map(function(j){return'm'+pad(STOPS[w]+j)})));if(glide&&l<.4)glide.warm(['p'+(w+1)+'d'].concat([1,2,3,4].map(function(j){return'm'+pad(STOPS[w]-j)})));return}
   leg(w,l)};
  api.build();return api};
