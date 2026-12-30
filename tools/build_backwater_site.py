@@ -6,7 +6,7 @@ same words, title, description, product data and forms). Only the header, footer
 homepage and styling are new. Run after build_backwater_rack.py:
     python3 tools/build_backwater_site.py
 """
-import backwater_story
+import backwater_story_page
 import html, json, os, re, shutil
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'demo', 'backwater')
@@ -147,7 +147,7 @@ GEAR = f'''<section class="gear"><div class="gban"><img src="{R}img/gear-banner.
 <aside class="gest" aria-labelledby="gestt"><h2 id="gestt">Your estimate</h2><div id="glines"></div><div class="gtot" aria-live="polite"><span id="gtl">Estimated total</span><strong id="gt">$599.80</strong></div><button type="button" id="gadd">+ Add another product</button><button type="button" id="ggo">Continue to project details{ARROW}</button><p class="gfin">Final quote confirmed by email within one business day.</p></aside></div>
 <section id="details" class="gdet" hidden><div><h2>Project details</h2><p class="gs">For <span id="gsum"></span></p><p>Send us your project details, approve a digital mockup, and we handcraft the run in Maryland and ship it to your door. Bulk orders take 2-3 weeks, rush turnaround available.</p><p>This is a non-binding estimate; final pricing depends on patch complexity, decoration method and current material costs.</p></div>
 <form class="contact-form" method="post" action="{NEW}forms/b2b"><div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="products" id="gprod"><label>Name<input name="name" type="text" autocomplete="name" required></label><label>Company<input name="company" type="text" autocomplete="organization"></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label id="hatrow">Hat style<select name="hat_type"><option>Snapback Trucker (Richardson)</option><option>Mid Profile (OTTO)</option><option>Sunwashed Rope</option><option>Flat Bill Snapback</option><option>Camo Trucker</option><option>Not sure yet</option></select></label><label id="puff" class="gpuff"><input type="checkbox" name="puff" value="yes">Make the hat embroidery 3D puff (raised stitching)</label><label class="wide">Project details (logo, colors, deadline). Write SAMPLE here to request a sample kit.<textarea name="notes" rows="5"></textarea></label><button class="gsend" type="submit">Send my info{ARROW}</button></form></section></section><script type="module" src="{R}js/gear.js"></script>'''
-ROOTS = backwater_story.page(R, NEW, ARROW)      # Our Story: the words are in tools/backwater_story.py
+ROOTS = backwater_story_page.page(R, NEW, ARROW)      # Our Story: the words are in tools/backwater_story_page.py
 CK = I('<path d="M3 13l6 6L21 6"/>')
 CLUB = f'''<section class="hclub" aria-labelledby="t-club"><div class="hcpic"><img src="{R}img/hat-club-box.webp" alt="A black Backwater hat with a leather patch in an open shipping box" width="1598" height="1552"></div><div class="hctx"><div class="hcin"><p class="hceye">Backwater Hat Club</p><h1 id="t-club">One new hat. <br>Every month.</h1><p class="hcp">An exclusive, handcrafted hat delivered to your door. Made in small batches and never restocked.</p>
 <p class="hcpr"><b>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)}</b> / month</p><ul><li>{CK}Surprise extras in select drops</li><li>{CK}Pause or cancel anytime</li></ul>
