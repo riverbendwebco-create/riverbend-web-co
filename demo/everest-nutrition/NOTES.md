@@ -26,3 +26,9 @@ Staff see Received, tap "Ready in N min" (5 to 45 in 5s) to give the customer a 
 
 ## Marketing page (Studio, three dots > Marketing)
 The Studio marketing page for the Everest demo is built by marketing() in tools/demo_template.js (matches the name "Everest Nutrition"): Everest theme (.mk-everest in tools/build_demo.py), Starter deal $169 a month or $200 down then $140 a month (same as Monk's), "The rest of December is free." note, and the paid online ordering add-on hidden because ordering is included with every website plan.
+
+## Liquid (Dec 30, 2026)
+- `liquid.js`: one shared renderer (WebGL, with a plain canvas version for devices without a graphics chip). Picking a drink in the builder pours the old drink's color down the picture, it turns into the new color and leaves the new picture. Adding a flavor shot pours inside the cup. Changing category on the menu runs the same liquid down the drinks on screen. Colors come from each drink's `c` in menu.js, so no invented flavors.
+- The name, options and price change the moment something is tapped. The liquid is only drawn on top. A new pick stops the running one, so fast taps cannot mix them up (checked on all 30 drinks).
+- `buttons.js`: Order ahead, Customize, Next, Add to order and checkout take the last picked drink's color, stretch toward the pointer and ripple from a tap. Bright drinks get dark words, dark drinks get white words. The click is never held back.
+- Less motion setting: plain swap, with a button to play it (`/demo/motion-ok.js`).

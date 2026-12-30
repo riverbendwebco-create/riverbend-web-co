@@ -358,3 +358,21 @@ section{scroll-margin-top:84px}
 
 footer .stafflk{display:block;margin-top:14px}
 footer .stafflk a{display:inline-block;padding:12px 18px;font-weight:700;color:#fff;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+
+/* ===== liquid (liquid.js) and liquid buttons (buttons.js), Dec 30, 2026 ===== */
+:root{--flt:#fff;--fl1:#ff7ab8;--fl2:#c4186a;--fl3:#7d1550}
+.liq{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;pointer-events:none;z-index:3}
+.bcw .was{z-index:2}.bcw .liq{z-index:3}.bcw.pouring .tint,.bcw.pouring #bfx{opacity:0}.tint,#bfx{transition:opacity .35s}
+.tint .liq{z-index:4;opacity:.9}
+.menu .wrap{position:relative}
+.gwas{position:absolute;z-index:3;pointer-events:none}.gwas .card{animation:none}
+.gliq{position:absolute;z-index:4;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+.btn.pri,.addbtn,.cartbtn,.card .add{position:relative;isolation:isolate;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn.pri,.nav .cartbtn.cartbtn{background:linear-gradient(120deg,var(--fl2),var(--fl3))!important;color:var(--flt);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fl1) 70%,transparent),0 8px 26px #0007}
+.card:not(.out) .add{color:var(--flt)}
+.card:not(.out) .add{background:linear-gradient(120deg,var(--fl2),var(--fl3))}
+.lq{position:absolute;left:-16px;top:-16px;z-index:-1;overflow:visible;pointer-events:none;max-width:none}
+.btn.pri.lqon,.nav .cartbtn.cartbtn.lqon,.card .add.lqon,.addbtn.lqon{background:transparent!important;box-shadow:none;transition:none}
+.btn.pri.lqon:active{transform:none}
+.card .btns{position:relative;z-index:1}
+.btn.pri,.cartbtn,.card .add{transition:color .2s,transform .15s}
