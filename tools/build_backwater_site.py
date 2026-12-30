@@ -157,7 +157,7 @@ CLUB = f'''<section class="hclub" aria-labelledby="t-club"><div class="hcpic"><i
 TALL = '(max-aspect-ratio:1/1)'      # the same shape switch is in site.css
 OUTW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg>'
 TILES = [('collections/backwater-classics', 'classics', 726, 'Backwater Classics', 'A white Backwater license plate tee and a black rope hat on a wood dock'), ('collections/mens-clothing', 'mens', 707, 'Men’s Apparel', 'A man in a green Backwater Outlaw tee by an old truck at the river'), ('collections/womens-clothing', 'womens', 702, 'Women’s Apparel', 'A woman in a black Backwater tee with a pink camo print, leaning on a fence'), ('collections/all/?type=Hoodies', 'hoodies', 728, 'Hoodies', 'A man in a dark Backwater hoodie and hat by the water')]
-WEAR = ['A black Backwater rope hat on a dock next to a fishing lure', 'A woman in a black tee in a field', 'Two friends in hats at an outdoor concert', 'A golden retriever in an old truck next to a Backwater hat']
+WEAR = [('photo-beach', 'A man on a beach in a black Backwater camo tee and hat'), ('photo-trucker', 'A man in a black and white Backwater trucker hat'), ('home-wear-4', 'A golden retriever in an old truck next to a Backwater hat'), ('photo-olive', 'An olive Backwater trucker hat, up close')]      # the first, second and fourth are the store's own product photos
 HOME = f'''<main id="main">
 <section class="hero" aria-label="Backwater Hat Co."><picture class="scene"><source media="{TALL}" srcset="{R}img/hero-river-phone-v4.webp"><img src="{R}img/hero-river-v3.webp" srcset="{R}img/hero-river-m-v3.webp 1672w, {R}img/hero-river-v3.webp 2508w" sizes="100vw" alt="A black Backwater Hat Co. rope cap with a white rope on a wood dock, with the sun coming up over a misty river" width="2508" height="2162" decoding="async" fetchpriority="high"></picture>
 <div class="in"><p class="vet">Veteran owned &amp; operated</p><h1>River mornings.<br>Backroad nights.</h1><div class="cta"><a class="btn" href="{NEW}collections/hats">Shop hats {ARROW}</a><a class="btn ghost" href="{NEW}collections/all">Shop the rack</a></div></div>
@@ -165,7 +165,7 @@ HOME = f'''<main id="main">
 <section class="shopcol" aria-labelledby="t-col"><div class="sh2"><h2 id="t-col">Shop the Collections</h2><a class="more" href="{NEW}collections/all">View all {OUTW}</a></div>
 <div class="tiles">{''.join(f'<a href="{NEW}{u}"><img src="{R}img/home-{i}.webp" alt="{a}" loading="lazy" width="{w}" height="750"><span>{t} {ARROW}</span></a>' for u, i, w, t, a in TILES)}</div></section>
 <section class="wear" aria-labelledby="t-soc"><div class="wt"><h2 id="t-soc">Wear it. Tag us.</h2><p>Show us where you wear Backwater.</p><div class="soc2">{''.join(f'<a href="{u}" rel="noopener" aria-label="{n}">{v}</a>' for u, n, v in SOC)}</div></div>
-<div class="shots4">{''.join(f'<img src="{R}img/home-wear-{i}.webp" alt="{a}" loading="lazy" width="555" height="327">' for i, a in enumerate(WEAR, 1))}</div></section>
+<div class="shots4">{''.join(f'<img src="{R}img/{i}.webp" alt="{a}" loading="lazy" width="900" height="535">' for i, a in WEAR)}</div></section>
 </main>'''
 
 
