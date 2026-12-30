@@ -34,11 +34,7 @@ START = 'backwater-motorcycle-club'
 HATS = {
     'all-black-two-tone': ('Snapbacks', {'Black': [('Left', '18734'), ('Back', '16745'), ('Right', '12513')]}),
     'backwater-hat-co-snapback-trucker-cap-black': ('Truckers', {'Black / White': [('Back', '77924'), ('Worn', '18691'), ('Worn, back', '31384')]}),
-    'backwater-hat-co-trucker-cap': ('Truckers', {
-        'Charcoal / Black': [('Back', '61348'), ('Worn', '15031'), ('Worn, back', '26063')],
-        'Heather Grey / Black': [('Back', '14836'), ('Worn', '14819'), ('Worn, back', '98271')],
-        'Heather Grey / White': [('Back', '72150'), ('Worn', '62963'), ('Worn, back', '52614')],
-        'Loden': [('Back', '50049'), ('Worn', '16236'), ('Worn, back', '49271')]}),
+    'backwater-hat-co-trucker-cap': ('Truckers', {'Charcoal / Black': [('Side', 'classic-trucker-charcoal-2')], 'Heather Grey / Black': [('Side', 'classic-trucker-heather-2')], 'Loden': [('Side', 'classic-trucker-loden-2')]}),
     'maryland-skyline-rope-hat': ('Rope hats', {'Black': [('Skyline guide', '20261')]}),
     'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848': ('Rope hats', {'Black': [('Skyline guide', '20261')]}),
     'tennessee-nashville-skyline-with-smokey-mountains-rope-cap': ('Rope hats', {'Black': [('Side', 'tennessee-rope-cap-black-2')], 'Granite': [('Side', 'tennessee-rope-cap-granite-2')], 'Ivory': [('Side', 'tennessee-rope-cap-ivory-2')]}),
