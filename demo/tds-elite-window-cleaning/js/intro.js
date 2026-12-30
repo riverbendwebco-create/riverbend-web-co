@@ -5,8 +5,7 @@
 var B='/demo/tds-elite-window-cleaning/img/',hero=document.getElementById('hero'),root=document.documentElement;if(!hero)return;
 var box=hero.querySelector('.hbox'),art=hero.querySelector('.hart'),C=TD.clamp,SS=TD.ss,over=false,W=0,H=0,layer,cv,sq,raf=0,t0=0,tl=0,wet=null,mask=null,mg,path=[],DUR=3.15;
 function done(fast){if(over)return;over=true;cancelAnimationFrame(raf);root.classList.remove('intro');root.classList.add('introdone');if(!layer)return;layer.style.transition='opacity '+(fast?.22:.3)+'s';layer.style.opacity=0;setTimeout(function(){wet&&wet.end&&wet.end();layer.remove();layer=null},360)}
-if(scrollY>innerHeight*.3||TD.reduce){ /* already further down, or motion is turned down: the glass just clears */
-  if(TD.reduce&&scrollY<innerHeight*.3)root.classList.add('introfade');done(true);return}
+if(scrollY>innerHeight*.3){done(true);return} /* already further down the page */
 /* ---- the blade's way: two level pulls that bow a little, the turn happens out of sight. Everything follows from the time */
 function pose(t){ /* seconds -> middle of the blade, half length, angle, direction, touching */
   var L=H*.31,m=Math.max(60,L*.34),a=C((t-.5)/1.08,0,1),b=C((t-1.72)/1.08,0,1),e;function ease(v){return v<.5?2*v*v*.55+v*.45:1-(2*(1-v)*(1-v)*.55+(1-v)*.45)}
@@ -80,7 +79,7 @@ function pic(s){return new Promise(function(ok,no){var i=new Image();i.onload=fu
 sq=new Image();sq.className='wsq';sq.alt='';
 var ready=art.complete&&art.naturalWidth?Promise.resolve():new Promise(function(ok,no){art.addEventListener('load',ok);art.addEventListener('error',no)});
 Promise.all([pic(B+'water.webp'),ready,new Promise(function(ok,no){sq.onload=ok;sq.onerror=no;sq.src=B+'squeegee.webp'})]).then(function(r){try{start(r[0])}catch(e){console.warn(e);done(true)}},function(){done(true)});
-setTimeout(function(){if(!t0)done(true)},6000);
+(function(){var left=60;(function w(){if(t0||over)return;if(!document.hidden&&--left<0){done(true);return}setTimeout(w,100)})()})();
 /* leaving early: finish at once and stay out of the way */
 addEventListener('scroll',function(){if(!over&&scrollY>innerHeight*.28)done(true)},{passive:true});
 addEventListener('resize',function(){if(!over&&t0&&Math.abs(hero.getBoundingClientRect().width-W)>3)done(true)});
