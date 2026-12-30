@@ -1,8 +1,9 @@
 """Puts the hat Ray sent (Dec 30, 2026) on the hero's dock, lit like the scene, over the older hat.
-Reads hero-river-v3 and hero-river-phone-v4, writes hero-river-v4, -m-v4 and -phone-v5. Run: python3 tools/backwater_hero_hat.py"""
+Reads hero-river-v3 and hero-river-phone-v4, writes hero-river-v5, -m-v5 and -phone-v6. Run: python3 tools/backwater_hero_hat.py"""
 import os,cv2,numpy as np
 from scipy import ndimage as nd
 from PIL import Image
+WIDE,PHONE=(46,8),(6,64)      # Ray, Dec 30, 2026: a little to the right on computers, a little lower on phones, flat on the dock
 HERE=os.path.dirname(os.path.abspath(__file__))
 u=cv2.imread(HERE+'/backwater_hero/hat-blue.webp');g=u.min(2)
 d=g<115;YY,XX=np.indices(g.shape);low=(YY>1500)|((YY>1345)&(XX>1590));d&=~(low&(cv2.GaussianBlur(g,(0,0),1.5)>66));l,n=nd.label(d);q=np.bincount(l.ravel());q[0]=0;d=np.isin(l,np.argsort(q)[-2:])
@@ -34,9 +35,25 @@ def go(f,W,left,bot,k=0):
     sx,sy=int(330*k),int(40*k);wood=cv2.warpAffine(P,np.float32([[1,0,-sx],[0,1,-sy]]),(w0,H),borderMode=cv2.BORDER_REFLECT)*.42
     dl=cv2.GaussianBlur(nd.binary_dilation(om,iterations=int(7*k)).astype(np.float32),(0,0),5*k);yy,xx=np.indices((H,w0));lft=np.clip((xx/k-(0 if k>.9 else -418/.663)-1750)/120,0,1)
     dl*=(yy>bot-330*k);und=P*.55;Q=wood*lft[...,None]+und*(1-lft[...,None]);P=P*(1-dl[...,None])+Q*dl[...,None]
-    return P,np.clip(O,0,255),al
+    return P,np.clip(O,0,255),al,om,k
+def seat(P,O,al,om,k,dx,dy):
+    """slides the lit hat over, repairs the scene where the older hat stood, and shades the boards under it"""
+    H,W=al.shape;mv=lambda z,x,y:cv2.warpAffine(z,np.float32([[1,0,x*k],[0,1,y*k]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);G=lambda z,q:cv2.GaussianBlur(z.astype(np.float32),(0,0),q*k)
+    yy,xx=np.indices((H,W)).astype(np.float32);off=0 if k>.9 else 1;X=(xx+418*off)/(.663 if off else 1);Y=(yy-468*off)/(.663 if off else 1)      # everything below is in the wide picture's pixels
+    dock=np.clip((Y-(1660-.2*(X-960)))/30+.5,0,1)[...,None]
+    left=mv(P,150,0)*(1-dock)+mv(P,170,-34)*dock
+    hole=np.clip(G(nd.binary_dilation(om,iterations=int(9*k)),5)*1.15,0,1)*np.clip((1560-X)/60,0,1);P=P*(1-hole[...,None])+left*hole[...,None]
+    if dy>30:      # lowered: open water and sky from just above fill the top of the older hat
+        up=mv(P,0,130);h2=np.clip(G(nd.binary_dilation(om,iterations=int(30*k)),9)*1.15,0,1)*np.clip((1500-Y)/80,0,1)*np.clip((X-1150)/120,0,1);P=P*(1-h2[...,None])+up*h2[...,None]
+    O,al=mv(O,dx,dy),mv(al,dx,dy)
+    pts=np.argwhere((al>.5)&(Y>1500))[:,::-1].astype(np.int32);hull=np.zeros((H,W),np.uint8);cv2.fillConvexPoly(hull,cv2.convexHull(pts),1)
+    low=np.clip((Y-1640)/60,0,1)
+    under=G(hull,9)*.86*np.clip(np.maximum((X-1500)/150,(Y-1875)/30),0,1); touch=G(mv(al,-3,9),5)*.92; cast=G(mv(al,-18,18),14)*.62*np.clip((Y-1800)/90,.25,1)
+    sh=np.maximum(np.maximum(under,touch),cast)*low
+    P=P*(1-sh[...,None])
+    return P*(1-al[...,None])+O*al[...,None]
 def save(r,n,q): Image.fromarray(r[...,::-1]).save(R+n+'.webp',quality=q,method=6)
 if __name__=='__main__':
-    for f,W,le,bo,out in (('hero-river-v3',1340,1028,1966,'hero-river-v4'),('hero-river-phone-v4',890,262,1768,'hero-river-phone-v5')):
-        P,O,al=go(f,W,le,bo);r=(P*(1-al[...,None])+O*al[...,None]).round().astype(np.uint8);save(r,out,84)
-        if W==1340: save(cv2.resize(r,(1672,1441),interpolation=cv2.INTER_AREA),'hero-river-m-v4',84)
+    for f,W,le,bo,out in (('hero-river-v3',1340,1028,1966,'hero-river-v5'),('hero-river-phone-v4',890,262,1768,'hero-river-phone-v6')):
+        r=seat(*go(f,W,le,bo),*(WIDE if W==1340 else PHONE)).round().astype(np.uint8);save(r,out,84)
+        if W==1340: save(cv2.resize(r,(1672,1441),interpolation=cv2.INTER_AREA),'hero-river-m-v5',84)
