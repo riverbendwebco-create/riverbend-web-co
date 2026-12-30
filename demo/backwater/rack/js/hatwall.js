@@ -1,8 +1,8 @@
-// InteractiveHatWall: hats on steel brackets over walnut slats. Same commands as RackStage.
+// InteractiveHatWall: hats on slim shelves over gray panels, an LED spot above each. Same commands as RackStage.
 // Every angle shown is a real photo; angles nobody photographed are simply not offered.
 import * as T from './three.min.js';
 import { Spring } from './physics.js';
-import { surface, onSurface, env, pool } from './room.js';
+import { onSurface, env } from './room.js';
 import { HATS } from './assets.js';
 
 const BASE = new URL('../', import.meta.url), FOV = 24, STEP = .54, ROW = .47, SIZE = .315;
@@ -16,6 +16,24 @@ export function hatShape() {
     p.setZ(i, .34 * Math.sqrt(Math.max(0, 1 - r)) + b * .16 * Math.sqrt(Math.max(0, 1 - (x / .56) ** 2)));
   }
   g.computeVertexNormals(); return g;
+}
+
+// an LED's light on its way down: narrow and bright at the lamp, wide and soft at the hat
+const BEAM = .43;
+function beam(a, spread) {
+  const W = 256, H = 256, q = document.createElement('canvas'); q.width = W; q.height = H; const g = q.getContext('2d'), d = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const v = y / H, half = .055 + .4 * Math.pow(v, .8), u = Math.abs(x / W - .5) / half, e = Math.max(0, 1 - u * u), k = (y * W + x) * 4;
+    d.data[k] = d.data[k + 1] = d.data[k + 2] = 255; d.data[k + 3] = 255 * a * e * Math.sqrt(e) * (Math.exp(-v / spread) * .55 + .45 * (1 - v)) * Math.min(1, (1 - v) * 5);
+  }
+  g.putImageData(d, 0, 0); const t = new T.CanvasTexture(q); t.colorSpace = T.SRGBColorSpace;
+  return new T.Mesh(new T.PlaneGeometry(.52, BEAM), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, blending: 2 }));
+}
+
+// the soft shade a hat leaves on the panel right behind it
+function soft() {
+  const q = document.createElement('canvas'); q.width = q.height = 128; const g = q.getContext('2d'), r = g.createRadialGradient(64, 64, 8, 64, 64, 64); r.addColorStop(0, 'rgba(20,22,26,.6)'); r.addColorStop(.55, 'rgba(20,22,26,.42)'); r.addColorStop(1, 'rgba(20,22,26,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  return new T.Mesh(new T.PlaneGeometry(.47, .29), new T.MeshBasicMaterial({ map: new T.CanvasTexture(q), transparent: true, depthWrite: false }));
 }
 
 export class HatWallStage {
@@ -43,19 +61,22 @@ export class HatWallStage {
     for (const c of [...this.wall.children]) { this.wall.remove(c); if (c.geometry && !this.keep?.includes(c.geometry)) c.geometry.dispose(); }
     const cols = Math.ceil(this.items.length / this.rows), L = Math.max(0, cols - 1) * this.step + 8, mid = (cols - 1) * this.step / 2, H = this.rows * ROW + 3;
     if (!this.panel) {
-      this.panel = ['#c9cdd4', '#c4c8cf', '#cdd1d7'].map(color => new T.MeshStandardMaterial({ color, roughness: .85, envMapIntensity: .3 }));
+      this.panel = ['#a3a7ae', '#9ea2a9', '#a8acb3'].map(color => new T.MeshStandardMaterial({ color, roughness: .85, envMapIntensity: .3 }));
       this.shelf = new T.MeshStandardMaterial({ color: '#3a3d43', roughness: .55, metalness: .25 }); this.gap = new T.MeshStandardMaterial({ color: '#8d929b', roughness: 1 });
     }
     const add = (g, m, x, y, z, cast) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.receiveShadow = true; o.castShadow = !!cast; this.wall.add(o); return o; };
     add(new T.PlaneGeometry(L, H), this.gap, mid, 0, -.03);
     const slat = new T.BoxGeometry(L, .1525, .03), P = ROW / 3;
     for (let y = -Math.ceil(H / 2 / P) * P, i = 0; y < H / 2; y += P, i++) add(slat, this.panel[(i * 7) % 3], mid, y, -.015);
-    // one slim shelf the whole length of each row, and the soft light above it
-    const glow = this.glow ||= pool(1, 1, '255,255,255', .2); this.keep = [glow.geometry];
-    for (let r = 0; r < this.rows; r++) {
-      const y = (this.rows - 1) * ROW / 2 - r * ROW; add(new T.BoxGeometry(L, .014, .17), this.shelf, mid, y - .189 + Math.max(0, y) * .1 / (this.rows * ROW + .17), .085, true);
-      for (let c = 0; c < cols; c++) { const g = new T.Mesh(glow.geometry, glow.material); g.scale.set(this.step * 1.15, ROW, 1); g.position.set(c * this.step, y + .02, .003); this.wall.add(g); }
-    }
+    // one slim shelf along each row, level with the bottoms of the hats, and an LED spot above every hat
+    const [puck, lens, back, front, shade] = this.led ||= [new T.CylinderGeometry(.034, .04, .02, 28), new T.CylinderGeometry(.031, .031, .004, 28), beam(.8, .2), beam(.42, .3), soft()]; this.keep = [puck, lens, back.geometry, front.geometry, shade.geometry];
+    this.lens ||= new T.MeshBasicMaterial({ color: '#ffffff' });
+    this.shelves = [];
+    for (let r = -1; r < this.rows; r++) { const y = (this.rows - 1) * ROW / 2 - r * ROW - .176; this.shelves.push({ y, all: [[add(new T.BoxGeometry(L, .016, .032), this.shelf, mid, 0, .016), -.008]] }); }
+    this.items.forEach((_, i) => {
+      const [x, y] = this.spot(i); const over = this.shelves[Math.round(((this.rows - 1) * ROW / 2 - y) / ROW)].all; over.push([add(puck, this.shelf, x, 0, .045), -.026], [add(lens, this.lens, x, 0, .045), -.038]); const s = new T.Mesh(shade.geometry, shade.material); s.position.set(x + .02, y - .03, .006); this.wall.add(s);
+      for (const [b, z, up] of [[back, .03, .012], [front, .06, -.004]]) { const m = new T.Mesh(b.geometry, b.material); m.position.set(x, 0, z); over.push([m, up - .04 - BEAM / 2]); m.renderOrder = z > .05 ? 5 : 0; this.wall.add(m); }
+    });
   }
   lights() {
     this.scene.add(new T.HemisphereLight('#ffffff', '#cdc8c2', 1.6));
@@ -106,7 +127,7 @@ export class HatWallStage {
     for (const h of [...this.hats.values()]) if (Math.abs(h.x / this.step - c) > n + 2) this.drop(h);
     for (let i = 0; i < this.items.length; i++) {
       if (this.hats.has(i)) continue; const p = this.items[i], [x, y] = this.spot(i); if (Math.abs(x / this.step - c) > n) continue;
-      const mat = new T.MeshLambertMaterial({ transparent: true, alphaTest: .04, side: T.DoubleSide }), m = new T.Mesh(this.shape, mat); m.castShadow = true; m.receiveShadow = false; m.visible = false; m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: 3201, alphaTest: .5 });
+      const mat = new T.MeshLambertMaterial({ transparent: true, alphaTest: .04, side: T.DoubleSide }), m = new T.Mesh(this.shape, mat); m.castShadow = false; m.receiveShadow = false; m.visible = false; m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: 3201, alphaTest: .5 });
       const h = { i, p, m, mat, x, y, lift: new Spring(0, 130, 20), glow: new Spring(1, 90, 18), open: new Spring(0, 85, 18), color: this.on.color(p) }; m.userData.hat = h; this.hats.set(i, h); this.scene.add(m); const up = this.inspecting && i === this.focus; this.wear(h, up ? this.view : 0, up); made = true;
     }
     return made;
@@ -156,6 +177,8 @@ export class HatWallStage {
     if (!this.w || !this.items.length) return; const pad = Math.min(this.h * .7, this.on.pad()), hv = this.h - pad;
     if (!this.inspecting) this.fit = Math.max(this.rows * ROW + .17, this.w < 700 ? STEP * 2.02 * hv / this.w : 0) * this.h / hv;
     this.vh.t = this.fit; this.cy.t = .035 - (this.inspecting ? this.base : (this.base = pad / 2 / this.h * this.fit)); this.room.t = this.inspecting ? this.on.side() : 0; this.sink.t = this.inspecting ? pad / this.h : 0;
+    // the brims reach out toward you, so each shelf is set by eye level: its edge always meets the bottom of its hats and never crosses them
+    if (!this.inspecting) { const eye = this.cy.t + .1, d = this.fit / 2 / Math.tan(FOV * Math.PI / 360); for (const { y, all } of this.shelves || []) for (const [m, o] of all) m.position.y = eye + (y - eye) * (d - .032) / (d - .175) + .009 + o; }
     if (snap || this.still) for (const q of [this.vh, this.cy, this.room, this.sink]) q.set(q.t);
     if (!this.inspecting && this.rows) this.x.t = this.snap(this.x.t);
   }
@@ -226,7 +249,7 @@ export class HatWallStage {
       if (me) h.px = Math.min(tall * .74 / h.sy, wide * .8 / h.sx) * h.sx / vis * this.h;
       h.m.scale.set(h.sx * big, h.sy * big, h.sz * big);
       const tx = this.x.x - vis * a * this.room.x / 2 * near + this.pan.x, ty = this.cy.x + vis * this.sink.x / 2 * near + this.pan.y;
-      h.m.position.set(h.x + (tx - h.x) * o, (h.y - .176 + h.sy / 2) * (1 - o) + ty * o + h.lift.x * .014, .035 + h.lift.x * .07 + o * .75);
+      h.m.position.set(h.x + (tx - h.x) * o, (h.y - .176 + h.sy / 2) * (1 - o) + ty * o, .035 + h.lift.x * .03 + o * .75);
       h.m.rotation.set(-.05 * (1 - o) + (me ? this.tip.x * o : 0), me ? (this.turn.x + this.spin) * o : 0, 0); h.mat.color.setRGB(h.glow.x, h.glow.x * 1.04, h.glow.x * 1.085);
     }
     if (this.focus !== this.shown) { this.shown = this.focus; this.on.change(this.focus); }
