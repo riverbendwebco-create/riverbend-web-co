@@ -383,3 +383,30 @@ body.menu-open .jump{display:none}
 
 /* SplitText line masks clip overflow; give descenders (y, p, g) room so they are not cut off */
 .ln-mask{padding-bottom:.24em;margin-bottom:-.24em}
+
+/* dental implant, scroll controlled (implant.js) */
+.imp{position:relative;height:calc(100svh + 230vh);background:linear-gradient(#FAF9F4,#EAF0E7 55%,#DDE7DA);color:var(--forest-d)}
+.imp-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.imp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.imp-wrap{position:relative;height:100%;max-width:1440px}
+.imp-head{position:absolute;left:var(--pad);top:calc(122px + 5vh);width:min(29vw,410px)}
+.imp h2{font-size:clamp(2.3rem,3.9vw,3.9rem);margin-bottom:18px}
+.imp .lead{font-size:clamp(1.05rem,1.35vw,1.25rem)}
+.imp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.imp-part{position:absolute;top:0;left:68%;width:min(26%,340px);opacity:0;visibility:hidden;will-change:transform,opacity}
+.imp-part h3,.imp-fin h3{font-size:clamp(1.9rem,2.5vw,2.5rem);margin-bottom:6px}.imp-part p,.imp-fin p{font-size:18px;line-height:1.5}
+.imp-ln{position:absolute;left:0;top:0;width:100px;height:1.5px;background:var(--leaf);transform-origin:0 50%;opacity:0}
+.imp-fin{position:absolute;left:var(--pad);top:50%;transform:translateY(-46%);width:min(25vw,350px);opacity:0;visibility:hidden}
+.imp-note{position:absolute;left:var(--pad);bottom:22px;font-size:14px;color:var(--mute);max-width:min(29vw,400px);line-height:1.45}
+.imp .wrap{padding:0;margin:0 auto}.imp-wrap>*{margin-left:0}
+@media(max-width:620px),(max-width:860px) and (orientation:portrait){
+ .imp{height:calc(100svh + 190vh)}
+ .imp-head{left:var(--pad);right:var(--pad);top:124px;width:auto;text-align:center}.imp h2{font-size:clamp(1.75rem,7.6vw,2.9rem);margin:0 auto 6px;max-width:15ch}.imp-head .lead,.imp-head .imp-cta{display:none}
+ .imp-parts{position:absolute;left:var(--pad);right:var(--pad);bottom:138px;height:112px}.imp-part{left:0;right:0;top:0;width:auto;text-align:center}.imp-part p{margin:0 auto;max-width:34ch}
+ .imp-ln{display:none}.imp-fin{left:var(--pad);right:var(--pad);top:auto;bottom:128px;transform:none;width:auto;text-align:center}.imp-fin p{margin:0 auto;max-width:42ch;font-size:16.5px;line-height:1.42}.imp-fin h3{font-size:1.75rem;margin-bottom:3px}.imp-fin .imp-cta{justify-content:center;margin-top:12px}.imp-fin .btn{min-height:46px}
+ .imp-note{left:var(--pad);right:var(--pad);bottom:82px;max-width:none;text-align:center;font-size:13px}
+}
+@media(min-width:600px) and (max-width:860px){.imp-parts{bottom:170px}.imp-fin{bottom:160px}.imp-note{bottom:100px}}
+@media(max-height:560px) and (min-width:621px) and (orientation:landscape){.imp-part h3,.imp-fin h3{font-size:1.45rem;margin-bottom:2px}.imp-part p,.imp-fin p{font-size:15.5px;line-height:1.35}.imp-head .lead{font-size:16px}.imp h2{font-size:2rem;margin-bottom:8px}.imp-head{top:128px}.imp-cta{margin-top:12px}.imp-note{display:none}}
+.imp-still{height:auto}.imp-still .imp-pin{position:relative}
+@media(max-height:480px) and (min-width:621px) and (orientation:landscape){.imp-part p,.imp-head .imp-cta,.imp-fin .imp-cta{display:none}.imp-head{top:120px}.imp h2{font-size:1.65rem}.imp-fin{top:120px;transform:none}.imp-part h3{font-size:1.3rem;margin:0}}

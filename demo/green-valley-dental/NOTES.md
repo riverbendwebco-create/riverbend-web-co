@@ -29,3 +29,10 @@ GSAP SplitText is under the GreenSock standard license: confirm it before chargi
 - Financial policy, forms and first-visit wording come from the current site. Forms link to the practice's own PDFs.
 - The appointment form only opens the visitor's email app (mailto). There is no booking system and nothing is stored or collected.
 - Structured data (Dentist, two offices) is included and correct for the info above, but the pages stay noindex until the practice signs off.
+
+## Dental implant (Dec 30, 2026)
+- Section `#implant` on the home page, after Services (linked from Restorative > Dental implants). Scroll takes the crown, abutment and implant fixture apart along one line, puts them back together and shows them seated between teeth. Scrolling back reverses it. "Skip this" jumps past.
+- The parts are an original 3D model rendered with Blender (`tools/dental/implant.py`, packed by `implant_pack.py`), 24 pictures per part plus the cutaway, about 1.2 MB, loaded only when the visitor gets near. No WebGL, so it looks the same on every device.
+- It is a simplified teaching picture, labeled that way. **Dr. Pearson should read the wording and look at the parts before launch**: implant shapes, whether a molar is the right example, and whether the office wants the word "fixture".
+- The current site lists implants under services. No claim is made about brand, success rate, price, healing time or who places them.
+- Less motion setting: one still view with all three parts named.
