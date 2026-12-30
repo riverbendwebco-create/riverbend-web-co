@@ -12,27 +12,62 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 
 /* data */
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var data={active:[],sold:[],attribution:'',snapshot:''},all=[];
-function card(l){var p=l.photos||[];var ph=p.length?'<div class="ph"><img class="main" src="'+esc(p[0])+'?w=900" alt="Photo of '+esc(l.address)+'" referrerpolicy="no-referrer" loading="lazy"></div>'+(p.length>1?'<div class="th">'+p.map(function(u,i){return '<button type="button" data-u="'+esc(u)+'" class="'+(i?'':'on')+'" aria-label="Photo '+(i+1)+'"><img src="'+esc(u)+'?w=160" alt="" referrerpolicy="no-referrer" loading="lazy"></button>'}).join('')+'</div>':''):'<div class="ph empty"><span>Photo coming soon</span></div>';return '<article class="lcard">'+ph+'<div class="lb"><p class="lp">'+esc(l.price)+'</p><span class="lst">'+esc(l.status)+'</span><p class="la">'+esc(l.address)+'</p><p class="lc">'+esc(l.city)+'</p><p class="ln">'+esc(l.note)+'</p><p class="lf">'+l.facts.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</p><a class="lv" href="'+esc(l.url)+'" rel="noopener">View on Realty.com</a></div></article>'}
-var tr=$('#track');
-function cnt(){var k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));$('#lCount').textContent=(k+1)+' / '+Math.max(all.length,1)}
+var data={active:[],sold:[],attribution:'',snapshot:''};
+var acc=$('#acc'),look=$('#look'),L=null,openK=-1;
 fetch('data/listings.json').then(function(r){return r.json()}).then(function(d){
-  data=d;all=d.active.concat(d.sold);$('#lsnap').textContent='as of '+d.snapshot;$('#lAttr').textContent=d.photoNote||d.attribution;
-  tr.innerHTML=all.map(function(l){return card(l)}).join('');cnt();
-  var s=d.sold[0];if(s)$('#soldCard').innerHTML=(s.photos&&s.photos[0]?'<div class="ph"><img class="main" src="'+esc(s.photos[0])+'?w=700" alt="Photo of '+esc(s.address)+'" referrerpolicy="no-referrer" loading="lazy"></div>':'')+'<p class="lab">Closed <em>'+esc(d.snapshot)+'</em></p><p class="lp">'+esc(s.price)+'</p><p class="la">'+esc(s.address)+'</p><p class="lc">'+esc(s.city)+'</p><p class="ln">'+esc(s.note)+'</p><p class="lf">'+s.facts.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</p><a class="lv" href="'+esc(s.url)+'" rel="noopener">View on Realty.com</a><p class="tiny">'+esc(d.attribution)+'</p>';
-  $('#legalAttr').textContent=d.attribution;
-}).catch(function(){tr.innerHTML='<p>Listings could not load. Call Jen at <a href="tel:+16082145777">(608) 214-5777</a>.</p>'});
-tr.addEventListener('scroll',cnt,{passive:true});
-tr.addEventListener('click',function(e){var b=e.target.closest('.th button');if(!b)return;var c=b.closest('.lcard');c.querySelector('.main').src=b.dataset.u+'?w=900';$$('.th button',c).forEach(function(x){x.classList.toggle('on',x===b)})});
-tr.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'){var p=i.closest('.ph,.th button');if(i.classList.contains('main')){p.classList.add('empty');p.innerHTML='<span>Photo unavailable</span>'}else i.style.display='none'}},true);
-$('#lPrev').onclick=function(){tr.scrollBy({left:-tr.clientWidth,behavior:'smooth'})};$('#lNext').onclick=function(){tr.scrollBy({left:tr.clientWidth,behavior:'smooth'})};
+  data=d;L=d.active[0];$('#lAttr').textContent=d.photoNote||d.attribution;$('#legalAttr').textContent=d.attribution;
+  if(L)folio();else $('#fhead').innerHTML='<p class="fa">No active listings right now. Call Jen at <a href="tel:+16082145777">(608) 214-5777</a>.</p>';
+  var s=d.sold[0];if(s)$('#soldCard').innerHTML=(s.photos&&s.photos[0]?'<div class="ph"><img class="main" src="'+esc(s.photos[0])+'?w=700" alt="Photo of '+esc(s.address)+'" referrerpolicy="no-referrer" loading="lazy"></div>':'')+'<p class="lab">Closed</p><p class="lp">'+esc(s.price)+'</p><p class="la">'+esc(s.address)+'</p><p class="lc">'+esc(s.city)+'</p><p class="ln">'+esc(s.note)+'</p><p class="lf">'+s.facts.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</p><a class="lv" href="'+esc(s.url)+'" rel="noopener">View on Realty.com</a><p class="tiny">'+esc(d.attribution)+'</p>';
+}).catch(function(){$('#fhead').innerHTML='<p class="fa">Listings could not load. Call Jen at <a href="tel:+16082145777">(608) 214-5777</a>.</p>'});
+
+/* ---- the listing as a photo accordion. A mouse opens a panel by pointing at it and enters with a click; a finger opens it with one tap and enters with the next, or with View property */
+function folio(){
+  $('#fhead').innerHTML='<p class="fp">'+esc(L.price)+' <span class="lst">'+esc(L.status)+'</span></p><p class="fa"><b>'+esc(L.address)+'</b> '+esc(L.city)+'</p><p class="ff">'+L.facts.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</p>';
+  acc.innerHTML=L.panels.map(function(p,i){return '<div class="pan" data-k="'+i+'"><button type="button" class="pb" aria-expanded="false" aria-label="'+esc(p.name)+'. '+esc(p.text)+'"><img src="'+esc(L.photos[p.p])+'" alt="" referrerpolicy="no-referrer" style="object-position:'+esc(p.pos)+'"><span class="pn">'+esc(p.name)+'</span></button><div class="pi"><b aria-hidden="true">'+esc(p.name)+'</b><p>'+esc(p.text)+'</p><button type="button" class="btn pv" tabindex="-1">View property</button></div></div>'}).join('');
+  $$('.pan',acc).forEach(function(p,k){
+    p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&look.hidden&&!busyL&&performance.now()-shut>500)openPan(k)});
+    p.querySelector('.pb').addEventListener('focus',function(){if(this.matches(':focus-visible'))openPan(k)});
+    var was=-1;p.addEventListener('pointerdown',function(){was=openK},true);
+    p.querySelector('.pb').addEventListener('click',function(e){var kb=e.detail===0;if((kb||was===k)&&openK===k)enter(k);else openPan(k);was=openK});
+    p.querySelector('.pv').addEventListener('click',function(){enter(k)});
+    var im=p.querySelector('img');im.addEventListener('error',function(){p.classList.add('nop')});
+  });
+  openPan(0);
+}
+function openPan(k){if(k===openK)return;openK=k;$$('.pan',acc).forEach(function(p,i){var o=i===k;p.classList.toggle('open',o);p.querySelector('.pb').setAttribute('aria-expanded',o?'true':'false');p.querySelector('.pv').tabIndex=o?0:-1})}
+
+/* ---- the same photo grows out of its panel into the full view, and goes back to where it came from */
+var shut=-1e4,cp=0,fromK=0,backY=0,busyL=false,EZ='cubic-bezier(.22,.8,.2,1)',calmL=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function photo(i,fade){cp=(i+L.photos.length)%L.photos.length;var im=$('#lkImg');im.src=L.photos[cp];im.alt='Photo '+(cp+1)+' of '+L.photos.length+', '+L.address;if(fade&&im.animate&&!calmL)im.animate([{opacity:.25},{opacity:1}],{duration:260,easing:'ease-out'});
+  $('#lkCount').textContent=(cp+1)+' of '+L.photos.length;$$('#lkTh button').forEach(function(b,n){var o=n===cp;b.classList.toggle('on',o);if(o){b.setAttribute('aria-current','true');var t=$('#lkTh');t.scrollTo({left:b.offsetLeft-t.clientWidth/2+b.offsetWidth/2,behavior:fade&&!calmL?'smooth':'auto'})}else b.removeAttribute('aria-current')});
+  [1,-1].forEach(function(o){(new Image()).src=L.photos[(cp+o+L.photos.length)%L.photos.length]})}
+function fly(a,b,src,pa,pb,done){var g=document.createElement('div');g.className='fly';g.innerHTML='<img alt="" referrerpolicy="no-referrer">';var im=g.firstChild;im.src=src;document.body.appendChild(g);
+  function box(r){return{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'}}
+  if(!g.animate||calmL){g.remove();done();return}
+  im.animate([{objectPosition:pa},{objectPosition:pb}],{duration:640,easing:EZ,fill:'both'});
+  var an=g.animate([box(a),box(b)],{duration:640,easing:EZ,fill:'both'}),end=false;function fin(){if(end)return;end=true;done();requestAnimationFrame(function(){requestAnimationFrame(function(){g.remove()})})}an.onfinish=fin;setTimeout(fin,900)}
+function enter(k){if(busyL||!look.hidden)return;busyL=true;fromK=k;backY=window.pageYOffset;var p=L.panels[k],pan=$$('.pan',acc)[k];
+  if(!$('#lkTh').children.length){$('#lkTh').innerHTML=L.photos.map(function(u,i){return '<button type="button" data-n="'+i+'" aria-label="Photo '+(i+1)+'"><img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer" loading="lazy"></button>'}).join('');
+   $('#lkInfo').innerHTML='<p class="fp">'+esc(L.price)+' <span class="lst">'+esc(L.status)+'</span></p><h3 id="lkA">'+esc(L.address)+'</h3><p class="lc">'+esc(L.city)+'</p><ul class="lkf">'+L.facts.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul><p class="ln">'+esc(L.note)+'</p><div class="row"><a class="btn" href="tel:+16082145777">Call Jen</a><a class="btn ghost" href="'+esc(L.url)+'" rel="noopener">See it on Realty.com</a></div><p class="tiny">Checked '+esc(data.snapshot)+'. '+esc(data.attribution)+'</p>'}
+  look.hidden=false;look.classList.remove('in');photo(p.p);var st=$('#lkStage'),r=pan.getBoundingClientRect();st.style.visibility='hidden';pan.classList.add('away');void look.offsetWidth;look.classList.add('in');
+  fly(r,st.getBoundingClientRect(),L.photos[p.p],p.pos,'50% 50%',function(){st.style.visibility='';busyL=false;$('#lkClose').focus({preventScroll:true})})}
+function leave(){if(busyL||look.hidden)return;busyL=true;var st=$('#lkStage'),pan=$$('.pan',acc)[fromK],p=L.panels[fromK],q=L.panels.findIndex(function(x){return x.p===cp});
+  if(q>=0&&q!==fromK){pan.classList.remove('away');fromK=q;openPan(q);pan=$$('.pan',acc)[q];p=L.panels[q];pan.classList.add('away')}
+  window.scrollTo(0,backY);var a=st.getBoundingClientRect(),src=L.photos[cp];look.classList.remove('in');st.style.visibility='hidden';
+  acc.classList.add('still');var b=pan.getBoundingClientRect();
+  fly(a,b,src,'50% 50%',p.pos,function(){acc.classList.remove('still');pan.classList.remove('away');look.hidden=true;st.style.visibility='';busyL=false;shut=performance.now();pan.querySelector('.pb').focus({preventScroll:true})})}
+$('#lkClose').onclick=leave;$('#lkPrev').onclick=function(){photo(cp-1,1)};$('#lkNext').onclick=function(){photo(cp+1,1)};
+$('#lkTh').addEventListener('click',function(e){var b=e.target.closest('button');if(b)photo(+b.dataset.n,1)});
+look.addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();leave()}else if(e.key==='ArrowRight'){e.preventDefault();photo(cp+1,1)}else if(e.key==='ArrowLeft'){e.preventDefault();photo(cp-1,1)}else if(e.key==='Tab'){var f=$$('button,a',look).filter(function(x){return x.offsetParent}),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+(function(){var x0=0,y0=0,st=$('#lkStage');st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});st.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>44&&Math.abs(dx)>1.4*Math.abs(t.clientY-y0))photo(cp+(dx<0?1:-1),1)},{passive:true})})();
+['wheel','touchmove'].forEach(function(n){look.addEventListener(n,function(e){e.stopPropagation();var t=e.target;while(t&&t!==look){if((t.scrollHeight>t.clientHeight+2&&/auto|scroll/.test(getComputedStyle(t).overflowY))||(t.id==='lkTh'))return;t=t.parentNode}if(look.scrollHeight>look.clientHeight+2)return;e.preventDefault()},{passive:false})});
 
 /* map: real Google Maps embed with a tab per town */
 var TOWNS=[
  {n:'All towns',q:'42.5805,-89.7650',z:11,t:'Jen works in Wayne, South Wayne, Browntown and Monroe, in Lafayette and Green counties.'},
  {n:'Monroe',q:'Monroe, WI',z:12,t:'Monroe, Green County. Jen\'s office is at 521 6th St.'},
  {n:'Browntown',q:'Browntown, WI',z:13,t:'Browntown, Green County. Listing: 102 S Mill Street.'},
- {n:'South Wayne',q:'South Wayne, WI',z:13,t:'South Wayne, Lafayette County. Listing: 5998 County Rd D, and a recent sale on S Varnum Street.'},
+ {n:'South Wayne',q:'South Wayne, WI',z:13,t:'South Wayne, Lafayette County. A recent sale on S Varnum Street.'},
  {n:'Wayne',q:'Town of Wayne, Lafayette County, WI',z:12,t:'Town of Wayne, Lafayette County.'}
 ];
 function mapSrc(t){return 'https://www.google.com/maps?q='+encodeURIComponent(t.q)+'&z='+t.z+'&output=embed'}
@@ -169,7 +204,7 @@ $('#mForm').addEventListener('submit',function(e){e.preventDefault();this.hidden
 var tw=false,anchor=0,settleT=0;
 function stopY(i){return Math.round(tFor(ROOMS[i][0])*unit)}
 function nearest(){var y=window.pageYOffset,b=0,d=1e9;for(var i=0;i<ROOMS.length;i++){var k=Math.abs(stopY(i)-y);if(k<d){d=k;b=i}}return b}
-function overlay(){return !$('#drawer').hidden||!$('#modal').hidden||!$('#legal').hidden}
+function overlay(){return !$('#look').hidden||!$('#drawer').hidden||!$('#modal').hidden||!$('#legal').hidden}
 function tweenTo(y,D){var y0=window.pageYOffset,t0=performance.now();D=D||800;tw=true;
   (function f(now){var u=clamp((now-t0)/D,0,1),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;window.scrollTo(0,y0+(y-y0)*e);if(u<1)requestAnimationFrame(f);else{tw=false;window.scrollTo(0,y);anchor=nearest()}})(t0)}
 function onScroll(){
@@ -181,7 +216,7 @@ function onScroll(){
 window.addEventListener('scroll',onScroll,{passive:true});
 document.addEventListener('keydown',function(e){
   if(reduce||overlay()||e.altKey||e.ctrlKey||e.metaKey)return;var tg=e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg))return;
-  var k=e.key,d=0;if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!/BUTTON|A/.test(tg)))d=1;else if(k==='ArrowUp'||k==='PageUp')d=-1;else if(k==='ArrowRight'||k==='ArrowLeft'){if(e.target.closest&&e.target.closest('#track,#mtabs'))return;d=k==='ArrowRight'?1:-1}else return;
+  var k=e.key,d=0;if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!/BUTTON|A/.test(tg)))d=1;else if(k==='ArrowUp'||k==='PageUp')d=-1;else if(k==='ArrowRight'||k==='ArrowLeft'){if(e.target.closest&&e.target.closest('#mtabs'))return;d=k==='ArrowRight'?1:-1}else return;
   e.preventDefault();if(tw)return;anchor=clamp(nearest()+d,0,ROOMS.length-1);tweenTo(stopY(anchor),800)
 });
 
