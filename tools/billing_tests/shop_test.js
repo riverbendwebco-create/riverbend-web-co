@@ -89,7 +89,7 @@ r=order({expect:tot,cust:'c0.bad'}); ok('A dead session still checks out as a gu
 P({action:'shop_logout',cust:me.cust}); ok('Log out ends it',P({action:'shop_me',cust:me.cust}).error==='signin'&&P({action:'shop_me',cust:other.cust}).ok);
 // ---- counted stock
 { const hv=cat.products.find(p=>p.h==='compass-hat'), v=hv.v[0], n0=v[5], one=q=>[{h:hv.h,id:v[0],q}], qt=q=>(clr(),P({action:'shop_quote',items:one(q),state:'WI'})), buy=(q,x={})=>order({items:one(q),to:{...to,state:'WI'},expect:qt(q).total,...x}); v[5]=3;
-  ok('New hats start with 100 to sell',n0===100&&cat.products.filter(p=>p.v.some(x=>x.length>5)).length===5);
+  ok('New hats start with 100 to sell',n0===100&&cat.products.filter(p=>p.v.some(x=>x.length>5)).length===6);
   const i3=crypto.randomUUID(), a=buy(2,{idem:i3}), pays=Q.pays.length; ok('Two of three sold',a.ok,a);
   let z=qt(2); ok('More than are left is refused with the number left',z.error==='few'&&z.left===1&&order({items:one(2),expect:1}).error==='few'&&Q.pays.length===pays,z);
   delete H.cache['sho_'+i3]; const b=order({items:one(2),to:{...to,state:'WI'},expect:a.order.total,idem:i3}); ok('A retry does not count itself',b.ok&&b.order.no===a.order.no&&Q.pays.length===pays,b);

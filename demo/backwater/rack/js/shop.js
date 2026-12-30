@@ -11,7 +11,7 @@ const RACK = false;
 const PRICES = { rack: [['Under $25', 0, 2500], ['$25 to $45', 2500, 4500], ['$45 and up', 4500, 1e9]], hats: [] };
 const CATS = [['m', "Men's"], ['w', "Women's"], ['c', 'Backwater Classics']];
 // the Hats page: the order, tabs and short names of the design. The full name stays on the product.
-const HATS1 = { 'black-camo-mini-cow-hat': 'Black Camo Mini Cow', 'royal-blue-mini-cow-two-tone-trucker-hat': 'Royal Blue Mini Cow', 'mini-cow-two-tone-hat': 'Two Tone Mini Cow', 'compass-hat': 'Compass Hat', 'two-tone-circle-patch-hat': 'Two Tone Circle Patch', 'backwater-hat-co-rope-cap-vintage-snapback-hat': 'Black Rope Cap', 'sunwashed-rope-cap': 'Vintage Rope Cap', 'backwater-hat-co-snapback-trucker-cap-black': 'Snapback Trucker', 'backwater-hat-co-trucker-cap': 'Classic Trucker', 'tennessee-nashville-skyline-with-smokey-mountains-rope-cap': 'Tennessee Skyline', 'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848': 'Wisconsin Skyline', 'maryland-skyline-rope-hat': 'Maryland Skyline', 'all-black-two-tone': 'All Black Two Tone' }, ORDER = Object.keys(HATS1);
+const HATS1 = { 'black-rope-cap-blue-script-hat': 'Blue Script Rope Cap', 'black-camo-mini-cow-hat': 'Black Camo Mini Cow', 'royal-blue-mini-cow-two-tone-trucker-hat': 'Royal Blue Mini Cow', 'mini-cow-two-tone-hat': 'Two Tone Mini Cow', 'compass-hat': 'Compass Hat', 'two-tone-circle-patch-hat': 'Two Tone Circle Patch', 'backwater-hat-co-rope-cap-vintage-snapback-hat': 'Black Rope Cap', 'sunwashed-rope-cap': 'Vintage Rope Cap', 'backwater-hat-co-snapback-trucker-cap-black': 'Snapback Trucker', 'backwater-hat-co-trucker-cap': 'Classic Trucker', 'tennessee-nashville-skyline-with-smokey-mountains-rope-cap': 'Tennessee Skyline', 'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848': 'Wisconsin Skyline', 'maryland-skyline-rope-hat': 'Maryland Skyline', 'all-black-two-tone': 'All Black Two Tone' }, ORDER = Object.keys(HATS1);
 const short = p => HATS1[p.h] || p.t.replace(/ (Classic Snapback|(Hat )?Snapback( Hat)?)$/i, '');
 const HT = [['', 'All Hats'], ['Rope hats', 'Rope Caps'], ['Truckers', 'Truckers'], ['Snapbacks', 'Snapbacks']], SORT = [['up', 'Price, low to high'], ['down', 'Price, high to low'], ['az', 'Name, A to Z']];
 // the clothing pages: the order and short names of Ray's design. The full name stays on the product.
@@ -128,7 +128,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
   // a hat on the tan backdrop, with its heart, name and price
   card(p) {
     const s = this.s(p), can = this.stage && this.shown.includes(p), n = short(p), f = s.color.views[0][1], k = q => new URL(`h/v2/${f}${q}.webp`, BASE).href, d = el('div', { className: 'hcard' });
-    const open = el(can ? 'button' : 'a', { className: 'hopen', ...(can ? { type: 'button', onclick: () => this.ready(p, () => { this.back = scrollY; this.view('3d'); this.pick(this.shown.indexOf(p)); this.inspect(true); scrollTo({ top: Math.max(0, this.root.getBoundingClientRect().top + scrollY - (document.querySelector('header.top')?.offsetHeight || 0) - 1), behavior: 'instant' }); }, open) } : { href: link(p) }) });
+    const open = el(can ? 'button' : 'a', { className: 'hopen', ...(can ? { type: 'button', onclick: () => this.ready(p, () => { this.back = scrollY; this.view('3d'); this.pick(this.shown.indexOf(p)); this.inspect(true); }, open) } : { href: link(p) }) });
     if (can) { for (const e of ['pointerenter', 'pointerdown', 'focus']) open.addEventListener(e, () => this.stage?.sharp?.(p)); if (!navigator.connection?.saveData) this.near(open, p); }
     open.append(el('span', { className: 'hpic' }, el('img', { src: k('-s'), alt: '', loading: 'lazy' })), el('span', { className: 'hname', textContent: n, title: p.t }), el('span', { className: 'hprice', textContent: priceOf(p) + (inStock(p) ? '' : ', sold out') })); $('img', open).srcset = `${k('-s')} 1x, ${k('')} 2x`; open.dataset.h = p.h;
     const heart = el('button', { type: 'button', className: 'heart', ariaLabel: `Save ${n}`, ariaPressed: String(saves.has(p.h)), onclick: () => { heart.setAttribute('aria-pressed', saves.toggle(p.h)); document.dispatchEvent(new Event('saved')); } }); heart.innerHTML = I.h; heart.dataset.h = p.h; d.append(open, heart); return d;
@@ -171,7 +171,10 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
   }
   inspect(on) {
     on = !!on; if (!!this.open === on) return; this.open = on; if (on) for (const o of all) if (o !== this) o.inspect(false);
-    this.root.classList.toggle('inspect', on); document.body.classList.toggle('looking', on); this.stage?.inspect(on); this.$('.panel').inert = !on; this.$('.bar').inert = on; this.$('.pb').scrollTop = 0;
+    this.root.classList.toggle('inspect', on); document.body.classList.toggle('looking', on); this.stage?.inspect(on); this.$('.panel').inert = !on; this.$('.bar').inert = on;
+    // the opened hat sits fully in view, a hair below the header (exactly flush, some browsers leave the picture unpainted)
+    if (on && this.hats) for (const ms of [0, 60]) setTimeout(() => this.open && scrollTo({ top: Math.max(0, this.root.getBoundingClientRect().top + scrollY - (document.querySelector('header.top')?.offsetHeight || 0) - 1), behavior: 'instant' }), ms);
+    this.$('.pb').scrollTop = 0;
     if (on) { if (this.stage?.sharp) { const c = this.s(this.p).color; c.views.forEach((_, v) => this.stage.sharp(this.p, v)); for (const o of this.p.colors) this.stage.sharp(this.p, 0, o); } sound.cloth(); this.tell(); this.faces(); this.$('.back').focus({ preventScroll: true }); const q = this.root.getBoundingClientRect(), H = $('header.top').getBoundingClientRect().height; if (Math.abs(q.top - H) > 12) scrollTo({ top: scrollY + q.top - H, behavior: 'smooth' }); }
     else if (this.back != null && this.hats) { const y = this.back, h = this.p?.h; this.back = null; this.$('.need').hidden = true; this.view('grid'); scrollTo({ top: y, behavior: 'instant' }); this.$(`.hopen[data-h="${h}"]`)?.focus({ preventScroll: true }); }
     else { this.$('.need').hidden = true; if (this.root.contains(document.activeElement)) this.$('.look').focus({ preventScroll: true }); }
@@ -215,6 +218,6 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
       });
     } catch (e) { if (e) console.error(e); flat(); }
     if (!this.home1) try { if (sessionStorage.getItem(this.vkey) === 'grid') this.mode = 'grid'; } catch { }
-    const item = this.item; this.apply(); this.root.classList.add('up'); if (this.stage) { const RO = new ResizeObserver(() => { this.stage?.frame(); this.stage?.wake(); }); RO.observe(this.$('.bar')); RO.observe(this.$('.panel')); } if (item && this.stage && this.p?.h === item && this.mode !== 'grid') this.inspect(true);
+    const item = this.item; this.apply(); this.root.classList.add('up'); if (this.stage) { const RO = new ResizeObserver(() => { if (this.hats && !this.open) this.stage?.layout(); else this.stage?.frame(); this.stage?.wake(); }); RO.observe(this.$('.bar')); RO.observe(this.$('.panel')); } if (item && this.stage && this.p?.h === item && this.mode !== 'grid') this.inspect(true);
   }
 }
