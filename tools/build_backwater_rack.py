@@ -44,6 +44,12 @@ HATS = {
     'tennessee-nashville-skyline-with-smokey-mountains-rope-cap': ('Rope hats', {}),
     'backwater-hat-co-rope-cap-vintage-snapback-hat': ('Rope hats', {}),
     'sunwashed-rope-cap': ('Rope hats', {}),
+    # added by Ray Dec 29, 2026 (tools/backwater_new_hats.py)
+    'black-camo-mini-cow-hat': ('Truckers', {'Black Camo': [('Side', 'black-camo-mini-cow-2'), ('Patch', 'black-camo-mini-cow-3')]}),
+    'royal-blue-mini-cow-two-tone-trucker-hat': ('Truckers', {'Royal Blue / White': [('Side', 'royal-blue-mini-cow-2'), ('Patch', 'royal-blue-mini-cow-3'), ('Top', 'royal-blue-mini-cow-4')]}),
+    'mini-cow-two-tone-hat': ('Snapbacks', {'Ivory / Olive': [('Side', 'two-tone-mini-cow-2'), ('Patch', 'two-tone-mini-cow-3'), ('Top', 'two-tone-mini-cow-4')]}),
+    'compass-hat': ('Truckers', {'Gray / White': [('Side', 'gray-compass-2'), ('Patch', 'gray-compass-3'), ('Top', 'gray-compass-4')]}),
+    'two-tone-circle-patch-hat': ('Snapbacks', {'Ivory / Olive': [('Side', 'two-tone-circle-patch-2')]}),
 }
 # the store points this color at a photo of someone wearing it; this is its plain front photo
 FRONT = {'629636332183773455': '13418'}
@@ -148,7 +154,7 @@ def product(h):
     size = lambda v: v['o'][si] if si is not None else (v['o'][0] if p['type'] == 'Gift cards' else 'One size')
     sizes = sorted({size(v) for v in V}, key=lambda x: (SIZES.index(x) if x in SIZES else 99, x))
     if p['type'] == 'Gift cards': sizes = list(dict.fromkeys(size(v) for v in V))
-    p.update(colors=colors, sizes=sizes, v=[[v['id'], names.index(col(v)), sizes.index(size(v)), v['price'], int(v['avail'])] for v in V if col(v) in names])
+    p.update(colors=colors, sizes=sizes, v=[[v['id'], names.index(col(v)), sizes.index(size(v)), v['price'], int(v['avail'])] + ([v['stock']] if 'stock' in v else []) for v in V if col(v) in names])
     about = dict(about=[x if x[-1] in '.!?' else x + '.' for x in lines if not x.startswith('\u2022') and x != title and x.lower() != 'details'][:2],
                  specs=[x.lstrip('\u2022 ') for x in lines if x.startswith('\u2022')])
     return p, about, gaps

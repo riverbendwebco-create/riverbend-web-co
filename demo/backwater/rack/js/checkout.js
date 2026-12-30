@@ -24,7 +24,7 @@ async function lines(flag) {
   return L.length;
 }
 function fail(r) {
-  const own = r.name && SAY[r.error] ? `${r.name} ${SAY[r.error]}` : SAY[r.error];
+  const own = r.error === 'few' ? `Only ${r.left} left of ${r.name}. Lower the number in your bag to continue.` : r.name && SAY[r.error] ? `${r.name} ${SAY[r.error]}` : SAY[r.error];
   say(own || 'Something went wrong and your card was not charged. Please try again.'); if (r.item) lines(r.item);
 }
 async function refresh() {
