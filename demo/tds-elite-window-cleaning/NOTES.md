@@ -58,3 +58,6 @@ Every section, animation and menu link must be there on every device. Backups th
 - Inside a window the steps are `WET`, `IN`, `ON`, `OFF`, `OUT`: soap, blade arrives, wiping, blade leaves, clear glass. Blade, clean edge and water all come from one number, so any position looks the same forward or backward and nothing plays by itself.
 - Smoothing is about a tenth of a second (stiffer at a window than on the way to it). No library.
 - Once the glass is soaped the view holds still and the soapy and clean pictures are kept at screen size and copied, which made cleaning faster than before.
+
+## Link preview (Dec 29, 2026)
+`og/share.jpg` (1200x630) is the hero picture, cropped from `img/hero-brand.webp`. Its tags use full addresses, and robots.txt lets link-preview bots read this demo; search engines stay blocked.
