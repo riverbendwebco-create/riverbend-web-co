@@ -247,3 +247,4 @@ dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100vw);ma
 @media(max-width:680px){.gbt h1{font-size:min(8vw,46px)}.tiles span{font-size:min(4.35vw,30px);padding-inline:.6em .5em}}
 /* until the shop has drawn itself: its own background, and no stray heading in the corner */
 .shoppage>.shophead{position:absolute;visibility:hidden}.shop[data-shop=hats]:empty{background:#eef0f2}.shop[data-shop=rack]:empty{background:#050505}
+.hopen[aria-busy]{cursor:progress}
