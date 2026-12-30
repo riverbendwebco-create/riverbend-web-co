@@ -20,6 +20,8 @@ Never hand edit an output. `media/` holds the original photos and is only read.
 ## Adding a hat
 Put its photos in `media/products/` as `<name>-1_2048.jpg` and so on, its outlines (white is hat) in `tools/backwater_overrides/hats/` under the same names, add it to `HATS_NEW` in `tools/backwater_new_hats.py` and `HATS` in `tools/build_backwater_rack.py`, give it a short name in `HATS1` in `js/shop.js`, then run `python3 tools/backwater_new_hats.py` and step 3. Prices come from Ray.
 
+Last step for new photos: from `tools/`, run `python3 backwater_zoom.py <Real-ESRGAN x4 v3 .onnx>`. It makes the double-size `-x.webp` files used for zooming in. A hat without one still opens and zooms on its normal photo.
+
 ## Parts
 - `js/showroom.js` the homepage showroom with its department tabs.
 - `js/shell.js` header, search, saved items, bag, announcements. `js/shop.js` filters, grid, product panel. `js/stage.js`, `garment.js`, `room.js`, `physics.js` the rack. `js/hatwall.js` the hat wall. `js/sound.js` optional sounds, off at first.

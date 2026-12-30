@@ -21,7 +21,8 @@ OUT = f'{ROOT}/rack/h/{VERSION}/'
 def name(f): return re.sub(r'\W+', '-', re.sub(r'\.\w+$', '', f)).strip('-').lower()
 
 
-def cut(f):
+def lift(f):
+    """The hat alone: its cloth (edges carried outward, so no white shows) and its outline."""
     n = name(f); c = np.asarray(Image.open(MEDIA + f).convert('RGB')).astype(float); h, w = c.shape[:2]
     a = np.asarray(Image.open(f'{FIX}hats/{n}.png').convert('L').resize((w, h), Image.LANCZOS)) / 255.
     a = np.clip((a - .08) / .84, 0, 1); l, k = nd.label(a > .3)
@@ -34,7 +35,11 @@ def cut(f):
     a = solid
     i = nd.distance_transform_edt(nd.distance_transform_edt(a > .97) < 2, return_distances=False, return_indices=True); c = c[i[0], i[1]]
     ys, xs = np.where(a > .4); x0, x1, y0, y1 = max(0, xs.min() - 3), min(w, xs.max() + 4), max(0, ys.min() - 3), min(h, ys.max() + 4)
-    a, c = a[y0:y1, x0:x1], c[y0:y1, x0:x1]; H, W = a.shape
+    return n, a[y0:y1, x0:x1], c[y0:y1, x0:x1]
+
+
+def cut(f):
+    n, a, c = lift(f); H, W = a.shape
     im = Image.fromarray(np.dstack([c, a * 255]).round().clip(0, 255).astype('uint8'), 'RGBA')
     im.save(OUT + n + '.webp', quality=88, method=6, exact=True); k = 420 / max(W, H)
     im.resize((round(W * k), round(H * k)), Image.LANCZOS).save(OUT + n + '-s.webp', quality=82, method=6, exact=True)

@@ -119,10 +119,17 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
     }));
     if (list.length < this.found.length) G.append(el('button', { type: 'button', className: 'btn line all', textContent: `Show ${Math.min(page * 2, this.found.length - list.length)} more`, onclick: () => { this.more = (this.more || 1) + 2; this.paintView(); } }));
   }
+  // hats open on their full-size photo: fetched as the card comes into view, and waited for (briefly) on the click
+  near(e, p) { this.eye ||= new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting) { this.eye.unobserve(x.target); (window.requestIdleCallback || setTimeout)(() => this.stage?.sharp?.(x.target.hat)); } }); e.hat = p; this.eye.observe(e); }
+  ready(p, go, e) {
+    const w = this.stage?.sharp?.(p), n = this.turn = (this.turn || 0) + 1; if (!w) return go(); e?.setAttribute('aria-busy', 'true');
+    Promise.race([w, new Promise(r => setTimeout(r, 2500))]).then(() => { e?.removeAttribute('aria-busy'); if (n === this.turn && this.stage) go(); });
+  }
   // a hat on the tan backdrop, with its heart, name and price
   card(p) {
     const s = this.s(p), can = this.stage && this.shown.includes(p), n = short(p), f = s.color.views[0][1], k = q => new URL(`h/v2/${f}${q}.webp`, BASE).href, d = el('div', { className: 'hcard' });
-    const open = el(can ? 'button' : 'a', { className: 'hopen', ...(can ? { type: 'button', onclick: () => { this.back = scrollY; this.view('3d'); this.pick(this.shown.indexOf(p)); this.inspect(true); } } : { href: link(p) }) });
+    const open = el(can ? 'button' : 'a', { className: 'hopen', ...(can ? { type: 'button', onclick: () => this.ready(p, () => { this.back = scrollY; this.view('3d'); this.pick(this.shown.indexOf(p)); this.inspect(true); setTimeout(() => scrollBy({ top: -1, behavior: 'instant' }), 60); }, open) } : { href: link(p) }) });
+    if (can) { for (const e of ['pointerenter', 'pointerdown', 'focus']) open.addEventListener(e, () => this.stage?.sharp?.(p)); if (!navigator.connection?.saveData) this.near(open, p); }
     open.append(el('span', { className: 'hpic' }, el('img', { src: k('-s'), alt: '', loading: 'lazy' })), el('span', { className: 'hname', textContent: n, title: p.t }), el('span', { className: 'hprice', textContent: priceOf(p) + (inStock(p) ? '' : ', sold out') })); $('img', open).srcset = `${k('-s')} 1x, ${k('')} 2x`; open.dataset.h = p.h;
     const heart = el('button', { type: 'button', className: 'heart', ariaLabel: `Save ${n}`, ariaPressed: String(saves.has(p.h)), onclick: () => { heart.setAttribute('aria-pressed', saves.toggle(p.h)); document.dispatchEvent(new Event('saved')); } }); heart.innerHTML = I.h; heart.dataset.h = p.h; d.append(open, heart); return d;
   }
@@ -165,7 +172,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
   inspect(on) {
     on = !!on; if (!!this.open === on) return; this.open = on; if (on) for (const o of all) if (o !== this) o.inspect(false);
     this.root.classList.toggle('inspect', on); document.body.classList.toggle('looking', on); this.stage?.inspect(on); this.$('.panel').inert = !on; this.$('.bar').inert = on; this.$('.pb').scrollTop = 0;
-    if (on) { sound.cloth(); this.tell(); this.faces(); this.$('.back').focus({ preventScroll: true }); const q = this.root.getBoundingClientRect(), H = $('header.top').getBoundingClientRect().height; if (Math.abs(q.top - H) > 12) scrollTo({ top: scrollY + q.top - H, behavior: 'smooth' }); }
+    if (on) { if (this.stage?.sharp) { const c = this.s(this.p).color; c.views.forEach((_, v) => this.stage.sharp(this.p, v)); for (const o of this.p.colors) this.stage.sharp(this.p, 0, o); } sound.cloth(); this.tell(); this.faces(); this.$('.back').focus({ preventScroll: true }); const q = this.root.getBoundingClientRect(), H = $('header.top').getBoundingClientRect().height; if (Math.abs(q.top - H) > 12) scrollTo({ top: scrollY + q.top - H, behavior: 'smooth' }); }
     else if (this.back != null && this.hats) { const y = this.back, h = this.p?.h; this.back = null; this.$('.need').hidden = true; this.view('grid'); scrollTo({ top: y, behavior: 'instant' }); this.$(`.hopen[data-h="${h}"]`)?.focus({ preventScroll: true }); }
     else { this.$('.need').hidden = true; if (this.root.contains(document.activeElement)) this.$('.look').focus({ preventScroll: true }); }
   }
@@ -176,7 +183,7 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
 
   wire() {
     const on = (q, fn) => { const e = this.$(q); if (e) e.onclick = fn; }, step = d => { this.stage?.go(this.stage.index + d); sound.wood(); };
-    on('.prev', () => step(-1)); on('.next', () => step(1)); on('.look', () => this.inspect(true)); on('.back', () => this.inspect(false)); on('.add', () => this.add());
+    on('.prev', () => step(-1)); on('.next', () => step(1)); on('.look', () => this.ready(this.p, () => this.inspect(true))); on('.back', () => this.inspect(false)); on('.add', () => this.add());
     const q = d => { const s = this.s(this.p); s.qty = Math.max(1, Math.min(99, d | 0)); this.paint(); }; on('.less', () => q(this.s(this.p).qty - 1)); on('.more', () => q(this.s(this.p).qty + 1)); this.$('.qn').onchange = e => q(+e.target.value || 1);
     on('.save', () => { saves.toggle(this.p.h); this.paint(); }); document.addEventListener('saved', () => { if (this.shown?.length) this.paint(); for (const b of this.$$('.heart')) b.setAttribute('aria-pressed', saves.has(b.dataset.h)); });
     if (this.hats) { for (const b of this.$$('[data-type]')) b.onclick = () => { this.f.type = b.dataset.type; this.apply(); }; this.$('.hsort select').onchange = e => { this.f.sort = e.target.value; this.apply(); }; }
@@ -203,8 +210,8 @@ ${this.hats ? '' : `<details><summary>Size guide</summary><p>Measurements for th
       if (this.flatAll || new URLSearchParams(location.search).has('flat')) throw 0;
       const M = this.hats ? await import('./hatwall.js') : await import('./stage.js');
       this.stage = new (this.hats ? M.HatWallStage : M.RackStage)(this.$('.stage'), {
-        color: p => this.s(p).color, pad: () => this.pad(), side: () => this.low ? 0 : this.$('.panel').getBoundingClientRect().width / this.root.getBoundingClientRect().width, wood: k => this.data.shapes[k] ?? 1, box: k => this.data.box[k] || [-.42, -1, .42, 0], miss: p => { (this.fell ||= new Set()).add(p); this.root.classList.add('seen'); this.paint(); }, change: i => { if (i === this.cur && this.last === this.shown[i]?.h) return; this.cur = i; this.paint(); }, want: () => this.inspect(true), tap: () => sound.click(), slide: v => sound.metal(v),
-        face: f => this.faces(f), zoom: z => { this.$('.zout').disabled = z <= 1; this.$('.zin').disabled = z >= 3; }, lost: flat, rest: () => this.root.classList.add('ready'), first: () => this.root.classList.add('seen'),
+        color: p => this.s(p).color, pad: () => this.pad(), side: () => this.low ? 0 : this.$('.panel').getBoundingClientRect().width / this.root.getBoundingClientRect().width, wood: k => this.data.shapes[k] ?? 1, box: k => this.data.box[k] || [-.42, -1, .42, 0], miss: p => { (this.fell ||= new Set()).add(p); this.root.classList.add('seen'); this.paint(); }, change: i => { if (i === this.cur && this.last === this.shown[i]?.h) return; this.cur = i; this.paint(); }, want: () => this.ready(this.p, () => this.inspect(true)), tap: () => sound.click(), slide: v => sound.metal(v),
+        face: f => this.faces(f), zoom: (z, most = 3) => { this.$('.zout').disabled = z <= 1; this.$('.zin').disabled = z >= most; }, lost: flat, rest: () => this.root.classList.add('ready'), first: () => this.root.classList.add('seen'),
       });
     } catch (e) { if (e) console.error(e); flat(); }
     if (!this.home1) try { if (sessionStorage.getItem(this.vkey) === 'grid') this.mode = 'grid'; } catch { }

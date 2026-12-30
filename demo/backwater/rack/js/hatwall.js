@@ -24,7 +24,7 @@ export class HatWallStage {
     this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const r = this.r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.autoClear = false;
-    this.dpr = Math.min(devicePixelRatio || 1, 2); r.setPixelRatio(this.dpr); this.el = r.domElement; host.prepend(this.el);
+    this.top = this.dpr = Math.min(devicePixelRatio || 1, 2); r.setPixelRatio(this.dpr); this.el = r.domElement; host.prepend(this.el);
     this.scene = new T.Scene(); this.scene.background = new T.Color('#0b0b0b'); this.cam = new T.PerspectiveCamera(FOV, 1, .1, 30);
     this.wall = new T.Group(); this.scene.add(this.wall); this.shape = hatShape(); this.tex = new Map(); this.loader = new T.TextureLoader();
     this.x = new Spring(0, 120, 21); this.open = new Spring(0, 85, 18); this.vh = new Spring(1.3, 85, 18); this.cy = new Spring(0, 85, 18); this.room = new Spring(0, 85, 18); this.sink = new Spring(0, 85, 18);
@@ -89,15 +89,17 @@ export class HatWallStage {
   wide() { return this.fit * this.w / this.h; }
   texture(name, big) {
     const key = name + (big ? '' : '-s'); let t = this.tex.get(key); if (t) return t; t = { map: null };
-    t.ready = this.loader.loadAsync(new URL(`${HATS}${key}.webp`, BASE).href).then(m => { m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; return t.map = m; }); this.tex.set(key, t); return t;
+    t.ready = this.loader.loadAsync(new URL(`${HATS}${key}.webp`, BASE).href).then(m => { m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; if (big) this.r.initTexture(m); return t.map = m; }); this.tex.set(key, t); return t;
   }
+  // the full-size photo, fetched before the hat opens so it never opens on the small, soft one
+  sharp(p, v = 0, c = this.on.color(p)) { const n = c.views[v][1], t = this.texture(n, true); return t.map ? null : t.ready.catch(() => { this.tex.delete(n); }); }
   stock() {
     const c = this.x.x / STEP, n = this.wide() / STEP / 2 + 2; let made = false;
     for (const h of [...this.hats.values()]) if (Math.abs(Math.floor(h.i / this.rows) - c) > n + 2) this.drop(h);
     for (let k = Math.max(0, Math.floor(c - n)); k <= c + n; k++) for (let i = k * this.rows; i < Math.min(this.items.length, (k + 1) * this.rows); i++) {
       if (this.hats.has(i)) continue; const p = this.items[i], [x, y] = this.spot(i);
       const mat = new T.MeshLambertMaterial({ transparent: true, alphaTest: .04, side: T.DoubleSide }), m = new T.Mesh(this.shape, mat); m.castShadow = true; m.receiveShadow = false; m.visible = false; m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: 3201, alphaTest: .5 });
-      const h = { i, p, m, mat, x, y, lift: new Spring(0, 130, 20), glow: new Spring(1, 90, 18), open: new Spring(0, 85, 18), color: this.on.color(p) }; m.userData.hat = h; this.hats.set(i, h); this.scene.add(m); this.wear(h, 0, false); made = true;
+      const h = { i, p, m, mat, x, y, lift: new Spring(0, 130, 20), glow: new Spring(1, 90, 18), open: new Spring(0, 85, 18), color: this.on.color(p) }; m.userData.hat = h; this.hats.set(i, h); this.scene.add(m); const up = this.inspecting && i === this.focus; this.wear(h, up ? this.view : 0, up); made = true;
     }
     return made;
   }
@@ -107,9 +109,21 @@ export class HatWallStage {
     const [label, name, ratio, size] = h.color.views[v] || h.color.views[0], want = name + big; h.want = want;
     return this.texture(name, big).ready.then(map => {
       if (h.gone || h.want !== want) return; const first = !h.mat.map; h.mat.map = map; h.m.customDepthMaterial.map = map; if (first) h.mat.needsUpdate = h.m.customDepthMaterial.needsUpdate = true;
-      const worn = /^Worn/.test(label), s = SIZE * (worn ? 1.1 : size); h.ratio = ratio; h.sx = s; h.sy = s / ratio; h.sz = worn ? .05 : SIZE * .8; h.m.visible = true; this.wake();
+      const worn = /^Worn/.test(label), s = SIZE * (worn ? 1.1 : size); h.ratio = ratio; h.sx = s; h.sy = s / ratio; h.sz = worn ? .05 : SIZE * .8; h.m.visible = true; this.wake(); if (big) this.finer(h, name, want);
     }).catch(() => { this.tex.delete(name + (big ? '' : '-s')); if (h.gone || h.want !== want) return; h.want = null; if ((h.bad = (h.bad || 0) + 1) < 3) setTimeout(() => !h.gone && this.wear(h, v, big), 700 * h.bad); else this.on.miss(h.p); });
   }
+
+  // the double-size photo for zooming in, one at a time so a phone's memory stays free
+  finer(h, name, want) {
+    const f = this.fine; if (f?.name === name) { f.ready.then(() => this.dress(h, want, f)); return; } if (navigator.connection?.saveData && this.zoom === 1) return;
+    const n = this.fine = { name }; n.ready = new Promise(r => setTimeout(r, this.zoom > 1 ? 0 : 900)).then(async () => {
+      if (this.fine !== n) return; const im = new Image(); im.src = new URL(`${HATS}${name}-x.webp`, BASE).href; await im.decode(); if (this.fine !== n || this.dead) return;
+      const m = new T.Texture(im); m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; m.needsUpdate = true; this.r.initTexture(m); n.map = m; f?.map?.dispose();
+    }).catch(() => { if (this.fine === n) this.fine = null; }); n.ready.then(() => this.dress(h, want, n));
+  }
+  dress(h, want, f) { if (!f.map || h.gone || h.want !== want || this.fine !== f) return; h.mat.map = f.map; h.m.customDepthMaterial.map = f.map; this.wake(); }
+  // how far in a photo still has detail to show on this screen
+  get deep() { const h = this.current; return h?.px ? Math.max(1.6, Math.min(3, 2230 * 1.35 / (h.px * Math.min(this.top, 1.5)))) : 3; }
 
   // ---- commands
   get index() { return this.focus; }
@@ -127,7 +141,7 @@ export class HatWallStage {
   inspect(on) {
     if (on === !!this.inspecting) return; this.inspecting = on; this.setZoom(1); this.view = 0; this.turn.t = this.tip.t = 0; const h = this.current; if (h) this.wear(h, 0, on); this.frame(); this.wake();
   }
-  setZoom(z) { this.zoom = Math.max(1, Math.min(3, z)); if (this.zoom === 1) this.pan = { x: 0, y: 0 }; this.el.style.touchAction = this.zoom > 1 ? 'none' : 'pan-y'; this.frame(); this.wake(); this.on.zoom(this.zoom); }
+  setZoom(z) { this.zoom = Math.max(1, Math.min(this.deep, z)); if (this.zoom > 1 && !this.fine && this.inspecting && this.current) { const h = this.current; this.wear(h, this.view, true); } if (this.zoom === 1) this.pan = { x: 0, y: 0 }; this.el.style.touchAction = this.zoom > 1 ? 'none' : 'pan-y'; this.frame(); this.wake(); this.on.zoom(this.zoom, this.deep); }
 
   resize(snap) { const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h) return; const b = this.host.getBoundingClientRect(); this.visible = b.bottom > 0 && b.top < innerHeight; this.w = w; this.h = h; this.r.setSize(w, h); this.cam.aspect = w / h; const k = this.dpr / 3; this.rt.setSize(Math.max(8, w * k | 0), Math.max(8, h * k | 0)); if (this.items.length) this.layout(snap); this.wake(); }
   frame(snap) {
@@ -184,10 +198,11 @@ export class HatWallStage {
   wake() { if (this.running || this.dead) return; this.running = true; this.last = 0; requestAnimationFrame(t => this.loop(t)); }
   loop(t) {
     if (!this.visible || document.hidden || this.dead || !this.items.length) { this.running = false; return; }
+    if (this.crisp) { this.crisp = false; this.r.setPixelRatio(this.dpr); }
     const gap = this.last ? t - this.last : 16; this.last = t; const on = this.advance(Math.min(.12, gap / 1000));
     if (gap > 26) this.slow++; else this.slow = Math.max(0, this.slow - 1);
     if (this.slow > 40 && this.dpr > 1) { this.slow = 0; this.dpr = Math.max(1, this.dpr - .5); this.r.setPixelRatio(this.dpr); this.resize(); }
-    this.draw(); if (!this.seen && this.current?.m.visible) { this.seen = 1; this.on.first?.(); } if (on) requestAnimationFrame(x => this.loop(x)); else { this.running = false; this.on.rest(); }
+    this.draw(); if (!this.seen && this.current?.m.visible) { this.seen = 1; this.on.first?.(); } if (on) requestAnimationFrame(x => this.loop(x)); else { this.running = false; if (this.dpr < this.top) { this.crisp = true; this.r.setPixelRatio(this.top); this.draw(); } this.on.rest(); }
   }
   advance(dt) {
     let on = this.stock(); const n = Math.max(1, Math.ceil(dt / .009)), s = dt / n; this.open.t = this.inspecting ? 1 : 0;
@@ -200,6 +215,7 @@ export class HatWallStage {
     for (const h of this.hats.values()) {
       if (!h.ratio) continue; const o = h.open.x, me = h.i === this.focus;
       const big = o > .001 ? 1 + o * (Math.min(tall * .74 / h.sy, wide * .8 / h.sx) * near * this.zoom - 1) : 1;
+      if (me) h.px = Math.min(tall * .74 / h.sy, wide * .8 / h.sx) * h.sx / vis * this.h;
       h.m.scale.set(h.sx * big, h.sy * big, h.sz * big);
       const tx = this.x.x - vis * a * this.room.x / 2 * near + this.pan.x, ty = this.cy.x + vis * this.sink.x / 2 * near + this.pan.y;
       h.m.position.set(h.x + (tx - h.x) * o, (h.y - .176 + h.sy / 2) * (1 - o) + ty * o + h.lift.x * .014, .035 + h.lift.x * .07 + o * .75);
