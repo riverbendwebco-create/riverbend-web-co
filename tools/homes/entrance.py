@@ -287,7 +287,8 @@ def shot(n,go=True):
             if o.type!='MESH': 
                 if g=='in': o.hide_render=False
                 continue
-            v=g in L or (g in('in','near') and L[0]=='wall') or (g=='back' and False) or (g=='hold' and L[0]=='wall'); o.visible_camera=v
+            o.is_holdout=g=='wall' and L[0] in('post','pot','bush','plant')
+            v=g in L or o.is_holdout or (g in('in','near') and L[0]=='wall') or (g=='back' and False) or (g=='hold' and L[0]=='wall'); o.visible_camera=v
             if leaf or L[0]=='pot' : pass
             if g in('dl','dr'): o.hide_render=inside or (L[0]=='wall')  # the doorway is lit as if open; the leaves are their own pictures
     S.view_settings.exposure=(.10 if inside else info.get('ex',0)); c.samples=max(8,SPP-3) if inside else SPP; c.adaptive_threshold=float(os.environ.get('TH','.05'))*(1.6 if inside else 1); S.render.resolution_x,S.render.resolution_y=sz; S.render.resolution_percentage=PC; S.render.filepath=f'{OUT}/{ID}_{n}.png'; bpy.ops.render.render(write_still=True); print('SHOT',n,flush=True)

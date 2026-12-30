@@ -205,6 +205,7 @@ def bnb(x0,x1,y,z0,z1,m,step=.41,holes=(),bw=.045,off=0):
 def casing(x0,x1,z0,z1,y,m,w=.10,t=.03,head=None,sill=True,ears=.0):
     """trim around an opening"""
     hd=head or w; box(x0-w,x0,y-t,y+.01,z0,z1,m,.004); box(x1,x1+w,y-t,y+.01,z0,z1,m,.004); box(x0-w-ears,x1+w+ears,y-t-.008,y+.01,z1,z1+hd,m,.004)
+    prox('wall',(x0-w,y-t,z0),(x0,y-t,z0),(x0,y-t,z1),(x0-w,y-t,z1)); prox('wall',(x1,y-t,z0),(x1+w,y-t,z0),(x1+w,y-t,z1),(x1,y-t,z1)); prox('wall',(x0-w-ears,y-t-.008,z1),(x1+w+ears,y-t-.008,z1),(x1+w+ears,y-t-.008,z1+hd),(x0-w-ears,y-t-.008,z1+hd))
     if ears: box(x0-w-ears-.02,x1+w+ears+.02,y-t-.03,y+.01,z1+hd,z1+hd+.03,m,.005)
     if sill: box(x0-w-.02,x1+w+.02,y-t-.03,y+.01,z0-.05,z0,m,.005)
 def window(x0,x1,z0,z1,y,m,nx=2,nz=2,upper=None,units=1,room=None,f=.05,cur=True):

@@ -18,6 +18,8 @@ for h in sys.argv[2:]:
         if not os.path.exists(f'{D}/{h}_{n}.png'): print('missing',h,n); continue
         im=finish(Image.open(f'{D}/{h}_{n}.png').convert('RGBA'),n,h); w,hh=im.size; x0,x1,z0,z1=s['w']; e=dict(k=s['l'],at=s['p']); A=np.asarray(im)[:,:,3]; leaf=n in('dl','dr')
         for c,(tx,tz,ppu) in CUT.items():
+            if n[0] not in 'wr': tx,tz=.7265,.60 # free standing things keep their full outline
+            if n=='w4': tz=.60
             if leaf: a,b,q,r=0,w,0,hh
             else:
                 a=round((max(x0,-tx)-x0)/(x1-x0)*w); b=round((min(x1,tx)-x0)/(x1-x0)*w); q=round((z1-min(z1,tz))/(z1-z0)*hh); r=round((z1-max(z0,-tz))/(z1-z0)*hh)
