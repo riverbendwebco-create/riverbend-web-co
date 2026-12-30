@@ -42,7 +42,7 @@ HATS = {
     'maryland-skyline-rope-hat': ('Rope hats', {'Black': [('Skyline guide', '20261')]}),
     'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848': ('Rope hats', {'Black': [('Skyline guide', '20261')]}),
     'tennessee-nashville-skyline-with-smokey-mountains-rope-cap': ('Rope hats', {}),
-    'backwater-hat-co-rope-cap-vintage-snapback-hat': ('Rope hats', {}),
+    'backwater-hat-co-rope-cap-vintage-snapback-hat': ('Rope hats', {'Black': [('Side', 'black-rope-cap-2'), ('Straight', 'black-rope-cap-3'), ('Top', 'black-rope-cap-4')]}),
     'sunwashed-rope-cap': ('Rope hats', {}),
     # added by Ray Dec 29, 2026 (tools/backwater_new_hats.py)
     'black-camo-mini-cow-hat': ('Truckers', {'Black Camo': [('Side', 'black-camo-mini-cow-2'), ('Patch', 'black-camo-mini-cow-3'), ('Top', 'black-camo-mini-cow-4')]}),
