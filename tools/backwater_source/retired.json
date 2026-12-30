@@ -1,0 +1,810 @@
+{
+ "note": "Hats Ray took off the store on Dec 29, 2026. To bring one back, move its entry to products in demo/backwater/rack/catalog.json and rebuild.",
+ "products": [
+  {
+   "h": "sounds-like-bullshit-to-me-trucker-hat-snapback",
+   "t": "Sounds Like Bullshit Hat Snapback",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "img_0572",
+       1.466,
+       1.439,
+       0.564
+      ]
+     ],
+     "hex": "#1a1a19",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     267,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "my-wife-will-kill-you-classic-snapback",
+   "t": "My Wife will Kill You Classic Snapback",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "img_0575",
+       1.356,
+       1.414,
+       0.463
+      ]
+     ],
+     "hex": "#090f1a",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     266,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "outlaw-shit-classic-snapback",
+   "t": "Outlaw Shit Classic Snapback",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "img_0568",
+       1.153,
+       1.321,
+       0.469
+      ]
+     ],
+     "hex": "#e0e8f2",
+     "fam": "White"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     265,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "twisted-teas-and-plan-b-s-snapback-hat",
+   "t": "Twisted Teas and Plan B’s Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "twisted",
+       1.489,
+       1.449,
+       0.473
+      ]
+     ],
+     "hex": "#1a2b30",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     264,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "only-hell-mama-raised-snapback-hat",
+   "t": "Only Hell Mama Raised Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "onlyhell",
+       1.519,
+       1.47,
+       0.441
+      ]
+     ],
+     "hex": "#0b0e12",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     263,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "overtime-hours-for-bullshit-pay-snapback-hat",
+   "t": "Overtime Hours for Bullshit Pay Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "bullshitpay",
+       1.474,
+       1.452,
+       0.54
+      ]
+     ],
+     "hex": "#232223",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     262,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "make-america-cowboy-again-snapback-hat",
+   "t": "Make America Cowboy Again Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "maca",
+       1.924,
+       1.76,
+       0.462
+      ]
+     ],
+     "hex": "#e0e5fc",
+     "fam": "White"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     261,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "fuck-around-find-out-snapback-hat",
+   "t": "Fuck Around Find Out Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "fafo",
+       1.525,
+       1.487,
+       0.464
+      ]
+     ],
+     "hex": "#e9e8ec",
+     "fam": "White"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     260,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "give-em-hell-snapback-hat",
+   "t": "Give ’Em Hell Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "giveemhell",
+       1.25,
+       1.36,
+       0.481
+      ]
+     ],
+     "hex": "#f5ebe1",
+     "fam": "White"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     259,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "born-to-fish-forced-to-fuck-snapback-hat",
+   "t": "Born to Fish Forced to Fuck Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "borntofish",
+       0.989,
+       1.15,
+       0.42
+      ]
+     ],
+     "hex": "#1c1b1f",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     258,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "suffer-in-silence-snapback-hat",
+   "t": "Suffer in Silence Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "sufferinsilence",
+       1.183,
+       1.312,
+       0.464
+      ]
+     ],
+     "hex": "#191516",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     257,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "duck-camo-patch-snapback-hat",
+   "t": "Duck Camo Patch Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "camo",
+       1.212,
+       1.349,
+       0.43
+      ]
+     ],
+     "hex": "#161515",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     256,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "duck-head-outline-snapback-hat",
+   "t": "Duck Head Outline Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "duckhead",
+       1.188,
+       1.302,
+       0.453
+      ]
+     ],
+     "hex": "#0f0d0f",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     255,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "flying-duck-snapback-hat",
+   "t": "Flying Duck Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "flyingduck",
+       1.346,
+       1.424,
+       0.469
+      ]
+     ],
+     "hex": "#e1d8d3",
+     "fam": "White"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     254,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "liquor-i-barely-know-her-snapback-hat",
+   "t": "Liquor I Barely Know Her Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "liquoribarelyknowher",
+       1.306,
+       1.396,
+       0.458
+      ]
+     ],
+     "hex": "#1b1415",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     253,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "jesus-knows-im-trying-snapback-hat",
+   "t": "Jesus Knows I'm Trying Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "jesusknowsimtrying",
+       1.322,
+       1.431,
+       0.44
+      ]
+     ],
+     "hex": "#e3d7d2",
+     "fam": "White"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     252,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "pull-out-my-debit-card-snapback-hat",
+   "t": "Pull Out My Debit Card Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "debitcard",
+       1.276,
+       1.391,
+       0.492
+      ]
+     ],
+     "hex": "#15141a",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     251,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "titties-snapback-hat",
+   "t": "Titties Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "titties",
+       1.37,
+       1.455,
+       0.463
+      ]
+     ],
+     "hex": "#eae2df",
+     "fam": "White"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     250,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "say-when-snapback-hat",
+   "t": "Say When Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "saywhen",
+       1.338,
+       1.403,
+       0.451
+      ]
+     ],
+     "hex": "#ded8e4",
+     "fam": "White"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     249,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "you-re-a-daisy-if-you-do-snapback-hat",
+   "t": "You’re a Daisy If You Do Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "youradaisy",
+       1.402,
+       1.464,
+       0.463
+      ]
+     ],
+     "hex": "#e4e0e8",
+     "fam": "White"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     248,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "mama-tried-snapback-hat",
+   "t": "Mama Tried Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "mamatriedmarlboro",
+       1.398,
+       1.455,
+       0.438
+      ]
+     ],
+     "hex": "#1a1517",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     247,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "southern-snap-usa-snapback-hat",
+   "t": "Backwater Hat Co Signature Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "backwater_c633137e-b715-4a6b-9b2e-589937e19d55",
+       1.33,
+       1.428,
+       0.526
+      ]
+     ],
+     "hex": "#121111",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     246,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  },
+  {
+   "h": "southern-snap-usa-snapback-hat-1",
+   "t": "Southern Snap USA Snapback Hat",
+   "type": "Snapbacks",
+   "hat": 1,
+   "colors": [
+    {
+     "n": "One color",
+     "views": [
+      [
+       "Front",
+       "southernsnap",
+       1.272,
+       1.356,
+       0.507
+      ]
+     ],
+     "hex": "#141011",
+     "fam": "Black"
+    }
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "v": [
+    [
+     245,
+     0,
+     0,
+     3000,
+     1
+    ]
+   ],
+   "in": ""
+  }
+ ]
+}

@@ -8,7 +8,7 @@ Render runs this on every push to main (Static Site "backwater-hat-co"):
 It copies demo/backwater/, moves every address to the root of the domain, takes off the preview wording,
 lets search engines in and writes robots.txt, sitemap.xml and 404.html. The output is never committed.
 """
-import os, re, shutil
+import json, os, re, shutil
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(HERE, 'demo', 'backwater'), os.path.join(HERE, 'backwater-domain')
@@ -49,4 +49,10 @@ open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nDisallow: /che
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u.replace("&", "&amp;")}</loc></url>\n' for u in sorted(urls)) + '</urlset>\n')
 left = [os.path.join(d, n) for d, _, fs in os.walk(OUT) for n in fs if n.endswith(('.html', '.js', '.css', '.json')) and 'demo/backwater' in open(os.path.join(d, n), encoding='utf-8').read()]
 assert not left, left
+# old addresses of retired hats lead to the hats page
+for p in json.load(open(os.path.join(HERE, 'tools/backwater_source/retired.json'), encoding='utf-8'))['products']:
+    d = os.path.join(OUT, 'products', p['h'])
+    if os.path.exists(d): continue      # back on the store
+    os.makedirs(d)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Backwater Hat Co.</title><link rel="canonical" href="{SITE}collections/hats/"><meta http-equiv="refresh" content="0;url=/collections/hats/"></head><body><a href="/collections/hats/">See our hats</a></body></html>')
 print(len(urls), 'pages in the sitemap')
