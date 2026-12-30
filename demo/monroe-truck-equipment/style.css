@@ -429,6 +429,8 @@ html.lenis,html.lenis body{height:auto}
 .rig .hero-copy{bottom:clamp(92px,13svh,132px);transition:none}.rig .hl{font-size:clamp(42px,min(5.5vw,10.4svh),118px)}.rig .hero-row{margin-top:clamp(12px,2.2svh,26px)}
 .rig .hero-copy .wrap>*{transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rig-in .rig .hero-row,.rig-in .rig .hl{opacity:0;transform:translateY(24px)}.rig-in.rig-on .rig .hl,.rig-in.rig-on .rig .hero-row{opacity:1;transform:none}
 .rig-ft{position:absolute;left:0;right:0;bottom:clamp(16px,2.6svh,28px);z-index:4;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:opacity .6s}.rig-in:not(.rig-on) .rig-ft{opacity:0;pointer-events:none}
+/* hidden from the first frame: no fade out while the page is still loading */
+.rig-in:not(.rig-on) .rig .hero-copy .wrap>*,.rig-in:not(.rig-on) .rig .hl,.rig-in:not(.rig-on) .rig .hero-row,.rig-in:not(.rig-on) .rig-ft,.rig-in:not(.rig-on) .rig-skip{transition:none}
 .rig-tabs{display:flex;gap:0;background:rgba(11,12,14,.72);border:1px solid rgba(255,255,255,.30)}
 .rig-tabs button{min-height:50px;padding:0 clamp(14px,1.7vw,28px);background:none;border:0;border-right:1px solid rgba(255,255,255,.22);color:#fff;font:800 clamp(19px,1.5vw,24px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em;cursor:pointer;position:relative;transition:background .2s}.rig-tabs button:last-child{border-right:0}
 .rig-tabs button:hover{background:rgba(255,255,255,.10)}.rig-tabs button[aria-pressed=true]{background:var(--red)}.rig-tabs.busy{cursor:progress}
