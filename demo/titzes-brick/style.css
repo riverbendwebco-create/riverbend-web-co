@@ -1189,3 +1189,16 @@ nav>.nav-el{display:block!important;position:static;flex:1 1 0;min-width:0;heigh
 #menu .sp-ph .ev-ill{font-family:var(--body);font-size:.85rem}
 @media(max-width:700px){#menu .sp-event .sp-w{grid-template-columns:minmax(0,1fr)}#menu .sp-event .sp-ph{order:-1}}
 @media(max-width:900px){#menu .items.sp-event .item .row span::before{content:none}#menu .items.sp-event .item p{padding-left:0!important}#menu .sp-event em.fv{margin-left:0}}
+
+/* Food photos: one large, the rest around it (13 on the menu page, 5 on the homepage, both fill every row) */
+.food{padding:80px clamp(1rem,4vw,3rem)}
+.fds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fd{margin:0;background:#fffaf0;border:1px solid #1d110c;border-radius:3px;padding:8px 8px 0;box-shadow:0 10px 22px #0009;display:flex;flex-direction:column}
+.fd img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;flex:1;min-height:0}
+.fd figcaption{font-family:var(--label);font-weight:800;color:#7d0e12;text-align:center;font-size:1.2rem;line-height:1.15;min-height:3.1rem;padding:.4rem .2rem;display:flex;align-items:center;justify-content:center}
+.fd-big{grid-column:span 2;grid-row:span 2}
+.fd-big figcaption{font-size:1.8rem}
+.fd-more,.fd-note{text-align:center;margin:2.2rem 0 0}
+.fd-note{color:#fff;font-size:1.15rem;background:#1d110ce6;padding:.7rem 1rem;border-radius:3px;width:fit-content;max-width:100%;margin-inline:auto}
+.fd-note a{color:var(--gold);white-space:nowrap}
+@media(max-width:900px){.food{padding:34px 14px 30px}.fds{grid-template-columns:1fr 1fr;gap:10px}.fd{padding:5px 5px 0}.fd figcaption{font-size:1rem;min-height:2.7rem}.fd-big figcaption{font-size:1.4rem}.fd-more,.fd-note{margin-top:1.3rem}.fd-note{font-size:1rem}}
