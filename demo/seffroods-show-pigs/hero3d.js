@@ -102,13 +102,25 @@ export default async function start(o){
     holes.forEach(h=>{const f=outs.filter(o=>inside(h.pts[0],o.c.pts)).sort((a,b)=>a.c.pts.length-b.c.pts.length)[0];if(f)f.s.holes.push(new THREE.Path(h.pts.map(toV)))});
     const eg=new THREE.ExtrudeGeometry(outs.map(o=>o.s),{depth:.1,bevelEnabled:true,bevelThickness:.015,bevelSize:.004,bevelSegments:2,curveSegments:2});const m=new THREE.Mesh(eg,mat);g.add(m);return g}
   const logo=new THREE.Group();logo.position.set(0,3.75,-9);
-  const pigM=new THREE.MeshStandardMaterial({color:0xff1f8e,roughness:.3,metalness:.45,emissive:0xff1f8e,emissiveIntensity:0}),txtM=new THREE.MeshStandardMaterial({color:0xcfcfd4,roughness:.4,metalness:.6,emissive:0x000000,emissiveIntensity:0});
+  const pigM=new THREE.MeshStandardMaterial({transparent:true,color:0xff1f8e,roughness:.3,metalness:.45,emissive:0xff1f8e,emissiveIntensity:0}),txtM=new THREE.MeshStandardMaterial({transparent:true,color:0xcfcfd4,roughness:.4,metalness:.6,emissive:0x000000,emissiveIntensity:0});
   const body=new THREE.Group();body.add(mk(shapes.pig,pigM),mk(shapes.text,txtM));body.position.z=-.1;body.scale.set(.994,.994,1);logo.add(body);
   const face=new THREE.Mesh(new THREE.PlaneGeometry(shapes.w*K,shapes.h*K),new THREE.MeshBasicMaterial({map:logoTex,transparent:true,toneMapped:false,fog:false,depthWrite:false,color:0x000000}));face.position.z=.0455;logo.add(face);
   const sweepC=document.createElement('canvas');sweepC.width=256;sweepC.height=4;{const x=sweepC.getContext('2d'),g=x.createLinearGradient(0,0,256,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,4)}
   const sweepM=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sweepC),alphaMap:null,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,fog:false,opacity:0});
   const sweep=new THREE.Mesh(new THREE.PlaneGeometry(1.1,LH*1.1),sweepM);sweep.position.z=.06;sweep.rotation.z=-.18;logo.add(sweep);
   [-1.5,1.5].forEach(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,5.9,6),steel);c.position.set(x,3.5,-.1);logo.add(c)});
+  /* THE LOGO COMES TOGETHER: small metal flakes lift out of the shavings and settle on the logo. Every flake has its place and its color from one real pixel of img/logo.png,
+     so together they are the logo, and the original artwork takes over exactly on top of them. One draw call, all movement on the graphics chip */
+  const PN2=mobile?7000:17000,flake=(()=>{const c=document.createElement('canvas'),w=c.width=352,h=c.height=336,x=c.getContext('2d',{willReadFrequently:true});x.drawImage(logoImg,0,0,w,h);const d=x.getImageData(0,0,w,h).data,ok=[];for(let i=0;i<w*h;i++)if(d[i*4+3]>140)ok.push(i);
+    const T=new Float32Array(PN2*3),A=new Float32Array(PN2*3),C=new Float32Array(PN2*3),Q=new Float32Array(PN2*2);let sd=7;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+    for(let k=0;k<PN2;k++){const i=ok[(r()*ok.length)|0],px=(i%w+r())/w-.5,py=.5-(((i/w)|0)+r())/h;T.set([px*shapes.w*K,py*shapes.h*K,.05+r()*.05],k*3);const a=r()*6.283,q=.6+Math.sqrt(r())*4.6;A.set([Math.cos(a)*q,-3.72+r()*.12,Math.sin(a)*q*.8+1.4],k*3);
+      const l=[d[i*4]/255,d[i*4+1]/255,d[i*4+2]/255].map(v=>Math.pow(v,2.2)),m=Math.max(...l)<.05?.10:0;C.set(l.map(v=>v*.92+m),k*3);Q.set([Math.min(1,Math.max(0,(px+.5)*.40+(py+.5)*.06+Math.pow(r(),1.3)*.54)),r()],k*2)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(T,3));g.setAttribute('aS',new THREE.BufferAttribute(A,3));g.setAttribute('aC',new THREE.BufferAttribute(C,3));g.setAttribute('aQ',new THREE.BufferAttribute(Q,2));
+    const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{k:{value:0},o:{value:0},t:{value:0},px:{value:1}},vertexShader:`attribute vec3 aS,aC;attribute vec2 aQ;uniform float k,t,px;varying vec3 vC;varying float vG,vA;
+      void main(){float u=clamp((k-aQ.x*.50)/.50,0.,1.),e=u*u*(3.-2.*u);e=e*e*(3.-2.*e)*.45+e*.55;float w=1.-e,a=aQ.y*6.283;vec3 p=mix(aS,position,e);p.y+=sin(u*3.1416)*(.2+aQ.y*2.4)*w;float s=w*w*(2.2+aQ.y*1.6),c=cos(s),n=sin(s);p.xz=mat2(c,-n,n,c)*p.xz;p+=vec3(sin(t*1.7+a*3.),cos(t*1.3+a*5.),sin(t*1.1+a*7.))*.22*w*smoothstep(0.,.1,u);
+      vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;float tw=pow(abs(sin(a*9.+t*(2.+3.*aQ.y))),24.);vG=tw*(.35+.65*w);vC=mix(mix(aC,vec3(.42,.40,.43),.80*w),aC,e);vA=smoothstep(0.,.05,u);gl_PointSize=px*(.024+.028*aQ.y)*(1.+.5*w+tw*.6)/-v.z;}`,
+      fragmentShader:`uniform float o;varying vec3 vC;varying float vG,vA;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;float n=sqrt(1.-r),l=.30+.62*clamp(dot(vec3(q.x,-q.y,n),normalize(vec3(-.45,.75,.6))),0.,1.);float sp=pow(clamp(dot(vec3(q.x,-q.y,n),normalize(vec3(-.3,.55,.8))),0.,1.),18.);vec3 c=vC*l*1.35+vec3(1.,.95,.97)*(sp*.45+vG*1.3);gl_FragColor=vec4(pow(c,vec3(.4545)),o*vA*smoothstep(1.,.72,r));}`});
+    const p=new THREE.Points(g,m);p.frustumCulled=false;p.renderOrder=3;logo.add(p);m.userData.p=p;return m})();
   const logoSp=new THREE.SpotLight(0xfff0f6,0,16,.45,.9,1.4);logoSp.position.set(0,8,-1);logoSp.target=logo;sc.add(logoSp);
   const rim=new THREE.PointLight(0xff1f8e,0,10,1.6);rim.position.set(0,3.75,-11.5);sc.add(rim);
   const sw=new THREE.SpotLight(0xffd6ea,0,20,.5,.6,1.2);sw.position.set(-6,4.5,-3);sw.target=logo;sc.add(sw);
@@ -130,11 +142,12 @@ export default async function start(o){
     const pk=SM(1.2,2.7,te);pts.forEach(p=>p.intensity=pk*8);pinkEm.emissiveIntensity=pk*1.25;bm.emissiveIntensity=.02+SM(1.4,2.9,te)*.14;hemi.intensity=.18+2.3*SM(.4,2.4,te);
     dust.material.opacity=SM(.9,2.6,te)*.3;fog_(te);
     /* logo: edges first, then sweep, then full colour */
-    const edgeK=SM(1.6,2.4,te),sweepT=SM(2.35,3.4,te),fullK=SM(2.7,3.5,te);
+    const edgeK=SM(2.7,3.2,te),sweepT=SM(2.9,3.6,te),fullK=SM(2.75,3.35,te),pk2=Math.min(1,Math.max(0,(te-.75)/2.35));
+    flake.uniforms.k.value=pk2;flake.uniforms.t.value=t;flake.uniforms.o.value=1-SM(3.05,3.5,te);flake.uniforms.px.value=H*dpr/Math.tan(cam.fov*Math.PI/360)*.5;flake.userData.p.visible=te<3.5&&te>.7;pigM.opacity=txtM.opacity=SM(2.7,3.15,te);body.visible=te>2.7;
     pigM.emissiveIntensity=.12+.25*edgeK;rim.intensity=edgeK*30;logoSp.intensity=SM(2.2,3.4,te)*300;pool.material.opacity=SM(2.2,3.6,te)*.55;
     sw.intensity=Math.sin(Math.PI*sweepT)*420;sw.position.x=LP(-7,7,sweepT);
-    const fc=Math.min(1,fullK*1.0);face.material.color.setScalar(fc);
-    sweep.position.x=LP(-2.8,2.8,sweepT);sweepM.opacity=Math.sin(Math.PI*sweepT)*.55*(1-fullK*.3);
+    face.material.color.setScalar(1);face.material.opacity=fullK;
+    sweep.position.x=LP(-2.8,2.8,sweepT);sweepM.opacity=Math.sin(Math.PI*sweepT)*.22*(1-fullK*.3);
     /* camera: walk in, settle low; then scroll carries it on through the arena */
     const ti=e(Math.min(1,t/3.4)),zi=LP(15.5,4.4,ti),zs=LP(4.4,-14.6,e(s));
     const z=zi+(zs-4.4);cam.position.set(pxs*.35,LP(1.7,1.3,ti)+s*.2,z);
