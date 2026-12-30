@@ -43,7 +43,7 @@ HATS = {
     'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848': ('Rope hats', {'Black': [('Skyline guide', '20261')]}),
     'tennessee-nashville-skyline-with-smokey-mountains-rope-cap': ('Rope hats', {}),
     'backwater-hat-co-rope-cap-vintage-snapback-hat': ('Rope hats', {'Black': [('Side', 'black-rope-cap-2'), ('Straight', 'black-rope-cap-3'), ('Top', 'black-rope-cap-4')]}),
-    'sunwashed-rope-cap': ('Rope hats', {}),
+    'sunwashed-rope-cap': ('Rope hats', {'Blue Jean': [('Side', 'vintage-rope-cap-blue-jean-2')], 'Granite': [('Side', 'vintage-rope-cap-granite-2')], 'Peachy': [('Side', 'vintage-rope-cap-peachy-2')], 'Chambray': [('Side', 'vintage-rope-cap-chambray-2')], 'Ivory': [('Side', 'vintage-rope-cap-ivory-2')]}),
     # added by Ray Dec 29, 2026 (tools/backwater_new_hats.py)
     'black-camo-mini-cow-hat': ('Truckers', {'Black Camo': [('Side', 'black-camo-mini-cow-2'), ('Patch', 'black-camo-mini-cow-3'), ('Top', 'black-camo-mini-cow-4')]}),
     'royal-blue-mini-cow-two-tone-trucker-hat': ('Truckers', {'Royal Blue / White': [('Side', 'royal-blue-mini-cow-2'), ('Patch', 'royal-blue-mini-cow-3'), ('Top', 'royal-blue-mini-cow-4')]}),
