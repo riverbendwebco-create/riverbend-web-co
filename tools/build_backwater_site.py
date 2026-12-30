@@ -136,7 +136,8 @@ def pitch(m):
 
 ARROW = '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h25M18.5 4l8.5 8-8.5 8"/></svg>'
 TICK = '<span class="gck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4 8-9"/></svg></span>'
-tile = lambda n, v, t, on, h: f'<label class="gt"><input type="radio" name="{n}" value="{v}"{" checked" if on else ""}><span class="gp"><img src="{R}img/gear-{v}.webp" alt="" width="570" height="{h}">{TICK}</span><b>{t}</b></label>'
+PIC = {'jackets': 'jackets-v2'}      # Ray's own jacket photo, Dec 30, 2026
+tile = lambda n, v, t, on, h: f'<label class="gt"><input type="radio" name="{n}" value="{v}"{" checked" if on else ""}><span class="gp"><img src="{R}img/gear-{PIC.get(v, v)}.webp" alt="" width="570" height="{h}">{TICK}</span><b>{t}</b></label>'
 GEAR = f'''<section class="gear"><div class="gban"><img src="{R}img/gear-banner.webp" alt="A black Backwater trucker hat with a leather patch beside folded shirts and a jacket" width="2536" height="486"><div class="gbt"><p class="geye">Backwater Hat Co.</p><h1>Custom Hats &amp; Apparel</h1><p>Shirts, sweatshirts &amp; jackets &nbsp;•&nbsp; Embroidery or DTF</p><p>Hats &nbsp;•&nbsp; Leather patches, acrylic patches, embroidery or DTF</p></div></div>
 <div class="gwrap"><form id="gear"><h2 id="build">Build your estimate</h2>
 <fieldset><legend><i>1</i>Choose a product</legend><div class="gts">{tile("product", "hats", "Hats", 1, 460)}{tile("product", "shirts", "Shirts", 0, 460)}{tile("product", "sweatshirts", "Sweatshirts", 0, 460)}{tile("product", "jackets", "Jackets", 0, 460)}</div></fieldset>
