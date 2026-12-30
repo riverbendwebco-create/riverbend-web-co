@@ -32,11 +32,11 @@ START = 'backwater-motorcycle-club'
 # hats: extra angles of the same hat, checked by eye against the photos. The first
 # word of each file name is enough to find it. Views nobody photographed are left out.
 HATS = {
-    'all-black-two-tone': ('Snapbacks', {'Black': [('Left', '18734'), ('Back', '16745'), ('Right', '12513')]}),
-    'backwater-hat-co-snapback-trucker-cap-black': ('Truckers', {'Black / White': [('Back', '77924'), ('Worn', '18691'), ('Worn, back', '31384')]}),
+    'all-black-two-tone': ('Snapbacks', {'Black': [('Side', 'allblack-two-tone-black-2')]}),
+    'backwater-hat-co-snapback-trucker-cap-black': ('Truckers', {'Black / White': [('Side', 'snapback-trucker-white-2')]}),
     'backwater-hat-co-trucker-cap': ('Truckers', {'Charcoal / Black': [('Side', 'classic-trucker-charcoal-2')], 'Heather Grey / Black': [('Side', 'classic-trucker-heather-2')], 'Loden': [('Side', 'classic-trucker-loden-2')]}),
-    'maryland-skyline-rope-hat': ('Rope hats', {'Black': [('Skyline guide', '20261')]}),
-    'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848': ('Rope hats', {'Black': [('Skyline guide', '20261')]}),
+    'maryland-skyline-rope-hat': ('Rope hats', {'Black': [('Side', 'maryland-rope-cap-black-2')], 'Granite': [('Side', 'maryland-rope-cap-granite-2')]}),
+    'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848': ('Rope hats', {'Black': [('Side', 'wisconsin-rope-cap-black-2')], 'Granite': [('Side', 'wisconsin-rope-cap-granite-2')]}),
     'tennessee-nashville-skyline-with-smokey-mountains-rope-cap': ('Rope hats', {'Black': [('Side', 'tennessee-rope-cap-black-2')], 'Granite': [('Side', 'tennessee-rope-cap-granite-2')], 'Ivory': [('Side', 'tennessee-rope-cap-ivory-2')]}),
     'backwater-hat-co-rope-cap-vintage-snapback-hat': ('Rope hats', {'Black': [('Side', 'black-rope-cap-2'), ('Straight', 'black-rope-cap-3'), ('Top', 'black-rope-cap-4')]}),
     'sunwashed-rope-cap': ('Rope hats', {'Blue Jean': [('Side', 'vintage-rope-cap-blue-jean-2')], 'Granite': [('Side', 'vintage-rope-cap-granite-2')], 'Peachy': [('Side', 'vintage-rope-cap-peachy-2')], 'Chambray': [('Side', 'vintage-rope-cap-chambray-2')], 'Ivory': [('Side', 'vintage-rope-cap-ivory-2')]}),
