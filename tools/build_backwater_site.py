@@ -106,7 +106,7 @@ def shell(head, main, path, body='', extra=''):
     head += '\n<meta name="twitter:card" content="summary_large_image">'
     return f'''<!doctype html><html lang="en" data-store="{NEW}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B0B0B">
 {head}
-<link rel="icon" href="{OLD}media/circle-logo.png"><link rel="preload" as="font" type="font/woff2" href="{R}fonts/barlow-condensed-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{R}fonts/figtree-latin-wght-normal.woff2" crossorigin>{extra}
+<link rel="icon" href="{OLD}media/circle-logo.png"><link rel="preload" as="font" type="font/woff2" href="{R}fonts/barlow-condensed-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{R}fonts/figtree-latin-wght-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{R}fonts/bebas-neue-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="{R}fonts/archivo-latin-wght-normal.woff2" crossorigin>{extra}
 <link rel="stylesheet" href="{R}site.css"></head>
 <body class="{body}">{top}
 {main}
@@ -209,8 +209,7 @@ def build():
             story = re.search(r'<div class="story-body">(.*?)</div>', m, re.S).group(1)
             story = re.sub(r'<p[^>]*><a class="btn.*?</p>|<a class="btn.*?</a>', '', story, flags=re.S)
             story = '<p class="lead">' + re.sub(r'<[^>]+>', ' ', re.search(r'<p[^>]*>(.*?)</p>', story, re.S)[1]).strip() + '</p>'      # the first paragraph; the rest is on the story page
-            f2 = f'<link rel="preload" as="font" type="font/woff2" href="{R}fonts/bebas-neue-latin-400-normal.woff2" crossorigin>'
-            pre = f2 + f'<link rel="preload" as="image" href="{R}img/hero-river-phone-v4.webp" media="{TALL}" fetchpriority="high"><link rel="preload" as="image" href="{R}img/hero-river-v3.webp" imagesrcset="{R}img/hero-river-m-v3.webp 1672w, {R}img/hero-river-v3.webp 2508w" imagesizes="100vw" media="not all and (max-aspect-ratio:1/1)" fetchpriority="high">'
+            pre = f'<link rel="preload" as="image" href="{R}img/hero-river-phone-v4.webp" media="{TALL}" fetchpriority="high"><link rel="preload" as="image" href="{R}img/hero-river-v3.webp" imagesrcset="{R}img/hero-river-m-v3.webp 1672w, {R}img/hero-river-v3.webp 2508w" imagesizes="100vw" media="not all and (max-aspect-ratio:1/1)" fetchpriority="high">'
             page = shell(links(head) + links(ld), HOME.replace('%STORY%', links(story)), '', 'home', pre)
         else:
             body, kind = 'inner', rel.split('/')
@@ -238,7 +237,8 @@ def build():
                 h1 = re.search(r'<h1>(.*?)</h1>', m, re.S).group(1)
                 m = f'<main id="main"><section class="shoppage"><div class="shophead"><h1>{h1}</h1></div><div class="shop" data-shop="{wall[0]}" data-in="{wall[1]}"></div><div class="static">' + m.replace('<main id="main">', '').replace('</main>', '') + '</div></section></main>'
                 m = re.sub(r'(class="static">.*?)<h1>.*?</h1>', r'\1', m, count=1, flags=re.S)
-            page = shell(links(head) + links(ld) if '"Product"' not in m else links(head), links(m), rel, body)
+            early = ''.join(f'<link rel="modulepreload" href="{R}js/{x}.js">' for x in ('shell', 'shop', 'assets', 'sound')) + f'<link rel="preload" as="fetch" href="{R}catalog.json" crossorigin><noscript><style>.shoppage>.shophead{{position:static;visibility:visible}}.shop{{display:none}}</style></noscript>' if wall else ''
+            page = shell(links(head) + links(ld) if '"Product"' not in m else links(head), links(m), rel, body, early)
         page = tidy(page)
         os.makedirs(f'{out}/{rel}', exist_ok=True); open(f'{out}/{rel}/index.html' if rel else out + '/index.html', 'w').write(page); n += 1
     os.makedirs(out + '/checkout', exist_ok=True)
