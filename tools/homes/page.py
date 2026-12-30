@@ -18,7 +18,7 @@ rep('</head>','<link rel="stylesheet" href="'+P+'homes.css?v='+V+'">\n<noscript>
 HOMES=[('farm','Modern Farmhouse','White siding and a dark metal roof on open farmland'),('ranch','Country Ranch','One level on an acre or two at the edge of town'),('craft','Craftsman','A deep front porch on a tree-lined street'),
  ('family','Two-Story Family Home','Room for everyone in a new neighborhood'),('chalet','Hillside Chalet','Warm wood and stone on a wooded hillside'),('modern','Modern','Stone, white oak and glass on open land')]
 ALT={'farm':'White farmhouse with black metal roofs, a timber porch and farm fields behind it','ranch':'One-story ranch with dark siding, stone base and a timber entry','craft':'Craftsman home with a deep porch, tapered columns and a wood garage door','family':'Two-story gray home with a covered porch and three-car garage','chalet':'Wood and stone chalet with a balcony in front of oak woods','modern':'Two-story modern home in stone and white oak at golden hour'}
-tiles=''.join(f'<button type="button" class="pt p-{i}" data-home="{i}"><img src="{(P+"img/"+i+"_done.webp") if i!="modern" else "img/m_house_b.webp"}" alt="{ALT[i]}" width="1672" height="941" decoding="async"><span class="pn"><b>{n}</b><i>{d}</i></span></button>' for i,n,d in HOMES)
+tiles=''.join(f'<button type="button" class="pt p-{i}" data-home="{i}"><img src="{(P+"img/"+i+"_done.webp") if i!="modern" else "img/m_house_b.webp"}" alt="{ALT[i]}" width="1672" height="941" decoding="async"><span class="pn"><b>{n}</b><i>{d}</i></span><span class="go" aria-hidden="true">Build this home</span></button>' for i,n,d in HOMES)
 picker=f'''<section class="picker" id="picker" aria-labelledby="pkq">
   <div class="pkh">
     <div class="pkl"><img class="w" src="img/logos/wausau-color.png" alt="Wausau Homes" width="1526" height="601"><img class="e" src="img/logos/exp-white.png" alt="eXp Realty" width="272" height="141"></div>
@@ -48,7 +48,18 @@ stage='''<div class="hstage" id="hstage" hidden>
 <button type="button" class="again float" id="pickFloat" hidden>Choose a home style</button>
 '''
 rep('<main id="top">',picker+'<main id="top">\n'+stage)
+walk='''<section class="wk" id="walkin" hidden aria-label="Walk inside the finished home">
+<div class="wkp" id="wkp">
+  <div class="wks" id="wks" aria-hidden="true"></div>
+  <div class="wkd"></div>
+  <div class="wkt a"><h2>Now, step inside.</h2><p>Follow the front walk of your <span class="hn"></span> and go through the door.</p></div>
+  <div class="wkt b"><h2>Picture yourself at home.</h2><p>The rooms, the finishes and the view are yours to choose.</p><a class="btn solid" href="#contact" data-s="contact">Start planning this home</a></div>
+  <p class="wkn">Concept images made for this website, not a completed project</p>
+</div>
+</section>
+'''
+rep('<section class="fb" id="fb"',walk+'<section class="fb" id="fb"')
 opts='<option value="">No preference yet</option>'+''.join(f'<option value="{i}">{n}</option>' for i,n,_ in HOMES)
 rep('<label>Project location<input name="loc"','<label>Home style<select name="style" id="styleSel">'+opts+'</select></label>\n        <label>Project location<input name="loc"')
-rep('<script src="gallery.js"></script>','<script src="gallery.js"></script>\n<script src="'+P+'film.js?v='+V+'"></script>\n<script src="'+P+'homes.js?v='+V+'"></script>')
+rep('<script src="gallery.js"></script>','<script src="gallery.js"></script>\n<script src="'+P+'film.js?v='+V+'"></script>\n<script src="'+P+'homes.js?v='+V+'"></script>\n<script src="'+P+'walkin.js?v='+V+'"></script>')
 [open(R+d+'/index.html','w').write(h) for d in ('home-design-construction','wausau-homes-preview')]; print('page ok',V)

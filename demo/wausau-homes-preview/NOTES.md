@@ -34,3 +34,15 @@ The Studio opens `/demo/home-design-construction/`. That page and `/demo/wausau-
 
 ## Picker fits one screen (Dec 29, 2026)
 - All six homes are always visible with nothing to scroll: three across on wide screens, two across and three down on upright ones. Phones show the photo and name only, so the home is not covered by text. Checked from 320 px phones to ultrawide monitors.
+
+## Photo accordion (Dec 30, 2026)
+- Every tile is a window onto a photo that is always the size of the open tile, so opening one shows more of the house and never stretches it. Computers: pointing opens a home, a click picks it. Touch: the first tap opens it, the second tap (or "Build this home") picks it. Keyboard focus opens it too. Upright screens show six strips with one open. Code: "the photo accordion" in `homes.js`.
+- The picked photo still grows from exactly where it is into the building stage, for all six homes.
+
+## Walking in (Dec 30, 2026)
+- New section `#walkin` after the film. The finished home stays whole on screen and scrolls away by itself first; only then does the walk start. There is still no automatic zoom to the door.
+- `walkin.js` is one camera and a stack of pictures by distance: plants, porch posts and beam, planters, the wall with its doorway cut open, the door leaves on their hinges, things near the door inside, the room. Each grows by d / (d - c). Plain CSS transforms, no WebGL. "Interiors" and "Walk inside" both go here.
+- Front entries: made with FLUX Kontext (free Hugging Face space) from crops of each home's own finished photo (`tools/homes/ref/door_*.jpg`), so the door, posts and stone match. `tools/homes/entry.py` cuts the layers and fills in what was behind them.
+- Rooms: `tools/homes/inside.py`, an original 3D great room dressed five ways (shiplap and black steel, timber beams, Craftsman trim, painted trim, pine and stone), with that home's own lot photo outside the windows. Modern keeps its existing hall picture.
+- To redo one: `python inside.py OUT <id>` then `python entry.py SRC OUT <id>` then `page.py`.
+- All of it is illustrative and labeled on screen. Not a real home, not a floor plan.
