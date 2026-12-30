@@ -14,6 +14,9 @@ OLD = NEW = '/demo/backwater/'
 R = OLD + 'rack/'
 cat = json.load(open(ROOT + '/rack/catalog.json'))
 BY = {p['h']: p for p in cat['products']}
+RETIRED = [p['h'] for p in json.load(open(SRC + '/retired.json'))['products'] if p['h'] not in BY]      # off the store, kept so they can come back
+def unlist(m):
+    return re.sub(r'<li\b[^>]*>(?:(?!</?li\b).)*?</li>', lambda x: '' if any(f'products/{h}"' in x[0] or f'products/{h}/"' in x[0] for h in RETIRED) else x[0], m, flags=re.S)
 esc = lambda s: html.escape(s, quote=True)
 NOTE = 'Preview site.'
 
@@ -52,7 +55,7 @@ def mega(links, picks):
 ROPE = 'backwater-hat-co-rope-cap-vintage-snapback-hat'
 NAV = [
     ('Hats', 'collections/hats', mega([('All hats', 'collections/hats'), ('Rope hats', 'collections/hats/?type=Rope+hats'), ('Truckers', 'collections/hats/?type=Truckers'), ('Snapbacks', 'collections/hats/?type=Snapbacks')],
-        ['maryland-skyline-rope-hat', 'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848', 'backwater-hat-co-trucker-cap', 'southern-snap-usa-snapback-hat'])),
+        ['maryland-skyline-rope-hat', 'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848', 'backwater-hat-co-trucker-cap', 'all-black-two-tone'])),
     ('Apparel', 'collections/mens-clothing', mega([("Men's", 'collections/mens-clothing'), ("Women's", 'collections/womens-clothing'), ('Tees', 'collections/all/?type=Tees'), ('Hoodies', 'collections/all/?type=Hoodies'), ('Jackets', 'collections/all/?type=Jackets'), ('Crop tops', 'collections/womens-clothing/?type=Crop+tops'), ('Backwater Classics', 'collections/backwater-classics')],
         ['backwater-motorcycle-club', 'backwater-fishing-club-sweatshirt', 'pink-camo', 'backwater-cowgirl-club-pink-crop-top'])),
     ('Hat Club', 'collections/hat-club', ''),
@@ -196,7 +199,8 @@ def build():
         rel = '' if d == SRC else os.path.relpath(d, SRC)
         if rel.split('/')[0] in ('js', 'css', 'fonts'): dirs[:] = []; continue
         if 'index.html' not in files: continue
-        s = open(d + '/index.html').read()
+        if rel.startswith('products/') and rel.split('/')[1] in RETIRED: continue
+        s = unlist(open(d + '/index.html').read())
         head = '\n'.join(re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<meta property="og:[^>]*>', s, re.S))
         ld = ''.join(re.findall(r'<script type="application/ld\+json">.*?</script>', s, re.S))
         m = re.search(r'<main id="main">.*?</main>', s, re.S).group(0)
