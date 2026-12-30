@@ -47,7 +47,7 @@ Hat Club page: `CLUB` in `tools/build_backwater_site.py` and the `.hclub` block 
 
 Brand Your Gear page (`pages/hats-for-companies`): `GEAR` in `tools/build_backwater_site.py`, `js/gear.js` (prices and discounts at the top) and the `.gear` block of `site.css`, from Ray's picture (`tools/backwater_home/gear.png`).
 
-Our Story page: `ROOTS` in `tools/build_backwater_site.py` and the `.roots` block of `site.css`, from Ray's picture (`tools/backwater_home/roots.png`). The older, longer story text is still in `tools/backwater_source/pages/our-story`.
+Our Story page: the words and layout are in `tools/backwater_story.py` (Ray's text, Dec 30, 2026, In Loving Memory first); its look is the `.story2` block at the end of `site.css`. No birth year is shown until Ray gives one.
 
 Clothing pages are grid only since Dec 29, 2026, at Ray's request. The 3D rack files are kept but not loaded; `RACK` at the top of `js/shop.js` turns it back on. The hats page keeps its Hat Wall.
 
