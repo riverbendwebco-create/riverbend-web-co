@@ -89,6 +89,8 @@ html.flat .hstage .htag{background:rgba(12,16,18,.72);padding:5px 9px;bottom:aut
  #stage:not(.inside) #c5{bottom:clamp(24px,3.6vh,38px);top:auto;max-width:none;display:flex;align-items:flex-end;gap:10px 26px}#stage:not(.inside) #c5 h2{font-size:clamp(23px,2.1vw,34px);margin:0}#stage:not(.inside) #c5>p{display:none}#stage:not(.inside) #c5 .cta{margin:0 0 -4px}}
 
 /* ---------- photo accordion (homes.js) ---------- */
+/* nothing fades out over the photos while the page is still loading */
+.pkg:not(.rdy) .pt *{transition:none!important}.pkg:not(.rdy) .pn i,.pkg:not(.rdy) .go{opacity:0!important}
 .pkg.acc{display:block;position:relative}
 .acc .pt{position:absolute;contain:strict;will-change:left,top,width,height}
 .acc .pt img{inset:auto;left:var(--fx,50%);top:50%;width:var(--mw);height:var(--mh);max-width:none;transform:translate3d(calc(var(--fx,50%)*-1),-50%,0);object-position:50% 50%;transition:filter .6s ease}
