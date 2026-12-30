@@ -90,8 +90,14 @@
 </footer>
 <script src="/demo/titzes-brick/site.js"></script>
 <script>
-(function(){var d=document.getElementById('mphBig'),i=d.querySelector('img'),t=d.querySelector('p');
-document.querySelectorAll('.mph').forEach(function(b){b.addEventListener('click',function(){i.src=b.dataset.full;i.alt=b.firstChild.alt;t.textContent=b.dataset.name;d.showModal()})});
+/* Tap a dish photo for a large one: the small photo, already loaded, shows at once and sharpens when the large file arrives */
+(function(){var d=document.getElementById('mphBig'),t=d.querySelector('p'),full={};
+function load(b){var u=b.dataset.full;if(!full[u]){full[u]=new Image();full[u].src=u}return full[u]}
+document.querySelectorAll('.mph').forEach(function(b){
+['pointerenter','focus','touchstart'].forEach(function(e){b.addEventListener(e,function(){load(b)},{passive:true})});
+b.addEventListener('click',function(){var big=load(b),i=new Image();i.alt=b.firstChild.alt;i.src=big.complete&&big.naturalWidth?big.src:b.firstChild.src;
+d.querySelector('img').replaceWith(i);t.textContent=b.dataset.name;d.showModal();
+if(i.src!==big.src)big.decode().then(function(){i.src=big.src}).catch(function(){})})});
 d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='BUTTON')d.close()});})();
 </script>
 </body>
