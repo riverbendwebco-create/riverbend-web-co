@@ -1,67 +1,133 @@
 {
-  "snapshot": "Dec 20, 2026",
-  "attribution": "Listing courtesy of Jennifer Krogman, EXP Realty, LLC.",
-  "active": [
+ "snapshot": "Dec 30, 2026",
+ "attribution": "Listing courtesy of Jennifer Krogman, EXP Realty, LLC.",
+ "active": [
+  {
+   "address": "102 S Mill Street",
+   "city": "Browntown, WI 53522",
+   "price": "$134,900",
+   "status": "Active",
+   "facts": [
+    "Mixed use",
+    "3,120 sq ft",
+    "Main level storefront",
+    "2 bedroom, 1.5 bath apartment above"
+   ],
+   "note": "Commercial storefront with an apartment above, near the Cheese Country ATV Trail.",
+   "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1064381788/102-S-Mill-Street-Browntown-WI-53522",
+   "photos": [
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/30.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/1.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/2.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/4.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/5.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/3.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/9.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/8.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/7.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/10.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/13.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/11.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/12.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/16.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/17.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/15.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/18.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/19.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/20.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/21.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/22.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/23.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/24.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/25.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/14.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/6.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/26.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/27.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/28.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1064381788/29.jpg"
+   ],
+   "panels": [
     {
-      "address": "102 S Mill Street",
-      "city": "Browntown, WI 53522",
-      "price": "$134,900",
-      "status": "Active",
-      "facts": [
-        "Mixed use",
-        "3,120 sq ft",
-        "Storefront plus 2 bedroom apartment above"
-      ],
-      "note": "Commercial storefront with an apartment above, near the Cheese Country ATV Trail.",
-      "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1064381788/102-S-Mill-Street-Browntown-WI-53522",
-      "photos": [
-        "https://imagecdn.realty.com/photos/bluestack/1064381788/1.jpg",
-        "https://imagecdn.realty.com/photos/bluestack/1064381788/2.jpg",
-        "https://imagecdn.realty.com/photos/bluestack/1064381788/3.jpg",
-        "https://imagecdn.realty.com/photos/bluestack/1064381788/4.jpg",
-        "https://imagecdn.realty.com/photos/bluestack/1064381788/5.jpg"
-      ]
+     "p": 0,
+     "name": "The corner",
+     "text": "Two-story brick, blocks from the Cheese Country ATV Trail.",
+     "pos": "62% 45%"
     },
     {
-      "address": "5998 County Rd D",
-      "city": "South Wayne, WI 53587",
-      "price": "$235,000",
-      "status": "Under contract, accepting backup offers",
-      "facts": [
-        "4 bed",
-        "2 bath",
-        "2,024 sq ft",
-        "1.46 acres",
-        "Built 1900"
-      ],
-      "note": "Colonial with Pecatonica River views, hardwood floors, updated kitchen and baths. MLS# 2034294 (SCWMLS).",
-      "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1102533622/5998-County-Rd-D-Road-Wayne-WI-53587",
-      "photos": [
-        "https://imagecdn.realty.com/photos/bluestack/1102533622/1.jpg",
-        "https://imagecdn.realty.com/photos/bluestack/1102533622/2.jpg",
-        "https://imagecdn.realty.com/photos/bluestack/1102533622/3.jpg",
-        "https://imagecdn.realty.com/photos/bluestack/1102533622/4.jpg",
-        "https://imagecdn.realty.com/photos/bluestack/1102533622/5.jpg"
-      ]
-    }
-  ],
-  "sold": [
+     "p": 1,
+     "name": "The front",
+     "text": "Storefront windows facing the street.",
+     "pos": "52% 50%"
+    },
     {
-      "address": "506 S Varnum Street",
-      "city": "South Wayne, WI 53587",
-      "price": "$285,000",
-      "status": "Closed",
-      "facts": [
-        "4 bed",
-        "3 bath",
-        "3,003 sq ft"
-      ],
-      "note": "Vaulted ceilings, fenced backyard with a composite deck and patio.",
-      "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1065360206/506-S-Varnum-Street-South-Wayne-WI-53587",
-      "photos": [
-        "https://imagecdn.realty.com/photos/bluestack/1065360206/1.jpg"
-      ]
+     "p": 3,
+     "name": "The storefront",
+     "text": "Open commercial space on the main level.",
+     "pos": "50% 50%"
+    },
+    {
+     "p": 6,
+     "name": "The kitchen",
+     "text": "Windows, a long counter and wood floors.",
+     "pos": "42% 50%"
+    },
+    {
+     "p": 10,
+     "name": "The rooms",
+     "text": "Wide doorways, dark wood trim and wood floors.",
+     "pos": "60% 50%"
+    },
+    {
+     "p": 28,
+     "name": "The back",
+     "text": "Rear of the building, with its own doors.",
+     "pos": "50% 50%"
     }
-  ],
-  "photoNote": "Photos from the public Realty.com listings, linked from their source. Listing courtesy of Jennifer Krogman, EXP Realty, LLC."
+   ]
+  }
+ ],
+ "sold": [
+  {
+   "address": "506 S Varnum Street",
+   "city": "South Wayne, WI 53587",
+   "price": "$285,000",
+   "status": "Closed",
+   "facts": [
+    "4 bed",
+    "3 bath",
+    "3,003 sq ft"
+   ],
+   "note": "Vaulted ceilings, fenced backyard with a composite deck and patio.",
+   "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1065360206/506-S-Varnum-Street-South-Wayne-WI-53587",
+   "photos": [
+    "https://imagecdn.realty.com/photos/bluestack/1065360206/1.jpg"
+   ]
+  }
+ ],
+ "photoNote": "Photos from the public Realty.com listings, linked from their source. Listing courtesy of Jennifer Krogman, EXP Realty, LLC.",
+ "pending": [
+  {
+   "address": "5998 County Rd D",
+   "city": "South Wayne, WI 53587",
+   "price": "$235,000",
+   "status": "Under contract, accepting backup offers",
+   "facts": [
+    "4 bed",
+    "2 bath",
+    "2,024 sq ft",
+    "1.46 acres",
+    "Built 1900"
+   ],
+   "note": "Colonial with Pecatonica River views, hardwood floors, updated kitchen and baths. MLS# 2034294 (SCWMLS).",
+   "url": "https://www.realty.com/a/Jennifer-Krogman-1784300682004/home-listings/1102533622/5998-County-Rd-D-Road-Wayne-WI-53587",
+   "photos": [
+    "https://imagecdn.realty.com/photos/bluestack/1102533622/1.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1102533622/2.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1102533622/3.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1102533622/4.jpg",
+    "https://imagecdn.realty.com/photos/bluestack/1102533622/5.jpg"
+   ]
+  }
+ ]
 }

@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/entrance.webp">
-<link rel="stylesheet" href="style.css?v=20261223a">
+<script src="/demo/motion-ok.js" data-label="Play the house walkthrough"></script>
+<link rel="stylesheet" href="style.css?v=20261230a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Jennifer Krogman","jobTitle":"REALTOR","telephone":"+16082145777","worksFor":{"@type":"Organization","name":"eXp Realty"},"address":{"@type":"PostalAddress","streetAddress":"521 6th St","addressLocality":"Monroe","addressRegion":"WI","postalCode":"53566","addressCountry":"US"},"areaServed":["South Wayne, WI","Browntown, WI","Wayne, WI","Monroe, WI"],"sameAs":["https://www.realty.com/a/Jennifer-Krogman-1784300682004"]}
 </script>
@@ -60,10 +61,10 @@
     <section class="scene" data-i="1" data-id="kitchen" style="--pos:46% 50%">
       <img data-src="img/kitchen.webp" alt="Concept image of a country kitchen with oak cabinets, a farmhouse sink and a small wood island" width="1536" height="1024">
       <div class="scrim"></div>
-      <h2 class="h"><span class="l"><span>Find a place</span></span><span class="l"><span><i>to call home.</i></span></span></h2>
-      <div class="card list" id="listCard">
-        <div class="ctop"><p class="lab">All listings <em id="lsnap"></em></p><div class="arr"><button id="lPrev" aria-label="Previous listing">&#8592;</button><span id="lCount">1 / 3</span><button id="lNext" aria-label="Next listing">&#8594;</button></div></div>
-        <div class="track" id="track" tabindex="0" aria-label="Jen's listings, scroll sideways"></div>
+      <div class="folio" id="folio">
+        <h2 class="h"><span class="l"><span>Find a place <i>to call home.</i></span></span></h2>
+        <div class="fhead" id="fhead"></div>
+        <div class="acc" id="acc" role="group" aria-label="Photos of the listing. Choose one to open it."></div>
         <p class="tiny" id="lAttr"></p>
       </div>
       <p class="concept">Concept image, not a real property</p>
@@ -190,6 +191,16 @@
   </div>
 </div>
 
+<div class="look" id="look" role="dialog" aria-modal="true" aria-labelledby="lkA" hidden>
+  <div class="lkbg"></div>
+  <div class="lkin">
+    <div class="lkstage" id="lkStage"><img id="lkImg" alt="" referrerpolicy="no-referrer"><button class="lkn p" id="lkPrev" aria-label="Previous photo">&#8592;</button><button class="lkn n" id="lkNext" aria-label="Next photo">&#8594;</button><span class="lkc" id="lkCount" aria-live="polite"></span></div>
+    <div class="lkinfo" id="lkInfo"></div>
+    <div class="lkth" id="lkTh" aria-label="All photos"></div>
+  </div>
+  <button class="x" id="lkClose">Back to the listing</button>
+</div>
+
 <div class="modal" id="legal" role="dialog" aria-modal="true" aria-label="Disclosures" hidden>
   <div class="mbox">
     <button class="x" data-close>Close</button>
@@ -197,11 +208,11 @@
     <p><b>Jennifer Krogman, REALTOR®.</b> eXp Realty. Each office is independently owned and operated.</p>
     <p>Equal Housing Opportunity. Jen follows federal and Wisconsin fair housing laws and serves all buyers and sellers equally.</p>
     <p id="legalAttr"></p>
-    <p>Listing data is a dated snapshot and links to the original listing pages. Property photos are not shown because they have not been authorized for this site. Concept images were created with AI and do not show real properties.</p>
+    <p>Listing data is a dated snapshot and links to the original listing pages. Listing photos load from the public Realty.com listing page and need Jen's approval before launch. Concept images were created with AI and do not show real properties.</p>
     <p>This is an independent design demo by Riverbend Web Co. It is not Jen's live website and is not affiliated with eXp Realty.</p>
   </div>
 </div>
 
-<script src="site.js?v=20261223a"></script>
+<script src="site.js?v=20261230a"></script>
 </body>
 </html>
