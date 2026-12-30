@@ -19,6 +19,8 @@
    illustrative optional   true = small "Photo for illustration" note on the picture
    featured     optional   true = also in the announcement under the hero
    headline     optional   the announcement's big line
+   dailySpecial optional   true = also takes that day's place on the Daily Specials board, for the
+                           week before it, then the regular special for that weekday comes back
    published    required   false = saved but not shown
    expires      optional   last day it is shown, 'YYYY-MM-DD' (without it: the last day of the event)
 
@@ -35,6 +37,7 @@ window.TITZES_EVENTS=[
     photoAlt:'A thick slice of prime rib on a white plate in a warmly lit dining room',
     illustrative:true,
     featured:true,
+    dailySpecial:true,
     headline:"Celebrate the New Year at Titze's!",
     published:true,
     expires:'2026-12-31'
@@ -49,8 +52,22 @@ window.TITZES_EVENTS=[
     photoAlt:'A plate of eggs, bacon, sausage and toast in front of buffet pans in warm light',
     illustrative:true,
     featured:true,
+    dailySpecial:true,
     headline:"Celebrate the New Year at Titze's!",
     published:true,
     expires:'2027-01-01'
   }
 ];
+
+/* DAILY SPECIALS BOARD: the regular special for each weekday.
+   null = nothing confirmed yet, the board says "Special coming soon".
+   A photo named mon.jpg, tue.jpg ... in specials/ shows by itself on a day that has a special. */
+window.TITZES_DAILY={
+  mon:null,
+  tue:{title:'Taco Tuesday',text:'Tacos every Tuesday.',tag:'Every week',items:['Tacos with the fixings','Nacho platter','Cold beer']},
+  wed:null,
+  thu:null,
+  fri:{title:'Fish Fry',text:'Fish every Friday.',tag:'Every week',items:['Fried fish','Fries or tots','Cold drinks']},
+  sat:null,
+  sun:null
+};

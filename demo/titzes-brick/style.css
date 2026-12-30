@@ -1180,3 +1180,12 @@ nav>.nav-el{display:block!important;position:static;flex:1 1 0;min-width:0;heigh
 /* the bar's button always fits, also before the web fonts arrive */
 @media(min-width:600px){.an-in{grid-template-columns:auto minmax(0,1fr) auto;max-width:1380px}.an-l{min-width:0}.an-l li{flex:0 1 auto;min-width:0}.an-l b{white-space:normal}}
 @media(min-width:600px) and (max-width:1099px){.an-in{grid-template-columns:minmax(0,1fr) auto}.an-h{white-space:normal}}
+
+/* Daily Specials board: days without a special yet, and the holiday specials with their photos */
+#menu .sp-w.solo{grid-template-columns:1fr}
+#menu .items.sp .item .row span{white-space:normal}
+#menu .sp-event .sp-w{grid-template-columns:minmax(0,1fr) minmax(0,24rem)}
+#menu .sp-event .sp-ph{aspect-ratio:16/10;border-color:#ffd774}
+#menu .sp-ph .ev-ill{font-family:var(--body);font-size:.85rem}
+@media(max-width:700px){#menu .sp-event .sp-w{grid-template-columns:minmax(0,1fr)}#menu .sp-event .sp-ph{order:-1}}
+@media(max-width:900px){#menu .items.sp-event .item .row span::before{content:none}#menu .items.sp-event .item p{padding-left:0!important}#menu .sp-event em.fv{margin-left:0}}
