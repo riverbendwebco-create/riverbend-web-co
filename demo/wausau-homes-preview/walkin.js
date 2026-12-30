@@ -46,7 +46,7 @@ function fetchScene(h){var c=cut(),key=h+c;if(asked===key)return;asked=key;ready
     if(j.two){leaf('dl',O[0],mid+.019,true);leaf('dr',mid,O[1],false)}else leaf(j.g==='r'?'dr':'dl',O[0],O[1],j.g!=='r');
     names.forEach(function(n){var l=j.shots[n].k;(s.keys[l]=s.keys[l]||[]).push(n)});Object.keys(s.keys).forEach(function(l){s.keys[l].sort(function(x,y){return j.shots[x].at[1]-j.shots[y].at[1]})});
     /* the first view comes first, then the rest while the visitor is still looking at the house */
-    var first=['w1','w2','w3','p1','b1','g1','t1','r0','ra','dl','dr'],q=names.slice().sort(function(x,y){var a=first.indexOf(x),b=first.indexOf(y);return(a<0?99:a)-(b<0?99:b)}),need=q.filter(function(n){return first.indexOf(n)>=0}).length,got=0,i=0;
+    var first=['w1','w2','w3','p1','b1','g1','t0','t1','r0','ra','dl','dr'],q=names.slice().sort(function(x,y){var a=first.indexOf(x),b=first.indexOf(y);return(a<0?99:a)-(b<0?99:b)}),need=q.filter(function(n){return first.indexOf(n)>=0}).length,got=0,i=0;
     function next(){if(asked!==key||i>=q.length)return;var n=q[i++];return picture(P+'img/in/'+h+'/'+n+'_'+c+'.webp?'+V).then(function(p){if(asked!==key||!gl)return;s.tex[n]=upload(p);got++;if(got===need){free(scene);scene=s;ready=true;box.classList.add('on');if(load)load.classList.remove('on')}if(ready){cur=-1;kick()}return new Promise(function(r){requestAnimationFrame(r)})}).then(next)}
     next().catch(fail);next().catch(fail)}).catch(fail)}
 function fail(){if(!ready)stills()}

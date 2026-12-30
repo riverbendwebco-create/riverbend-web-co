@@ -142,7 +142,7 @@ def craft():
     for x in (-1.12,1.14): planter(x,-.60,0,PB,.20,.50); fern(x,-.60,.46,1.45,60); prox('pot',(x-.62,-.60,0),(x+.62,-.60,0),(x+.62,-.60,1.25),(x-.62,-.60,1.25))
     whole('Rockingchair_01',(-3.0,-.9,0),1,2.6); prox('pot',(-3.6,-.9,0),(-2.4,-.9,0),(-2.4,-.9,1.2),(-3.6,-.9,1.2))
     bed(-.955,.955,-4.4); ground(-.955,.955,-4.4); bushes([('h',3.05,-2.95,1.05),('s',2.05,-3.0,.40),('s',-2.2,-3.0,.34),('h',-3.3,-3.0,.85),('s',4.3,-3.0,.4)]); rocks([(-2.7,-3.9,.6)]); mat(.42)
-    world('craft_lot.webp',(47,-26),3.9,1.0,(1,.93,.82),fill=1.5); return dict(O=O,two=0,g='r',ex=.02)
+    world('craft_lot.webp',(47,-26),3.9,1.0,(1,.93,.82),fill=1.5); return dict(O=O,two=0,g='r',ex=.02,holes=[(-.49,.49,2.18,2.44,.058)])
 def family():
     SD=paint('taupe',(.300,.262,.215),.60,.14); TR=paint('white',(.76,.74,.70),.5,.06); T=pbr('oak_veneer_01|t',1.0,(.44,.245,.12),1.0,.85,1.,2.0,.08,False,.38); CE=paint('ceil',(.70,.68,.64),.6,.05); CON=pbr('brushed_concrete_03',1.6,(.44,.42,.39),.3,2.1,.95,.8,.05,False,.62); RF=pbr('roof_slates_02|r',2.4,(.085,.085,.09),.3,.42,1,1,.2,False,.55)
     ST=stonemats([(.66,.61,.53),(.58,.54,.48),(.72,.67,.59),(.52,.49,.45),(.62,.55,.46)]); MO=paint('mortar',(.50,.47,.42),.95,.3); CP=pbr('sandstone_cracks|cap',1.4,(.62,.58,.52),.3,1.1,1,1,.05,False,.75,ro=.85)
@@ -166,7 +166,7 @@ def family():
     group('pot')
     for x,r in ((-2.85,-.25),(3.0,.35)): whole('modern_arm_chair_01',(x,-.85,0),1.05,r); prox('pot',(x-.6,-.85,0),(x+.6,-.85,0),(x+.6,-.85,1.1),(x-.6,-.85,1.1))
     bed(-.855,1.255,-3.9,1200); ground(-.855,1.255,-3.9); bushes([('h',2.9,-2.95,1.0),('h',-3.7,-2.95,.9),('s',-2.6,-2.9,.36),('s',-1.75,-3.05,.32),('s',4.2,-2.9,.38)]); rocks([(-3.2,-3.6,.5),(2.1,-3.5,.42)]); mat(.40)
-    world('family_lot.webp',(38,30),2.9,1.15,(1,.92,.82),fill=1.6); return dict(O=O,two=0,g='l',ex=.16)
+    world('family_lot.webp',(38,30),2.9,1.15,(1,.92,.82),fill=1.6); return dict(O=O,two=0,g='l',ex=.16,holes=[(.605,.935,.865,2.055,.073)],spots=[(-2.35,.95,8.8,0,2.72)] if not os.environ.get('CHAIRS') else [(.9,3.19,5.0,-.05,1.3)])
 def chalet():
     CW=pbr('oak_veneer_01|cw',1.1,(.36,.135,.036),1.25,.66,1.,1.6,.12,False,.5); DW=pbr('oak_veneer_01|dw',.85,(.45,.170,.040),1.25,.76,.75,1.4,.05,False,.45,coat=.3); T=pbr('oak_veneer_01|t',1.0,(.36,.140,.040),1.25,.66,1.,2.0,.08,False,.45); CON=pbr('brushed_concrete_03',1.6,(.55,.50,.43),.3,2.3,.95,.8,.05,False,.62); GY=paint('grey',(.045,.047,.050),.45,.06)
     ST=stonemats([(.30,.265,.235),(.16,.16,.175),(.48,.36,.25),(.62,.55,.45),(.36,.22,.145),(.235,.21,.235),(.54,.42,.28)],k=3,mix=.70); MO=paint('mortar',(.42,.37,.31),.95,.5,0,.6)
@@ -236,7 +236,9 @@ def interior(ID,O):
         planter(x,y,z,ns['POT'],.21,.38); P=model('pachira_aquatica_01'); m=max((q for _,q in P),key=lambda q:center(q)[1][2]-center(q)[0][2]); lo,hi=center(m); place(m,(x,y,z+.32),h*1.1/(hi[2]-lo[2]),R.uniform(0,6))
     ns.update(base=base,wood=wood,stonewall=stonewall,plant=plant)
     s=s.replace('near=True','group("near")').replace('near=False','group("in")').replace('y=-2.4-R.uniform(0,1.8)','y=YF').replace('-2.6','YF').replace('box(x+.0008,x+.1292,y+.0012,y+L-.0012,-.03,0,FLOOR,.002); y+=L','y+=99')
-    s=s.replace("sofa(cx+1.95,cy-.55,.92,-pi/2); sofa(cx+1.95,cy+.55,.92,-pi/2)","CH(cx+2.0,cy-.62); CH(cx+2.0,cy+.50)")
+    s=s.replace("((x0,x0+f,z0,z1),(x1-f,x1,z0,z1),(x0,x1,z0,z0+f),(x0,x1,z1-f,z1))","((x0,x0+f,z0,z1),(x1-f,x1,z0,z1),(x0+f,x1-f,z0,z0+f),(x0+f,x1-f,z1-f,z1))").replace('box(x0,x1,y+.015,y+.045,q-.013,q+.013,FRAME,.002)','box(x0+f,x1-f,y+.017,y+.043,q-.0125,q+.0125,FRAME,.002)').replace('box(q-.013,q+.013,y+.015,y+.045,z0,z1,FRAME,.002)','box(q-.013,q+.013,y+.015,y+.045,z0+f,z1-f,FRAME,.002)')
+    assert 'x0+f,x1-f,z0,z0+f' in s and 'y+.017,y+.043' in s
+    s=s.replace("sofa(cx+1.95,cy-.55,.92,-pi/2); sofa(cx+1.95,cy+.55,.92,-pi/2)","CH(min(cx+2.0,X-.62),cy-.62); CH(min(cx+2.0,X-.62),cy+.50)")
     if ID=='modern': s=s.replace("{'farm':0,'ranch':0,'craft':-1.45,'family':1.9,'chalet':0}[ID]","-1.75").replace("elif FX<0: OP=[(-.10,2.85,.62,2.40)]","elif FX<0: OP=[(-.45,3.05,.04,2.80)]").replace("windows(o[0],o[1],o[2],o[3],Y,3 if o[1]-o[0]>3 else 2,3 if o[2]<.3 else 2)","windows(o[0],o[1],o[2],o[3],Y,3,1,.02)")
     def CH(x,y): n='modern_arm_chair_01' if ID not in('craft','chalet') else 'mid_century_lounge_chair'; whole(n,(x,y,0),1.05,-pi/2+R.uniform(-.2,.2))
     ns['CH']=CH; group('in'); exec(compile(s,'inside','exec'),ns); X,Y,Z=ns['X'],ns['Y'],ns['Z']; RZ=ns['RZ'] if C['ceil']=='vault' else Z; FX,FW,cx,cy=ns['FX'],ns['FW'],ns['cx'],ns['cy']
@@ -255,9 +257,13 @@ def interior(ID,O):
     area((0,3.2,Z-.25),(0,3.2,0),(4,4),38,(1,.90,.78)); area((0,.5,2.4),(0,6,1.0),(1.6,.5),26,(1,.95,.88)); lamp((cx,cy-.2,2.0),26); lamp((ns['kx']-.20,3.15,1.42),14); lamp((ns['lx'],cy+1.0,1.6),16); lamp((FX,Y-.75,.75),22,(1,.42,.12),.2)
     # what the page hangs the pictures on
     y0=.17; prox('in',(-X,y0,0),(X,y0,0),(X,Y,0),(-X,Y,0)); prox('in',(-X,y0,0),(-X,Y,0),(-X,Y,Z),(-X,y0,Z)); prox('in',(X,Y,0),(X,y0,0),(X,y0,Z),(X,Y,Z)); prox('in',(-X,Y,0),(X,Y,0),(X,Y,RZ),(-X,Y,RZ))
+    if C['ceil']=='vault':
+        for q in (1.6,4.2,6.8): pbox('in',-X,X,q-.10,q+.10,Z-.02,Z+.24,'fb'); pbox('in',-.10,.10,q-.09,q+.09,Z+.24,RZ-.1,'flr')
+    if C['ceil']=='coffer':
+        for q in (.6,3.0,5.4,7.8): pbox('in',-X,X,q-.08,q+.08,Z-.171,Z,'fb')
     if C['ceil']=='vault': prox('in',(-X,y0,Z),(-X,Y,Z),(0,Y,RZ),(0,y0,RZ)); prox('in',(X,Y,Z),(X,y0,Z),(0,y0,RZ),(0,Y,RZ))
     else: prox('in',(-X,y0,Z),(-X,Y,Z),(X,Y,Z),(X,y0,Z))
-    pbox('in',FX-FW,FX+FW,Y-.5,Y,0,Z,'flr'); pbox('in',cx-2.42,cx-1.5,cy-1.33,cy+.83,0,.86,'flrt'); [pbox('in',cx+1.6,cx+2.4,q-.42,q+.42,0,.85,'flrt') for q in (cy-.62,cy+.50)]; lx=ns['lx']; prox('in',(lx-.3,cy+1.0,0),(lx+.3,cy+1.0,0),(lx+.3,cy+1.0,1.85),(lx-.3,cy+1.0,1.85)); px=X-.62 if FX<=0 else -X+.6; prox('in',(px-.5,Y-.75,0),(px+.5,Y-.75,0),(px+.5,Y-.75,1.75),(px-.5,Y-.75,1.75)); pbox('in',cx-.62,cx+.62,cy-.62,cy+.12,.0,.42,'flrt')
+    pbox('in',FX-FW,FX+FW,Y-.5,Y,0,Z,'flr'); pbox('in',cx-2.42,cx-1.5,cy-1.33,cy+.83,0,.86,'flrt'); qx=min(cx+2.0,X-.62); [pbox('in',qx-.4,qx+.4,q-.42,q+.42,0,.85,'flrt') for q in (cy-.62,cy+.50)]; lx=ns['lx']; prox('in',(lx-.3,cy+1.0,0),(lx+.3,cy+1.0,0),(lx+.3,cy+1.0,1.85),(lx-.3,cy+1.0,1.85)); px=X-.62 if FX<=0 else -X+.6; prox('in',(px-.5,Y-.75,0),(px+.5,Y-.75,0),(px+.5,Y-.75,1.75),(px-.5,Y-.75,1.75)); pbox('in',cx-.62,cx+.62,cy-.62,cy+.12,.0,.42,'flrt')
     if C['stair']: x=-X+1.05; prox('in',(x,3.5,0),(x,Y,0),(x,Y,Z+.3),(x,3.5,1.1)); prox('in',(-X,3.5,0),(x,3.5,0),(x,7.5,Z),(-X,7.5,Z))
     kx=ns['kx']; pbox('near',kx-.42,kx,2.75,4.25,0,.87,'flrt'); prox('near',(kx-.2,2.6,.8),(kx-.2,4.4,.8),(kx-.2,4.4,1.7),(kx-.2,2.6,1.7)); prox('near',(-X+.45,2.2,0),(-X+.45,4.4,0),(-X+.45,4.4,1.75),(-X+.45,2.2,1.75)); prox('near',(-X,2.75,0),(-X+.95,2.75,0),(-X+.95,2.75,1.75),(-X,2.75,1.75))
     group('wall')
@@ -266,13 +272,14 @@ info=globals()[ID](); O=info['O']; kit.PROX.setdefault('wall',[]); interior(ID,O
 def ez(y): t=min(1,max(0,(y+5.0)/2.2)); t=t*t*(3-2*t); return 1.12+(1.55-1.12)*t
 # name: layers seen, camera y, size, field, is the doorway left open, exposure
 def Q(w): return (w,round(w*TY/TX/2)*2)
-SH=dict(w1=(('wall',),-7.0,Q(1920)),w2=(('wall',),-4.3,Q(2400)),w3=(('wall',),-2.5,Q(2200)),w4=(('wall',),-1.15,Q(1920)),p1=(('post',),-7.0,Q(1920)),p2=(('post',),-4.2,Q(2400)),g1=(('plant',),-7.0,Q(1920)),b1=(('bush',),-7.0,Q(1920)),t1=(('pot',),-4.3,Q(1600)),t2=(('pot',),-2.3,Q(1600)),r0=(('in',),-3.6,(1500,2000)),ra=(('in',),-1.2,Q(2200)),rm=(('in',),.5,Q(2200)),r2=(('in',),1.6,Q(2560)),na=(('near',),-1.2,Q(1800)),n2=(('near',),1.6,Q(2200)))
+SH=dict(w1=(('wall',),-7.0,Q(1920)),w2=(('wall',),-4.3,Q(2400)),w3=(('wall',),-2.5,Q(2200)),w4=(('wall',),-1.15,Q(1920)),p1=(('post',),-7.0,Q(1920)),p2=(('post',),-4.2,Q(2400)),g1=(('plant',),-7.0,Q(1920)),b1=(('bush',),-7.0,Q(1920)),t0=(('pot',),-7.0,Q(1920)),t1=(('pot',),-4.3,Q(1600)),t2=(('pot',),-2.3,Q(1600)),r0=(('in',),-3.6,(1500,2000)),ra=(('in',),-1.2,Q(2200)),rm=(('in',),.5,Q(2200)),r2=(('in',),1.6,Q(2560)),na=(('near',),-1.2,Q(1800)),n2=(('near',),1.6,Q(2200)))
 for k in ('dl','dr'):
     if k in G: SH[k]=((k,),-1.9,None)
 cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); S.collection.objects.link(cam); S.camera=cam; cd.sensor_width=36; cd.sensor_fit='HORIZONTAL'; cd.clip_start=.04
 S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.use_adaptive_sampling=True; c.adaptive_threshold=float(os.environ.get('TH','.05')); c.adaptive_min_samples=int(os.environ.get('MN','6')); c.denoising_prefilter='ACCURATE'; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=int(os.environ.get('MB','5')); c.diffuse_bounces=min(3,int(os.environ.get('MB','5'))-2); c.glossy_bounces=2; c.transparent_max_bounces=10; c.sample_clamp_indirect=6; c.caustics_reflective=c.caustics_refractive=False; S.render.use_persistent_data=False
 S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.render.image_settings.file_format='PNG'; S.render.film_transparent=True; S.render.image_settings.color_mode='RGBA'
-HO=bpy.data.materials.new('hold'); HO.use_nodes=True; HO.node_tree.nodes.clear(); a=HO.node_tree.nodes.new('ShaderNodeHoldout'); b=HO.node_tree.nodes.new('ShaderNodeOutputMaterial'); HO.node_tree.links.new(a.outputs[0],b.inputs[0]); group('hold'); hold=quad([(O[0],.176,.0),(O[1],.176,.0),(O[1],.176,O[3]),(O[0],.176,O[3])],HO); hold.visible_diffuse=hold.visible_glossy=hold.visible_shadow=False
+HO=bpy.data.materials.new('hold'); HO.use_nodes=True; HO.node_tree.nodes.clear(); a=HO.node_tree.nodes.new('ShaderNodeHoldout'); b=HO.node_tree.nodes.new('ShaderNodeOutputMaterial'); HO.node_tree.links.new(a.outputs[0],b.inputs[0]); group('hold'); hold=quad([(O[0],.176,.0),(O[1],.176,.0),(O[1],.176,O[3]),(O[0],.176,O[3])],HO); HOLD=[hold]+[quad([(a,y,c),(b,y,c),(b,y,d),(a,y,d)],HO) for a,b,c,d,y in info.get('holes',[])]
+for hold in HOLD: hold.visible_diffuse=hold.visible_glossy=hold.visible_shadow=False
 META={}
 def shot(n,go=True):
     L,y,sz=SH[n]; leaf=n in('dl','dr'); inside=L[0] in('in','near'); z=ez(y); x=0.
@@ -291,7 +298,17 @@ def shot(n,go=True):
             v=g in L or o.is_holdout or (g in('in','near') and L[0]=='wall') or (g=='back' and False) or (g=='hold' and L[0]=='wall'); o.visible_camera=v
             if leaf or L[0]=='pot' : pass
             if g in('dl','dr'): o.hide_render=inside or (L[0]=='wall')  # the doorway is lit as if open; the leaves are their own pictures
-    S.view_settings.exposure=(.10 if inside else info.get('ex',0)); c.samples=max(8,SPP-3) if inside else SPP; c.adaptive_threshold=float(os.environ.get('TH','.05'))*(1.6 if inside else 1); S.render.resolution_x,S.render.resolution_y=sz; S.render.resolution_percentage=PC; S.render.filepath=f'{OUT}/{ID}_{n}.png'; bpy.ops.render.render(write_still=True); print('SHOT',n,flush=True)
+    S.view_settings.exposure=(.10 if inside else info.get('ex',0)); c.samples=max(8,SPP-3) if inside else SPP; c.adaptive_threshold=float(os.environ.get('TH','.05'))*(1.6 if inside else 1); S.render.resolution_x,S.render.resolution_y=sz; S.render.resolution_percentage=PC; S.render.filepath=f'{OUT}/{ID}_{n}.png'
+    if os.environ.get('PATCH'): # render one small area again and set it into the finished picture
+        import numpy as np
+        from PIL import Image
+        RC=[(h_[0],h_[1],h_[4],h_[2],h_[3]) for h_ in info.get('holes',[])] if n[0]=='w' else info.get('spots',[]) if n[0]=='r' else []
+        for xa,xb,y_,za,zb in RC:
+            u=[((q-x)/(y_-y)-win[0])/(win[1]-win[0]) for q in (xa,xb)]; v=[((q-z)/(y_-y)-win[2])/(win[3]-win[2]) for q in (za,zb)]; m=.004; u0,u1,v0,v1=max(0,u[0]-m),min(1,u[1]+m),max(0,v[0]-m),min(1,v[1]+m)
+            if u1<=u0 or v1<=v0: continue
+            S.render.use_border=True; S.render.use_crop_to_border=False; S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=u0,u1,v0,v1; S.cycles.samples=22; f=f'{OUT}/{ID}_{n}.png'; g=f'{OUT}/patch.png'; S.render.filepath=g; bpy.ops.render.render(write_still=True); A=np.asarray(Image.open(f).convert('RGBA')).copy(); B=np.asarray(Image.open(g).convert('RGBA')); H_,W_=A.shape[:2]; p,q,r_,t_=int(u0*W_)+3,int(u1*W_)-3,int((1-v1)*H_)+3,int((1-v0)*H_)-3; A[r_:t_,p:q]=B[r_:t_,p:q]; Image.fromarray(A).save(f); print('PATCHED',n,flush=True)
+        S.render.use_border=False; return
+    bpy.ops.render.render(write_still=True); print('SHOT',n,flush=True)
 if WHAT=='test':
     for g,os_ in G.items():
         for o in os_:

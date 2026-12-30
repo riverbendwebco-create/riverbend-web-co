@@ -27,7 +27,7 @@ html.home .stage,html.skipped .stage,html.picking .stage,html.home .fb,html.skip
 /* pointing at one home brings it forward and quiets the others */
 .pt img{transition:transform 1.3s cubic-bezier(.2,.7,.2,1),filter .6s ease}.pt b,.pt i{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .pn::after{content:"";display:block;height:2px;margin-top:12px;background:#fff;transform:scaleX(0);transform-origin:0 0;transition:transform .6s cubic-bezier(.2,.7,.2,1);width:min(120px,40%)}
-@media (hover:hover){.pkg:hover .pt:not(:hover) img{filter:brightness(.62) saturate(.85)}.pt:hover .pn::after{transform:scaleX(1)}}
+@media (hover:hover){.pt:hover img{transform:scale(1.04)}.pkg:hover .pt:not(:hover) img{filter:brightness(.62) saturate(.85)}.pt:hover .pn::after{transform:scaleX(1)}}
 .pt:focus-visible .pn::after{transform:scaleX(1)}
 .pkn{padding:9px var(--pad) 11px;font-size:13px;color:#b9bec2}
 /* All six homes always fit on one screen, with nothing to scroll: three across on wide screens, two across and three down on upright ones. */
@@ -87,6 +87,30 @@ html.flat .hstage .htag{background:rgba(12,16,18,.72);padding:5px 9px;bottom:aut
 @media (min-aspect-ratio:21/20){
  .hcp.end{max-width:none;display:flex;align-items:flex-end;gap:10px 26px;flex-wrap:wrap;bottom:clamp(24px,3.6vh,38px)}.hcp.end h2{font-size:clamp(23px,2.1vw,34px)}.hcp.end p{padding-bottom:3px}.hcp.end .btn{margin:0 0 -4px;min-height:44px}
  #stage:not(.inside) #c5{bottom:clamp(24px,3.6vh,38px);top:auto;max-width:none;display:flex;align-items:flex-end;gap:10px 26px}#stage:not(.inside) #c5 h2{font-size:clamp(23px,2.1vw,34px);margin:0}#stage:not(.inside) #c5>p{display:none}#stage:not(.inside) #c5 .cta{margin:0 0 -4px}}
+
+/* ---------- photo accordion (homes.js) ---------- */
+.pkg.acc{display:block;position:relative}
+.acc .pt{position:absolute;contain:strict;will-change:left,top,width,height}
+.acc .pt img{inset:auto;left:var(--fx,50%);top:50%;width:var(--mw);height:var(--mh);max-width:none;transform:translate3d(calc(var(--fx,50%)*-1),-50%,0);object-position:50% 50%;transition:filter .6s ease}
+.acc .p-farm{--fx:46%}.acc .p-ranch{--fx:54%}.acc .p-craft{--fx:62%}.acc .p-family{--fx:42%}.acc .p-chalet{--fx:52%}.acc .p-modern{--fx:50%}
+.acc .pt::after{height:min(230px,74%);transition:opacity .5s}
+.acc .pn{right:auto;width:max-content;max-width:calc(100% - 28px)}
+.acc .pn b{font-size:clamp(21px,1.85vw,34px);transform-origin:0 100%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.acc .pn i{position:absolute;left:0;bottom:0;width:max-content;max-width:min(38ch,78vw);font-size:clamp(15px,1.1vw,17px);opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.acc .pn::after{position:absolute;left:0;bottom:0;margin:0;width:min(120px,100%);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.acc .pt .go{position:absolute;right:clamp(14px,1.5vw,24px);bottom:clamp(14px,1.5vw,24px);z-index:2;min-height:46px;padding:0 20px;display:grid;place-items:center;background:#fff;color:#111;font:600 15px var(--sans);border-radius:2px;opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1);white-space:nowrap}
+.acc .pt.on .pn b{transform:translateY(calc(-1.4em*var(--ln,1) - 6px))}.acc .pt.on .pn i,.acc .pt.on .go{opacity:1;transform:none;transition-delay:.12s}
+.acc .pt.on .pn::after{transform:scaleX(0)}
+.acc.some .pt:not(.on) img{filter:brightness(.66) saturate(.86)}.acc .pt:hover img{transform:translate3d(calc(var(--fx,50%)*-1),-50%,0);}
+.pkg.acc:hover .pt:not(:hover) img{filter:none}.pkg.acc.some:hover .pt:not(.on) img{filter:brightness(.66) saturate(.86)}
+@media (max-aspect-ratio:11/10){
+ .acc .pt::after{height:100%;background:linear-gradient(to top,rgba(6,8,10,.82),rgba(6,8,10,.36) 60%,rgba(6,8,10,.05))}.acc .pt.on::after{height:58%;background:linear-gradient(to top,rgba(6,8,10,.88),rgba(6,8,10,0))}
+ .acc .pn{left:clamp(16px,3vw,28px);bottom:clamp(12px,1.6vh,20px)}.acc .pn b{font-size:clamp(21px,5.6vw,38px)}.acc .pn i{display:block;font-size:clamp(14.5px,3.6vw,18px);max-width:calc(100vw - 32px)}
+ .acc.some .pt:not(.on) img{filter:brightness(.8)}
+ .acc .pt .go{right:clamp(12px,3vw,28px);bottom:auto;top:clamp(12px,3vw,24px)}}
+@media (max-height:520px) and (min-aspect-ratio:11/10){.acc .pn i{display:none}.acc .pt.on .pn b{transform:none}.acc .pn b{font-size:18px}.acc .pt .go{min-height:40px;padding:0 14px;font-size:14px;bottom:8px;right:10px}}
+.picker.enter .pt .go{opacity:0!important}
+@media (prefers-reduced-motion:reduce){.acc .pt *{transition:none!important}}
 
 /* ---------- walking into the finished home (walkin.js) ---------- */
 .wk{position:relative;height:calc(100vh + 330vh);height:calc(100svh + 330vh);background:#14110e;color:#fff}.wk[hidden]{display:none}

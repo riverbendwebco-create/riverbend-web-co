@@ -35,8 +35,9 @@ The Studio opens `/demo/home-design-construction/`. That page and `/demo/wausau-
 ## Picker fits one screen (Dec 29, 2026)
 - All six homes are always visible with nothing to scroll: three across on wide screens, two across and three down on upright ones. Phones show the photo and name only, so the home is not covered by text. Checked from 320 px phones to ultrawide monitors.
 
-## Picker is a fixed grid again (Dec 30, 2026, asked for by Owen)
-- The photo accordion is gone because it looked bad on phones. All six homes are visible at once, the photos never change size, and one tap or click picks a home.
+## Photo accordion (Dec 30, 2026)
+- Every tile is a window onto a photo that is always the size of the open tile, so opening one shows more of the house and never stretches it. Computers: pointing opens a home, a click picks it. Touch: the first tap opens it, the second tap (or "Build this home") picks it. Keyboard focus opens it too. Upright screens show six strips with one open. Code: "the photo accordion" in `homes.js`.
+- The picked photo still grows from exactly where it is into the building stage, for all six homes.
 
 ## Walking in (rebuilt Dec 30, 2026: six 3D front entrances)
 - Section `#walkin` after the film. The finished home stays whole on screen and scrolls away by itself first; only then does the walk start. No automatic zoom, and the finished photo is never enlarged.

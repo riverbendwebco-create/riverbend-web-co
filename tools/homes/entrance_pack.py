@@ -7,8 +7,8 @@ CUT=dict(p=(.395,.60,1690/1.2),l=(.7265,.49,None),t=(.7265,.60,1900/1.453)) # ha
 LIFT=dict(farm=.22,ranch=.24,craft=.18,family=.16,chalet=.12,modern=.14)
 def finish(im,n,h):
     A=np.asarray(im).copy(); a=A[:,:,3]
-    if n in('dl','dr'): # the clear glass: take the grain out of how see-through it is, keep every edge of the wood
-        m=cv2.medianBlur(a,15); m=cv2.bilateralFilter(m,11,30,9); g=(cv2.morphologyEx((a>246).astype('uint8'),cv2.MORPH_OPEN,np.ones((9,9),'uint8'))==0)&(m<225); c=cv2.GaussianBlur(cv2.medianBlur(A[:,:,:3],15),(0,0),4); g=cv2.erode(g.astype('uint8'),np.ones((3,3),'uint8')).astype(bool); A[g,3]=m[g]; A[g,:3]=c[g]
+    if n in('dl','dr') or n[0]=='w' and h in('craft','family'): # the clear glass: take the grain out of how see-through it is, keep every edge of the wood
+        m=cv2.medianBlur(a,15); m=cv2.bilateralFilter(m,11,30,9); g=(cv2.morphologyEx((a>246).astype('uint8'),cv2.MORPH_OPEN,np.ones((9,9),'uint8'))==0)&(m<225)&(m>12); c=cv2.GaussianBlur(cv2.medianBlur(A[:,:,:3],15),(0,0),4); g=cv2.erode(g.astype('uint8'),np.ones((3,3),'uint8')).astype(bool); A[g,3]=m[g]; A[g,:3]=c[g]
     if n[0] not in 'rn': # outdoors: lift to the brightness of the finished photo without washing out the lights
         x=np.arange(256)/255.; k=1+LIFT[h]; y=1-(1-x)**k; y=y*(1-.18*LIFT[h])+x*.18*LIFT[h]; A[:,:,:3]=np.round(y*255).astype('uint8')[A[:,:,:3]]
     return Image.fromarray(A)
