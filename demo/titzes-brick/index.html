@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Oleo+Script:wght@400;700&family=Zilla+Slab:wght@400;500;600&family=Patrick+Hand&family=Lobster+Two:ital,wght@1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/demo/titzes-brick/style.css">
+<link rel="stylesheet" href="/demo/titzes-brick/style.css?v=20261229">
 </head>
 <body>
 <nav>
@@ -58,7 +58,17 @@
     <div class="hanging"><div class="frame"><img src="/demo/titzes-brick/logo-clean.png" alt="Titze's Bar logo"></div></div>
   </div>
 </header>
+<!-- Announcement and specials: filled from events.js, removed by themselves when the dates have passed -->
+<aside class="announce" id="nyAnnounce" aria-label="Upcoming specials" hidden></aside>
 <div class="ticker"><div id="tick"></div></div>
+<section id="specials" class="specials brick" hidden>
+  <div class="wrap">
+    <div class="sec-head"><h2>Upcoming Specials &amp; Events</h2></div>
+    <div class="evs"></div>
+  </div>
+</section>
+<script src="/demo/titzes-brick/events.js?v=1"></script>
+<script src="/demo/titzes-brick/specials.js?v=1"></script>
 <section class="explore bartop">
   <div class="wrap">
     <div class="sec-head reveal"><h2><span class="m-only">Coasters</span><span class="d-only">Pick Your Coaster</span></h2></div>
