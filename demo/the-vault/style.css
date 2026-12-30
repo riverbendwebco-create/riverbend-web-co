@@ -349,3 +349,4 @@ section[id],[id].band{scroll-margin-top:calc(var(--nav) - 1px)}
 .madness,.food{overflow:hidden;overflow:clip}
 html,body{overflow-x:clip}
 .nav::before{content:"";position:absolute;left:0;right:0;top:0;height:128px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,6,.86),rgba(10,8,6,.62) 45%,rgba(10,8,6,0));opacity:0;transition:opacity .8s}.vin .nav:not(.solid)::before{opacity:1}
+@media(min-width:861px){.pours{--g:clamp(20px,4vw,48px)}.pours .dstage{right:var(--g)}.pours .head-in,.pours .grid>div:not(.dstage){left:var(--g)}.pours .head-in{width:42%}.pours .grid>div:not(.dstage){width:38%}}
