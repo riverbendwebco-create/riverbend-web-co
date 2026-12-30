@@ -515,3 +515,29 @@ footer{padding:30px 0 86px}footer .legal{margin-top:16px;padding-top:14px;line-h
 /* the walk: 310 hundredths of a screen of scrolling (LEN in js/walk.js) plus the screen itself, the same on every device */
 .walk{height:calc(310*var(--lvh) + 100*var(--lvh))}
 .nofx .walk,.walk.nogl{height:auto}
+
+/* ================= water: opening, foreground plants, ripples, liquid buttons ================= */
+/* opening: until the water is drawn the picture is already there, out of focus behind the glass */
+.intro .hero2 .hart{filter:blur(7px) brightness(.55);animation:introsafe 0s 7s forwards}
+.intro.introlive .hero2 .hart{filter:none;animation:none}
+@keyframes introsafe{to{filter:none}}
+.introfade .hero2 .hart{animation:introfade .9s ease both}@keyframes introfade{from{filter:blur(7px) brightness(.55)}to{filter:none}}
+.wet{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.hbox .wet canvas:first-child{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.wet canvas:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wsq{position:absolute;left:0;top:0;max-width:none;visibility:hidden;will-change:transform}
+.walk .near{position:absolute;left:0;top:0;width:500px;height:400px;max-width:none;transform-origin:0 0;z-index:1;pointer-events:none;will-change:transform}
+/* liquid buttons (js/liquid.js): the drawing sits behind the words, the button itself never moves or changes size */
+.btn,.hero2 .hl{position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lq{position:absolute;left:-16px;top:-16px;z-index:-1;overflow:visible;pointer-events:none;max-width:none;filter:drop-shadow(0 5px 12px rgba(0,8,18,.35))}
+.btn.lqon,.btn.lqon:hover{background:transparent;border-color:transparent}
+.btn.lqon{transition:none}.btn.lqd,.btn.lqd:hover{color:#fff}.btn.go.lqon:not(.lqd):hover{color:#04223a}.btn:not(.go).lqon,.btn:not(.go).lqon:hover{color:#fff}
+.btn.lqd .ar{background:rgba(255,255,255,.14)}
+/* the two buttons in the wide hero: real ones, laid exactly over the pair in the artwork */
+.hero2 .hl{position:absolute;display:flex;align-items:center;justify-content:center;gap:.55em;color:#fff;text-decoration:none;font:700 calc(var(--h)*.0212)/1 var(--body);white-space:nowrap;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.85);background:#050d17}
+.hero2 .hl svg:not(.lq){width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:2}
+.hero2 .hq{background:#00cfea;border-color:#00cfea;color:#04162a}
+.hero2 .hl.lqon{background:transparent;border-color:transparent}.hero2 .hq.lqd{color:#fff}
+@media(hover:hover){.hero2 .hl:not(.lqon):hover{background:#071a2e;color:#fff}}
+@media(max-width:820px),(max-aspect-ratio:1/1){.hero2 .hl{display:none}}
+.introlive:not(.introdone) .nav,.introlive:not(.introdone) .sbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,20,38,.92)}

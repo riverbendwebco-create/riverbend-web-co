@@ -61,3 +61,10 @@ Every section, animation and menu link must be there on every device. Backups th
 
 ## Link preview (Dec 29, 2026)
 `og/share.jpg` (1200x630) is the hero picture, cropped from `img/hero-brand.webp`. Its tags use full addresses, and robots.txt lets link-preview bots read this demo; search engines stay blocked.
+
+## Water pass (Dec 29, 2026)
+- **Opening** (`js/intro.js`): the finished hero starts behind wet glass and one squeegee wipes it clear in two pulls, about 3.2 seconds, once per visit. The mask is painted along the same path the blade is drawn on, so they cannot drift apart. WebGL bends the art through the drops; without a graphics chip a 2D version follows the same path. Never blocks a tap, ends at once when the visitor scrolls away, and any failure just shows the hero. Reduce Motion gets a short fade. The canvas is thrown away afterwards.
+- **Hero buttons** are real buttons now, laid where the art had painted ones (`tools/tds/hero_nobuttons.py` takes the painted pair out).
+- **Parallax**: a prototype with five flat photo layers was compared with the depth camera against the real renders (9 places, 3 frames apart): 14.6 dB against 16.6 dB, so the depth camera stays. New: out of focus plants beside the camera (`PL` in `js/walk.js`, art from `tools/tds/fore.py`), placed on the ground and seen through the same camera. They are never in front of a window that is being cleaned.
+- **Glass between windows** (`water()` in `js/walk.js`, `wave()` in `js/glide.js`, bands on the plain canvas): worked out from the scroll alone, so it stops and reverses. The reflection only samples the inside of the next window's glass, so no frame or wall shows up as a small picture.
+- **Liquid buttons** (`js/liquid.js`): every `.btn` and the two hero buttons. One SVG per button, made on first touch, no clock while nobody touches one.
