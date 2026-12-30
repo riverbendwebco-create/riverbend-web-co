@@ -118,6 +118,9 @@ Key reminders:
 - Tests: node tools/billing_tests/shop_test.js
 - Own address (Ray, Dec 29, 2026): backwaterhatco.com is a second Render static site built from this same repo by `python3 tools/build_backwater_domain.py` (publish `backwater-domain/`, never committed). It copies the demo with root addresses, no preview wording, no Investor Pitch page (Ray: demo only), and search engines allowed. Edit only the demo; both update on the same push. DNS is in Ray's GoDaddy. The orders page stays at riverbendwebco.com/store-orders.
 
+## Titze's own address (titzes.com)
+- titzes.com (Ray, Dec 30, 2026; bought at spaceship.com) is its own Render static site built from this repo by `python3 tools/build_titzes_domain.py` (publish `titzes-domain/`, never committed). It copies `demo/titzes-brick/` with root addresses, no demo wording, no Flag Crawl page, and search engines allowed. Edit only the demo; both update on the same push. A new page needs a description in ABOUT in that script.
+
 ## Hearth platform integration (required on every customer website)
 Every restaurant website we build must plug into the Hearth platform (orders, POS, loyalty, the app, text/email/push marketing, guest data). **Before design starts and before launch, follow `HEARTH_INTEGRATION.md`.** Short version: load `sdk/embed.js` from the restaurant's Hearth address, every Order button uses `data-hearth-order`, forms use `data-hearth-form`, the menu comes from `data-hearth-menu` or the SDK (never typed prices), link "Get the app" to the Hearth `/store/` page, serve over HTTPS. Run "Check this website" in the Hearth Super admin and clear every required item before launch. A site that skips this breaks ordering, the POS and marketing for that customer.
 
