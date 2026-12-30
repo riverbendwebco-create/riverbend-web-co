@@ -44,7 +44,7 @@ async function cardForm(r) {
   if (card) return;
   try {
     if (!window.Square) await new Promise((ok, no) => document.head.append(el('script', { src: `https://${r.test ? 'sandbox.' : ''}web.squarecdn.com/v1/square.js`, onload: ok, onerror: no })));
-    const c = await window.Square.payments(r.appId, r.loc).card({ style: { '.input-container': { borderColor: '#55524d', borderRadius: '2px' }, '.input-container.is-focus': { borderColor: '#c9a66d' }, '.input-container.is-error': { borderColor: '#ff9b78' }, input: { backgroundColor: '#242424', color: '#f5f3ee', fontSize: '16px' }, 'input::placeholder': { color: '#b9b4ab' }, 'input.is-error': { color: '#ffb59c' }, '.message-text': { color: '#b9b4ab' }, '.message-icon': { color: '#b9b4ab' }, '.message-text.is-error': { color: '#ffb59c' }, '.message-icon.is-error': { color: '#ffb59c' } } });
+    const c = await window.Square.payments(r.appId, r.loc).card({ style: { '.input-container': { borderColor: '#4f5258', borderRadius: '2px' }, '.input-container.is-focus': { borderColor: '#5cb0ff' }, '.input-container.is-error': { borderColor: '#ff8a80' }, input: { backgroundColor: '#242424', color: '#ffffff', fontSize: '16px' }, 'input::placeholder': { color: '#b1b4ba' }, 'input.is-error': { color: '#ff8a80' }, '.message-text': { color: '#b1b4ba' }, '.message-icon': { color: '#b1b4ba' }, '.message-text.is-error': { color: '#ff8a80' }, '.message-icon.is-error': { color: '#ff8a80' } } });
     if (card) return; card = c; await c.attach('#card'); $('#cardwait').hidden = true;
   } catch (e) { card = null; $('#cardwait').textContent = 'The card form could not load. Turn off any ad blocker and reload this page.'; }
 }
