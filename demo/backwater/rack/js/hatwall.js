@@ -25,10 +25,10 @@ export class HatWallStage {
     const r = this.r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.autoClear = false;
     this.top = this.dpr = Math.min(devicePixelRatio || 1, 2); r.setPixelRatio(this.dpr); this.el = r.domElement; host.prepend(this.el);
-    this.scene = new T.Scene(); this.scene.background = new T.Color('#0b0b0b'); this.cam = new T.PerspectiveCamera(FOV, 1, .1, 30);
+    this.scene = new T.Scene(); this.scene.background = new T.Color('#c9cdd4'); this.cam = new T.PerspectiveCamera(FOV, 1, .1, 30);
     this.wall = new T.Group(); this.scene.add(this.wall); this.shape = hatShape(); this.tex = new Map(); this.loader = new T.TextureLoader();
     this.x = new Spring(0, 120, 21); this.open = new Spring(0, 85, 18); this.vh = new Spring(1.3, 85, 18); this.cy = new Spring(0, 85, 18); this.room = new Spring(0, 85, 18); this.sink = new Spring(0, 85, 18);
-    this.focus = 0; this.view = 0; this.zoom = 1; this.pan = { x: 0, y: 0 }; this.turn = new Spring(0, 60, 13); this.tip = new Spring(0, 60, 13); this.spin = 0; this.shown = -1;
+    this.step = STEP; this.cols = this.rows = 1; this.focus = 0; this.view = 0; this.zoom = 1; this.pan = { x: 0, y: 0 }; this.turn = new Spring(0, 60, 13); this.tip = new Spring(0, 60, 13); this.spin = 0; this.shown = -1;
     this.visible = true; this.slow = 0; onSurface(() => this.wake()); this.scene.environment = env(r); this.scene.environmentIntensity = .4; this.lights(); this.soft(); this.input();
     new ResizeObserver(() => this.resize()).observe(host);
     this.io = new IntersectionObserver(e => { this.visible = e.at(-1).isIntersecting; if (this.visible) this.wake(); }).observe(host);
@@ -38,26 +38,24 @@ export class HatWallStage {
     this.resize(true);
   }
 
-  // ---- the wall: walnut slats, and one matte black arm per hat, set where that hat's brim rests
+  // ---- the wall: light gray panels, with one slim dark shelf along each row
   build() {
     for (const c of [...this.wall.children]) { this.wall.remove(c); if (c.geometry && !this.keep?.includes(c.geometry)) c.geometry.dispose(); }
-    const cols = Math.ceil(this.items.length / this.rows), L = Math.max(0, cols - 1) * STEP + 8, mid = (cols - 1) * STEP / 2, H = this.rows * ROW + 3;
-    if (!this.wood) {
-      this.wood = [0, 1, 2].map(i => new T.MeshStandardMaterial({ map: surface('walnut-v2', 5 + i, .5), color: ['#a8988c', '#95867b', '#b7a698'][i], roughness: .5, envMapIntensity: .45 }));
-      this.steel = new T.MeshStandardMaterial({ color: '#17171a', roughness: .5, metalness: .5 }); this.gap = new T.MeshStandardMaterial({ color: '#0e0b09', roughness: 1 });
-      const s = new T.Shape(), w = .085, d = .15, q = .03; s.moveTo(-w, 0); s.lineTo(w, 0); s.lineTo(w, d - q); s.quadraticCurveTo(w, d, w - q, d); s.lineTo(q - w, d); s.quadraticCurveTo(-w, d, -w, d - q); s.lineTo(-w, 0);
-      this.plate = new T.ExtrudeGeometry(s, { depth: .005, bevelEnabled: true, bevelSize: .002, bevelThickness: .002, bevelSegments: 2 }); this.plate.rotateX(Math.PI / 2);
-      this.back = new T.BoxGeometry(.15, .045, .008); this.arm = new T.BoxGeometry(.012, .03, .1); this.keep = [this.plate, this.back, this.arm];
+    const cols = Math.ceil(this.items.length / this.rows), L = Math.max(0, cols - 1) * this.step + 8, mid = (cols - 1) * this.step / 2, H = this.rows * ROW + 3;
+    if (!this.panel) {
+      this.panel = ['#c9cdd4', '#c4c8cf', '#cdd1d7'].map(color => new T.MeshStandardMaterial({ color, roughness: .85, envMapIntensity: .3 }));
+      this.shelf = new T.MeshStandardMaterial({ color: '#3a3d43', roughness: .55, metalness: .25 }); this.gap = new T.MeshStandardMaterial({ color: '#8d929b', roughness: 1 });
     }
     const add = (g, m, x, y, z, cast) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.receiveShadow = true; o.castShadow = !!cast; this.wall.add(o); return o; };
     add(new T.PlaneGeometry(L, H), this.gap, mid, 0, -.03);
-    const slat = new T.BoxGeometry(L, .1, .03);
-    for (let y = -H / 2, i = 0; y < H / 2; y += .1115, i++) add(slat, this.wood[(i * 7) % 3], mid, y, -.015);
-    this.items.forEach((p, i) => { const [x, y] = this.spot(i), v = this.on.color(p).views[0], X = x + (v[4] - .5) * SIZE * v[3], Y = y - .178 + Math.max(0, y) * .15 / (this.rows * ROW + .17); add(this.back, this.steel, X, Y - .024, .005); add(this.arm, this.steel, X, Y - .02, .05); add(this.plate, this.steel, X, Y, 0, true); });
-    // a slim lamp above each row, and the light it leaves on the wood
-    const glow = this.glow ||= pool(1, 1, '255,206,144', .34), at = r => (this.rows - 1) * ROW / 2 - r * ROW + ROW / 2 + .03;
-    for (let r = 0; r < this.rows; r++) for (let x = -3; x < L - 3; x += STEP * 2) { const g = new T.Mesh(glow.geometry, glow.material); g.scale.set(STEP * 2.6, ROW * 1.25, 1); g.position.set(x, at(r) - ROW * .5, .003); this.wall.add(g); }
-    const y = at(0) + .05; add(new T.BoxGeometry(L, .028, .07), this.steel, mid, y, .035); const bar = new T.Mesh(new T.BoxGeometry(L, .006, .03), new T.MeshBasicMaterial({ color: '#ffe2b4' })); bar.position.set(mid, y - .016, .045); this.wall.add(bar); this.keep.push(glow.geometry);
+    const slat = new T.BoxGeometry(L, .1525, .03), P = ROW / 3;
+    for (let y = -Math.ceil(H / 2 / P) * P, i = 0; y < H / 2; y += P, i++) add(slat, this.panel[(i * 7) % 3], mid, y, -.015);
+    // one slim shelf the whole length of each row, and the soft light above it
+    const glow = this.glow ||= pool(1, 1, '255,255,255', .2); this.keep = [glow.geometry];
+    for (let r = 0; r < this.rows; r++) {
+      const y = (this.rows - 1) * ROW / 2 - r * ROW; add(new T.BoxGeometry(L, .014, .17), this.shelf, mid, y - .189 + Math.max(0, y) * .1 / (this.rows * ROW + .17), .085, true);
+      for (let c = 0; c < cols; c++) { const g = new T.Mesh(glow.geometry, glow.material); g.scale.set(this.step * 1.15, ROW, 1); g.position.set(c * this.step, y + .02, .003); this.wall.add(g); }
+    }
   }
   lights() {
     this.scene.add(new T.HemisphereLight('#ffffff', '#cdc8c2', 1.6));
@@ -77,15 +75,25 @@ export class HatWallStage {
     }));
     this.quad.frustumCulled = false; this.flat = new T.Scene(); this.flat.add(this.quad);
   }
-  spot(i) { const c = Math.floor(i / this.rows), r = i % this.rows; return [c * STEP, (this.rows - 1) * ROW / 2 - r * ROW]; }
+  // hats read across the rows, one wall-width at a time, so the first ones are always the first seen
+  spot(i) {
+    const page = this.cols * this.rows, g = Math.floor(i / page), k = i - g * page, n = Math.min(this.cols, Math.ceil((this.items.length - g * page) / this.rows)), c = g * this.cols + k % n, r = Math.floor(k / n);
+    return [c * this.step, (this.rows - 1) * ROW / 2 - r * ROW];
+  }
 
   // ---- hats
   setItems(list, i = 0) {
     for (const h of [...this.hats.values()]) this.drop(h);
     this.items = list; this.focus = Math.min(i, list.length - 1); this.shown = -1; this.layout(true); this.wake();
   }
-  layout(snap) { const hv = this.h - Math.min(this.h * .7, this.inspecting ? 0 : this.on.pad()), a = this.w / hv, rows = hv < 300 ? 1 : a < .95 ? Math.min(4, Math.max(2, Math.round(2.1 * STEP / a / ROW))) : hv > 780 ? 3 : 2; if (rows !== this.rows || snap) { this.rows = rows; for (const h of [...this.hats.values()]) this.drop(h); this.build(); } this.frame(snap); if (snap) this.x.set(this.clamp(this.spot(this.focus)[0])); }
-  clamp(x) { const w = Math.max(0, Math.ceil(this.items.length / this.rows) - 1) * STEP, half = this.wide() / 2 - STEP * .62; return w <= half * 2 ? w / 2 : Math.max(half, Math.min(w - half, x)); }
+  layout(snap) {
+    if (!(this.w > 0 && this.h > 0)) return;
+    const hv = this.h - Math.min(this.h * .7, this.inspecting ? 0 : this.on.pad()), a = this.w / hv, rows = hv < 300 ? 1 : a < .95 ? Math.min(4, Math.max(2, Math.round(2.1 * STEP / a / ROW))) : hv > 780 ? 3 : 2; 
+    // whole hats only: the columns spread to fill the wall, so none is cut off at its edge
+    const wide = Math.max(rows * ROW + .17, this.w < 700 ? STEP * 2.02 / a : 0) * a, n = Math.max(1, Math.floor(wide / STEP + .06)), step = n >= Math.ceil(this.items.length / rows) ? Math.min(.64, wide / (n + .14)) : wide / (n + .14);
+    if (rows !== this.rows || snap || n !== this.cols || Math.abs(step - this.step) > .002) { this.rows = rows; this.cols = n; this.step = step; for (const h of [...this.hats.values()]) this.drop(h); this.build(); } this.frame(snap); if (snap) this.x.set(this.snap(this.spot(this.focus)[0])); }
+  clamp(x) { const w = Math.max(0, Math.ceil(this.items.length / this.rows) - 1) * this.step, half = this.wide() / 2 - this.step * .57; return w <= half * 2 ? w / 2 : Math.max(half, Math.min(w - half, x)); }
+  snap(x) { const half = this.wide() / 2 - this.step * .57; return this.clamp(half + Math.round((this.clamp(x) - half) / this.step) * this.step); }
   wide() { return this.fit * this.w / this.h; }
   texture(name, big) {
     const key = name + (big ? '' : '-s'); let t = this.tex.get(key); if (t) return t; t = { map: null };
@@ -94,10 +102,10 @@ export class HatWallStage {
   // the full-size photo, fetched before the hat opens so it never opens on the small, soft one
   sharp(p, v = 0, c = this.on.color(p)) { const n = c.views[v][1], t = this.texture(n, true); return t.map ? null : t.ready.catch(() => { this.tex.delete(n); }); }
   stock() {
-    const c = this.x.x / STEP, n = this.wide() / STEP / 2 + 2; let made = false;
-    for (const h of [...this.hats.values()]) if (Math.abs(Math.floor(h.i / this.rows) - c) > n + 2) this.drop(h);
-    for (let k = Math.max(0, Math.floor(c - n)); k <= c + n; k++) for (let i = k * this.rows; i < Math.min(this.items.length, (k + 1) * this.rows); i++) {
-      if (this.hats.has(i)) continue; const p = this.items[i], [x, y] = this.spot(i);
+    const c = this.x.x / this.step, n = this.wide() / this.step / 2 + 2; let made = false;
+    for (const h of [...this.hats.values()]) if (Math.abs(h.x / this.step - c) > n + 2) this.drop(h);
+    for (let i = 0; i < this.items.length; i++) {
+      if (this.hats.has(i)) continue; const p = this.items[i], [x, y] = this.spot(i); if (Math.abs(x / this.step - c) > n) continue;
       const mat = new T.MeshLambertMaterial({ transparent: true, alphaTest: .04, side: T.DoubleSide }), m = new T.Mesh(this.shape, mat); m.castShadow = true; m.receiveShadow = false; m.visible = false; m.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: 3201, alphaTest: .5 });
       const h = { i, p, m, mat, x, y, lift: new Spring(0, 130, 20), glow: new Spring(1, 90, 18), open: new Spring(0, 85, 18), color: this.on.color(p) }; m.userData.hat = h; this.hats.set(i, h); this.scene.add(m); const up = this.inspecting && i === this.focus; this.wear(h, up ? this.view : 0, up); made = true;
     }
@@ -129,8 +137,8 @@ export class HatWallStage {
   get index() { return this.focus; }
   get current() { return this.hats.get(this.focus); }
   get face() { return this.view; }
-  jump(i) { this.focus = i; this.x.set(this.clamp(this.spot(i)[0])); this.wake(); }
-  go(i) { if (this.inspecting) return; i = Math.max(0, Math.min(this.items.length - 1, i)); this.point(i); const x = this.spot(i)[0], half = this.wide() / 2 - STEP * .6; if (Math.abs(x - this.x.t) > half) this.x.t = this.clamp(x); this.wake(); }
+  jump(i) { this.focus = i; this.x.set(this.snap(this.spot(i)[0])); this.wake(); }
+  go(i) { if (this.inspecting) return; i = Math.max(0, Math.min(this.items.length - 1, i)); this.point(i); const x = this.spot(i)[0], half = this.wide() / 2 - this.step * .4; if (Math.abs(x - this.x.t) > half) this.x.t = this.snap(this.x.t + (x - this.x.t) - Math.sign(x - this.x.t) * (half - this.step * .1)); this.wake(); }
   point(i) { if (i === this.focus && this.shown === i) return; this.focus = i; this.wake(); }
   setColor(c) { const h = this.current; if (!h) return; h.color = c; if (!c.views[this.view]) this.view = 0; this.wear(h, this.view, this.inspecting); this.on.face(this.view); }
   setFace(v) {
@@ -149,7 +157,7 @@ export class HatWallStage {
     if (!this.inspecting) this.fit = Math.max(this.rows * ROW + .17, this.w < 700 ? STEP * 2.02 * hv / this.w : 0) * this.h / hv;
     this.vh.t = this.fit; this.cy.t = .035 - (this.inspecting ? this.base : (this.base = pad / 2 / this.h * this.fit)); this.room.t = this.inspecting ? this.on.side() : 0; this.sink.t = this.inspecting ? pad / this.h : 0;
     if (snap || this.still) for (const q of [this.vh, this.cy, this.room, this.sink]) q.set(q.t);
-    if (!this.inspecting && this.rows) this.x.t = this.clamp(this.x.t);
+    if (!this.inspecting && this.rows) this.x.t = this.snap(this.x.t);
   }
 
   // ---- hands
@@ -178,20 +186,20 @@ export class HatWallStage {
       if (this.inspecting) { if (e.pointerType !== 'mouse' && this.zoom === 1) { const n = this.current?.color.views.length || 1, far = e.clientX - sx; if (Math.abs(far) > 70 && n > 1) { const v = this.view + (far < 0 ? 1 : -1); if (v >= 0 && v < n) this.setFace(v); } this.turn.t = 0; } }
       else if (moved) {
         const a = hist[0], b = hist[hist.length - 1], dt = (e.timeStamp - a[0]) / 1000, v = e.timeStamp - b[0] < 80 && dt > 0 ? -(b[1] - a[1]) / dt * unit() : 0;
-        this.x.v = Math.max(-6, Math.min(6, v)); this.x.t = this.clamp(this.x.x + this.x.v * .22); const half = this.wide() / 2 - STEP * .4, fx = this.spot(this.focus)[0];
-        if (Math.abs(fx - this.x.t) > half) this.point(Math.min(this.items.length - 1, Math.round(this.x.t / STEP) * this.rows));
+        this.x.v = Math.max(-6, Math.min(6, v)); this.x.t = this.snap(this.x.x + this.x.v * .22); const half = this.wide() / 2 - this.step * .4, fx = this.spot(this.focus)[0];
+        if (Math.abs(fx - this.x.t) > half) this.point(this.items.reduce((b, _, i) => Math.abs(this.spot(i)[0] - this.x.t) < Math.abs(this.spot(b)[0] - this.x.t) - .01 ? i : b, 0));
       } else if (e.type === 'pointerup') { const h = this.pick(e); if (h) { this.point(h.i); this.on.tap(); this.on.change(h.i); this.shown = h.i; this.on.want(); } }
       this.wake();
     };
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     el.addEventListener('wheel', e => {
       if (this.inspecting) { e.preventDefault(); this.setZoom(this.zoom * Math.exp(-e.deltaY * .0022)); return; }
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); this.x.t = this.clamp(this.x.t + e.deltaX * unit()); this.wake();
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); this.x.t = this.clamp(this.x.t + e.deltaX * unit()); clearTimeout(this.idle); this.idle = setTimeout(() => { this.x.t = this.snap(this.x.t); this.wake(); }, 160); this.wake();
     }, { passive: false });
   }
   pick(e) {
     const b = this.el.getBoundingClientRect(), y = this.cy.x - ((e.clientY - b.top) / b.height - .5) * this.vh.x * .97, x = this.x.x + ((e.clientX - b.left) / b.width - .5) * this.vh.x * this.w / this.h * .97;
-    for (const h of this.hats.values()) if (Math.abs(x - h.x) < STEP * .47 && Math.abs(y - h.y) < ROW * .46) return h;
+    for (const h of this.hats.values()) if (Math.abs(x - h.x) < this.step * .47 && Math.abs(y - h.y) < ROW * .46) return h;
   }
 
   // ---- time

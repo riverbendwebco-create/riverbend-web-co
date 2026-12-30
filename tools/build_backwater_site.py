@@ -52,7 +52,7 @@ def mega(links, picks):
     return f'<div class="mega"><div class="links">{a}</div><div class="pics">{b}</div></div>'
 
 
-ROPE = 'backwater-hat-co-rope-cap-vintage-snapback-hat'
+ROPE = 'black-rope-cap-blue-script-hat'      # the hat in the hero
 NAV = [
     ('Hats', 'collections/hats', mega([('All hats', 'collections/hats'), ('Rope hats', 'collections/hats/?type=Rope+hats'), ('Truckers', 'collections/hats/?type=Truckers'), ('Snapbacks', 'collections/hats/?type=Snapbacks')],
         ['maryland-skyline-rope-hat', 'wisconsin-skyline-rope-hat-sunwashed-state-pride-cap-est-1848', 'backwater-hat-co-trucker-cap', 'all-black-two-tone'])),

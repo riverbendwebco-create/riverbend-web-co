@@ -18,6 +18,9 @@ COW = 'The round front patch shows the Backwater mini cow in a cowboy hat, chewi
 SIDE = 'A Backwater Hat Co. patch sits on the side.'
 # handle, title, color, first word of the photo files, views, price in cents, variant id, words
 HATS_NEW = [
+    # Ray, Dec 30, 2026: the hat in the homepage hero. One photo so far; price and count match the store's other rope caps
+    ('black-rope-cap-blue-script-hat', 'Blue Script Rope Cap', 'Black / Light Blue', 'black-rope-cap-blue-script', ['Front'], 3119, 2406,
+     'A black cap with the Backwater Hat Co. script across the front in light blue, outlined in white, and a white rope across the bill. Backwater Hat Co. is stitched in white on the side.'),
     ('black-camo-mini-cow-hat', 'Black Camo Mini Cow Hat', 'Black Camo', 'black-camo-mini-cow', ['Front', 'Side', 'Patch', 'Top'], 3046, 2401,
      f'Black camo on the front and bill with black mesh behind. {COW} {SIDE}'),
     ('royal-blue-mini-cow-two-tone-trucker-hat', 'Royal Blue Mini Cow Two Tone Trucker Hat', 'Royal Blue / White', 'royal-blue-mini-cow', ['Front', 'Side', 'Patch', 'Top'], 3046, 2402,
@@ -53,7 +56,8 @@ def page(h, t, color, f, views, cents, vid, words):
           'offers': {'@type': 'Offer', 'priceCurrency': 'USD', 'price': f'{cents / 100:.2f}', 'availability': 'https://schema.org/InStock', 'url': f'http://localhost:3000/products/{h}'}}
     s = sub(r'<script type="application/ld\+json">.*?</script>', f'<script type="application/ld+json">{json.dumps(ld, separators=(",", ":"))}</script>', s)
     os.makedirs(f'{SRC}/products/{h}', exist_ok=True); open(f'{SRC}/products/{h}/index.html', 'w').write(s)
-    card = (f'<li class="card"><a href="/demo/backwater/products/{h}"><div class="card-media"><img src="{M}{img[0]}" alt="{e}" loading="lazy" width="600" height="600"><img class="alt" src="{M}{img[1]}" alt="" loading="lazy" width="600" height="600"></div>\n'
+    alt = f'<img class="alt" src="{M}{img[1]}" alt="" loading="lazy" width="600" height="600">' if len(img) > 1 else ''
+    card = (f'<li class="card"><a href="/demo/backwater/products/{h}"><div class="card-media"><img src="{M}{img[0]}" alt="{e}" loading="lazy" width="600" height="600">{alt}</div>\n'
             f'<h3 class="card-title">{e}</h3><p class="card-type">Hats</p><p class="card-price">${cents / 100:.2f}</p></a></li>')
     for x in LISTS:
         p = f'{SRC}/{x}/index.html'; c = open(p).read()
