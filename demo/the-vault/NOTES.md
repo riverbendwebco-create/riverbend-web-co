@@ -49,5 +49,14 @@ Not wired (no Hearth address for this prospect). Before launch follow HEARTH_INT
 ## Drink photos
 Nine conceptual drink images generated with Figma AI (gpt-image-2.5-sunburst), exported at 564x704, saved as optimized JPGs in img/drinks/ (about 540 KB total). They are AI concept images, not photos taken at The Vault, and the page says so. Garnishes on the Get Away, Southern Belle and Blueberry mules are invented for variety and are not recipes. Paths are set in data/drinks.json.
 
-## Vault door (Dec 20, 2026)
-The hero door is now two Figma AI generated concept images (door face and a separate brass handwheel with transparency), stitched from full-resolution tiles and saved as WebP in img/ (about 600 KB). They are a generic antique bank vault, not The Vault's real door, and should not be presented as it. Layers: steel jamb ring, 9 retracting bolts, a door built from stacked discs for thickness, the face, the wheel, a glare and a shade. Scroll sequence: wheel turns, bolts retract, door swings on its hinge with the interior brightening and the door darkening, then the view pushes into the opening. Only the hero is pinned. Reduced motion shows the closed door with no animation. The old hand-drawn SVG door and the unused glass, deck and gallery drawing code were deleted from the generator.
+## Vault entrance (Dec 30, 2026; replaces the scroll door of Dec 20)
+- A six second film of a round bank vault door: the wheel turns, twelve bolts pull back, the door swings out on two hinges and the camera goes through the stepped frame into the dining room. It is an original 3D model with real lighting (`tools/vault/vault.py`, packed by `tools/vault/pack.py`), not a photo and not a copy of anyone's door. The stock photo sites could not be reached from the build environment, and a photo could not have opened this way.
+- Two films, same scene: `img/vault-w.mp4` (wide) and `img/vault-t.mp4` (upright screens). The last frame is exactly the hero picture (`img/room-*.webp`), so there is no cut.
+- `entrance.js`: plays once per page load. The menu works the whole time. Skip, Escape or scrolling ends it. If it cannot start within 3.5 seconds, or a phone blocks video, the page opens straight on the hero. Links to a section (#menu) skip it. "Open the vault again" replays it.
+- The dining room is an AI concept picture (free Hugging Face Z-Image). The page says so. REPLACE with a real photo of The Vault's dining room: put it through `pack.py` too, or the film will not match it.
+- Animations turned off on the device: no film, a button offers it.
+
+## Drinks (Dec 30, 2026)
+- The section stays in place while the scroll goes through the nine drinks. `pour.js` fills the picture with the color of the drink that was there, turns it into the next one and drains, with ice, foam for the beer, and beads of water that dry. Colors are in `data-liq` on each drink button (light, deep, ice or foam).
+- Tapping a name goes straight to that drink. WebGL where there is a graphics chip, plain canvas where there is not. Animations off: the old list and picture.
+- No drink, ingredient or price was added.

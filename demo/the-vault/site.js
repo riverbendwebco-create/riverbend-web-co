@@ -82,20 +82,32 @@ if(search)search.addEventListener('input',doSearch);
   show(0,false);
 })();
 
-/* drinks */
+/* drinks: on the page as a plain list and picture; with motion on, the section stays put while the scroll pours one drink after another (pour.js) */
 (function(){
-  var list=$('#dl'),big=$('#dBig'),line=$('#dLine'),frame=$('#dframe'),stage=$('#dstage');if(!list)return;
-  var imgs=$$('.dph',stage);
-  function pick(b){
-    $$('button',list).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    stage.style.setProperty('--acc',b.dataset.acc||'#6b2327');
-    imgs.forEach(function(im){im.classList.toggle('on',im.dataset.i===b.dataset.i)});
-    frame.classList.remove('swap');void frame.offsetWidth;
-    big.textContent=b.textContent;line.textContent=b.dataset.line||'';
-    frame.classList.add('swap');
-  }
-  list.addEventListener('click',function(e){var b=e.target.closest('button');if(b){pick(b);}});
-  var first=$('button',list);if(first)stage.style.setProperty('--acc',first.dataset.acc||'#6b2327');
+  var sec=$('#drinks'),list=$('#dl'),big=$('#dBig'),line=$('#dLine'),frame=$('#dframe'),stage=$('#dstage');if(!list)return;
+  var imgs=$$('.dph',stage),B=$$('button',list),n=B.length,cur=0,want=0,busy=false,wash=null,pours=window.VaultPour&&!matchMedia('(prefers-reduced-motion: reduce)').matches,py=.62;
+  function liq(b){var q=(b.dataset.liq||'#d98a2b,#6e2f0c,').split(',');return{c:[q[0],q[1]],k:q[2]}}
+  function words(b){frame.classList.remove('swap');void frame.offsetWidth;big.textContent=b.textContent;line.textContent=b.dataset.line||'';frame.classList.add('swap')}
+  function press(i){B.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false')});if(pours&&list.scrollWidth>list.clientWidth+4){var b=B[i];list.scrollTo({left:b.offsetLeft-list.offsetLeft-(list.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}}
+  function show(i){imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});stage.style.setProperty('--acc',B[i].dataset.acc||'#6b2327')}
+  function tint(i){if(!wash)return;var a=wash.children[0],b=wash.children[1],on=a.classList.contains('on')?a:b,off=on===a?b:a;off.style.setProperty('--c',liq(B[i]).c[1]);off.classList.add('on');on.classList.remove('on')}
+  function next(){if(busy||want===cur)return;var i=want,f=imgs[cur],g=imgs[i],p=liq(B[cur]),q=liq(B[i]);
+    function go(){if(want!==i){busy=false;return next()}tint(i);VaultPour.play(stage,{a:f,b:g,ca:p.c,cb:q.c,ice:q.k==='ice',foam:q.k==='foam',py:py,dur:Math.abs(i-cur)>1?1100:1250,mid:function(){words(B[i]);show(i)},done:function(){cur=i;busy=false;next()}})}
+    busy=true;g.loading='eager';if(g.complete&&g.naturalWidth)go();else{var end=function(){g.onload=g.onerror=null;if(g.naturalWidth)go();else{cur=i;show(i);words(B[i]);busy=false;next()}};g.onload=end;g.onerror=end}}
+  function to(i){if(i===want)return;want=i;press(i);next()}
+  if(!pours){
+    list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=B.indexOf(b);cur=want=i;press(i);show(i);words(b)});stage.style.setProperty('--acc',B[0].dataset.acc||'#6b2327');return}
+  /* the section holds still for the length of nine drinks */
+  var wrap=$('.wrap',sec),head=document.createElement('div');head.className='head-in';head.appendChild($('.h2',sec));head.appendChild($('.lede',sec));wrap.insertBefore(head,wrap.firstChild);
+  wash=document.createElement('div');wash.className='wash';wash.setAttribute('aria-hidden','true');wash.innerHTML='<i></i><i class="on"></i>';wash.children[1].style.setProperty('--c',liq(B[0]).c[1]);wrap.insertBefore(wash,wrap.firstChild);
+  sec.classList.add('pours');imgs.forEach(function(im){im.style.objectPosition='50% '+py*100+'%'});
+  function span(){return Math.max(1,sec.offsetHeight-wrap.offsetHeight)}
+  function mark(){var h=head.firstChild,lh=parseFloat(getComputedStyle(h).fontSize)||30;sec.style.setProperty('--hl',(h.offsetHeight/lh).toFixed(2))}
+  function at(){var r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight*1.2)return;var p=Math.max(0,Math.min(1,-r.top/span()));to(Math.round(p*(n-1)))}
+  addEventListener('scroll',at,{passive:true});addEventListener('resize',function(){mark();at()});mark();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mark);
+  list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=B.indexOf(b),y=scrollY+sec.getBoundingClientRect().top+span()*i/(n-1);to(i);if(window.VaultJump)window.VaultJump(y);else scrollTo(0,y)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();imgs.forEach(function(im){im.loading='eager'})}},{rootMargin:'120% 0px'}).observe(sec);
+  document.dispatchEvent(new Event('vault:layout'));at();
 })();
 
 /* business info: keeps the page in step with data/business.json */
@@ -118,15 +130,5 @@ fetch('data/specials.json').then(function(r){return r.json()}).then(function(s){
 
 })();
 
-/* phone hero: size and place the vault in the space under the buttons so nothing overlaps */
-(function(){
-  var q=function(x){return document.querySelector(x)},stage=q('#heroStage'),scene=q('#vaultScene'),btns=q('.hero-copy .btns'),mbar=q('.mbar');if(!stage||!scene||!btns)return;
-  function fit(){
-    if(innerWidth>900){scene.style.removeProperty('--W');scene.style.removeProperty('top');return}
-    var sh=stage.getBoundingClientRect().height,bb=btns.getBoundingClientRect().bottom-stage.getBoundingClientRect().top,mh=mbar?mbar.offsetHeight:0;
-    var avail=sh-bb-mh-22,W=Math.max(150,Math.min(innerWidth*.96,avail));
-    scene.style.setProperty('--W',W+'px');scene.style.top=(bb+10+W/2)+'px';
-  }
-  fit();var lw=innerWidth;window.addEventListener('resize',function(){if(innerWidth!==lw){lw=innerWidth;fit()}});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-})();
+/* height of the button bar on phones */
+(function(){var m=document.querySelector('.mbar');function f(){var h=m&&getComputedStyle(m).display!=='none'?m.offsetHeight:0;document.documentElement.style.setProperty('--mb',h+'px')}f();addEventListener('resize',f)})();

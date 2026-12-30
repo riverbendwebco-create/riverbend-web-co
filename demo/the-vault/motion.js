@@ -11,41 +11,18 @@ if(window.Lenis&&!matchMedia('(pointer:coarse)').matches){
   gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var t=q(id);if(!t)return;e.preventDefault();lenis.scrollTo(t,{offset:id==='#top'?0:-70,duration:1.2})});
 }
+window.VaultJump=function(y){if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo(0,y)};window.VaultTop=function(){VaultJump(0)};
 var mm=gsap.matchMedia();
 function has(s){return !!q(s)}
 
 mm.add({phone:'(max-width:900px)',desk:'(min-width:901px)'},function(ctx){
   var phone=ctx.conditions.phone;
 
-  /* 1. Hero: unlock the vault (wheel, bolts, then the door swings open on its hinge) */
-  if(has('#heroStage')){
-    var stage=q('#heroStage'),scene=q('#vaultScene'),door=q('.door'),wheel=q('.wheel'),bolts=qa('.bolt'),glare=q('.glare'),shade=q('.shade'),opening=q('.opening'),copy=q('#heroCopy'),step=q('#stepIn');
-    function needScale(){var S=scene.offsetWidth,cx=scene.offsetLeft+S/2,cy=scene.offsetTop+S/2,far=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy));return far/(0.44*S)*1.06}
-    gsap.set(door,{transformPerspective:1600,transformOrigin:'11% 50%'});
-    gsap.set(opening,{filter:'brightness(.45)'});
-    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+Math.round(innerHeight*(phone?.8:1.05))},scrub:.9,pin:true,anticipatePin:1,invalidateOnRefresh:true}});
-    tl.to(wheel,{rotation:-420,transformOrigin:'50% 50%',duration:.4,ease:'power2.inOut'},0)
-      .to(glare,{opacity:.1,duration:.4},0)
-      .to(copy,{opacity:0,x:-60,duration:.22},.04)
-      .to(door,{x:-2,duration:.03},.34)
-      .to(door,{x:0,duration:.03},.37)
-      .to(bolts,{xPercent:-96,duration:.12,ease:'power1.inOut',stagger:.016},.36)
-      .to(bolts,{opacity:0,duration:.05},.5)
-      .to(opening,{filter:'brightness(1)',duration:.42,ease:'power1.in'},.52)
-      .to(door,{rotationY:-104,duration:.42,ease:'power2.inOut'},.52)
-      .to(shade,{opacity:1,duration:.42,ease:'power2.in'},.52)
-      .to(scene,{scale:needScale,duration:.44,ease:'power2.in'},.54)
-      .to(door,{opacity:0,duration:.04},.96)
-      .fromTo(step,{opacity:0,scale:.9},{opacity:1,scale:1,duration:.07},.93);
-  }
+  /* 1. Hero: the room sinks back a little as you scroll on */
+  if(has('#room')){gsap.fromTo('#room img',{yPercent:0,scale:1},{yPercent:9,scale:1.06,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});}
 
   /* Food: giant word drifts */
   if(has('#dWord')&&!phone){gsap.fromTo('#dWord',{x:'-5vw'},{x:'5vw',ease:'none',scrollTrigger:{trigger:'#stage',start:'top bottom',end:'bottom top',scrub:true}})}
-
-  /* Drinks: background warms toward burgundy */
-  if(has('#drinks')){
-    gsap.fromTo('#drinks',{backgroundColor:'#241811'},{backgroundColor:'#3d1719',ease:'none',scrollTrigger:{trigger:'#drinks',start:'top 85%',end:'bottom 25%',scrub:true}});
-  }
 
   /* 5. Bloody Madness: type slides in, toppings rise */
   if(has('#madness')){
