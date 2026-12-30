@@ -18,7 +18,7 @@ COW = 'The round front patch shows the Backwater mini cow in a cowboy hat, chewi
 SIDE = 'A Backwater Hat Co. patch sits on the side.'
 # handle, title, color, first word of the photo files, views, price in cents, variant id, words
 HATS_NEW = [
-    ('black-camo-mini-cow-hat', 'Black Camo Mini Cow Hat', 'Black Camo', 'black-camo-mini-cow', ['Front', 'Side', 'Patch'], 3046, 2401,
+    ('black-camo-mini-cow-hat', 'Black Camo Mini Cow Hat', 'Black Camo', 'black-camo-mini-cow', ['Front', 'Side', 'Patch', 'Top'], 3046, 2401,
      f'Black camo on the front and bill with black mesh behind. {COW} {SIDE}'),
     ('royal-blue-mini-cow-two-tone-trucker-hat', 'Royal Blue Mini Cow Two Tone Trucker Hat', 'Royal Blue / White', 'royal-blue-mini-cow', ['Front', 'Side', 'Patch', 'Top'], 3046, 2402,
      f'Royal blue on the front and bill, white mesh behind and white stitching across the bill. {COW} {SIDE}'),
