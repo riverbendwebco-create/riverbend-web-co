@@ -3,7 +3,7 @@
   "name": "Seffrood's Show Pigs",
   "baseUrl": "https://riverbendwebco.com/demo/seffroods-show-pigs",
   "domainLabel": "riverbendwebco.com/demo/seffroods-show-pigs",
-  "assetV": "20261229a",
+  "assetV": "20261230a",
   "heroEntry": "past-2024-274",
   "facebookUrl": null,
   "availabilityConfirmed": false
@@ -406,7 +406,8 @@
      "h": 1067,
      "srcset": [
       720
-     ]
+     ],
+     "full": true
     }
    ]
   },
@@ -433,7 +434,8 @@
      "h": 1034,
      "srcset": [
       720
-     ]
+     ],
+     "full": true
     }
    ]
   },
@@ -460,7 +462,8 @@
      "h": 1034,
      "srcset": [
       720
-     ]
+     ],
+     "full": true
     }
    ]
   },
@@ -487,7 +490,8 @@
      "h": 1034,
      "srcset": [
       720
-     ]
+     ],
+     "full": true
     }
    ]
   },
@@ -514,7 +518,8 @@
      "h": 1034,
      "srcset": [
       720
-     ]
+     ],
+     "full": true
     }
    ]
   },
@@ -541,7 +546,8 @@
      "h": 1034,
      "srcset": [
       720
-     ]
+     ],
+     "full": true
     }
    ]
   },
@@ -568,7 +574,8 @@
      "h": 974,
      "srcset": [
       720
-     ]
+     ],
+     "full": true
     }
    ]
   },
@@ -596,7 +603,8 @@
      "srcset": [
       720,
       1280
-     ]
+     ],
+     "full": true
     }
    ]
   },
@@ -623,7 +631,8 @@
      "h": 1037,
      "srcset": [
       720
-     ]
+     ],
+     "full": true
     }
    ]
   },
@@ -650,7 +659,8 @@
      "h": 1037,
      "srcset": [
       720
-     ]
+     ],
+     "full": true
     }
    ]
   }
