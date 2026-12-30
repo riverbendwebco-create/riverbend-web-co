@@ -32,7 +32,7 @@ for p in P:
     url = f"{B}gallery/{p['slug']}/"
     pg = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(p["title"])} | T&D's Elite Window Cleaning Services</title><meta name="description" content="{e(p["description"])}"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071B35">
 <meta property="og:title" content="{e(p["title"])}"><meta property="og:description" content="{e(p["description"])}"><meta property="og:type" content="article"><meta property="og:image" content="{B}og/{p["slug"]}.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{B}img/favicon.svg"><link rel="stylesheet" href="{B}css/site.css?v=14"></head><body>{nav}
+<link rel="icon" href="{B}img/favicon.svg"><link rel="stylesheet" href="{B}css/site.css?v=15"></head><body>{nav}
 <main class="pj"><div class="wrap"><p class="note"><a href="{B}gallery/">Gallery</a> / {e(p["category"])}</p><h1>{e(p["title"])}</h1><p style="margin-top:14px">{e(p["description"])}</p>
 <div class="ba" id="ba"><img src="{B}{p["before"]}" alt="Before"><img class="af" src="{B}{p["after"]}" alt="After"><span class="ln"></span><span class="lb" style="left:12px">Before</span><span class="lb" style="right:12px">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
 <div class="row"><button class="btn ink" id="cp" type="button">Copy suggested caption</button><a class="btn ink" id="fb" target="_blank" rel="noopener" href="#">Share link on Facebook</a><a class="btn go" href="{B}quote/">Request a Quote</a></div>
