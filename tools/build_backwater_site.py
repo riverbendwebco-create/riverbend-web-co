@@ -166,7 +166,6 @@ HOME = f'''<main id="main">
 <div class="tiles">{''.join(f'<a href="{NEW}{u}"><img src="{R}img/home-{i}.webp" alt="{a}" loading="lazy" width="{w}" height="750"><span>{t} {ARROW}</span></a>' for u, i, w, t, a in TILES)}</div>
 <div class="promos"><article class="promo" aria-labelledby="t-club"><img src="{R}img/home-club.webp" alt="A black Backwater hat with a leather patch in an open shipping box" loading="lazy" width="1718" height="594"><div class="tx"><p class="eye">The Hat Club</p><h2 id="t-club">One hat.<br>Every month.</h2><p>{'$%.2f' % (BY['mens-backwater-hatco-monthly-subscription']['v'][0][3] / 100)} / month</p><a class="more" href="{NEW}collections/hat-club">Join the club {ARROW}</a></div></article>
 <article class="promo" aria-labelledby="t-biz"><img src="{R}img/home-custom.webp" alt="An embroidery machine stitching Backwater Hat Co. onto a black hat" loading="lazy" width="1621" height="557"><div class="tx"><p class="eye">Custom apparel</p><h2 id="t-biz">Your brand,<br>stitched.</h2><p>12 hat minimum</p><a class="more" href="{NEW}pages/hats-for-companies">Get a quote {ARROW}</a></div></article></div></section>
-<section class="tale" aria-labelledby="t-story"><img src="{R}img/home-story.webp" alt="Two Backwater hats on a wood table by a window over the river at sunset" loading="lazy" width="3016" height="656"><div class="tx"><p class="eye">Our story</p><h2 id="t-story">Two friends. One brand.</h2>%STORY%<a class="more" href="{NEW}pages/our-story">Read our story {ARROW}</a></div></section>
 <section class="wear" aria-labelledby="t-soc"><div class="wt"><h2 id="t-soc">Wear it. Tag us.</h2><p>Show us where you wear Backwater.</p><div class="soc2">{''.join(f'<a href="{u}" rel="noopener" aria-label="{n}">{v}</a>' for u, n, v in SOC)}</div></div>
 <div class="shots4">{''.join(f'<img src="{R}img/home-wear-{i}.webp" alt="{a}" loading="lazy" width="555" height="327">' for i, a in enumerate(WEAR, 1))}</div></section>
 </main>'''
@@ -204,13 +203,9 @@ def build():
         head = '\n'.join(re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|<meta property="og:[^>]*>', s, re.S))
         ld = ''.join(re.findall(r'<script type="application/ld\+json">.*?</script>', s, re.S))
         m = re.search(r'<main id="main">.*?</main>', s, re.S).group(0)
-        # the store's old homepage story, word for word
         if not rel:
-            story = re.search(r'<div class="story-body">(.*?)</div>', m, re.S).group(1)
-            story = re.sub(r'<p[^>]*><a class="btn.*?</p>|<a class="btn.*?</a>', '', story, flags=re.S)
-            story = '<p class="lead">' + re.sub(r'<[^>]+>', ' ', re.search(r'<p[^>]*>(.*?)</p>', story, re.S)[1]).strip() + '</p>'      # the first paragraph; the rest is on the story page
             pre = f'<link rel="preload" as="image" href="{R}img/hero-river-phone-v4.webp" media="{TALL}" fetchpriority="high"><link rel="preload" as="image" href="{R}img/hero-river-v3.webp" imagesrcset="{R}img/hero-river-m-v3.webp 1672w, {R}img/hero-river-v3.webp 2508w" imagesizes="100vw" media="not all and (max-aspect-ratio:1/1)" fetchpriority="high">'
-            page = shell(links(head) + links(ld), HOME.replace('%STORY%', links(story)), '', 'home', pre)
+            page = shell(links(head) + links(ld), HOME, '', 'home', pre)
         else:
             body, kind = 'inner', rel.split('/')
             m = m.replace('<ul class="grid cols-4"><li', '<ul class="grid"><li')
