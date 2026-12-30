@@ -51,7 +51,7 @@ function finale(img){
 /* ---------- VAN: one filmed shot of the van driving up to the house (tools/tds/van.py). Plays once, then rests on its last frame ---------- */
 function van(){
  var sec=$('#van'),v=$('#vvid'),im=$('#vbg'),k=innerWidth/innerHeight<.95?'t':'w',B2=B+'img/van/',Q='?v=1',seen=false,done=false;
- if(TD.reduce||!v||!v.play||!('IntersectionObserver' in window))return;            /* the parked van stays as a picture */
+ if(!v||!v.play||!('IntersectionObserver' in window))return;            /* the parked van stays as a picture */
  function parked(){if(done)return;done=true;sec.classList.remove('drive')}
  /* a phone in low power mode will not play video, but it does play an animated picture of the same drive */
  var alt=false;function stand(){if(done||alt)return;alt=true;fetch(B2+k+'-drive.webp'+Q).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var i=new Image(),u=URL.createObjectURL(b);i.className='vanim';i.alt='';i.onload=function(){v.parentNode.insertBefore(i,v.nextSibling);setTimeout(function(){parked();i.remove();URL.revokeObjectURL(u)},(k==='w'?3967:3100)+700)};i.onerror=parked;i.src=u}).catch(parked)}

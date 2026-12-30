@@ -162,7 +162,8 @@ footer .legal{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255
 .sbar{display:none}
 @media(max-width:820px){.sbar{position:fixed;z-index:60;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:999px;background:rgba(7,27,53,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2)}.sbar .btn{min-height:46px;padding:0 10px;font-size:14px}}
 .sr{position:absolute;left:-9999px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hero,.pass,.pane{height:auto}.hero .stage,.pass .stage,.pane .stage{position:relative;height:calc(100*var(--svh))}}
+/* .calm is set on <html> when the visitor's device asks for less motion (see the first script in index.html) */
+.calm,.calm *{transition:none!important;animation:none!important;scroll-behavior:auto!important}.calm .hero,.calm .pass,.calm .pane{height:auto}.calm .hero .stage,.calm .pass .stage,.calm .pane .stage{position:relative;height:calc(100*var(--svh))}
 
 .hero .poster{opacity:0}.nofx .hero .poster{display:block;opacity:1}.nofx .hero canvas,.nofx .hero .frame,.nofx .cue{display:none}
 .nofx .pass .in{opacity:1}
@@ -285,7 +286,7 @@ section.ownsec .refl{position:absolute;inset:-20% -30%;z-index:1;pointer-events:
 .in .rvx,.rvx.in{opacity:1;transform:none}
 .nofx .rvx,.nofx .ownh .ln>span{opacity:1;transform:none}
 @media(max-width:760px){.ownp{margin-left:0}.names{grid-template-columns:1fr}.nm:nth-child(2){margin-top:0}.ownimg{opacity:.28;width:70vw}}
-@media(prefers-reduced-motion:reduce){.rvx,.ownh .ln>span{opacity:1!important;transform:none!important}section.ownsec .refl{animation:none}}
+.calm .rvx,.calm .ownh .ln>span{opacity:1!important;transform:none!important}
 .btn .ar svg{transition:transform .3s}.btn:hover .ar svg{transform:rotate(-45deg)}
 .btn{will-change:transform}
 
@@ -299,7 +300,6 @@ section.ownsec .refl{position:absolute;inset:-20% -30%;z-index:1;pointer-events:
 @keyframes wcpop{0%{transform:scale(1.5);color:#7fe3ff}100%{transform:scale(1)}}
 .qview .wh{position:absolute;left:14px;bottom:44px;z-index:3;font:600 13px var(--body);color:#fff;background:rgba(7,27,53,.55);padding:7px 14px;border-radius:999px;backdrop-filter:blur(8px)}
 .panel{animation:pin .45s cubic-bezier(.2,.8,.2,1)}
-@media(prefers-reduced-motion:reduce){.qview .hs{animation:none}}
 
 /* ---- shorter, third pass ---- */
 .pass .copy{color:var(--navy);left:var(--pad);bottom:auto;top:50%;transform:translateY(-50%);max-width:760px}
@@ -330,7 +330,6 @@ section.ownsec .refl{position:absolute;inset:-20% -30%;z-index:1;pointer-events:
 .finale.on .rvx{opacity:1;transform:none}
 .nofx .finale,.finale.nofx2{height:auto}.nofx .finale .stage{position:relative;min-height:calc(100*var(--svh))}.nofx .fcv{display:none}.nofx .fh .ln>span,.nofx .finale .rvx{transform:none;opacity:1}
 @media(max-width:820px){.finale .fcopy{top:auto;bottom:96px;transform:none;gap:14px}.fh{font-size:clamp(38px,11.5vw,70px)}.finale .btn{padding:0 22px}.finale .fshade{background:linear-gradient(0deg,rgba(6,24,46,.9),rgba(6,24,46,.55) 55%,rgba(6,24,46,.1))}}
-@media(prefers-reduced-motion:reduce){}
 .ownimg{width:clamp(320px,52vw,820px)!important;aspect-ratio:auto!important;height:auto;border-radius:0!important;box-shadow:none!important;opacity:.16!important;right:-3%!important;bottom:8%!important;mask-image:none!important;-webkit-mask-image:none!important;object-fit:contain}
 
 .qview .mdl{display:block;width:100%;height:100%;object-fit:cover}
@@ -520,8 +519,8 @@ footer{padding:30px 0 86px}footer .legal{margin-top:16px;padding-top:14px;line-h
 /* opening: until the water is drawn the picture is already there, out of focus behind the glass */
 .intro .hero2 .hart{filter:blur(7px) brightness(.55);animation:introsafe 0s 7s forwards}
 .intro.introlive .hero2 .hart{filter:none;animation:none}
+.calm.intro .hero2 .hart{animation:introsafe 0s 7s forwards!important}
 @keyframes introsafe{to{filter:none}}
-.introfade .hero2 .hart{animation:introfade .9s ease both}@keyframes introfade{from{filter:blur(7px) brightness(.55)}to{filter:none}}
 .wet{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .hbox .wet canvas:first-child{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 .wet canvas:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}

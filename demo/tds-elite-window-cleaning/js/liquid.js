@@ -1,9 +1,11 @@
 /* Liquid buttons. One small script for every call to action: the edge reaches for the pointer, a dark pool opens where it touches, a ring runs out to the rim
    and the rim settles again. Drawn as one SVG behind the words, made the first time a button is touched. Nothing runs while nobody is touching a button.
    The words, the link and the size of the clickable area never change, and the click itself is never held back. */
+/* the other pages take their calm setting from here */
+try{var m=localStorage.getItem('tdsMotion');if(m==='calm'||(m!=='full'&&matchMedia('(prefers-reduced-motion:reduce)').matches))document.documentElement.classList.add('calm')}catch(e){}
 (function(){
-var NS='http://www.w3.org/2000/svg',PAD=16,N=60,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,live=[],raf=0,uid=0,last=0;
-if(!window.PointerEvent||calm)return;                                     /* less motion asked for: the plain colour change in site.css does the job */
+var NS='http://www.w3.org/2000/svg',PAD=16,N=60,live=[],raf=0,uid=0,last=0;
+if(!window.PointerEvent)return;
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function make(b){
  var id='lq'+(++uid),go=b.classList.contains('go')||b.classList.contains('hq'),s=el('svg',{'class':'lq','aria-hidden':'true',focusable:'false'}),df=el('defs',{},s),cp=el('clipPath',{id:id+'c'},df),

@@ -1,7 +1,7 @@
 /* Shared glass, dirt and squeegee drawing for T&D's Elite demo. Canvas 2D, no libraries. */
 (function(){
 var TD=window.TD={};
-TD.reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+TD.reduce=document.documentElement.classList.contains('calm'); /* less motion asked for: only the flight around the house is replaced, by a soft change of view */
 TD.load=function(s){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=s})};
 TD.rng=function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 TD.clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
