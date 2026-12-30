@@ -235,6 +235,7 @@ def interior(ID,O):
     def plant(x,y,h=1.,z=0,n=70,sp=.42):
         planter(x,y,z,ns['POT'],.21,.38); P=model('pachira_aquatica_01'); m=max((q for _,q in P),key=lambda q:center(q)[1][2]-center(q)[0][2]); lo,hi=center(m); place(m,(x,y,z+.32),h*1.1/(hi[2]-lo[2]),R.uniform(0,6))
     ns.update(base=base,wood=wood,stonewall=stonewall,plant=plant)
+    s=s.replace('for y in (1.6,4.2,6.8): \n','for y in (1.6,4.2,6.8): \n        group("near" if y==1.6 else "in")\n').replace('    box(-.10,.10,-2.6,Y,RZ-.26','    group("in")\n    box(-.10,.10,-2.6,Y,RZ-.26') # the first truss passes overhead, so it is a layer of its own
     s=s.replace('near=True','group("near")').replace('near=False','group("in")').replace('y=-2.4-R.uniform(0,1.8)','y=YF').replace('-2.6','YF').replace('box(x+.0008,x+.1292,y+.0012,y+L-.0012,-.03,0,FLOOR,.002); y+=L','y+=99')
     s=s.replace("((x0,x0+f,z0,z1),(x1-f,x1,z0,z1),(x0,x1,z0,z0+f),(x0,x1,z1-f,z1))","((x0,x0+f,z0,z1),(x1-f,x1,z0,z1),(x0+f,x1-f,z0,z0+f),(x0+f,x1-f,z1-f,z1))").replace('box(x0,x1,y+.015,y+.045,q-.013,q+.013,FRAME,.002)','box(x0+f,x1-f,y+.017,y+.043,q-.0125,q+.0125,FRAME,.002)').replace('box(q-.013,q+.013,y+.015,y+.045,z0,z1,FRAME,.002)','box(q-.013,q+.013,y+.015,y+.045,z0+f,z1-f,FRAME,.002)')
     assert 'x0+f,x1-f,z0,z0+f' in s and 'y+.017,y+.043' in s
@@ -258,7 +259,8 @@ def interior(ID,O):
     # what the page hangs the pictures on
     y0=.17; prox('in',(-X,y0,0),(X,y0,0),(X,Y,0),(-X,Y,0)); prox('in',(-X,y0,0),(-X,Y,0),(-X,Y,Z),(-X,y0,Z)); prox('in',(X,Y,0),(X,y0,0),(X,y0,Z),(X,Y,Z)); prox('in',(-X,Y,0),(X,Y,0),(X,Y,RZ),(-X,Y,RZ))
     if C['ceil']=='vault':
-        for q in (1.6,4.2,6.8): pbox('in',-X,X,q-.10,q+.10,Z-.02,Z+.24,'fb'); pbox('in',-.10,.10,q-.09,q+.09,Z+.24,RZ-.1,'flr')
+        for q in (1.6,4.2,6.8): l='near' if q==1.6 else 'in'; pbox(l,-X,X,q-.10,q+.10,Z-.02,Z+.24,'fb'); pbox(l,-.10,.10,q-.09,q+.09,Z+.24,RZ-.1,'flr')
+        prox('near',(-X,1.52,Z+.24),(X,1.52,Z+.24),(X,1.52,RZ),(-X,1.52,RZ))
     if C['ceil']=='coffer':
         for q in (.6,3.0,5.4,7.8): pbox('in',-X,X,q-.08,q+.08,Z-.171,Z,'fb')
     if C['ceil']=='vault': prox('in',(-X,y0,Z),(-X,Y,Z),(0,Y,RZ),(0,y0,RZ)); prox('in',(X,Y,Z),(X,y0,Z),(0,y0,RZ),(0,Y,RZ))
@@ -302,7 +304,8 @@ def shot(n,go=True):
     if os.environ.get('PATCH'): # render one small area again and set it into the finished picture
         import numpy as np
         from PIL import Image
-        RC=[(h_[0],h_[1],h_[4],h_[2],h_[3]) for h_ in info.get('holes',[])] if n[0]=='w' else info.get('spots',[]) if n[0]=='r' else []
+        RC=[(h_[0],h_[1],h_[4],h_[2],h_[3]) for h_ in info.get('holes',[])] if n[0]=='w' else info.get('spots',[]) if n[0] in 'rn' else []
+        if ID in('farm','chalet'): RC=[(-3.3,3.3,1.48,2.6,5.3)] if n in('r0','ra','na') else []
         for xa,xb,y_,za,zb in RC:
             u=[((q-x)/(y_-y)-win[0])/(win[1]-win[0]) for q in (xa,xb)]; v=[((q-z)/(y_-y)-win[2])/(win[3]-win[2]) for q in (za,zb)]; m=.004; u0,u1,v0,v1=max(0,u[0]-m),min(1,u[1]+m),max(0,v[0]-m),min(1,v[1]+m)
             if u1<=u0 or v1<=v0: continue
