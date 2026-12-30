@@ -44,6 +44,12 @@ HATS = {
     'tennessee-nashville-skyline-with-smokey-mountains-rope-cap': ('Rope hats', {}),
     'backwater-hat-co-rope-cap-vintage-snapback-hat': ('Rope hats', {}),
     'sunwashed-rope-cap': ('Rope hats', {}),
+    # added by Ray Dec 29, 2026 (tools/backwater_new_hats.py)
+    'black-camo-mini-cow-hat': ('Truckers', {'Black Camo': [('Side', 'black-camo-mini-cow-2'), ('Patch', 'black-camo-mini-cow-3')]}),
+    'royal-blue-mini-cow-two-tone-trucker-hat': ('Truckers', {'Royal Blue / White': [('Side', 'royal-blue-mini-cow-2'), ('Patch', 'royal-blue-mini-cow-3'), ('Top', 'royal-blue-mini-cow-4')]}),
+    'mini-cow-two-tone-hat': ('Snapbacks', {'Ivory / Olive': [('Side', 'two-tone-mini-cow-2'), ('Patch', 'two-tone-mini-cow-3'), ('Top', 'two-tone-mini-cow-4')]}),
+    'compass-hat': ('Truckers', {'Gray / White': [('Side', 'gray-compass-2'), ('Patch', 'gray-compass-3'), ('Top', 'gray-compass-4')]}),
+    'two-tone-circle-patch-hat': ('Snapbacks', {'Ivory / Olive': [('Side', 'two-tone-circle-patch-2')]}),
 }
 # the store points this color at a photo of someone wearing it; this is its plain front photo
 FRONT = {'629636332183773455': '13418'}
