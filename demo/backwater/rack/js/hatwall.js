@@ -117,8 +117,8 @@ export class HatWallStage {
   finer(h, name, want) {
     const f = this.fine; if (f?.name === name) { f.ready.then(() => this.dress(h, want, f)); return; } if (navigator.connection?.saveData && this.zoom === 1) return;
     const n = this.fine = { name }; n.ready = new Promise(r => setTimeout(r, this.zoom > 1 ? 0 : 900)).then(async () => {
-      if (this.fine !== n) return; const im = new Image(); im.src = new URL(`${HATS}${name}-x.webp`, BASE).href; await im.decode(); if (this.fine !== n || this.dead) return;
-      const m = new T.Texture(im); m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; m.needsUpdate = true; this.r.initTexture(m); n.map = m; f?.map?.dispose();
+      if (this.fine !== n) return; const m = await this.loader.loadAsync(new URL(`${HATS}${name}-x.webp`, BASE).href); if (this.fine !== n || this.dead) { m.dispose(); return; }
+      await m.image.decode?.(); m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8; this.r.initTexture(m); n.map = m; f?.map?.dispose();
     }).catch(() => { if (this.fine === n) this.fine = null; }); n.ready.then(() => this.dress(h, want, n));
   }
   dress(h, want, f) { if (!f.map || h.gone || h.want !== want || this.fine !== f) return; h.mat.map = f.map; h.m.customDepthMaterial.map = f.map; this.wake(); }
