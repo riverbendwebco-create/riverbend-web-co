@@ -29,7 +29,7 @@ if WHAT_=='ba':
         if 'wh' in CF: q=WPAINT.node_tree.nodes['Principled BSDF'].inputs; [WPAINT.node_tree.links.remove(l) for l in list(q['Base Color'].links)+list(q['Roughness'].links)]; q['Base Color'].default_value=(*CF['wh'],1); q['Metallic'].default_value=1; q['Roughness'].default_value=.10
         for m,e in ((LED,7),(LBAR,9 if NAME=='show' else 0),(FOG,9 if NAME=='show' else 0),(AMB,2)): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=e
         if NAME=='show': [area((x,0,.62+Z0),(x,0,0),(.5,.9),16,(.05,.22,1.)) for x in(-.3,-2.0,-3.6)]
-    s=-1 if NAME=='work' else 1; CAM={('work','wide'):((4.9,-3.75,1.30),(-1.35,-.05,.98),33),('work','tall'):((5.6,-2.55,1.35),(-1.0,-.05,.95),32),('show','wide'):((4.75,3.95,1.05),(-1.35,.05,1.02),33),('show','tall'):((5.6,2.75,1.1),(-1.,.05,1.0),32)}[NAME,FR]
+    s=-1 if NAME=='work' else 1; CAM={('work','wide'):((4.9,-3.75,1.30),(-1.35,-.05,.98),33),('work','tall'):((5.6,-2.55,1.35),(-1.0,-.05,1.0),47),('show','wide'):((4.75,3.95,1.05),(-1.35,.05,1.02),33),('show','tall'):((5.6,2.75,1.1),(-1.,.05,1.08),45)}[NAME,FR]
     area((3.6,s*-5.2,3.4) if 0 else (4.2,s*5.4,3.6),(-1.5,0,1),(5,.6),190,(.95,.97,1.)); area((7.4,s*1.5,2.6),(0,0,1.),(1.6,1.6),120,(1.,.95,.88))
     cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); S.collection.objects.link(cam); S.camera=cam; cam.location=CAM[0]; cam.rotation_euler=(Vector(CAM[1])-Vector(CAM[0])).to_track_quat('-Z','Y').to_euler(); cd.sensor_fit='HORIZONTAL'; cd.lens=CAM[2]; cd.dof.use_dof=False
     p=f'{OUT_}/{NAME}-{NEW_}-{FR}.png'; ex=.75

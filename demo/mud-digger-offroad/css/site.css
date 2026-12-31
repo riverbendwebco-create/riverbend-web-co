@@ -286,7 +286,7 @@ dialog::backdrop{background:rgba(3,4,6,.8)}
 .galf{display:grid;grid-template-columns:auto 1fr auto;gap:16px 26px;align-items:center;margin-top:12px}
 .galf h3{font-size:clamp(26px,2.6vw,40px)}
 .galf .nv{display:flex;gap:8px}
-@media(max-width:820px){.galf{grid-template-columns:1fr auto}.galf .nv{order:2}.galf .ac{grid-column:1/-1;order:3}}
+@media(max-width:1180px){.galf{grid-template-columns:1fr auto}.galf .nv{order:2}.galf .ac{grid-column:1/-1;order:3}}
 .lb{width:100vw;height:100dvh;background:#050709}
 .lb .z{position:absolute;inset:0;touch-action:none;overflow:hidden;cursor:grab}
 .lb .z img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;will-change:transform;-webkit-user-drag:none}
@@ -356,3 +356,8 @@ table{border-collapse:collapse;width:100%;font-size:16px;margin-top:14px}td,th{t
 @media(max-width:520px){.bench .fs span{display:none}}
 .ft0 img,.sv img{height:auto}
 @media(min-width:861px) and (min-aspect-ratio:86/100){.pin::before{content:"";position:absolute;z-index:2;inset:0 auto 0 0;width:56%;background:linear-gradient(90deg,rgba(5,7,9,.86),rgba(5,7,9,.62) 45%,rgba(5,7,9,0));pointer-events:none}.pin .cap::before,.pin .say::before{display:none}}
+@media(max-width:1100px) and (min-height:560px){.helix{--cw:max(215px,min(40vw,330px))}}
+#stageB .still{object-fit:contain;background:#0a0d13}
+#stageB .still{-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent)}
+@media(min-aspect-ratio:86/100){.hero .pic{width:112%;height:112%;left:-12%;top:-9%;max-width:none}.hero .tx{width:min(44vw,680px)}}
+.hero picture.pic,.hero picture{position:static}

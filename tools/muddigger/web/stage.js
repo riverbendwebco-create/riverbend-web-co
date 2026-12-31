@@ -80,7 +80,7 @@ export class Stage{
  ctr(){return this.rig.root.localToWorld(new V3(-1.8,0,0)).setY(0)}
  draw(){const R=this.R,sc=this.cur,rig=this.rig,cam=this.cam;if(!sc)return;rig.root.updateMatrixWorld(true);const c=this.ctr();sc.userData.light(this.key,c);const U=sc.userData;
   for(const h of U.hall)h.visible=(h.position.x+1.8)*(cam.position.x+1.8)+h.position.z*cam.position.z<0;
-  const mv=this.shade;if(mv){this.shade=false;this.contact()}
+  this.fr=(this.fr||0)+1;const mv=this.shade&&(this.pace.q<1||this.fr%2===0||!this.raf&&!this.v);if(this.shade&&!mv)this.dirty=true;if(mv){this.shade=false;this.contact()}
   /* the shadow map and the mirror use the light stand-in */
   const m=U.refl;if(m){const go=this.pace.q<2&&cam.position.y>.05;m.visible=false;if(go||mv){rig.low(true);const A=U.shade&&U.shade.visible;if(U.shade)U.shade.visible=false;this.cp.visible=false;if(U.floor)U.floor.visible=false;const keep=sc.children.filter(q=>q!==rig.root&&!q.isLight&&!q.isObject3D===false&&q!==m&&q!==U.floor&&q.visible&&!U.yard&&(q.isMesh||q.isGroup));keep.forEach(q=>q.visible=false);
     const y=rig.root.position.y;sc.scale.y=-1;sc.updateMatrixWorld(true);const cc=R.getClearColor(new THREE.Color());R.setClearColor(0,0);R.setRenderTarget(this.rt);R.clear();const sm=R.shadowMap.needsUpdate;R.shadowMap.needsUpdate=false;if(go)R.render(sc,cam);R.setRenderTarget(null);R.setClearColor(cc,1);sc.scale.y=1;sc.updateMatrixWorld(true);R.shadowMap.needsUpdate=sm;keep.forEach(q=>q.visible=true);
@@ -88,7 +88,7 @@ export class Stage{
     if(U.shade)U.shade.visible=A;this.cp.visible=true;if(U.floor)U.floor.visible=true;rig.low(false)}m.visible=go;this.rm.uniforms.s.value.set(this.cv.width,this.cv.height);this.rm.uniforms.cp.value.copy(cam.position)}
   R.render(sc,cam)}
  kick(){if(this.on&&!this.raf&&!this.dead)this.raf=requestAnimationFrame(this.tick)}
- tick(now){this.raf=0;if(!this.on||this.dead||!this.v)return;const gap=this.last?now-this.last:0,dt=Math.min(.05,gap/1000||.016);this.last=now;const go=this.v.update(dt,this);if(go&&this.sharp)this.size(this.w,this.h);if(go||this.dirty){this.dirty=false;this.draw();this.v.drawn&&this.v.drawn(this)}if(go&&this.pace.step(gap))this.size(this.w,this.h);if(go)this.kick();else{this.last=0;this.pace.rest();this.crisp()}}
+ tick(now){this.raf=0;if(!this.on||this.dead||!this.v)return;const gap=this.last?now-this.last:0,dt=Math.min(.05,gap/1000||.016);this.last=now;const go=this.v.update(dt,this);if(go&&this.sharp)this.size(this.w,this.h);if(go||this.dirty){this.dirty=false;this.draw();this.v.drawn&&this.v.drawn(this)}if(go&&this.pace.step(gap))this.size(this.w,this.h);if(go||this.dirty)this.kick();else{this.last=0;this.pace.rest();this.crisp()}}
  /* leaves room for panels: shares of the picture they cover */
  offset(l=0,t=0,r=0,b=0){const x=-(l-r)/2*this.w,y=-(t-b)/2*this.h;if(x||y)this.cam.setViewOffset(this.w,this.h,x,y,this.w,this.h);else this.cam.clearViewOffset();this.cam.updateProjectionMatrix()}
  screen(p){const q=p.clone().project(this.cam);return{x:(q.x*.5+.5)*this.w,y:(.5-q.y*.5)*this.h,in:q.z<1&&Math.abs(q.x)<.98&&Math.abs(q.y)<.96}}

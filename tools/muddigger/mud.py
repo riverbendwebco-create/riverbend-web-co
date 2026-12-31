@@ -24,6 +24,18 @@ W=2048
 def strip(H,edge,amp,n,f,hi,tone=1.,flat=0):
     e=fbm(4,W,230,8,.70)[0]*amp+np.maximum(0,fbm(4,W,60,4)[0])**2*amp*.55; y=np.arange(H)[:,None]; m=np.clip((y-(edge-e[None]))+.5,0,1); drops(H,W,m,n,.8,hi,edge*.02,edge*1.02); m=G(m,.6,mode=('nearest','wrap')); h=fbm(H,W,46,7,.6); save(shade(m,h,tone),np.clip(m*1.25-.12,0,1),f); return m
 strip(420,250,46,520,'mud-a.webp',15,1.0); strip(300,170,30,300,'mud-b.webp',9,.62)
+# loose clods for the opening: twelve wet lumps, no two alike, 112 px each
+def clods():
+    N=112; H_,W_=N*2,N*6; m=np.zeros((H_,W_))
+    for k in range(12):
+        cx,cy=(k%6+.5)*N,(k//6+.5)*N; yy,xx=np.mgrid[0:H_,0:W_]; q=np.zeros((H_,W_)); an=R.random()*6.3
+        for j in range(6 if k%3 else 4):
+            t=(j/5-.5)*1.5; r=(20-abs(t)*13)*R.uniform(.72,1.18); x=cx+np.cos(an)*t*34+R.normal(0,5); y=cy+np.sin(an)*t*34+R.normal(0,5); q+=np.exp(-((xx-x)**2+(yy-y)**2)/(2*(r*.62)**2))
+        q+=.16*fbm(H_,W_,18,5,.6)*(q>.08); own=(abs(xx-cx)<N*.48)&(abs(yy-cy)<N*.48); m=np.maximum(m,np.clip((q-.40)*7,0,1)*own)
+    h=fbm(H_,W_,16,6,.62); c=shade(m,h*.8,1.); yy=np.arange(H_)[:,None,None]
+    d=D(m>.5); body=1-np.exp(-d/11.); z=G(body*26+h*2.6*np.clip(d/8,0,1),.8); gy,gx=np.gradient(z); n=np.dstack([-gx,-gy,np.full_like(z,1.25)]); n/=np.linalg.norm(n,axis=2,keepdims=True); L=np.array([-.35,-.72,.60]); L/=np.linalg.norm(L); Hf=L+np.array([0,0,1]); Hf/=np.linalg.norm(Hf); df=np.clip((n*L).sum(2),0,1)**1.2; sp=np.clip((n*Hf).sum(2),0,1)**42
+    c=np.array([.060,.037,.022])*(1+.25*h[...,None])*(.20+1.5*df[...,None]*np.array([1.,.94,.84])+.35*np.clip(-n[...,1],0,1)[...,None]*np.array([.7,.85,1.]))+sp[...,None]*.42*np.array([.9,.96,1.]); save(np.clip(c,0,1)**(1/2.2),np.clip(m*1.2-.1,0,1),'clods.webp',88)
+clods()
 # ground with tread pressed in: a track the rolling tire leaves behind
 H=300; h=fbm(H,W,40,7,.6); y=(np.arange(H)[:,None]-H/2)/H*2; x=np.arange(W)[None]; lug=np.zeros((H,W)); P=64
 for r,off,w in((-.52,0,.26),(-.17,.5,.15),(.17,0,.15),(.52,.5,.26)):
