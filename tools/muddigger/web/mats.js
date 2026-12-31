@@ -1,6 +1,6 @@
 /* Surfaces and materials. Grown out of tools/monroe/showroom/scene.js: many materials, few shader programs, grain that fades with distance. */
 import * as THREE from 'three';
-import {breathe} from '../../monroe/showroom/smooth.js';
+import {breathe} from './pace.js';
 const V3=THREE.Vector3,C=(v,a=0,b=1)=>v<a?a:v>b?b:v,SM=(a,b,x)=>{x=C((x-a)/(b-a));return x*x*(3-2*x)},RAD=Math.PI/180;
 /* true only where a graphics chip does the work. drawn by the processor alone this would crawl, so those computers get the pictures instead (window.MD3D=1 forces it, for tests) */
 let SUP=null;export function supported(){if(SUP!==null)return SUP;try{const c=document.createElement('canvas'),force=window.MD3D===1||location.hash==='#md3d',g=c.getContext('webgl2',{failIfMajorPerformanceCaveat:!force});if(!g)return SUP=false;const i=g.getExtension('WEBGL_debug_renderer_info'),n=String(g.getParameter(i?i.UNMASKED_RENDERER_WEBGL:g.RENDERER)),x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();return SUP=force||!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n)}catch(e){return SUP=false}}

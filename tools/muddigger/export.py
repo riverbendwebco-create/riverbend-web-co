@@ -2,17 +2,24 @@
 python export.py OUT set [atlas size] [bake samples]      sets: core (truck and running gear) | sus (stock and lifted suspension) | acc (bolt on parts) | whl (wheels and tires)
 Each part is its own named object, joined by material. UV 0 = meters, UV 1 = baked soft shadow."""
 import sys,os,re,math
-AOUT,AWHAT=sys.argv[1:3]; ASZ=int(sys.argv[3]) if len(sys.argv)>3 else 2048; ASP=int(sys.argv[4]) if len(sys.argv)>4 else 48; sys.argv=['x','x','s','0','0']
+AOUT,AWHAT=sys.argv[1:3]; BR_=AWHAT[2:] if AWHAT[:2]=='b-' else 'ford'; ASZ=int(sys.argv[3]) if len(sys.argv)>3 else 2048; ASP=int(sys.argv[4]) if len(sys.argv)>4 else 48; sys.argv=['x','x','s','0','0']
 RG='/home/claude/riverbend-web-co/tools/muddigger/'
 for f in ('rig.py','body.py','wheels.py'): exec(compile(open(RG+f).read(),f,'exec'))
 OUT,WHAT,SZ,SP=AOUT,AWHAT,ASZ,ASP
 import bpy,bmesh
 import numpy as np
 from mathutils import Vector
-SETS=dict(core=['cab','hood','face','bed','gate','bumpS','bumpR','marks','frame','engine','axf','axr','steer','drag','stab','sway','shaft','shaftf','leafL','leafR','banner'],
- sus=[n for n in G if re.match('(coil|sh[SN]|arm|line|tb[SN]|rs[SN])',n)],acc=['bumpN','bull','bar','pods','rock','flare','step','trL','trR','trbL','trbR','blkL','blkR','tipS','tipN'],whl=['tM','tT','tS','w1','w2','w3','w4','wS'])
+BODY=['cab','hood','face','bed','gate','bumpR','frame','engine']
+SETS=dict(core=['axf','axr','steer','drag','stab','sway','shaftf','leafL','leafR'],
+ sus=[n for n in G if re.match('(coil|sh[SN]|arm|line|tb[SN]|rs[SN])',n)],acc=['bumpN','bull','bar','pods','rock','step','trL','trR','trbL','trbR','blkL','blkR','tipS','tipN'],whl=['tM','tT','tS','w1','w2','w3','w4','w5','wS'])
+for b_ in BRANDS: SETS['b-'+b_]=BODY+['grS','grN','bumpS','marks','banner','flare','shaft']
+TRUCK=WHAT[:2]=='b-'
 want=[n for n in SETS[WHAT] if n in G and G[n].children]; FAM={}
-def fam(n): return 'core' if WHAT=='core' else ('S' if re.match('(coil|sh|arm|line|tb|rs)S',n) else 'N') if WHAT=='sus' else n
+def fam(n): return ('N' if n in('grN','flare','banner') else 'core') if TRUCK else 'core' if WHAT=='core' else ('S' if re.match('(coil|sh|arm|line|tb|rs)S',n) else 'N') if WHAT=='sus' else n
+# the rear axle of each truck sits where that truck wants it: stretch the chassis between cab and axle
+def stretch(me):
+    if not DX: return
+    for v in me.vertices: x=v.co.x; v.co.x=x-DX*min(1,max(0,(-2.0-x)/1.0))
 for n in want: FAM.setdefault(fam(n),[]).append(n)
 bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); new=[]
 from mathutils.bvhtree import BVHTree
@@ -39,7 +46,7 @@ def face_out_(ms):
 for n in want:
     by={}
     for o in G[n].children:
-        me=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world)
+        me=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world); stretch(me) if TRUCK and n in('frame','engine','shaft') else None
         if o.data.get('exact'): me['exact']=1
         k=o.data.materials[0].name if o.data.materials else 'grey'
         pass
@@ -55,6 +62,13 @@ for n in want:
             q=bpy.data.objects.new('q',me); S.collection.objects.link(q); obs.append(q); q.data.materials.clear(); q.data.materials.append(bpy.data.materials[m])
         with bpy.context.temp_override(active_object=obs[0],selected_objects=obs,selected_editable_objects=obs): bpy.ops.object.join()
         o=obs[0]; o.name=f'{n}__{m}'; new.append((n,o))
+if TRUCK: # everything that never moves on its own becomes one part, one mesh per material
+    by={}; rest=[]
+    for n,o in new: (by.setdefault(o.name.split('__')[1].split('.')[0],[]) if n in BODY else rest).append(o if n in BODY else (n,o))
+    new=rest
+    for m,obs in by.items():
+        with bpy.context.temp_override(active_object=obs[0],selected_objects=obs,selected_editable_objects=obs): bpy.ops.object.join() if len(obs)>1 else None
+        o=obs[0]; o.name=f'body__{m}'; new.append(('body',o))
 for o in list(S.objects):
     if o not in [q for _,q in new]: bpy.data.objects.remove(o)
 tri=0
