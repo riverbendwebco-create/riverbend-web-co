@@ -361,3 +361,4 @@ table{border-collapse:collapse;width:100%;font-size:16px;margin-top:14px}td,th{t
 #stageB .still{-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent)}
 @media(min-aspect-ratio:86/100){.hero .pic{width:112%;height:112%;left:-12%;top:-9%;max-width:none}.hero .tx{width:min(44vw,680px)}}
 .hero picture.pic,.hero picture{position:static}
+.ba{padding-bottom:clamp(150px,20vw,290px)}
