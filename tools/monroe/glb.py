@@ -17,18 +17,11 @@ rep("box(-2.36,-2.92,-.52,-.92,.46,.78,PLAST,.03);","use('batt'); box(-2.36,-2.9
 rep("    use('doors')\n    def drs(s):\n","    def drs(s):\n        use('doorsL' if s>0 else 'doorsR')\n")
 rep("    for s in(-1,1):\n        box(-2.46,-3.38,s*.66","    for s in(-1,1):\n        use('boxL' if s>0 else 'boxR')\n        box(-2.46,-3.38,s*.66")
 rep("    def tb(s):\n","    def tb(s):\n        use('boxL' if s>0 else 'boxR')\n"); rep("mir(tb); fenders()","mir(tb); use('fend'); fenders()")
+if WHAT=='s':
+    i=src.index("if KIND=='s':\n    subframe()"); j=src.index("if KIND=='p':\n    subframe()"); src=src[:i]+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'service.py')).read()+src[j:]
 a=src.index('# ---------- the hall'); b=src.index('# cuts are made for good'); c=src.index('# ---------- how it comes apart')
 exec(compile(src[:a]+src[b:c],'truck','exec'))
 # ---------- extra detail that only the close-up 3D needs (seen on Monroe's own product photos: grab handles, round lamps, deck rails, rack slats)
-if WHAT=='s':
-    use('body')
-    for q in (-1,1):
-        tube([(-5.66,q*.775,1.28),(-5.735,q*.775,1.30),(-5.745,q*.775,1.44),(-5.735,q*.775,1.57),(-5.66,q*.775,1.59)],.013,BLACK,10,8)
-        lathe([(.072,0),(.072,-.012),(.058,-.018),(.058,-.010),(0,-.014)],(-5.66,q*.94,1.30),'x',CHR,36); lathe([(.056,0),(.056,-.014),(.03,-.022),(0,-.024)],(-5.662,q*.94,1.30),'x',TAIL,32)
-        lathe([(.045,0),(.045,-.012),(0,-.016)],(-5.66,q*.94,1.12),'x',LED,28)
-        for x in (-2.36,-5.60): box(x-.02,x+.02,q*1.06,q*1.10,1.655,1.69,BLACK,.006)
-    box(-5.655,-5.70,-.68,.68,1.27,1.30,PAINT,.006); box(-5.655,-5.685,-.09,.09,1.17,1.235,BLACK,.012); box(-5.68,-5.70,-.06,.06,1.185,1.212,CHR,.006)
-    for z in (1.08,1.13): box(-5.655,-5.672,-.64,.64,z-.008,z+.008,PAINT,.005)
 if WHAT=='t':
     use('body')
     for q in (-1,1):
@@ -51,6 +44,8 @@ import bpy,bmesh
 from mathutils import Vector
 BASE={'wf','wfr','wr','wrr','chassis','engine','drive','tank','batt','cab','hood','bumper'}
 want=[n for n in G if (n in BASE)==(WHAT=='base') and G[n].children]
+FAM={}
+for n in want: FAM.setdefault(n.split('-')[0],[]).append(n)
 bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); new=[]
 from mathutils.bvhtree import BVHTree
 import random as rn
@@ -107,9 +102,13 @@ for m in bpy.data.materials:
     t=m.node_tree; x=t.nodes.new('ShaderNodeTexImage'); x.image=im; t.nodes.active=x
 S.render.engine='CYCLES'; cy=S.cycles; cy.device='CPU'; cy.samples=SP; S.render.bake.margin=3; S.render.bake.use_clear=False
 S.world=bpy.data.worlds.new('w'); S.world.light_settings.distance=.55
-for n in want:
-    for q,o in new: o.hide_render=q!=n; o.select_set(q==n)
-    bpy.context.view_layer.objects.active=[o for q,o in new if q==n][0]; bpy.ops.object.bake(type='AO'); print('bake',n,flush=True)
+for n in FAM: # one joined copy per family: far quicker than baking a hundred small pieces one by one
+    cp=[]
+    for q,o in new:
+        o.hide_render=True; o.select_set(False)
+        if q.split('-')[0]==n: c=o.copy(); c.data=o.data.copy(); c.data.uv_layers['AO'].active=True; c.data.uv_layers['AO'].active_render=True; S.collection.objects.link(c); c.hide_render=False; cp.append(c)
+    with bpy.context.temp_override(active_object=cp[0],selected_objects=cp,selected_editable_objects=cp): bpy.ops.object.join()
+    bpy.context.view_layer.update(); bpy.ops.object.select_all(action='DESELECT'); cp[0].select_set(True); bpy.context.view_layer.objects.active=cp[0]; bpy.ops.object.bake(type='AO'); bpy.data.objects.remove(cp[0]); print('bake',n,flush=True)
 im.filepath_raw=f'{OUT}/{WHAT}_ao.png'; im.file_format='PNG'; im.save()
 # export: plain named materials (the viewer dresses them), z up turned to y up by the exporter
 for m in bpy.data.materials:

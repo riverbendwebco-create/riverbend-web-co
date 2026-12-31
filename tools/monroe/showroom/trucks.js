@@ -23,10 +23,11 @@ export const TRUCKS={
   hyd:{n:'Hydraulics',t:'Tank, valves and hoses that move the hoist and the plow.',move:[-.05,0,.44,.22,.76]},
   mount:{n:'Plow mount',t:'Holds the plow to the frame and carries the plow lights.',move:[1.0,0,0,.06,.62]},
   plow:{n:'Snowplow',t:'Clears the road ahead.',move:[1.75,0,0,0,.66]}}},
- s:{key:'s',short:'Service',name:'Service body',series:'S-Series',start:[-140,12],order:['rack','light','body','doors','sub','cab','hood','engine','chassis','drive','tank','batt','wheels','bumper'],parts:{
+ s:{key:'s',short:'Service',name:'Service body',series:'S-Series',start:[-140,12],order:['rack','light','body','doors','rear','sub','cab','hood','engine','chassis','drive','tank','batt','wheels','bumper'],parts:{
   sub:{n:'Subframe',t:'Joins the service body to the truck frame.',move:[-.10,0,.50,.22,.8]},
-  body:{n:'Service body',t:'A rolling shop with a tread plate floor and a tailgate.',move:[-.80,0,1.56,.10,.86]},
+  body:{n:'Service body',t:'A rolling shop: shelves and compartments down both sides, a tread plate floor and a tailgate.',move:[-.80,0,1.56,.10,.86]},
   doorsL:{n:'Compartment doors',t:'Tools and parts, each behind its own latched door.',g:'doors',move:[-.80,.55,1.56,.10,.95]},doorsR:{n:'Compartment doors',t:'Tools and parts, each behind its own latched door.',g:'doors',move:[-.80,-.55,1.56,.10,.95]},
+  rear:{n:'Rear bumper',t:'A step for the crew, with the hitch receiver below.',move:[-1.15,0,0,.14,.70]},
   rack:{n:'Ladder rack',t:'Carries long material over the cab.',move:[-.60,0,2.10,.05,.90]},
   light:{n:'Work lights',t:'Light the job after dark.',move:[-.60,0,2.42,.04,.92]}}},
  p:{key:'p',short:'Platform',name:'Platform body',series:'P-Series',start:[-40,14],order:['light','head','body','boxes','sub','cab','hood','engine','chassis','drive','tank','batt','wheels','bumper'],parts:{

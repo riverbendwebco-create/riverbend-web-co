@@ -1,7 +1,7 @@
 /* The genuine 3D viewer: real geometry (tools/monroe/glb.py), one renderer, one model at a time, nothing drawn unless something changed. */
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {raw} from './parts.js';
 import {BASE,TRUCKS} from './trucks.js';
 export {BASE,TRUCKS};
 const V3=THREE.Vector3,C=(v,a=0,b=1)=>v<a?a:v>b?b:v,SM=(a,b,x)=>{x=C((x-a)/(b-a));return x*x*(3-2*x)},RAD=Math.PI/180;
@@ -12,6 +12,15 @@ function heightTex(n,fn,k,rep){const h=new Float32Array(n*n);for(let y=0;y<n;y++
 function noise(n,fx,fy,seed){const G=[],r=i=>{const s=Math.sin(i*127.1+seed*311.7)*43758.5453;return s-Math.floor(s)};for(let i=0;i<fx*fy;i++)G.push(r(i));return(u,v)=>{const x=u*fx,y=v*fy,i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,s=a*a*(3-2*a),t=b*b*(3-2*b),g=(p,q)=>G[((q+fy)%fy)*fx+(p+fx)%fx];return (g(i,j)*(1-s)+g(i+1,j)*s)*(1-t)+(g(i,j+1)*(1-s)+g(i+1,j+1)*s)*t}}
 function greyTex(n,fn,rep,srgb){const d=new Uint8Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=fn(x/n,y/n),i=(y*n+x)*4;if(Array.isArray(c)){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2]}else d[i]=d[i+1]=d[i+2]=C(c)*255;d[i+3]=255}const t=new THREE.DataTexture(d,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t}
 
+let SF=null;export function surfaces(){return SF||(SF={plate:heightTex(256,(u,v)=>{let h=0;for(let i=-1;i<=2;i++)for(let j=-1;j<=2;j++){const p=u*2-i,q=v*2-j,s=((i+j)&1)?1:-1,a=(p*.7071+s*q*.7071),b=(p*.7071-s*q*.7071)*3.9,r=Math.hypot(a*1.12,b*.92);h=Math.max(h,1-SM(.36,.50,r))}return h},2.6,9*16),brush:greyTex(256,(()=>{const n=noise(256,3,190,2),m=noise(256,6,90,9);return(u,v)=>.62+.30*(n(u,v)*.7+m(u,v)*.3)})(),[1.1*16,1.1*16]),
+   wood:greyTex(256,(()=>{const n=noise(256,3,60,12),m=noise(256,8,130,4),k=noise(256,2,5,7);return(u,v)=>{const g=n(u,v)*.55+m(u,v)*.25+k(u,v)*.35;return[92+70*g,58+46*g,32+26*g]}})(),[.8*16,1.6*16],true)})}
+export function paints(s,ao){const P=(o)=>new THREE.MeshPhysicalMaterial({side:THREE.DoubleSide,...o}),M={
+  paint:P({color:0xcfd3d7,roughness:.36,clearcoat:1,clearcoatRoughness:.045}),glass:P({color:0x070b0d,roughness:.05,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.35}),black:P({color:0x141517,roughness:.42,clearcoat:.25}),plastic:P({color:0x1b1c1e,roughness:.74}),frame:P({color:0x1a1c1f,roughness:.46,metalness:.35}),rubber:P({color:0x131313,roughness:.92}),
+  chrome:P({color:0xf3f5f7,roughness:.07,metalness:1}),alu:P({color:0xc3c7cc,roughness:.46,metalness:1,roughnessMap:s.brush}),steel:P({color:0x8b9097,roughness:.42,metalness:1}),red:P({color:0xb00d18,roughness:.32,clearcoat:.9,clearcoatRoughness:.06}),yellow:P({color:0xe79a08,roughness:.36,clearcoat:.7,clearcoatRoughness:.08}),bodyblack:P({color:0x121417,roughness:.38,metalness:.25,clearcoat:1,clearcoatRoughness:.07}),grey:P({color:0x565a60,roughness:.5,metalness:.55}),hose:P({color:0x101011,roughness:.55}),
+  led:P({color:0xffffff,emissive:0xdfeaff,emissiveIntensity:1.7,roughness:.3}),leds:P({color:0xffffff,emissive:0xe8f0ff,emissiveIntensity:2.6,roughness:.3}),amber:P({color:0xff8a1a,emissive:0xff6a00,emissiveIntensity:1.25,roughness:.25,clearcoat:.6}),tail:P({color:0xb00608,emissive:0xff0a08,emissiveIntensity:.75,roughness:.2,clearcoat:1}),
+  plate:P({color:0xc9cdd2,roughness:.34,metalness:1,normalMap:s.plate,normalScale:new THREE.Vector2(.9,.9)}),wood:P({map:s.wood,roughness:.55,clearcoat:.25,clearcoatRoughness:.35})};
+  for(const n in M){const m=M[n];m.name=n;m.aoMap=ao;m.aoMapIntensity=1;if(n==='rubber'||n==='plastic')m.envMapIntensity=.7}
+ return M}
 export class Viewer{
  constructor(canvas,o){
   this.o=o;this.cv=canvas;this.calm=!!o.calm;this.k=null;this.amt=0;this.goal=0;this.sel=null;this.hov=null;this.on=false;this.dirty=true;this.cache={};this.q=0;this.slow=0;this.fx=0;this.idle=!this.calm;
@@ -19,7 +28,7 @@ export class Viewer{
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.dead=true;o.lost&&o.lost()});
   this.sc=new THREE.Scene();this.cam=new THREE.PerspectiveCamera(30,1,.1,120);
   this.view={az:-42,el:11,zoom:1,az_:-42,el_:11,zoom_:1,tg:new V3(-2,1.1,0),tg_:new V3(-2,1.1,0),d:14};this.vel={az:0,el:0};
-  this.world();this.gl=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);this.ray=new THREE.Raycaster();this.post();this.tick=this.tick.bind(this)}
+  this.world();this.ray=new THREE.Raycaster();this.post();this.tick=this.tick.bind(this)}
  world(){const R=this.R,sc=this.sc;
   /* the room the metal reflects */
   {const es=new THREE.Scene(),q=(w,h,c,k,x,y,z,rx,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);es.add(m)};
@@ -48,19 +57,12 @@ export class Viewer{
   this.cb=new THREE.ShaderMaterial({uniforms:{t:{value:null},h:{value:new THREE.Vector2()}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D t;uniform vec2 h;varying vec2 v;void main(){float s=0.,w=0.;for(int i=-7;i<=7;i++){float k=exp(-float(i*i)/22.);s+=texture2D(t,v+h*float(i)).r*k;w+=k;}gl_FragColor=vec4(s/w,0.,0.,1.);}',depthTest:false});
   this.qs=new THREE.Scene();this.qm=new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.cb);this.qm.frustumCulled=false;this.qs.add(this.qm);this.qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
   const cp=this.cp=new THREE.Mesh(new THREE.PlaneGeometry(12.8,12.8),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:this.ct[0].texture}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 v;void main(){gl_FragColor=vec4(.002,.002,.003,min(.94,texture2D(t,v).r*1.35));}'}));cp.rotation.x=-Math.PI/2;cp.position.set(-2,.007,0);cp.renderOrder=4;sc.add(cp);
-  this.surf={plate:heightTex(256,(u,v)=>{let h=0;for(let i=-1;i<=2;i++)for(let j=-1;j<=2;j++){const p=u*2-i,q=v*2-j,s=((i+j)&1)?1:-1,a=(p*.7071+s*q*.7071),b=(p*.7071-s*q*.7071)*3.9,r=Math.hypot(a*1.12,b*.92);h=Math.max(h,1-SM(.36,.50,r))}return h},2.6,9*16),brush:greyTex(256,(()=>{const n=noise(256,3,190,2),m=noise(256,6,90,9);return(u,v)=>.62+.30*(n(u,v)*.7+m(u,v)*.3)})(),[1.1*16,1.1*16]),
-   wood:greyTex(256,(()=>{const n=noise(256,3,60,12),m=noise(256,8,130,4),k=noise(256,2,5,7);return(u,v)=>{const g=n(u,v)*.55+m(u,v)*.25+k(u,v)*.35;return[92+70*g,58+46*g,32+26*g]}})(),[.8*16,1.6*16],true)}}
- mats(ao){ao.channel=1;ao.flipY=false;const P=(o)=>new THREE.MeshPhysicalMaterial({side:THREE.DoubleSide,...o}),s=this.surf,M={
-  paint:P({color:0xcfd3d7,roughness:.36,clearcoat:1,clearcoatRoughness:.045}),glass:P({color:0x070b0d,roughness:.05,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.35}),black:P({color:0x141517,roughness:.42,clearcoat:.25}),plastic:P({color:0x1b1c1e,roughness:.74}),frame:P({color:0x1a1c1f,roughness:.46,metalness:.35}),rubber:P({color:0x131313,roughness:.92}),
-  chrome:P({color:0xf3f5f7,roughness:.07,metalness:1}),alu:P({color:0xc3c7cc,roughness:.46,metalness:1,roughnessMap:s.brush}),steel:P({color:0x8b9097,roughness:.42,metalness:1}),red:P({color:0xb00d18,roughness:.32,clearcoat:.9,clearcoatRoughness:.06}),yellow:P({color:0xe79a08,roughness:.36,clearcoat:.7,clearcoatRoughness:.08}),bodyblack:P({color:0x121417,roughness:.38,metalness:.25,clearcoat:1,clearcoatRoughness:.07}),grey:P({color:0x565a60,roughness:.5,metalness:.55}),hose:P({color:0x101011,roughness:.55}),
-  led:P({color:0xffffff,emissive:0xdfeaff,emissiveIntensity:1.7,roughness:.3}),leds:P({color:0xffffff,emissive:0xe8f0ff,emissiveIntensity:2.6,roughness:.3}),amber:P({color:0xff8a1a,emissive:0xff6a00,emissiveIntensity:1.25,roughness:.25,clearcoat:.6}),tail:P({color:0xb00608,emissive:0xff0a08,emissiveIntensity:.75,roughness:.2,clearcoat:1}),
-  plate:P({color:0xc9cdd2,roughness:.34,metalness:1,normalMap:s.plate,normalScale:new THREE.Vector2(.9,.9)}),wood:P({map:s.wood,roughness:.55,clearcoat:.25,clearcoatRoughness:.35})};
-  for(const n in M){const m=M[n];m.name=n;m.aoMap=ao;m.aoMapIntensity=1;if(n==='rubber'||n==='plastic')m.envMapIntensity=.7}
+  this.surf=surfaces()}
+ mats(ao){const M=paints(this.surf,ao);
   const set={n:M,hi:{},dim:{}};for(const n in M){const h=set.hi[n]=M[n].clone();h.onBeforeCompile=s=>{s.uniforms.rimK=this.rimK;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float rimK;').replace('#include <opaque_fragment>','float rf=pow(1.-saturate(dot(normalize(vViewPosition),normal)),2.2);outgoingLight+=vec3(1.,.07,.06)*(rf*.7+.012)*rimK;\n#include <opaque_fragment>')};const d=set.dim[n]=M[n].clone();d.onBeforeCompile=s=>{s.uniforms.dimK=this.dimK;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float dimK;').replace('#include <opaque_fragment>','outgoingLight*=dimK;\n#include <opaque_fragment>')}}
   return set}
  rimK={value:0};dimK={value:1};
- async file(n){if(this.cache[n])return this.cache[n];const B=this.o.base,V=this.o.ver||'';return this.cache[n]=(async()=>{const [g,ao]=await Promise.all([this.gl.loadAsync(B+n+'.glb'+V),new THREE.TextureLoader().loadAsync(B+n+'_ao.webp'+V)]);ao.anisotropy=4;const S=this.mats(ao),P={};
-   g.scene.updateMatrixWorld(true);g.scene.traverse(m=>{if(!m.isMesh)return;let nm=m.name.includes('__')?m.name:(m.parent&&m.parent.name)||'';const [p,mt]=nm.replace(/[._]\d+$/,'').split('__');const q=P[p]||(P[p]={id:p,list:[]});for(const a of['position','normal']){const A=m.geometry.attributes[a],f=new Float32Array(A.count*3);for(let i=0;i<A.count;i++){f[i*3]=A.getX(i);f[i*3+1]=A.getY(i);f[i*3+2]=A.getZ(i)}m.geometry.setAttribute(a,new THREE.BufferAttribute(f,3))}m.geometry.applyMatrix4(m.matrixWorld);q.list.push([m.geometry,mt])});
+ async file(n){if(this.cache[n])return this.cache[n];return this.cache[n]=(async()=>{const F=await raw(this.o,n),S=this.mats(F.ao),P={},J={};for(const id in F.pieces){const b=id.split('-')[0];J[b]=J[b]||{};for(const [g,mt] of F.pieces[id])(J[b][mt]=J[b][mt]||[]).push(g)}for(const b in J){P[b]={id:b,list:[]};for(const mt in J[b])P[b].list.push([J[b][mt].length>1?mergeGeometries(J[b][mt]):J[b][mt][0],mt])}
    for(const id in P){const p=P[id];p.set=S;p.g=new THREE.Group();p.r=new THREE.Group();p.box=new THREE.Box3();p.meshes=[];for(const [ge,mt] of p.list){ge.computeBoundingBox();ge.computeBoundingSphere();p.box.union(ge.boundingBox);const m=new THREE.Mesh(ge,S.n[mt]||S.n.grey);m.castShadow=true;m.receiveShadow=true;m.userData={p:id,mt:S.n[mt]?mt:'grey'};p.g.add(m);const r=new THREE.Mesh(ge,m.material);r.userData=m.userData;p.r.add(r);p.meshes.push(m,r)}}return P})().catch(e=>{delete this.cache[n];throw e})}
  async load(k){await Promise.all([this.file('base'),this.file(k)])}
  async show(k,o={}){const my=this.want=k;const [b,t]=await Promise.all([this.file('base'),this.file(k)]);if(this.want!==my||this.dead)return false;

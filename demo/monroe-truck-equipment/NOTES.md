@@ -28,16 +28,18 @@ Every photo is used once, except the Z-DumpPRO studio render, which is both the 
 ## Pages
 Home (hero, statement, commercial explorer, municipal, explore links, resources) plus one page per tab: /capabilities/, /company/ (heritage and brands), /locations/, /careers/, /news/. All share style.css, site.js and motion.js (the scripts skip anything a page does not have). Subpages use a solid header; the intro curtain is home only.
 
-## The trucks and the shop walk (Dec 30, 2026)
-- `shop.js` is plain 2D canvas and CSS and draws nothing while it is off screen.
-- The trucks are an original model of a generic medium duty chassis cab with four bodies (`tools/monroe/truck.py`, Blender). The shop is `tools/monroe/shop.py`. `tools/monroe/pack.py` packs the frames, the character drawing and the shop layers into `img/rig/`.
-- **They are illustrations, labeled on screen.** Not a Monroe drawing, product or facility. No dimensions, ratings or model names are attached to them. Part descriptions are plain words written here: have Monroe read them (list in `tools/monroe/showroom/trucks.js`).
-- The word MONROE on the model is set in a plain typeface, not the logo artwork.
-- Removed from the home page: the logo curtain and the old hero photo (it is still the D-Series photo further down).
+## Walk the floor: the build (Dec 30, 2026)
+- One service truck goes together piece by piece as the page scrolls, the shop door opens and the truck drives out. Scrolling back runs it backwards. Everything is a function of one number, 0 to 1: `tools/monroe/showroom/floor.js` (class Floor, bundled into `show/viewer3d.js` by `build.sh`). The page side is in `show/show.js`, styles `.wf` in `show/show.css`.
+- The truck is the same model file as the Service body in the 3D viewer (`tools/monroe/service.py`, `glb.py`). `parts.js` shares the pieces between both.
+- The hall is an original Blender scene (`tools/monroe/floor.py`), rendered with the door shut plus a daylight layer, packed by `floorpack.py` into `show/floor/` and laid back onto simple 3D copies of its walls and posts. It is not a Monroe facility and the page says so.
+- Without WebGL, or with reduced motion, the section shows six still pictures from `show/build/` instead.
+- Do not reuse the class name `fl` for a section: the footer links use it, and that clash once made the footer thousands of pixels tall.
+- Gallery: 20 photos linked from Monroe and Aebi Schmidt's own websites. Ask Monroe before using them on a real site. Left out: a crane truck photo with Altec markings, and photos with no official source found.
+- The truck drawings are an original model of a generic medium duty chassis cab with four bodies (`tools/monroe/truck.py`, Blender).
 
 ## Showroom (Dec 30, 2026)
 - `index.html` is written by `python3 tools/monroe/showroom/page.py live` from `tools/monroe/showroom/page.html`. `page.py preview` writes the same page to `preview/` for checking first. Edit page.html, not the output.
-- Section order: lit sign hero, shop walk, four-body accordion, 3D viewer, close-ups, spiral gallery, municipal, company facts, links. Styles `show/show.css`, behaviour `show/show.js`.
+- Section order: lit sign hero, walk the floor build, four-body accordion, 3D viewer, close-ups, spiral gallery, municipal, company facts, links. Styles `show/show.css`, behaviour `show/show.js`.
 - Hero: `show/hero/` pictures come from `tools/monroe/hero.py`; the sign's place in the picture is printed by that script and used in show.css. The dust forms `img/logos/aebi-schmidt-group-color.svg` (read pixel by pixel, never redrawn), then the file itself is shown. Once per visit.
 - 3D viewer: `show/viewer3d.js` is bundled by `tools/monroe/showroom/build.sh` from `scene.js` (engine) and `trucks.js` (part names, plain descriptions, how each part moves). Models: `tools/monroe/glb.py` builds real geometry with baked soft shadows from truck.py, `pack.mjs` shrinks them into `show/m/` (base = cab and chassis, shared; d s p t = the body). To add a body: a KIND in truck.py, an entry in trucks.js, a tab in page.html.
 - One truck is loaded at a time, nothing is drawn off screen or when nothing moves, and picture sharpness drops by itself on slow devices. Without WebGL the viewer shows `show/still/` pictures of the same models with the same part list.
