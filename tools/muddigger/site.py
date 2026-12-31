@@ -1,6 +1,6 @@
 """Writes the Mud Digger demo pages. python3 tools/muddigger/site.py   (never edit the html files in demo/mud-digger-offroad by hand)"""
 import json,os
-O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../demo/mud-digger-offroad/'); VER='?v=2'
+O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../demo/mud-digger-offroad/'); VER='?v=3'
 TEL='<a href="tel:+19109159436">910-915-9436</a>'; MAP='https://www.google.com/maps/search/?api=1&query=Mud+Digger+Off-Road+Suspensions+7581+New+Bern+Hwy+Maysville+NC+28555'
 PRE={'home':'<link rel="preload" as="image" href="v/hero-w-0.webp" media="(min-aspect-ratio:86/100)" fetchpriority="high"><link rel="preload" as="image" href="v/hero-t-0.webp" media="(max-aspect-ratio:86/100)" fetchpriority="high">','shop':f'<link rel="preload" as="fetch" crossorigin href="@data/products.json{VER}">'}
 def btn(t,h=None,c='',x=''): return f'<a class="btn {c}" href="{h}"{x}>{t}</a>' if h else f'<button class="btn {c}" type="button"{x}>{t}</button>'

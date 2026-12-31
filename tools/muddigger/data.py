@@ -61,6 +61,7 @@ for s in O:
     if f: o['f']=f
     if s in VAR: o['v']=VAR[s]
     out.append(o)
+out.sort(key=lambda o:(o['s'][:8]!='the-goat',['parts','install','wheels','side'].index(o['k'])))
 R='/home/claude/riverbend-web-co/demo/mud-digger-offroad/data/'
 import os; os.makedirs(R,exist_ok=True); json.dump(out,open(R+'products.json','w'),separators=(',',':'),ensure_ascii=False)
 print(len(out),os.path.getsize(R+'products.json'))
