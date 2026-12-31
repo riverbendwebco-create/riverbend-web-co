@@ -132,6 +132,7 @@ function build(d){
   if(/wausau/i.test(String(C.name||''))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/home-design-construction/'); return; }
   if(/backwater\s*hat/i.test(String(C.name||''))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/backwater/'); return; }
   if(/^everest\s+nutrition\b/i.test(String(C.name||'').trim())&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/everest-nutrition/'); return; }
+  if(/^mud\s*digger/i.test(String(C.name||'').trim())&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/mud-digger-offroad/'); return; }
   if(/^seffrood/i.test(String(C.name||'').trim())&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/seffroods-show-pigs/'); return; }
   if(/^t\s*(&|&amp;|and)\s*d\W{0,2}s\s+elite\b/i.test(String(C.name||'').trim())&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/tds-elite-window-cleaning/'); return; }
   if(/^(the\s+)?vault\b/i.test(String(C.name||'').trim())&&/south\s+wayne|53587/i.test(String(C.city||'')+' '+String(C.addr||''))&&new URLSearchParams(location.search).get('view')!=='classic'){ location.replace('/demo/the-vault/'); return; }
