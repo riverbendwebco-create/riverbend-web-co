@@ -10,15 +10,8 @@ def rep(a,b,n=1):
     global src
     assert a in src,a[:60]; src=src.replace(a,b,n)
 # finer parts than the pictures needed
-rep("# engine and transmission between the rails\n","use('engine')\n")
-rep("rod((-1.20,0,.82),(-2.6,0,.74)","use('drive')\nrod((-1.20,0,.82),(-2.6,0,.74)")
-rep("o=box(-2.32,-3.42,.52,.94,.44,.78,PLAST,.07,5);","use('tank'); o=box(-2.32,-3.42,.52,.94,.44,.78,PLAST,.07,5);")
-rep("box(-2.36,-2.92,-.52,-.92,.46,.78,PLAST,.03);","use('batt'); box(-2.36,-2.92,-.52,-.92,.46,.78,PLAST,.03);")
-rep("    use('doors')\n    def drs(s):\n","    def drs(s):\n        use('doorsL' if s>0 else 'doorsR')\n")
 rep("    for s in(-1,1):\n        box(-2.46,-3.38,s*.66","    for s in(-1,1):\n        use('boxL' if s>0 else 'boxR')\n        box(-2.46,-3.38,s*.66")
 rep("    def tb(s):\n","    def tb(s):\n        use('boxL' if s>0 else 'boxR')\n"); rep("mir(tb); fenders()","mir(tb); use('fend'); fenders()")
-if WHAT=='s':
-    i=src.index("if KIND=='s':\n    subframe()"); j=src.index("if KIND=='p':\n    subframe()"); src=src[:i]+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'service.py')).read()+src[j:]
 a=src.index('# ---------- the hall'); b=src.index('# cuts are made for good'); c=src.index('# ---------- how it comes apart')
 exec(compile(src[:a]+src[b:c],'truck','exec'))
 # ---------- extra detail that only the close-up 3D needs (seen on Monroe's own product photos: grab handles, round lamps, deck rails, rack slats)
@@ -41,6 +34,7 @@ if WHAT=='d':
     for q in (-1,1):
         box(-5.70,-5.80,q*1.0,q*1.06,1.84,1.92,BLACK,.012); tube([(-5.80,q*.98,1.86),(-5.84,q*.97,1.70),(-5.82,q*.99,1.50),(-5.80,q*.97,1.30)],.010,CHR,8,8); lathe([(.034,0),(.034,-.012),(0,-.016)],(-5.80,q*.90,1.20),'x',TAIL,24)
 import bpy,bmesh
+import numpy as np
 from mathutils import Vector
 BASE={'wf','wfr','wr','wrr','chassis','engine','drive','tank','batt','cab','hood','bumper'}
 want=[n for n in G if (n in BASE)==(WHAT=='base') and G[n].children]
@@ -50,6 +44,10 @@ bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); new=[
 from mathutils.bvhtree import BVHTree
 import random as rn
 def face_out(ms):
+    ms=[m for m in ms if not m.get('exact')]
+    if not ms: return
+    face_out_(ms)
+def face_out_(ms):
     """closed shapes: normals outward. Open sheets: toward the side with more room, so the baked shadow lands on the side people see"""
     V=[];F=[];open_=[]
     for me in ms:
@@ -68,10 +66,15 @@ for n in want:
     by={}
     for o in G[n].children:
         me=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world)
+        if o.data.get('exact'): me['exact']=1
         k=o.data.materials[0].name if o.data.materials else 'grey'
         if WHAT=='t' and n in('body','head','boxL','boxR') and k=='bodyblack': k='alu' # brushed aluminum tow body
         by.setdefault(k,[]).append(me)
     face_out([x for v in by.values() for x in v])
+    for x in [x for v in by.values() for x in v]:
+        k=len(x.loops); q=np.empty(k*3,'f4'); x.corner_normals.foreach_get('vector',q)
+        if 'custom_normal' in x.attributes: x.attributes.remove(x.attributes['custom_normal'])
+        x.attributes.new('custom_normal','FLOAT_VECTOR','CORNER').data.foreach_set('vector',q)
     for m,ms in by.items():
         obs=[]
         for me in ms:
@@ -106,7 +109,7 @@ for n in FAM: # one joined copy per family: far quicker than baking a hundred sm
     cp=[]
     for q,o in new:
         o.hide_render=True; o.select_set(False)
-        if q.split('-')[0]==n: c=o.copy(); c.data=o.data.copy(); c.data.uv_layers['AO'].active=True; c.data.uv_layers['AO'].active_render=True; S.collection.objects.link(c); c.hide_render=False; cp.append(c)
+        if q.split('-')[0]==n and not re.search('__(glass|lens)',o.name): c=o.copy(); c.data=o.data.copy(); c.data.uv_layers['AO'].active=True; c.data.uv_layers['AO'].active_render=True; S.collection.objects.link(c); c.hide_render=False; cp.append(c)
     with bpy.context.temp_override(active_object=cp[0],selected_objects=cp,selected_editable_objects=cp): bpy.ops.object.join()
     bpy.context.view_layer.update(); bpy.ops.object.select_all(action='DESELECT'); cp[0].select_set(True); bpy.context.view_layer.objects.active=cp[0]; bpy.ops.object.bake(type='AO'); bpy.data.objects.remove(cp[0]); print('bake',n,flush=True)
 im.filepath_raw=f'{OUT}/{WHAT}_ao.png'; im.file_format='PNG'; im.save()

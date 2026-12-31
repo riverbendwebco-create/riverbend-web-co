@@ -35,7 +35,9 @@ Home (hero, statement, commercial explorer, municipal, explore links, resources)
 - Without WebGL, or with reduced motion, the section shows six still pictures from `show/build/` instead.
 - Do not reuse the class name `fl` for a section: the footer links use it, and that clash once made the footer thousands of pixels tall.
 - Gallery: 20 photos linked from Monroe and Aebi Schmidt's own websites. Ask Monroe before using them on a real site. Left out: a crane truck photo with Altec markings, and photos with no official source found.
-- The truck drawings are an original model of a generic medium duty chassis cab with four bodies (`tools/monroe/truck.py`, Blender).
+- The trucks are an original model of a generic one ton chassis cab with four bodies, shaped after photographs of ordinary work trucks. No maker's design or badge is copied. `tools/monroe/truck.py` starts it, `cab.py` makes the wheels, frame, engine, cab and front end, `kit.py` the shared latches, hinges and lamps, `service.py` the service body.
+- Rebuild: `glb.py OUT base|d|s|p|t` (bakes soft shadow, about 4 minutes each), then `showroom/pack.mjs IN OUT`, copy to `show/m/`, then `showroom/build.sh`. `NAME.glb` is for computers and tablets, `NAME-m.glb` has fewer triangles for phones.
+- Paint, powder coat, rubber, glass and the raised tire lettering are made in code in `showroom/scene.js` (`paints`). No outside picture files.
 
 ## Showroom (Dec 30, 2026)
 - `index.html` is written by `python3 tools/monroe/showroom/page.py live` from `tools/monroe/showroom/page.html`. `page.py preview` writes the same page to `preview/` for checking first. Edit page.html, not the output.

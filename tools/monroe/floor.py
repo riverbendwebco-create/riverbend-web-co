@@ -5,7 +5,8 @@ import sys,os
 A=sys.argv; OUT,BL,PR,WHAT=A[1:5]; PC=int(A[5]) if len(A)>5 else 100; SPP=int(A[6]) if len(A)>6 else 40
 sys.argv=['shop.py',OUT,BL,str(PC),str(SPP)]; src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'shop.py')).read(); exec(compile(src[:src.index('# ---------- hall. The visitor')],'shop','exec'))
 WHAT=A[4]
-import bmesh
+import bmesh,math
+from math import pi
 CAM=Vector((-11.9,-8.0,2.35)); YAW=33.; PITCH=1.5; HF=100.; RX,RY=3072,1872
 PROX=[] # (kind, numbers) simple shapes for the browser
 _box=box
@@ -19,7 +20,14 @@ def photo(n,diff,rough=None,nor=None,scale=.25,tint=(1,1,1),ro=(0.,1.),bump=.6):
     if rough: r=im(rough,'Non-Color'); q=t.nodes.new('ShaderNodeMapRange'); q.inputs[3].default_value,q.inputs[4].default_value=ro; t.links.new(r.outputs[0],q.inputs[0]); t.links.new(q.outputs[0],b.inputs['Roughness'])
     if nor: r=im(nor,'Non-Color'); u=t.nodes.new('ShaderNodeNormalMap'); u.inputs[0].default_value=bump; t.links.new(r.outputs[0],u.inputs[1]); t.links.new(u.outputs[0],b.inputs['Normal'])
     return m
-FL=photo('hfloor',TEX+'/hc_diff.jpg',TEX+'/hc_rough.jpg',TEX+'/hc_nor_gl.jpg',.155,(1.05,1.05,1.06),(.08,.36),.10)
+FL=photo('hfloor',TEX+'/hc_diff.jpg',TEX+'/hc_rough.jpg',TEX+'/hc_nor_gl.jpg',.155,(1.75,1.73,1.68),(.26,.60),.22)
+def worn(m):
+    # traffic wear, tire marks and old oil: darker and a little smoother in soft patches
+    t=m.node_tree; b=t.nodes['Principled BSDF']; c=t.nodes.new('ShaderNodeTexCoord'); l=b.inputs['Base Color'].links[0].from_socket; last=l
+    for sc,lo,hi,k,st in ((.35,.45,.72,.30,(1,1,1)),(1.6,.60,.70,.45,(1,1,1)),(1.1,.56,.70,.38,(.07,1.6,1))):
+        mp=t.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=st; t.links.new(c.outputs['Object'],mp.inputs[0]); n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=sc; n.inputs['Detail'].default_value=9; n.inputs['Roughness'].default_value=.62; t.links.new(mp.outputs[0],n.inputs['Vector']); q=t.nodes.new('ShaderNodeMapRange'); q.inputs[1].default_value=lo; q.inputs[2].default_value=hi; q.inputs[3].default_value=0; q.inputs[4].default_value=k; t.links.new(n.outputs[0],q.inputs[0]); x=t.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; t.links.new(q.outputs[0],x.inputs[0]); t.links.new(last,x.inputs[6]); x.inputs[7].default_value=(.030,.029,.028,1); last=x.outputs[2]
+    t.links.new(last,b.inputs['Base Color'])
+worn(FL)
 APR=photo('apron',TEX+'/hc_diff.jpg',TEX+'/hc_rough.jpg',TEX+'/hc_nor_gl.jpg',.11,(.80,.79,.76),(.6,.95),.6)
 WHT=M('whitewall',(.42,.43,.44),.55,.1,.25,3); LOW=M('lowwall',(.13,.14,.155),.5,.2,.3,3); ROOF=M('roof',(.34,.35,.36),.6,.2,.2,4); GSTL=M('gstl',(.30,.315,.335),.42,.45,.3,14); JST=M('jst',(.36,.37,.38),.5,.3,.2,20); BLU=M('blu2',(.018,.075,.30),.34,.15,.15,20,coat=.5); ORG=M('org',(.62,.16,.015),.4,.1,.2,18,coat=.3); GRN=M('grn',(.02,.16,.10),.35,.1,.1,18,coat=.5); LED=M('led2',(1,1,1),.5,0,0,1,(.94,.97,1),13); PAL=M('pallet',(.32,.21,.12),.7,0,.5,9); CARD=M('card',(.34,.23,.14),.75,0,.2,9)
 X1,X0=15.,-17.; YP,YN=11.5,-13.; HZ=8.4; DW,DH=2.75,4.7
@@ -57,6 +65,16 @@ for y in (-6.3,6.3): ibeam((X0,y,6.35),(X1,y,6.35),.42,.24,GSTL); pbox(X0,X1,y-.
 for dx in (-.55,.55): ibeam((3.6+dx,-6.5,6.95),(3.6+dx,6.5,6.95),.58,.26,YEL); pbox(3.6+dx-.13,3.6+dx+.13,-6.5,6.5,6.66,7.24)
 for y in (-6.4,6.4): _box(2.7,4.5,y-.16,y+.16,6.62,6.85,YEL,.02)
 _box(3.0,4.2,1.9,2.9,7.24,7.7,ORG,.04); pbox(3.0,4.2,1.9,2.9,7.24,7.7); rod((3.6,2.4,7.2),(3.6,2.4,4.9),.012,CHAIN); rod((3.68,2.4,7.2),(3.68,2.4,4.9),.012,CHAIN); _box(3.5,3.78,2.32,2.48,4.62,4.92,YEL,.03)
+# hoist trolley on the bridge: drum, motor, hook block, festoon cable
+_box(3.25,3.95,-1.15,-.35,7.05,7.5,BLU,.05); rod((3.2,-.75,7.0),(4.0,-.75,7.0),.17,BLU,28); [rod((3.6+q,-.75,7.0),(3.6+q,-.75,6.05),.012,CHAIN,8) for q in(-.10,.10)]; _box(3.46,3.74,-.86,-.64,5.80,6.06,YEL,.05)
+for i in range(9): 
+    y=-5.8+.55*i; [rod((4.42,y+.55*j/6,6.62-.30*math.sin(pi*j/6)),(4.42,y+.55*(j+1)/6,6.62-.30*math.sin(pi*(j+1)/6)),.012,DK,6) for j in range(6)]
+# conduit, trays, panels and signs along the far wall
+for z,rr_ in ((3.05,.028),(3.14,.020),(3.22,.020)): rod((X0,YP-.09,z),(X1-.1,YP-.09,z),rr_,GSTL,10)
+for x in range(-15,15,4): rod((x,YP-.09,3.05),(x,YP-.09,1.6),.018,GSTL,8); _box(x-.16,x+.16,YP-.20,YP-.05,1.25,1.65,GSTL,.01)
+_box(X0,X1,YP-.55,YP-.25,5.05,5.10,GSTL,.004); [_box(X0,X1,YP-q-.01,YP-q+.01,5.05,5.16,GSTL,.002) for q in(.25,.55)]; [rod((X0,YP-.30-.05*i,5.13),(X1,YP-.30-.05*i,5.13),.02,DK,6) for i in range(5)]
+for x in (-9.2,.0,7.6): _box(x-.45,x+.45,YP-.32,YP-.05,1.0,2.3,GSTL,.015); _box(x-.40,x+.40,YP-.335,YP-.32,1.06,2.24,GSTL,.008); _box(x+.28,x+.32,YP-.36,YP-.335,1.55,1.75,DK,.004)
+for x in (-5.9,5.1): rod((x,YP-.18,.95),(x,YP-.18,1.45),.075,RED,20); rod((x,YP-.18,1.45),(x,YP-.18,1.55),.02,DK,10); _box(x-.16,x+.16,YP-.06,YP-.045,1.65,2.05,RED,.003)
 # roof joists and lights
 for x in range(-16,16,2):
     for z in (HZ-.12,HZ-.68): _box(x-.035,x+.035,YN,YP,z-.03,z+.03,JST,0)
