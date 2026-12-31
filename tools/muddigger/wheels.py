@@ -100,10 +100,23 @@ hs=[]
 for i in range(8):
     a=2*pi*i/8; hs.append(rnd(polar([(.122,D(7.5),.006),(.205,D(5.2),.008),(.2065,D(11.2),.012),(.205,D(17.3),.008),(.122,D(15.),.006)],a),.006,4,.008) if 0 else rnd(polar([(.114,D(4.6),.004),(.2075,D(5.6),.010),(.2085,D(11.25),.01),(.2075,D(16.9),.010),(.114,D(17.9),.004)],a),.006,4,.008)); hs.append(rnd(polar([(.134,D(27.2),.004),(.2075,D(24.0),.010),(.2085,D(33.75),.01),(.2075,D(43.5),.010),(.134,D(40.3),.004)],a),.006,4,.008))
 face(fr,.2225,hs,WFACE,.030,.010); lathe([(.2235,.060),(.218,.050),(.214,.046)],(0,0,0),'y',WFACE,128,40); hubs(-.030,WPAINT)
-use('w4') # simulated beadlock: a bolted ring, ten windows
-band(RB,hw,WPAINT,face=WPAINT); lathe([(RB+.013,hw-.001),(RB+.013,hw+.0085),(RB+.010,hw+.0110),(RB-.018,hw+.0110),(RB-.021,hw+.0085),(RB-.021,hw-.010)],(0,0,0),'y',WFACE,128,28)
-for i in range(24): a=2*pi*(i+.5)/24; hexnut(((RB-.004)*math.cos(a),hw+.0110,(RB-.004)*math.sin(a)),'y',.0062,.0070,STEEL,True,1)
-fr=spline([(0,.064),(.110,.064),(.140,.060),(.175,.070),(.215,.094),(.26,.098)]); hs=[rnd(polar([(.146,D(6.0),.010),(.2050,D(5.2),.012),(.2070,D(18.),.02),(.2050,D(30.8),.012),(.146,D(30.),.010)],2*pi*i/10),.010,5,.010) for i in range(10)]; F=face(fr,RB-.018,hs,WPAINT,.040); hubs(.064)
+use('w4') # simulated beadlock: a black bolted ring around eight wide spokes that open toward the rim
+band(RB,hw,BLACK,face=BLACK); lathe([(RB+.013,hw-.001),(RB+.013,hw+.0085),(RB+.010,hw+.0110),(RB-.021,hw+.0110),(RB-.024,hw+.0085),(RB-.024,hw-.010)],(0,0,0),'y',BLACK,128,28)
+for i in range(16):
+    a=2*pi*(i+.5)/16; c=((RB-.0055)*math.cos(a),(RB-.0055)*math.sin(a)); lathe([(.0118,0),(.0118,.0012),(.0085,.0012),(.0085,0)],(c[0],hw+.0110,c[1]),'y',WFACE,20); hexnut((c[0],hw+.0112,c[1]),'y',.0066,.0068,CHR,True,1)
+fr=spline([(0,.058),(.090,.058),(.112,.060),(.160,.076),(.205,.097),(.236,.103),(.26,.104)])
+hs=[rnd(polar([(.106,D(18.5),.010),(.150,D(10.5),.03),(.2145,D(7.6),.016),(.2165,D(22.5),.03),(.2145,D(37.4),.016),(.150,D(34.5),.03),(.106,D(26.5),.010)],2*pi*i/8),.012,5,.009) for i in range(8)]; F=face(fr,RB-.021,hs,WFACE,.042,.011)
+for i in range(8): # a pocket milled near the end of each spoke
+    a=2*pi*i/8; q=rnd(polar([(.176,D(-2.6)),(.206,D(-4.6)),(.206,D(4.6)),(.176,D(2.6))],a),.005,3,.008); panel(F,q,BLACK,sg=-1,step=.012,edge=.001,flange=.004,sink=.0030,drop=.0005)
+hubs(.058,BLACK,cap=.060)
+use('w5') # six split spokes: every spoke forks into a Y and carries a milled edge
+band(RB,hw,WPAINT,face=WFACE,bolts=0); fr=spline([(0,.040),(.092,.040),(.118,.045),(.170,.076),(.215,.104),(.26,.110)]); hs=[]
+for i in range(6): a=2*pi*i/6; hs.append(rnd(polar([(.118,D(11.5),.008),(.168,D(16.5),.02),(.2215,D(19.0),.012),(.2230,D(30.),.03),(.2215,D(41.),.012),(.168,D(43.5),.02),(.118,D(48.5),.008)],a),.010,5,.009)); hs.append(rnd(polar([(.158,D(0),.006),(.2205,D(-9.5),.012),(.2220,D(0),.03),(.2205,D(9.5),.012)],a),.010,5,.009))
+F=face(fr,RB-.012,hs,WPAINT,.040,.011)
+for i in range(6):
+    for q in(-1,1): # bright cut along each arm of the fork
+        a=2*pi*i/6; P5=polar([(.128,D(q*8.6)),(.166,D(q*10.6)),(.216,D(q*15.6)),(.216,D(q*13.2)),(.166,D(q*8.2)),(.128,D(q*6.0))],a); panel(F,rnd(P5,.002,2,.010),WFACE,sg=-1,step=.02,edge=.0006,flange=.002,sink=-.0012,drop=.0004)
+hubs(.040)
 use('wS') # stock 18 inch alloy
 band(RS,.1050,RIM,face=RIM); fr=spline([(0,.055),(.100,.055),(.130,.060),(.175,.074),(.205,.082),(.23,.083)])
 hs=[rnd(polar([(.128,D(12),.012),(.196,D(12.5),.014),(.1975,D(30),.02),(.196,D(47.5),.014),(.128,D(48),.012)],2*pi*i/6),.012,5,.010) for i in range(6)]; face(fr,RS-.012,hs,RIM,.034)
@@ -118,4 +131,4 @@ def mount(tire,wh,R_=.4675,y=.862):
             for n in (tire,wh):
                 for o in list(G[n].children): q=o.copy(); S.collection.objects.link(q); q.parent=e
     return out
-WG=['tM','tT','tS','w1','w2','w3','w4','wS']
+WG=['tM','tT','tS','w1','w2','w3','w4','w5','wS']

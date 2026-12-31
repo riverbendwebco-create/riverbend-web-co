@@ -31,7 +31,7 @@ void main(){vec4 f=fld(v);if(f.r<.012){o=vec4(0.);return;}float h=H(f);vec2 e=px
 /* the preparation is cut into short turns so the film never waits for it */
 const turn=()=>new Promise(r=>setTimeout(r,0));
 export async function mudLogo({host,video,logo,mark,from,small,clock,onmark,ondone}){
- const cv=document.createElement('canvas');cv.className='mud';const gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,powerPreference:'high-performance'});if(!gl)return null;
+ const cv=document.createElement('canvas');cv.className='mud';const gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,failIfMajorPerformanceCaveat:!(window.MD3D===1||location.hash==='#md3d'),powerPreference:'high-performance'});if(!gl)return null;
  const sh=(ty,s)=>{const x=gl.createShader(ty);gl.shaderSource(x,s);gl.compileShader(x);return x},pr=(a,b)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,a));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,b));gl.linkProgram(p);return p};const P1=pr(VS,FS),P2=pr(QV,QF),px=gl.getExtension('KHR_parallel_shader_compile');
  const hf=gl.getExtension('EXT_color_buffer_half_float'),ff=gl.getExtension('EXT_color_buffer_float'),half=!!(hf||ff);if(ff)gl.getExtension('EXT_float_blend');
  const W=host.offsetWidth,H=host.offsetHeight,dp=Math.min(devicePixelRatio||1,small?1.75:1.35,Math.sqrt(2.3e6/(W*H))),w=cv.width=Math.round(W*dp),h=cv.height=Math.round(H*dp),fw=Math.round(w*.62),fh=Math.round(h*.62),hr=host.getBoundingClientRect(),mr=mark.getBoundingClientRect(),lx=mr.left-hr.left,ly=mr.top-hr.top,lw=mr.width,lh=mr.height,U=Math.max(.55,lw/560);host.append(cv);

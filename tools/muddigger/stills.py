@@ -7,13 +7,13 @@ if WHAT_=='ba':
     src=open(RG+'shop.py').read().split("if MODE=='look':")[0]; src=src.replace("exec(compile(open(RG+'wheels.py')","exec(compile(open(RG+'body.py').read(),'body','exec')); exec(compile(open(RG+'wheels.py')")
     L_=src.split('\n'); i=[k for k,l in enumerate(L_) if l.startswith('LX=-1.55')][0]; j=[k for k,l in enumerate(L_) if l.startswith('# floor paint')][0]; src='\n'.join(L_[:i+1]+L_[j:]) # no lift in front of the truck
     src=src.replace('OUT,MODE=A_[0],A_[1]','OUT,MODE=OUT_,"look"'); sys.argv=['x',OUT_,'look']; exec(compile(src,'shop','exec'))
-    CF=dict(work=dict(paint=(.62,.64,.66),lift=.0635,t='tT',w='w1',k=1.,hide=['bull','pods','rock'],face=(.55,.57,.59)),show=dict(paint=(.20,.22,.245),lift=.152,t='tM',w='w3',k=1.081,hide=['bull'],face=(.80,.82,.84),wh=(.75,.78,.80)))[NAME]
+    CF=dict(work=dict(paint=(.62,.64,.66),lift=.0635,t='tT',w='w4',k=1.,hide=['bull','pods','rock'],face=(.55,.57,.59)),show=dict(paint=(.20,.22,.245),lift=.152,t='tM',w='w3',k=1.081,hide=['bull'],face=(.80,.82,.84),wh=(.75,.78,.80)))[NAME]
     import re
     for n in KEEPERS:
-        old=re.search(r'^(coil|sh|arm|line|tb|rs|tip)S',n) or n=='bumpS'; new=re.search(r'^(coil|sh|arm|line|tb|rs|tip)N',n) or n in('bumpN','bull','bar','pods','rock','flare','step','banner','blkL','blkR') or n[:2]=='tr'
-        v=n not in WG and (not old if NEW_ else not new) and not (NEW_ and n in CF['hide'])
+        old=re.search(r'^(coil|sh|arm|line|tb|rs|tip)S',n) or n in('bumpS','grS'); new=re.search(r'^(coil|sh|arm|line|tb|rs|tip)N',n) or n in('grN','bumpN','bull','bar','pods','rock','flare','step','banner','blkL','blkR') or n[:2]=='tr'
+        v=n not in WG and not re.match('shN[pck]',n) and (not old if NEW_ else not new) and not (NEW_ and n in CF['hide'])
         for o in KEEPERS[n]: o.hide_render=not v
-    li=CF['lift'] if NEW_ else -.024; R_=.4675*CF['k'] if NEW_ else .416; Z0=R_-WR; UP=['cab','hood','face','bumpS','bumpN','bull','bar','pods','rock','flare','bed','gate','bumpR','frame','engine','tipS','tipN','marks','banner','step','sway','shSuL','shSuR','shNuL','shNuR','leafL','leafR','rsSuL','rsSuR','rsNuL','rsNuR','trbL','trbR']
+    li=CF['lift'] if NEW_ else -.024; R_=.4675*CF['k'] if NEW_ else .416; Z0=R_-WR; UP=['cab','hood','face','grS','grN','shNrL','shNrR','bumpS','bumpN','bull','bar','pods','rock','flare','bed','gate','bumpR','frame','engine','tipS','tipN','marks','banner','step','sway','shSuL','shSuR','shNuL','shNuR','leafL','leafR','rsSuL','rsSuR','rsNuL','rsNuR','trbL','trbR']
     for n in KEEPERS:
         if n not in WG: G[n].location.z=Z0+(li if n in UP else 0)
         if re.match('coil',n): k=1+li/(CTOP-CBOT); G[n].scale=(1,1,k); G[n].location.z=Z0+CBOT*(1-k)

@@ -1,6 +1,6 @@
 """Writes the Mud Digger demo pages. python3 tools/muddigger/site.py   (never edit the html files in demo/mud-digger-offroad by hand)"""
 import json,os
-O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../demo/mud-digger-offroad/'); VER='?v=4'
+O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../demo/mud-digger-offroad/'); VER='?v=5'
 TEL='<a href="tel:+19109159436">910-915-9436</a>'; MAP='https://www.google.com/maps/search/?api=1&query=Mud+Digger+Off-Road+Suspensions+7581+New+Bern+Hwy+Maysville+NC+28555'
 PRE={'home':'<link rel="preload" as="image" href="v/hero-w-0.webp" media="(min-aspect-ratio:86/100)" fetchpriority="high"><link rel="preload" as="image" href="v/hero-t-0.webp" media="(max-aspect-ratio:86/100)" fetchpriority="high">','shop':f'<link rel="preload" as="fetch" crossorigin href="@data/products.json{VER}">'}
 def btn(t,h=None,c='',x=''): return f'<a class="btn {c}" href="{h}"{x}>{t}</a>' if h else f'<button class="btn {c}" type="button"{x}>{t}</button>'
@@ -9,7 +9,7 @@ def roll(b): return f'<div class="roll" aria-hidden="true"><div class="tk"></div
 def head(b,page,title,desc,path):
     ld=json.dumps({"@context":"https://schema.org","@type":"AutoRepair","name":"Mud Digger Off-Road Suspensions","telephone":"+1-910-915-9436","email":"muddiggeroffroad@gmail.com","url":"https://www.muddiggeroffroad.com/","address":{"@type":"PostalAddress","streetAddress":"7581 New Bern Hwy","addressLocality":"Maysville","addressRegion":"NC","postalCode":"28555","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":34.8876342,"longitude":-77.2349929},"openingHours":"Mo-Fr 08:30-17:30","sameAs":["https://www.facebook.com/muddiggeroffroad","https://www.instagram.com/muddiggeroffroad"]})
     N=[('Home',b or './','home'),('Build Your Truck',(b+'#build') if page!='home' else '#build','build'),('Services',b+'services/','services'),('Shop',b+'shop/','shop'),('Our Builds',b+'builds/','builds'),('About',(b if page!='home' else '')+'#about','about'),('Contact','#quote','contact')]
-    nav=''.join(f'<a href="{h}"{" aria-current=page" if k==page else ""}>{t}</a>' for t,h,k in N)
+    nav=''.join(f'<a href="{h}"{" aria-current=page" if k==page else ""}{" class=mo" if k in("home","build") else ""}>{t}</a>' for t,h,k in N)+f'<div class="ex"><a class="btn" href="{b}#build">Start your build</a><a class="btn alt" href="#quote">Request a quote</a><p><a href="tel:+19109159436">910-915-9436</a><span>7581 New Bern Hwy, Maysville, NC</span></p></div>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,7 +31,7 @@ def head(b,page,title,desc,path):
 <a class="skip" href="#main">Skip to the content</a>
 <header class="hd"><a class="lg" href="{b or './'}"><img src="{b}i/logo-s.webp" width="480" height="114" alt="Mud Digger Off-Road Suspensions, home"></a><nav id="nav" aria-label="Main">{nav}</nav>
 <button class="ib ct" type="button" aria-label="Cart"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M2 3h3l3 13h12l3-9H6.500M9.500 21.500h.1M18.500 21.500h.1" stroke-linejoin="round" stroke-linecap="round"/></svg><b></b></button>
-<a class="btn sm q" href="#quote">Free quote</a>
+<a class="btn sm alt q" href="#quote">Request a quote</a><a class="btn sm bd1" href="{b}#build" aria-label="Start your build"><span class="l">Start your build</span><span class="s">Build</span></a>
 <button class="ib mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M2 6h21M2 12.5h21M2 19h21"/></svg></button></header>
 <main id="main">
 '''
@@ -86,7 +86,7 @@ def builder(b):
 <div class="wrap" style="height:clamp(18px,2.4vw,34px)"></div>
 <div class="bench"><div class="stage" id="stageB" tabindex="0" role="group" aria-label="3D truck. Drag or use the arrow keys to turn it, plus and minus to zoom."><img class="still" src="{b}i/st-b.webp" alt="Lifted black crew cab truck in a dark studio" loading="lazy"><p class="load needs3d">Loading the 3D truck</p><p class="nog no3d" hidden>This device cannot draw the 3D truck, so this is a picture. Your choices still work and still go with your quote.</p>
 <div class="now"><b>Your truck</b><span>Stock height, factory wheels</span></div>
-<div class="tools needs3d"><button class="tb zi" type="button" aria-label="Zoom in">{ic("M12 4v16M4 12h16")}</button><button class="tb zo" type="button" aria-label="Zoom out">{ic("M4 12h16")}</button><button class="tb sp" type="button" aria-pressed="false">Spin</button><button class="tb rs" type="button">Reset</button><button class="tb fs" type="button">{ic("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5")}<span>Full screen</span></button></div>
+<div class="tools needs3d"><button class="tb zi" type="button" aria-label="Zoom in">{ic("M12 4v16M4 12h16")}</button><button class="tb zo" type="button" aria-label="Zoom out">{ic("M4 12h16")}</button><button class="tb lt" type="button" aria-pressed="false">Night<span> lights</span></button><button class="tb sp" type="button" aria-pressed="false">Spin</button><button class="tb rs" type="button">Reset</button><button class="tb fs" type="button">{ic("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5")}<span>Full screen</span></button></div>
 <button class="tb x" type="button">Close</button></div>
 <div class="panel"><div class="tabs" role="tablist" aria-label="Build steps">{''.join(f'<button type="button" role="tab" id="tb{i}" aria-controls="pn{i}" aria-selected="{"true" if i==0 else "false"}">{t}</button>' for i,t in enumerate(tabs))}</div>{''.join(f'<div class="pane p1" role="tabpanel" id="pn{i}" aria-labelledby="tb{i}"{"" if i==0 else " hidden"}></div>' for i in range(7))}<div class="pft"><button class="btn" type="button">Next: Lift</button></div></div></div></section>'''
 SU=[('Stock height','A heavy duty 4x4 the way it left the factory, nose down and wheels tucked in.'),('Up on the lift','The body goes up and the axles hang, so the springs can relax.'),('Wheels off','All four come off to open up the wells.'),('Factory parts out','Short coils, thin shocks, the fixed track bar and the stock arms come away.'),('New parts in','Taller coils, bigger shocks, an adjustable track bar, longer brake lines and radius arms go in their place.'),('Wheels and tires on','37 inch mud terrains go on wider wheels.'),('Back on the ground','2.5 inches higher up front, level, and ready for an alignment.')]

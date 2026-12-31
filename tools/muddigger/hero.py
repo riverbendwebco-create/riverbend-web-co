@@ -6,6 +6,7 @@ AR=sys.argv[1:]; sys.argv=['x','x','s','0','0']; RG='/home/claude/riverbend-web-
 for f in ('rig.py','body.py','wheels.py'): exec(compile(open(RG+f).read(),f,'exec'))
 PLATE,OUT=AR[0],AR[1]; BAKE=AR[2]=='bake'; F0,F1=(0,0) if BAKE else (int(AR[2]),int(AR[3])); W_,H_=int(AR[4]),int(AR[5]); SPP=int(AR[6]) if len(AR)>6 else 24; STEP=int(AR[7]) if len(AR)>7 else 1
 VIEW=os.environ.get('VIEW','wide'); os.makedirs(OUT,exist_ok=True); FPS=24; NFR=96
+CLEAN=bool(os.environ.get('CLEAN')) # the truck alone, color and depth in one file. mudfilm.py throws the mud afterward
 CFG=dict(wide=dict(w=2048,h=1152,f=1992.,vx=775.,vy=602.,cam=.85,off=.255,stop=6.9,yaw=10.),tall=dict(w=1152,h=2048,f=2600.,vx=556.,vy=776.,cam=1.86,off=.22,stop=7.3,yaw=8.))[VIEW]
 if os.environ.get('CFG'): CFG.update(eval(os.environ['CFG']))
 # ---------- the shot.  World: the road runs along +X away from the camera's back; the camera sits at X=0 looking toward -X.  s(t) = distance of the front axle from the camera
@@ -18,9 +19,9 @@ def bump(x,k): return .5*(.034*math.sin(x*1.13+k*1.7)+.022*math.sin(x*2.71+k*2.9
 def settle(t): a=max(0,t-3.12); return math.exp(-a*3.4)*math.sin(a*11.) if a>0 else 0
 OLD=bool(os.environ.get('OLD')); PLAIN=bool(os.environ.get('PLAIN')) # the same spot with the truck still stock, for before and after
 # ---------- parts that hang on the springs, on the axles, and the wheels
-LIFT=.12; RT=.4675*1.0; UP=['cab','hood','face','bumpN','bar','pods','flare','bed','gate','bumpR','frame','engine','tipN','marks','banner','step','sway','shNuL','shNuR','leafL','leafR','rsNuL','rsNuR','trbL','trbR']; HIDE=['bumpS','tipS','bull','rock','tM','tT','tS','w1','w2','w3','w4','wS']
+LIFT=.12; RT=.4675*1.0; UP=['cab','hood','face','grN','shNrL','shNrR','shNpL','shNpR','bumpN','bar','pods','flare','bed','gate','bumpR','frame','engine','tipN','marks','banner','step','sway','shNuL','shNuR','leafL','leafR','rsNuL','rsNuR','trbL','trbR']; HIDE=['grS','shNcL','shNcR','shNkL','shNkR','shNpL','shNpR','bumpS','tipS','bull','rock','tM','tT','tS','w1','w2','w3','w4','w5','wS']
 import re
-if OLD: LIFT=-.024; RT=.416; UP=['cab','hood','face','bumpS','bed','gate','bumpR','frame','engine','tipS','marks','sway','shSuL','shSuR','leafL','leafR','rsSuL','rsSuR']; HIDE=['bumpN','tipN','bar','pods','flare','step','banner','bull','rock','trL','trR','trbL','trbR','blkL','blkR','tM','tT','tS','w1','w2','w3','w4','wS']
+if OLD: LIFT=-.024; RT=.416; UP=['cab','hood','face','grS','bumpS','bed','gate','bumpR','frame','engine','tipS','marks','sway','shSuL','shSuR','leafL','leafR','rsSuL','rsSuR']; HIDE=['grN','bumpN','tipN','bar','pods','flare','step','banner','bull','rock','trL','trR','trbL','trbR','blkL','blkR','tM','tT','tS','w1','w2','w3','w4','w5','wS']
 for n in G:
     if n in HIDE or re.match(r'(coil|sh|arm|line|tb|rs)'+('N' if OLD else 'S'),n): [setattr(o,'hide_render',True) for o in G[n].children]
 root=bpy.data.objects.new('root',None); S.collection.objects.link(root); body=bpy.data.objects.new('body',None); S.collection.objects.link(body); body.parent=root; ax={k:bpy.data.objects.new(k,None) for k in('f','r')}
@@ -30,7 +31,7 @@ WH=[]
 for X_ in (FX,RX):
     for s in(-1,1):
         st=bpy.data.objects.new('s',None); S.collection.objects.link(st); st.parent=ax['f' if X_==FX else 'r']; st.location=(X_,s*(.85 if OLD else .875),WR); sp=bpy.data.objects.new('p',None); S.collection.objects.link(sp); sp.parent=st; fl_=bpy.data.objects.new('q',None); S.collection.objects.link(fl_); fl_.parent=sp; fl_.rotation_euler=(0,0,0 if s>0 else pi)
-        for n in (('tS','wS') if OLD else ('tM','w1')):
+        for n in (('tS','wS') if OLD else ('tM','w4')):
             for o in list(G[n].children): q=o.copy(); S.collection.objects.link(q); q.parent=fl_; q.hide_render=False
         WH.append((X_,s,st,sp))
 # ---------- finishes: deep black paint, blue suspension, wet mud thrown low on the body
@@ -47,6 +48,9 @@ def dress():
         bp=t.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.7; bp.inputs['Distance'].default_value=.02; t.links.new(n.outputs[0],bp.inputs['Height']); t.links.new(bp.outputs[0],d.inputs['Normal']); ms=t.nodes.new('ShaderNodeMixShader'); t.links.new(mx.outputs[0],ms.inputs[0]); t.links.new(b.outputs[0],ms.inputs[1]); t.links.new(d.outputs[0],ms.inputs[2]); t.links.new(ms.outputs[0],out.inputs[0])
     mud(PAINT,.50,1.35,.72); mud(RUB,.0,1.7,.80,14.); mud(PLAST,.45,1.35,.62); mud(PW,.40,1.15,.75); mud(FRAME,.3,1.2,.7); mud(GREY,.2,1.1,.7); mud(SUSP,.25,.8,.18); mud(WPAINT,.0,1.3,.60); mud(CHR,.5,.8,.25)
 dress()
+for o in G['w4'].children: # the wheel wears satin bronze, the lettering stays bright
+    if o.data.materials[0]==WFACE:
+        BRZ=globals().get('BRZ') or WFACE.copy(); q=BRZ.node_tree.nodes['Principled BSDF'].inputs; [BRZ.node_tree.links.remove(l) for l in list(q['Base Color'].links)+list(q['Roughness'].links)]; q['Base Color'].default_value=(.24,.135,.052,1); q['Roughness'].default_value=.36; q['Metallic'].default_value=1; o.data.materials[0]=BRZ
 WFACE.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,1,1,1); WFACE.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.35
 for m,e in ((LED,34),(LBAR,30),(FOG,24),(AMB,5),(TAIL,3)): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=e
 # ---------- camera
@@ -139,7 +143,7 @@ def setframe(fr):
         for n in ('coilNL','coilNR','coilSL','coilSR'): G[n].scale=(1,1,k_); G[n].location.z=CBOT*(1-k_)
         for n in ('blkL','blkR'): G[n].scale=(1,1,LIFT+.004); G[n].location.z=.505
         for o,P in zip(OBJ,PT):
-            p=None if PLAIN else mudat(t,o,P)
+            p=None if PLAIN or CLEAN else mudat(t,o,P)
             if p is None: o.scale=(0,0,0); o.hide_render=True if sub==1 and mudat(t-.5/FPS,o,P) is None else False; o.location=P[1]
             else:
                 a=t-P[0]; o.hide_render=False; o.location=p; o.scale=(P[3]*(1.35 if P[4]<7 else 1.7),P[3],P[3]*.85); o.rotation_euler=P[5]*a
@@ -154,8 +158,13 @@ if BAKE:
     for o in list(S.objects):
         if o.type=='MESH' and o!=gr: o.hide_render=True
     r.resolution_x,r.resolution_y=cw//2,ch//2; c.samples=96; r.image_settings.file_format='OPEN_EXR'; r.filepath=f'/tmp/work/md/ground_{VIEW}.exr'; bpy.ops.render.render(write_still=True); print('BAKED'); sys.exit()
+if CLEAN:
+    OBJ=[]; PT=[]
+    for o in list(S.objects):
+        if o.name.startswith('m.') or o.name=='m': bpy.data.objects.remove(o)
+    S.view_layers[0].use_pass_z=True; r.image_settings.media_type='MULTI_LAYER_IMAGE'; r.image_settings.file_format='OPEN_EXR_MULTILAYER'; r.image_settings.color_depth='16'; r.image_settings.exr_codec='DWAA'
 import time
 for fr in range(F0,F1+1,STEP):
-    p=f'{OUT}/{fr:04d}.png'
+    p=f'{OUT}/{fr:04d}.'+('exr' if CLEAN else 'png')
     if os.path.exists(p) and not os.environ.get('FORCE'): continue
-    a=time.time(); clearkeys(); [None if PLAIN else spray(fr/FPS)]; setframe(fr); S.frame_set(fr); r.filepath=p; bpy.ops.render.render(write_still=True); print('FRAME',fr,round(time.time()-a,1),flush=True)
+    a=time.time(); clearkeys(); [None if PLAIN or CLEAN else spray(fr/FPS)]; setframe(fr); S.frame_set(fr); r.filepath=p; bpy.ops.render.render(write_still=True); print('FRAME',fr,round(time.time()-a,1),flush=True)
