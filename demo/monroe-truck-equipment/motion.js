@@ -118,7 +118,7 @@
     /* --- headings: line mask reveals --- */
     if(window.SplitText){
       $$('.h2').forEach(function(h){
-        if(h.querySelector('.ln')||h.closest('.fl'))return;
+        if(h.querySelector('.ln')||h.closest('.wf'))return;
         window.SplitText.create(h,{type:'lines',mask:'lines',autoSplit:true,onSplit:function(self){
           return gsap.from(self.lines,{yPercent:110,duration:1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}});
         }});
