@@ -28,13 +28,10 @@ Every photo is used once, except the Z-DumpPRO studio render, which is both the 
 ## Pages
 Home (hero, statement, commercial explorer, municipal, explore links, resources) plus one page per tab: /capabilities/, /company/ (heritage and brands), /locations/, /careers/, /news/. All share style.css, site.js and motion.js (the scripts skip anything a page does not have). Subpages use a solid header; the intro curtain is home only.
 
-## The build (Dec 30, 2026)
-- `#top` is one connected sequence. 1) A drawing made of text characters: outline, structure, shading. 2) The characters let go and thousands of small squares gather into the finished truck. 3) The scroll takes the truck apart along its own axes, holds it with named parts, and puts it back together. Scrolling up reverses it. 4) `#floor`: a walk through a shop with those trucks in the bays that turns, square by square, into a real Monroe photo.
-- Dump, Service, Platform and Tow buttons change the truck at any point in the scroll; one truck turns into the other through the same squares.
-- The opening takes about five seconds. Skip, any scroll or a tap on a body ends it. Menu, headline links and phone number never wait for it. Links to a section skip it.
-- `rig.js` and `shop.js` are plain 2D canvas and CSS, so every device shows the same thing, with or without a graphics chip. Nothing draws while it is off screen. Phones get smaller pictures and fewer squares.
+## The trucks and the shop walk (Dec 30, 2026)
+- `shop.js` is plain 2D canvas and CSS and draws nothing while it is off screen.
 - The trucks are an original model of a generic medium duty chassis cab with four bodies (`tools/monroe/truck.py`, Blender). The shop is `tools/monroe/shop.py`. `tools/monroe/pack.py` packs the frames, the character drawing and the shop layers into `img/rig/`.
-- **They are illustrations, labeled on screen.** Not a Monroe drawing, product or facility. No dimensions, ratings or model names are attached to them. Part descriptions are plain words written here: have Monroe read them (list in `T` at the top of `rig.js`).
+- **They are illustrations, labeled on screen.** Not a Monroe drawing, product or facility. No dimensions, ratings or model names are attached to them. Part descriptions are plain words written here: have Monroe read them (list in `tools/monroe/showroom/trucks.js`).
 - The word MONROE on the model is set in a plain typeface, not the logo artwork.
 - Removed from the home page: the logo curtain and the old hero photo (it is still the D-Series photo further down).
 
