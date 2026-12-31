@@ -37,3 +37,12 @@ Home (hero, statement, commercial explorer, municipal, explore links, resources)
 - **They are illustrations, labeled on screen.** Not a Monroe drawing, product or facility. No dimensions, ratings or model names are attached to them. Part descriptions are plain words written here: have Monroe read them (list in `T` at the top of `rig.js`).
 - The word MONROE on the model is set in a plain typeface, not the logo artwork.
 - Removed from the home page: the logo curtain and the old hero photo (it is still the D-Series photo further down).
+
+## Showroom (Dec 30, 2026)
+- `index.html` is written by `python3 tools/monroe/showroom/page.py live` from `tools/monroe/showroom/page.html`. `page.py preview` writes the same page to `preview/` for checking first. Edit page.html, not the output.
+- Section order: lit sign hero, shop walk, four-body accordion, 3D viewer, close-ups, spiral gallery, municipal, company facts, links. Styles `show/show.css`, behaviour `show/show.js`.
+- Hero: `show/hero/` pictures come from `tools/monroe/hero.py`; the sign's place in the picture is printed by that script and used in show.css. The dust forms `img/logos/aebi-schmidt-group-color.svg` (read pixel by pixel, never redrawn), then the file itself is shown. Once per visit.
+- 3D viewer: `show/viewer3d.js` is bundled by `tools/monroe/showroom/build.sh` from `scene.js` (engine) and `trucks.js` (part names, plain descriptions, how each part moves). Models: `tools/monroe/glb.py` builds real geometry with baked soft shadows from truck.py, `pack.mjs` shrinks them into `show/m/` (base = cab and chassis, shared; d s p t = the body). To add a body: a KIND in truck.py, an entry in trucks.js, a tab in page.html.
+- One truck is loaded at a time, nothing is drawn off screen or when nothing moves, and picture sharpness drops by itself on slow devices. Without WebGL the viewer shows `show/still/` pictures of the same models with the same part list.
+- Touch: up and down scrolls the page, sideways turns the truck; "Explore in 3D" / "Full screen" gives free turning and pinch.
+- Rules that stay: models and hall are illustrations and say so; no sizes, ratings or prices; gallery, accordion and close-up photos are Monroe's own, hotlinked.

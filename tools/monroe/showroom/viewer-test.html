@@ -1,0 +1,3 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#000}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script type=module>
+import {Viewer} from '/demo/monroe-truck-equipment/show/viewer3d.js';const c=document.getElementById('c');const v=window.V=new Viewer(c,{base:'/demo/monroe-truck-equipment/show/m/',ready(){window.RD=1},calm:location.hash==='#calm'});v.size(innerWidth,innerHeight);v.run(true);const q=new URLSearchParams(location.search);v.show(q.get('k')||'d',{amt:+(q.get('a')||0),intro:+(q.get('i')||0)}).then(()=>{v.idle=false;window.OK=1}).catch(e=>{window.OK='ERR '+e.stack});
+</script>

@@ -46,9 +46,9 @@
     // smooth scrolling
     if(window.Lenis){
       lenis=new window.Lenis({lerp:.1,smoothWheel:true});
-      lenis.on('scroll',ST.update);
+      window.MLENIS=lenis;lenis.on('scroll',ST.update);
       var tk=function(t){lenis.raf(t*1000)};gsap.ticker.add(tk);gsap.ticker.lagSmoothing(0);
-      cleanups.push(function(){gsap.ticker.remove(tk);lenis.destroy();lenis=null});
+      cleanups.push(function(){gsap.ticker.remove(tk);lenis.destroy();lenis=window.MLENIS=null});
       $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
         var id=a.getAttribute('href');if(id.length<2)return;
         var t=id==='#top'?0:$(id);if(t==null)return;e.preventDefault();
@@ -118,7 +118,7 @@
     /* --- headings: line mask reveals --- */
     if(window.SplitText){
       $$('.h2').forEach(function(h){
-        if(h.querySelector('.ln'))return;
+        if(h.querySelector('.ln')||h.closest('.fl'))return;
         window.SplitText.create(h,{type:'lines',mask:'lines',autoSplit:true,onSplit:function(self){
           return gsap.from(self.lines,{yPercent:110,duration:1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}});
         }});
@@ -132,7 +132,7 @@
       var els=$$(p[0]);if(!els.length)return;gsap.set(els,{opacity:0,y:34});
       ST.batch(els,{start:'top 92%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:.9,stagger:p[1],ease:'power3.out',overwrite:true})}});
     });
-    gsap.set('.tile',{opacity:1});
+    if($('.tile'))gsap.set('.tile',{opacity:1});
 
     /* --- capabilities --- */
     if(has('.cap-fig'))gsap.fromTo('.cap-fig',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',ease:'none',scrollTrigger:{trigger:'.cap-fig',start:'top 92%',end:'top 38%',scrub:.6}});
