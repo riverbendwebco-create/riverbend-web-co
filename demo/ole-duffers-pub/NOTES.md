@@ -30,3 +30,4 @@ Live at /demo/ole-duffers-pub/. noindex. Built Jan 1, 2027 for Owen. Studio name
 - js/site.js lights, header, coasters, chalkboard. js/reel.js one canvas for glass, drinks, liquid, pool shot and pocket (WebGL2, or plain 2D with no graphics chip; ?gl=0 and ?gl=1 force one). js/gallery.js. js/scores.js. ?now=2027-01-02T12:00 pretends a date for checking the boards.
 - Pool pictures: r/w (wide) and r/t (tall), 96 each, loaded when near, about 18 kept in memory.
 - Rebuild pictures: building.py, building.py off, cutouts.py, props.py frame|pennants|bar, pool.py wide|tall, then pack.py and pack.py frames.
+- ?board=1 shows only the chalkboard and the scoreboard.

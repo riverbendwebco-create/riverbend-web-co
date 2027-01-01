@@ -15,8 +15,8 @@
 <link rel="preload" href="f/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="i/barrel.webp" media="(min-width:700px)"><link rel="preload" as="image" href="i/barrel-s.webp" media="(max-width:699px)">
 <script src="/demo/motion-ok.js" data-label="Turn the lights on"></script>
-<script>(function(d){d.className='js';var c=matchMedia('(prefers-reduced-motion: reduce)').matches,s=0;try{s=sessionStorage.getItem('odLit')}catch(e){}if(c)d.className+=' calm lit done';else if(s||(location.hash&&location.hash!=='#top'))d.className+=' lit done'})(document.documentElement)</script>
-<link rel="stylesheet" href="css/site.css?v=1">
+<script>(function(d){d.className='js';var c=matchMedia('(prefers-reduced-motion: reduce)').matches,s=0;try{s=sessionStorage.getItem('odLit')}catch(e){}if(c)d.className+=' calm lit done';else if(s||(location.hash&&location.hash!=='#top'))d.className+=' lit done'})(document.documentElement);if(/[?&]board=1/.test(location.search))document.documentElement.className+=' board1'</script>
+<link rel="stylesheet" href="css/site.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Old Duffer's Pub","alternateName":"Ole Duffer's Pub","slogan":"Everybody's welcome. Sometimes.","telephone":"+1-608-848-5267","priceRange":"$","address":{"@type":"PostalAddress","streetAddress":"1755 County Highway PB","addressLocality":"Verona","addressRegion":"WI","postalCode":"53593","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":42.950296,"longitude":-89.515452},"sameAs":["https://www.facebook.com/Old-Duffers-Pub-111163275637946"]}</script>
 </head>
 <body>
@@ -183,5 +183,5 @@
 </footer>
 
 <div class="view" id="view" role="dialog" aria-modal="true" aria-label="Photo" hidden><div class="pan" id="pan"><img alt=""></div><p></p><div class="vc"><button type="button" data-v="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-v="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" data-v="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" data-v="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><button type="button" class="x" data-v="close" aria-label="Close the photo"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-<script src="js/site.js?v=1" defer></script><script src="js/reel.js?v=1" defer></script><script src="js/gallery.js?v=1" defer></script><script src="js/scores.js?v=1" defer></script>
+<script src="js/site.js?v=2" defer></script><script src="js/reel.js?v=2" defer></script><script src="js/gallery.js?v=1" defer></script><script src="js/scores.js?v=2" defer></script>
 </body></html>

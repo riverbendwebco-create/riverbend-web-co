@@ -209,3 +209,5 @@ footer{background:#1c110a url(../i/wood-nav.webp) center/auto 220px;padding:34px
 .calm .reel .at{top:max(560px,88svh)}
 @media (max-width:899px),(max-aspect-ratio:9/10){.calm .drinks{top:calc(max(560px,88svh) - 18px);bottom:auto;transform:translateY(-100%)}}
 .calm *{animation:none!important;transition:none!important}
+/* ?board=1 shows only the boards, for checking them */
+.board1 main>*:not(.events),.board1 footer{display:none}.board1 .events{margin-top:0}
