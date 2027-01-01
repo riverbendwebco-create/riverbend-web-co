@@ -1,0 +1,50 @@
+/* Wisconsin Game Day. Two sources, one shape: {id, team, start(ms), opp, home, us, them, state:'pre'|'live'|'post', detail}.
+   1. data/schedule.json, team schedules checked by hand. 
+   2. FEED, one adapter object. Today that is TheSportsDB's public test key, asked only for games that are on, just ended or about to start.
+      Answers are kept in the browser, so coming back or reloading does not ask again. Swap FEED for a licensed source at launch (see NOTES.md).
+   A score is only ever shown when the feed sent it. */
+(function(){
+var OD=window.OD,$=OD.$,box=$('#rows'),foot=$('#sfoot');
+var TEAMS=[['packers','Packers','#1f4a3c','NFL','https://www.packers.com/schedule/'],['brewers','Brewers','#c9962e','MLB','https://www.mlb.com/brewers/schedule'],['bucks','Bucks','#2f6b3e','NBA','https://www.nba.com/bucks/schedule'],['badgers','Badgers','#b0202a','College','https://uwbadgers.com/calendar']];
+var local=[],feed={},stamp=0,checked='',failed=false,timer=0,vis=false,old={},H=36e5;
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function day(t){var f={month:'short',day:'numeric'},n=OD.now(),k={year:'numeric',month:'numeric',day:'numeric'};if(OD.fmt(t,k)===OD.fmt(n,k))return OD.fmt(t,{hour:'numeric',hourCycle:'h23'})>=17?'Tonight':'Today';if(OD.fmt(t,k)===OD.fmt(n+864e5,k))return'Tomorrow';f.weekday='short';return OD.fmt(t,f)}
+function when(g){return day(g.start)+(g.tbd?', time TBD':', '+OD.fmt(g.start,{hour:'numeric',minute:'2-digit'}))}
+function where(g){return g.neutral?'in '+g.neutral:g.home?'Home':'Away'}
+function merge(id){var a=(feed[id]||[]).slice();local.forEach(function(g){if(g.team!==id)return;var hit=a.filter(function(f){return Math.abs(f.start-g.start)<20*H&&(f.opp.toLowerCase().indexOf(g.opp.toLowerCase())>=0||g.opp.toLowerCase().indexOf(f.opp.toLowerCase())>=0)})[0];if(hit){if(!hit.note)hit.note=g.note;if(hit.tbd===undefined)hit.tbd=false}else a.push(g)});return a.sort(function(x,y){return x.start-y.start})}
+/* what to put on the board: a game on now, then a final from the last day and a half, then the next one */
+function pick(id){var n=OD.now(),a=merge(id),live=a.filter(function(g){return g.state==='live'&&n-g.start<6*H})[0],under=a.filter(function(g){return g.state!=='post'&&!g.tbd&&g.start<=n&&n-g.start<3.5*H})[0],fin=a.filter(function(g){return g.state==='post'&&n-g.start<36*H}).pop(),next=a.filter(function(g){return g.start>n&&g.state!=='post'});if(fin&&next[0]&&next[0].start-n<5*H)fin=null;return{main:live||under||fin||next[0]||null,next:(live||under||fin)?next[0]:next[1],kind:live?'live':under?'under':fin?'post':next[0]?'pre':'off'}}
+function digits(v,key){var s=el('span','num'),t=String(v),o=old[key];for(var i=0;i<t.length;i++){var d=el('span','dg');d.appendChild(el('span','',t[i]));if(o!=null&&String(o)[i]!==t[i]&&!OD.calm)d.classList.add('flip');s.appendChild(d)}old[key]=v;return s}
+function draw(){box.textContent='';var any=false;TEAMS.forEach(function(T){var p=pick(T[0]),g=p.main,r=el('div','row'),b=el('b','',T[1]),w=el('div','when'),m=el('div','meta'),mr=el('div','meta r'),ic=el('i');ic.style.setProperty('--c',T[2]);r.appendChild(ic);
+  if(g){any=true;b.appendChild(document.createTextNode(' '));b.appendChild(el('small','',(g.home||g.neutral?'vs ':'at ')+g.opp));
+   if(p.kind==='live'||p.kind==='post'){var q=el('span','nums');q.appendChild(digits(g.us,g.id+'u'));q.appendChild(el('span','','to'));q.appendChild(digits(g.them,g.id+'t'));q.setAttribute('role','img');q.setAttribute('aria-label',T[1]+' '+g.us+', '+g.opp+' '+g.them);w.appendChild(q);if(p.kind==='live')mr.appendChild(el('span','liveb','Live'+(g.detail?', '+g.detail:'')));else mr.textContent='Final, '+(+g.us>+g.them?'win':+g.us<+g.them?'loss':'tie')}
+   else if(p.kind==='under'){w.textContent='Started '+OD.fmt(g.start,{hour:'numeric',minute:'2-digit'});var a=el('a','','Follow the score');a.href=T[4];a.target='_blank';a.rel='noopener';mr.appendChild(a)}
+   else{w.textContent=when(g);mr.textContent=where(g)}
+   m.textContent=p.next?'Then '+(p.next.home||p.next.neutral?'vs ':'at ')+p.next.opp+', '+when(p.next).replace(/^To/,'to'):(g.note||T[3]);if(g.note&&p.next)m.textContent=g.note+'. '+m.textContent}
+  else{w.textContent='Offseason';var l=el('a','','Check back for the next schedule');l.href=T[4];l.target='_blank';l.rel='noopener';m.appendChild(l)}
+  r.appendChild(b);r.appendChild(w);r.appendChild(m);r.appendChild(mr);box.appendChild(r)});
+ foot.textContent='';var late=stamp&&OD.now()-stamp>45*6e4,t=stamp?'Scores last updated '+OD.fmt(stamp,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(late?'. This may be out of date. ':'. '):failed?'Live scores are not answering right now, so these are team schedules checked '+checked+'. ':'Team schedules checked '+checked+'. ';foot.appendChild(document.createTextNode(t+'All times Central. Not every game is on at the pub.'))}
+function good(g){return g&&g.opp&&isFinite(g.start)&&(g.state==='pre'||(g.us!=null&&g.them!=null&&isFinite(g.us)&&isFinite(g.them)))}
+/* ---- the adapter: find(game) gives a raw event, again(id) refreshes it, read(raw, game) turns it into our shape */
+var NAME={packers:'Green Bay Packers',brewers:'Milwaukee Brewers',bucks:'Milwaukee Bucks',badgers:'Wisconsin'},HOMEID={packers:'134940',brewers:'135274',bucks:'134874'};
+var FEED={base:'https://www.thesportsdb.com/api/v1/json/123/',
+ get:function(p){var c=window.AbortController?new AbortController():null,k=setTimeout(function(){if(c)c.abort()},12000);return fetch(this.base+p,c?{signal:c.signal,referrerPolicy:'no-referrer'}:{}).then(function(r){clearTimeout(k);if(!r.ok)throw r.status;return r.json()})},
+ find:function(g){var me=this,d=new Date(g.start).toISOString().slice(0,10),us=NAME[g.team],q=function(h,a){return me.get('searchevents.php?e='+encodeURIComponent((h+'_vs_'+a).replace(/ /g,'_'))+'&d='+d).then(function(j){return j&&j.event&&j.event[0]||null})};return(g.home?q(us,g.opp):q(g.opp,us)).then(function(e){return e||!g.neutral?e:q(us,g.opp)})},
+ again:function(id){return this.get('lookupevent.php?id='+id).then(function(j){return j&&j.events&&j.events[0]||null})},
+ next:function(t){return this.get('eventsnext.php?id='+HOMEID[t]).then(function(j){return j&&j.events&&j.events[0]||null})},
+ state:function(s){s=String(s||'').toUpperCase();return/^(NS|TBD|)$/.test(s)?'pre':/^(FT|AOT|AET|FINAL|MATCH FINISHED|GAME FINISHED)$/.test(s)?'post':/^(POST|PST|CANC|ABD|SUSP|AWD|WO|INTR)/.test(s)?'off':'live'},
+ detail:function(s){s=String(s||'').toUpperCase();var q={Q1:'1st quarter',Q2:'2nd quarter',Q3:'3rd quarter',Q4:'4th quarter',HT:'halftime',BT:'break',OT:'overtime',H1:'1st half',H2:'2nd half','1H':'1st half','2H':'2nd half'};if(q[s])return q[s];var m=/^IN(?:NING)?\s*(\d+)$/.exec(s);return m?'inning '+m[1]:s==='LIVE'?'':s.replace(/[^A-Z0-9 :]/g,'').slice(0,14).toLowerCase()},
+ read:function(e,team,g){if(!e||!e.idEvent)return null;var us=NAME[team],h=e.strHomeTeam===us,st=this.state(e.strStatus),t=Date.parse(String(e.strTimestamp||'').replace(/(\d)$/,'$1Z'));if((!h&&e.strAwayTeam!==us)||isNaN(t)||st==='off'||e.strPostponed==='yes')return null;var n=function(v){return v==null||v===''||isNaN(+v)?null:+v},a=n(h?e.intHomeScore:e.intAwayScore),b=n(h?e.intAwayScore:e.intHomeScore);if(st!=='pre'&&(a===null||b===null))st='pre';var o={id:'e'+String(e.idEvent).replace(/\D/g,''),team:team,start:t,opp:g?g.opp:String(h?e.strAwayTeam:e.strHomeTeam).slice(0,40),home:g?!!g.home:h,state:st,note:g?g.note:'',neutral:g?g.neutral:''};if(st!=='pre'){o.us=a;o.them=b}if(st==='live')o.detail=this.detail(e.strStatus);return o}};
+var KEY='odScores1',mem={at:0,ok:0,g:{}};try{var q0=JSON.parse(localStorage.getItem(KEY));if(q0&&q0.g)mem=q0}catch(e){}
+function keep(){try{var n=OD.now();Object.keys(mem.g).forEach(function(k){if(n-mem.g[k].start>72*H)delete mem.g[k]});localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
+function use(){feed={};Object.keys(mem.g).forEach(function(k){var g=mem.g[k];if(good(g)&&NAME[g.team]&&!(g.state==='live'&&OD.now()-g.start>6*H))(feed[g.team]=feed[g.team]||[]).push(g)});stamp=mem.ok}
+function hot(){var n=OD.now();return local.some(function(g){var m=mem.g[g.id];return!g.tbd&&g.start-n<5*6e4&&n-g.start<5*H&&!(m&&m.state==='post')})}
+var busy=false;
+function ask(){clearTimeout(timer);if(!vis||document.hidden||busy||!local.length)return;var n=OD.now(),wait=(hot()?60:1200)*1e3-(Date.now()-mem.at);if(mem.at&&wait>0){timer=setTimeout(ask,Math.min(wait+500,20*6e4));return}
+ var jobs=[];TEAMS.forEach(function(T){var t=T[0],mine=local.filter(function(g){return g.team===t&&!g.tbd}),past=mine.filter(function(g){return g.start<=n&&n-g.start<36*H}).slice(-2),nx=mine.filter(function(g){return g.start>n})[0];past.concat(nx&&nx.start-n<30*H?[nx]:[]).forEach(function(g){var m=mem.g[g.id];if(m&&m.state==='post')return;jobs.push((m?FEED.again(m.id.slice(1)):FEED.find(g)).then(function(e){var v=FEED.read(e,t,g);if(v)mem.g[g.id]=v;else delete mem.g[g.id]}))});if(!nx&&HOMEID[t])jobs.push(FEED.next(t).then(function(e){var v=FEED.read(e,t,null);if(v&&v.start>n-6*H)mem.g['n'+v.id]=v}))});
+ busy=true;var okd=0;Promise.all(jobs.map(function(j){return j.then(function(){okd++},function(){})})).then(function(){busy=false;failed=jobs.length>0&&!okd;mem.at=Date.now();if(okd)mem.ok=OD.now();keep();use();draw();timer=setTimeout(ask,failed?5*6e4:hot()?60500:20*6e4)})}
+fetch('data/schedule.json?v=1').then(function(r){return r.json()}).then(function(j){checked=OD.fmt(OD.at(j.checked+'T12:00'),{month:'long',day:'numeric'});local=j.games.map(function(g){return{id:g.team+g.start,team:g.team,start:OD.at(g.start),opp:g.opp,home:g.home,tbd:!!g.tbd,note:g.note||'',neutral:g.neutral||'',state:'pre'}});use();draw();ask()}).catch(function(){});
+new IntersectionObserver(function(a){var v=a[0].isIntersecting;if(v===vis)return;vis=v;if(v)ask();else clearTimeout(timer)},{rootMargin:'300px'}).observe($('#score'));
+document.addEventListener('visibilitychange',function(){if(!document.hidden)ask();else clearTimeout(timer)});
+OD.scores={draw:draw,pick:pick,set:function(f,t){feed=f;stamp=t||OD.now();draw()}};
+})();

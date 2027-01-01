@@ -1,0 +1,5 @@
+{
+ "how": "The pub's real drink list goes here after launch. Set published to true and the list appears under the drinks by itself. Leave price empty to hide it.",
+ "published": false,
+ "groups": [ { "name": "", "items": [ { "name": "", "note": "", "price": "", "available": true } ] } ]
+}

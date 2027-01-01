@@ -1,0 +1,6 @@
+{
+ "how": "Add a night to events. Times are Wisconsin time, like 2027-06-12T18:00. It shows from publish, and leaves by itself after end (or four hours after start). Past nights drop into the past list.",
+ "events": [
+  { "title": "The Dawg Bones", "what": "Live music at the pub", "start": "2026-09-12T18:00", "end": "2026-09-12T22:00", "photo": "", "link": "", "publish": "2026-09-09", "expires": "", "featured": false }
+ ]
+}
