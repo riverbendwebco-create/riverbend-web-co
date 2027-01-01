@@ -27,8 +27,10 @@ if(!OD.calm&&!R.classList.contains('lit')){var im=[$('.barrel .wood')].concat($$
  var cur=-1;OD.onScroll(function(){R.classList.toggle('past',hero.getBoundingClientRect().bottom<Math.min(innerHeight*.52,sign.offsetHeight+10));var k=0,l=innerHeight*.42;sec.forEach(function(n,i){if(n&&n.getBoundingClientRect().top<=l)k=i});if(k!==cur){cur=k;links.forEach(function(a,i){if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}})})();
 /* links to places inside the pinned scene land on the right moment of it */
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#drinks"],a[href="#top"],a[href="#events"]');if(!a||OD.calm)return;var h=a.getAttribute('href'),y=h==='#top'?0:h==='#drinks'?$('#reel').getBoundingClientRect().top+scrollY+2:$('#events').getBoundingClientRect().top+scrollY;e.preventDefault();scrollTo({top:y,behavior:'smooth'});try{history.replaceState(null,'',h)}catch(x){}});
-/* a direct link lands in the right place once the pictures above it have their size */
-addEventListener('load',function(){var h=location.hash,t=h.length>1&&D.getElementById(h.slice(1)),y0=-1;if(!t||h==='#top')return;setTimeout(function(){var y=(h==='#drinks'?$('#reel'):t).getBoundingClientRect().top+scrollY-(h==='#drinks'?-2:h==='#events'?0:70);R.style.scrollBehavior='auto';scrollTo(0,y);R.style.scrollBehavior=''},500)});
+/* a direct link lands in the right place, and is put right again if the page above it changes size while loading */
+(function(){var h=location.hash,t=h.length>1&&D.getElementById(h.slice(1));if(!t||h==='#top')return;var stop=false;['wheel','touchstart','pointerdown','keydown'].forEach(function(n){addEventListener(n,function(){stop=true},{passive:true,once:true})});
+ function aim(){if(stop)return;var top=h==='#drinks'||h==='#events'||h==='#pool',n=h==='#drinks'?$('#reel'):t,y=n.getBoundingClientRect().top+scrollY-(top?-2:84);if(Math.abs(y-scrollY)<3)return;scrollTo({top:y,behavior:'instant'})}
+ addEventListener('load',function(){[60,500,1200,2200].forEach(function(m){setTimeout(aim,m)})})})();
 /* ---- coasters: barrel side up, they turn over once, then lean toward the pointer */
 (function(){var bar=$('.bar');if(OD.calm)return;bar.classList.add('flip');
  var io=new IntersectionObserver(function(a){if(!a[0].isIntersecting)return;io.disconnect();setTimeout(function(){bar.classList.add('flipping');bar.classList.remove('flip');setTimeout(function(){bar.classList.remove('flipping')},1500)},R.classList.contains('done')?250:1500)},{threshold:.45});io.observe(bar);
