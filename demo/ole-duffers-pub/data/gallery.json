@@ -1,0 +1,13 @@
+{
+ "how": "Add a picture to i/ and a line here. Lower order comes first. show false hides it.",
+ "photos": [
+  { "img": "g-building", "title": "The pub", "text": "Front door on County Highway PB. The pub's own photo, from Facebook.", "date": "May 16, 2019", "category": "The pub", "order": 1, "show": true },
+  { "img": "g-canopy", "title": "Under the green canopy", "text": "A closer look at the same photo.", "date": "May 16, 2019", "category": "The pub", "order": 2, "show": true },
+  { "img": "g-table", "title": "Bumper pool", "text": "Illustration. The pub's own table photo goes here.", "date": "", "category": "Inside", "order": 3, "show": true },
+  { "img": "g-patio", "title": "The patio, the stairs and the deck", "text": "A closer look at the same photo.", "date": "May 16, 2019", "category": "Outside", "order": 4, "show": true },
+  { "img": "g-evening", "title": "Evening at the pub", "text": "The same photo with evening light added.", "date": "", "category": "The pub", "order": 5, "show": true },
+  { "img": "g-barrel", "title": "Everybody's welcome. Sometimes.", "text": "The pub's barrel sign, from Facebook.", "date": "February 16, 2026", "category": "The pub", "order": 6, "show": true },
+  { "img": "", "title": "Live music", "text": "Saved for a band photo from the pub.", "date": "", "category": "Events", "order": 7, "show": true },
+  { "img": "", "title": "Halloween in the yard", "text": "Saved for a Halloween photo from the pub.", "date": "", "category": "Seasonal", "order": 8, "show": true }
+ ]
+}
