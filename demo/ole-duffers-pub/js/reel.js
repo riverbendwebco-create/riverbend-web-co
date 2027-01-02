@@ -1,7 +1,7 @@
 /* One scene on one canvas: chilled glass, the drinks, and the liquid that rises into the pool table. The pool shot then plays by itself, on a clock, once per visit.
    WebGL2 when the device has a real graphics chip, plain 2D drawing when it does not. Draws only when something changes. */
 (function(){
-var OD=window.OD,$=OD.$,$$=OD.$$,clamp=OD.clamp,ss=OD.ss,V='?v=2';
+var OD=window.OD,$=OD.$,$$=OD.$$,clamp=OD.clamp,ss=OD.ss,V='?v=3';
 var reel=$('#reel'),stage=$('#stage'),cv=$('#glass'),say=$('.drinks'),pool=$('.pool'),veil=$('.veil'),shotB=$('#shot'),calm=OD.calm;
 var NAMES=[['beer','A cold beer','Poured, passed down the bar and gone before the ring dries.'],['cans','Bottles and cans','Cold, simple and no glass to wash.'],['mixed','A mixed drink','Ice, a short glass and a steady hand.'],['soda','A soda','For the driver, and for a long afternoon.']];
 var W=0,H=0,tall=false,dpr=1,gl=null,g2=null,dirty=true,near=false,seen=false,ctxLost=false;
