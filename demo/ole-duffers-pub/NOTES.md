@@ -1,5 +1,5 @@
 # Old Duffer's Pub (Ole Duffer's Pub), Verona, WI
-Live at /demo/ole-duffers-pub/. noindex. Built Jan 1, 2027 for Owen. Studio names that start with Ole, Old or Ol' Duffer open it (tools/demo_template.js).
+Live at /demo/ole-duffers-pub/. noindex. Built Jan 1, 2027 for Owen. Studio names like Old Duffer, Ole Duffers, Old Duffies or Duffers Pub open it (tools/demo_template.js).
 
 ## Change things without touching code
 - data/events.json: pub nights. They appear and leave by themselves, Wisconsin time, past midnight included.
