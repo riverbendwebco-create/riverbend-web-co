@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="i/barrel.webp" media="(min-width:700px)"><link rel="preload" as="image" href="i/barrel-s.webp" media="(max-width:699px)">
 <script src="/demo/motion-ok.js" data-label="Turn the lights on"></script>
 <script>(function(d){d.className='js';var c=matchMedia('(prefers-reduced-motion: reduce)').matches,s=0;try{s=sessionStorage.getItem('odLit')}catch(e){}if(c)d.className+=' calm lit done';else if(s||(location.hash&&location.hash!=='#top'))d.className+=' lit done'})(document.documentElement);if(/[?&]board=1/.test(location.search))document.documentElement.className+=' board1'</script>
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Old Duffer's Pub","alternateName":"Ole Duffer's Pub","slogan":"Everybody's welcome. Sometimes.","telephone":"+1-608-848-5267","priceRange":"$","address":{"@type":"PostalAddress","streetAddress":"1755 County Highway PB","addressLocality":"Verona","addressRegion":"WI","postalCode":"53593","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":42.950296,"longitude":-89.515452},"sameAs":["https://www.facebook.com/Old-Duffers-Pub-111163275637946"]}</script>
 </head>
 <body>
@@ -95,7 +95,7 @@
   <section class="pool" id="poolsay" aria-labelledby="ph">
    <h2 id="ph">Bumper pool</h2>
    <p>Two pockets, a dozen bumpers in the way, and no straight shots. Grab a partner and call the next game.</p>
-   <button class="btn" type="button" id="shot">Play Shot</button>
+   <button class="link" type="button" id="shot">Play it again</button>
   </section>
  </div>
  <i class="at" id="pool"></i>
@@ -104,6 +104,7 @@
 <section class="events" id="events" aria-labelledby="eh">
  <div class="wall" aria-hidden="true"></div>
  <div class="inner">
+  <div class="pens" aria-hidden="true"><img src="i/pn-packers.webp" width="700" height="280" alt="" loading="lazy"><img src="i/pn-brewers.webp" width="700" height="280" alt="" loading="lazy"><img src="i/pn-bucks.webp" width="700" height="280" alt="" loading="lazy"><img src="i/pn-badgers.webp" width="700" height="280" alt="" loading="lazy"></div>
   <div class="board" id="board">
    <h2 id="eh" class="chalk"><span class="sr">Upcoming events</span><svg viewBox="0 0 900 190" aria-hidden="true"><defs><mask id="wr" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="190"><path id="wrp" d="M-10 92C60 40 70 150 130 82S200 150 260 82 330 150 390 82 460 150 520 82 590 150 650 82 720 150 780 82 850 140 920 82" /><path id="wrl" d="M160 178C330 160 560 158 760 168"/></mask></defs><g mask="url(#wr)"><g><text x="450" y="122" text-anchor="middle">Upcoming Events</text><path class="ul" d="M170 176C330 160 560 158 752 167 600 166 420 170 250 182z"/></g></g></svg></h2>
    <div id="evlist" class="evlist"><p class="none">Check our Facebook page for upcoming events and announcements.</p></div>
@@ -112,7 +113,6 @@
    <svg class="mug" viewBox="0 0 120 140" aria-hidden="true"><path d="M22 44v84c0 4 62 4 62 0V44M22 50c-12 2-18-12-8-18 0-12 16-16 22-8 6-12 26-10 28 2 12-6 28 4 20 16-2 6-8 8-14 6M84 58h12c9 0 14 6 14 14v24c0 8-5 14-14 14H84M84 68h9c4 0 6 2 6 6v19c0 4-2 6-6 6h-9M38 60v56M53 60v56M68 60v56"/></svg>
   </div>
   <div class="game" id="gameday" aria-labelledby="gh">
-   <div class="pens" aria-hidden="true"><img src="i/pn-packers.webp" width="700" height="280" alt="" loading="lazy"><img src="i/pn-brewers.webp" width="700" height="280" alt="" loading="lazy"><img src="i/pn-bucks.webp" width="700" height="280" alt="" loading="lazy"><img src="i/pn-badgers.webp" width="700" height="280" alt="" loading="lazy"></div>
    <div class="score" id="score">
     <h2 id="gh">Wisconsin Game Day</h2>
     <p class="sub">Cheering on Wisconsin, one game at a time.</p>
@@ -124,12 +124,18 @@
 </section>
 
 <section class="outside" id="outside">
- <figure><img src="i/patio.webp" srcset="i/patio-s.webp 760w, i/patio.webp 1086w" sizes="(max-width:899px) 100vw, 52vw" width="1086" height="860" loading="lazy" alt="The patio beside the pub: black railings under the green canopy, chairs on the concrete, a wooden staircase up to the deck and a stone wall."><figcaption>The patio, the stairs and the deck, May 2019</figcaption></figure>
+ <figure><img src="i/patio.webp" srcset="i/patio-s.webp 760w, i/patio.webp 1086w" sizes="(max-width:899px) 100vw, 44vw" width="1086" height="860" loading="lazy" alt="The patio beside the pub: black railings under the green canopy, chairs on the concrete, a wooden staircase up to the deck and a stone wall."><figcaption>The patio, the stairs and the deck, May 2019</figcaption></figure>
  <div class="txt">
   <h2>When it's nice out, so are we.</h2>
   <p>The patio runs along the front of the house, with the deck up the stairs and farm fields across the road. Regulars talk about the picnic tables, the horseshoes and the bands that play outside in the warm months.</p>
-  <p>Music nights go up on the board and on Facebook first.</p>
-  <a class="link" href="#events">Check the board</a>
+  <h3 id="sh">What people say about the place</h3>
+  <ul aria-labelledby="sh">
+   <li><b>Friendly faces.</b> Strangers get talked to, and the bartenders get thanked by name.</li>
+   <li><b>An old-school bar.</b> Small, low and covered in signs.</li>
+   <li><b>A strong pour.</b> Generous drinks at country prices.</li>
+   <li><b>Room outside.</b> The patio and the music bring people back in summer.</li>
+  </ul>
+  <p class="small">Themes from public reviews on Google, Yelp and Restaurantji, in our words.</p>
  </div>
 </section>
 
@@ -140,16 +146,6 @@
  <div class="grid" id="grid" hidden></div>
 </section>
 
-<section class="said" aria-labelledby="sh">
- <h2 id="sh">What people say about the place</h2>
- <ul>
-  <li><b>Friendly faces.</b> Strangers get talked to, and the bartenders get thanked by name.</li>
-  <li><b>An old-school bar.</b> Small, low and covered in signs, the way a country tavern ought to be.</li>
-  <li><b>A strong pour.</b> Generous drinks at country prices come up again and again.</li>
-  <li><b>Room outside.</b> The patio and the music bring people back in summer.</li>
- </ul>
- <p class="small">Themes from public reviews on Google, Yelp and Restaurantji, in our words.</p>
-</section>
 
 <section class="visit" id="visit" aria-labelledby="vh">
  <div class="col">
@@ -179,9 +175,9 @@
  <a href="#top" class="fmark" aria-label="Back to the top"><img src="i/barrel-s.webp" width="560" height="560" alt="Old Duffer's Pub barrel sign" loading="lazy"></a>
  <div><p><b>Old Duffer's Pub</b><br>1755 County Highway PB, Verona, WI 53593<br><a href="tel:+16088485267">(608) 848-5267</a></p></div>
  <ul><li><a href="#about">About</a></li><li><a href="#drinks">Drinks</a></li><li><a href="#events">Events</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#visit">Visit Us</a></li><li><a href="https://www.facebook.com/Old-Duffers-Pub-111163275637946" target="_blank" rel="noopener">Facebook</a></li></ul>
- <p class="legal">&copy; <span id="yr">2027</span> Old Duffer's Pub. Website concept, not yet approved by the pub. The evening building picture is the pub's real photo with the lighting changed. The drink, tavern and bumper pool pictures are illustrations. Team names belong to their teams, which have no part in this site.</p>
+ <p class="legal">&copy; <span id="yr">2027</span> Old Duffer's Pub. Website concept, not yet approved by the pub. The evening building picture is the pub's real photo with the lighting changed. The drink, tavern and bumper pool pictures are illustrations. The Busch Light can is the brewer's own picture, shown for this concept only. Busch Light belongs to Anheuser-Busch, which has no part in this site, and nothing here says what the bar stocks. Drink chip photos by Ringgy on Numista, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, cut out and color balanced. Team names belong to their teams, which have no part in this site.</p>
 </footer>
 
 <div class="view" id="view" role="dialog" aria-modal="true" aria-label="Photo" hidden><div class="pan" id="pan"><img alt=""></div><p></p><div class="vc"><button type="button" data-v="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-v="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" data-v="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button type="button" data-v="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><button type="button" class="x" data-v="close" aria-label="Close the photo"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-<script src="js/site.js?v=3" defer></script><script src="js/reel.js?v=2" defer></script><script src="js/gallery.js?v=1" defer></script><script src="js/scores.js?v=3" defer></script>
+<script src="js/site.js?v=4" defer></script><script src="js/reel.js?v=3" defer></script><script src="js/gallery.js?v=2" defer></script><script src="js/scores.js?v=3" defer></script>
 </body></html>
