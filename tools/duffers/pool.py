@@ -1,13 +1,14 @@
 """Ole Duffer's Pub: bumper pool shot, rendered with Blender Cycles.
 Units are decimetres. Table: 12 bumpers, two flank each pocket and eight make a cross in the middle, five red and five white balls.
-python pool.py wide|tall out_dir first last [step]"""
+The camera stands still. One big picture of the table without the moving ball (plate), then small cut-outs of the ball and its shadow, 60 a second.
+python pool.py wide|tall out_dir plate|test|first last"""
 import bpy, bmesh, math, sys, random, os
 from mathutils import Vector, Quaternion, Matrix
-MODE,OUT,F0,F1=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); STEP=int(sys.argv[5]) if len(sys.argv)>5 else 1
-SPP=int(os.environ.get('SPP','40')); SC=float(os.environ.get('SC','1')); N=96
+MODE,OUT,WHAT=sys.argv[1:4]; LAST=int(sys.argv[4]) if len(sys.argv)>4 else 0
+SPP=int(os.environ.get('SPP','40')); SC=float(os.environ.get('SC','1')); FPS=60
 TX='/tmp/work/ent/as/'; BG='/tmp/work/od/src/'
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; random.seed(4)
-R=.27; BR=.30; PX=5.2; PR=.47; HX,HY=6.15,4.25
+R=.27; BR=.30; RUN=1.55; PX=5.2; PR=.47; HX,HY=6.15,4.25
 def mat(name,col=(.5,.5,.5),rough=.5,metal=0,**k):
     m=bpy.data.materials.new(name); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value=(*col,1); b.inputs['Roughness'].default_value=rough; b.inputs['Metallic'].default_value=metal
@@ -124,40 +125,44 @@ def ball(name,m,loc,dot=None):
         x=n.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs['A'].default_value=b.inputs['Base Color'].default_value; x.inputs['B'].default_value=(.34,.010,.012,1) if m is white else (.86,.78,.63,1); l.new(fac,x.inputs['Factor']); l.new(x.outputs['Result'],b.inputs['Base Color'])
     o.data.materials.append(mm); return o
 # the ball that plays: the white one with the red spot
-C=Vector((0,-1.36)); nrm=Vector((.70,-.714)).normalized(); CT=C+nrm*(BR+R); PK=Vector((PX,0)); uo=(PK-CT).normalized(); ui=(uo-2*uo.dot(nrm)*nrm).normalized(); P0=CT-ui*1.75
-cue=ball('cue',white,P0,[(.25,-.55,.8),(-.5,.6,-.55)])
+C=Vector((0,-1.36)); nrm=Vector((.70,-.714)).normalized(); CT=C+nrm*(BR+R); PK=Vector((PX,0)); uo=(PK-CT).normalized(); ui=(uo-2*uo.dot(nrm)*nrm).normalized(); P0=CT-ui*RUN
+_side=Vector((-uo.y,uo.x,0)); _back=Quaternion(Vector((-ui.y,ui.x,0)),(CT-P0).length/R).inverted(); _d=Vector((uo.x*.62,uo.y*.62,.78))-_side*.18
+cue=ball('cue',white,P0,[_back@_d,_back@(-_d)])   # spots that sit on the rolling circle, so every turn shows
 for m,pts in ((white,[(-4.55,1.9),(-3.1,3.1),(3.4,2.75),(-2.2,-2.3)]),(red,[(3.35,1.75),(2.55,3.3),(-4.1,-2.9),(-5.3,-1.9)])):
     for p in pts: ball('b',m,p)
 ball('b',red,(4.55,2.4),[(.3,-.5,.8)])
-# ---- timing. t in 0..1 over the shot. Distances follow a rolling ball that slows, loses speed at the bumper and drops in the pocket
-L1=(CT-P0).length; L2=(PK-CT).length-(PR-.08)
-T_START,T_HIT,T_LIP,T_END=.16,.40,.76,.86
-def state(t):
-    if t<=T_START: return Vector((*P0,R)),0,0
-    if t<T_HIT: q=(t-T_START)/(T_HIT-T_START); s=L1*(1.22*q-.22*q*q) if q>0 else 0; ease=min(1,q/.18); s*=.5+.5*ease if q<.18 else 1; p=P0+ui*s; return Vector((*p,R)),s,0
-    if t<T_LIP: q=(t-T_HIT)/(T_LIP-T_HIT); s=L2*(1.38*q-.38*q*q); p=CT+uo*s; return Vector((*p,R)),L1,s
-    q=min(1,(t-T_LIP)/(T_END-T_LIP)); s=L2+(PR-.08)*min(1,q*1.55)*.95; p=CT+uo*s; z=R-3.1*q*q-.10*q; return Vector((*p,z)),L1,s
-def spin(s1,s2): # roll about the axis across the travel
+# ---- the shot, worked out in real units (1 = 10 cm, seconds): rolls, slows on the cloth, loses speed at the bumper, tips over the lip, knocks the far side of the cup and drops
+def shot():
+    dt=1/960; out=[]; t=0; G=98.1; v=3.15; roll=.55; s=0; leg=0; s1=s2=0; L1=(CT-P0).length; L2=(PK-CT).length; p=P0.copy(); z=R; vz=0; vx=0; x=0; stage=0
+    while t<9:
+        if stage==0:
+            v=max(1.2,v-roll*dt); s+=v*dt; p=P0+ui*s; s1=s
+            if s>=L1: stage=1; s=0; v*=.72
+        elif stage==1:
+            v=max(1.25,v-roll*dt); s+=v*dt; p=CT+uo*s; s2=s
+            if s>=L2-PR: stage=2; x=s-L2; vx=v; w=v/R; an=s2
+        else:
+            vz-=G*dt; x+=vx*dt; z+=vz*dt; dx=x+PR; d=math.hypot(dx,z)
+            if z>-.05 and d<R and dx<R:    # still resting on the lip
+                nx,nz=dx/d,z/d; x=-PR+nx*R; z=nz*R; vn=vx*nx+vz*nz
+                if vn<0: vx-=vn*nx; vz-=vn*nz
+                w=max(w,math.hypot(vx,vz)/R)
+            if x>PR-R: x=PR-R; vx=-abs(vx)*.38; vz*=.9; w*=.6
+            an+=w*R*dt; s2=an; q=PK+uo*x; p=q
+        if len(out)<=t*FPS: out.append((p.x,p.y,z,s1,s2))
+        t+=dt
+        if z<-2.4: break
+    return out
+PATH=shot(); NF=len(PATH)
+def spin(s1,s2):
     a=Quaternion(Vector((-ui.y,ui.x,0)),s1/R); b=Quaternion(Vector((-uo.y,uo.x,0)),s2/R); return b@a
-def sm(a,b,v): v=max(0,min(1,(v-a)/(b-a))); return v*v*(3-2*v)
-def keys(t,K):
-    for (t0,a),(t1,b) in zip(K,K[1:]):
-        if t<=t1: q=sm(t0,t1,t); return [x+(y-x)*q for x,y in zip(a,b)]
-    return K[-1][1]
-# camera keys: position, target, lens, f-stop scale
-if MODE=='wide':
-    K=[(0,(.55,-6.3,1.25,-.85,-1.6,.30,46)),(.17,(2.6,-9.6,4.6,-.1,-.7,.0,40)),(.42,(2.9,-6.2,2.5,.9,-1.0,.2,42)),(.60,(5.4,-4.9,2.3,2.7,-.7,.15,42)),(.77,(7.6,-2.3,2.3,4.9,-.02,.0,42)),(.90,(5.9,-.55,2.1,5.2,0,-.3,40)),(1,(5.2,-.02,.42,5.2,.0,-2,38))]
-    rx,ry=1280,720
-else:
-    K=[(0,(.9,-6.7,2.0,-.1,-1.5,.2,46)),(.17,(4.2,-11.5,8.4,.35,-.5,.0,42)),(.42,(2.9,-7.0,3.9,.55,-1.3,.1,42)),(.60,(5.6,-5.6,3.7,2.9,-.8,.05,42)),(.77,(7.3,-2.9,3.2,5.0,-.05,.0,42)),(.90,(5.7,-.6,2.3,5.2,0,-.3,40)),(1,(5.2,-.02,.42,5.2,.0,-2,38))]
-    rx,ry=648,1152
-cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); S.collection.objects.link(co); S.camera=co; cam.sensor_fit='AUTO'; cam.clip_start=.02; cam.dof.use_dof=True
-def setup(f):
-    t=f/(N-1); p,s1,s2=state(t); cue.location=p; cue.rotation_mode='QUATERNION'; cue.rotation_quaternion=spin(s1,s2); cue.hide_render=t>.90
-    k=keys(t,K); co.location=k[:3]; d=Vector(k[3:6])-co.location; up=Vector((0,1,0)) if t>.9 else None
-    q=d.to_track_quat('-Z','Y'); co.rotation_mode='QUATERNION'; co.rotation_quaternion=q; cam.lens=k[6]; cam.sensor_width=36
-    cam.shift_x=(-.16*(1-sm(.1,.34,t))) if MODE=='wide' else 0; cam.shift_y=(.0 if MODE=='wide' else .10*(1-sm(.1,.34,t)))
-    cam.dof.focus_distance=max(.3,(p-co.location).length if t<.8 else (Vector((PX,0,0))-co.location).length); cam.dof.aperture_fstop=.75+1.5*sm(.05,.25,t)+(2*sm(.8,.95,t))
+if MODE=='wide': CAMP,CAMT,LENS,FS,rx,ry,cw,ch,SHX,SHY=(10.4,-2.2,4.5),(3.4,-.4,.0),36,3.4,1920,1080,300,260,-.19,.028
+else: CAMP,CAMT,LENS,FS,rx,ry,cw,ch,SHX,SHY=(11.2,-1.4,7.2),(3.0,-.3,.0),41,3.4,900,1600,240,210,-.062,-.10
+if os.environ.get('CAM'): CAMP,CAMT,LENS,SHX,SHY=eval(os.environ['CAM'])
+rx,ry,cw,ch=[int(round(q*SC/2))*2 for q in (rx,ry,cw,ch)]
+cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); S.collection.objects.link(co); S.camera=co; cam.sensor_fit='AUTO'; cam.sensor_width=36; cam.clip_start=.02; cam.lens=LENS; cam.dof.use_dof=True; cam.dof.aperture_fstop=FS
+co.location=CAMP; co.rotation_mode='QUATERNION'; co.rotation_quaternion=(Vector(CAMT)-Vector(CAMP)).to_track_quat('-Z','Y'); cam.dof.focus_distance=(Vector((2.6,-.7,0))-Vector(CAMP)).length
+cam.shift_x=SHX; cam.shift_y=SHY
 # ---- light: one shaded lamp over the table, warm room behind
 def area(loc,tgt,size,e,col,sy=None):
     a=bpy.data.lights.new('a','AREA'); a.energy=e; a.color=col; a.size=size
@@ -170,10 +175,25 @@ card('room.png',(0,22,5),50,28,(math.pi/2,0,0),.55); card('heroW.png',(-26,0,5),
 bpy.ops.mesh.primitive_plane_add(size=90,location=(0,0,-8)); fl=mat('floor',(.05,.025,.012),.5); tex(fl,'dark_wood',(.06,.06,.06),0,.4,.35); bpy.context.object.data.materials.append(fl)
 w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.03,.016,.008,1)
 # ---- render
-S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.samples=SPP; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=5; c.diffuse_bounces=2; c.glossy_bounces=3; c.transmission_bounces=2; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4; c.blur_glossy=.5
-S.render.use_persistent_data=True; S.render.resolution_x=int(rx*SC); S.render.resolution_y=int(ry*SC); S.render.image_settings.file_format='PNG'; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=float(os.environ.get('EX','0'))
-os.makedirs(OUT,exist_ok=True)
-for f in range(F0,F1+1,STEP):
-    p=f'{OUT}/{f:04d}.png'
-    if os.path.exists(p) and os.environ.get('KEEP'): continue
-    setup(f); S.render.filepath=p; bpy.ops.render.render(write_still=True)
+from bpy_extras.object_utils import world_to_camera_view as w2c
+import json
+S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.samples=SPP; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=5; c.diffuse_bounces=2; c.glossy_bounces=3; c.transmission_bounces=2; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4; c.blur_glossy=.5
+S.render.use_persistent_data=True; S.render.resolution_x=rx; S.render.resolution_y=ry; S.render.image_settings.file_format='PNG'; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=float(os.environ.get('EX','0'))
+os.makedirs(OUT,exist_ok=True); bpy.context.view_layer.update()
+def at(i):
+    x,y,z,s1,s2=PATH[i]; cue.location=(x,y,z); cue.rotation_mode='QUATERNION'; cue.rotation_quaternion=spin(s1,s2)
+def box(i):
+    x,y,z,_,_=PATH[i]; q=w2c(S,co,Vector((x,y-.05,R*.8 if z>0 else .0))); X=int(round(q.x*rx-cw/2)); Y=int(round((1-q.y)*ry-ch/2)); return max(0,min(rx-cw,X)),max(0,min(ry-ch,Y))
+json.dump({'n':NF,'fps':FPS,'w':rx,'h':ry,'cw':cw,'ch':ch,'box':[box(i) for i in range(NF)]},open(OUT+'/path.json','w')); print('FRAMES',NF,NF/FPS,flush=True)
+def go(p,b=None):
+    S.render.use_border=S.render.use_crop_to_border=b is not None
+    if b: S.render.border_min_x=b[0]/rx; S.render.border_max_x=(b[0]+cw)/rx; S.render.border_min_y=1-(b[1]+ch)/ry; S.render.border_max_y=1-b[1]/ry
+    S.render.filepath=p; bpy.ops.render.render(write_still=True)
+if WHAT=='plate': cue.hide_render=True; go(OUT+'/plate.png')
+elif WHAT=='test':
+    for i in (0,int(NF*.22),int(NF*.5),int(NF*.8),NF-14): at(i); go(f'{OUT}/t{i:04d}.png')
+else:
+    for i in range(int(WHAT),min(LAST+1,NF)):
+        p=f'{OUT}/{i:04d}.png'
+        if os.path.exists(p): continue
+        at(i); go(p,box(i))
