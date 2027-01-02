@@ -48,8 +48,12 @@ def stand(bg,cxp,base,w,out,q):
     y0=max(0,y); t=bg[y0:y+h,x0:x1]; p=c[y0-y:y0-y+t.shape[0],x0-x:x1-x]; t[:]=t*(1-p[...,3:]/255)+p[...,:3]
     rng=np.random.default_rng(3); bg=bg+rng.normal(0,1.6,bg.shape[:2])[...,None]; cv2.imwrite(I+out+'.webp',np.clip(bg,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,q])
 S0=cv2.imread(W+'src/cans.webp'); K=2400/2048
+def raise_(im,up):   # mirror the wall upward, but turn the lamp about its own middle so there is still one lamp
+    o=cv2.copyMakeBorder(im,up,0,0,0,cv2.BORDER_REFLECT).astype(np.float32); cy=round(50*K); x=np.arange(im.shape[1]); w=(np.clip(np.minimum((x-455*K)/(40*K),(735*K-x)/(40*K)),0,1))[:,None]
+    for j in range(1,up+1): o[up-j]=o[up-j]*(1-w)+im[min(im.shape[0]-1,2*cy+j)].astype(np.float32)*w
+    return o
 UP=90    # a little more wall above the bottle, so the page header does not cover the cap
-stand(cv2.copyMakeBorder(cv2.resize(S0,(2400,1350),interpolation=cv2.INTER_CUBIC),UP,0,0,0,cv2.BORDER_REFLECT).astype(np.float32),round(1052*K),round(1033*K)+UP,round(290*K),'d-cans',80)
+stand(raise_(cv2.resize(S0,(2400,1350),interpolation=cv2.INTER_CUBIC),UP),round(1052*K),round(1033*K)+UP,round(290*K),'d-cans',80)
 P0=cv2.imread(W+'v2/d-cans-p.webp'); best=None      # where the same bar sits in the tall picture
 tp=S0[80:520,1230:1420]
 for z in np.arange(.60,.80,.002):
